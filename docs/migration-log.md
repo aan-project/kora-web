@@ -1311,3 +1311,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-15): rebrand to Kora: the monogram K and the name Kora replace the previous name on every screen that shows it, and the sign-in pill has a dark veil in light mode (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-15): default logos of Kora (full logo light and dark, symbol as favicon) replace the monogram on every screen that shows the sidebar logo, the sign-in panel or the page veil (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-15): the logo slots of the Branding page and the configuration card of the Admin Home name the default Kora logo Kora instead of Not set (BR-09) (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

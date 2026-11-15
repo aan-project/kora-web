@@ -20,6 +20,7 @@ import { Table } from './HomeCards';
 import { fillNodes } from './RmHome';
 import type { ReactNode } from 'react';
 import { badgeProps } from '../../domain/badgeIcons';
+import { KORA_NAME, withDefaultLogos } from '../../design-system/tokens/koraLogo';
 
 type Click = MouseEventHandler<HTMLElement>;
 export interface AdmFlags { kpi?: boolean; cfgchk?: boolean; stale?: boolean; rail?: boolean }
@@ -65,10 +66,10 @@ export function AdmHome({ name, hour, lang, inputs, data: S, flags, rail, logCar
         <div className="x"><span className="fw6">{us.length}</span><span className="mut">{fill(t('hr.adm.act'), { n: ac })}</span></div></div>
     );
   })}</>} />;
-  const sw = (h: string) => <><span className="sw" style={{ background: h }} />{h}</>, st = (v: string) => t(v ? 'adm.set' : 'adm.none');
+  const sw = (h: string) => <><span className="sw" style={{ background: h }} />{h}</>, dflt = withDefaultLogos(brand), st = (v: string, d: string) => (v ? t('adm.set') : d ? KORA_NAME : t('adm.none'));   // BR-09: the Kora default logo is named Kora
   const cfg = <Card title={t('ah.cfg')} actions={<LinkButton label={t('ah.open')} href="#/branding" type="link" size="sm" iconRight="arrow_forward" />} body={<>
-    <DetailRow label={t('adm.name')}>{brand.appName}</DetailRow><DetailRow label={t('adm.color')}>{sw(brand.primary)}</DetailRow><DetailRow label={t('adm.secondary')}>{sw(brand.secondary)}</DetailRow><DetailRow label={t('adm.logoL')}>{st(brand.logoLight)}</DetailRow><DetailRow label={t('adm.logoD')}>{st(brand.logoDark)}</DetailRow>
-    <DetailRow label={t('adm.fav')}>{st(brand.favicon)}</DetailRow><DetailRow label={t('adm.fontFam')}>{brand.font}</DetailRow><DetailRow label={t('adm.dmode')}>{t('prefs.' + brand.defaultMode)}</DetailRow><DetailRow label={t('adm.dlang')}>{brand.defaultLang === 'id' ? 'Bahasa Indonesia' : 'English'}</DetailRow></>} />;
+    <DetailRow label={t('adm.name')}>{brand.appName}</DetailRow><DetailRow label={t('adm.color')}>{sw(brand.primary)}</DetailRow><DetailRow label={t('adm.secondary')}>{sw(brand.secondary)}</DetailRow><DetailRow label={t('adm.logoL')}>{st(brand.logoLight, dflt.logoLight)}</DetailRow><DetailRow label={t('adm.logoD')}>{st(brand.logoDark, dflt.logoDark)}</DetailRow>
+    <DetailRow label={t('adm.fav')}>{st(brand.favicon, dflt.favicon)}</DetailRow><DetailRow label={t('adm.fontFam')}>{brand.font}</DetailRow><DetailRow label={t('adm.dmode')}>{t('prefs.' + brand.defaultMode)}</DetailRow><DetailRow label={t('adm.dlang')}>{brand.defaultLang === 'id' ? 'Bahasa Indonesia' : 'English'}</DetailRow></>} />;
   const catRows = catalog.map((p) => (
     <tr key={p.code}><td><div>{pName(p, lang)}</div><div className="mut">{p.code} · {p.pf}</div></td><td className="num">{p.risk ? p.risk : '—'}</td><td className="num">{'rate' in p && p.rate != null ? p.rate + '%' : '—'}</td><td><Badge label={t(p.avail ? 'hr.adm.av' : 'hr.adm.na')} {...badgeProps('fixed', p.avail ? 'hr.adm.av' : 'hr.adm.na')} /></td></tr>
   ));

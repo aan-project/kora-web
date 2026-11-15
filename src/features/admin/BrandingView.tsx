@@ -1,6 +1,7 @@
 // Branding & Customization (prototype pageHead('branding') + adminView + bpView + logoRow + logoDrawer). Presentational: the draft, alert and handlers come from the page.
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
+import { KORA_NAME, withDefaultLogos } from '../../design-system/tokens/koraLogo';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
@@ -54,12 +55,14 @@ export function BrandPreview({ A, brand, onMode }: { A: BrandDraft; brand: Brand
 }
 
 function LogoRow({ A, k, lab, onLogo }: { A: BrandDraft; k: LogoSlot; lab: string; onLogo(s: LogoSlot): void }) {
-  const { t } = usePrefs(), v = A[k], dk = k === 'logoD';
+  const { t } = usePrefs(), own = A[k], dk = k === 'logoD';
+  // BR-09: while the name is Kora and nothing is uploaded the slot holds the Kora logo (shown, named Kora); an upload or a new name replaces it
+  const eff = withDefaultLogos({ appName: A.name.trim(), logoLight: A.logoL, logoDark: A.logoD, favicon: A.fav }), v = own || { logoL: eff.logoLight, logoD: eff.logoDark, fav: eff.favicon }[k], isDef = !own && !!v;
   return (
     <div className="lrow">
       <div className="th" data-theme={dk ? 'dark' : undefined}>{v ? <img src={v} alt="" /> : <Icon name={k === 'fav' ? 'tab' : 'image'} />}</div>
-      <div style={{ flex: 1, minWidth: 0 }}><span className="fw6">{t(lab)}</span><div className="mut">{v ? t('adm.set') : t('adm.none')}</div></div>
-      <Button label={v ? t('adm.replace') : t('adm.manage')} icon="upload" type="outlined" intent="neutral" size="sm" onClick={() => onLogo(k)} />
+      <div style={{ flex: 1, minWidth: 0 }}><span className="fw6">{t(lab)}</span><div className="mut">{isDef ? KORA_NAME : v ? t('adm.set') : t('adm.none')}</div></div>
+      <Button label={own ? t('adm.replace') : t('adm.manage')} icon="upload" type="outlined" intent="neutral" size="sm" onClick={() => onLogo(k)} />
     </div>);
 }
 const Sec = ({ h, children }: { h: string; children: ReactNode }) => { const { t } = usePrefs(); return <div className="sec"><GroupTitle text={t(h)} /><div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>{children}</div></div>; };

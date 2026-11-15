@@ -75,7 +75,7 @@ describe('save', () => {
 
 describe('logo drawer', () => {
   it('the sample logo uploads (delay), is staged, and Apply puts it on the row; Cancel discards', async () => {
-    await mount(); expect(text()).toContain(T('adm.none'));
+    await mount(); expect(text()).not.toContain(T('adm.none')); expect(q('.lrow .mut')!.textContent).toBe('Kora');   // BR-09: the slot holds the Kora default logo
     await click(btn(T('adm.manage'))); expect(q('.drawer')).not.toBeNull(); expect(btn(T('lg.apply'))!.disabled).toBe(true);
     await click(btn(T('adm.sample'))); expect(text()).toContain(T('adm.uploading')); await settle(700); expect(text()).toContain(T('lg.staged') + ' · sample-logo.svg');
     await click(btn(T('lg.apply'))); expect(q('.drawer')).toBeNull(); expect(text()).toContain(T('adm.set'));
