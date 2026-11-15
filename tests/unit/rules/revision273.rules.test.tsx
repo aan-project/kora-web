@@ -26,7 +26,7 @@ describe('DS 2.73', () => {
     expect(css).toMatch(/\.al>\.ic\{[^}]*width:20px;height:20px;line-height:20px/); expect(css).toMatch(/\.al\.al-sm>\.ic,\.drawer \.al>\.ic\{[^}]*line-height:16px/);
   });
   it('[CP-04] the colour of a state icon is for the icon of the state only, in a round tile; a badge in a collapse header keeps its icon colour', () => {
-    expect(css).toMatch(/\.state>\.ic\{width:56px;height:56px;border-radius:50%/); expect(css).toMatch(/\.state\.err>\.ic\{background:var\(--color-surface-danger-subtle-1\)/); expect(css).not.toMatch(/\.state \.ic\{/);
+    expect(css).toMatch(/\.state>\.ic\{width:56px;height:56px;border-radius:50%/); expect(css).toMatch(/\.state\.err>\.ic\{--st-tile:var\(--color-surface-danger-subtle-1\)/);   // the tile colour is --st-tile since 2.116.0 (CD-27: only the glyph bounces, the round tile is the ::before) expect(css).not.toMatch(/\.state \.ic\{/);
     expect(css).toMatch(/\.ccb>\.ic\{font-size:16px/); expect(css).not.toMatch(/\.ccb \.ic\{/);
   });
   it('[CP-05] a chart is redrawn when its container changes width after it was drawn', () => {

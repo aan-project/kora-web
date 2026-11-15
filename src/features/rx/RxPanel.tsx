@@ -184,7 +184,7 @@ export function RxCompareDrawer({ o, R, sel, ids, data, perms, onToggle, onClose
     <div className="pv box"><span className="fw6">{t('rx.cmp.planT')}</span><DetailRow label={t('rx.cmp.avail')}>{idr(x.avail, lang)} <Prov k={x.verified ? 'ver' : 'der'} /></DetailRow><DetailRow label={t('rx.cmp.total')}><span className="fw6">{rpv(tot, lang)}</span></DetailRow><DetailRow label={t('rx.cmp.rest')}>{rpv(Math.max(0, x.avail - tot), lang)}</DetailRow>
       {overT ? <Alert intent="danger" text={fill(t('rx.cmp.over'), { t: rpv(tot, lang), a: idr(x.avail, lang) })} /> : null}</div>) : null;
   return (
-    <Drawer title={t('rx.cmp.title')} size="lg" onClose={onClose}
+    <Drawer title={t('rx.cmp.title')} size="xl" onClose={onClose}
       footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} />
         <div className="rw">{perms.select ? <Button label={t('rx.recNone')} type="outlined" intent="neutral" disabled={!perms.canTakeOpp || !perms.canSelect} onClick={onNone} /> : null}
           {perms.select ? <Button label={t('rx.cmp.selPlanL')} count={ids.size} zero icon="playlist_add_check" disabled={ids.size < 2 || overT || !perms.canTakeOpp || !perms.canSelect} onClick={onSelectPlan} /> : null}</div></>}>
