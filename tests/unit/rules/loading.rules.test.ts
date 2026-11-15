@@ -19,4 +19,13 @@ describe('Loading shows a skeleton (LD-01)', () => {
   it('[LD-01] main.tsx turns the icons ready only when the icon font is loaded and gives up after 20 seconds', () => {
     expect(main).toContain("f.status === 'loaded'"); expect(main).toContain("dataset.icons = 'ready'"); expect(main).toContain("= 'failed'"); expect(main).toContain('20000');
   });
+  it('[LD-02] index.html also holds the skeleton of the sign-in screen (two panels, no sidebar) and a script that picks it for the sign-in address or when nobody is signed in; the page margin is 0', () => {
+    const root = html.slice(html.indexOf('<div id="root">'), html.indexOf('<div id="overlay">'));
+    expect(root).toContain('boot-l'); expect(root).toContain('boot-la'); expect(root).toContain('boot-lf');
+    expect(html).toContain('.boot.login .boot-s,.boot.login .boot-m{display:none}'); expect(html).toContain('.boot.login .boot-l{display:contents}'); expect(html).toContain('body{margin:0}');
+    expect(html).toContain('sessionStorage.getItem("kora.react.sess")'); expect(html).toContain('/^#\\/login/.test(location.hash)'); expect(html).toContain('b.classList.add("login")');
+    expect(html.indexOf('classList.add("login")')).toBeLessThan(html.indexOf('type="module"'));   // before the application script, so before the first paint
+    // the phone shows only the form
+    expect(html).toContain('.boot-la{display:none}');
+  });
 });

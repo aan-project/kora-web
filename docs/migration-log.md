@@ -1313,3 +1313,4 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-15): default logos of Kora (full logo light and dark, symbol as favicon) replace the monogram on every screen that shows the sidebar logo, the sign-in panel or the page veil (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-15): the logo slots of the Branding page and the configuration card of the Admin Home name the default Kora logo Kora instead of Not set (BR-09) (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+- 2.115.0 (2026-11-15) Loading skeleton follows the page (LD-02): sign-in skeleton for the sign-in address; index.html only; no golden or snapshot changed.
