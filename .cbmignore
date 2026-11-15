@@ -1,0 +1,9 @@
+# Kept out of the codebase-memory index: large data and generated files that say nothing about the code structure
+baseline/
+tests/e2e/__screenshots__/
+tmp/
+dist/
+test-results/
+docs/presentasi/
+*.png
+*.zip
