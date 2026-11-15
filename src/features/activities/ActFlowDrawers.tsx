@@ -1,0 +1,90 @@
+// Reschedule and Activity Outcome drawers (prototype rscDrawer / outDrawer / rxExpBox). Markup equals the prototype (golden: baseline/golden/dialogs.json); state and effects come in as props.
+import { usePrefs } from '../../app/providers/PrefsProvider';
+import { Alert } from '../../design-system/components/Alert';
+import { Button, LinkButton } from '../../design-system/components/Button';
+import { DetailRow } from '../../design-system/components/Card';
+import { DateField, RichSelect } from '../../design-system/components/Pickers';
+import { joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
+import { OutBadge, StBadge } from '../../design-system/components/DomainBadges';
+import { Drawer } from '../../design-system/components/Drawer';
+import { Select } from '../../design-system/components/Controls';
+import { Textarea } from '../../design-system/components/Field';
+import { IconTile } from '../../design-system/components/Hints';
+import { Icon } from '../../design-system/components/Icon';
+import { AlertAction } from '../../design-system/components/States';
+import { CHI } from '../../domain/badgeMaps';
+import { OUT_FACE, OUT_PICK, analytics, outErr, rscErr, type OutForm, type RscForm } from '../../domain/activities';
+import { TODAY } from '../../domain/data/dates.ts';
+import { rpv } from '../../domain/data/format.ts';
+import type { Activity, Customer, Opportunity, Outcome } from '../../domain/data/types.ts';
+import { aTitle } from '../../domain/home/util.ts';
+import { CHINT } from '../../domain/home/schedule.ts';
+import { estShort, estText, rxTitle, type Product, type RxSel } from '../../domain/rx';
+import { fill } from '../../i18n/fill.ts';
+import { dfmt } from '../../lib/dateFormat';
+import { Fld } from '../shared/Fld';
+import { XrForm, type XrKit } from './XrFields';
+import { CustomerName } from '../shared/UserName';
+
+const nameOf = (cus: readonly Customer[], cid: string) => cus.find((c) => c.id === cid)?.name ?? '';
+
+export interface RescheduleDrawerProps { R: RscForm; acts: readonly Activity[]; opps: readonly Opportunity[]; customers: readonly Customer[]; canManage: boolean; onChange: (p: Partial<RscForm>) => void; onClose: () => void; onSave: () => void }
+export function RescheduleDrawer({ R, acts, opps, customers, canManage, onChange, onClose, onSave }: RescheduleDrawerProps) {
+  const { t, prefs } = usePrefs(), lang = prefs.lang, dt = splitDt(R.dt);   // the date and the time are two fields (DS 2.81)
+  const as = R.ids.map((id) => acts.find((a) => a.id === id)).filter((a): a is Activity => !!a), e = R.touched ? rscErr(R) : '';
+  return (
+    <Drawer title={t('rsc.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('rsc.save')} icon="event" disabled={!canManage} onClick={onSave} /></>}>
+      {as.length > 1 ? <Alert intent="info" text={t('rsc.hint')} /> : null}
+      {R.err ? <Alert intent="danger" text={fill(t('rsc.conflict'), { rm: R.err })} /> : null}
+      <div className="pv">{as.map((a) => {
+        const o = opps[a.oi]!;
+        return (
+          <div className="li" key={a.id}><IconTile icon={CHI[a.ch]!} intent={CHINT[a.ch] || 'info'} /><div className="m"><span className="t">{aTitle(a, lang)} <span className="mut">· {a.id}</span></span><span className="mut">{nameOf(customers, o.cid)} · {a.rm}</span></div><div className="x"><span className="mut">{dfmt(a.due, lang)} · {a.at || ''}</span></div></div>);
+      })}</div>
+      <div className="g2">
+        <DateField id="rsc-dt" req label={t('rsc.dt')} from={dt.d} min={TODAY} err={e ? t(e) : ''} onChange={(f) => onChange({ dt: joinDt(f, dt.tm) })} />
+        <Select id="rsc-tm" label={t('ff.time')} req opts={TIME_OPTS} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />
+      </div>
+    </Drawer>);
+}
+
+/** The recommendations behind an activity created from a selection (prototype rxExpBox). */
+function RxExpBox({ exp, opps, catalog }: { exp: RxSel['snap']; opps: readonly Opportunity[]; catalog: readonly Product[] }) {
+  const { t, prefs } = usePrefs(), lang = prefs.lang;
+  return (
+    <div className="pv box"><span className="fw6 mut">{t('rx.out.exp')}</span>
+      {exp.map((s, i) => (
+        <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{rxTitle(s, opps, catalog, lang)}{s.amt != null ? <> <span className="mut">· {rpv(s.amt, lang)}</span></> : null}<div className="mut">{s.est && s.est.ok ? estText(s.est, s, lang) : estShort(s, lang) || t('rx.e.' + ((s.est || ({} as { kind?: string })).kind || 'eng'))}</div></DetailRow>))}
+      <p className="mut">{t('rx.out.note')}</p></div>);
+}
+
+export interface OutcomeDrawerProps {
+  O: OutForm; A: Activity; o: Opportunity; customer: Customer; opps: readonly Opportunity[]; acts: readonly Activity[]; outs: readonly Outcome[]; catalog: readonly Product[];
+  onChange: (p: Partial<OutForm>) => void; onPick: (outcome: string) => void; onClose: () => void; onConfirm: () => void; onRetry: () => void;
+  /** the opportunity has an execution request that is still open: "Customer agreed" cannot be picked again (rule XR-12) */ xrOpen?: boolean;
+  /** what the purchase details of "Customer agreed" need (rules XR-03 to XR-05); without it that outcome shows no details */ xr?: XrKit;
+}
+export function OutcomeDrawer({ O, A, o, customer, opps, acts, outs, catalog, onChange, onPick, onClose, onConfirm, onRetry, xr, xrOpen }: OutcomeDrawerProps) {
+  const { t, prefs } = usePrefs(), lang = prefs.lang;
+  if (O.done) {
+    const an = analytics(acts, outs);
+    return (
+      <Drawer title={t('out.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} /><LinkButton label={t('out.viewOpp')} href={'#/opportunities/' + o.id} type="fill" /></>}>
+        {O.rid ? <div className={`state ${O.rsend === 'failed' ? 'err' : 'ok'} s-md`} role="status"><Icon name={O.rsend === 'failed' ? 'error_outline' : 'check_circle'} /><h3>{t(O.rsend === 'failed' ? 'xr.doneFailT' : 'xr.doneT')}</h3><p className="mut">{fill(t(O.rsend === 'failed' ? 'xr.doneFailD' : 'xr.doneD'), { id: O.rid, st: t('os.' + o.status) })}</p></div>
+          : <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t('out.doneT')}</h3><p className="mut">{fill(t('out.doneD'), { st: t('os.' + o.status) })}</p></div>}
+        <DetailRow label={t('out.cust')}><CustomerName name={customer.name} id={customer.id} /></DetailRow><DetailRow label={t('out.outcome')}><OutBadge k={A.outcome} size="md" /></DetailRow><DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
+        <p className="mut">{fill(t('out.an'), { done: an.done, conv: an.conv })}</p>
+      </Drawer>);
+  }
+  const E = outErr(O), sh = O.touched, msg = O.err ? 'ou.err.' + O.err : '';
+  return (
+    <Drawer title={t('out.title')} size="md" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={O.busy ? t('take.saving') : t(O.outcome === 'agreed' ? 'xr.save' : 'out.complete')} disabled={O.busy} onClick={onConfirm} /></>}>
+      {msg ? <Alert intent="danger" text={t(msg)} extra={O.err === 'save' ? <AlertAction k="state.retry" onClick={onRetry} /> : ''} /> : null}
+      {A.exp ? <RxExpBox exp={A.exp as RxSel['snap']} opps={opps} catalog={catalog} /> : null}
+      <div className="pv box"><DetailRow label={t('out.cust')}><span className="fw6"><CustomerName name={customer.name} id={customer.id} /></span></DetailRow><DetailRow label={t('out.action')}>{aTitle(A, lang)}</DetailRow><DetailRow label={t('out.chan')}>{t('ch.' + A.ch)}</DetailRow></div>
+      <Fld label={t('out.outcome')} err={sh ? E.outcome : undefined}><RichSelect id="ou-outcome" ph={t('out.sel')} opts={OUT_PICK.map((k) => ({ v: k, label: t('out.' + k), desc: t(k === 'agreed' && xrOpen ? 'xr.agreedBlocked' : 'out.d.' + k), disabled: k === 'agreed' && !!xrOpen && O.outcome !== 'agreed', ...OUT_FACE[k] }))} val={O.outcome} size="md" aria={t('out.outcome')} onChange={onPick} /></Fld>
+      {O.outcome === 'agreed' && xr ? <XrForm O={O} kit={xr} onChange={onChange} /> : null}
+      <Textarea id="ou-rem" opt label={t('out.remarks')} val={O.remarks} err={sh && E.remarks ? 'v.max' : ''} max={500} onChange={(v) => onChange({ remarks: v })} />
+      <DateField id="ou-fu" req={O.outcome === 'follow_up'} opt={O.outcome !== 'follow_up'} hint={t('hint.fu')} label={t('out.fu')} from={O.nextFu} min={TODAY} err={sh && E.nextFu ? t(E.nextFu) : ''} onChange={(f) => onChange({ nextFu: f })} />
+    </Drawer>);
+}

@@ -1,0 +1,26 @@
+{
+  "note": "Object names of the Rules log (rules RLG-06): the name of the area of a rule by the prefix of its id, in English and Indonesian. `ids` names one rule when its area is too wide (the generated GN and RG rules). A prefix of the register without a name here fails tests/unit/rules/ruleslog.rules.test.ts.",
+  "prefixes": {
+    "AL": ["Activity log of a rule", "Log aktivitas rule"], "AU": ["Audience preview", "Preview audiens"], "AV": ["User menu", "Menu user"], "AX": ["Accessibility", "Aksesibilitas"],
+    "BD": ["Badge", "Badge"], "BG": ["Badge type", "Jenis badge"], "BK": ["Back button", "Tombol kembali"], "BN": ["Button names", "Nama tombol"], "BR": ["Branding", "Branding"], "BT": ["Button", "Tombol"],
+    "CD": ["Card", "Card"], "CH": ["Chip", "Chip"], "CL": ["Color", "Warna"], "CODE": ["Code style", "Gaya kode"], "CP": ["Component revision", "Revisi komponen"], "CU": ["Customer 360", "Customer 360"],
+    "DC": ["Disclaimers", "Disclaimers"], "DI": ["Data sources", "Sumber data"], "DK": ["Add and edit pages", "Halaman tambah dan ubah"], "DL": ["Detail list", "Daftar detail"], "DQ": ["Data quality", "Kualitas data"],
+    "DR": ["Drawer and dialog", "Drawer dan dialog"], "DS": ["Design page", "Halaman Design"], "DT": ["Rule detail", "Detail rule"], "EN": ["Entities", "Entitas"], "ES": ["Empty and error state", "Status kosong dan error"],
+    "EX": ["Export", "Export"], "FM": ["Form", "Form"], "FP": ["Field popover", "Popover field"], "FT": ["Derived features", "Fitur turunan"], "FW": ["Font weight", "Bobot font"],
+    "GN": ["Auto-generated features", "Fitur otomatis"], "HC": ["Help Center", "Help Center"], "HM": ["Home", "Home"], "IC": ["Icon", "Ikon"], "ID": ["Sign-in and accounts", "Masuk dan akun"],
+    "IR": ["Problem reports", "Problem reports"], "KB": ["Kanban", "Kanban"], "LG": ["Sign-in page", "Halaman masuk"], "LY": ["Layout grid", "Grid tata letak"], "MB": ["Mobile", "Mobile"],
+    "MN": ["Action menu", "Menu aksi"], "MO": ["Motion", "Motion"], "NT": ["Notifications", "Notifikasi"], "NV": ["Navigation", "Navigasi"], "OG": ["Organisation", "Organisasi"],
+    "OP": ["Opportunity detail", "Detail opportunity"], "OR": ["Order of lists", "Urutan daftar"], "PC": ["Profile card", "Kartu profil"], "PD": ["Products and rates", "Produk dan rate"],
+    "PE": ["Rule scope", "Cakupan rule"], "PF": ["Profile drawer", "Drawer profil"], "PK": ["Rule pack", "Paket rule"], "PM": ["Rule performance", "Performa rule"], "PP": ["My Preferences", "My Preferences"],
+    "PR": ["Protection of work", "Perlindungan pekerjaan"], "RB": ["Recommendation ribbon", "Pita rekomendasi"], "RC": ["Recommendation candidates", "Kandidat rekomendasi"], "RG": ["Rules recording", "Pencatatan aturan"],
+    "RK": ["Risk scale", "Skala risk"], "RL": ["Roles and rule workflow", "Peran dan alur rule"], "RLG": ["Rules log", "Log aturan"], "RN": ["Daily run", "Run harian"], "RP": ["Reports", "Reports"],
+    "SB": ["Sidebar", "Sidebar"], "SG": ["Signal rules", "Signal rules"], "SK": ["Skill", "Skill"], "SL": ["Select", "Select"], "SN": ["Wizard", "Wizard"], "SQ": ["Sidebar search", "Pencarian sidebar"],
+    "TB": ["Table", "Tabel"], "TG": ["Segmented control", "Segmented control"], "TH": ["Theme tokens", "Token tema"], "TX": ["Texts", "Teks"], "UI": ["Entity evaluation", "Evaluasi entitas"],
+    "UN": ["User name", "Nama user"], "VR": ["Visual snapshots", "Snapshot visual"], "WG": ["Widget", "Widget"], "DG": ["Assembled components", "Komponen rakitan"], "HT": ["Highlight text", "Teks sorotan"], "LD": ["Loading", "Pemuatan"], "SD": ["Skill distribution", "Distribusi skill"], "VN": ["Version", "Versi"], "TS": ["Toast", "Toast"], "UP": ["File upload", "Unggah file"], "XR": ["Execution request", "Permintaan eksekusi"], "XS": ["External signals", "Sinyal eksternal"]
+  },
+  "ids": {
+    "GN-01": ["Activity history", "Riwayat aktivitas"], "GN-02": ["Notifications", "Notifikasi"], "GN-03": ["Badge tooltip", "Tooltip badge"], "GN-04": ["Profile card", "Kartu profil"], "GN-05": ["Motion", "Motion"], "GN-06": ["Clean-up", "Pembersihan"],
+    "RG-01": ["Rules recording", "Pencatatan aturan"], "RG-02": ["Rule conflicts", "Konflik aturan"], "RG-03": ["Skill sync", "Sinkron skill"], "RG-04": ["Agent decisions", "Keputusan agen"],
+    "SK-01": ["Skill audit", "Audit skill"], "SK-02": ["Skill audit", "Audit skill"], "SK-03": ["Skill compare", "Pembanding skill"], "SK-04": ["Skill audit", "Audit skill"], "SK-05": ["Skill starter", "Starter skill"], "SK-06": ["Skill starter", "Starter skill"], "SK-07": ["Skill starter", "Starter skill"]
+  }
+}

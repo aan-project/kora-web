@@ -1,0 +1,9801 @@
+{
+ "meta": {
+  "oracleSha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "pageErrors": [],
+  "apiFlags": [
+   "session",
+   "forbidden",
+   "timeout",
+   "unavailable",
+   "error",
+   "roledata",
+   "save",
+   "slow"
+  ]
+ },
+ "scen": [
+  [
+   "lg-invalid",
+   "login",
+   "invalid"
+  ],
+  [
+   "lg-expired",
+   "login",
+   "expired"
+  ],
+  [
+   "lg-api",
+   "login",
+   "error"
+  ],
+  [
+   "lg-locked",
+   "login",
+   "locked"
+  ],
+  [
+   "lg-timeout",
+   "login",
+   "timeout"
+  ],
+  [
+   "lg-pw",
+   "login",
+   "pw"
+  ],
+  [
+   "hm-kpi",
+   "home",
+   "kpi"
+  ],
+  [
+   "hm-opp",
+   "home",
+   "opp"
+  ],
+  [
+   "hm-chart",
+   "home",
+   "chart"
+  ],
+  [
+   "hm-noopp",
+   "home",
+   "noopp"
+  ],
+  [
+   "hm-noact",
+   "home",
+   "noact"
+  ],
+  [
+   "hm-partial",
+   "home",
+   "partial"
+  ],
+  [
+   "hm-rail",
+   "home",
+   "rail"
+  ],
+  [
+   "hm-stale",
+   "home",
+   "stale"
+  ],
+  [
+   "hm-cfgchk",
+   "home",
+   "cfgchk"
+  ],
+  [
+   "hm-noteam",
+   "home",
+   "noteam"
+  ],
+  [
+   "ds-tokens",
+   "design",
+   "tokens"
+  ],
+  [
+   "ds-copy",
+   "design",
+   "copyfail"
+  ],
+  [
+   "ds-search",
+   "design",
+   "dssearch"
+  ],
+  [
+   "r-ds-restrict",
+   "design",
+   "restricted"
+  ],
+  [
+   "hm-slow",
+   "home",
+   "slow"
+  ],
+  [
+   "l-empty",
+   "opportunity-list",
+   "empty"
+  ],
+  [
+   "l-noresult",
+   "opportunity-list",
+   "noresult"
+  ],
+  [
+   "l-conflict",
+   "opportunity-list",
+   "conflict"
+  ],
+  [
+   "l-timeout",
+   "opportunity-list",
+   "timeout"
+  ],
+  [
+   "l-forbidden",
+   "opportunity-list",
+   "forbidden"
+  ],
+  [
+   "l-dup",
+   "opportunity-list",
+   "dup"
+  ],
+  [
+   "l-page",
+   "opportunity-list",
+   "pagefail"
+  ],
+  [
+   "l-sort",
+   "opportunity-list",
+   "sortfail"
+  ],
+  [
+   "l-partial",
+   "opportunity-list",
+   "partial"
+  ],
+  [
+   "d-expired",
+   "opportunity-detail",
+   "expired"
+  ],
+  [
+   "d-missing",
+   "opportunity-detail",
+   "missing"
+  ],
+  [
+   "d-nosignal",
+   "opportunity-detail",
+   "nosignal"
+  ],
+  [
+   "d-stale",
+   "opportunity-detail",
+   "stale"
+  ],
+  [
+   "d-assigned",
+   "opportunity-detail",
+   "assigned"
+  ],
+  [
+   "d-forbidden",
+   "opportunity-detail",
+   "forbidden"
+  ],
+  [
+   "d-timeout",
+   "opportunity-detail",
+   "timeout"
+  ],
+  [
+   "t-missing",
+   "take-action",
+   "missing"
+  ],
+  [
+   "t-date",
+   "take-action",
+   "date"
+  ],
+  [
+   "t-conflict",
+   "take-action",
+   "conflict"
+  ],
+  [
+   "t-assign",
+   "take-action",
+   "assign"
+  ],
+  [
+   "t-duplicate",
+   "take-action",
+   "duplicate"
+  ],
+  [
+   "t-timeout",
+   "take-action",
+   "timeout"
+  ],
+  [
+   "t-save",
+   "take-action",
+   "save"
+  ],
+  [
+   "t-forbidden",
+   "take-action",
+   "forbidden"
+  ],
+  [
+   "a-empty",
+   "activities",
+   "empty"
+  ],
+  [
+   "a-stale",
+   "activities",
+   "stale"
+  ],
+  [
+   "a-pagefail",
+   "activities",
+   "pagefail"
+  ],
+  [
+   "a-error",
+   "activities",
+   "error"
+  ],
+  [
+   "a-conflict",
+   "activities",
+   "conflict"
+  ],
+  [
+   "o-missing",
+   "activity-outcome",
+   "missing"
+  ],
+  [
+   "o-conv",
+   "activity-outcome",
+   "conv"
+  ],
+  [
+   "o-fu",
+   "activity-outcome",
+   "fu"
+  ],
+  [
+   "o-amt",
+   "activity-outcome",
+   "amt"
+  ],
+  [
+   "o-dup",
+   "activity-outcome",
+   "duplicate"
+  ],
+  [
+   "o-save",
+   "activity-outcome",
+   "save"
+  ],
+  [
+   "cl-noresult",
+   "customer-list",
+   "noresult"
+  ],
+  [
+   "cl-error",
+   "customer-list",
+   "error"
+  ],
+  [
+   "cl-conflict",
+   "customer-list",
+   "conflict"
+  ],
+  [
+   "cl-dup",
+   "customer-list",
+   "dup"
+  ],
+  [
+   "cl-forbidden",
+   "customer-list",
+   "forbidden"
+  ],
+  [
+   "cv-partial",
+   "customer-360",
+   "partial"
+  ],
+  [
+   "cp-unavail",
+   "customer-360",
+   "pfdown"
+  ],
+  [
+   "ct-error",
+   "customer-360",
+   "txerr"
+  ],
+  [
+   "ce-error",
+   "customer-360",
+   "enerr"
+  ],
+  [
+   "c3-side",
+   "customer-360",
+   "side"
+  ],
+  [
+   "c3-noopp",
+   "customer-360",
+   "c3noopp"
+  ],
+  [
+   "c3-noact",
+   "customer-360",
+   "c3noact"
+  ],
+  [
+   "od-side",
+   "opportunity-detail",
+   "odside"
+  ],
+  [
+   "od-noact",
+   "opportunity-detail",
+   "odnoact"
+  ],
+  [
+   "cv-chart",
+   "customer-360",
+   "chart"
+  ],
+  [
+   "cp-stale",
+   "customer-360",
+   "stale"
+  ],
+  [
+   "an-nodata",
+   "analytics",
+   "empty"
+  ],
+  [
+   "an-partial",
+   "analytics",
+   "partial"
+  ],
+  [
+   "an-chart",
+   "analytics",
+   "chart"
+  ],
+  [
+   "an-invalid",
+   "analytics",
+   "invalid"
+  ],
+  [
+   "an-timeout",
+   "analytics",
+   "timeout"
+  ],
+  [
+   "an-forbidden",
+   "analytics",
+   "forbidden"
+  ],
+  [
+   "ad-config",
+   "administration",
+   "config"
+  ],
+  [
+   "ad-upload",
+   "administration",
+   "upload"
+  ],
+  [
+   "ad-ftype",
+   "administration",
+   "ftype"
+  ],
+  [
+   "ad-fsize",
+   "administration",
+   "fsize"
+  ],
+  [
+   "ad-color",
+   "administration",
+   "color"
+  ],
+  [
+   "ad-font",
+   "administration",
+   "font"
+  ],
+  [
+   "ad-save",
+   "administration",
+   "savefail"
+  ],
+  [
+   "r-h-cfg",
+   "home",
+   "rolecfg"
+  ],
+  [
+   "r-h-switch",
+   "home",
+   "roleswitch"
+  ],
+  [
+   "r-h-invalid",
+   "home",
+   "roleinvalid"
+  ],
+  [
+   "r-h-data",
+   "home",
+   "roledata"
+  ],
+  [
+   "r-ol-perm",
+   "opportunity-list",
+   "actdeny"
+  ],
+  [
+   "r-ol-owner",
+   "opportunity-list",
+   "noowner"
+  ],
+  [
+   "r-ol-restrict",
+   "opportunity-list",
+   "restricted"
+  ],
+  [
+   "r-od-perm",
+   "opportunity-detail",
+   "actdeny"
+  ],
+  [
+   "r-od-restrict",
+   "opportunity-detail",
+   "restricted"
+  ],
+  [
+   "r-a-team",
+   "activities",
+   "noteam"
+  ],
+  [
+   "r-a-perm",
+   "activities",
+   "actdeny"
+  ],
+  [
+   "r-a-restrict",
+   "activities",
+   "restricted"
+  ],
+  [
+   "r-cl-owner",
+   "customer-list",
+   "noowner"
+  ],
+  [
+   "r-cl-restrict",
+   "customer-list",
+   "restricted"
+  ],
+  [
+   "r-cv-restrict",
+   "customer-360",
+   "restricted"
+  ],
+  [
+   "r-an-data",
+   "analytics",
+   "roledata"
+  ],
+  [
+   "r-an-team",
+   "analytics",
+   "noteam"
+  ],
+  [
+   "r-an-restrict",
+   "analytics",
+   "restricted"
+  ],
+  [
+   "r-ad-perm",
+   "administration",
+   "actdeny"
+  ],
+  [
+   "a-a-err",
+   "audit",
+   "logerr"
+  ],
+  [
+   "a-m-err",
+   "mylog",
+   "logerr"
+  ],
+  [
+   "a-u-err",
+   "users",
+   "logerr"
+  ],
+  [
+   "a-h-err",
+   "home",
+   "logerr"
+  ],
+  [
+   "r-u-cfg",
+   "users",
+   "rolecfg"
+  ],
+  [
+   "r-u-team",
+   "users",
+   "noteam"
+  ],
+  [
+   "r-u-invalid",
+   "users",
+   "roleinvalid"
+  ],
+  [
+   "r-i-restrict",
+   "integration",
+   "restricted"
+  ],
+  [
+   "r-r-restrict",
+   "rules",
+   "restricted"
+  ],
+  [
+   "ab-nomatch",
+   "audience-builder",
+   "nomatch"
+  ],
+  [
+   "ab-invalid",
+   "audience-builder",
+   "invalid"
+  ],
+  [
+   "ab-conflict",
+   "audience-builder",
+   "conflict"
+  ],
+  [
+   "ab-unavail",
+   "audience-builder",
+   "custdown"
+  ],
+  [
+   "ab-partial",
+   "audience-builder",
+   "partial"
+  ],
+  [
+   "ab-count",
+   "audience-builder",
+   "nocount"
+  ],
+  [
+   "ab-preview",
+   "audience-builder",
+   "previewfail"
+  ],
+  [
+   "ab-save",
+   "audience-builder",
+   "savefail"
+  ],
+  [
+   "ab-dup",
+   "audience-builder",
+   "dupname"
+  ],
+  [
+   "ab-export",
+   "audience-builder",
+   "exportdeny"
+  ],
+  [
+   "eb-missing",
+   "engagement-brief",
+   "missing"
+  ],
+  [
+   "eb-noaud",
+   "engagement-brief",
+   "noaud"
+  ],
+  [
+   "eb-date",
+   "engagement-brief",
+   "date"
+  ],
+  [
+   "eb-save",
+   "engagement-brief",
+   "savefail"
+  ],
+  [
+   "eb-dup",
+   "engagement-brief",
+   "dupsubmit"
+  ],
+  [
+   "eb-trans",
+   "engagement-brief",
+   "trans"
+  ],
+  [
+   "eb-unavail",
+   "engagement-brief",
+   "briefdown"
+  ],
+  [
+   "er-submit",
+   "engagement-brief",
+   "reqfail"
+  ],
+  [
+   "er-reviewer",
+   "engagement-brief",
+   "noreviewer"
+  ],
+  [
+   "er-rejected",
+   "engagement-request",
+   "rejected"
+  ],
+  [
+   "er-noreason",
+   "engagement-request",
+   "noreason"
+  ],
+  [
+   "er-unauth",
+   "engagement-request",
+   "unauth"
+  ],
+  [
+   "er-dup",
+   "engagement-request",
+   "dupreview"
+  ],
+  [
+   "er-status",
+   "engagement-request",
+   "statusdown"
+  ],
+  [
+   "er-convert",
+   "engagement-request",
+   "convfail"
+  ],
+  [
+   "mw-briefs",
+   "marketing",
+   "briefdown"
+  ],
+  [
+   "mw-status",
+   "marketing",
+   "statusdown"
+  ],
+  [
+   "r-mw-restrict",
+   "marketing",
+   "restricted"
+  ],
+  [
+   "rc-insuff",
+   "opportunity-detail",
+   "insuff"
+  ],
+  [
+   "rc-riskexp",
+   "opportunity-detail",
+   "riskexp"
+  ],
+  [
+   "rc-noheld",
+   "opportunity-detail",
+   "noheld"
+  ],
+  [
+   "rc-unavail",
+   "opportunity-detail",
+   "unavail"
+  ],
+  [
+   "rc-over",
+   "opportunity-detail",
+   "overalloc"
+  ],
+  [
+   "rc-stale",
+   "opportunity-detail",
+   "stalebal"
+  ],
+  [
+   "rc-norate",
+   "opportunity-detail",
+   "norate"
+  ],
+  [
+   "rc-noscore",
+   "opportunity-detail",
+   "noscore"
+  ],
+  [
+   "rc-unauth",
+   "opportunity-detail",
+   "rxdeny"
+  ],
+  [
+   "rc-declined",
+   "opportunity-detail",
+   "declined"
+  ],
+  [
+   "rc-none",
+   "opportunity-detail",
+   "norec"
+  ],
+  [
+   "rc-gone",
+   "take-action",
+   "gone"
+  ],
+  [
+   "ex-empty",
+   "export",
+   "expempty"
+  ],
+  [
+   "ex-perm",
+   "export",
+   "expperm"
+  ],
+  [
+   "ex-fail",
+   "export",
+   "expfail"
+  ],
+  [
+   "ex-name",
+   "export",
+   "expname"
+  ],
+  [
+   "ex-format",
+   "export",
+   "expfmt"
+  ],
+  [
+   "ex-stale",
+   "export",
+   "expstale"
+  ],
+  [
+   "an-cmp",
+   "analytics",
+   "badcmp"
+  ],
+  [
+   "an-insuff",
+   "analytics",
+   "insuff"
+  ],
+  [
+   "an-stage",
+   "analytics",
+   "stage"
+  ],
+  [
+   "an-stale",
+   "analytics",
+   "stale"
+  ],
+  [
+   "rp-fail",
+   "reports",
+   "rpfail"
+  ],
+  [
+   "rp-scope",
+   "reports",
+   "rpscope"
+  ],
+  [
+   "rp-saved",
+   "reports",
+   "rpsaved"
+  ],
+  [
+   "rp-empty",
+   "reports",
+   "rpempty"
+  ],
+  [
+   "rp-partial",
+   "reports",
+   "rppartial"
+  ],
+  [
+   "rp-insuff",
+   "reports",
+   "insuff"
+  ],
+  [
+   "rp-cmp",
+   "reports",
+   "badcmp"
+  ],
+  [
+   "sr-restrict",
+   "rules",
+   "restricted"
+  ],
+  [
+   "sr-empty",
+   "rules",
+   "srempty"
+  ],
+  [
+   "sr-run",
+   "rules",
+   "srrun"
+  ],
+  [
+   "sr-src",
+   "rules",
+   "srsrc"
+  ],
+  [
+   "sr-store",
+   "rules",
+   "srstore"
+  ],
+  [
+   "sr-deny",
+   "rules",
+   "actdeny"
+  ],
+  [
+   "ed-deny",
+   "signal-rule",
+   "actdeny"
+  ],
+  [
+   "ed-stale",
+   "signal-rule",
+   "srstale"
+  ],
+  [
+   "ed-miss",
+   "signal-rule",
+   "srmiss"
+  ],
+  [
+   "ed-map",
+   "signal-rule",
+   "srmap"
+  ],
+  [
+   "ed-flood",
+   "signal-rule",
+   "srflood"
+  ],
+  [
+   "ed-none",
+   "signal-rule",
+   "srnores"
+  ],
+  [
+   "ed-thr",
+   "signal-rule",
+   "srbadthr"
+  ],
+  [
+   "ed-contra",
+   "signal-rule",
+   "srcontra"
+  ],
+  [
+   "ed-empgrp",
+   "signal-rule",
+   "srempgrp"
+  ],
+  [
+   "ed-ovl",
+   "signal-rule",
+   "srovl"
+  ],
+  [
+   "ed-resfail",
+   "signal-rule",
+   "srresfail"
+  ],
+  [
+   "ed-save",
+   "signal-rule",
+   "srsavefail"
+  ],
+  [
+   "ed-conflict",
+   "signal-rule",
+   "srconflict"
+  ],
+  [
+   "ed-dup",
+   "signal-rule",
+   "srdup"
+  ],
+  [
+   "ed-resub",
+   "signal-rule",
+   "srresub"
+  ],
+  [
+   "ed-src",
+   "signal-rule",
+   "srsrc"
+  ],
+  [
+   "rd-gone",
+   "signal-rule-detail",
+   "srgone"
+  ],
+  [
+   "rd-resfail",
+   "signal-rule-detail",
+   "srresfail"
+  ],
+  [
+   "rd-deny",
+   "signal-rule-detail",
+   "actdeny"
+  ],
+  [
+   "rd-rb",
+   "signal-rule-detail",
+   "srrbfail"
+  ],
+  [
+   "rd-run",
+   "signal-rule-detail",
+   "srrun"
+  ]
+ ],
+ "scm": {
+  "lg-invalid": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.login",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "lg-expired": {
+   "g": "perm",
+   "sv": "med",
+   "cmp": "c.session",
+   "rec": "login",
+   "trg": "now"
+  },
+  "lg-api": {
+   "g": "net",
+   "sv": "crit",
+   "cmp": "c.auth",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "lg-locked": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.login",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "lg-timeout": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.auth",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "lg-pw": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.pw",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "hm-kpi": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.kpi",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "hm-opp": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.prio",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "hm-chart": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.chart",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "hm-noopp": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.prio",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "hm-noact": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.sched",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "hm-partial": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.kpi",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "hm-rail": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.sched",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "hm-stale": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.hero",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "hm-cfgchk": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.hcfg",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "hm-noteam": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.hteam",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "ds-tokens": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.dstok",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "ds-copy": {
+   "g": "ui",
+   "sv": "low",
+   "cmp": "c.dscopy",
+   "rec": "restore",
+   "trg": "action"
+  },
+  "ds-search": {
+   "g": "ui",
+   "sv": "low",
+   "cmp": "c.dssearch",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "r-ds-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "hm-slow": {
+   "g": "ui",
+   "sv": "low",
+   "cmp": "c.hero",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "l-empty": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.otable",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "l-noresult": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.search",
+   "rec": "reset",
+   "trg": "now"
+  },
+  "l-conflict": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.filter",
+   "rec": "reset",
+   "trg": "now"
+  },
+  "l-timeout": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.otable",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "l-forbidden": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.otable",
+   "rec": "contact",
+   "trg": "load"
+  },
+  "l-dup": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.otable",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "l-page": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.page",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "l-sort": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.sort",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "l-partial": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.otable",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "d-expired": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.nba",
+   "rec": "back",
+   "trg": "now"
+  },
+  "d-missing": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.cust",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "d-nosignal": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.evid",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "d-stale": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.evid",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "d-assigned": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.nba",
+   "rec": "back",
+   "trg": "now"
+  },
+  "d-forbidden": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nba",
+   "rec": "contact",
+   "trg": "load"
+  },
+  "d-timeout": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.nba",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "t-missing": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.take",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "t-date": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.take",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "t-conflict": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.sch",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "t-assign": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.take",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "t-duplicate": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.take",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "t-timeout": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.take",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "t-save": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.take",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "t-forbidden": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.take",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "a-empty": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.atable",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "a-stale": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.atable",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "a-pagefail": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.page",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "a-error": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.atable",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "a-conflict": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.atable",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "o-missing": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.out",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "o-conv": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.out",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "o-fu": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.out",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "o-amt": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.out",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "o-dup": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.out",
+   "rec": "back",
+   "trg": "submit"
+  },
+  "o-save": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.out",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "cl-noresult": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.search",
+   "rec": "reset",
+   "trg": "now"
+  },
+  "cl-error": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.ctable",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "cl-conflict": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.filter",
+   "rec": "reset",
+   "trg": "now"
+  },
+  "cl-dup": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.ctable",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "cl-forbidden": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.ctable",
+   "rec": "contact",
+   "trg": "load"
+  },
+  "cv-partial": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.prof",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "cp-unavail": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.pf",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "ct-error": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.tx",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "ce-error": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.eng",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "c3-side": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.c3side",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "c3-noopp": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.c3act",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "c3-noact": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.c3side",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "od-side": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.odside",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "od-noact": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.odside",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "cv-chart": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.chart",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "cp-stale": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.pf",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "an-nodata": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.an",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "an-partial": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.an",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "an-chart": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.chart",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "an-invalid": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.afilter",
+   "rec": "reset",
+   "trg": "now"
+  },
+  "an-timeout": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.an",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "an-forbidden": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.an",
+   "rec": "contact",
+   "trg": "load"
+  },
+  "ad-config": {
+   "g": "val",
+   "sv": "high",
+   "cmp": "c.brand",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ad-upload": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.logo",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "ad-ftype": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.logo",
+   "rec": "fix",
+   "trg": "action"
+  },
+  "ad-fsize": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.logo",
+   "rec": "fix",
+   "trg": "action"
+  },
+  "ad-color": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.brand",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ad-font": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.font",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ad-save": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.brand",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "r-h-cfg": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.role",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "r-h-switch": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.role",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "r-h-invalid": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.role",
+   "rec": "restore",
+   "trg": "now"
+  },
+  "r-h-data": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.hero",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "r-ol-perm": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.otable",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "r-ol-owner": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.own",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "r-ol-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-od-perm": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nba",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "r-od-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-a-team": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.team",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "r-a-perm": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.atable",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "r-a-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-cl-owner": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.own",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "r-cl-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-cv-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-an-data": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.an",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "r-an-team": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.team",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "r-an-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-ad-perm": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.brand",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "a-a-err": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.audit",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "a-m-err": {
+   "g": "net",
+   "sv": "medium",
+   "cmp": "c.mylog",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "a-u-err": {
+   "g": "net",
+   "sv": "medium",
+   "cmp": "c.users",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "a-h-err": {
+   "g": "net",
+   "sv": "medium",
+   "cmp": "c.home",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "r-u-cfg": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.users",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "r-u-team": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.team",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "r-u-invalid": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.role",
+   "rec": "restore",
+   "trg": "now"
+  },
+  "r-i-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "r-r-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "ab-nomatch": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.aud",
+   "rec": "reset",
+   "trg": "now"
+  },
+  "ab-invalid": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.aud",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ab-conflict": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.aud",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ab-unavail": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.aud",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "ab-partial": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.aud",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "ab-count": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.aud",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "ab-preview": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.aud",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "ab-save": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.aud",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "ab-dup": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.aud",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ab-export": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.aud",
+   "rec": "contact",
+   "trg": "action"
+  },
+  "eb-missing": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.brf",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "eb-noaud": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.brf",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "eb-date": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.brf",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "eb-save": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.brf",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "eb-dup": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.brf",
+   "rec": "back",
+   "trg": "submit"
+  },
+  "eb-trans": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.brf",
+   "rec": "back",
+   "trg": "submit"
+  },
+  "eb-unavail": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.brf",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "er-submit": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.req",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "er-reviewer": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.req",
+   "rec": "contact",
+   "trg": "submit"
+  },
+  "er-rejected": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.req",
+   "rec": "restore",
+   "trg": "now"
+  },
+  "er-noreason": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.req",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "er-unauth": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.req",
+   "rec": "contact",
+   "trg": "now"
+  },
+  "er-dup": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.req",
+   "rec": "back",
+   "trg": "submit"
+  },
+  "er-status": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.req",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "er-convert": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.req",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "mw-briefs": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.mw",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "mw-status": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.mw",
+   "rec": "retry",
+   "trg": "now"
+  },
+  "r-mw-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "rc-insuff": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.rx",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "rc-riskexp": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.rx",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "rc-noheld": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.rx",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "rc-unavail": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.rx",
+   "rec": "restore",
+   "trg": "load"
+  },
+  "rc-over": {
+   "g": "val",
+   "sv": "high",
+   "cmp": "c.rx",
+   "rec": "fix",
+   "trg": "load"
+  },
+  "rc-stale": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.rx",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "rc-norate": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.rx",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "rc-noscore": {
+   "g": "net",
+   "sv": "med",
+   "cmp": "c.rx",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "rc-unauth": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.rx",
+   "rec": "contact",
+   "trg": "action"
+  },
+  "rc-declined": {
+   "g": "biz",
+   "sv": "low",
+   "cmp": "c.rx",
+   "rec": "restore",
+   "trg": "now"
+  },
+  "rc-none": {
+   "g": "biz",
+   "sv": "med",
+   "cmp": "c.rx",
+   "rec": "back",
+   "trg": "load"
+  },
+  "rc-gone": {
+   "g": "biz",
+   "sv": "high",
+   "cmp": "c.nba",
+   "rec": "back",
+   "trg": "submit"
+  },
+  "ex-empty": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.exp",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "ex-perm": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.exp",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ex-fail": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.exp",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "ex-name": {
+   "g": "val",
+   "sv": "low",
+   "cmp": "c.exp",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ex-format": {
+   "g": "ui",
+   "sv": "med",
+   "cmp": "c.exp",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ex-stale": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.exp",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "an-cmp": {
+   "g": "val",
+   "sv": "high",
+   "cmp": "c.perf",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "an-insuff": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.perf",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "an-stage": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.perf",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "an-stale": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.perf",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "rp-fail": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.rep",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "rp-scope": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.rep",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "rp-saved": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.rep",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "rp-empty": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.rep",
+   "rec": "reset",
+   "trg": "submit"
+  },
+  "rp-partial": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.rep",
+   "rec": "refresh",
+   "trg": "submit"
+  },
+  "rp-insuff": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.rep",
+   "rec": "refresh",
+   "trg": "submit"
+  },
+  "rp-cmp": {
+   "g": "val",
+   "sv": "high",
+   "cmp": "c.rep",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "sr-restrict": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.nav",
+   "rec": "back",
+   "trg": "now"
+  },
+  "sr-empty": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "sr-run": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "sr-src": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "sr-store": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "load"
+  },
+  "sr-deny": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "back",
+   "trg": "action"
+  },
+  "ed-deny": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "back",
+   "trg": "action"
+  },
+  "ed-stale": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "ed-miss": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ed-map": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ed-flood": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ed-none": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ed-thr": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ed-contra": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ed-empgrp": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ed-ovl": {
+   "g": "data",
+   "sv": "low",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "now"
+  },
+  "ed-resfail": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "ed-save": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "retry",
+   "trg": "submit"
+  },
+  "ed-conflict": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "submit"
+  },
+  "ed-dup": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ed-resub": {
+   "g": "val",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "fix",
+   "trg": "submit"
+  },
+  "ed-src": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "now"
+  },
+  "rd-gone": {
+   "g": "data",
+   "sv": "med",
+   "cmp": "c.sr",
+   "rec": "back",
+   "trg": "now"
+  },
+  "rd-resfail": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "retry",
+   "trg": "load"
+  },
+  "rd-deny": {
+   "g": "perm",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "back",
+   "trg": "action"
+  },
+  "rd-rb": {
+   "g": "net",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "retry",
+   "trg": "action"
+  },
+  "rd-run": {
+   "g": "data",
+   "sv": "high",
+   "cmp": "c.sr",
+   "rec": "refresh",
+   "trg": "load"
+  }
+ },
+ "sct": {
+  "en": {
+   "lg-invalid": [
+    "Invalid credentials",
+    "The username or password matches no account.",
+    "Error alert \"Invalid username or password\"; the fields keep their values."
+   ],
+   "lg-expired": [
+    "Session expired",
+    "The previous session ended after inactivity.",
+    "Info alert explains the session ended; the user signs in again."
+   ],
+   "lg-api": [
+    "Authentication API failure",
+    "The sign-in service returns HTTP 503.",
+    "Error alert with Retry; the credentials are kept."
+   ],
+   "lg-locked": [
+    "Account locked",
+    "The account is locked after repeated failed attempts.",
+    "Warning alert with the lock duration; Sign in is disabled."
+   ],
+   "lg-timeout": [
+    "Network timeout",
+    "The sign-in request does not respond in time.",
+    "Busy state for about 3.5 s, then a timeout alert with Retry."
+   ],
+   "lg-pw": [
+    "Password validation error",
+    "The password breaks the policy (12+ characters and a symbol).",
+    "Inline error under the password field."
+   ],
+   "hm-kpi": [
+    "KPI API failure",
+    "The KPI service returns an error.",
+    "KPI cards are replaced by an error panel with Retry."
+   ],
+   "hm-opp": [
+    "Opportunity API failure",
+    "The opportunity service returns an error.",
+    "Priority list, hero counts and Next Best Action show an error; the rest keeps working."
+   ],
+   "hm-chart": [
+    "Chart API failure",
+    "The chart data request fails.",
+    "Chart cards show an error state with Retry."
+   ],
+   "hm-noopp": [
+    "No opportunities",
+    "No active opportunity is assigned to the user.",
+    "Empty states; KPIs and hero counts show zero."
+   ],
+   "hm-noact": [
+    "No activities",
+    "The user has no scheduled activities.",
+    "Schedule and reminders show empty states."
+   ],
+   "hm-partial": [
+    "Partial data",
+    "Some sources respond and others do not.",
+    "Warning alert; affected KPIs show \"—\" and signals are incomplete."
+   ],
+   "hm-rail": [
+    "Side panel service failure",
+    "The calendar, schedule and reminder services return an error.",
+    "The right-hand panel shows an error with Retry; the rest of Home keeps working. Applies to every role."
+   ],
+   "hm-stale": [
+    "Stale dashboard data",
+    "The data warehouse last refreshed two days ago.",
+    "A warning banner names the data date with Refresh; numbers stay visible. Applies to every role."
+   ],
+   "hm-cfgchk": [
+    "Configuration health check failure",
+    "The Admin setup checklist cannot be evaluated.",
+    "Admin Home: the Setup progress card and the side-panel checklist show an error with Retry; other cards keep working."
+   ],
+   "hm-noteam": [
+    "Incomplete team mapping",
+    "Two RMs are missing from the team mapping.",
+    "Branch Manager Home: a warning in Team workload; KPIs, lists and the team calendar cover only the mapped RMs."
+   ],
+   "ds-tokens": [
+    "Token service failure",
+    "The design token service does not respond.",
+    "The Color section shows an error with Retry; the other sections and live components still render with the cached theme."
+   ],
+   "ds-copy": [
+    "Copy to clipboard blocked",
+    "The browser blocks clipboard access.",
+    "Clicking a colour swatch shows a red toast with the hex code to copy manually; nothing claims it was copied."
+   ],
+   "ds-search": [
+    "Search unavailable",
+    "The documentation search index cannot be built.",
+    "The search field is disabled with a note; the contents list and all sections remain usable."
+   ],
+   "r-ds-restrict": [
+    "Restricted page access",
+    "The role may not open the design system documentation.",
+    "Access restricted state with a link back to Home; the content is not rendered."
+   ],
+   "hm-slow": [
+    "Slow loading",
+    "The dashboard APIs take several seconds.",
+    "Loading skeleton for about 3.5 s, then the page appears."
+   ],
+   "l-empty": [
+    "Empty result",
+    "The API returns no opportunities.",
+    "Empty state explains that nothing was detected yet."
+   ],
+   "l-noresult": [
+    "No search result",
+    "The current search matches no opportunity.",
+    "No-result state with a Clear filters button."
+   ],
+   "l-conflict": [
+    "Filter conflict",
+    "The Active card and Status = Completed are applied together.",
+    "Conflict state names the clash; Reset filters recovers."
+   ],
+   "l-timeout": [
+    "API timeout",
+    "The opportunity API does not respond in time.",
+    "Loading, then a timeout error with Retry after about 3.5 s."
+   ],
+   "l-forbidden": [
+    "Permission denied",
+    "The user may not view opportunities.",
+    "Forbidden state; the table and actions are hidden."
+   ],
+   "l-dup": [
+    "Duplicate record",
+    "The API returns some opportunities twice.",
+    "Duplicate rows are highlighted with a warning; Remove duplicates recovers."
+   ],
+   "l-page": [
+    "Pagination failure",
+    "Loading another page fails.",
+    "The page does not change; an alert offers Retry."
+   ],
+   "l-sort": [
+    "Sorting failure",
+    "Sorting a column fails.",
+    "The previous order stays; an alert offers Retry."
+   ],
+   "l-partial": [
+    "Partial response",
+    "Some rows miss reason and assignee.",
+    "Warning alert; missing fields show \"—\"."
+   ],
+   "d-expired": [
+    "Opportunity expired",
+    "The opportunity expired while it was open.",
+    "Status Expired; Take Action is disabled with a message."
+   ],
+   "d-missing": [
+    "Customer unavailable",
+    "The customer service does not return the customer.",
+    "The customer card shows an error state with Retry; other cards keep working."
+   ],
+   "d-nosignal": [
+    "Signal unavailable",
+    "The signal and evidence service fails.",
+    "The evidence block shows an error state."
+   ],
+   "d-stale": [
+    "Stale evidence",
+    "The evidence was last refreshed three days ago.",
+    "Warning alert with a Refresh button."
+   ],
+   "d-assigned": [
+    "Action unavailable",
+    "Another RM took this opportunity.",
+    "Info alert with the owner; Take Action is disabled."
+   ],
+   "d-forbidden": [
+    "Permission restriction",
+    "The role may not open this opportunity.",
+    "Forbidden state replaces the detail."
+   ],
+   "d-timeout": [
+    "API timeout",
+    "The detail API does not respond in time.",
+    "An error state replaces the detail content."
+   ],
+   "t-missing": [
+    "Required field",
+    "The Action field is empty.",
+    "Inline error on Action; nothing is saved."
+   ],
+   "t-date": [
+    "Invalid date",
+    "The scheduled date is in the past.",
+    "Inline error on Scheduled date/time."
+   ],
+   "t-conflict": [
+    "Scheduling conflict",
+    "The assignee already has an activity in that slot.",
+    "Error alert after Confirm; the input is kept."
+   ],
+   "t-assign": [
+    "Assignment failure",
+    "The selected RM cannot be assigned.",
+    "Error alert after Confirm; the input is kept."
+   ],
+   "t-duplicate": [
+    "Duplicate action",
+    "An open action on this channel already exists.",
+    "Error alert; no activity is created."
+   ],
+   "t-timeout": [
+    "Network failure",
+    "The connection drops while saving.",
+    "Saving state, then an alert; the input is kept and Retry is available."
+   ],
+   "t-save": [
+    "Save failure",
+    "The server rejects the save.",
+    "Error alert after Confirm; the input is kept."
+   ],
+   "t-forbidden": [
+    "Permission denied",
+    "The user may not create actions.",
+    "Alert shown; Confirm Action is disabled."
+   ],
+   "a-empty": [
+    "No activity",
+    "The API returns an empty list.",
+    "Empty state: activities appear after an action is confirmed."
+   ],
+   "a-stale": [
+    "Stale activity",
+    "Activity data was refreshed hours ago.",
+    "Warning alert with a Refresh button."
+   ],
+   "a-pagefail": [
+    "Pagination error",
+    "Loading another page fails.",
+    "The page does not change; an alert offers Retry."
+   ],
+   "a-error": [
+    "API failure",
+    "The activity service returns an error.",
+    "Error state with Retry."
+   ],
+   "a-conflict": [
+    "Assignment conflict",
+    "Two RMs are assigned to the same activity.",
+    "Warning alert and Conflict badges; Resolve clears them."
+   ],
+   "o-missing": [
+    "Missing outcome",
+    "No outcome is selected.",
+    "Inline error on Outcome."
+   ],
+   "o-conv": [
+    "Invalid conversion",
+    "Converted with a zero amount and no product.",
+    "Inline errors on product and amount."
+   ],
+   "o-fu": [
+    "Missing follow-up",
+    "Follow-up Required without a date.",
+    "Inline error on Next follow-up."
+   ],
+   "o-amt": [
+    "Invalid amount",
+    "The converted amount is negative.",
+    "Inline error on the amount field."
+   ],
+   "o-dup": [
+    "Duplicate submission",
+    "The activity was already completed.",
+    "Error alert; nothing is saved twice."
+   ],
+   "o-save": [
+    "Save failure",
+    "The server rejects the outcome.",
+    "Error alert; the input is kept."
+   ],
+   "cl-noresult": [
+    "No result",
+    "The current search matches no customer.",
+    "No-result state with Clear filters."
+   ],
+   "cl-error": [
+    "API failure",
+    "The customer service returns an error.",
+    "Error state with Retry."
+   ],
+   "cl-conflict": [
+    "Filter conflict",
+    "Re-engagement customers are active, yet Status = Inactive is applied.",
+    "Conflict state; Reset filters recovers."
+   ],
+   "cl-dup": [
+    "Duplicate customer",
+    "The API returns some customers twice.",
+    "Duplicate rows are highlighted; Remove duplicates recovers."
+   ],
+   "cl-forbidden": [
+    "Permission denied",
+    "The user may not view customers.",
+    "Forbidden state; the table is hidden."
+   ],
+   "cv-partial": [
+    "Profile incomplete",
+    "Some profile fields are not returned.",
+    "Warning alert; the fields show \"—\"."
+   ],
+   "cp-unavail": [
+    "Portfolio unavailable",
+    "The portfolio service is down.",
+    "Portfolio and Products tabs show an error state with Retry."
+   ],
+   "ct-error": [
+    "Transaction unavailable",
+    "The transaction API returns an error.",
+    "The Transactions tab shows an error state with Retry."
+   ],
+   "ce-error": [
+    "Engagement unavailable",
+    "The engagement service returns an error.",
+    "The Engagement tab shows an error state with Retry."
+   ],
+   "c3-side": [
+    "Side panel service failure",
+    "The portfolio, opportunity and activity summary service returns an error.",
+    "The right panel shows an error with Retry; the customer panel and tabs keep working."
+   ],
+   "c3-noopp": [
+    "No active opportunity",
+    "The customer has no open opportunity.",
+    "Quick actions are disabled with a tooltip that explains why; the main button falls back (Add to audience for Marketing); Overview and the side panel show empty states."
+   ],
+   "c3-noact": [
+    "No upcoming activity",
+    "No open activity exists for this customer.",
+    "The Upcoming activities section in the side panel shows an empty state."
+   ],
+   "od-side": [
+    "Next-activity service failure",
+    "The service behind the next activity of this opportunity returns an error.",
+    "The next-activity strip shows an error with Retry; the opportunity summary, Take Action, customer panel, recommendations and tabs keep working."
+   ],
+   "od-noact": [
+    "No activity for this opportunity",
+    "No open activity has been scheduled for this opportunity yet.",
+    "The next-activity strip shows an empty state; Take Action stays available."
+   ],
+   "cv-chart": [
+    "Chart unavailable",
+    "The chart data fails to load.",
+    "Chart cards on Overview and Portfolio show an error state."
+   ],
+   "cp-stale": [
+    "Stale data",
+    "Customer data was last refreshed two days ago.",
+    "Warning alert with a Refresh button on every tab."
+   ],
+   "an-nodata": [
+    "No data",
+    "The analytics API returns empty datasets.",
+    "Page-level empty state: no analytics data yet."
+   ],
+   "an-partial": [
+    "Partial data",
+    "Action and outcome sources do not respond.",
+    "Warning alert; those charts show reduced data and a partial notice."
+   ],
+   "an-chart": [
+    "Chart error",
+    "Every chart fails to render.",
+    "Each chart card shows an error state with Retry."
+   ],
+   "an-invalid": [
+    "Invalid date range",
+    "The date range ends before it starts.",
+    "Invalid-filter state with a Reset filters button."
+   ],
+   "an-timeout": [
+    "API timeout",
+    "The analytics API does not respond in time.",
+    "Loading, then a timeout error with Retry after about 3.5 s."
+   ],
+   "an-forbidden": [
+    "Permission denied",
+    "The role may not view analytics.",
+    "Forbidden state replaces the page."
+   ],
+   "ad-config": [
+    "Invalid configuration",
+    "The theme combination cannot be applied (CONFIG_INVALID).",
+    "Error alert on Save; nothing is applied."
+   ],
+   "ad-upload": [
+    "Logo upload failure",
+    "The upload request fails.",
+    "Inline error under the logo field; Retry is available."
+   ],
+   "ad-ftype": [
+    "Unsupported file",
+    "The file is not PNG, SVG or WebP.",
+    "Inline error; the file is rejected."
+   ],
+   "ad-fsize": [
+    "File too large",
+    "The file exceeds 1 MB.",
+    "Inline error; the file is rejected."
+   ],
+   "ad-color": [
+    "Invalid color",
+    "The primary color is not a valid hex value.",
+    "Inline error on Primary color; Save is blocked."
+   ],
+   "ad-font": [
+    "Font unavailable",
+    "The selected font cannot be loaded.",
+    "Warning; the app falls back to Figtree."
+   ],
+   "ad-save": [
+    "Save failure",
+    "The server rejects the configuration.",
+    "Error alert; the changes are kept and Retry is available."
+   ],
+   "r-h-cfg": [
+    "Role configuration unavailable",
+    "The demo role configuration cannot be loaded.",
+    "The role switcher shows a warning icon; its menu shows an error with Retry and every role is disabled. The current role is kept."
+   ],
+   "r-h-switch": [
+    "Role switching failure",
+    "Changing the demo role fails.",
+    "After choosing another role, the menu stays open with an error; the previous role, navigation and page stay unchanged."
+   ],
+   "r-h-invalid": [
+    "Invalid role selected",
+    "The stored role value (\"superuser\") is not a known role.",
+    "The app resets safely to Relationship Manager and shows a warning banner; theme, language and font size are unchanged."
+   ],
+   "r-h-data": [
+    "Role-specific data unavailable",
+    "The data behind this role’s Home cannot be loaded.",
+    "Everything below the greeting is replaced by an error state with Retry."
+   ],
+   "r-ol-perm": [
+    "Permission denied for an action",
+    "The role keeps view access but loses action rights.",
+    "A warning banner appears; Take Action, Assign and Dismiss are disabled."
+   ],
+   "r-ol-owner": [
+    "Missing ownership information",
+    "Some opportunities come back without an assigned RM.",
+    "Warning alert with the count; affected rows show \"Owner missing\" and Take Action is disabled for them."
+   ],
+   "r-ol-restrict": [
+    "Restricted page access",
+    "The role may no longer open this page, for example through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "r-od-perm": [
+    "Permission denied for an action",
+    "The role keeps view access but loses action rights.",
+    "A warning banner appears and Take Action is disabled with a permission message."
+   ],
+   "r-od-restrict": [
+    "Restricted page access",
+    "The role may not open this opportunity through a direct link.",
+    "An access-restricted state replaces the detail with a link back to Home."
+   ],
+   "r-a-team": [
+    "Incomplete team assignment",
+    "Two RMs have no team assignment in the role configuration.",
+    "In the Branch Manager view, a warning names the RMs and their activities are excluded from the team list."
+   ],
+   "r-a-perm": [
+    "Permission denied for an action",
+    "The role keeps view access but loses action rights.",
+    "A warning banner appears; Complete, Reschedule and Cancel are disabled."
+   ],
+   "r-a-restrict": [
+    "Restricted page access",
+    "The role may not open Activities through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "r-cl-owner": [
+    "Missing ownership information",
+    "Some customers come back without an assigned RM.",
+    "Warning alert with the count; affected rows show \"Owner missing\" in the RM column."
+   ],
+   "r-cl-restrict": [
+    "Restricted page access",
+    "The role may not open Customers through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "r-cv-restrict": [
+    "Restricted page access",
+    "The role may not open this customer through a direct link.",
+    "An access-restricted state replaces Customer 360 with a link back to Home."
+   ],
+   "r-an-data": [
+    "Role-specific data unavailable",
+    "Analytics for the active role cannot be loaded.",
+    "An error state with Retry replaces the page."
+   ],
+   "r-an-team": [
+    "Incomplete team assignment",
+    "Two RMs have no team assignment in the role configuration.",
+    "In the Branch Manager view, a warning appears and the two RMs are excluded from charts and the RM table."
+   ],
+   "r-an-restrict": [
+    "Restricted page access",
+    "The role may not open Analytics through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "r-ad-perm": [
+    "Permission denied for an action",
+    "The role keeps view access but may not change branding.",
+    "A warning banner appears; Save branding and Reset are disabled."
+   ],
+   "a-a-err": [
+    "Activity log unavailable",
+    "The log service cannot be reached.",
+    "The log table shows an error state with Retry; nothing is shown as empty or zero."
+   ],
+   "a-m-err": [
+    "Activity history unavailable",
+    "The log service cannot be reached.",
+    "Activity history shows an error state with Retry."
+   ],
+   "a-u-err": [
+    "User log unavailable",
+    "The log service cannot be reached from the user detail.",
+    "The Activity log tab in the user drawer shows an error state with Retry; the Profile tab still works."
+   ],
+   "a-h-err": [
+    "Latest activity unavailable",
+    "The log service cannot be reached from Home.",
+    "The Latest activity card shows an error state with Retry; the rest of Home works."
+   ],
+   "r-u-cfg": [
+    "Role configuration unavailable",
+    "The demo role configuration cannot be loaded.",
+    "The Roles table and the permission matrix show an error state with Retry; the role switcher is disabled as well."
+   ],
+   "r-u-team": [
+    "Incomplete team assignment",
+    "Two RMs have no team assignment.",
+    "Warning alert; the Team column shows \"No team\" for those RMs."
+   ],
+   "r-u-invalid": [
+    "Invalid role selected",
+    "The stored role value (\"superuser\") is not a known role.",
+    "The app resets to Relationship Manager, shows a warning banner and returns to Home, because Users & Roles is not available to that role."
+   ],
+   "r-i-restrict": [
+    "Restricted page access",
+    "The role may not open Data & Integration through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "r-r-restrict": [
+    "Restricted page access",
+    "The role may not open Rules through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "ab-nomatch": [
+    "No matching customers",
+    "The selected criteria match no customer.",
+    "The preview shows an empty state with a Clear criteria button; Save segment warns that the audience is empty."
+   ],
+   "ab-invalid": [
+    "Invalid criteria",
+    "The AUM range is set from Rp10B to Rp2B.",
+    "Inline error on the AUM fields; the preview is blocked until the range is fixed."
+   ],
+   "ab-conflict": [
+    "Conflicting criteria",
+    "An opportunity type is selected together with \"No active opportunity\".",
+    "A conflict message explains the clash; the preview and Save are blocked."
+   ],
+   "ab-unavail": [
+    "Customer data unavailable",
+    "The customer service does not respond.",
+    "The preview is replaced by an error state with Retry; the criteria are kept."
+   ],
+   "ab-partial": [
+    "Partial customer data",
+    "Some customer fields are missing in the preview.",
+    "Warning alert; missing fields show \"—\"."
+   ],
+   "ab-count": [
+    "Audience count unavailable",
+    "The count service fails while the list still loads.",
+    "The count shows \"—\" with a warning that the list may be incomplete."
+   ],
+   "ab-preview": [
+    "Audience preview loading failure",
+    "The preview request fails.",
+    "Preview error state with Retry; the criteria are kept."
+   ],
+   "ab-save": [
+    "Save segment failure",
+    "The server rejects the new segment.",
+    "Error alert with Retry; name and description are kept."
+   ],
+   "ab-dup": [
+    "Duplicate segment name",
+    "The segment name matches an existing segment.",
+    "Inline error names the existing segment and offers to open it."
+   ],
+   "ab-export": [
+    "Export permission denied",
+    "The role may not export this audience.",
+    "Clicking Export audience shows a permission error; nothing is downloaded."
+   ],
+   "eb-missing": [
+    "Missing required fields",
+    "The brief name and key message are empty.",
+    "Inline errors on the required fields; nothing is saved."
+   ],
+   "eb-noaud": [
+    "Missing audience",
+    "No saved segment is selected as the target audience.",
+    "Inline error on Target audience when submitting."
+   ],
+   "eb-date": [
+    "Invalid date range",
+    "The planned end date is before the planned start.",
+    "Inline error on Planned end."
+   ],
+   "eb-save": [
+    "Save failure",
+    "The server rejects the brief.",
+    "Error alert with Retry; every field keeps its value."
+   ],
+   "eb-dup": [
+    "Duplicate submission",
+    "The brief is submitted a second time.",
+    "Error alert names the existing request; no second request is created."
+   ],
+   "eb-trans": [
+    "Invalid status transition",
+    "The brief was completed elsewhere and can no longer move to the requested status.",
+    "Error alert \"cannot move from Completed to …\"; nothing is changed."
+   ],
+   "eb-unavail": [
+    "Brief data unavailable",
+    "The brief cannot be loaded.",
+    "The drawer shows an error state with Retry."
+   ],
+   "er-submit": [
+    "Request submission failure",
+    "Creating the engagement request fails.",
+    "Error alert with Retry; the brief stays unchanged."
+   ],
+   "er-reviewer": [
+    "Reviewer unavailable",
+    "No reviewer is available for the requested team.",
+    "Error alert explains that no reviewer is available; nothing is submitted."
+   ],
+   "er-rejected": [
+    "Request rejected",
+    "The reviewer rejects the open request.",
+    "Status changes to Rejected with the reason; Marketing sees Revise brief."
+   ],
+   "er-noreason": [
+    "Missing rejection reason",
+    "Reject is confirmed without a reason.",
+    "Inline error on Rejection reason; the request stays Submitted."
+   ],
+   "er-unauth": [
+    "Unauthorized review",
+    "The current user is not authorized to review this request.",
+    "Warning alert; Accept, Reject and Mark completed are disabled."
+   ],
+   "er-dup": [
+    "Duplicate submission",
+    "The review is submitted twice.",
+    "Error alert \"already reviewed\"; the status is not changed again."
+   ],
+   "er-status": [
+    "Request status unavailable",
+    "The current status cannot be loaded.",
+    "The status block shows an error with Retry; review actions are hidden."
+   ],
+   "er-convert": [
+    "Accepted request cannot be converted",
+    "Creating RM activities from the accepted request fails.",
+    "Error alert with Retry; no activity is created."
+   ],
+   "mw-briefs": [
+    "Brief data unavailable",
+    "The engagement brief list cannot be loaded.",
+    "The Briefs tab shows an error state with Retry."
+   ],
+   "mw-status": [
+    "Request status unavailable",
+    "Request statuses cannot be loaded.",
+    "Warning alert; the Status column shows \"—\"."
+   ],
+   "r-mw-restrict": [
+    "Restricted page access",
+    "The role may not open the Marketing Workspace through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "rc-insuff": [
+    "Insufficient customer data",
+    "Objective, liquidity need, holdings and engagement history are missing for this customer.",
+    "A warning explains what is missing; product options are marked Needs verification with Low data confidence, and the needs-verification option moves up."
+   ],
+   "rc-riskexp": [
+    "Expired risk profile",
+    "The customer’s risk profile expired three days ago.",
+    "Investment products move to Excluded options with the reason; deposits stay eligible and the verification option asks for a re-assessment."
+   ],
+   "rc-noheld": [
+    "Customer does not hold the product",
+    "Holding data no longer shows the product a Renew or Switch option needs.",
+    "Renew/Switch options are excluded with \"Customer does not hold …\"; if none exists, an alert says nothing was excluded."
+   ],
+   "rc-unavail": [
+    "Product no longer available",
+    "The top-ranked product is withdrawn from the catalog.",
+    "The product moves to Excluded options and the ranking is recalculated; an alert names the product."
+   ],
+   "rc-over": [
+    "Proposed allocation exceeds available funds",
+    "A hold leaves only 60% of the balance verified as available.",
+    "Options above the available amount are excluded with \"Exceeds verified available funds\"; Recalculate amounts fits them to the verified balance. The combined plan also blocks totals above it."
+   ],
+   "rc-stale": [
+    "Conflicting or stale balance",
+    "Core banking and the Kora derived position disagree, and the balance is 7 days old.",
+    "A conflict warning with Refresh balance; data confidence drops and options with an amount cannot be selected until refreshed."
+   ],
+   "rc-norate": [
+    "Missing product rate or pricing",
+    "Rate data for deposits and bonds is not returned.",
+    "Estimates show \"Not enough data to estimate\"; the rate check warns and data readiness drops."
+   ],
+   "rc-noscore": [
+    "Score cannot be calculated",
+    "The scoring service fails.",
+    "Ratings and scores are hidden, options keep rule order, and an alert offers Retry."
+   ],
+   "rc-unauth": [
+    "Unauthorized action attempt",
+    "The user clicks Select without the right to select for this opportunity.",
+    "The action handler rejects the request and shows an error; no selection is recorded."
+   ],
+   "rc-declined": [
+    "Customer declines the recommendation",
+    "The RM recorded that the customer declined the proposal.",
+    "The Decision card shows the declined decision; the RM can review alternatives or record a new decision."
+   ],
+   "rc-none": [
+    "No suitable recommendation",
+    "No product passes the eligibility rules for this customer.",
+    "The list explains that no suitable option exists, shows why each product was excluded, and offers to record a decision or schedule a needs review."
+   ],
+   "rc-gone": [
+    "Selected recommendation becomes unavailable",
+    "The product behind the selected recommendation is withdrawn before confirmation.",
+    "Confirm shows an error, no activity is created, and Back to recommendations marks the selection unavailable."
+   ],
+   "ex-empty": [
+    "Empty export results",
+    "The chosen scope returns no records.",
+    "A warning says nothing matches; Export is blocked and no file is created."
+   ],
+   "ex-perm": [
+    "No permission for selected fields",
+    "Customer identifiers are restricted for export in this context.",
+    "An error lists the restricted fields; Export is blocked until they are removed with one click."
+   ],
+   "ex-fail": [
+    "Export generation failure",
+    "File generation fails after Export is clicked.",
+    "An error says nothing was downloaded, with Retry; no success message appears."
+   ],
+   "ex-name": [
+    "Invalid file name",
+    "The file name contains characters such as \":\" and \"/\".",
+    "Inline error on File name; Export is blocked until the name is corrected."
+   ],
+   "ex-format": [
+    "Unsupported format",
+    "PDF generation is not available in this session.",
+    "PDF is shown as unavailable; if selected, an error offers another format."
+   ],
+   "ex-stale": [
+    "Missing or stale data",
+    "The data was last refreshed two days ago.",
+    "A warning shows the refresh time; the file records the same timestamp."
+   ],
+   "an-cmp": [
+    "Invalid comparison period",
+    "The comparison period overlaps the current period.",
+    "An error explains the overlap; no KPI is compared and the status is Insufficient data until the default comparison is restored."
+   ],
+   "an-insuff": [
+    "Insufficient data for assessment",
+    "Comparison data cannot be loaded.",
+    "The executive summary shows \"Insufficient data to assess performance\"; KPI values stay visible without comparison."
+   ],
+   "an-stage": [
+    "Inconsistent conversion-stage data",
+    "A later funnel stage has more opportunities than the stage before it.",
+    "The funnel analysis flags the stage data as inconsistent and unreliable."
+   ],
+   "an-stale": [
+    "Stale analytics data",
+    "The data was last refreshed two days ago.",
+    "A warning shows the refresh time; exports and reports carry the same timestamp."
+   ],
+   "rp-fail": [
+    "Report generation failure",
+    "Generating the preview fails.",
+    "An error in the configuration drawer with Retry; no preview and no history entry are created."
+   ],
+   "rp-scope": [
+    "Report scope exceeds permissions",
+    "The requested scope is broader than the role allows.",
+    "An error names the scope; generation is blocked until an allowed scope is chosen."
+   ],
+   "rp-saved": [
+    "Saved configuration references unavailable data",
+    "A saved configuration points to an RM or segment that no longer exists.",
+    "The configuration is marked \"References unavailable data\"; opening it shows the problem with a fix button."
+   ],
+   "rp-empty": [
+    "No data for the report",
+    "The selected period and scope contain no records.",
+    "The preview says there is no data; Export is disabled."
+   ],
+   "rp-partial": [
+    "Partial report data",
+    "Some sources were last refreshed two days ago.",
+    "A partial-data warning appears in the preview and the appendix records the data time."
+   ],
+   "rp-insuff": [
+    "Insufficient data for assessment",
+    "Comparison data cannot be loaded for the report.",
+    "The executive summary shows \"Insufficient data to assess performance\"."
+   ],
+   "rp-cmp": [
+    "Invalid comparison period",
+    "The report comparison period overlaps the report period.",
+    "An error explains the overlap and no KPI is compared."
+   ],
+   "sr-restrict": [
+    "Restricted page access",
+    "The role may no longer open Rules, for example through a direct link.",
+    "An access-restricted state replaces the page with a link back to Home."
+   ],
+   "sr-empty": [
+    "No rules yet",
+    "The institution has no signal rules to show.",
+    "The list shows an empty state that explains how to create or propose a rule."
+   ],
+   "sr-run": [
+    "Daily run failed",
+    "The last daily evaluation failed, so hit counts are not current.",
+    "A warning shows the last successful data date, hit counts show a dash and Monitoring shows the failed run."
+   ],
+   "sr-src": [
+    "Source system not connected",
+    "Core Banking is not connected, so rules using its fields cannot run.",
+    "A warning explains which source is missing; the result view and publishing of such rules are blocked."
+   ],
+   "sr-store": [
+    "Saved rule data cannot be read",
+    "The browser storage cannot be read, so the demo rules are shown instead of the saved ones.",
+    "A warning explains that stored changes are not shown and nothing stored is overwritten until you save again."
+   ],
+   "sr-deny": [
+    "Action permission removed",
+    "The role may open Rules but may no longer create, propose, review or publish rules.",
+    "Action buttons are disabled and a direct attempt shows \"You do not have permission\"."
+   ],
+   "ed-deny": [
+    "Action permission removed",
+    "The role may open the rule but may no longer save or submit it.",
+    "Save and Submit are disabled and a direct attempt is refused."
+   ],
+   "ed-stale": [
+    "Part of the data is too old",
+    "Half of the customers have data older than the rule allows.",
+    "View result shows how many customers were not evaluated because of stale data, with a warning."
+   ],
+   "ed-miss": [
+    "A source field has no data",
+    "The first condition field is empty for every customer.",
+    "View result lists those customers under Not evaluated, not under Not matched, unless the rule says otherwise."
+   ],
+   "ed-map": [
+    "Field mapping incomplete",
+    "The first condition field is not mapped to a source column.",
+    "Data readiness is Blocked, a blocking error appears and Save draft stays possible but Submit is blocked."
+   ],
+   "ed-flood": [
+    "Too many customers match",
+    "The rule would match far more customers than the flood threshold.",
+    "A warning appears in View result and in validation, and publishing asks for a second confirmation."
+   ],
+   "ed-none": [
+    "No customer matches",
+    "The conditions match no customer today.",
+    "View result shows an empty state that suggests relaxing a condition."
+   ],
+   "ed-thr": [
+    "Invalid threshold",
+    "The first condition holds a value that is not a valid number.",
+    "An inline error appears on the condition and Submit is blocked."
+   ],
+   "ed-contra": [
+    "Contradictory conditions",
+    "Two conditions on the same field can never be true together.",
+    "A warning names the conflicting conditions by number."
+   ],
+   "ed-empgrp": [
+    "Empty group",
+    "A nested group has no condition inside.",
+    "A blocking error marks the group and Submit is blocked."
+   ],
+   "ed-ovl": [
+    "Overlapping rule",
+    "Another active rule already selects most of the same customers.",
+    "A warning names the overlapping rule so the author can decide."
+   ],
+   "ed-resfail": [
+    "Simulation fails",
+    "View result cannot be calculated.",
+    "The result drawer shows an error with Retry; nothing is saved."
+   ],
+   "ed-save": [
+    "Saving fails",
+    "The server cannot save the rule.",
+    "An error with Retry appears; the form keeps what was typed."
+   ],
+   "ed-conflict": [
+    "The rule was changed by someone else",
+    "Another user saved a newer version while this one was open.",
+    "An error names the newer version and offers Reload; nothing is overwritten."
+   ],
+   "ed-dup": [
+    "Name already used",
+    "Another rule already uses this name.",
+    "An inline error under the name field asks for a different name."
+   ],
+   "ed-resub": [
+    "Resubmitted without changes",
+    "A rejected or returned rule is sent again without addressing the reviewer's reason.",
+    "Submit is refused with a message to change the rule or the rationale first."
+   ],
+   "ed-src": [
+    "Source system not connected",
+    "Core Banking is not connected, so rules using its fields cannot run.",
+    "A warning names the missing source; View result, submitting and publishing are blocked."
+   ],
+   "rd-gone": [
+    "Rule no longer available",
+    "Another admin removed or archived the rule while it was open.",
+    "The page shows that the rule is gone, with a link back to the list."
+   ],
+   "rd-resfail": [
+    "Simulation fails",
+    "View result cannot be calculated.",
+    "The result drawer shows an error with Retry."
+   ],
+   "rd-deny": [
+    "Action permission removed",
+    "The role may open the rule but may no longer approve, reject or publish it.",
+    "Decision and Publish buttons are disabled and a direct attempt shows \"You do not have permission\"."
+   ],
+   "rd-rb": [
+    "Rollback fails",
+    "Restoring an earlier version cannot be completed.",
+    "An error explains that the current version was not changed."
+   ],
+   "rd-run": [
+    "Daily run failed",
+    "The last daily evaluation failed.",
+    "Execution shows Failed and hit counts show a dash."
+   ]
+  },
+  "id": {
+   "lg-invalid": [
+    "Kredensial tidak valid",
+    "Username atau kata sandi tidak cocok dengan akun mana pun.",
+    "Alert error \"Username atau kata sandi salah\"; isi kolom tetap."
+   ],
+   "lg-expired": [
+    "Sesi berakhir",
+    "Sesi sebelumnya berakhir karena tidak aktif.",
+    "Alert info menjelaskan sesi berakhir; pengguna masuk kembali."
+   ],
+   "lg-api": [
+    "Kegagalan API autentikasi",
+    "Layanan masuk mengembalikan HTTP 503.",
+    "Alert error dengan Coba lagi; kredensial tetap."
+   ],
+   "lg-locked": [
+    "Akun terkunci",
+    "Akun terkunci setelah beberapa kali gagal masuk.",
+    "Alert peringatan dengan durasi kunci; tombol Masuk dinonaktifkan."
+   ],
+   "lg-timeout": [
+    "Timeout jaringan",
+    "Permintaan masuk tidak merespons tepat waktu.",
+    "State sibuk sekitar 3,5 detik, lalu alert timeout dengan Coba lagi."
+   ],
+   "lg-pw": [
+    "Error validasi kata sandi",
+    "Kata sandi melanggar kebijakan (12+ karakter dan simbol).",
+    "Error inline di bawah kolom kata sandi."
+   ],
+   "hm-kpi": [
+    "Kegagalan API KPI",
+    "Layanan KPI mengembalikan error.",
+    "Kartu KPI diganti panel error dengan Coba lagi."
+   ],
+   "hm-opp": [
+    "Kegagalan API peluang",
+    "Layanan peluang mengembalikan error.",
+    "Daftar prioritas, angka hero, dan Aksi Terbaik menampilkan error; bagian lain tetap berfungsi."
+   ],
+   "hm-chart": [
+    "Kegagalan API grafik",
+    "Permintaan data grafik gagal.",
+    "Kartu grafik menampilkan state error dengan Coba lagi."
+   ],
+   "hm-noopp": [
+    "Tidak ada peluang",
+    "Tidak ada peluang aktif yang ditugaskan ke pengguna.",
+    "State kosong; KPI dan angka hero menunjukkan nol."
+   ],
+   "hm-noact": [
+    "Tidak ada aktivitas",
+    "Pengguna tidak memiliki aktivitas terjadwal.",
+    "Jadwal dan pengingat menampilkan state kosong."
+   ],
+   "hm-partial": [
+    "Data parsial",
+    "Sebagian sumber merespons dan sebagian tidak.",
+    "Alert peringatan; KPI terdampak menampilkan \"—\" dan sinyal tidak lengkap."
+   ],
+   "hm-rail": [
+    "Kegagalan layanan panel samping",
+    "Layanan kalender, jadwal, dan pengingat mengembalikan error.",
+    "Panel kanan menampilkan error dengan Coba lagi; bagian lain Beranda tetap berfungsi. Berlaku untuk semua peran."
+   ],
+   "hm-stale": [
+    "Data dasbor usang",
+    "Data warehouse terakhir diperbarui dua hari lalu.",
+    "Banner peringatan menyebut tanggal data dengan Muat ulang; angka tetap tampil. Berlaku untuk semua peran."
+   ],
+   "hm-cfgchk": [
+    "Kegagalan pemeriksaan konfigurasi",
+    "Checklist pengaturan Admin tidak dapat dievaluasi.",
+    "Beranda Admin: kartu Progres pengaturan dan checklist di panel samping menampilkan error dengan Coba lagi; kartu lain tetap berfungsi."
+   ],
+   "hm-noteam": [
+    "Pemetaan tim tidak lengkap",
+    "Dua RM tidak ada dalam pemetaan tim.",
+    "Beranda Kepala Cabang: peringatan di Beban kerja tim; KPI, daftar, dan kalender tim hanya mencakup RM yang terpetakan."
+   ],
+   "ds-tokens": [
+    "Kegagalan layanan token",
+    "Layanan design token tidak merespons.",
+    "Section Warna menampilkan error dengan Coba lagi; section lain dan komponen hidup tetap tampil dengan tema tersimpan."
+   ],
+   "ds-copy": [
+    "Salin ke clipboard diblokir",
+    "Browser memblokir akses clipboard.",
+    "Klik kotak warna menampilkan toast merah berisi kode hex untuk disalin manual; tidak ada pesan seolah-olah berhasil disalin."
+   ],
+   "ds-search": [
+    "Pencarian tidak tersedia",
+    "Indeks pencarian dokumentasi tidak dapat dibuat.",
+    "Field pencarian nonaktif dengan catatan; daftar isi dan semua section tetap bisa dipakai."
+   ],
+   "r-ds-restrict": [
+    "Akses halaman dibatasi",
+    "Role tidak boleh membuka dokumentasi design system.",
+    "State akses dibatasi dengan tautan kembali ke Beranda; konten tidak dirender."
+   ],
+   "hm-slow": [
+    "Pemuatan lambat",
+    "API dasbor butuh beberapa detik.",
+    "Skeleton loading sekitar 3,5 detik, lalu halaman muncul."
+   ],
+   "l-empty": [
+    "Hasil kosong",
+    "API tidak mengembalikan peluang.",
+    "State kosong menjelaskan belum ada yang terdeteksi."
+   ],
+   "l-noresult": [
+    "Pencarian tanpa hasil",
+    "Pencarian saat ini tidak cocok dengan peluang mana pun.",
+    "State tanpa hasil dengan tombol Hapus filter."
+   ],
+   "l-conflict": [
+    "Konflik filter",
+    "Kartu Active dan Status = Completed diterapkan bersamaan.",
+    "State konflik menyebut bentrokannya; Atur ulang filter memulihkan."
+   ],
+   "l-timeout": [
+    "API timeout",
+    "API peluang tidak merespons tepat waktu.",
+    "Loading, lalu error timeout dengan Coba lagi setelah sekitar 3,5 detik."
+   ],
+   "l-forbidden": [
+    "Akses ditolak",
+    "Pengguna tidak boleh melihat peluang.",
+    "State forbidden; tabel dan aksi disembunyikan."
+   ],
+   "l-dup": [
+    "Rekaman duplikat",
+    "API mengembalikan beberapa peluang dua kali.",
+    "Baris duplikat disorot dengan peringatan; Hapus duplikat memulihkan."
+   ],
+   "l-page": [
+    "Pagination gagal",
+    "Memuat halaman lain gagal.",
+    "Halaman tidak berubah; alert menawarkan Coba lagi."
+   ],
+   "l-sort": [
+    "Pengurutan gagal",
+    "Pengurutan kolom gagal.",
+    "Urutan sebelumnya tetap; alert menawarkan Coba lagi."
+   ],
+   "l-partial": [
+    "Respons parsial",
+    "Beberapa baris tidak memiliki alasan dan penugasan.",
+    "Alert peringatan; kolom kosong tampil \"—\"."
+   ],
+   "d-expired": [
+    "Peluang kedaluwarsa",
+    "Peluang kedaluwarsa saat dibuka.",
+    "Status Expired; Ambil Tindakan dinonaktifkan dengan pesan."
+   ],
+   "d-missing": [
+    "Customer tidak tersedia",
+    "Layanan customer tidak mengembalikan customer.",
+    "Kartu customer menampilkan state error dengan Coba lagi; kartu lain tetap berfungsi."
+   ],
+   "d-nosignal": [
+    "Sinyal tidak tersedia",
+    "Layanan sinyal dan bukti gagal.",
+    "Blok bukti menampilkan state error."
+   ],
+   "d-stale": [
+    "Bukti usang",
+    "Bukti terakhir diperbarui tiga hari lalu.",
+    "Alert peringatan dengan tombol Segarkan."
+   ],
+   "d-assigned": [
+    "Aksi tidak tersedia",
+    "RM lain mengambil peluang ini.",
+    "Alert info dengan pemilik; Ambil Tindakan dinonaktifkan."
+   ],
+   "d-forbidden": [
+    "Pembatasan izin",
+    "Peran ini tidak boleh membuka peluang ini.",
+    "State forbidden menggantikan detail."
+   ],
+   "d-timeout": [
+    "API timeout",
+    "API detail tidak merespons tepat waktu.",
+    "State error menggantikan konten detail."
+   ],
+   "t-missing": [
+    "Kolom wajib",
+    "Kolom Aksi kosong.",
+    "Error inline pada Aksi; tidak ada yang disimpan."
+   ],
+   "t-date": [
+    "Tanggal tidak valid",
+    "Tanggal terjadwal sudah lewat.",
+    "Error inline pada tanggal/jam terjadwal."
+   ],
+   "t-conflict": [
+    "Jadwal bentrok",
+    "Penerima tugas sudah punya aktivitas di slot itu.",
+    "Alert error setelah Konfirmasi; input tetap."
+   ],
+   "t-assign": [
+    "Penugasan gagal",
+    "RM terpilih tidak dapat ditugaskan.",
+    "Alert error setelah Konfirmasi; input tetap."
+   ],
+   "t-duplicate": [
+    "Aksi duplikat",
+    "Aksi terbuka pada channel ini sudah ada.",
+    "Alert error; aktivitas tidak dibuat."
+   ],
+   "t-timeout": [
+    "Kegagalan jaringan",
+    "Koneksi terputus saat menyimpan.",
+    "State menyimpan, lalu alert; input tetap dan Coba lagi tersedia."
+   ],
+   "t-save": [
+    "Gagal menyimpan",
+    "Server menolak penyimpanan.",
+    "Alert error setelah Konfirmasi; input tetap."
+   ],
+   "t-forbidden": [
+    "Akses ditolak",
+    "Pengguna tidak boleh membuat aksi.",
+    "Alert tampil; Konfirmasi Aksi dinonaktifkan."
+   ],
+   "a-empty": [
+    "Tidak ada aktivitas",
+    "API mengembalikan daftar kosong.",
+    "State kosong: aktivitas muncul setelah aksi dikonfirmasi."
+   ],
+   "a-stale": [
+    "Aktivitas usang",
+    "Data aktivitas diperbarui beberapa jam lalu.",
+    "Alert peringatan dengan tombol Segarkan."
+   ],
+   "a-pagefail": [
+    "Error pagination",
+    "Memuat halaman lain gagal.",
+    "Halaman tidak berubah; alert menawarkan Coba lagi."
+   ],
+   "a-error": [
+    "Kegagalan API",
+    "Layanan aktivitas mengembalikan error.",
+    "State error dengan Coba lagi."
+   ],
+   "a-conflict": [
+    "Konflik penugasan",
+    "Dua RM ditugaskan pada aktivitas yang sama.",
+    "Alert peringatan dan badge Konflik; Selesaikan menghapusnya."
+   ],
+   "o-missing": [
+    "Hasil belum dipilih",
+    "Belum ada hasil yang dipilih.",
+    "Error inline pada Hasil."
+   ],
+   "o-conv": [
+    "Konversi tidak valid",
+    "Terkonversi dengan nominal nol tanpa produk.",
+    "Error inline pada produk dan nominal."
+   ],
+   "o-fu": [
+    "Tindak lanjut belum diisi",
+    "Perlu Tindak Lanjut tanpa tanggal.",
+    "Error inline pada Tindak lanjut berikutnya."
+   ],
+   "o-amt": [
+    "Nominal tidak valid",
+    "Nominal terkonversi bernilai negatif.",
+    "Error inline pada kolom nominal."
+   ],
+   "o-dup": [
+    "Submit ganda",
+    "Aktivitas sudah diselesaikan.",
+    "Alert error; tidak disimpan dua kali."
+   ],
+   "o-save": [
+    "Gagal menyimpan",
+    "Server menolak hasil.",
+    "Alert error; input tetap."
+   ],
+   "cl-noresult": [
+    "Tanpa hasil",
+    "Pencarian saat ini tidak cocok dengan customer.",
+    "State tanpa hasil dengan Hapus filter."
+   ],
+   "cl-error": [
+    "Kegagalan API",
+    "Layanan customer mengembalikan error.",
+    "State error dengan Coba lagi."
+   ],
+   "cl-conflict": [
+    "Konflik filter",
+    "Customer re-engagement berstatus aktif, tetapi Status = Tidak aktif diterapkan.",
+    "State konflik; Atur ulang filter memulihkan."
+   ],
+   "cl-dup": [
+    "Customer duplikat",
+    "API mengembalikan beberapa customer dua kali.",
+    "Baris duplikat disorot; Hapus duplikat memulihkan."
+   ],
+   "cl-forbidden": [
+    "Akses ditolak",
+    "Pengguna tidak boleh melihat customer.",
+    "State forbidden; tabel disembunyikan."
+   ],
+   "cv-partial": [
+    "Profil tidak lengkap",
+    "Sebagian kolom profil tidak dikembalikan.",
+    "Alert peringatan; kolom tampil \"—\"."
+   ],
+   "cp-unavail": [
+    "Portofolio tidak tersedia",
+    "Layanan portofolio sedang mati.",
+    "Tab Portofolio dan Produk menampilkan state error dengan Coba lagi."
+   ],
+   "ct-error": [
+    "Transaksi tidak tersedia",
+    "API transaksi mengembalikan error.",
+    "Tab Transaksi menampilkan state error dengan Coba lagi."
+   ],
+   "ce-error": [
+    "Engagement tidak tersedia",
+    "Layanan engagement mengembalikan error.",
+    "Tab Engagement menampilkan state error dengan Coba lagi."
+   ],
+   "c3-side": [
+    "Kegagalan layanan panel samping",
+    "Layanan ringkasan portofolio, peluang, dan aktivitas mengembalikan error.",
+    "Panel kanan menampilkan error dengan Coba lagi; panel customer dan tab tetap berfungsi."
+   ],
+   "c3-noopp": [
+    "Tidak ada peluang aktif",
+    "Customer tidak memiliki peluang terbuka.",
+    "Aksi cepat nonaktif dengan tooltip penjelasan; tombol utama berganti (Tambahkan ke audiens untuk Marketing); Ringkasan dan panel samping menampilkan state kosong."
+   ],
+   "c3-noact": [
+    "Tidak ada aktivitas mendatang",
+    "Tidak ada aktivitas terbuka untuk customer ini.",
+    "Bagian Aktivitas mendatang di panel samping menampilkan state kosong."
+   ],
+   "od-side": [
+    "Kegagalan layanan aktivitas berikutnya",
+    "Layanan di balik aktivitas berikutnya untuk peluang ini mengembalikan error.",
+    "Strip aktivitas berikutnya menampilkan error dengan Coba lagi; ringkasan peluang, Ambil Tindakan, panel customer, rekomendasi, dan tab tetap berfungsi."
+   ],
+   "od-noact": [
+    "Belum ada aktivitas untuk peluang ini",
+    "Belum ada aktivitas terbuka yang dijadwalkan untuk peluang ini.",
+    "Strip aktivitas berikutnya menampilkan state kosong; Ambil Tindakan tetap tersedia."
+   ],
+   "cv-chart": [
+    "Grafik tidak tersedia",
+    "Data grafik gagal dimuat.",
+    "Kartu grafik di Ringkasan dan Portofolio menampilkan state error."
+   ],
+   "cp-stale": [
+    "Data usang",
+    "Data customer terakhir diperbarui dua hari lalu.",
+    "Alert peringatan dengan tombol Segarkan di setiap tab."
+   ],
+   "an-nodata": [
+    "Tidak ada data",
+    "API analitik mengembalikan dataset kosong.",
+    "State kosong tingkat halaman: belum ada data analitik."
+   ],
+   "an-partial": [
+    "Data parsial",
+    "Sumber data aksi dan hasil tidak merespons.",
+    "Alert peringatan; grafik terkait menampilkan data berkurang dan catatan parsial."
+   ],
+   "an-chart": [
+    "Error grafik",
+    "Semua grafik gagal dirender.",
+    "Setiap kartu grafik menampilkan state error dengan Coba lagi."
+   ],
+   "an-invalid": [
+    "Rentang tanggal tidak valid",
+    "Rentang tanggal berakhir sebelum dimulai.",
+    "State filter tidak valid dengan tombol Atur ulang filter."
+   ],
+   "an-timeout": [
+    "API timeout",
+    "API analitik tidak merespons tepat waktu.",
+    "Loading, lalu error timeout dengan Coba lagi setelah sekitar 3,5 detik."
+   ],
+   "an-forbidden": [
+    "Akses ditolak",
+    "Peran ini tidak boleh melihat analitik.",
+    "State forbidden menggantikan halaman."
+   ],
+   "ad-config": [
+    "Konfigurasi tidak valid",
+    "Kombinasi tema tidak dapat diterapkan (CONFIG_INVALID).",
+    "Alert error saat Simpan; tidak ada yang diterapkan."
+   ],
+   "ad-upload": [
+    "Unggah logo gagal",
+    "Permintaan unggah gagal.",
+    "Error inline di bawah kolom logo; Coba lagi tersedia."
+   ],
+   "ad-ftype": [
+    "File tidak didukung",
+    "File bukan PNG, SVG, atau WebP.",
+    "Error inline; file ditolak."
+   ],
+   "ad-fsize": [
+    "File terlalu besar",
+    "File melebihi 1 MB.",
+    "Error inline; file ditolak."
+   ],
+   "ad-color": [
+    "Warna tidak valid",
+    "Warna primer bukan nilai hex yang valid.",
+    "Error inline pada Warna primer; Simpan diblokir."
+   ],
+   "ad-font": [
+    "Font tidak tersedia",
+    "Font yang dipilih tidak dapat dimuat.",
+    "Peringatan; aplikasi kembali ke Figtree."
+   ],
+   "ad-save": [
+    "Gagal menyimpan",
+    "Server menolak konfigurasi.",
+    "Alert error; perubahan tetap dan Coba lagi tersedia."
+   ],
+   "r-h-cfg": [
+    "Konfigurasi peran tidak tersedia",
+    "Konfigurasi peran demo tidak dapat dimuat.",
+    "Pemilih peran menampilkan ikon peringatan; menunya menampilkan error dengan Coba lagi dan semua peran dinonaktifkan. Peran saat ini dipertahankan."
+   ],
+   "r-h-switch": [
+    "Penggantian peran gagal",
+    "Mengganti peran demo gagal.",
+    "Setelah memilih peran lain, menu tetap terbuka dengan error; peran, navigasi, dan halaman sebelumnya tidak berubah."
+   ],
+   "r-h-invalid": [
+    "Peran tidak valid",
+    "Nilai peran tersimpan (\"superuser\") bukan peran yang dikenal.",
+    "Aplikasi kembali dengan aman ke Relationship Manager dan menampilkan banner peringatan; tema, bahasa, dan ukuran font tidak berubah."
+   ],
+   "r-h-data": [
+    "Data khusus peran tidak tersedia",
+    "Data Beranda untuk peran ini tidak dapat dimuat.",
+    "Seluruh konten di bawah sapaan diganti state error dengan Coba lagi."
+   ],
+   "r-ol-perm": [
+    "Izin aksi ditolak",
+    "Peran tetap dapat melihat tetapi kehilangan hak aksi.",
+    "Banner peringatan tampil; Ambil Tindakan, Tugaskan, dan Abaikan dinonaktifkan."
+   ],
+   "r-ol-owner": [
+    "Informasi kepemilikan hilang",
+    "Sebagian peluang dikembalikan tanpa RM yang ditugaskan.",
+    "Alert peringatan dengan jumlahnya; baris terdampak menampilkan \"Pemilik tidak ada\" dan Ambil Tindakan dinonaktifkan."
+   ],
+   "r-ol-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak lagi boleh membuka halaman ini, misalnya melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "r-od-perm": [
+    "Izin aksi ditolak",
+    "Peran tetap dapat melihat tetapi kehilangan hak aksi.",
+    "Banner peringatan tampil dan Ambil Tindakan dinonaktifkan dengan pesan izin."
+   ],
+   "r-od-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka peluang ini melalui tautan langsung.",
+    "State akses dibatasi menggantikan detail dengan tautan kembali ke Beranda."
+   ],
+   "r-a-team": [
+    "Penugasan tim tidak lengkap",
+    "Dua RM tidak memiliki penugasan tim di konfigurasi peran.",
+    "Pada tampilan Kepala Cabang, peringatan menyebut nama RM tersebut dan aktivitas mereka tidak ditampilkan."
+   ],
+   "r-a-perm": [
+    "Izin aksi ditolak",
+    "Peran tetap dapat melihat tetapi kehilangan hak aksi.",
+    "Banner peringatan tampil; Selesaikan, Jadwalkan ulang, dan Batalkan dinonaktifkan."
+   ],
+   "r-a-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Aktivitas melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "r-cl-owner": [
+    "Informasi kepemilikan hilang",
+    "Sebagian customer dikembalikan tanpa RM yang ditugaskan.",
+    "Alert peringatan dengan jumlahnya; baris terdampak menampilkan \"Pemilik tidak ada\" pada kolom RM."
+   ],
+   "r-cl-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Customer melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "r-cv-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka customer ini melalui tautan langsung.",
+    "State akses dibatasi menggantikan Customer 360 dengan tautan kembali ke Beranda."
+   ],
+   "r-an-data": [
+    "Data khusus peran tidak tersedia",
+    "Analitik untuk peran aktif tidak dapat dimuat.",
+    "State error dengan Coba lagi menggantikan halaman."
+   ],
+   "r-an-team": [
+    "Penugasan tim tidak lengkap",
+    "Dua RM tidak memiliki penugasan tim di konfigurasi peran.",
+    "Pada tampilan Kepala Cabang, peringatan tampil dan kedua RM tidak dihitung di grafik dan tabel RM."
+   ],
+   "r-an-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Analitik melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "r-ad-perm": [
+    "Izin aksi ditolak",
+    "Peran tetap dapat melihat tetapi tidak boleh mengubah branding.",
+    "Banner peringatan tampil; Simpan branding dan Kembalikan dinonaktifkan."
+   ],
+   "a-a-err": [
+    "Log aktivitas tidak tersedia",
+    "Layanan log tidak dapat dihubungi.",
+    "Tabel log menampilkan state error dengan Coba lagi; tidak ada yang ditampilkan sebagai kosong atau nol."
+   ],
+   "a-m-err": [
+    "Riwayat aktivitas tidak tersedia",
+    "Layanan log tidak dapat dihubungi.",
+    "Riwayat aktivitas menampilkan state error dengan Coba lagi."
+   ],
+   "a-u-err": [
+    "Log pengguna tidak tersedia",
+    "Layanan log tidak dapat dihubungi dari detail pengguna.",
+    "Tab Log aktivitas di drawer pengguna menampilkan state error dengan Coba lagi; tab Profil tetap berfungsi."
+   ],
+   "a-h-err": [
+    "Aktivitas terbaru tidak tersedia",
+    "Layanan log tidak dapat dihubungi dari Beranda.",
+    "Kartu Aktivitas terbaru menampilkan state error dengan Coba lagi; bagian Beranda lainnya tetap berfungsi."
+   ],
+   "r-u-cfg": [
+    "Konfigurasi peran tidak tersedia",
+    "Konfigurasi peran demo tidak dapat dimuat.",
+    "Tabel Peran dan matriks izin menampilkan state error dengan Coba lagi; pemilih peran juga dinonaktifkan."
+   ],
+   "r-u-team": [
+    "Penugasan tim tidak lengkap",
+    "Dua RM tidak memiliki penugasan tim.",
+    "Alert peringatan; kolom Tim menampilkan \"Tanpa tim\" untuk RM tersebut."
+   ],
+   "r-u-invalid": [
+    "Peran tidak valid",
+    "Nilai peran tersimpan (\"superuser\") bukan peran yang dikenal.",
+    "Aplikasi kembali ke Relationship Manager, menampilkan banner peringatan, dan kembali ke Beranda karena Pengguna & Peran tidak tersedia untuk peran itu."
+   ],
+   "r-i-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Data & Integrasi melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "r-r-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Aturan melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "ab-nomatch": [
+    "Tidak ada customer yang cocok",
+    "Kriteria yang dipilih tidak cocok dengan customer mana pun.",
+    "Preview menampilkan state kosong dengan tombol Hapus kriteria; Simpan segmen memberi peringatan bahwa audiens kosong."
+   ],
+   "ab-invalid": [
+    "Kriteria tidak valid",
+    "Rentang AUM diatur dari Rp10 M sampai Rp2 M.",
+    "Error inline pada kolom AUM; preview diblokir sampai rentang diperbaiki."
+   ],
+   "ab-conflict": [
+    "Kriteria bertentangan",
+    "Tipe peluang dipilih bersama \"Tidak ada peluang aktif\".",
+    "Pesan konflik menjelaskan bentrokannya; preview dan Simpan diblokir."
+   ],
+   "ab-unavail": [
+    "Data customer tidak tersedia",
+    "Layanan customer tidak merespons.",
+    "Preview diganti state error dengan Coba lagi; kriteria tetap."
+   ],
+   "ab-partial": [
+    "Data customer parsial",
+    "Sebagian kolom customer tidak ada di preview.",
+    "Alert peringatan; kolom yang hilang tampil \"—\"."
+   ],
+   "ab-count": [
+    "Jumlah audiens tidak tersedia",
+    "Layanan penghitung gagal sementara daftar tetap dimuat.",
+    "Jumlah tampil \"—\" dengan peringatan bahwa daftar mungkin tidak lengkap."
+   ],
+   "ab-preview": [
+    "Preview audiens gagal dimuat",
+    "Permintaan preview gagal.",
+    "State error preview dengan Coba lagi; kriteria tetap."
+   ],
+   "ab-save": [
+    "Gagal menyimpan segmen",
+    "Server menolak segmen baru.",
+    "Alert error dengan Coba lagi; nama dan deskripsi tetap."
+   ],
+   "ab-dup": [
+    "Nama segmen duplikat",
+    "Nama segmen sama dengan segmen yang sudah ada.",
+    "Error inline menyebut segmen yang ada dan menawarkan untuk membukanya."
+   ],
+   "ab-export": [
+    "Izin ekspor ditolak",
+    "Peran tidak boleh mengekspor audiens ini.",
+    "Klik Ekspor audiens menampilkan error izin; tidak ada yang diunduh."
+   ],
+   "eb-missing": [
+    "Kolom wajib kosong",
+    "Nama brief dan pesan utama kosong.",
+    "Error inline pada kolom wajib; tidak ada yang disimpan."
+   ],
+   "eb-noaud": [
+    "Audiens belum dipilih",
+    "Belum ada segmen tersimpan yang dipilih sebagai target audiens.",
+    "Error inline pada Target audiens saat submit."
+   ],
+   "eb-date": [
+    "Rentang tanggal tidak valid",
+    "Tanggal akhir lebih awal dari tanggal mulai.",
+    "Error inline pada Akhir rencana."
+   ],
+   "eb-save": [
+    "Gagal menyimpan",
+    "Server menolak brief.",
+    "Alert error dengan Coba lagi; semua kolom tetap terisi."
+   ],
+   "eb-dup": [
+    "Submit ganda",
+    "Brief di-submit untuk kedua kalinya.",
+    "Alert error menyebut request yang sudah ada; request kedua tidak dibuat."
+   ],
+   "eb-trans": [
+    "Perubahan status tidak valid",
+    "Brief sudah diselesaikan di tempat lain dan tidak bisa pindah ke status yang diminta.",
+    "Alert error \"tidak bisa berpindah dari Selesai ke …\"; tidak ada yang diubah."
+   ],
+   "eb-unavail": [
+    "Data brief tidak tersedia",
+    "Brief tidak dapat dimuat.",
+    "Drawer menampilkan state error dengan Coba lagi."
+   ],
+   "er-submit": [
+    "Gagal mengirim request",
+    "Pembuatan request engagement gagal.",
+    "Alert error dengan Coba lagi; brief tidak berubah."
+   ],
+   "er-reviewer": [
+    "Reviewer tidak tersedia",
+    "Tidak ada reviewer untuk tim yang diminta.",
+    "Alert error menjelaskan tidak ada reviewer; tidak ada yang dikirim."
+   ],
+   "er-rejected": [
+    "Request ditolak",
+    "Reviewer menolak request yang terbuka.",
+    "Status berubah menjadi Ditolak beserta alasannya; Marketing melihat Revisi brief."
+   ],
+   "er-noreason": [
+    "Alasan penolakan kosong",
+    "Penolakan dikonfirmasi tanpa alasan.",
+    "Error inline pada Alasan penolakan; request tetap Diajukan."
+   ],
+   "er-unauth": [
+    "Review tanpa otorisasi",
+    "Pengguna saat ini tidak berwenang meninjau request ini.",
+    "Alert peringatan; Terima, Tolak, dan Tandai selesai dinonaktifkan."
+   ],
+   "er-dup": [
+    "Submit ganda",
+    "Review dikirim dua kali.",
+    "Alert error \"sudah ditinjau\"; status tidak diubah lagi."
+   ],
+   "er-status": [
+    "Status request tidak tersedia",
+    "Status terkini tidak dapat dimuat.",
+    "Blok status menampilkan error dengan Coba lagi; aksi review disembunyikan."
+   ],
+   "er-convert": [
+    "Request diterima gagal dikonversi",
+    "Pembuatan aktivitas RM dari request yang diterima gagal.",
+    "Alert error dengan Coba lagi; tidak ada aktivitas yang dibuat."
+   ],
+   "mw-briefs": [
+    "Data brief tidak tersedia",
+    "Daftar brief engagement tidak dapat dimuat.",
+    "Tab Brief menampilkan state error dengan Coba lagi."
+   ],
+   "mw-status": [
+    "Status request tidak tersedia",
+    "Status request tidak dapat dimuat.",
+    "Alert peringatan; kolom Status tampil \"—\"."
+   ],
+   "r-mw-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Ruang Kerja Marketing melalui tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "rc-insuff": [
+    "Data customer tidak cukup",
+    "Tujuan, kebutuhan likuiditas, kepemilikan, dan riwayat engagement customer tidak ada.",
+    "Peringatan menjelaskan data yang kurang; opsi produk ditandai Perlu verifikasi dengan keyakinan data Rendah, dan opsi verifikasi naik peringkat."
+   ],
+   "rc-riskexp": [
+    "Profil risiko kedaluwarsa",
+    "Profil risiko customer kedaluwarsa tiga hari lalu.",
+    "Produk investasi pindah ke Opsi yang dikecualikan beserta alasannya; deposito tetap layak dan opsi verifikasi meminta penilaian ulang."
+   ],
+   "rc-noheld": [
+    "Customer tidak memiliki produk",
+    "Data kepemilikan tidak lagi menunjukkan produk yang dibutuhkan opsi Perpanjang atau Alihkan.",
+    "Opsi Perpanjang/Alihkan dikecualikan dengan \"Customer tidak memiliki …\"; jika tidak ada, alert menyatakan tidak ada yang dikecualikan."
+   ],
+   "rc-unavail": [
+    "Produk tidak lagi tersedia",
+    "Produk peringkat teratas ditarik dari katalog.",
+    "Produk pindah ke Opsi yang dikecualikan dan peringkat dihitung ulang; alert menyebut nama produknya."
+   ],
+   "rc-over": [
+    "Alokasi melebihi dana tersedia",
+    "Pemblokiran membuat hanya 60% saldo yang terverifikasi tersedia.",
+    "Opsi di atas dana tersedia dikecualikan dengan \"Melebihi dana tersedia terverifikasi\"; Hitung ulang nominal menyesuaikannya. Rencana gabungan juga memblokir total di atasnya."
+   ],
+   "rc-stale": [
+    "Saldo bertentangan atau tidak mutakhir",
+    "Core banking dan posisi turunan Kora berbeda, dan saldo berumur 7 hari.",
+    "Peringatan konflik dengan Perbarui saldo; keyakinan data turun dan opsi bernominal tidak dapat dipilih sampai diperbarui."
+   ],
+   "rc-norate": [
+    "Suku bunga atau harga produk tidak ada",
+    "Data suku bunga deposito dan obligasi tidak dikembalikan.",
+    "Estimasi menampilkan \"Data tidak cukup untuk estimasi\"; cek suku bunga memberi peringatan dan kesiapan data turun."
+   ],
+   "rc-noscore": [
+    "Skor tidak dapat dihitung",
+    "Layanan penilaian gagal.",
+    "Peringkat dan skor disembunyikan, opsi mengikuti urutan aturan, dan alert menawarkan Coba lagi."
+   ],
+   "rc-unauth": [
+    "Percobaan aksi tanpa izin",
+    "Pengguna mengklik Pilih tanpa hak memilih untuk peluang ini.",
+    "Handler aksi menolak permintaan dan menampilkan error; tidak ada pilihan yang dicatat."
+   ],
+   "rc-declined": [
+    "Customer menolak rekomendasi",
+    "RM mencatat bahwa customer menolak usulan.",
+    "Kartu Keputusan menampilkan keputusan ditolak; RM dapat meninjau alternatif atau mencatat keputusan baru."
+   ],
+   "rc-none": [
+    "Tidak ada rekomendasi yang sesuai",
+    "Tidak ada produk yang lolos aturan kelayakan untuk customer ini.",
+    "Daftar menjelaskan bahwa tidak ada opsi yang sesuai, menampilkan alasan setiap produk dikecualikan, dan menawarkan mencatat keputusan atau menjadwalkan tinjauan kebutuhan."
+   ],
+   "rc-gone": [
+    "Rekomendasi terpilih menjadi tidak tersedia",
+    "Produk pada rekomendasi terpilih ditarik sebelum konfirmasi.",
+    "Konfirmasi menampilkan error, tidak ada aktivitas yang dibuat, dan Kembali ke rekomendasi menandai pilihan tidak tersedia."
+   ],
+   "ex-empty": [
+    "Hasil ekspor kosong",
+    "Cakupan yang dipilih tidak mengembalikan rekaman.",
+    "Peringatan menyatakan tidak ada yang cocok; Ekspor diblokir dan tidak ada file dibuat."
+   ],
+   "ex-perm": [
+    "Tidak ada izin untuk kolom terpilih",
+    "Identitas customer dibatasi untuk ekspor dalam konteks ini.",
+    "Error menyebut kolom terbatas; Ekspor diblokir sampai kolom dihapus dengan satu klik."
+   ],
+   "ex-fail": [
+    "Gagal membuat ekspor",
+    "Pembuatan file gagal setelah Ekspor diklik.",
+    "Error menyatakan tidak ada yang diunduh, dengan Coba lagi; tidak ada pesan sukses."
+   ],
+   "ex-name": [
+    "Nama file tidak valid",
+    "Nama file berisi karakter seperti \":\" dan \"/\".",
+    "Error inline pada Nama file; Ekspor diblokir sampai nama diperbaiki."
+   ],
+   "ex-format": [
+    "Format tidak didukung",
+    "Pembuatan PDF tidak tersedia di sesi ini.",
+    "PDF ditampilkan tidak tersedia; jika dipilih, error menawarkan format lain."
+   ],
+   "ex-stale": [
+    "Data hilang atau tidak mutakhir",
+    "Data terakhir diperbarui dua hari lalu.",
+    "Peringatan menampilkan waktu pembaruan; file mencatat waktu yang sama."
+   ],
+   "an-cmp": [
+    "Periode pembanding tidak valid",
+    "Periode pembanding tumpang tindih dengan periode berjalan.",
+    "Error menjelaskan tumpang tindih; tidak ada KPI dibandingkan dan status Data tidak cukup sampai pembanding bawaan dipulihkan."
+   ],
+   "an-insuff": [
+    "Data tidak cukup untuk penilaian",
+    "Data pembanding tidak dapat dimuat.",
+    "Ringkasan eksekutif menampilkan \"Data tidak cukup untuk menilai kinerja\"; nilai KPI tetap tampil tanpa perbandingan."
+   ],
+   "an-stage": [
+    "Data tahap konversi tidak konsisten",
+    "Tahap funnel berikutnya memiliki lebih banyak peluang dari tahap sebelumnya.",
+    "Analisis funnel menandai data tahap tidak konsisten dan tidak andal."
+   ],
+   "an-stale": [
+    "Data analitik tidak mutakhir",
+    "Data terakhir diperbarui dua hari lalu.",
+    "Peringatan menampilkan waktu pembaruan; ekspor dan laporan membawa waktu yang sama."
+   ],
+   "rp-fail": [
+    "Gagal membuat laporan",
+    "Pembuatan pratinjau gagal.",
+    "Error di drawer konfigurasi dengan Coba lagi; tidak ada pratinjau dan riwayat yang dibuat."
+   ],
+   "rp-scope": [
+    "Cakupan laporan melebihi izin",
+    "Cakupan yang diminta lebih luas dari izin peran.",
+    "Error menyebut cakupannya; pembuatan diblokir sampai cakupan yang diizinkan dipilih."
+   ],
+   "rp-saved": [
+    "Konfigurasi tersimpan merujuk data yang tidak tersedia",
+    "Konfigurasi tersimpan merujuk RM atau segmen yang tidak lagi ada.",
+    "Konfigurasi ditandai \"Merujuk data yang tidak tersedia\"; saat dibuka menampilkan masalah dengan tombol perbaikan."
+   ],
+   "rp-empty": [
+    "Tidak ada data untuk laporan",
+    "Periode dan cakupan yang dipilih tidak memiliki rekaman.",
+    "Pratinjau menyatakan tidak ada data; Ekspor dinonaktifkan."
+   ],
+   "rp-partial": [
+    "Data laporan parsial",
+    "Sebagian sumber terakhir diperbarui dua hari lalu.",
+    "Peringatan data parsial tampil di pratinjau dan lampiran mencatat waktu data."
+   ],
+   "rp-insuff": [
+    "Data tidak cukup untuk penilaian",
+    "Data pembanding laporan tidak dapat dimuat.",
+    "Ringkasan eksekutif menampilkan \"Data tidak cukup untuk menilai kinerja\"."
+   ],
+   "rp-cmp": [
+    "Periode pembanding tidak valid",
+    "Periode pembanding laporan tumpang tindih dengan periode laporan.",
+    "Error menjelaskan tumpang tindih dan tidak ada KPI dibandingkan."
+   ],
+   "sr-restrict": [
+    "Akses halaman dibatasi",
+    "Peran tidak boleh membuka Aturan, misalnya lewat tautan langsung.",
+    "State akses dibatasi menggantikan halaman dengan tautan kembali ke Beranda."
+   ],
+   "sr-empty": [
+    "Belum ada rule",
+    "Institusi belum memiliki signal rule untuk ditampilkan.",
+    "Daftar menampilkan state kosong yang menjelaskan cara membuat atau mengusulkan rule."
+   ],
+   "sr-run": [
+    "Run harian gagal",
+    "Evaluasi harian terakhir gagal sehingga jumlah hit tidak terkini.",
+    "Peringatan menampilkan tanggal data berhasil terakhir, jumlah hit tampil sebagai strip, dan Pemantauan menampilkan run yang gagal."
+   ],
+   "sr-src": [
+    "Sistem sumber tidak terhubung",
+    "Core Banking tidak terhubung sehingga rule yang memakai field-nya tidak dapat berjalan.",
+    "Peringatan menjelaskan sumber yang hilang; hasil dan penerbitan rule tersebut diblokir."
+   ],
+   "sr-store": [
+    "Data rule tersimpan tidak dapat dibaca",
+    "Penyimpanan browser tidak dapat dibaca sehingga rule demo ditampilkan menggantikan yang tersimpan.",
+    "Peringatan menjelaskan bahwa perubahan tersimpan tidak tampil dan tidak ada yang tertimpa sampai Anda menyimpan lagi."
+   ],
+   "sr-deny": [
+    "Izin aksi dicabut",
+    "Peran boleh membuka Aturan tetapi tidak lagi boleh membuat, mengusulkan, mereview, atau menerbitkan rule.",
+    "Tombol aksi nonaktif dan upaya langsung menampilkan \"Anda tidak memiliki izin\"."
+   ],
+   "ed-deny": [
+    "Izin aksi dicabut",
+    "Peran boleh membuka rule tetapi tidak lagi boleh menyimpan atau mengirimnya.",
+    "Simpan dan Kirim nonaktif dan upaya langsung ditolak."
+   ],
+   "ed-stale": [
+    "Sebagian data terlalu lama",
+    "Setengah customer memiliki data lebih lama dari batas rule.",
+    "Lihat hasil menampilkan jumlah customer yang tidak dievaluasi karena data usang, beserta peringatan."
+   ],
+   "ed-miss": [
+    "Field sumber tidak punya data",
+    "Field pada kondisi pertama kosong untuk semua customer.",
+    "Lihat hasil menempatkan customer tersebut di Tidak dievaluasi, bukan Tidak cocok, kecuali rule menetapkan lain."
+   ],
+   "ed-map": [
+    "Pemetaan field belum lengkap",
+    "Field pada kondisi pertama belum dipetakan ke kolom sumber.",
+    "Kesiapan data Terblokir, muncul error memblokir; Simpan draft masih bisa tetapi Kirim diblokir."
+   ],
+   "ed-flood": [
+    "Terlalu banyak customer cocok",
+    "Rule akan mencocokkan customer jauh di atas ambang banjir.",
+    "Peringatan muncul di Lihat hasil dan validasi, dan penerbitan meminta konfirmasi kedua."
+   ],
+   "ed-none": [
+    "Tidak ada customer yang cocok",
+    "Kondisi tidak cocok dengan customer mana pun hari ini.",
+    "Lihat hasil menampilkan state kosong yang menyarankan melonggarkan kondisi."
+   ],
+   "ed-thr": [
+    "Ambang tidak valid",
+    "Kondisi pertama berisi nilai yang bukan angka valid.",
+    "Error inline muncul pada kondisi dan Kirim diblokir."
+   ],
+   "ed-contra": [
+    "Kondisi saling bertentangan",
+    "Dua kondisi pada field yang sama tidak mungkin benar bersamaan.",
+    "Peringatan menyebut nomor kondisi yang bertentangan."
+   ],
+   "ed-empgrp": [
+    "Grup kosong",
+    "Grup bersarang tidak berisi kondisi.",
+    "Error memblokir menandai grup dan Kirim diblokir."
+   ],
+   "ed-ovl": [
+    "Rule tumpang tindih",
+    "Rule aktif lain sudah memilih sebagian besar customer yang sama.",
+    "Peringatan menyebut rule yang tumpang tindih agar penulis dapat memutuskan."
+   ],
+   "ed-resfail": [
+    "Simulasi gagal",
+    "Lihat hasil tidak dapat dihitung.",
+    "Drawer hasil menampilkan error dengan Coba lagi; tidak ada yang disimpan."
+   ],
+   "ed-save": [
+    "Penyimpanan gagal",
+    "Server tidak dapat menyimpan rule.",
+    "Error dengan Coba lagi muncul; isian tetap dipertahankan."
+   ],
+   "ed-conflict": [
+    "Rule diubah orang lain",
+    "Pengguna lain menyimpan versi lebih baru saat rule ini dibuka.",
+    "Error menyebut versi terbaru dan menawarkan Muat ulang; tidak ada yang tertimpa."
+   ],
+   "ed-dup": [
+    "Nama sudah dipakai",
+    "Rule lain sudah memakai nama ini.",
+    "Error di bawah field nama meminta nama yang berbeda."
+   ],
+   "ed-resub": [
+    "Diajukan ulang tanpa perubahan",
+    "Rule yang ditolak atau dikembalikan dikirim lagi tanpa menjawab alasan reviewer.",
+    "Pengiriman ditolak dengan pesan agar mengubah rule atau alasan terlebih dahulu."
+   ],
+   "ed-src": [
+    "Sistem sumber tidak terhubung",
+    "Core Banking tidak terhubung sehingga rule yang memakai field-nya tidak dapat berjalan.",
+    "Peringatan menyebut sumber yang hilang; Lihat hasil, pengiriman, dan penerbitan diblokir."
+   ],
+   "rd-gone": [
+    "Rule sudah tidak tersedia",
+    "Admin lain menghapus atau mengarsipkan rule saat halaman dibuka.",
+    "Halaman menampilkan bahwa rule sudah tidak ada, dengan tautan kembali ke daftar."
+   ],
+   "rd-resfail": [
+    "Simulasi gagal",
+    "Lihat hasil tidak dapat dihitung.",
+    "Drawer hasil menampilkan error dengan Coba lagi."
+   ],
+   "rd-deny": [
+    "Izin aksi dicabut",
+    "Peran boleh membuka rule tetapi tidak lagi boleh menyetujui, menolak, atau menerbitkannya.",
+    "Tombol keputusan dan Terbitkan nonaktif dan upaya langsung menampilkan \"Anda tidak memiliki izin\"."
+   ],
+   "rd-rb": [
+    "Rollback gagal",
+    "Pemulihan versi sebelumnya tidak dapat diselesaikan.",
+    "Error menjelaskan bahwa versi saat ini tidak berubah."
+   ],
+   "rd-run": [
+    "Run harian gagal",
+    "Evaluasi harian terakhir gagal.",
+    "Eksekusi menampilkan Gagal dan jumlah hit tampil sebagai strip."
+   ]
+  }
+ },
+ "heal": {
+  "login": {
+   "before": [
+    "lg-invalid",
+    "lg-expired",
+    "lg-api",
+    "lg-locked",
+    "lg-timeout",
+    "lg-pw",
+    "hm-kpi",
+    "hm-opp",
+    "hm-chart"
+   ],
+   "after": [
+    "lg-invalid",
+    "lg-expired",
+    "lg-locked",
+    "lg-pw",
+    "hm-kpi",
+    "hm-opp",
+    "hm-chart"
+   ]
+  },
+  "home": {
+   "before": [
+    "hm-kpi",
+    "hm-opp",
+    "hm-chart",
+    "hm-noopp",
+    "hm-noact",
+    "hm-partial",
+    "hm-rail",
+    "hm-stale",
+    "hm-cfgchk",
+    "hm-noteam",
+    "hm-slow",
+    "r-h-cfg",
+    "r-h-switch",
+    "r-h-invalid",
+    "r-h-data",
+    "a-h-err",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "hm-noopp",
+    "hm-noact",
+    "hm-noteam",
+    "r-h-invalid",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "design": {
+   "before": [
+    "ds-tokens",
+    "ds-copy",
+    "ds-search",
+    "r-ds-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "r-ds-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "opportunity-list": {
+   "before": [
+    "l-empty",
+    "l-noresult",
+    "l-conflict",
+    "l-timeout",
+    "l-forbidden",
+    "l-dup",
+    "l-page",
+    "l-sort",
+    "l-partial",
+    "r-ol-perm",
+    "r-ol-owner",
+    "r-ol-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "l-empty",
+    "l-noresult",
+    "l-conflict",
+    "l-forbidden",
+    "r-ol-perm",
+    "r-ol-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "opportunity-detail": {
+   "before": [
+    "d-expired",
+    "d-missing",
+    "d-nosignal",
+    "d-stale",
+    "d-assigned",
+    "d-forbidden",
+    "d-timeout",
+    "od-side",
+    "od-noact",
+    "r-od-perm",
+    "r-od-restrict",
+    "rc-insuff",
+    "rc-riskexp",
+    "rc-noheld",
+    "rc-unavail",
+    "rc-over",
+    "rc-stale",
+    "rc-norate",
+    "rc-noscore",
+    "rc-unauth",
+    "rc-declined",
+    "rc-none",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "d-expired",
+    "d-assigned",
+    "d-forbidden",
+    "od-noact",
+    "r-od-perm",
+    "r-od-restrict",
+    "rc-riskexp",
+    "rc-unavail",
+    "rc-over",
+    "rc-unauth",
+    "rc-declined",
+    "rc-none",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "take-action": {
+   "before": [
+    "t-missing",
+    "t-date",
+    "t-conflict",
+    "t-assign",
+    "t-duplicate",
+    "t-timeout",
+    "t-save",
+    "t-forbidden",
+    "rc-gone",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "t-missing",
+    "t-date",
+    "t-conflict",
+    "t-assign",
+    "t-duplicate",
+    "t-forbidden",
+    "rc-gone",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "activities": {
+   "before": [
+    "a-empty",
+    "a-stale",
+    "a-pagefail",
+    "a-error",
+    "a-conflict",
+    "r-a-team",
+    "r-a-perm",
+    "r-a-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "a-empty",
+    "r-a-perm",
+    "r-a-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "activity-outcome": {
+   "before": [
+    "o-missing",
+    "o-conv",
+    "o-fu",
+    "o-amt",
+    "o-dup",
+    "o-save",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "o-missing",
+    "o-conv",
+    "o-fu",
+    "o-amt",
+    "o-dup",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "customer-list": {
+   "before": [
+    "cl-noresult",
+    "cl-error",
+    "cl-conflict",
+    "cl-dup",
+    "cl-forbidden",
+    "r-cl-owner",
+    "r-cl-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "cl-noresult",
+    "cl-conflict",
+    "cl-forbidden",
+    "r-cl-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "customer-360": {
+   "before": [
+    "cv-partial",
+    "cp-unavail",
+    "ct-error",
+    "ce-error",
+    "c3-side",
+    "c3-noopp",
+    "c3-noact",
+    "cv-chart",
+    "cp-stale",
+    "r-cv-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "c3-noopp",
+    "c3-noact",
+    "r-cv-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "analytics": {
+   "before": [
+    "an-nodata",
+    "an-partial",
+    "an-chart",
+    "an-invalid",
+    "an-timeout",
+    "an-forbidden",
+    "r-an-data",
+    "r-an-team",
+    "r-an-restrict",
+    "an-cmp",
+    "an-insuff",
+    "an-stage",
+    "an-stale",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "an-nodata",
+    "an-invalid",
+    "an-forbidden",
+    "r-an-restrict",
+    "an-cmp",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "administration": {
+   "before": [
+    "ad-config",
+    "ad-upload",
+    "ad-ftype",
+    "ad-fsize",
+    "ad-color",
+    "ad-font",
+    "ad-save",
+    "r-ad-perm",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "ad-config",
+    "ad-ftype",
+    "ad-fsize",
+    "ad-color",
+    "ad-font",
+    "r-ad-perm",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "audit": {
+   "before": [
+    "a-a-err",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "mylog": {
+   "before": [
+    "a-m-err",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "users": {
+   "before": [
+    "a-u-err",
+    "r-u-cfg",
+    "r-u-team",
+    "r-u-invalid",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "r-u-invalid",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "integration": {
+   "before": [
+    "r-i-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "r-i-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "rules": {
+   "before": [
+    "r-r-restrict",
+    "sr-restrict",
+    "sr-empty",
+    "sr-run",
+    "sr-src",
+    "sr-store",
+    "sr-deny",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "r-r-restrict",
+    "sr-restrict",
+    "sr-deny",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "audience-builder": {
+   "before": [
+    "ab-nomatch",
+    "ab-invalid",
+    "ab-conflict",
+    "ab-unavail",
+    "ab-partial",
+    "ab-count",
+    "ab-preview",
+    "ab-save",
+    "ab-dup",
+    "ab-export",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "ab-nomatch",
+    "ab-invalid",
+    "ab-conflict",
+    "ab-dup",
+    "ab-export",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "engagement-brief": {
+   "before": [
+    "eb-missing",
+    "eb-noaud",
+    "eb-date",
+    "eb-save",
+    "eb-dup",
+    "eb-trans",
+    "eb-unavail",
+    "er-submit",
+    "er-reviewer",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "eb-missing",
+    "eb-noaud",
+    "eb-date",
+    "eb-dup",
+    "eb-trans",
+    "er-reviewer",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "engagement-request": {
+   "before": [
+    "er-rejected",
+    "er-noreason",
+    "er-unauth",
+    "er-dup",
+    "er-status",
+    "er-convert",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "er-rejected",
+    "er-noreason",
+    "er-unauth",
+    "er-dup",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "marketing": {
+   "before": [
+    "mw-briefs",
+    "mw-status",
+    "r-mw-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "r-mw-restrict",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "export": {
+   "before": [
+    "ex-empty",
+    "ex-perm",
+    "ex-fail",
+    "ex-name",
+    "ex-format",
+    "ex-stale",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "ex-perm",
+    "ex-name",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "reports": {
+   "before": [
+    "rp-fail",
+    "rp-scope",
+    "rp-saved",
+    "rp-empty",
+    "rp-partial",
+    "rp-insuff",
+    "rp-cmp",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "rp-scope",
+    "rp-saved",
+    "rp-empty",
+    "rp-cmp",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "signal-rule": {
+   "before": [
+    "ed-deny",
+    "ed-stale",
+    "ed-miss",
+    "ed-map",
+    "ed-flood",
+    "ed-none",
+    "ed-thr",
+    "ed-contra",
+    "ed-empgrp",
+    "ed-ovl",
+    "ed-resfail",
+    "ed-save",
+    "ed-conflict",
+    "ed-dup",
+    "ed-resub",
+    "ed-src",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "ed-deny",
+    "ed-miss",
+    "ed-map",
+    "ed-flood",
+    "ed-none",
+    "ed-thr",
+    "ed-contra",
+    "ed-empgrp",
+    "ed-ovl",
+    "ed-dup",
+    "ed-resub",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  },
+  "signal-rule-detail": {
+   "before": [
+    "rd-gone",
+    "rd-resfail",
+    "rd-deny",
+    "rd-rb",
+    "rd-run",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ],
+   "after": [
+    "rd-gone",
+    "rd-deny",
+    "lg-invalid",
+    "lg-expired",
+    "lg-api"
+   ]
+  }
+ },
+ "on": {
+  "ids": [
+   "lg-invalid",
+   "hm-opp",
+   "hm-cfgchk",
+   "l-empty",
+   "l-sort",
+   "d-forbidden",
+   "t-timeout",
+   "a-conflict",
+   "cl-noresult",
+   "ct-error",
+   "cv-chart",
+   "an-forbidden",
+   "ad-save",
+   "r-ol-restrict",
+   "r-cl-restrict",
+   "a-m-err",
+   "r-r-restrict",
+   "ab-preview",
+   "eb-save",
+   "er-noreason",
+   "r-mw-restrict",
+   "rc-norate",
+   "ex-perm",
+   "an-stage",
+   "rp-insuff",
+   "sr-deny",
+   "ed-thr",
+   "ed-dup"
+  ],
+  "on": [
+   [
+    "login",
+    "invalid",
+    true
+   ],
+   [
+    "login",
+    "expired",
+    false
+   ],
+   [
+    "login",
+    "error",
+    false
+   ],
+   [
+    "login",
+    "locked",
+    false
+   ],
+   [
+    "login",
+    "timeout",
+    false
+   ],
+   [
+    "login",
+    "pw",
+    false
+   ],
+   [
+    "home",
+    "kpi",
+    false
+   ],
+   [
+    "home",
+    "opp",
+    true
+   ],
+   [
+    "home",
+    "chart",
+    false
+   ],
+   [
+    "home",
+    "noopp",
+    false
+   ],
+   [
+    "home",
+    "noact",
+    false
+   ],
+   [
+    "home",
+    "partial",
+    false
+   ],
+   [
+    "home",
+    "rail",
+    false
+   ],
+   [
+    "home",
+    "stale",
+    false
+   ],
+   [
+    "home",
+    "cfgchk",
+    true
+   ],
+   [
+    "home",
+    "noteam",
+    false
+   ],
+   [
+    "design",
+    "tokens",
+    false
+   ],
+   [
+    "design",
+    "copyfail",
+    false
+   ],
+   [
+    "design",
+    "dssearch",
+    false
+   ],
+   [
+    "design",
+    "restricted",
+    false
+   ],
+   [
+    "home",
+    "slow",
+    false
+   ],
+   [
+    "opportunity-list",
+    "empty",
+    true
+   ],
+   [
+    "opportunity-list",
+    "noresult",
+    false
+   ],
+   [
+    "opportunity-list",
+    "conflict",
+    false
+   ],
+   [
+    "opportunity-list",
+    "timeout",
+    false
+   ],
+   [
+    "opportunity-list",
+    "forbidden",
+    false
+   ],
+   [
+    "opportunity-list",
+    "dup",
+    false
+   ],
+   [
+    "opportunity-list",
+    "pagefail",
+    false
+   ],
+   [
+    "opportunity-list",
+    "sortfail",
+    true
+   ],
+   [
+    "opportunity-list",
+    "partial",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "expired",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "missing",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "nosignal",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "stale",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "assigned",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "forbidden",
+    true
+   ],
+   [
+    "opportunity-detail",
+    "timeout",
+    false
+   ],
+   [
+    "take-action",
+    "missing",
+    false
+   ],
+   [
+    "take-action",
+    "date",
+    false
+   ],
+   [
+    "take-action",
+    "conflict",
+    false
+   ],
+   [
+    "take-action",
+    "assign",
+    false
+   ],
+   [
+    "take-action",
+    "duplicate",
+    false
+   ],
+   [
+    "take-action",
+    "timeout",
+    true
+   ],
+   [
+    "take-action",
+    "save",
+    false
+   ],
+   [
+    "take-action",
+    "forbidden",
+    false
+   ],
+   [
+    "activities",
+    "empty",
+    false
+   ],
+   [
+    "activities",
+    "stale",
+    false
+   ],
+   [
+    "activities",
+    "pagefail",
+    false
+   ],
+   [
+    "activities",
+    "error",
+    false
+   ],
+   [
+    "activities",
+    "conflict",
+    true
+   ],
+   [
+    "activity-outcome",
+    "missing",
+    false
+   ],
+   [
+    "activity-outcome",
+    "conv",
+    false
+   ],
+   [
+    "activity-outcome",
+    "fu",
+    false
+   ],
+   [
+    "activity-outcome",
+    "amt",
+    false
+   ],
+   [
+    "activity-outcome",
+    "duplicate",
+    false
+   ],
+   [
+    "activity-outcome",
+    "save",
+    false
+   ],
+   [
+    "customer-list",
+    "noresult",
+    true
+   ],
+   [
+    "customer-list",
+    "error",
+    false
+   ],
+   [
+    "customer-list",
+    "conflict",
+    false
+   ],
+   [
+    "customer-list",
+    "dup",
+    false
+   ],
+   [
+    "customer-list",
+    "forbidden",
+    false
+   ],
+   [
+    "customer-360",
+    "partial",
+    false
+   ],
+   [
+    "customer-360",
+    "pfdown",
+    false
+   ],
+   [
+    "customer-360",
+    "txerr",
+    true
+   ],
+   [
+    "customer-360",
+    "enerr",
+    false
+   ],
+   [
+    "customer-360",
+    "side",
+    false
+   ],
+   [
+    "customer-360",
+    "c3noopp",
+    false
+   ],
+   [
+    "customer-360",
+    "c3noact",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "odside",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "odnoact",
+    false
+   ],
+   [
+    "customer-360",
+    "chart",
+    true
+   ],
+   [
+    "customer-360",
+    "stale",
+    false
+   ],
+   [
+    "analytics",
+    "empty",
+    false
+   ],
+   [
+    "analytics",
+    "partial",
+    false
+   ],
+   [
+    "analytics",
+    "chart",
+    false
+   ],
+   [
+    "analytics",
+    "invalid",
+    false
+   ],
+   [
+    "analytics",
+    "timeout",
+    false
+   ],
+   [
+    "analytics",
+    "forbidden",
+    true
+   ],
+   [
+    "administration",
+    "config",
+    false
+   ],
+   [
+    "administration",
+    "upload",
+    false
+   ],
+   [
+    "administration",
+    "ftype",
+    false
+   ],
+   [
+    "administration",
+    "fsize",
+    false
+   ],
+   [
+    "administration",
+    "color",
+    false
+   ],
+   [
+    "administration",
+    "font",
+    false
+   ],
+   [
+    "administration",
+    "savefail",
+    true
+   ],
+   [
+    "home",
+    "rolecfg",
+    false
+   ],
+   [
+    "home",
+    "roleswitch",
+    false
+   ],
+   [
+    "home",
+    "roleinvalid",
+    false
+   ],
+   [
+    "home",
+    "roledata",
+    false
+   ],
+   [
+    "opportunity-list",
+    "actdeny",
+    false
+   ],
+   [
+    "opportunity-list",
+    "noowner",
+    false
+   ],
+   [
+    "opportunity-list",
+    "restricted",
+    true
+   ],
+   [
+    "opportunity-detail",
+    "actdeny",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "restricted",
+    false
+   ],
+   [
+    "activities",
+    "noteam",
+    false
+   ],
+   [
+    "activities",
+    "actdeny",
+    false
+   ],
+   [
+    "activities",
+    "restricted",
+    false
+   ],
+   [
+    "customer-list",
+    "noowner",
+    false
+   ],
+   [
+    "customer-list",
+    "restricted",
+    true
+   ],
+   [
+    "customer-360",
+    "restricted",
+    false
+   ],
+   [
+    "analytics",
+    "roledata",
+    false
+   ],
+   [
+    "analytics",
+    "noteam",
+    false
+   ],
+   [
+    "analytics",
+    "restricted",
+    false
+   ],
+   [
+    "administration",
+    "actdeny",
+    false
+   ],
+   [
+    "audit",
+    "logerr",
+    false
+   ],
+   [
+    "mylog",
+    "logerr",
+    true
+   ],
+   [
+    "users",
+    "logerr",
+    false
+   ],
+   [
+    "home",
+    "logerr",
+    false
+   ],
+   [
+    "users",
+    "rolecfg",
+    false
+   ],
+   [
+    "users",
+    "noteam",
+    false
+   ],
+   [
+    "users",
+    "roleinvalid",
+    false
+   ],
+   [
+    "integration",
+    "restricted",
+    false
+   ],
+   [
+    "rules",
+    "restricted",
+    true
+   ],
+   [
+    "audience-builder",
+    "nomatch",
+    false
+   ],
+   [
+    "audience-builder",
+    "invalid",
+    false
+   ],
+   [
+    "audience-builder",
+    "conflict",
+    false
+   ],
+   [
+    "audience-builder",
+    "custdown",
+    false
+   ],
+   [
+    "audience-builder",
+    "partial",
+    false
+   ],
+   [
+    "audience-builder",
+    "nocount",
+    false
+   ],
+   [
+    "audience-builder",
+    "previewfail",
+    true
+   ],
+   [
+    "audience-builder",
+    "savefail",
+    false
+   ],
+   [
+    "audience-builder",
+    "dupname",
+    false
+   ],
+   [
+    "audience-builder",
+    "exportdeny",
+    false
+   ],
+   [
+    "engagement-brief",
+    "missing",
+    false
+   ],
+   [
+    "engagement-brief",
+    "noaud",
+    false
+   ],
+   [
+    "engagement-brief",
+    "date",
+    false
+   ],
+   [
+    "engagement-brief",
+    "savefail",
+    true
+   ],
+   [
+    "engagement-brief",
+    "dupsubmit",
+    false
+   ],
+   [
+    "engagement-brief",
+    "trans",
+    false
+   ],
+   [
+    "engagement-brief",
+    "briefdown",
+    false
+   ],
+   [
+    "engagement-brief",
+    "reqfail",
+    false
+   ],
+   [
+    "engagement-brief",
+    "noreviewer",
+    false
+   ],
+   [
+    "engagement-request",
+    "rejected",
+    false
+   ],
+   [
+    "engagement-request",
+    "noreason",
+    true
+   ],
+   [
+    "engagement-request",
+    "unauth",
+    false
+   ],
+   [
+    "engagement-request",
+    "dupreview",
+    false
+   ],
+   [
+    "engagement-request",
+    "statusdown",
+    false
+   ],
+   [
+    "engagement-request",
+    "convfail",
+    false
+   ],
+   [
+    "marketing",
+    "briefdown",
+    false
+   ],
+   [
+    "marketing",
+    "statusdown",
+    false
+   ],
+   [
+    "marketing",
+    "restricted",
+    true
+   ],
+   [
+    "opportunity-detail",
+    "insuff",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "riskexp",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "noheld",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "unavail",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "overalloc",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "stalebal",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "norate",
+    true
+   ],
+   [
+    "opportunity-detail",
+    "noscore",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "rxdeny",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "declined",
+    false
+   ],
+   [
+    "opportunity-detail",
+    "norec",
+    false
+   ],
+   [
+    "take-action",
+    "gone",
+    false
+   ],
+   [
+    "export",
+    "expempty",
+    false
+   ],
+   [
+    "export",
+    "expperm",
+    true
+   ],
+   [
+    "export",
+    "expfail",
+    false
+   ],
+   [
+    "export",
+    "expname",
+    false
+   ],
+   [
+    "export",
+    "expfmt",
+    false
+   ],
+   [
+    "export",
+    "expstale",
+    false
+   ],
+   [
+    "analytics",
+    "badcmp",
+    false
+   ],
+   [
+    "analytics",
+    "insuff",
+    false
+   ],
+   [
+    "analytics",
+    "stage",
+    true
+   ],
+   [
+    "analytics",
+    "stale",
+    false
+   ],
+   [
+    "reports",
+    "rpfail",
+    false
+   ],
+   [
+    "reports",
+    "rpscope",
+    false
+   ],
+   [
+    "reports",
+    "rpsaved",
+    false
+   ],
+   [
+    "reports",
+    "rpempty",
+    false
+   ],
+   [
+    "reports",
+    "rppartial",
+    false
+   ],
+   [
+    "reports",
+    "insuff",
+    true
+   ],
+   [
+    "reports",
+    "badcmp",
+    false
+   ],
+   [
+    "rules",
+    "restricted",
+    true
+   ],
+   [
+    "rules",
+    "srempty",
+    false
+   ],
+   [
+    "rules",
+    "srrun",
+    false
+   ],
+   [
+    "rules",
+    "srsrc",
+    false
+   ],
+   [
+    "rules",
+    "srstore",
+    false
+   ],
+   [
+    "rules",
+    "actdeny",
+    true
+   ],
+   [
+    "signal-rule",
+    "actdeny",
+    false
+   ],
+   [
+    "signal-rule",
+    "srstale",
+    false
+   ],
+   [
+    "signal-rule",
+    "srmiss",
+    false
+   ],
+   [
+    "signal-rule",
+    "srmap",
+    false
+   ],
+   [
+    "signal-rule",
+    "srflood",
+    false
+   ],
+   [
+    "signal-rule",
+    "srnores",
+    false
+   ],
+   [
+    "signal-rule",
+    "srbadthr",
+    true
+   ],
+   [
+    "signal-rule",
+    "srcontra",
+    false
+   ],
+   [
+    "signal-rule",
+    "srempgrp",
+    false
+   ],
+   [
+    "signal-rule",
+    "srovl",
+    false
+   ],
+   [
+    "signal-rule",
+    "srresfail",
+    false
+   ],
+   [
+    "signal-rule",
+    "srsavefail",
+    false
+   ],
+   [
+    "signal-rule",
+    "srconflict",
+    false
+   ],
+   [
+    "signal-rule",
+    "srdup",
+    true
+   ],
+   [
+    "signal-rule",
+    "srresub",
+    false
+   ],
+   [
+    "signal-rule",
+    "srsrc",
+    false
+   ],
+   [
+    "signal-rule-detail",
+    "srgone",
+    false
+   ],
+   [
+    "signal-rule-detail",
+    "srresfail",
+    false
+   ],
+   [
+    "signal-rule-detail",
+    "actdeny",
+    false
+   ],
+   [
+    "signal-rule-detail",
+    "srrbfail",
+    false
+   ],
+   [
+    "signal-rule-detail",
+    "srrun",
+    false
+   ]
+  ],
+  "any": [
+   [
+    "invalid",
+    true
+   ],
+   [
+    "expired",
+    false
+   ],
+   [
+    "error",
+    false
+   ],
+   [
+    "locked",
+    false
+   ],
+   [
+    "timeout",
+    true
+   ],
+   [
+    "pw",
+    false
+   ],
+   [
+    "kpi",
+    false
+   ],
+   [
+    "opp",
+    true
+   ],
+   [
+    "chart",
+    true
+   ],
+   [
+    "noopp",
+    false
+   ],
+   [
+    "noact",
+    false
+   ],
+   [
+    "partial",
+    false
+   ],
+   [
+    "rail",
+    false
+   ],
+   [
+    "stale",
+    false
+   ],
+   [
+    "cfgchk",
+    true
+   ],
+   [
+    "noteam",
+    false
+   ],
+   [
+    "tokens",
+    false
+   ],
+   [
+    "copyfail",
+    false
+   ],
+   [
+    "dssearch",
+    false
+   ],
+   [
+    "restricted",
+    true
+   ],
+   [
+    "slow",
+    false
+   ],
+   [
+    "empty",
+    true
+   ],
+   [
+    "noresult",
+    true
+   ],
+   [
+    "conflict",
+    true
+   ],
+   [
+    "forbidden",
+    true
+   ],
+   [
+    "dup",
+    false
+   ],
+   [
+    "pagefail",
+    false
+   ],
+   [
+    "sortfail",
+    true
+   ],
+   [
+    "missing",
+    false
+   ],
+   [
+    "nosignal",
+    false
+   ],
+   [
+    "assigned",
+    false
+   ],
+   [
+    "date",
+    false
+   ],
+   [
+    "assign",
+    false
+   ],
+   [
+    "duplicate",
+    false
+   ],
+   [
+    "save",
+    false
+   ],
+   [
+    "conv",
+    false
+   ],
+   [
+    "fu",
+    false
+   ],
+   [
+    "amt",
+    false
+   ],
+   [
+    "pfdown",
+    false
+   ],
+   [
+    "txerr",
+    true
+   ],
+   [
+    "enerr",
+    false
+   ],
+   [
+    "side",
+    false
+   ],
+   [
+    "c3noopp",
+    false
+   ],
+   [
+    "c3noact",
+    false
+   ],
+   [
+    "odside",
+    false
+   ],
+   [
+    "odnoact",
+    false
+   ],
+   [
+    "config",
+    false
+   ],
+   [
+    "upload",
+    false
+   ],
+   [
+    "ftype",
+    false
+   ],
+   [
+    "fsize",
+    false
+   ],
+   [
+    "color",
+    false
+   ],
+   [
+    "font",
+    false
+   ],
+   [
+    "savefail",
+    true
+   ],
+   [
+    "rolecfg",
+    false
+   ],
+   [
+    "roleswitch",
+    false
+   ],
+   [
+    "roleinvalid",
+    false
+   ],
+   [
+    "roledata",
+    false
+   ],
+   [
+    "actdeny",
+    true
+   ],
+   [
+    "noowner",
+    false
+   ],
+   [
+    "logerr",
+    true
+   ],
+   [
+    "nomatch",
+    false
+   ],
+   [
+    "custdown",
+    false
+   ],
+   [
+    "nocount",
+    false
+   ],
+   [
+    "previewfail",
+    true
+   ],
+   [
+    "dupname",
+    false
+   ],
+   [
+    "exportdeny",
+    false
+   ],
+   [
+    "noaud",
+    false
+   ],
+   [
+    "dupsubmit",
+    false
+   ],
+   [
+    "trans",
+    false
+   ],
+   [
+    "briefdown",
+    false
+   ],
+   [
+    "reqfail",
+    false
+   ],
+   [
+    "noreviewer",
+    false
+   ],
+   [
+    "rejected",
+    false
+   ],
+   [
+    "noreason",
+    true
+   ],
+   [
+    "unauth",
+    false
+   ],
+   [
+    "dupreview",
+    false
+   ],
+   [
+    "statusdown",
+    false
+   ],
+   [
+    "convfail",
+    false
+   ],
+   [
+    "insuff",
+    true
+   ],
+   [
+    "riskexp",
+    false
+   ],
+   [
+    "noheld",
+    false
+   ],
+   [
+    "unavail",
+    false
+   ],
+   [
+    "overalloc",
+    false
+   ],
+   [
+    "stalebal",
+    false
+   ],
+   [
+    "norate",
+    true
+   ],
+   [
+    "noscore",
+    false
+   ],
+   [
+    "rxdeny",
+    false
+   ],
+   [
+    "declined",
+    false
+   ],
+   [
+    "norec",
+    false
+   ],
+   [
+    "gone",
+    false
+   ],
+   [
+    "expempty",
+    false
+   ],
+   [
+    "expperm",
+    true
+   ],
+   [
+    "expfail",
+    false
+   ],
+   [
+    "expname",
+    false
+   ],
+   [
+    "expfmt",
+    false
+   ],
+   [
+    "expstale",
+    false
+   ],
+   [
+    "badcmp",
+    false
+   ],
+   [
+    "stage",
+    true
+   ],
+   [
+    "rpfail",
+    false
+   ],
+   [
+    "rpscope",
+    false
+   ],
+   [
+    "rpsaved",
+    false
+   ],
+   [
+    "rpempty",
+    false
+   ],
+   [
+    "rppartial",
+    false
+   ],
+   [
+    "srempty",
+    false
+   ],
+   [
+    "srrun",
+    false
+   ],
+   [
+    "srsrc",
+    false
+   ],
+   [
+    "srstore",
+    false
+   ],
+   [
+    "srstale",
+    false
+   ],
+   [
+    "srmiss",
+    false
+   ],
+   [
+    "srmap",
+    false
+   ],
+   [
+    "srflood",
+    false
+   ],
+   [
+    "srnores",
+    false
+   ],
+   [
+    "srbadthr",
+    true
+   ],
+   [
+    "srcontra",
+    false
+   ],
+   [
+    "srempgrp",
+    false
+   ],
+   [
+    "srovl",
+    false
+   ],
+   [
+    "srresfail",
+    false
+   ],
+   [
+    "srsavefail",
+    false
+   ],
+   [
+    "srconflict",
+    false
+   ],
+   [
+    "srdup",
+    true
+   ],
+   [
+    "srresub",
+    false
+   ],
+   [
+    "srgone",
+    false
+   ],
+   [
+    "srrbfail",
+    false
+   ]
+  ]
+ },
+ "api": [
+  {
+   "k": 0,
+   "fx": [],
+   "out": {
+    "ok": "ok"
+   },
+   "slow": false
+  },
+  {
+   "k": 1,
+   "fx": [
+    "session"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 2,
+   "fx": [
+    "forbidden"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 3,
+   "fx": [
+    "session",
+    "forbidden"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 4,
+   "fx": [
+    "timeout"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 5,
+   "fx": [
+    "session",
+    "timeout"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 6,
+   "fx": [
+    "forbidden",
+    "timeout"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 7,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 8,
+   "fx": [
+    "unavailable"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 9,
+   "fx": [
+    "session",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 10,
+   "fx": [
+    "forbidden",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 11,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 12,
+   "fx": [
+    "timeout",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 13,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 14,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 15,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 16,
+   "fx": [
+    "error"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": false
+  },
+  {
+   "k": 17,
+   "fx": [
+    "session",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 18,
+   "fx": [
+    "forbidden",
+    "error"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 19,
+   "fx": [
+    "session",
+    "forbidden",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 20,
+   "fx": [
+    "timeout",
+    "error"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 21,
+   "fx": [
+    "session",
+    "timeout",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 22,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 23,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 24,
+   "fx": [
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 25,
+   "fx": [
+    "session",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 26,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 27,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 28,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 29,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 30,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 31,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 32,
+   "fx": [
+    "roledata"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": false
+  },
+  {
+   "k": 33,
+   "fx": [
+    "session",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 34,
+   "fx": [
+    "forbidden",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 35,
+   "fx": [
+    "session",
+    "forbidden",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 36,
+   "fx": [
+    "timeout",
+    "roledata"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 37,
+   "fx": [
+    "session",
+    "timeout",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 38,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 39,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 40,
+   "fx": [
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 41,
+   "fx": [
+    "session",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 42,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 43,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 44,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 45,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 46,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 47,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 48,
+   "fx": [
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": false
+  },
+  {
+   "k": 49,
+   "fx": [
+    "session",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 50,
+   "fx": [
+    "forbidden",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 51,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 52,
+   "fx": [
+    "timeout",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 53,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 54,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 55,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 56,
+   "fx": [
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 57,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 58,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 59,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 60,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 61,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 62,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 63,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 64,
+   "fx": [
+    "save"
+   ],
+   "out": {
+    "reject": "save"
+   },
+   "slow": false
+  },
+  {
+   "k": 65,
+   "fx": [
+    "session",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 66,
+   "fx": [
+    "forbidden",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 67,
+   "fx": [
+    "session",
+    "forbidden",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 68,
+   "fx": [
+    "timeout",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 69,
+   "fx": [
+    "session",
+    "timeout",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 70,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 71,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 72,
+   "fx": [
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 73,
+   "fx": [
+    "session",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 74,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 75,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 76,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 77,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 78,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 79,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 80,
+   "fx": [
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": false
+  },
+  {
+   "k": 81,
+   "fx": [
+    "session",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 82,
+   "fx": [
+    "forbidden",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 83,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 84,
+   "fx": [
+    "timeout",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 85,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 86,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 87,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 88,
+   "fx": [
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 89,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 90,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 91,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 92,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 93,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 94,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 95,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 96,
+   "fx": [
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": false
+  },
+  {
+   "k": 97,
+   "fx": [
+    "session",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 98,
+   "fx": [
+    "forbidden",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 99,
+   "fx": [
+    "session",
+    "forbidden",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 100,
+   "fx": [
+    "timeout",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 101,
+   "fx": [
+    "session",
+    "timeout",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 102,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 103,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 104,
+   "fx": [
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 105,
+   "fx": [
+    "session",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 106,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 107,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 108,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 109,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 110,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 111,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 112,
+   "fx": [
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": false
+  },
+  {
+   "k": 113,
+   "fx": [
+    "session",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 114,
+   "fx": [
+    "forbidden",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 115,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 116,
+   "fx": [
+    "timeout",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 117,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 118,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 119,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 120,
+   "fx": [
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": false
+  },
+  {
+   "k": 121,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 122,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": false
+  },
+  {
+   "k": 123,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": false
+  },
+  {
+   "k": 124,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 125,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 126,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 127,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 128,
+   "fx": [
+    "slow"
+   ],
+   "out": {
+    "ok": "ok"
+   },
+   "slow": true
+  },
+  {
+   "k": 129,
+   "fx": [
+    "session",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 130,
+   "fx": [
+    "forbidden",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 131,
+   "fx": [
+    "session",
+    "forbidden",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 132,
+   "fx": [
+    "timeout",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 133,
+   "fx": [
+    "session",
+    "timeout",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 134,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 135,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 136,
+   "fx": [
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 137,
+   "fx": [
+    "session",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 138,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 139,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 140,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 141,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 142,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 143,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 144,
+   "fx": [
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": true
+  },
+  {
+   "k": 145,
+   "fx": [
+    "session",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 146,
+   "fx": [
+    "forbidden",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 147,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 148,
+   "fx": [
+    "timeout",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 149,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 150,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 151,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 152,
+   "fx": [
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 153,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 154,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 155,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 156,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 157,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 158,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 159,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 160,
+   "fx": [
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": true
+  },
+  {
+   "k": 161,
+   "fx": [
+    "session",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 162,
+   "fx": [
+    "forbidden",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 163,
+   "fx": [
+    "session",
+    "forbidden",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 164,
+   "fx": [
+    "timeout",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 165,
+   "fx": [
+    "session",
+    "timeout",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 166,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 167,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 168,
+   "fx": [
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 169,
+   "fx": [
+    "session",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 170,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 171,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 172,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 173,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 174,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 175,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 176,
+   "fx": [
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": true
+  },
+  {
+   "k": 177,
+   "fx": [
+    "session",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 178,
+   "fx": [
+    "forbidden",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 179,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 180,
+   "fx": [
+    "timeout",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 181,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 182,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 183,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 184,
+   "fx": [
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 185,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 186,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 187,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 188,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 189,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 190,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 191,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 192,
+   "fx": [
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "save"
+   },
+   "slow": true
+  },
+  {
+   "k": 193,
+   "fx": [
+    "session",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 194,
+   "fx": [
+    "forbidden",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 195,
+   "fx": [
+    "session",
+    "forbidden",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 196,
+   "fx": [
+    "timeout",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 197,
+   "fx": [
+    "session",
+    "timeout",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 198,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 199,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 200,
+   "fx": [
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 201,
+   "fx": [
+    "session",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 202,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 203,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 204,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 205,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 206,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 207,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 208,
+   "fx": [
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": true
+  },
+  {
+   "k": 209,
+   "fx": [
+    "session",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 210,
+   "fx": [
+    "forbidden",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 211,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 212,
+   "fx": [
+    "timeout",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 213,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 214,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 215,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 216,
+   "fx": [
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 217,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 218,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 219,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 220,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 221,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 222,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 223,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 224,
+   "fx": [
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": true
+  },
+  {
+   "k": 225,
+   "fx": [
+    "session",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 226,
+   "fx": [
+    "forbidden",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 227,
+   "fx": [
+    "session",
+    "forbidden",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 228,
+   "fx": [
+    "timeout",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 229,
+   "fx": [
+    "session",
+    "timeout",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 230,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 231,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 232,
+   "fx": [
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 233,
+   "fx": [
+    "session",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 234,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 235,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 236,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 237,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 238,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 239,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 240,
+   "fx": [
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "error"
+   },
+   "slow": true
+  },
+  {
+   "k": 241,
+   "fx": [
+    "session",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 242,
+   "fx": [
+    "forbidden",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 243,
+   "fx": [
+    "session",
+    "forbidden",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 244,
+   "fx": [
+    "timeout",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 245,
+   "fx": [
+    "session",
+    "timeout",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 246,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 247,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 248,
+   "fx": [
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "unavailable"
+   },
+   "slow": true
+  },
+  {
+   "k": 249,
+   "fx": [
+    "session",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 250,
+   "fx": [
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 251,
+   "fx": [
+    "session",
+    "forbidden",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 252,
+   "fx": [
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "timeout"
+   },
+   "slow": true
+  },
+  {
+   "k": 253,
+   "fx": [
+    "session",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  },
+  {
+   "k": 254,
+   "fx": [
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "forbidden"
+   },
+   "slow": true
+  },
+  {
+   "k": 255,
+   "fx": [
+    "session",
+    "forbidden",
+    "timeout",
+    "unavailable",
+    "error",
+    "roledata",
+    "save",
+    "slow"
+   ],
+   "out": {
+    "reject": "session"
+   },
+   "slow": true
+  }
+ ]
+}

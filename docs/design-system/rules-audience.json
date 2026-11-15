@@ -1,0 +1,1002 @@
+{
+ "note": "Who a rule is for in the Rules log (RLG-07): `DS` is the Design System of Kora, `Skill` the Praisindo skill. `prefixes` gives the default of an area, `ids` the exceptions; the first version came from the skill triage (U = DS and Skill, D and X = DS) and awaits the owner's confirmation (RG-04).",
+ "default": [
+  "DS"
+ ],
+ "prefixes": {
+  "AX": [
+   "DS",
+   "Skill"
+  ],
+  "BD": [
+   "DS",
+   "Skill"
+  ],
+  "BT": [
+   "DS",
+   "Skill"
+  ],
+  "CD": [
+   "DS",
+   "Skill"
+  ],
+  "DL": [
+   "DS",
+   "Skill"
+  ],
+  "FM": [
+   "DS",
+   "Skill"
+  ],
+  "GN": [
+   "DS",
+   "Skill"
+  ],
+  "MO": [
+   "DS",
+   "Skill"
+  ],
+  "NT": [
+   "DS",
+   "Skill"
+  ],
+  "PC": [
+   "DS",
+   "Skill"
+  ],
+  "PR": [
+   "DS",
+   "Skill"
+  ],
+  "RG": [
+   "DS",
+   "Skill"
+  ],
+  "UN": [
+   "DS",
+   "Skill"
+  ],
+  "SK": [
+   "Skill"
+  ],
+  "RLG": [
+   "DS"
+  ]
+ },
+ "ids": {
+  "AV-02": [
+   "DS",
+   "Skill"
+  ],
+  "AV-03": [
+   "DS",
+   "Skill"
+  ],
+  "AV-04": [
+   "DS",
+   "Skill"
+  ],
+  "AX-03": [
+   "DS"
+  ],
+  "BD-14": [
+   "DS"
+  ],
+  "BG-04": [
+   "DS",
+   "Skill"
+  ],
+  "BG-05": [
+   "DS",
+   "Skill"
+  ],
+  "BG-07": [
+   "DS",
+   "Skill"
+  ],
+  "BG-08": [
+   "DS",
+   "Skill"
+  ],
+  "BK-01": [
+   "DS",
+   "Skill"
+  ],
+  "BN-01": [
+   "DS",
+   "Skill"
+  ],
+  "BR-01": [
+   "DS",
+   "Skill"
+  ],
+  "BR-02": [
+   "DS",
+   "Skill"
+  ],
+  "BR-03": [
+   "DS",
+   "Skill"
+  ],
+  "BR-04": [
+   "DS",
+   "Skill"
+  ],
+  "BR-05": [
+   "DS",
+   "Skill"
+  ],
+  "BR-06": [
+   "DS",
+   "Skill"
+  ],
+  "BR-07": [
+   "DS",
+   "Skill"
+  ],
+  "BR-08": [
+   "DS",
+   "Skill"
+  ],
+  "BT-07": [
+   "DS"
+  ],
+  "CD-13": [
+   "DS"
+  ],
+  "CD-14": [
+   "DS"
+  ],
+  "CD-16": [
+   "DS"
+  ],
+  "CD-17": [
+   "DS"
+  ],
+  "CD-18": [
+   "DS"
+  ],
+  "CD-19": [
+   "DS"
+  ],
+  "CH-01": [
+   "DS",
+   "Skill"
+  ],
+  "CH-02": [
+   "DS",
+   "Skill"
+  ],
+  "CH-03": [
+   "DS",
+   "Skill"
+  ],
+  "CH-04": [
+   "DS",
+   "Skill"
+  ],
+  "CH-05": [
+   "DS",
+   "Skill"
+  ],
+  "CH-06": [
+   "DS",
+   "Skill"
+  ],
+  "CH-07": [
+   "DS",
+   "Skill"
+  ],
+  "CH-08": [
+   "DS",
+   "Skill"
+  ],
+  "CH-09": [
+   "DS",
+   "Skill"
+  ],
+  "CH-10": [
+   "DS",
+   "Skill"
+  ],
+  "CL-01": [
+   "DS",
+   "Skill"
+  ],
+  "CL-02": [
+   "DS",
+   "Skill"
+  ],
+  "CL-03": [
+   "DS",
+   "Skill"
+  ],
+  "CODE-01": [
+   "DS",
+   "Skill"
+  ],
+  "CODE-02": [
+   "DS",
+   "Skill"
+  ],
+  "CP-01": [
+   "DS",
+   "Skill"
+  ],
+  "CP-02": [
+   "DS",
+   "Skill"
+  ],
+  "CP-03": [
+   "DS",
+   "Skill"
+  ],
+  "CP-04": [
+   "DS",
+   "Skill"
+  ],
+  "CP-05": [
+   "DS",
+   "Skill"
+  ],
+  "CP-06": [
+   "DS",
+   "Skill"
+  ],
+  "CP-07": [
+   "DS",
+   "Skill"
+  ],
+  "CU-02": [
+   "DS",
+   "Skill"
+  ],
+  "DC-01": [
+   "DS",
+   "Skill"
+  ],
+  "DK-01": [
+   "DS",
+   "Skill"
+  ],
+  "DK-02": [
+   "DS",
+   "Skill"
+  ],
+  "DK-03": [
+   "DS",
+   "Skill"
+  ],
+  "DK-04": [
+   "DS",
+   "Skill"
+  ],
+  "DK-05": [
+   "DS",
+   "Skill"
+  ],
+  "DK-06": [
+   "DS",
+   "Skill"
+  ],
+  "DK-07": [
+   "DS",
+   "Skill"
+  ],
+  "DK-08": [
+   "DS",
+   "Skill"
+  ],
+  "DK-09": [
+   "DS",
+   "Skill"
+  ],
+  "DK-10": [
+   "DS",
+   "Skill"
+  ],
+  "DK-11": [
+   "DS",
+   "Skill"
+  ],
+  "DK-12": [
+   "DS",
+   "Skill"
+  ],
+  "DK-13": [
+   "DS",
+   "Skill"
+  ],
+  "DK-14": [
+   "DS",
+   "Skill"
+  ],
+  "DK-15": [
+   "DS",
+   "Skill"
+  ],
+  "DK-16": [
+   "DS",
+   "Skill"
+  ],
+  "DK-17": [
+   "DS",
+   "Skill"
+  ],
+  "DK-18": [
+   "DS",
+   "Skill"
+  ],
+  "DK-19": [
+   "DS",
+   "Skill"
+  ],
+  "DK-20": [
+   "DS",
+   "Skill"
+  ],
+  "DK-21": [
+   "DS",
+   "Skill"
+  ],
+  "DK-22": [
+   "DS",
+   "Skill"
+  ],
+  "DR-01": [
+   "DS",
+   "Skill"
+  ],
+  "DR-02": [
+   "DS",
+   "Skill"
+  ],
+  "DR-03": [
+   "DS",
+   "Skill"
+  ],
+  "DR-04": [
+   "DS",
+   "Skill"
+  ],
+  "DR-05": [
+   "DS",
+   "Skill"
+  ],
+  "DR-06": [
+   "DS",
+   "Skill"
+  ],
+  "DR-08": [
+   "DS",
+   "Skill"
+  ],
+  "DR-09": [
+   "DS",
+   "Skill"
+  ],
+  "DR-10": [
+   "DS",
+   "Skill"
+  ],
+  "DR-11": [
+   "DS",
+   "Skill"
+  ],
+  "DS-01": [
+   "DS",
+   "Skill"
+  ],
+  "DS-02": [
+   "DS",
+   "Skill"
+  ],
+  "DS-03": [
+   "DS",
+   "Skill"
+  ],
+  "DS-06": [
+   "DS",
+   "Skill"
+  ],
+  "DS-07": [
+   "DS",
+   "Skill"
+  ],
+  "DS-10": [
+   "DS",
+   "Skill"
+  ],
+  "DS-11": [
+   "DS",
+   "Skill"
+  ],
+  "DS-12": [
+   "DS",
+   "Skill"
+  ],
+  "DS-15": [
+   "DS",
+   "Skill"
+  ],
+  "DS-16": [
+   "DS",
+   "Skill"
+  ],
+  "DS-17": [
+   "DS",
+   "Skill"
+  ],
+  "DS-18": [
+   "DS",
+   "Skill"
+  ],
+  "DS-19": [
+   "DS",
+   "Skill"
+  ],
+  "DS-22": [
+   "DS",
+   "Skill"
+  ],
+  "DS-23": [
+   "DS",
+   "Skill"
+  ],
+  "DS-24": [
+   "DS",
+   "Skill"
+  ],
+  "DS-25": [
+   "DS",
+   "Skill"
+  ],
+  "DS-26": [
+   "DS",
+   "Skill"
+  ],
+  "DS-27": [
+   "DS",
+   "Skill"
+  ],
+  "DT-05": [
+   "DS",
+   "Skill"
+  ],
+  "DT-07": [
+   "DS",
+   "Skill"
+  ],
+  "ES-01": [
+   "DS",
+   "Skill"
+  ],
+  "EX-01": [
+   "DS",
+   "Skill"
+  ],
+  "EX-02": [
+   "DS",
+   "Skill"
+  ],
+  "EX-03": [
+   "DS",
+   "Skill"
+  ],
+  "EX-04": [
+   "DS",
+   "Skill"
+  ],
+  "EX-05": [
+   "DS",
+   "Skill"
+  ],
+  "EX-06": [
+   "DS",
+   "Skill"
+  ],
+  "EX-07": [
+   "DS",
+   "Skill"
+  ],
+  "EX-08": [
+   "DS",
+   "Skill"
+  ],
+  "FM-11": [
+   "DS"
+  ],
+  "FP-01": [
+   "DS",
+   "Skill"
+  ],
+  "FP-02": [
+   "DS",
+   "Skill"
+  ],
+  "FW-01": [
+   "DS",
+   "Skill"
+  ],
+  "FW-02": [
+   "DS",
+   "Skill"
+  ],
+  "HC-07": [
+   "DS",
+   "Skill"
+  ],
+  "HC-10": [
+   "DS",
+   "Skill"
+  ],
+  "HM-01": [
+   "DS",
+   "Skill"
+  ],
+  "IC-01": [
+   "DS",
+   "Skill"
+  ],
+  "KB-02": [
+   "DS",
+   "Skill"
+  ],
+  "KB-03": [
+   "DS",
+   "Skill"
+  ],
+  "KB-06": [
+   "DS",
+   "Skill"
+  ],
+  "KB-13": [
+   "DS",
+   "Skill"
+  ],
+  "KB-14": [
+   "DS",
+   "Skill"
+  ],
+  "LY-01": [
+   "DS",
+   "Skill"
+  ],
+  "LY-02": [
+   "DS",
+   "Skill"
+  ],
+  "LY-03": [
+   "DS",
+   "Skill"
+  ],
+  "LY-04": [
+   "DS",
+   "Skill"
+  ],
+  "MB-01": [
+   "DS",
+   "Skill"
+  ],
+  "MB-02": [
+   "DS",
+   "Skill"
+  ],
+  "MB-03": [
+   "DS",
+   "Skill"
+  ],
+  "MB-04": [
+   "DS",
+   "Skill"
+  ],
+  "MB-05": [
+   "DS",
+   "Skill"
+  ],
+  "MN-01": [
+   "DS",
+   "Skill"
+  ],
+  "MN-02": [
+   "DS",
+   "Skill"
+  ],
+  "NT-03": [
+   "DS"
+  ],
+  "NT-04": [
+   "DS"
+  ],
+  "NT-05": [
+   "DS"
+  ],
+  "NT-07": [
+   "DS"
+  ],
+  "NT-10": [
+   "DS"
+  ],
+  "NT-11": [
+   "DS"
+  ],
+  "NV-01": [
+   "DS",
+   "Skill"
+  ],
+  "NV-02": [
+   "DS",
+   "Skill"
+  ],
+  "NV-03": [
+   "DS",
+   "Skill"
+  ],
+  "NV-04": [
+   "DS",
+   "Skill"
+  ],
+  "NV-09": [
+   "DS",
+   "Skill"
+  ],
+  "NV-11": [
+   "DS",
+   "Skill"
+  ],
+  "NV-12": [
+   "DS",
+   "Skill"
+  ],
+  "NV-13": [
+   "DS",
+   "Skill"
+  ],
+  "OP-02": [
+   "DS",
+   "Skill"
+  ],
+  "OR-01": [
+   "DS",
+   "Skill"
+  ],
+  "PC-01": [
+   "DS"
+  ],
+  "PC-05": [
+   "DS"
+  ],
+  "PP-01": [
+   "DS",
+   "Skill"
+  ],
+  "PP-02": [
+   "DS",
+   "Skill"
+  ],
+  "PP-03": [
+   "DS",
+   "Skill"
+  ],
+  "PP-04": [
+   "DS",
+   "Skill"
+  ],
+  "PR-03": [
+   "DS"
+  ],
+  "RG-03": [
+   "Skill"
+  ],
+  "SB-01": [
+   "DS",
+   "Skill"
+  ],
+  "SB-02": [
+   "DS",
+   "Skill"
+  ],
+  "SB-03": [
+   "DS",
+   "Skill"
+  ],
+  "SB-04": [
+   "DS",
+   "Skill"
+  ],
+  "SB-05": [
+   "DS",
+   "Skill"
+  ],
+  "SB-06": [
+   "DS",
+   "Skill"
+  ],
+  "SB-07": [
+   "DS",
+   "Skill"
+  ],
+  "SB-08": [
+   "DS",
+   "Skill"
+  ],
+  "SB-09": [
+   "DS",
+   "Skill"
+  ],
+  "SB-11": [
+   "DS",
+   "Skill"
+  ],
+  "SB-12": [
+   "DS",
+   "Skill"
+  ],
+  "SB-13": [
+   "DS",
+   "Skill"
+  ],
+  "SB-15": [
+   "DS",
+   "Skill"
+  ],
+  "SB-18": [
+   "DS",
+   "Skill"
+  ],
+  "SB-19": [
+   "DS",
+   "Skill"
+  ],
+  "SB-20": [
+   "DS",
+   "Skill"
+  ],
+  "SB-21": [
+   "DS",
+   "Skill"
+  ],
+  "SB-22": [
+   "DS",
+   "Skill"
+  ],
+  "SB-23": [
+   "DS",
+   "Skill"
+  ],
+  "SB-24": [
+   "DS",
+   "Skill"
+  ],
+  "SB-28": [
+   "DS",
+   "Skill"
+  ],
+  "SB-30": [
+   "DS",
+   "Skill"
+  ],
+  "SB-31": [
+   "DS",
+   "Skill"
+  ],
+  "SB-33": [
+   "DS",
+   "Skill"
+  ],
+  "SB-34": [
+   "DS",
+   "Skill"
+  ],
+  "SB-35": [
+   "DS",
+   "Skill"
+  ],
+  "SL-01": [
+   "DS",
+   "Skill"
+  ],
+  "SL-02": [
+   "DS",
+   "Skill"
+  ],
+  "SL-03": [
+   "DS",
+   "Skill"
+  ],
+  "SL-04": [
+   "DS",
+   "Skill"
+  ],
+  "SL-05": [
+   "DS",
+   "Skill"
+  ],
+  "SN-01": [
+   "DS",
+   "Skill"
+  ],
+  "SQ-01": [
+   "DS",
+   "Skill"
+  ],
+  "SQ-02": [
+   "DS",
+   "Skill"
+  ],
+  "SQ-03": [
+   "DS",
+   "Skill"
+  ],
+  "SQ-04": [
+   "DS",
+   "Skill"
+  ],
+  "TB-01": [
+   "DS",
+   "Skill"
+  ],
+  "TB-02": [
+   "DS",
+   "Skill"
+  ],
+  "TB-03": [
+   "DS",
+   "Skill"
+  ],
+  "TB-04": [
+   "DS",
+   "Skill"
+  ],
+  "TB-05": [
+   "DS",
+   "Skill"
+  ],
+  "TB-06": [
+   "DS",
+   "Skill"
+  ],
+  "TB-07": [
+   "DS",
+   "Skill"
+  ],
+  "TB-08": [
+   "DS",
+   "Skill"
+  ],
+  "TB-09": [
+   "DS",
+   "Skill"
+  ],
+  "TB-10": [
+   "DS",
+   "Skill"
+  ],
+  "TB-11": [
+   "DS",
+   "Skill"
+  ],
+  "TB-12": [
+   "DS",
+   "Skill"
+  ],
+  "TB-14": [
+   "DS",
+   "Skill"
+  ],
+  "TB-15": [
+   "DS",
+   "Skill"
+  ],
+  "TB-17": [
+   "DS",
+   "Skill"
+  ],
+  "TB-18": [
+   "DS",
+   "Skill"
+  ],
+  "TB-19": [
+   "DS",
+   "Skill"
+  ],
+  "TB-20": [
+   "DS",
+   "Skill"
+  ],
+  "TB-21": [
+   "DS",
+   "Skill"
+  ],
+  "TB-23": [
+   "DS",
+   "Skill"
+  ],
+  "TB-25": [
+   "DS",
+   "Skill"
+  ],
+  "TB-26": [
+   "DS",
+   "Skill"
+  ],
+  "TG-01": [
+   "DS",
+   "Skill"
+  ],
+  "TH-01": [
+   "DS",
+   "Skill"
+  ],
+  "TH-02": [
+   "DS",
+   "Skill"
+  ],
+  "TH-03": [
+   "DS",
+   "Skill"
+  ],
+  "TH-04": [
+   "DS",
+   "Skill"
+  ],
+  "TH-05": [
+   "DS",
+   "Skill"
+  ],
+  "TH-06": [
+   "DS",
+   "Skill"
+  ],
+  "TH-08": [
+   "DS",
+   "Skill"
+  ],
+  "TH-09": [
+   "DS",
+   "Skill"
+  ],
+  "TH-10": [
+   "DS",
+   "Skill"
+  ],
+  "TH-12": [
+   "DS",
+   "Skill"
+  ],
+  "TH-13": [
+   "DS",
+   "Skill"
+  ],
+  "TH-14": [
+   "DS",
+   "Skill"
+  ],
+  "TX-01": [
+   "DS",
+   "Skill"
+  ],
+  "WG-01": [
+   "DS",
+   "Skill"
+  ],
+  "WG-02": [
+   "DS",
+   "Skill"
+  ],
+  "VN-01": [
+   "DS",
+   "Skill"
+  ],
+  "SD-01": [
+   "Skill"
+  ],
+  "SD-02": [
+   "Skill"
+  ],
+  "LD-01": [
+   "DS",
+   "Skill"
+  ]
+ }
+}

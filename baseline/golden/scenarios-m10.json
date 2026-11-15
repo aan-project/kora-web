@@ -1,0 +1,32 @@
+{
+ "mw-briefs": {
+  "kind": "load",
+  "role": "mkt",
+  "hash": "marketing",
+  "tab": "Briefs",
+  "signature": [
+   "Brief data unavailable",
+   "The brief could not be loaded."
+  ]
+ },
+ "mw-status": {
+  "kind": "load",
+  "role": "mkt",
+  "hash": "marketing",
+  "tab": "Requests",
+  "signature": [
+   "Request statuses could not be loaded and are shown as \"—\"."
+  ]
+ },
+ "r-mw-restrict": {
+  "kind": "load",
+  "role": "mkt",
+  "hash": "marketing",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Marketing role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ }
+}

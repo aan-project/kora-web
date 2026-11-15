@@ -1,0 +1,33 @@
+{
+ "_": "Axe budget = the frozen prototype's own violations (node count per rule, summed over all routes) at 1280x720, from tools/m13_axe_oracle.mjs --write-budget. React may not exceed it; a rule not listed has budget 0. Lower these numbers as accessibility fixes are agreed.",
+ "budget": {
+  "rm": {
+   "color-contrast": 373,
+   "label-content-name-mismatch": 240,
+   "aria-progressbar-name": 1,
+   "scrollable-region-focusable": 1
+  },
+  "sup": {
+   "aria-progressbar-name": 5,
+   "color-contrast": 405,
+   "label-content-name-mismatch": 268,
+   "scrollable-region-focusable": 1
+  },
+  "mkt": {
+   "color-contrast": 336,
+   "label-content-name-mismatch": 248,
+   "aria-progressbar-name": 1,
+   "scrollable-region-focusable": 1
+  },
+  "adm": {
+   "aria-progressbar-name": 9,
+   "color-contrast": 653,
+   "label-content-name-mismatch": 218,
+   "scrollable-region-focusable": 3,
+   "aria-allowed-attr": 2,
+   "dlitem": 6,
+   "label": 2,
+   "aria-prohibited-attr": 14
+  }
+ }
+}

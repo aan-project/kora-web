@@ -1,0 +1,67 @@
+// Pure model of the prototype's preferences (the first prototype section 1: DEF, ovr, effPrefs, resolvedMode) and
+// brand validation (setBrand). No React, no DOM, no storage: persistence lives in PrefsProvider via reactStorage.
+import { BDEF, type Brand } from '../../design-system/tokens/palette.ts';
+import { withDefaultLogos } from '../../design-system/tokens/koraLogo.ts';
+import { contrastW, validHex } from '../../design-system/tokens/colorEngine.ts';
+
+export type Mode = 'light' | 'dark' | 'system';
+export type Lang = 'en' | 'id';
+export type FontSizePref = 'small' | 'regular' | 'large';
+export type SidebarPref = 'expanded' | 'collapsed' | 'auto';
+export type TableSize = 'sm' | 'md' | 'lg';
+/** The items of the panel of the shell and where each one is (rule PP-01, DS 2.71): the sidebar (default) or the toolbar at the top of the page. */
+export const PANEL_ITEMS = ['search', 'lang', 'theme', 'notif', 'qa', 'profile'] as const;
+export type PanelItem = (typeof PANEL_ITEMS)[number];
+export type PanelPos = 'sidebar' | 'toolbar';
+export type PanelItems = Record<PanelItem, PanelPos>;
+
+/** User overrides as stored (`ovr` in the prototype). Every field is optional. */
+export interface PrefOverrides { mode?: Mode; fs?: FontSizePref; lang?: Lang; sidebar?: SidebarPref; table?: TableSize; items?: Partial<Record<PanelItem, PanelPos>>; [legacy: string]: unknown }
+/** Effective preferences (`prefs` in the prototype). `mode` is never 'system' here and `sidebar` is never 'auto'. */
+export interface Prefs { mode: 'light' | 'dark'; fs: FontSizePref; lang: Lang; sidebar: 'expanded' | 'collapsed'; table: TableSize; items: PanelItems }
+
+export const DEF = { mode: 'light', fs: 'regular', lang: 'en', sidebar: 'expanded', table: 'md' } as const;
+
+/** Reads stored overrides: non-objects become {}; the retired `density` key is dropped (prototype behaviour). */
+export function sanitizeOverrides(raw: unknown): PrefOverrides {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const o = { ...(raw as PrefOverrides) };
+  delete o.density;
+  return o;
+}
+
+/** Same merge order as the prototype: DEF < brand defaults < user overrides, then normalise 'system' and 'auto'. */
+export function effPrefs(brand: Brand, ovr: PrefOverrides): Prefs {
+  const p = Object.assign({}, DEF, { mode: brand.defaultMode, lang: brand.defaultLang }, ovr) as Record<string, unknown>;
+  if (p.mode === 'system') p.mode = brand.defaultMode;
+  if (p.sidebar === 'auto') p.sidebar = 'expanded';
+  const it = (ovr.items && typeof ovr.items === 'object' ? ovr.items : {}) as Partial<Record<PanelItem, PanelPos>>;
+  p.items = Object.fromEntries(PANEL_ITEMS.map((k) => [k, it[k] === 'toolbar' ? 'toolbar' : 'sidebar']));
+  return p as unknown as Prefs;
+}
+
+/** Stored brand: defaults + stored fields; three retired fonts fall back to the default font (prototype behaviour). */
+export function normalizeBrand(stored: unknown): Brand {
+  const b: Brand = Object.assign({}, BDEF, stored && typeof stored === 'object' ? (stored as Partial<Brand>) : {});
+  if (['Source Sans 3', 'Fira Sans', 'Work Sans'].includes(b.font)) b.font = BDEF.font;
+  return b;
+}
+
+export type BrandResult = { ok: true; brand: Brand } | { ok: false; error: 'invalid-brand-color' };
+
+/** Port of setBrand's validation: primary must be a hex colour with contrast against white of at least 3, secondary a hex colour. */
+export function applyBrandPatch(current: Brand, patch: Partial<Brand>): BrandResult {
+  const n: Brand = Object.assign({}, current, patch);
+  if (!validHex(n.primary) || contrastW(n.primary) < 3 || !validHex(n.secondary)) return { ok: false, error: 'invalid-brand-color' };
+  return { ok: true, brand: n };
+}
+
+export const faviconSvg = (b: Brand): string =>
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="' + b.primary +
+  '"/><text x="16" y="22" font-size="18" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#fff">' +
+  b.appName.charAt(0).toUpperCase() + '</text></svg>';
+
+export const faviconHref = (b: Brand): string => withDefaultLogos(b).favicon || 'data:image/svg+xml,' + encodeURIComponent(faviconSvg(b));
+
+export const fontHref = (f: string): string =>
+  'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@300;400;500;600;700&display=swap';

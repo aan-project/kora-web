@@ -1,0 +1,31 @@
+{
+ "note": "Keys the PROTOTYPE writes. The React app must never read, write or migrate these (approval \u00a73). React namespace: kora.react.*",
+ "observed_after_session_local": [
+  "kora.alog",
+  "kora.prefs"
+ ],
+ "observed_after_session_session": [
+  "kora.role",
+  "kora.sess"
+ ],
+ "prototype_keys": [
+  "kora.alog",
+  "kora.brand",
+  "kora.lglock",
+  "kora.mkt",
+  "kora.pcat",
+  "kora.prefs",
+  "kora.rem",
+  "kora.reports",
+  "kora.role",
+  "kora.rxw",
+  "kora.sess",
+  "kora.srcfg",
+  "kora.srtips",
+  "kora.srules",
+  "kora.users"
+ ],
+ "indexedDB_used": false,
+ "cookies_used": false,
+ "origin_note": "file:// prototype and a Vite dev server (http://localhost:5173) are different origins, so storage is already separate in practice; the kora.react.* prefix is defence in depth for the case both are hosted on one origin"
+}

@@ -1,0 +1,133 @@
+// Builds docs/DESIGN_SYSTEM.md from the code: version + change log (dsMeta.ts), tokens (buildTokens), type scales (palette.ts),
+// component exports (src/design-system/components) and style files. Hand-written rules live in docs/design-system/principles.md.
+// Run: npm run docs:ds   (check only: npm run docs:ds -- --check)
+import { scanAll, LH_TOKENS } from './grid4_lib.mjs';
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { buildTokens } from '../src/design-system/tokens/buildTokens.ts';
+import { FS, BDEF } from '../src/design-system/tokens/palette.ts';
+import { DS_META } from '../src/features/design/dsMeta.ts';
+import { DS_PAGES } from '../src/features/design/dsPages.ts';
+
+const root = process.cwd().replace(/\/$/, '') + '/'; // run from the project root (npm scripts and vitest do)
+const readIf = (f) => (existsSync(root + f) ? readFileSync(root + f, 'utf8') : '');
+const OUT = root + 'docs/DESIGN_SYSTEM.md';
+
+const parseVars = (css, startMarker, endMarker) => {
+  const a = css.indexOf(startMarker), b = endMarker ? css.indexOf(endMarker, a) : css.length;
+  const o = {}; for (const m of css.slice(a, b).matchAll(/--([\w-]+):([^;]+);/g)) o[m[1]] = m[2].trim(); return o;
+};
+
+export function build() {
+  const css = buildTokens(BDEF, ':root', 'regular');
+  const dkAt = css.indexOf('[data-theme="dark"]');
+  const L = parseVars(css.slice(0, dkAt), ':root{'), D = parseVars(css.slice(dkAt, css.indexOf('.i-brand')), '[data-theme="dark"]{');
+  const row = (k) => `| \`--${k}\` | ${L[k]} | ${D[k] ?? L[k]} |`;
+  const keys = Object.keys(L).filter((k) => k.startsWith('color-') || k === 'scrim');
+  const grp = (p) => keys.filter((k) => k.startsWith(p));
+  const sect = (title, ks) => `#### ${title}\n\n| Token | Light | Dark |\n|---|---|---|\n${ks.map(row).join('\n')}\n`;
+  const intents = ['brand', 'secondary', 'danger', 'success', 'warning', 'info', 'purple', 'cyan'];
+
+  const fsRows = ['xs', 'sm', 'md', 'lg', 'h1', 'h2', 'h3', 'h4'].map((k) => `| ${k} | ${FS.small[k]}px | ${FS.regular[k]}px | ${FS.large[k]}px |`).join('\n');
+
+  const dir = root + 'src/design-system/components/';
+  const GRP = { guide: 'Guide', found: 'Foundations', comp: 'Components', pat: 'Patterns & layout', qual: 'Content & quality' };
+const pagesTable = ['| Page | Group | Id | Also found as |', '|---|---|---|---|', ...DS_PAGES.map((p) => `| ${p.en} | ${GRP[p.grp]}${p.sub ? ' / ' + p.sub : ''} | \`${p.id}\` | ${p.alias.join(', ')} |`)].join('\n');
+const comps = readdirSync(dir).filter((f) => f.endsWith('.tsx')).sort().map((f) => {
+    const src = readFileSync(dir + f, 'utf8');
+    const ex = src.split('\n').filter((l) => /^export (function|interface|type|const) /.test(l)).map((l) => l.replace(/\s*\{\s*$/, '').slice(0, 420));
+    return ex.length ? `#### ${f.replace('.tsx', '')}\n\n\`\`\`ts\n${ex.join('\n')}\n\`\`\`\n` : '';
+  }).filter(Boolean).join('\n');
+  const helpers = readdirSync(dir).filter((f) => f.endsWith('.ts')).sort().map((f) => `\`${f}\``).join(', ');
+
+  const sdir = root + 'src/design-system/styles/';
+  const styles = readdirSync(sdir).filter((f) => f.endsWith('.css') && f !== 'index.css').sort().map((f) => `- \`${f}\``).join('\n');
+
+  // Changes made after the React migration live in docs/design-system/changelog.md (newest first): "- **1.54** (2026-10-22) text".
+  const own = readIf('docs/design-system/changelog.md').split('\n').filter((l) => /^- \*\*[\d.]+\*\*/.test(l));
+  const version = own.length ? own[0].match(/\*\*([\d.]+)\*\*/)[1] : DS_META.version;
+  const updated = own.length ? (own[0].match(/\((\d{4}-\d{2}-\d{2})\)/) || [, DS_META.updated])[1] : DS_META.updated;
+  const log = own.concat(DS_META.log.slice(0, 8).map((r) => `- **${r[0]}** ${r[1]}`)).join('\n');
+  const principles = readFileSync(root + 'docs/design-system/principles.md', 'utf8').trim();
+  const [intro, rest] = [principles.slice(0, principles.indexOf('## 2.')), principles.slice(principles.indexOf('## 2.'))];
+  const p2 = rest.slice(0, rest.indexOf('## 3.')), p3 = rest.slice(rest.indexOf('## 3.'), rest.indexOf('## 5.')), p5 = rest.slice(rest.indexOf('## 5.'), rest.indexOf('## 8.')), p8 = rest.slice(rest.indexOf('## 8.'));
+
+  const g4 = scanAll().rows, g4Changed = g4.filter((r) => r.kind === 'changed').length, g4Excl = g4.filter((r) => r.kind === 'excluded').length;
+  const grid4 = `### 3.5 Grid 4px (generated)
+
+Every px size, gap, padding, margin, offset and line-height is a multiple of 4 (rules LY-01 to LY-04; a tie rounds up). Scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64. Scan of the code (\`node tools/audit_grid4.mjs\`): **${g4Changed}** declarations off the grid, **${g4Excl}** exempt hairlines.
+
+| Font size token | Line-height token | px |
+|---|---|---|
+${Object.entries(LH_TOKENS).map(([f, px]) => `| \`--${f}\` | \`--${f.replace('fs-', 'lh-')}\` | ${px}px |`).join('\n')}
+`;
+
+  return `# Kora Design System
+
+Version **${version}** · updated ${updated} · generated by \`npm run docs:ds\` from the code. Do not edit by hand: change the code or \`docs/design-system/principles.md\`, then regenerate.
+
+The live version of this catalogue is the Design page in the app (route \`#/design\`).
+
+${intro}
+
+${p2}
+${p3}
+### 3.4 Token reference (generated)
+
+Base font scale per user preference (small / regular / large):
+
+| Step | Small | Regular | Large |
+|---|---|---|---|
+${fsRows}
+
+Defaults shown with the default brand (\`${BDEF.primary}\`). Intents with generated ramps: ${intents.join(', ')}.
+
+${sect('Neutral: background and surface', grp('color-background').concat(grp('color-surface-neutral')))}
+${sect('Neutral: foreground and border', grp('color-foreground-neutral').concat(grp('color-border-neutral')))}
+${intents.map((i) => sect(`Intent: ${i}`, keys.filter((k) => new RegExp(`^color-(surface|foreground|border)-${i}-`).test(k)))).join('\n')}
+${sect('Other', ['scrim'])}
+${grid4}
+
+## 4. Components (generated)
+
+Imported from \`src/design-system/components/\`. Signatures are copied from the code; the DS page shows each one live.
+
+### Design page map (generated, DS 2.75)
+
+The Design page has one page per item at \`#/design/<id>\`; a component's examples live on one page only. The search finds a page by its name or an alias.
+
+${pagesTable}
+
+${comps}
+Helpers: ${helpers}.
+
+${p5}
+### Style files
+
+Global CSS lives in \`src/design-system/styles/\` and is loaded in this order:
+
+${styles}
+
+## 6. Recent changes
+
+${log}
+
+Full log: DS page > What's new (${DS_META.log.length} entries).
+
+## 7. Maintenance
+
+- Source of truth: \`src/design-system/\` (tokens, components, styles) and \`src/features/design/\` (the live catalogue page).
+- This file is checked by a unit test (\`tests/unit/designSystemDoc.test.ts\`): it fails when the file is out of date.
+- Claude must read this file before any UI work and update it with every design-system change (see \`CLAUDE.md\`).
+
+${p8}
+`;
+}
+
+if (process.argv[1] && process.argv[1].endsWith('gen_ds_doc.mjs')) {
+  const out = build();
+  if (process.argv.includes('--check')) {
+    const cur = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '';
+    if (cur !== out) { console.error('docs/DESIGN_SYSTEM.md is out of date: run npm run docs:ds'); process.exit(1); }
+    console.log('docs/DESIGN_SYSTEM.md is up to date');
+  } else { writeFileSync(OUT, out); console.log('written', OUT, out.length, 'chars'); }
+}

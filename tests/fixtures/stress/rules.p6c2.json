@@ -1,0 +1,1561 @@
+[
+  {
+    "id": "STRESS-P6C2-01",
+    "name": "[stress-test] SR-01 Dana menganggur dan keterlibatan investasi menurun",
+    "type": "investment",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95001",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c95002",
+          "f": "cash_balance_min_45d",
+          "op": "gte",
+          "v": "0.5",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95003",
+          "f": "invest_txn_change_pct_60d",
+          "op": "lte",
+          "v": "-50",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95004",
+          "f": "invest_txn_count_30d",
+          "op": "eq",
+          "v": "0",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: idle cash with falling investment activity.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-01 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "cash_balance_min_45d",
+        "op": "gte",
+        "v": "0.5"
+      },
+      {
+        "f": "invest_txn_change_pct_60d",
+        "op": "lte",
+        "v": "-50"
+      },
+      {
+        "f": "invest_txn_count_30d",
+        "op": "eq",
+        "v": "0"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-01",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-02",
+    "name": "[stress-test] SR-02 Tujuan investasi tertinggal dan portofolio di bawah benchmar",
+    "type": "investment",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95101",
+      "op": "and",
+      "kids": []
+    },
+    "scope": {
+      "kind": "goals",
+      "tree": {
+        "t": "g",
+        "id": "g95102",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c95103",
+            "f": "status",
+            "op": "is",
+            "v": "active",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95104",
+            "f": "days_behind_schedule",
+            "op": "gte",
+            "v": "60",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95105",
+            "f": "progress_gap_pts",
+            "op": "lte",
+            "v": "-15",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "relationBlocks": [
+      {
+        "id": "b9510",
+        "rel": "portfolios",
+        "tree": {
+          "t": "g",
+          "id": "g95106",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c95107",
+              "f": "return_vs_benchmark_90d_pts",
+              "op": "lte",
+              "v": "-3",
+              "v2": ""
+            }
+          ]
+        }
+      }
+    ],
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: lagging goal with underperforming linked portfolio.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-02 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-02",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-03",
+    "name": "[stress-test] SR-03 Konsentrasi portofolio meningkat dan risiko",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95201",
+      "op": "and",
+      "kids": []
+    },
+    "scope": {
+      "kind": "portfolios",
+      "tree": {
+        "t": "g",
+        "id": "g95202",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c95203",
+            "f": "equity_pct",
+            "op": "gte",
+            "v": "70",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95204",
+            "f": "equity_pct_change_pts_90d",
+            "op": "gte",
+            "v": "15",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95205",
+            "f": "risk_level_change_90d",
+            "op": "gte",
+            "v": "1",
+            "v2": ""
+          },
+          {
+            "t": "g",
+            "id": "g95206",
+            "op": "or",
+            "kids": [
+              {
+                "t": "c",
+                "id": "c95207",
+                "f": "risk_profile_expired",
+                "op": "is",
+                "v": "true",
+                "v2": ""
+              },
+              {
+                "t": "c",
+                "id": "c95208",
+                "f": "exceeds_policy_limit",
+                "op": "is",
+                "v": "true",
+                "v2": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: rising equity concentration and risk.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-03 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-03",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-04",
+    "name": "[stress-test] SR-04 Kegagalan transaksi berulang lintas hari",
+    "type": "inactivity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95301",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c95302",
+          "f": "failed_txn_count_7d_net",
+          "op": "gte",
+          "v": "5",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95303",
+          "f": "failed_distinct_days_7d",
+          "op": "gte",
+          "v": "3",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95304",
+          "f": "failed_distinct_channels_7d",
+          "op": "gte",
+          "v": "2",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: repeated transaction failures across days.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-04 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "failed_txn_count_7d_net",
+        "op": "gte",
+        "v": "5"
+      },
+      {
+        "f": "failed_distinct_days_7d",
+        "op": "gte",
+        "v": "3"
+      },
+      {
+        "f": "failed_distinct_channels_7d",
+        "op": "gte",
+        "v": "2"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-04",
+      "status": "Sebagian",
+      "embedded": [
+        "E"
+      ],
+      "notRepresented": [
+        "C: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-05",
+    "name": "[stress-test] SR-05 Dana masuk lalu keluar cepat",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95401",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c95402",
+          "f": "largest_inflow_30d",
+          "op": "gte",
+          "v": "0.2",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95403",
+          "f": "outflow_ratio_72h",
+          "op": "gte",
+          "v": "0.8",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95404",
+          "f": "outflow_count_72h",
+          "op": "gte",
+          "v": "3",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: large inflow followed by fast outflow (synthetic pattern).",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-05 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "largest_inflow_30d",
+        "op": "gte",
+        "v": "0.2"
+      },
+      {
+        "f": "outflow_ratio_72h",
+        "op": "gte",
+        "v": "0.8"
+      },
+      {
+        "f": "outflow_count_72h",
+        "op": "gte",
+        "v": "3"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-05",
+      "status": "Sebagian",
+      "embedded": [],
+      "notRepresented": [
+        "D: data",
+        "E: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-06",
+    "name": "[stress-test] SR-06 Jatuh tempo investasi mendekat dan kebutuhan kas berubah",
+    "type": "maturity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95501",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c95502",
+          "f": "obligations_change_pct_vs_3_period_avg",
+          "op": "gte",
+          "v": "30",
+          "v2": ""
+        }
+      ]
+    },
+    "scope": {
+      "kind": "holdings",
+      "tree": {
+        "t": "g",
+        "id": "g95503",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c95504",
+            "f": "days_to_maturity",
+            "op": "lte",
+            "v": "14",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95505",
+            "f": "maturity_amount",
+            "op": "gte",
+            "v": "0.25",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95506",
+            "f": "has_valid_instruction",
+            "op": "is",
+            "v": "false",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: nearing maturity with changing cash needs.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-06 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "obligations_change_pct_vs_3_period_avg",
+        "op": "gte",
+        "v": "30"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-06",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-07",
+    "name": "[stress-test] SR-07 Komitmen investasi berkala berisiko",
+    "type": "investment",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95601",
+      "op": "and",
+      "kids": []
+    },
+    "scope": {
+      "kind": "instructions",
+      "tree": {
+        "t": "g",
+        "id": "g95602",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c95603",
+            "f": "instruction_status",
+            "op": "is",
+            "v": "active",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95604",
+            "f": "consecutive_failed_executions",
+            "op": "gte",
+            "v": "2",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95605",
+            "f": "cash_below_next_installment",
+            "op": "is",
+            "v": "true",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: at-risk recurring investment commitment.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-07 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-07",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-08",
+    "name": "[stress-test] SR-08 Jatuh tempo investasi dan kekurangan pendanaan goal",
+    "type": "maturity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95701",
+      "op": "and",
+      "kids": []
+    },
+    "scope": {
+      "kind": "goals",
+      "tree": {
+        "t": "g",
+        "id": "g95702",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c95703",
+            "f": "funding_gap_pct",
+            "op": "gte",
+            "v": "20",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "relationBlocks": [
+      {
+        "id": "b9570",
+        "rel": "holdings",
+        "tree": {
+          "t": "g",
+          "id": "g95704",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c95705",
+              "f": "days_to_maturity",
+              "op": "lte",
+              "v": "30",
+              "v2": ""
+            },
+            {
+              "t": "c",
+              "id": "c95706",
+              "f": "coverage_of_goal_gap_pct",
+              "op": "gte",
+              "v": "30",
+              "v2": ""
+            },
+            {
+              "t": "c",
+              "id": "c95707",
+              "f": "has_valid_instruction",
+              "op": "is",
+              "v": "false",
+              "v2": ""
+            }
+          ]
+        }
+      }
+    ],
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: maturity of a goal-linked product against a goal funding gap.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-08 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-08",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-09",
+    "name": "[stress-test] SR-09 Perubahan eksposur lintas produk",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95801",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c95802",
+          "f": "value_change_pct_30d_adj_total",
+          "op": "lte",
+          "v": "-20",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95803",
+          "f": "value_change_pct_30d_adj_equity",
+          "op": "lte",
+          "v": "-30",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c95804",
+          "f": "value_change_pct_30d_adj_cash",
+          "op": "gte",
+          "v": "50",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: cross-product exposure change.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-09 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "value_change_pct_30d_adj_total",
+        "op": "lte",
+        "v": "-20"
+      },
+      {
+        "f": "value_change_pct_30d_adj_equity",
+        "op": "lte",
+        "v": "-30"
+      },
+      {
+        "f": "value_change_pct_30d_adj_cash",
+        "op": "gte",
+        "v": "50"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-09",
+      "status": "Sebagian",
+      "embedded": [
+        "D"
+      ],
+      "notRepresented": [
+        "E: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-10",
+    "name": "[stress-test] SR-10 Polis asuransi akan berakhir dan kasus layanan belum selesai",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g95901",
+      "op": "and",
+      "kids": []
+    },
+    "scope": {
+      "kind": "policies",
+      "tree": {
+        "t": "g",
+        "id": "g95902",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c95903",
+            "f": "days_to_expiry",
+            "op": "lte",
+            "v": "30",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c95904",
+            "f": "renewal_confirmed",
+            "op": "is",
+            "v": "false",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "relationBlocks": [
+      {
+        "id": "b9590",
+        "rel": "cases",
+        "tree": {
+          "t": "g",
+          "id": "g95905",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c95906",
+              "f": "age_days",
+              "op": "gte",
+              "v": "7",
+              "v2": ""
+            },
+            {
+              "t": "c",
+              "id": "c95907",
+              "f": "is_unresolved",
+              "op": "is",
+              "v": "true",
+              "v2": ""
+            }
+          ]
+        }
+      }
+    ],
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: policy ending with an unresolved service case.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-10 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-10",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  },
+  {
+    "id": "STRESS-P6C2-11",
+    "name": "[stress-test] SR-11 Keluhan layanan berulang lintas kanal",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g96001",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c96002",
+          "f": "complaints_30d",
+          "op": "gte",
+          "v": "3",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96003",
+          "f": "max_same_category_complaints_30d",
+          "op": "gte",
+          "v": "2",
+          "v2": ""
+        }
+      ]
+    },
+    "scope": {
+      "kind": "cases",
+      "tree": {
+        "t": "g",
+        "id": "g96004",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c96005",
+            "f": "case_type",
+            "op": "is",
+            "v": "complaint",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c96006",
+            "f": "sla_breached",
+            "op": "is",
+            "v": "true",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: repeated cross-channel service complaints.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-11 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "complaints_30d",
+        "op": "gte",
+        "v": "3"
+      },
+      {
+        "f": "max_same_category_complaints_30d",
+        "op": "gte",
+        "v": "2"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-11",
+      "status": "Sebagian",
+      "embedded": [
+        "E"
+      ],
+      "notRepresented": [
+        "B: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-12",
+    "name": "[stress-test] SR-12 Customer dorman dengan aktivitas bernilai tinggi baru",
+    "type": "inactivity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g96101",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c96102",
+          "f": "days_since_last_invest_purchase",
+          "op": "gte",
+          "v": "120",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96103",
+          "f": "aum",
+          "op": "gt",
+          "v": "0",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96104",
+          "f": "idle_days",
+          "op": "lte",
+          "v": "7",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96105",
+          "f": "last_cashin",
+          "op": "gte",
+          "v": "0.1",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: dormant customer with new high-value activity.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-12 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "days_since_last_invest_purchase",
+        "op": "gte",
+        "v": "120"
+      },
+      {
+        "f": "aum",
+        "op": "gt",
+        "v": "0"
+      },
+      {
+        "f": "idle_days",
+        "op": "lte",
+        "v": "7"
+      },
+      {
+        "f": "last_cashin",
+        "op": "gte",
+        "v": "0.1"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-12",
+      "status": "Sebagian",
+      "embedded": [],
+      "notRepresented": [
+        "E: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-13",
+    "name": "[stress-test] SR-13 Kecepatan transaksi dibanding baseline historis",
+    "type": "inactivity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g96201",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c96202",
+          "f": "txn_count_24h",
+          "op": "gte",
+          "v": "10",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96203",
+          "f": "txn_velocity_ratio_24h",
+          "op": "gte",
+          "v": "3",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96204",
+          "f": "txn_sum_24h",
+          "op": "gt",
+          "v": "0.1",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: transaction velocity against a historical baseline.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-13 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "txn_count_24h",
+        "op": "gte",
+        "v": "10"
+      },
+      {
+        "f": "txn_velocity_ratio_24h",
+        "op": "gte",
+        "v": "3"
+      },
+      {
+        "f": "txn_sum_24h",
+        "op": "gt",
+        "v": "0.1"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-13",
+      "status": "Sebagian",
+      "embedded": [
+        "D"
+      ],
+      "notRepresented": [
+        "E: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-14",
+    "name": "[stress-test] SR-14 Beberapa indikator peringatan independen",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g96301",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c96302",
+          "f": "has_recurring_failure_30d",
+          "op": "is",
+          "v": "true",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c96303",
+          "f": "warning_category_count",
+          "op": "gte",
+          "v": "2",
+          "v2": ""
+        }
+      ]
+    },
+    "scope": {
+      "kind": "goals",
+      "tree": {
+        "t": "g",
+        "id": "g96304",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c96305",
+            "f": "status",
+            "op": "is",
+            "v": "active",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c96306",
+            "f": "days_behind_schedule",
+            "op": "gte",
+            "v": "30",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: several independent warning indicators.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-14 after P6c stage 2: Sebagian.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "has_recurring_failure_30d",
+        "op": "is",
+        "v": "true"
+      },
+      {
+        "f": "warning_category_count",
+        "op": "gte",
+        "v": "2"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-14",
+      "status": "Sebagian",
+      "embedded": [
+        "E"
+      ],
+      "notRepresented": [
+        "C: data"
+      ]
+    }
+  },
+  {
+    "id": "STRESS-P6C2-15",
+    "name": "[stress-test] SR-15 Aturan komposit goal, portofolio, dan jatuh tempo",
+    "type": "maturity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g96401",
+      "op": "and",
+      "kids": []
+    },
+    "scope": {
+      "kind": "goals",
+      "tree": {
+        "t": "g",
+        "id": "g96402",
+        "op": "and",
+        "kids": [
+          {
+            "t": "c",
+            "id": "c96403",
+            "f": "status",
+            "op": "is",
+            "v": "active",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c96404",
+            "f": "days_behind_schedule",
+            "op": "gte",
+            "v": "45",
+            "v2": ""
+          },
+          {
+            "t": "c",
+            "id": "c96405",
+            "f": "funding_gap_amount",
+            "op": "gte",
+            "v": "0.3",
+            "v2": ""
+          }
+        ]
+      }
+    },
+    "relationBlocks": [
+      {
+        "id": "b9640",
+        "rel": "holdings",
+        "tree": {
+          "t": "g",
+          "id": "g96406",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c96407",
+              "f": "days_to_maturity",
+              "op": "lte",
+              "v": "21",
+              "v2": ""
+            },
+            {
+              "t": "c",
+              "id": "c96408",
+              "f": "has_valid_instruction",
+              "op": "is",
+              "v": "false",
+              "v2": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "b9641",
+        "rel": "portfolios",
+        "tree": {
+          "t": "g",
+          "id": "g96409",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c96410",
+              "f": "return_vs_benchmark_90d_pts",
+              "op": "lt",
+              "v": "0",
+              "v2": ""
+            }
+          ]
+        }
+      }
+    ],
+    "anyOf": [
+      {
+        "id": "a412",
+        "lv": "block",
+        "rel": "portfolios",
+        "tree": {
+          "t": "g",
+          "id": "g414",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c413",
+              "f": "cash_reserve_below_minimum",
+              "op": "is",
+              "v": "true",
+              "v2": ""
+            }
+          ]
+        }
+      },
+      {
+        "id": "a415",
+        "lv": "customer",
+        "tree": {
+          "t": "g",
+          "id": "g417",
+          "op": "and",
+          "kids": [
+            {
+              "t": "c",
+              "id": "c416",
+              "f": "obligations_due_30d",
+              "op": "gt",
+              "v": "",
+              "v2": "",
+              "ref": {
+                "f": "cash_available",
+                "k": "1"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: composite of goal, portfolio and maturity.",
+    "tags": [
+      "stress-test",
+      "p6c2"
+    ],
+    "review": "",
+    "note": "Stress test SR-15 after P6c stage 2: Penuh.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-15",
+      "status": "Penuh",
+      "embedded": [],
+      "notRepresented": []
+    }
+  }
+]

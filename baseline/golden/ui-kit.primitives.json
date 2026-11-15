@@ -1,0 +1,809 @@
+{
+ "cases": [
+  {
+   "args": [
+    "home"
+   ],
+   "fn": "Ic",
+   "html": "<span class=\"material-icons-outlined ic\" aria-hidden=\"true\">home</span>",
+   "id": "ic.outlined"
+  },
+  {
+   "args": [
+    "home",
+    true
+   ],
+   "fn": "Ic",
+   "html": "<span class=\"material-icons ic\" aria-hidden=\"true\">home</span>",
+   "id": "ic.solid"
+  },
+  {
+   "args": [
+    "home",
+    false
+   ],
+   "fn": "Ic",
+   "html": "<span class=\"material-icons-outlined ic\" aria-hidden=\"true\">home</span>",
+   "id": "ic.falsy"
+  },
+  {
+   "args": [
+    {
+     "intent": "brand",
+     "label": "Save",
+     "type": "fill"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.fill.brand"
+  },
+  {
+   "args": [
+    {
+     "intent": "neutral",
+     "label": "Save",
+     "type": "fill"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-neutral s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.fill.neutral"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "label": "Save",
+     "type": "fill"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-danger s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.fill.danger"
+  },
+  {
+   "args": [
+    {
+     "intent": "brand",
+     "label": "Save",
+     "type": "outlined"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-outlined i-brand s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.outlined.brand"
+  },
+  {
+   "args": [
+    {
+     "intent": "neutral",
+     "label": "Save",
+     "type": "outlined"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-outlined i-neutral s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.outlined.neutral"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "label": "Save",
+     "type": "outlined"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-outlined i-danger s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.outlined.danger"
+  },
+  {
+   "args": [
+    {
+     "intent": "brand",
+     "label": "Save",
+     "type": "transparent"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-transparent i-brand s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.transparent.brand"
+  },
+  {
+   "args": [
+    {
+     "intent": "neutral",
+     "label": "Save",
+     "type": "transparent"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-transparent i-neutral s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.transparent.neutral"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "label": "Save",
+     "type": "transparent"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-transparent i-danger s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.transparent.danger"
+  },
+  {
+   "args": [
+    {
+     "intent": "brand",
+     "label": "Save",
+     "type": "soft"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-soft i-brand s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.soft.brand"
+  },
+  {
+   "args": [
+    {
+     "intent": "neutral",
+     "label": "Save",
+     "type": "soft"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-soft i-neutral s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.soft.neutral"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "label": "Save",
+     "type": "soft"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-soft i-danger s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.soft.danger"
+  },
+  {
+   "args": [
+    {
+     "intent": "brand",
+     "label": "Save",
+     "type": "link"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-link i-brand s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.link.brand"
+  },
+  {
+   "args": [
+    {
+     "intent": "neutral",
+     "label": "Save",
+     "type": "link"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-link i-neutral s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.link.neutral"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "label": "Save",
+     "type": "link"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-link i-danger s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.link.danger"
+  },
+  {
+   "args": [
+    {
+     "label": "Save",
+     "size": "sm"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-sm\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.size.sm"
+  },
+  {
+   "args": [
+    {
+     "label": "Save",
+     "size": "md"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.size.md"
+  },
+  {
+   "args": [
+    {
+     "label": "Save",
+     "size": "lg"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-lg\"     aria-label=\"Save\">Save</button>",
+   "id": "btn.size.lg"
+  },
+  {
+   "args": [
+    {
+     "aria": "Close",
+     "icon": "close"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md io\"     aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button>",
+   "id": "btn.icon-only"
+  },
+  {
+   "args": [
+    {
+     "icon": "add",
+     "label": "Add"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Add\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span>Add</button>",
+   "id": "btn.icon-left"
+  },
+  {
+   "args": [
+    {
+     "iconRight": "arrow_forward",
+     "label": "Next"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Next\">Next<span class=\"material-icons-outlined ic\" aria-hidden=\"true\">arrow_forward</span></button>",
+   "id": "btn.icon-right"
+  },
+  {
+   "args": [
+    {
+     "icon": "add",
+     "iconRight": "arrow_forward",
+     "label": "Go"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Go\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span>Go<span class=\"material-icons-outlined ic\" aria-hidden=\"true\">arrow_forward</span></button>",
+   "id": "btn.both-icons"
+  },
+  {
+   "args": [
+    {
+     "disabled": true,
+     "full": true,
+     "label": "Send"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md full\"    disabled aria-label=\"Send\">Send</button>",
+   "id": "btn.full-disabled"
+  },
+  {
+   "args": [
+    {
+     "btnType": "submit",
+     "id": "x1",
+     "label": "Go"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"submit\" class=\"btn b-fill i-brand s-md\" id=\"x1\"    aria-label=\"Go\">Go</button>",
+   "id": "btn.submit"
+  },
+  {
+   "args": [
+    {
+     "count": 3,
+     "label": "Filters"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Filters (3)\">Filters<span class=\"cnt s-sm\">3</span></button>",
+   "id": "btn.count"
+  },
+  {
+   "args": [
+    {
+     "count": 0,
+     "label": "Filters"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"Filters\">Filters</button>",
+   "id": "btn.count0"
+  },
+  {
+   "args": [
+    {
+     "aria": "Custom aria",
+     "cls": "extra k",
+     "label": "Save",
+     "title": "Tip \"x\""
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md extra k\"     aria-label=\"Custom aria\" title=\"Tip &quot;x&quot;\">Save</button>",
+   "id": "btn.cls-title-aria"
+  },
+  {
+   "args": [
+    {
+     "label": "A & <b> \"q\"",
+     "title": "A & <b> \"q\""
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"     aria-label=\"A &amp; &lt;b&gt; &quot;q&quot;\" title=\"A &amp; &lt;b&gt; &quot;q&quot;\">A &amp; &lt;b&gt; &quot;q&quot;</button>",
+   "id": "btn.escape"
+  },
+  {
+   "args": [
+    {
+     "act": "save",
+     "data": "data-k=\"1\"",
+     "label": "A"
+    }
+   ],
+   "fn": "Button",
+   "html": "<button type=\"button\" class=\"btn b-fill i-brand s-md\"  data-act=\"save\" data-k=\"1\"  aria-label=\"A\">A</button>",
+   "id": "btn.act-ignored"
+  },
+  {
+   "args": [
+    {
+     "href": "#/home",
+     "label": "Open"
+    }
+   ],
+   "fn": "LinkBtn",
+   "html": "<a href=\"#/home\" class=\"btn b-fill i-brand s-md\">Open</a>",
+   "id": "link.default"
+  },
+  {
+   "args": [
+    {
+     "aria": "Back",
+     "href": "#/home",
+     "icon": "arrow_back"
+    }
+   ],
+   "fn": "LinkBtn",
+   "html": "<a href=\"#/home\" class=\"btn b-fill i-brand s-md io\" aria-label=\"Back\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">arrow_back</span></a>",
+   "id": "link.icon-only"
+  },
+  {
+   "args": [
+    {
+     "cls": "z",
+     "href": "#/x",
+     "icon": "arrow_back",
+     "iconRight": "arrow_forward",
+     "intent": "neutral",
+     "label": "Open",
+     "size": "lg",
+     "title": "T",
+     "type": "outlined"
+    }
+   ],
+   "fn": "LinkBtn",
+   "html": "<a href=\"#/x\" class=\"btn b-outlined i-neutral s-lg z\" title=\"T\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">arrow_back</span>Open<span class=\"material-icons-outlined ic\" aria-hidden=\"true\">arrow_forward</span></a>",
+   "id": "link.full-opts"
+  },
+  {
+   "args": [
+    {
+     "intent": "brand",
+     "label": "Active"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-brand s-md\">Active</span>",
+   "id": "badge.brand"
+  },
+  {
+   "args": [
+    {
+     "intent": "neutral",
+     "label": "Active"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-neutral s-md\">Active</span>",
+   "id": "badge.neutral"
+  },
+  {
+   "args": [
+    {
+     "intent": "success",
+     "label": "Active"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-success s-md\">Active</span>",
+   "id": "badge.success"
+  },
+  {
+   "args": [
+    {
+     "intent": "warning",
+     "label": "Active"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-warning s-md\">Active</span>",
+   "id": "badge.warning"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "label": "Active"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-danger s-md\">Active</span>",
+   "id": "badge.danger"
+  },
+  {
+   "args": [
+    {
+     "intent": "info",
+     "label": "Active"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-info s-md\">Active</span>",
+   "id": "badge.info"
+  },
+  {
+   "args": [
+    {
+     "label": "X"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-brand s-md\">X</span>",
+   "id": "badge.default"
+  },
+  {
+   "args": [
+    {
+     "label": "X",
+     "size": "sm"
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-brand s-sm\">X</span>",
+   "id": "badge.size"
+  },
+  {
+   "args": [
+    {
+     "label": "A & <b> \"q\""
+    }
+   ],
+   "fn": "Badge",
+   "html": "<span class=\"bdg t-soft i-brand s-md\">A &amp; &lt;b&gt; &quot;q&quot;</span>",
+   "id": "badge.escape"
+  },
+  {
+   "args": [
+    {
+     "label": "Live"
+    }
+   ],
+   "fn": "DotBadge",
+   "html": "<span class=\"dbg i-neutral s-md live\"><i aria-hidden=\"true\"></i>Live</span>",
+   "id": "dot.default"
+  },
+  {
+   "args": [
+    {
+     "intent": "warning",
+     "label": "Off",
+     "live": false,
+     "size": "sm"
+    }
+   ],
+   "fn": "DotBadge",
+   "html": "<span class=\"dbg i-warning s-sm\"><i aria-hidden=\"true\"></i>Off</span>",
+   "id": "dot.live-false"
+  },
+  {
+   "args": [
+    {
+     "intent": "success",
+     "label": "On",
+     "live": true
+    }
+   ],
+   "fn": "DotBadge",
+   "html": "<span class=\"dbg i-success s-md live\"><i aria-hidden=\"true\"></i>On</span>",
+   "id": "dot.live-true"
+  },
+  {
+   "args": [
+    5,
+    "sm"
+   ],
+   "fn": "Count",
+   "html": "<span class=\"cnt s-sm\">5</span>",
+   "id": "count"
+  },
+  {
+   "args": [
+    "99+",
+    "md"
+   ],
+   "fn": "Count",
+   "html": "<span class=\"cnt s-md\">99+</span>",
+   "id": "count.str"
+  },
+  {
+   "args": [
+    {
+     "intent": "info",
+     "text": "Something happened"
+    }
+   ],
+   "fn": "Alert",
+   "html": "<div class=\"al i-info\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span><span>Something happened</span></div>",
+   "id": "alert.info"
+  },
+  {
+   "args": [
+    {
+     "intent": "warning",
+     "text": "Something happened"
+    }
+   ],
+   "fn": "Alert",
+   "html": "<div class=\"al i-warning\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span><span>Something happened</span></div>",
+   "id": "alert.warning"
+  },
+  {
+   "args": [
+    {
+     "intent": "danger",
+     "text": "Something happened"
+    }
+   ],
+   "fn": "Alert",
+   "html": "<div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Something happened</span></div>",
+   "id": "alert.danger"
+  },
+  {
+   "args": [
+    {
+     "intent": "success",
+     "text": "Something happened"
+    }
+   ],
+   "fn": "Alert",
+   "html": "<div class=\"al i-success\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle_outline</span><span>Something happened</span></div>",
+   "id": "alert.success"
+  },
+  {
+   "args": [
+    {
+     "text": "Hello"
+    }
+   ],
+   "fn": "Alert",
+   "html": "<div class=\"al i-info\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span><span>Hello</span></div>",
+   "id": "alert.default"
+  },
+  {
+   "args": [
+    {
+     "extra": "<button type=\"button\" class=\"btn\">Retry</button>",
+     "intent": "danger",
+     "text": "A & <b> \"q\""
+    }
+   ],
+   "fn": "Alert",
+   "html": "<div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>A &amp; &lt;b&gt; &quot;q&quot;</span><button type=\"button\" class=\"btn\">Retry</button></div>",
+   "id": "alert.extra"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "title": "Title"
+    }
+   ],
+   "fn": "Card",
+   "html": "<section class=\"card\"><div class=\"ch\"><h2>Title</h2></div><div class=\"cb\"><p>Body</p></div></section>",
+   "id": "card.min"
+  },
+  {
+   "args": [
+    {
+     "actions": "<button type=\"button\" class=\"btn\">A</button>",
+     "body": "<p>Body</p>",
+     "flush": true,
+     "footer": "<span>F</span>",
+     "title": "A & <b> \"q\""
+    }
+   ],
+   "fn": "Card",
+   "html": "<section class=\"card\"><div class=\"ch\"><h2>A &amp; &lt;b&gt; &quot;q&quot;</h2><div class=\"rw\"><button type=\"button\" class=\"btn\">A</button></div></div><div class=\"cb flush\"><p>Body</p></div><div class=\"cf\"><span>F</span></div></section>",
+   "id": "card.full"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>"
+    }
+   ],
+   "fn": "WoCard",
+   "html": "<section class=\"wo-card\"><div class=\"cb\"><p>Body</p></div></section>",
+   "id": "wocard"
+  },
+  {
+   "args": [
+    "Group title"
+   ],
+   "fn": "GroupT",
+   "html": "<h3 class=\"grpt\">Group title</h3>",
+   "id": "grpt"
+  },
+  {
+   "args": [
+    "Group & title",
+    "g1"
+   ],
+   "fn": "GroupT",
+   "html": "<h3 class=\"grpt\" id=\"g1\">Group &amp; title</h3>",
+   "id": "grpt.id"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>b</p>",
+     "title": "Sec"
+    }
+   ],
+   "fn": "Section",
+   "html": "<section class=\"sect\"><div class=\"secth\"><h2>Sec</h2><span class=\"sp\"></span></div><div class=\"sectb\"><p>b</p></div></section>",
+   "id": "section.min"
+  },
+  {
+   "args": [
+    {
+     "actions": "<i>act</i>",
+     "body": "<p>b</p>",
+     "cls": "x y",
+     "desc": "Desc",
+     "n": 0,
+     "title": "A & <b> \"q\""
+    }
+   ],
+   "fn": "Section",
+   "html": "<section class=\"sect x y\"><div class=\"secth\"><h2>A &amp; &lt;b&gt; &quot;q&quot;</h2><span class=\"cnt s-sm\">0</span><span class=\"sp\"></span><i>act</i></div><p class=\"mut sect-d\">Desc</p><div class=\"sectb\"><p>b</p></div></section>",
+   "id": "section.full"
+  },
+  {
+   "args": [
+    {
+     "body": "",
+     "n": 12,
+     "title": "S"
+    }
+   ],
+   "fn": "Section",
+   "html": "<section class=\"sect\"><div class=\"secth\"><h2>S</h2><span class=\"cnt s-sm\">12</span><span class=\"sp\"></span></div><div class=\"sectb\"></div></section>",
+   "id": "section.n"
+  },
+  {
+   "args": [
+    "Helpful \"text\""
+   ],
+   "fn": "TipIcon",
+   "html": "<span class=\"hint\" tabindex=\"0\" role=\"note\" data-tip=\"Helpful &quot;text&quot;\" aria-label=\"Helpful &quot;text&quot;\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info_outline</span></span>",
+   "id": "tipicon"
+  },
+  {
+   "args": [
+    "T",
+    "help_outline"
+   ],
+   "fn": "TipIcon",
+   "html": "<span class=\"hint\" tabindex=\"0\" role=\"note\" data-tip=\"T\" aria-label=\"T\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span>",
+   "id": "tipicon.icon"
+  },
+  {
+   "args": [
+    "bolt"
+   ],
+   "fn": "LiIc",
+   "html": "<span class=\"hp-ic i-brand\" aria-hidden=\"true\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">bolt</span></span>",
+   "id": "liic"
+  },
+  {
+   "args": [
+    "bolt",
+    "danger"
+   ],
+   "fn": "LiIc",
+   "html": "<span class=\"hp-ic i-danger\" aria-hidden=\"true\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">bolt</span></span>",
+   "id": "liic.intent"
+  },
+  {
+   "args": [
+    [
+     [
+      "#/home",
+      "Home"
+     ],
+     [
+      "#/x",
+      "Page"
+     ]
+    ]
+   ],
+   "fn": "Breadcrumb",
+   "html": "<nav class=\"crumb\" aria-label=\"Breadcrumb\"><a href=\"#/home\">Home</a><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span><span aria-current=\"page\">Page</span></nav>",
+   "id": "crumb.2"
+  },
+  {
+   "args": [
+    [
+     [
+      "#/home",
+      "Home"
+     ],
+     [
+      "#/x",
+      "Mid & <i>"
+     ],
+     [
+      "#/y",
+      "Last"
+     ]
+    ]
+   ],
+   "fn": "Breadcrumb",
+   "html": "<nav class=\"crumb\" aria-label=\"Breadcrumb\"><a href=\"#/home\">Home</a><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span><a href=\"#/x\">Mid &amp; &lt;i&gt;</a><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span><span aria-current=\"page\">Last</span></nav>",
+   "id": "crumb.3"
+  },
+  {
+   "args": [
+    [
+     [
+      "#/home",
+      "Home"
+     ]
+    ]
+   ],
+   "fn": "Breadcrumb",
+   "html": "<nav class=\"crumb\" aria-label=\"Breadcrumb\"><span aria-current=\"page\">Home</span></nav>",
+   "id": "crumb.1"
+  }
+ ],
+ "meta": {
+  "cases": 70,
+  "group": "primitives",
+  "pageErrors": [],
+  "sha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "source": "baseline/oracle/the first prototype"
+ }
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kora compact sidebar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons+Outlined">
+<style>
+body{margin:0}
+.kora{--color-background-neutral-page:#fcfcfc;--color-background-neutral-default:#ffffff;--color-surface-neutral-primary:#ffffff;--color-surface-neutral-secondary:#f7f7f7;--color-surface-neutral-tertiary:#d6d6d6;--color-foreground-neutral-default:#121212;--color-foreground-neutral-subtle-1:#d6d6d6;--color-foreground-neutral-subtle-2:#c4c4c4;--color-foreground-neutral-subtle-3:#979797;--color-foreground-neutral-subtle-4:#717171;--color-foreground-neutral-inverse-white:#ffffff;--color-foreground-neutral-inverse-black:#121212;--color-border-neutral-subtle:#efefef;--color-border-neutral-default:#e5e5e5;--color-border-neutral-strong:#d6d6d6;--color-surface-brand-subtle-1:#f2f8ff;--color-surface-brand-default:#007bff;--color-surface-brand-strong-1:#0056b3;--color-surface-brand-strong-2:#003e80;--color-foreground-brand-default:#007bff;--color-foreground-brand-strong:#0056b3;--color-border-brand-subtle:#f2f8ff;--color-border-brand-default:#bfdeff;--color-border-brand-strong:#007bff;--color-surface-danger-subtle-1:#ffebee;--color-surface-danger-default:#f44336;--color-foreground-danger-strong:#d32f2f;--color-surface-success-subtle-1:#e8f5e9;--color-surface-success-default:#4caf50;--color-foreground-success-strong:#388e3c;--color-surface-warning-subtle-1:#fff8e1;--color-surface-warning-default:#ffb300;--color-foreground-warning-strong:#ffa000;--color-surface-info-subtle-1:#e3f2fd;--color-surface-info-default:#2196f3;--color-foreground-info-strong:#1976d2;--font:'Figtree',system-ui,sans-serif;--fs-xs:11px;--fs-sm:13px;--fs-md:14px;--fs-lg:16px;--fs-h-xl:28px;--r-card:8px}
+.kora[data-theme="dark"]{--color-background-neutral-page:#0b0e13;--color-background-neutral-default:#151a21;--color-surface-neutral-primary:#151a21;--color-surface-neutral-secondary:#1e242d;--color-surface-neutral-tertiary:#2d3540;--color-foreground-neutral-default:#e6e9ee;--color-foreground-neutral-subtle-1:#2d3540;--color-foreground-neutral-subtle-2:#6b7482;--color-foreground-neutral-subtle-3:#8a93a1;--color-foreground-neutral-subtle-4:#aab1bd;--color-foreground-neutral-inverse-white:#ffffff;--color-foreground-neutral-inverse-black:#151a21;--color-border-neutral-subtle:#222932;--color-border-neutral-default:#2d3540;--color-border-neutral-strong:#5b6574;--color-surface-brand-subtle-1:#112b49;--color-surface-brand-default:#0071eb;--color-surface-brand-strong-1:#73b6ff;--color-surface-brand-strong-2:#f2f8ff;--color-foreground-brand-default:#47a0ff;--color-foreground-brand-strong:#94c8ff;--color-border-brand-subtle:#0e3c6f;--color-border-brand-default:#0854a6;--color-border-brand-strong:#47a0ff;--color-surface-danger-subtle-1:#3d2125;--color-surface-danger-default:#d73b30;--color-foreground-danger-strong:#fab0ab;--color-surface-warning-subtle-1:#3f361b;--color-foreground-warning-strong:#ffdf94}
+.kora{font-family:var(--font);font-size:var(--fs-md);line-height:1.4;letter-spacing:.02em;color:var(--color-foreground-neutral-default);background:var(--color-background-neutral-page);min-height:100vh;box-sizing:border-box}
+.kora *{box-sizing:border-box}
+.kora button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+.kora :focus-visible{outline:2px solid var(--color-border-brand-strong);outline-offset:1px}
+.ic{font-family:'Material Icons Outlined';font-weight:400;font-style:normal;font-size:18px;line-height:1;letter-spacing:normal;display:inline-block;flex:none;user-select:none;font-feature-settings:'liga'}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh;align-items:flex-start}
+/* 07-layout: sidebar (compact: item 32px high instead of 44px, width 232px instead of 248px, no topbar), exactly one screen high */
+.sb{position:sticky;top:0;height:100vh;width:232px;flex:none;display:flex;flex-direction:column;gap:16px;padding:16px 12px;background:var(--color-surface-neutral-primary);border-right:1px solid var(--color-border-neutral-default);transition:width .16s ease}
+.sb.rail{width:68px}
+.brandrow{display:flex;align-items:center;gap:12px;padding:0 4px;min-height:40px;font-weight:700;font-size:var(--fs-lg)}
+.mono{width:32px;height:32px;border-radius:8px;background:var(--color-surface-brand-default);color:var(--color-foreground-neutral-inverse-white);display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.rail .brandrow{justify-content:center;padding:0}
+.edge{position:absolute;top:24px;right:-12px;width:24px;height:24px;border-radius:999px;border:1px solid var(--color-border-neutral-default);background:var(--color-surface-neutral-primary);color:var(--color-foreground-neutral-subtle-4);display:flex;align-items:center;justify-content:center;padding:0;z-index:5}
+.edge .ic{font-size:16px}
+.edge:hover{background:var(--color-surface-neutral-secondary);color:var(--color-foreground-neutral-default)}
+/* 07-layout + 39-sidebar-groups: nav, group, group title, items */
+.nav{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.ng{display:flex;flex-direction:column;gap:4px}
+.ng+.ng{margin-top:12px}
+.rail .ng+.ng{margin-top:8px;padding-top:8px;border-top:1px solid var(--color-border-neutral-subtle)}
+.ngt{padding:4px 8px;font-size:var(--fs-xs);font-weight:500;line-height:1.4;text-transform:uppercase;letter-spacing:.08em;color:var(--color-foreground-neutral-subtle-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvi{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;border:0;border-radius:8px;background:none;text-decoration:none;font-size:var(--fs-sm);font-weight:400;color:var(--color-foreground-neutral-subtle-4);width:100%;text-align:left;position:relative}
+.nvi:hover{background:var(--color-surface-neutral-secondary)}
+.nvi.on{background:var(--color-surface-brand-subtle-1);color:var(--color-foreground-brand-strong);font-weight:600}
+.nvt.has-on{color:var(--color-foreground-brand-strong);font-weight:600}
+.nvi .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nvc{display:inline-flex;margin-left:auto;transition:transform .15s ease}
+.nvt[aria-expanded="true"] .nvc{transform:rotate(180deg)}
+.nvc .ic{font-size:16px}
+.nvk{position:relative;display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.nvk::before{content:'';position:absolute;top:4px;bottom:4px;left:17px;width:1px;background:var(--color-border-neutral-subtle)}
+.nvi.l2{height:30px;padding-left:40px}
+/* 04-tabs-badge + 09-profile-drawer: count badge */
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:18px;padding:0 8px;border-radius:999px;background:var(--color-border-neutral-default);color:var(--color-foreground-neutral-subtle-4);font-size:var(--fs-xs);font-weight:500;margin-left:auto}
+.cnt.hot{background:var(--color-surface-brand-default);color:var(--color-foreground-neutral-inverse-white)}
+.rail .nvi{justify-content:center;padding:0}
+.rail .nvi .cnt{position:absolute;top:2px;right:4px;min-width:16px;height:16px;padding:0 4px;font-size:10px;margin:0}
+/* 09-profile-drawer: tip card */
+.tip{flex:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px 12px;align-items:center;padding:12px;border-radius:var(--r-card);border:1px solid var(--color-border-neutral-default);background:var(--color-surface-neutral-primary)}
+.tip .tt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tip .tt .fw6{font-size:var(--fs-sm);font-weight:700;color:var(--color-foreground-brand-strong)}
+.tip .tt span:last-child{font-size:var(--fs-xs);color:var(--color-foreground-neutral-subtle-4)}
+/* 02-buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:8px;height:36px;padding:0 12px;font-size:var(--fs-sm);background:none;text-decoration:none}
+.btn.s-sm{height:33px;font-size:var(--fs-xs);padding:0 8px}
+.btn.b-fill{background:var(--color-surface-brand-default);color:var(--color-foreground-neutral-inverse-white)}
+.btn.b-fill:hover{background:var(--color-surface-brand-strong-1)}
+.btn.io{width:36px;padding:0}
+.btn.b-transparent{color:var(--color-foreground-neutral-subtle-4)}
+.btn.b-transparent:hover{background:var(--color-surface-neutral-secondary);color:var(--color-foreground-neutral-default)}
+.tip .btn{width:100%}
+.foot{display:flex;flex-direction:column;gap:8px}
+.util{display:flex;align-items:center;gap:4px;padding-bottom:8px;border-bottom:1px solid var(--color-border-neutral-subtle)}
+.util .grow{flex:1}
+.rail .util{flex-direction:column}
+.rail .util .grow{display:none}
+/* 12-language-minimal-toggle */
+.lgt{display:inline-flex;align-items:center;padding:2px;gap:2px;border-radius:999px;background:var(--color-surface-neutral-secondary);border:1px solid var(--color-border-neutral-subtle)}
+.lgt button{border:1px solid transparent;background:none;height:26px;min-width:34px;padding:0 8px;border-radius:999px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;color:var(--color-foreground-neutral-subtle-4)}
+.lgt button:hover{color:var(--color-foreground-neutral-default)}
+.lgt button[aria-pressed="true"]{background:var(--color-surface-neutral-primary);color:var(--color-foreground-brand-strong);border-color:var(--color-border-neutral-default)}
+/* 07-layout: user */
+.user{display:flex;align-items:center;gap:8px;width:100%;padding:0 8px;height:40px;border-radius:8px;border:0;background:none;text-align:left}
+.user:hover,.user.open{background:var(--color-surface-neutral-secondary)}
+.user .ic{color:var(--color-foreground-neutral-subtle-3)}
+.av{width:32px;height:32px;border-radius:999px;background:var(--color-surface-brand-subtle-1);color:var(--color-foreground-brand-strong);display:inline-flex;align-items:center;justify-content:center;font-weight:500;font-size:var(--fs-sm);flex:none}
+.uname{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;min-width:0;flex:1}
+.uname .fw6{font-size:var(--fs-sm);font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uname .sub{font-size:var(--fs-xs);font-weight:400;color:var(--color-foreground-neutral-subtle-3);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .user{justify-content:center;padding:0;width:auto;align-self:center}
+/* 07-layout .pop + 47-role-switcher .rpop / .rh / .ropt */
+.scrim{position:fixed;inset:0;z-index:15;background:transparent}
+.pop{position:absolute;left:calc(100% + 8px);bottom:16px;z-index:20;min-width:300px;max-width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow-y:auto;padding:8px;background:var(--color-surface-neutral-primary);border:1px solid var(--color-border-neutral-default);border-radius:8px;display:flex;flex-direction:column;gap:4px}
+.pop .btn{width:100%;justify-content:flex-start;gap:12px;color:var(--color-foreground-neutral-default)}
+.pop .btn.danger{color:var(--color-foreground-danger-strong)}
+.pop .btn.danger:hover{background:var(--color-surface-danger-subtle-1)}
+.pop hr{border:0;border-top:1px solid var(--color-border-neutral-subtle);margin:4px 0;width:100%}
+.pop .uh{display:flex;align-items:center;gap:12px;padding:4px 8px 8px}
+.rh{display:flex;flex-direction:column;gap:2px;padding:4px 8px 8px}
+.rh .fw6{font-size:var(--fs-sm);font-weight:500}
+.rh span{font-size:var(--fs-xs);color:var(--color-foreground-neutral-subtle-4);white-space:normal}
+.ropt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:8px;border:0;border-radius:8px;background:none;text-align:left;color:var(--color-foreground-neutral-default)}
+.ropt:hover,.ropt:focus-visible{background:var(--color-surface-neutral-secondary)}
+.ropt[aria-checked="true"]{background:var(--color-surface-brand-subtle-1);color:var(--color-foreground-brand-strong)}
+.ropt .rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ropt .rt .fw6{font-weight:500;font-size:var(--fs-sm)}
+.ropt .rt span:last-child{font-size:var(--fs-xs);color:var(--color-foreground-neutral-subtle-4);white-space:normal}
+.ropt>.ic{margin-top:2px}
+.ropt .chk2{visibility:hidden}
+.ropt[aria-checked="true"] .chk2{visibility:visible}
+/* content */
+.mn{flex:999 1 560px;min-width:0;padding:24px 32px;display:flex;flex-direction:column;gap:16px}
+.crumb{display:flex;align-items:center;gap:4px;font-size:var(--fs-sm);color:var(--color-foreground-neutral-subtle-4)}
+.crumb .ic{font-size:16px}
+.mn h1{margin:0;font-size:var(--fs-h-xl);font-weight:700;line-height:1.2}
+.sk{border-radius:var(--r-card);background:var(--color-surface-neutral-secondary);border:1px solid var(--color-border-neutral-subtle)}
+</style>
+</head>
+<body>
+<div class="kora" id="app" data-theme="light"></div>
+<script>
+(function () {
+  var S = { role: 'rm', theme: 'light', lang: 'en', coll: false, menu: null, page: 'opportunities', open: {} };
+  var ROLES = {
+    rm:  { label: 'Relationship Manager (RM)', q: 'Who should I contact today?', name: 'Relationship Manager', icon: 'person_outline', user: 'Andi Wijaya', ini: 'AW', email: 'andi.wijaya@kora-demo.id', go: 'opportunities' },
+    sup: { label: 'RM Supervisor', q: 'How is my team handling opportunities?', name: 'RM Supervisor', icon: 'supervisor_account', user: 'Yohanes Setiawan', ini: 'YS', email: 'yohanes.setiawan@kora-demo.id', go: 'analytics' },
+    mkt: { label: 'Marketing', q: 'Which customer segments and engagement opportunities need attention?', name: 'Marketing', icon: 'campaign', user: 'Ratih Anggraeni', ini: 'RA', email: 'ratih.anggraeni@kora-demo.id', go: 'customers' },
+    adm: { label: 'Admin', q: 'How is the Kora application configured and operating?', name: 'Admin', icon: 'admin_panel_settings', user: 'Fikri Ramadhan', ini: 'FR', email: 'fikri.ramadhan@kora-demo.id', go: 'branding' },
+    apr: { label: 'Approver', q: 'Which rule proposals are waiting for my decision?', name: 'Approver', icon: 'fact_check', user: 'Siti Nurhaliza', ini: 'SN', email: 'siti.nurhaliza@kora-demo.id', go: 'rules' },
+    aud: { label: 'Auditor', q: 'What changed in the rules, who approved it and when?', name: 'Auditor', icon: 'policy', user: 'Bambang Hartono', ini: 'BH', email: 'bambang.hartono@kora-demo.id', go: 'rules' }
+  };
+  var TIPS = {
+    rm: ['RM focus for today', 'Work High Priority opportunities first, then log every outcome so Analytics stays accurate.', 'Open opportunities'],
+    sup: ['Supervisor tip', 'Check RM activity and overdue actions to rebalance the team workload.', 'Open analytics'],
+    mkt: ['Marketing tip', 'Use segments and customer signals to choose campaign audiences.', 'Open customers'],
+    adm: ['Admin tip', 'Keep branding, defaults and integrations consistent across the institution.', 'Open administration'],
+    apr: ['Approver tip', 'Check the logic and the data readiness before you approve. Ask for changes with a clear reason.', 'Open rules'],
+    aud: ['Auditor tip', 'Open a rule, then its Versions and Activity tabs, to see who changed and approved what.', 'Open rules']
+  };
+  var L = {
+    home: ['Home', 'home'], opportunities: ['Opportunities', 'lightbulb'], customers: ['Customers', 'groups'], activities: ['Activities', 'task_alt'],
+    rules: ['Signal rules', 'rule'], analytics: ['Analytics', 'insights'], reports: ['Reports', 'summarize'], marketing: ['Marketing Workspace', 'workspaces'],
+    users: ['Users & roles', 'manage_accounts'], audit: ['Audit log', 'history'], scoring: ['Recommendation scoring', 'tune'], catalog: ['Products & rates', 'inventory_2'],
+    detection: ['Opportunity detection', 'radar'], logpolicy: ['Activity log policy', 'fact_check'], integration: ['Data & Integration', 'hub'],
+    branding: ['Branding & Customization', 'palette'], design: ['Design System', 'auto_stories']
+  };
+  var CNT = { opportunities: '12', activities: '3' };
+  var GROUPS = {
+    rm: [['', ['home']], ['Work', ['opportunities', 'customers', 'activities', 'rules']], ['Insights', ['analytics', 'reports']]],
+    mkt: [['', ['home']], ['Work', ['marketing', 'opportunities', 'customers', 'rules']], ['Insights', ['analytics', 'reports']]],
+    apr: [['', ['home']], ['Work', ['rules']]],
+    adm: [['', ['home']],
+      ['Administration', [{ id: 'users-g', name: 'Users & Roles', icon: 'manage_accounts', kids: ['users', 'audit'] }, { id: 'rules-g', name: 'Rules', icon: 'rule', kids: ['rules', 'scoring', 'catalog', 'detection', 'logpolicy'] }, 'integration']],
+      ['Appearance', ['branding', 'design']], ['Insights', ['analytics', 'reports']]]
+  };
+  GROUPS.sup = GROUPS.rm; GROUPS.aud = GROUPS.apr;
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function ic(n) { return '<span class="ic" aria-hidden="true">' + n + '</span>'; }
+
+  function navItem(e, coll) {
+    if (typeof e === 'string') {
+      var on = S.page === e, lab = L[e][0];
+      return '<a href="#" class="nvi' + (on ? ' on' : '') + '" data-page="' + e + '" title="' + esc(lab) + '"' + (on ? ' aria-current="page"' : '') + '>' +
+        ic(L[e][1]) + (coll ? '' : '<span class="lbl">' + esc(lab) + '</span>') + (CNT[e] ? '<span class="cnt hot">' + CNT[e] + '</span>' : '') + '</a>';
+    }
+    var has = e.kids.indexOf(S.page) >= 0;
+    var isOpen = (e.id in S.open) ? S.open[e.id] : has;
+    var h = '<div class="nvp"><button type="button" class="nvi nvt' + (has ? ' has-on' : '') + '" data-toggle="' + e.id + '" data-open="' + isOpen + '" title="' + esc(e.name) + '" aria-expanded="' + isOpen + '">' +
+      ic(e.icon) + (coll ? '' : '<span class="lbl">' + esc(e.name) + '</span><span class="nvc">' + ic('expand_more') + '</span>') + '</button>';
+    if (isOpen && !coll) {
+      h += '<div class="nvk" role="group" aria-label="' + esc(e.name) + '">' + e.kids.map(function (k) {
+        var on = S.page === k;
+        return '<a href="#" class="nvi l2' + (on ? ' on' : '') + '" data-page="' + k + '"' + (on ? ' aria-current="page"' : '') + '><span class="lbl">' + esc(L[k][0]) + '</span></a>';
+      }).join('') + '</div>';
+    }
+    return h + '</div>';
+  }
+
+  function render() {
+    var R = ROLES[S.role], coll = S.coll, dark = S.theme === 'dark';
+    var app = document.getElementById('app');
+    app.setAttribute('data-theme', S.theme);
+    var groups = GROUPS[S.role].map(function (g) {
+      return '<div class="ng">' + (g[0] && !coll ? '<div class="ngt">' + g[0] + '</div>' : '') + g[1].map(function (e) { return navItem(e, coll); }).join('') + '</div>';
+    }).join('');
+    var tip = TIPS[S.role];
+    var showTip = !coll && S.page !== R.go;
+    var pageLabel = L[S.page] ? L[S.page][0] : 'Home';
+    var pop = '';
+    if (S.menu === 'user') {
+      pop = '<div class="scrim" aria-hidden="true" data-close></div>' +
+        '<div class="pop" role="menu" aria-label="User menu">' +
+        '<div class="uh"><span class="av">' + R.ini + '</span><span class="uname"><span class="fw6">' + esc(R.user) + '</span><span class="sub">' + esc(R.email) + '</span></span></div><hr>' +
+        '<button type="button" class="btn b-transparent" role="menuitem" data-close>' + ic('badge') + 'Profile</button>' +
+        '<button type="button" class="btn b-transparent" role="menuitem" data-close>' + ic('tune') + 'My preferences</button>' +
+        '<button type="button" class="btn b-transparent" role="menuitem" data-close>' + ic('history') + 'Activity history</button><hr>' +
+        '<div class="rh"><span class="fw6">Switch demo role</span><span>Prototype only. Changes navigation, data scope and actions. Not a production access control.</span></div>' +
+        Object.keys(ROLES).map(function (k) {
+          return '<button type="button" class="ropt" role="menuitemradio" aria-checked="' + (k === S.role) + '" data-role="' + k + '">' + ic(ROLES[k].icon) +
+            '<span class="rt"><span class="fw6">' + esc(ROLES[k].label) + '</span><span>' + esc(ROLES[k].q) + '</span></span><span class="chk2">' + ic('check') + '</span></button>';
+        }).join('') +
+        '<hr><button type="button" class="btn b-transparent danger" role="menuitem" data-close>' + ic('logout') + 'Sign out</button></div>';
+    }
+    app.innerHTML =
+      '<div class="shell"><aside class="sb' + (coll ? ' rail' : '') + '" aria-label="Sidebar">' +
+      '<button type="button" class="edge" aria-label="Toggle sidebar" aria-expanded="' + !coll + '" data-edge>' + ic(coll ? 'chevron_right' : 'chevron_left') + '</button>' +
+      '<div class="brandrow"><span class="mono">C</span>' + (coll ? '' : '<span>Kora</span>') + '</div>' +
+      '<nav class="nav" aria-label="Main">' + groups + '</nav>' +
+      (showTip ? '<aside class="tip" aria-label="' + esc(tip[0]) + '"><div class="tt"><span class="fw6">' + esc(tip[0]) + '</span><span>' + esc(tip[1]) + '</span></div><a href="#" class="btn b-fill s-sm" data-page="' + R.go + '">' + esc(tip[2]) + '</a></aside>' : '') +
+      '<div class="foot"><div class="util">' +
+      '<button type="button" class="btn b-transparent io" aria-label="Quick access (QA scenarios)" title="Quick access">' + ic('bug_report') + '</button><span class="grow"></span>' +
+      (coll
+        ? '<button type="button" class="btn b-transparent io" aria-label="Language: ' + (S.lang === 'en' ? 'English' : 'Bahasa Indonesia') + '. Switch" data-flang><span style="font-size:var(--fs-xs);font-weight:600">' + S.lang.toUpperCase() + '</span></button>'
+        : '<div class="lgt" role="group" aria-label="Language"><button type="button" lang="en" title="English" aria-pressed="' + (S.lang === 'en') + '" data-lang="en">EN</button><button type="button" lang="id" title="Bahasa Indonesia" aria-pressed="' + (S.lang === 'id') + '" data-lang="id">ID</button></div>') +
+      '<button type="button" class="btn b-transparent io" aria-label="Toggle light/dark theme" title="Toggle light/dark theme" data-theme-flip>' + ic(dark ? 'light_mode' : 'dark_mode') + '</button></div>' +
+      '<button type="button" class="user' + (S.menu === 'user' ? ' open' : '') + '" aria-haspopup="menu" aria-expanded="' + (S.menu === 'user') + '" aria-label="User menu" title="' + esc(R.user) + '" data-user>' +
+      '<span class="av">' + R.ini + '</span>' +
+      (coll ? '' : '<span class="uname"><span class="fw6">' + esc(R.user) + '</span><span class="sub">' + esc(R.name) + '</span></span>' + ic('chevron_right')) + '</button></div>' + pop + '</aside>' +
+      '<main class="mn"><nav class="crumb" aria-label="Breadcrumb"><span>Home</span>' + ic('chevron_right') + '<span aria-current="page">' + esc(pageLabel) + '</span></nav>' +
+      '<h1>' + esc(pageLabel) + '</h1>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px"><div class="sk" style="height:56px"></div><div class="sk" style="height:56px"></div><div class="sk" style="height:56px"></div></div>' +
+      '<div class="sk" style="height:360px"></div></main></div>';
+  }
+
+  document.getElementById('app').addEventListener('click', function (ev) {
+    var t = ev.target.closest('[data-page],[data-toggle],[data-edge],[data-user],[data-close],[data-role],[data-lang],[data-flang],[data-theme-flip]');
+    if (!t) return;
+    if (t.hasAttribute('data-page')) { ev.preventDefault(); S.page = t.getAttribute('data-page'); S.menu = null; }
+    else if (t.hasAttribute('data-toggle')) { S.open[t.getAttribute('data-toggle')] = t.getAttribute('data-open') !== 'true'; }
+    else if (t.hasAttribute('data-edge')) { S.coll = !S.coll; S.menu = null; }
+    else if (t.hasAttribute('data-user')) { S.menu = S.menu === 'user' ? null : 'user'; }
+    else if (t.hasAttribute('data-close')) { S.menu = null; }
+    else if (t.hasAttribute('data-role')) { S.role = t.getAttribute('data-role'); S.page = 'home'; S.open = {}; S.menu = null; }
+    else if (t.hasAttribute('data-lang')) { S.lang = t.getAttribute('data-lang'); }
+    else if (t.hasAttribute('data-flang')) { S.lang = S.lang === 'en' ? 'id' : 'en'; }
+    else if (t.hasAttribute('data-theme-flip')) { S.theme = S.theme === 'dark' ? 'light' : 'dark'; }
+    render();
+  });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && S.menu) { S.menu = null; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

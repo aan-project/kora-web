@@ -1,0 +1,26 @@
+[
+  {
+    "file": "activities/ActFlowDrawers.tsx",
+    "title": "out.title",
+    "reason": "DK-04 exception: a contextual action (log an outcome, 3 inputs), a drawer sm, not adding or editing a record",
+    "stage": "keep"
+  },
+  {
+    "file": "activities/ActFlowDrawers.tsx",
+    "title": "rsc.title",
+    "reason": "DK-04 exception (owner approved 2026-11-13): a contextual action (move an activity to another date and time: one value, a date field and a time field), a drawer sm, not adding or editing a record; since DS 2.81 the date and the time are two fields of the design system (they were one native field)",
+    "stage": "keep"
+  },
+  {
+    "file": "rx/RxPanel.tsx",
+    "title": "rx.no.title",
+    "reason": "DK-04 exception: a contextual action (decline a recommendation with a reason), not adding or editing a record",
+    "stage": "keep"
+  },
+  {
+    "file": "products/ProductsDrawers.tsx",
+    "title": "pd.subs.manage",
+    "reason": "Owner decision 2026-11-11 (Aan: Manage sub classes stays a drawer): adding a sub class is a short management action of the list, a drawer md, not a form page",
+    "stage": "keep"
+  }
+]

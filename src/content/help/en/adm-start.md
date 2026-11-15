@@ -1,0 +1,16 @@
+---
+id: adm-start
+title: Administrator guide
+roles: [adm]
+topic: start
+order: 10
+related: [adm-issues]
+checked: 2.114.0
+---
+As an Administrator you keep Kora running: users and roles, signal rules, data sources, branding and the activity log. You see no customer names (scope: none).
+
+- **Data & Integration**: the source systems, and the **Execution routing** that tells Kora which team address gets the execution request of each product category, and in how many working days it must be confirmed.
+- **Products & rates**: you decide whether a product is available. Rates and fees come from the source.
+- **Problem reports**: the reports users sent. See [Problem reports](help:adm-issues).
+
+Menus you do not need every day are grouped under **Administration**.

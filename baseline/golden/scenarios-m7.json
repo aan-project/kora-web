@@ -1,0 +1,643 @@
+{
+ "l-empty": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "No opportunities yet",
+   "New opportunities appear here when signals are detected."
+  ]
+ },
+ "l-noresult": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "No results for \"…\"",
+   "Try a different keyword or search field.",
+   "Clear filters"
+  ]
+ },
+ "l-conflict": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "Conflicting filters",
+   "The Active card and Status = Completed cannot match the same record. Reset the filters to continue."
+  ]
+ },
+ "l-timeout": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "The request timed out",
+   "The service took too long to respond."
+  ]
+ },
+ "l-forbidden": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "Permission denied",
+   "Your role does not allow viewing this data.",
+   "Back to opportunities"
+  ]
+ },
+ "l-dup": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "2 duplicate records detected (same ID). They are highlighted below.",
+   "Remove duplicates",
+   "Showing 1–10 of 52"
+  ]
+ },
+ "l-partial": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "Some fields could not be loaded and are shown as \"—\".",
+   "Refresh"
+  ]
+ },
+ "l-page": {
+  "kind": "skip",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": []
+ },
+ "l-sort": {
+  "kind": "skip",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": []
+ },
+ "r-ol-perm": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "Simulated permission restriction: your role can view this page, but its actions are disabled."
+  ]
+ },
+ "r-ol-owner": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "10 opportunities have no assigned RM. Take Action is disabled for them until ownership is restored.",
+   "Refresh"
+  ]
+ },
+ "r-ol-restrict": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Relationship Manager role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ },
+ "d-expired": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "This opportunity has expired. Actions are unavailable.",
+   "Expired",
+   "Take Action is unavailable for this opportunity."
+  ]
+ },
+ "d-missing": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "CUS-0002 · —",
+   "Customer unavailable",
+   "The customer record could not be loaded. Other sections keep working."
+  ]
+ },
+ "d-nosignal": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "tab": "Reason & evidence",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error."
+  ]
+ },
+ "d-stale": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "Customer data as of 01 Oct 2026",
+   "Evidence was last refreshed 3 days ago and may be out of date. Refresh before taking action.",
+   "Refresh"
+  ]
+ },
+ "d-assigned": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "This opportunity is now assigned to Rizky Pratama. Actions are unavailable.",
+   "Take Action is unavailable for this opportunity.",
+   "Rizky Pratama"
+  ]
+ },
+ "d-forbidden": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "Permission denied",
+   "Your role does not allow viewing this data.",
+   "Back to opportunities"
+  ]
+ },
+ "d-timeout": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "The request timed out",
+   "The service took too long to respond."
+  ]
+ },
+ "od-side": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "Panel unavailable · The next activity could not be loaded."
+  ]
+ },
+ "od-noact": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0005",
+  "opps": [
+   "OPP-0001",
+   "OPP-0003",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "No activity scheduled for this opportunity yet."
+  ]
+ },
+ "r-od-perm": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "Simulated permission restriction: your role can view this page, but its actions are disabled.",
+   "Your role does not have permission for this action."
+  ]
+ },
+ "r-od-restrict": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Relationship Manager role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ },
+ "t-missing": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "This field is required."
+  ]
+ },
+ "t-date": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "Enter a valid date, today or later."
+  ]
+ },
+ "t-conflict": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "confirm": true,
+  "signature": [
+   "Siti Rahma · Review use of Rp0.9B idle funds",
+   "Scheduling conflict: Andi Wijaya already has an activity at this time.",
+   "Recommended action",
+   "(required)",
+   "WhatsApp",
+   "Notes (0/300)"
+  ]
+ },
+ "t-assign": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "confirm": true,
+  "signature": [
+   "Siti Rahma · Review use of Rp0.9B idle funds",
+   "Assignment failed: Andi Wijaya cannot be assigned right now.",
+   "Recommended action",
+   "(required)",
+   "WhatsApp",
+   "Notes (0/300)"
+  ]
+ },
+ "t-duplicate": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "confirm": true,
+  "signature": [
+   "Siti Rahma · Review use of Rp0.9B idle funds",
+   "An open action on this channel already exists for this opportunity.",
+   "Recommended action",
+   "(required)",
+   "WhatsApp",
+   "Notes (0/300)"
+  ]
+ },
+ "t-timeout": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "confirm": true,
+  "signature": [
+   "Siti Rahma · Review use of Rp0.9B idle funds",
+   "The request timed out. Your input was kept; try again.",
+   "Recommended action",
+   "(required)",
+   "WhatsApp",
+   "Notes (0/300)"
+  ]
+ },
+ "t-save": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "confirm": true,
+  "signature": [
+   "Siti Rahma · Review use of Rp0.9B idle funds",
+   "The action could not be saved. Your input was kept; try again.",
+   "Recommended action",
+   "(required)",
+   "WhatsApp",
+   "Notes (0/300)"
+  ]
+ },
+ "t-forbidden": {
+  "kind": "take",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "You do not have permission to create actions."
+  ]
+ },
+ "rc-gone": {
+  "kind": "skip",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": []
+ },
+ "a-empty": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "No activities yet",
+   "Activities appear here after you confirm an action on an opportunity."
+  ]
+ },
+ "a-stale": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "Activity data was last refreshed 2 hours ago and may be out of date.",
+   "Refresh"
+  ]
+ },
+ "a-pagefail": {
+  "kind": "skip",
+  "role": "rm",
+  "hash": "opportunities",
+  "signature": []
+ },
+ "a-error": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error."
+  ]
+ },
+ "a-conflict": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "2 activities are assigned to two RMs at the same time. Review and resolve them.",
+   "Resolve",
+   "Send WhatsApp message Conflict",
+   "Call customer Conflict"
+  ]
+ },
+ "r-a-team": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "activities",
+  "signature": [
+   "Maya Putri and Dewi Lestari have no team assignment. Their work is excluded from this team view.",
+   "Showing 1–9 of 9"
+  ]
+ },
+ "r-a-perm": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "Simulated permission restriction: your role can view this page, but its actions are disabled."
+  ]
+ },
+ "r-a-restrict": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Relationship Manager role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ },
+ "o-missing": {
+  "kind": "out",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "This field is required."
+  ]
+ },
+ "o-conv": {
+  "kind": "out",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "Product category",
+   "Order details",
+   "Enter an amount greater than zero"
+  ]
+ },
+ "o-fu": {
+  "kind": "out",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "Next follow-up is required for this outcome."
+  ]
+ },
+ "o-amt": {
+  "kind": "out",
+  "role": "rm",
+  "hash": "activities",
+  "signature": [
+   "Product category",
+   "Order details",
+   "Time deposit"
+  ]
+ },
+ "o-dup": {
+  "kind": "out",
+  "role": "rm",
+  "hash": "activities",
+  "pick": true,
+  "confirm": true,
+  "signature": [
+   "This activity has already been completed. Nothing was saved twice.",
+   "Action",
+   "Send WhatsApp message",
+   "Channel",
+   "WhatsApp",
+   "(required)"
+  ]
+ },
+ "o-save": {
+  "kind": "out",
+  "role": "rm",
+  "hash": "activities",
+  "pick": true,
+  "confirm": true,
+  "signature": [
+   "The outcome could not be saved. Your input was kept; try again.",
+   "Action",
+   "Send WhatsApp message",
+   "Channel",
+   "WhatsApp",
+   "(required)"
+  ]
+ },
+ "rc-insuff": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Missing: Investment objective, Liquidity need or planned use of the funds, Holdings data, Engagement history",
+   "Low confidence"
+  ]
+ },
+ "rc-riskexp": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Compare 2 options",
+   "Risk profile expired on 30 Sept 2026. Investment products are excluded until it is re-assessed.",
+   "Re-assess the risk profile and confirm needs",
+   "Missing: Liquidity need or planned use of the funds, Valid risk profile",
+   "Show excluded options (3)"
+  ]
+ },
+ "rc-noheld": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Holding data shows the customer does not hold Mutual Fund. No option for this opportunity needs that holding, so nothing was excluded."
+  ]
+ },
+ "rc-unavail": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Compare 2 options",
+   "Time Deposit, 1 month is no longer available for new placements. It moved to Excluded options and the ranking was recalculated.",
+   "#2 · Buy",
+   "Show excluded options (3)"
+  ]
+ },
+ "rc-over": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Compare 2 options",
+   "Proposed amounts were based on Rp0.9B, but only Rp0.5B is verified as available (a hold or pending debit applies). Options above Rp0.5B are excluded until amounts are recalculated.",
+   "Recalculate amounts",
+   "#2 · Buy",
+   "Show excluded options (3)"
+  ]
+ },
+ "rc-stale": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Missing: Liquidity need or planned use of the funds, Current balance (stale)",
+   "Low confidence",
+   "3 check(s) need verification"
+  ]
+ },
+ "rc-norate": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Product rate data is missing. Interest and coupon estimates are not shown.",
+   "Refresh",
+   "Low confidence",
+   "3 check(s) need verification"
+  ]
+ },
+ "rc-noscore": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Recommendation scores could not be calculated. Options are listed in rule order without ratings.",
+   "#1 · Offer",
+   "Score unavailable",
+   "#2 · Buy",
+   "#3 · First step"
+  ]
+ },
+ "rc-unauth": {
+  "kind": "rxsel",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "signature": [
+   "You are not authorized to select a recommendation for this opportunity. No selection was recorded.",
+   "None of these fit the customer?",
+   "No recommendation appropriate"
+  ]
+ },
+ "rc-declined": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "Decision recorded: Customer declined, by Andi Wijaya on 03 Oct 2026. Simulated: the customer declined the proposal."
+  ]
+ },
+ "rc-none": {
+  "kind": "load",
+  "role": "rm",
+  "hash": "opportunities/OPP-0002",
+  "opps": [
+   "OPP-0002",
+   "OPP-0001",
+   "OPP-0005",
+   "OPP-0009",
+   "OPP-0012"
+  ],
+  "signature": [
+   "No suitable recommendation",
+   "No product or engagement option passed the eligibility rules. Kora does not force an offer: record a decision or schedule a needs review.",
+   "EXCLUDED OPTIONS",
+   "Offer a Time Deposit, 1 month with an indicative placement of Rp0.6B · TD-01M — No product passed the eligibility rules for this customer",
+   "Evaluate a Rp0.3B subscription to Fixed Income Fund D02 · RDPT-D02 — No product passed the eligibility rules for this customer; Product risk (Moderate) exceeds the Conservative risk profile"
+  ]
+ }
+}

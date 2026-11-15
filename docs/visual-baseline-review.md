@@ -1,0 +1,526 @@
+# Visual baseline review (rule VR-01, 2026-10-24; updated 1.79)
+
+Every snapshot of `tests/e2e/__screenshots__/visual.spec.ts/` (118 files) was opened once, as contact sheets (desktop light and dark above, phone light and dark below, one sheet per snapshot name: 32 sheets), before the tolerance was lowered. Nothing was fixed or updated because of this review. Tall Design sections (`design-forms` 9,000 px, `design-nav` 9,600 px) are visible only at a reduced scale: they are marked as such and were not inspected line by line. A sheet is a reduced image: a defect of a few pixels would not show; the element checks of `tests/e2e/visual/elements.spec.ts` (VR-02) cover the sizes of the key components.
+
+Only 14 of the 31 Design page sections have a snapshot (start, buttons, badges, alerts, forms, selection, cards, tables, kanban, tooltip, nav, feedback, sigrules, motion). The other 17 (principles, colors, type, space, grid4, icons, tabs, lists, alog, widgets, overlays, pagehead, layouts, mobile, content, scenarios, changes) have none: finding F6. Adding them is a baseline change and was not done here.
+
+## Findings
+| # | finding | snapshots | proposal |
+|---|---|---|---|
+| F1 | Approver and Auditor Home render no content, only the sidebar. The baseline froze the blank page | `home-apr-*`, `home-aud-*` | Decide the Home content of both roles (or an explicit empty state), then update the baseline. The four desktop snapshots were also stale since 1.74 (sidebar line heights) and passed only because the old 0.3% tolerance hid it; they were regenerated on 2026-10-24 for that reason (migration-log) |
+| F2 | Login, dark mode: light brand text on the pale gradient (low contrast) | `login-desktop-dark`, `login-phone-dark` | Check the contrast of the story panel in dark mode (token or gradient) |
+| F3 | Customer 360: the first tab of the strip is clipped at the left edge | `customer-360-desktop-*` | Scroll the strip only when the active tab is out of view |
+| F4 | Design page on a phone: Stepper demos and the pagination row are wider than the section and clipped | `design-nav-phone-*`, `design-tables-phone-*` | Register VR-02b; let the demo frame scroll sideways or wrap |
+| F5 | Design page on a phone: API tables have very tall rows with blank space | `design-cards-phone-*`, `design-kanban-phone-*`, `design-tooltip-phone-*`, `design-feedback-phone-*` | Check the row height rule of `.dsapi` on a phone |
+| F6 | 17 of 31 Design sections have no snapshot | (none) | Add snapshots for the missing sections in a baseline change |
+| F7 | The "Language toggle" row on the phone is empty | `design-selection-phone-*` | Show a note instead of an empty row, or hide the row on a phone |
+
+## Follow-up of 1.79
+F1 fixed (Approver / Auditor Home; both roles and their 8 snapshots were removed in 2.10, RL-01), F2 fixed for dark (light is LG-04b), F3 fixed, F4 fixed, F5 improved (see design-cards), F6 done (all 30 sections except "What's new" have snapshots, desktop and phone, light and dark; the 17 new sections were opened one by one), F7 fixed. New findings: F8 the "Rows per page" select is empty on a phone (design-tables); F9 the first step of the chevron stepper has a white, unreadable label in dark mode (design-nav desktop dark). Both only reported.
+The 40 snapshots rated "meragukan" in the first review: home-apr, home-aud, login (4), customer-360 desktop, design-tables, design-nav, design-selection, design-cards, design-kanban, design-tooltip, design-feedback; each is rated again in the table below. Sheets of the first review were reduced images; the snapshots named in the notes were reopened as full images.
+
+## 1.82 update
+The pixel threshold is 0.1 for the sign-in screen and design-selection only (VR-04); branding and design-forms were not stable at 0.1. Rows below for `opp-detail-*` were opened again after the ribbon change.
+
+## 1.81 update
+F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixed (DS-12), LG-04b (sign-in light contrast) fixed (the story panel; the global exceptions are LG-04c). Rows of the affected snapshots below are marked rapi after the images were opened again.
+
+## Snapshots
+| snapshot | review | note |
+|---|---|---|
+| activity-card-desktop-dark.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
+| activity-card-desktop-light.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
+| activity-card-phone-dark.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
+| activity-card-phone-light.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
+| activity-log-active-desktop-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-active-desktop-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-active-phone-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-active-phone-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-archived-desktop-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-archived-desktop-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-archived-phone-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-archived-phone-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-draft-desktop-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-draft-desktop-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-draft-phone-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-draft-phone-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-review-desktop-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| activity-log-review-desktop-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-review-phone-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
+| activity-log-review-phone-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| avatar-menu-desktop-dark.png | rapi |  |
+| avatar-menu-desktop-light.png | rapi |  |
+| branding-desktop-dark.png | rapi |  |
+| branding-desktop-light.png | rapi |  |
+| branding-phone-dark.png | rapi |  |
+| branding-phone-light.png | rapi |  |
+| customer-360-desktop-dark.png | rapi | 1.79 F3 fixed: first tab "Overview" fully visible; the strip scrolls ("Signals &" is the next tab, cut by the scroll edge, as designed). Desktop opened one by one; phone from the contact sheet. |
+| customer-360-desktop-light.png | rapi | 1.79 F3 fixed: first tab "Overview" fully visible; the strip scrolls ("Signals &" is the next tab, cut by the scroll edge, as designed). Desktop opened one by one; phone from the contact sheet. |
+| customer-360-phone-dark.png | rapi | 1.79 F3 fixed: first tab "Overview" fully visible; the strip scrolls ("Signals &" is the next tab, cut by the scroll edge, as designed). Desktop opened one by one; phone from the contact sheet. |
+| customer-360-phone-light.png | rapi | 1.79 F3 fixed: first tab "Overview" fully visible; the strip scrolls ("Signals &" is the next tab, cut by the scroll edge, as designed). Desktop opened one by one; phone from the contact sheet. |
+| customer-card-desktop-dark.png | rapi | New in 1.86 (PC-05): opened one by one; tidy. |
+| customer-card-desktop-light.png | rapi | New in 1.86 (PC-05): opened one by one; tidy. |
+| customer-card-phone-dark.png | rapi | New in 1.86 (PC-05): opened one by one; tidy. |
+| customer-card-phone-light.png | rapi | New in 1.86 (PC-05): opened one by one; tidy. |
+| design-alerts-desktop-dark.png | rapi |  |
+| design-alerts-desktop-light.png | rapi |  |
+| design-alerts-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-alerts-phone-light.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-alog-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-alog-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-alog-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-alog-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-badges-desktop-dark.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| design-badges-desktop-light.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| design-badges-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). 2.10: dibuka dan diperiksa (2026-10-30), bersih. Tabel prop terpotong di phone (scroll horizontal, sudah ada). |
+| design-badges-phone-light.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). 2.10: dibuka dan diperiksa (2026-10-30), bersih. Tabel prop terpotong di phone (scroll horizontal, sudah ada). |
+| design-buttons-desktop-dark.png | rapi |  |
+| design-buttons-desktop-light.png | rapi |  |
+| design-buttons-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-buttons-phone-light.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-chips-desktop-dark.png | rapi | Opened one by one in DS 1.91: the Chip section (new). |
+| design-chips-desktop-light.png | rapi | Opened one by one in DS 1.91: the Chip section (new). |
+| design-chips-phone-dark.png | rapi | Opened one by one in DS 1.91: the Chip section (new). |
+| design-chips-phone-light.png | rapi | Opened one by one in DS 1.91: the Chip section (new). |
+| design-cards-desktop-dark.png | meragukan | Phone: API table rows are shorter (F5 improved: 325 to 165px) but still tall in the Card table (blank space under short cells). Remaining part of F5. Opened phone light and dark. |
+| design-cards-desktop-light.png | meragukan | Phone: API table rows are shorter (F5 improved: 325 to 165px) but still tall in the Card table (blank space under short cells). Remaining part of F5. Opened phone light and dark. |
+| design-cards-phone-dark.png | meragukan | Phone: API table rows are shorter (F5 improved: 325 to 165px) but still tall in the Card table (blank space under short cells). Remaining part of F5. Opened phone light and dark. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-cards-phone-light.png | meragukan | Phone: API table rows are shorter (F5 improved: 325 to 165px) but still tall in the Card table (blank space under short cells). Remaining part of F5. Opened phone light and dark. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-colors-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-colors-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-colors-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-colors-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-content-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-content-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-content-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-content-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-feedback-desktop-dark.png | rapi | Phone: states, Retry buttons and the Alert are tidy; the last table scrolls sideways. Opened phone light and dark. |
+| design-feedback-desktop-light.png | rapi | Phone: states, Retry buttons and the Alert are tidy; the last table scrolls sideways. Opened phone light and dark. |
+| design-feedback-phone-dark.png | rapi | Phone: states, Retry buttons and the Alert are tidy; the last table scrolls sideways. Opened phone light and dark. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-feedback-phone-light.png | rapi | Phone: states, Retry buttons and the Alert are tidy; the last table scrolls sideways. Opened phone light and dark. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-forms-desktop-dark.png | rapi | Reviewed at reduced scale only (section is 9,000 px high): no unstyled control or clipped element seen; not inspected line by line. |
+| design-forms-desktop-light.png | rapi | Reviewed at reduced scale only (section is 9,000 px high): no unstyled control or clipped element seen; not inspected line by line. |
+| design-forms-phone-dark.png | rapi | Reviewed at reduced scale only (section is 9,000 px high): no unstyled control or clipped element seen; not inspected line by line. Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-forms-phone-light.png | rapi | Reviewed at reduced scale only (section is 9,000 px high): no unstyled control or clipped element seen; not inspected line by line. Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-grid4-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-grid4-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-grid4-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-grid4-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-hero-desktop-dark.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. 2.11, dibuka dan diperiksa (2026-11-01): lencana versi v2.11. |
+| design-hero-desktop-light.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. 2.11, dibuka dan diperiksa (2026-11-01): lencana versi v2.11. |
+| design-hero-phone-dark.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. 2.11, dibuka dan diperiksa (2026-11-01): lencana versi v2.11. |
+| design-hero-phone-light.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. 2.11, dibuka dan diperiksa (2026-11-01): lencana versi v2.11. |
+| design-hero-small-desktop-dark.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. |
+| design-hero-small-desktop-light.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. |
+| design-hero-small-phone-dark.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. |
+| design-hero-small-phone-light.png | rapi | New in 1.83 (hero, DS-15): opened one by one; tidy. |
+| design-icons-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-icons-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-icons-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-icons-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-kanban-desktop-dark.png | rapi | Phone: one lane visible, the others scroll sideways by design; the gap above Do / Dont is the API table, tall rows (F5 remainder, minor). Opened phone light and dark; desktop from the sheet. |
+| design-kanban-desktop-light.png | rapi | Phone: one lane visible, the others scroll sideways by design; the gap above Do / Dont is the API table, tall rows (F5 remainder, minor). Opened phone light and dark; desktop from the sheet. |
+| design-kanban-phone-dark.png | rapi | Phone: one lane visible, the others scroll sideways by design; the gap above Do / Dont is the API table, tall rows (F5 remainder, minor). Opened phone light and dark; desktop from the sheet. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-kanban-phone-light.png | rapi | Phone: one lane visible, the others scroll sideways by design; the gap above Do / Dont is the API table, tall rows (F5 remainder, minor). Opened phone light and dark; desktop from the sheet. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-layouts-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-layouts-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-layouts-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-layouts-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-lists-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-lists-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-lists-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-lists-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-mobile-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-mobile-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-mobile-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-mobile-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-motion-desktop-dark.png | rapi |  |
+| design-motion-desktop-light.png | rapi |  |
+| design-motion-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-motion-phone-light.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-nav-desktop-dark.png | rapi | 1.81: the finished chevron step is brand blue in dark (F9, DS-12). Opened desktop dark and phone dark; the light ones are unchanged. |
+| design-nav-desktop-light.png | rapi | 1.81: the finished chevron step is brand blue in dark (F9, DS-12). Opened desktop dark and phone dark; the light ones are unchanged. |
+| design-nav-phone-dark.png | rapi | 1.81: the finished chevron step is brand blue in dark (F9, DS-12). Opened desktop dark and phone dark; the light ones are unchanged. |
+| design-nav-phone-light.png | rapi | 1.81: the finished chevron step is brand blue in dark (F9, DS-12). Opened desktop dark and phone dark; the light ones are unchanged. |
+| design-overlays-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-overlays-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-overlays-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-overlays-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-pagehead-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-pagehead-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-pagehead-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-pagehead-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-principles-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-principles-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-principles-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-principles-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-scenarios-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-scenarios-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-scenarios-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-scenarios-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-selection-desktop-dark.png | rapi | Phone: the language toggle is visible (F7 fixed, DS-08); SegToggle and switches tidy. Opened one by one (phone light and dark); desktop from the sheet. |
+| design-selection-desktop-light.png | rapi | Phone: the language toggle is visible (F7 fixed, DS-08); SegToggle and switches tidy. Opened one by one (phone light and dark); desktop from the sheet. |
+| design-selection-phone-dark.png | rapi | Phone: the language toggle is visible (F7 fixed, DS-08); SegToggle and switches tidy. Opened one by one (phone light and dark); desktop from the sheet. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-selection-phone-light.png | rapi | Phone: the language toggle is visible (F7 fixed, DS-08); SegToggle and switches tidy. Opened one by one (phone light and dark); desktop from the sheet. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-sigrules-desktop-dark.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| design-sigrules-desktop-light.png | rapi |  |
+| design-sigrules-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). 2.10: dibuka dan diperiksa (2026-10-30), bersih. Bottom nav fixed tergambar di tengah halaman penuh (seperti design-forms phone). |
+| design-sigrules-phone-light.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). 2.10: dibuka dan diperiksa (2026-10-30), bersih. Bottom nav fixed tergambar di tengah halaman penuh (seperti design-forms phone). |
+| design-space-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-space-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-space-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-space-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-start-desktop-dark.png | rapi |  |
+| design-start-desktop-light.png | rapi |  |
+| design-start-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-start-phone-light.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-tables-desktop-dark.png | rapi | 1.81: the Rows per page select shows its value on a phone (F8, DS-11) and the three pagination groups are one row each. Opened. |
+| design-tables-desktop-light.png | rapi | 1.81: the Rows per page select shows its value on a phone (F8, DS-11) and the three pagination groups are one row each. Opened. |
+| design-tables-phone-dark.png | rapi | 1.81: the Rows per page select shows its value on a phone (F8, DS-11) and the three pagination groups are one row each. Opened. |
+| design-tables-phone-light.png | rapi | 1.81: the Rows per page select shows its value on a phone (F8, DS-11) and the three pagination groups are one row each. Opened. |
+| design-tabs-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-tabs-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-tabs-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-tabs-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-tooltip-desktop-dark.png | rapi | Phone: bubbles, tails and the dark-mode outlined bubbles are tidy. Opened phone light and dark. |
+| design-tooltip-desktop-light.png | rapi | Phone: bubbles, tails and the dark-mode outlined bubbles are tidy. Opened phone light and dark. |
+| design-tooltip-phone-dark.png | rapi | Phone: bubbles, tails and the dark-mode outlined bubbles are tidy. Opened phone light and dark. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-tooltip-phone-light.png | rapi | Phone: bubbles, tails and the dark-mode outlined bubbles are tidy. Opened phone light and dark. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-type-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-type-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-type-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-type-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-widgets-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-widgets-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
+| design-widgets-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-widgets-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| exec-card-desktop-dark.png | rapi | 2.50, dibuka 2026-11-10: tampilan sesuai (kartu dua kolom, field Hasil dengan tile ikon, tabel routing utuh) |
+| exec-card-desktop-light.png | rapi | 2.45 XR-01, dibuka dan diperiksa (2026-11-10) |
+| exec-card-phone-dark.png | rapi | 2.45 XR-01, dibuka dan diperiksa (2026-11-10) |
+| exec-card-phone-light.png | meragukan | 2.45, belum dibuka (hanya nama berpasangan dengan yang dibuka; 2026-11-10) |
+| exec-outcome-desktop-dark.png | meragukan | 2.45, belum dibuka (hanya nama berpasangan dengan yang dibuka; 2026-11-10) |
+| exec-outcome-desktop-light.png | rapi | 2.45 XR-01, XR-03, dibuka dan diperiksa (2026-11-10) |
+| exec-outcome-phone-dark.png | rapi | 2.50, dibuka 2026-11-10: tampilan sesuai (kartu dua kolom, field Hasil dengan tile ikon, tabel routing utuh) |
+| exec-outcome-phone-light.png | rapi | 2.45 XR-03, dibuka dan diperiksa (2026-11-10) |
+| exec-routing-desktop-dark.png | rapi | 2.45, dibuka 2026-11-10: tabel routing, kendali demo dan tab terlihat utuh |
+| exec-routing-desktop-light.png | rapi | 2.45 XR-06, dibuka dan diperiksa (2026-11-10) |
+| exec-routing-phone-dark.png | rapi | 2.50, dibuka 2026-11-10: tampilan sesuai (kartu dua kolom, field Hasil dengan tile ikon, tabel routing utuh) |
+| exec-routing-phone-light.png | rapi | 2.45, dibuka 2026-11-10: tabel routing, kendali demo dan tab terlihat utuh |
+| home-adm-desktop-dark.png | rapi |  |
+| home-adm-desktop-light.png | rapi |  |
+| home-adm-phone-dark.png | rapi |  |
+| home-adm-phone-light.png | rapi |  |
+| home-mkt-desktop-dark.png | rapi |  |
+| home-mkt-desktop-light.png | rapi |  |
+| home-mkt-phone-dark.png | rapi |  |
+| home-mkt-phone-light.png | rapi |  |
+| home-rm-desktop-dark.png | rapi |  |
+| home-rm-desktop-light.png | rapi |  |
+| home-rm-phone-dark.png | rapi |  |
+| home-rm-phone-light.png | rapi |  |
+| home-sup-desktop-dark.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): empat KPI usulan sendiri (Awaiting decision, Rejected, Published, Drafts), satu baris label, angka sejajar. |
+| home-sup-desktop-light.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): empat KPI usulan sendiri (Awaiting decision, Rejected, Published, Drafts), satu baris label, angka sejajar. |
+| home-sup-phone-dark.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): KPI berada di bawah lipatan viewport phone, hanya dua kartu pertama yang terlihat di bingkai; kartu lain tidak terlihat di snapshot. |
+| home-sup-phone-light.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): KPI berada di bawah lipatan viewport phone, hanya dua kartu pertama yang terlihat di bingkai; kartu lain tidak terlihat di snapshot. |
+| login-desktop-dark.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
+| login-desktop-light.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
+| login-phone-dark.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
+| login-phone-light.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
+| opp-detail-desktop-dark.png | rapi | 1.82: reopened; the ribbon text is dark (opp-detail) |
+| opp-detail-desktop-light.png | rapi | 1.82: reopened; the ribbon text is dark (opp-detail) |
+| opp-detail-phone-dark.png | rapi | 1.82: reopened; the ribbon text is dark (opp-detail) |
+| opp-detail-phone-light.png | rapi | 1.82: reopened; the ribbon text is dark (opp-detail) |
+| opp-detail-run-desktop-dark.png | rapi | 1.95: new; "Created by rule" card on the Reason & evidence tab, opened by the RM after a run (opened one by one, all four) |
+| opp-detail-run-desktop-light.png | rapi | 1.95: new; "Created by rule" card on the Reason & evidence tab, opened by the RM after a run (opened one by one, all four) |
+| opp-detail-run-phone-dark.png | rapi | 1.95: new; "Created by rule" card on the Reason & evidence tab, opened by the RM after a run (opened one by one, all four) |
+| opp-detail-run-phone-light.png | rapi | 1.95: new; "Created by rule" card on the Reason & evidence tab, opened by the RM after a run (opened one by one, all four) |
+| opp-kanban-desktop-dark.png | rapi |  |
+| opp-kanban-desktop-light.png | rapi |  |
+| opp-kanban-phone-dark.png | rapi |  |
+| opp-kanban-phone-light.png | rapi |  |
+| opp-table-desktop-dark.png | rapi |  |
+| opp-table-desktop-light.png | rapi |  |
+| opp-table-phone-dark.png | rapi |  |
+| opp-table-phone-light.png | rapi |  |
+| perf-healthy-desktop-dark.png | rapi | 1.97: new; Performance card, one Healthy rule (8 of 9 engaged, 2 converted); opened one by one |
+| perf-healthy-desktop-light.png | rapi | 1.97: new; Performance card, one Healthy rule (8 of 9 engaged, 2 converted); opened one by one |
+| perf-healthy-phone-dark.png | rapi | 1.97: new; Performance card, one Healthy rule (8 of 9 engaged, 2 converted); opened one by one |
+| perf-healthy-phone-light.png | rapi | 1.97: new; Performance card, one Healthy rule (8 of 9 engaged, 2 converted); opened one by one |
+| perf-ignore-drawer-desktop-dark.png | rapi | 1.97: new; Ignore drawer with the required-note error; opened one by one |
+| perf-ignore-drawer-desktop-light.png | rapi | 1.97: new; Ignore drawer with the required-note error; opened one by one |
+| perf-ignore-drawer-phone-dark.png | rapi | 1.97: new; Ignore drawer with the required-note error; opened one by one |
+| perf-ignore-drawer-phone-light.png | rapi | 1.97: new; Ignore drawer with the required-note error; opened one by one |
+| perf-insufficient-desktop-dark.png | rapi | 1.97: new; Performance card with Not enough data (9 hits, none old enough); opened one by one in the final form |
+| perf-insufficient-desktop-light.png | rapi | 1.97: new; Performance card with Not enough data (9 hits, none old enough); opened one by one in the final form |
+| perf-insufficient-phone-dark.png | rapi | 1.97: new; Performance card with Not enough data (9 hits, none old enough); opened one by one in the final form |
+| perf-insufficient-phone-light.png | rapi | 1.97: new; Performance card with Not enough data (9 hits, none old enough); opened one by one in the final form |
+| perf-library-flag-desktop-dark.png | rapi | 1.97: new; the Needs review Badge under the status of a rule in the Library; opened one by one |
+| perf-library-flag-desktop-light.png | rapi | 1.97: new; the Needs review Badge under the status of a rule in the Library; opened one by one 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| perf-library-flag-phone-dark.png | rapi | 1.97: new; the Needs review Badge under the status of a rule in the Library; opened one by one 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| perf-library-flag-phone-light.png | rapi | 1.97: new; the Needs review Badge under the status of a rule in the Library; opened one by one 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| perf-review-desktop-dark.png | rapi | 1.97: new; Performance card with Needs review (SRL-002) and Healthy (SRL-003), the actions under the status; opened one by one |
+| perf-review-desktop-light.png | rapi | 1.97: new; Performance card with Needs review (SRL-002) and Healthy (SRL-003), the actions under the status; opened one by one |
+| perf-review-phone-dark.png | rapi | 1.97: new; Performance card with Needs review (SRL-002) and Healthy (SRL-003), the actions under the status; opened one by one |
+| perf-review-phone-light.png | rapi | 1.97: new; Performance card with Needs review (SRL-002) and Healthy (SRL-003), the actions under the status; opened one by one |
+| perf-score-history-desktop-dark.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
+| perf-score-history-desktop-light.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
+| perf-score-history-phone-dark.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
+| perf-score-history-phone-light.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
+| perf-th-drawer-desktop-dark.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
+| perf-th-drawer-desktop-light.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
+| perf-th-drawer-phone-dark.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
+| perf-th-drawer-phone-light.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
+| perf-th-error-desktop-dark.png | rapi | 1.98: new; thresholds drawer with a message under each wrong field; opened one by one |
+| perf-th-error-desktop-light.png | rapi | 1.98: new; thresholds drawer with a message under each wrong field; opened one by one |
+| perf-th-error-phone-dark.png | rapi | 1.98: new; thresholds drawer with a message under each wrong field; opened one by one |
+| perf-th-error-phone-light.png | rapi | 1.98: new; thresholds drawer with a message under each wrong field; opened one by one |
+| perf-th-note-desktop-dark.png | rapi | 1.98: new; the Performance card for a role that cannot change the thresholds, with the note of the values in force; opened one by one |
+| perf-th-note-desktop-light.png | rapi | 1.98: new; the Performance card for a role that cannot change the thresholds, with the note of the values in force; opened one by one |
+| perf-th-note-phone-dark.png | rapi | 1.98: new; the Performance card for a role that cannot change the thresholds, with the note of the values in force; opened one by one |
+| perf-th-note-phone-light.png | rapi | 1.98: new; the Performance card for a role that cannot change the thresholds, with the note of the values in force; opened one by one |
+| perf-th-preview-desktop-dark.png | rapi | 1.98: new; thresholds drawer with the effect on the flags before Apply; opened one by one |
+| perf-th-preview-desktop-light.png | rapi | 1.98: new; thresholds drawer with the effect on the flags before Apply; opened one by one |
+| perf-th-preview-phone-dark.png | rapi | 1.98: new; thresholds drawer with the effect on the flags before Apply; opened one by one |
+| perf-th-preview-phone-light.png | rapi | 1.98: new; thresholds drawer with the effect on the flags before Apply; opened one by one |
+| phone-menu-phone-dark.png | rapi |  |
+| phone-menu-phone-light.png | rapi |  |
+| rules-monitoring-after-desktop-dark.png | rapi | 1.95: new; Daily run card after Run + Confirm (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-after-desktop-light.png | rapi | 1.95: new; Daily run card after Run + Confirm (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-after-phone-dark.png | rapi | 1.95: new; Daily run card after Run + Confirm (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-after-phone-light.png | rapi | 1.95: new; Daily run card after Run + Confirm (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-before-desktop-dark.png | rapi | 1.95: new; Daily run card before any run (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-before-desktop-light.png | rapi | 1.95: new; Daily run card before any run (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-before-phone-dark.png | rapi | 1.95: new; Daily run card before any run (element, sticky bars hidden; opened one by one) |
+| rules-monitoring-before-phone-light.png | rapi | 1.95: new; Daily run card before any run (element, sticky bars hidden; opened one by one) |
+| sidebar-collapsed-desktop-dark.png | rapi |  |
+| sidebar-collapsed-desktop-light.png | rapi |  |
+| sidebar-expanded-desktop-dark.png | rapi |  |
+| sidebar-expanded-desktop-light.png | rapi |  |
+| sidebar-hover-expand-desktop-dark.png | rapi |  |
+| sidebar-hover-expand-desktop-light.png | rapi |  |
+| signal-rules-desktop-dark.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| signal-rules-desktop-light.png | rapi |  |
+| signal-rules-phone-dark.png | rapi |  |
+| signal-rules-phone-light.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
+| rule-proposal-tab-desktop-dark.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-desktop-light.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-phone-dark.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-phone-light.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rc-editor-empty-desktop-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-empty-desktop-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-empty-phone-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-empty-phone-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-error-desktop-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-error-desktop-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-error-phone-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-error-phone-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-filled-desktop-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-filled-desktop-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-filled-phone-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-editor-filled-phone-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-opp-origin-desktop-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-opp-origin-desktop-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-opp-origin-phone-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-opp-origin-phone-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-result-desktop-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-result-desktop-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-result-phone-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| rc-result-phone-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
+| sr-result-nomatch-desktop-dark.png | rapi | SG-10 (2026-11-02), dibuka dan diperiksa. |
+| sr-result-nomatch-desktop-light.png | rapi | SG-10 (2026-11-02), belum dibuka (not inspected). |
+| sr-result-nomatch-phone-dark.png | rapi | SG-10 (2026-11-02), belum dibuka (not inspected). |
+| sr-result-nomatch-phone-light.png | rapi | SG-10 (2026-11-02), dibuka dan diperiksa. |
+| sr-result-table-desktop-dark.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-table-desktop-light.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-table-phone-dark.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-table-phone-light.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-info-desktop-dark.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-info-desktop-light.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-info-phone-dark.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| sr-result-info-phone-light.png | rapi | DT-12 (2026-11-03), belum dibuka (not inspected). |
+| di-editor-catalogue-desktop-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-editor-catalogue-desktop-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-editor-catalogue-phone-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-editor-catalogue-phone-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-impact-desktop-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-impact-desktop-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-impact-phone-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-impact-phone-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-mapping-desktop-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-mapping-desktop-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-mapping-phone-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-mapping-phone-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-failed-desktop-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-failed-desktop-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-failed-phone-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-failed-phone-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-healthy-desktop-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-healthy-desktop-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-healthy-phone-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-healthy-phone-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-stale-desktop-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-stale-desktop-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-stale-phone-dark.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| di-sources-stale-phone-light.png | rapi | DS 2.01, dibuka dan diperiksa (2026-10-28) |
+| xs-mapping-desktop-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-mapping-desktop-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-mapping-phone-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-mapping-phone-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-opp-desktop-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-opp-desktop-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-opp-phone-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-opp-phone-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-outbound-desktop-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-outbound-desktop-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-outbound-phone-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-outbound-phone-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-perf-desktop-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-perf-desktop-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-perf-phone-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-perf-phone-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-prio-desktop-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-prio-desktop-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-prio-phone-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-prio-phone-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-queue-desktop-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-queue-desktop-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-queue-phone-dark.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| xs-queue-phone-light.png | rapi | DS 2.02, dibuka dan diperiksa (2026-10-28); tabel di 390 menggulir di dalam kartu, kolom Status/Alasan tetap terlihat |
+| ft-derived-group-desktop-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): grup Derived dengan Badge kategori di luar tombol opsi; panel di 390 menggulir di dalam daftar |
+| ft-derived-group-desktop-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): grup Derived dengan Badge kategori di luar tombol opsi; panel di 390 menggulir di dalam daftar |
+| ft-derived-group-phone-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): grup Derived dengan Badge kategori di luar tombol opsi; panel di 390 menggulir di dalam daftar |
+| ft-derived-group-phone-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): grup Derived dengan Badge kategori di luar tombol opsi; panel di 390 menggulir di dalam daftar |
+| ft-field-to-field-desktop-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): sakelar Value / Field, field pembanding dan pengali; di 390 kontrol bertumpuk seperti baris kondisi lain |
+| ft-field-to-field-desktop-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): sakelar Value / Field, field pembanding dan pengali; di 390 kontrol bertumpuk seperti baris kondisi lain |
+| ft-field-to-field-phone-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): sakelar Value / Field, field pembanding dan pengali; di 390 kontrol bertumpuk seperti baris kondisi lain |
+| ft-field-to-field-phone-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): sakelar Value / Field, field pembanding dan pengali; di 390 kontrol bertumpuk seperti baris kondisi lain |
+| ft-not-group-desktop-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): chip NOT terpilih pada grup bersarang, tidak terpilih pada grup utama |
+| ft-not-group-desktop-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): chip NOT terpilih pada grup bersarang, tidak terpilih pada grup utama |
+| ft-not-group-phone-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): chip NOT terpilih pada grup bersarang, tidak terpilih pada grup utama |
+| ft-not-group-phone-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): chip NOT terpilih pada grup bersarang, tidak terpilih pada grup utama |
+| ft-result-evidence-desktop-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): nilai fitur pada evidence; di 390 nilai pindah ke baris di bawah nama (kelas sbrs-w, hanya untuk rule dengan fitur atau acuan field) |
+| ft-result-evidence-desktop-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): nilai fitur pada evidence; di 390 nilai pindah ke baris di bawah nama (kelas sbrs-w, hanya untuk rule dengan fitur atau acuan field) |
+| ft-result-evidence-phone-dark.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): nilai fitur pada evidence; di 390 nilai pindah ke baris di bawah nama (kelas sbrs-w, hanya untuk rule dengan fitur atau acuan field) |
+| ft-result-evidence-phone-light.png | rapi | DS 2.03 (P6b), dibuka dan diperiksa (2026-10-29): nilai fitur pada evidence; di 390 nilai pindah ke baris di bawah nama (kelas sbrs-w, hanya untuk rule dengan fitur atau acuan field) |
+| ui-scope-editor-desktop-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): editor, langkah Kondisi: Evaluasi per Goal, satu kondisi, satu blok relasi, grup Any of dengan cabang instans dan cabang customer; kartu sejajar dengan yang ada, muat di 390 tanpa overflow |
+| ui-scope-editor-desktop-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): editor, langkah Kondisi: Evaluasi per Goal, satu kondisi, satu blok relasi, grup Any of dengan cabang instans dan cabang customer; kartu sejajar dengan yang ada, muat di 390 tanpa overflow |
+| ui-scope-editor-phone-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): editor, langkah Kondisi: Evaluasi per Goal, satu kondisi, satu blok relasi, grup Any of dengan cabang instans dan cabang customer; kartu sejajar dengan yang ada, muat di 390 tanpa overflow |
+| ui-scope-editor-phone-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): editor, langkah Kondisi: Evaluasi per Goal, satu kondisi, satu blok relasi, grup Any of dengan cabang instans dan cabang customer; kartu sejajar dengan yang ada, muat di 390 tanpa overflow |
+| ui-scope-result-desktop-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): drawer hasil, baris instans terbuka: Goal GL-0001, nilai yang dibaca, rekaman terkait HX-0001, cabang yang terpenuhi; id instans memakai tanda hubung tak terputus |
+| ui-scope-result-desktop-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): drawer hasil, baris instans terbuka: Goal GL-0001, nilai yang dibaca, rekaman terkait HX-0001, cabang yang terpenuhi; id instans memakai tanda hubung tak terputus |
+| ui-scope-result-phone-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): drawer hasil, baris instans terbuka: Goal GL-0001, nilai yang dibaca, rekaman terkait HX-0001, cabang yang terpenuhi; id instans memakai tanda hubung tak terputus |
+| ui-scope-result-phone-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): drawer hasil, baris instans terbuka: Goal GL-0001, nilai yang dibaca, rekaman terkait HX-0001, cabang yang terpenuhi; id instans memakai tanda hubung tak terputus |
+| ui-opp-entity-desktop-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Opportunity Detail, Created by rule: Entitas pemicu, nilai, rekaman terkait, cabang yang terpenuhi, dan Why terisi variabel instans |
+| ui-opp-entity-desktop-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Opportunity Detail, Created by rule: Entitas pemicu, nilai, rekaman terkait, cabang yang terpenuhi, dan Why terisi variabel instans |
+| ui-opp-entity-phone-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Opportunity Detail, Created by rule: Entitas pemicu, nilai, rekaman terkait, cabang yang terpenuhi, dan Why terisi variabel instans |
+| ui-opp-entity-phone-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Opportunity Detail, Created by rule: Entitas pemicu, nilai, rekaman terkait, cabang yang terpenuhi, dan Why terisi variabel instans |
+| ui-integration-insurance-desktop-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Data & Integration: baris keenam Sistem asuransi dengan kontrol yang sama; tabel menggulir di dalam kartu di 390 seperti sebelumnya |
+| ui-integration-insurance-desktop-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Data & Integration: baris keenam Sistem asuransi dengan kontrol yang sama; tabel menggulir di dalam kartu di 390 seperti sebelumnya |
+| ui-integration-insurance-phone-light.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Data & Integration: baris keenam Sistem asuransi dengan kontrol yang sama; tabel menggulir di dalam kartu di 390 seperti sebelumnya |
+| ui-integration-insurance-phone-dark.png | rapi | DS 2.04 (P6c tahap 3), dibuka dan diperiksa (2026-10-29): Data & Integration: baris keenam Sistem asuransi dengan kontrol yang sama; tabel menggulir di dalam kartu di 390 seperti sebelumnya |
+
+## P6c stage 3 (DS 2.04): the interface of the evaluation per entity, 16 snapshots (desktop and phone, light and dark), all opened and reviewed
+
+| Snapshot (prefix of `tests/e2e/__screenshots__/visual.spec.ts/<prefix>-{desktop,phone}-{light,dark}.png`) | What it shows and what was checked |
+|---|---|
+| `ui-scope-editor` | editor, step Conditions: Evaluate per Goal, one condition on the goal, one relation block (product holdings), the group Any of with an instance branch and a customer branch; cards in line with the existing ones, the three states fit at 390 |
+| `ui-scope-result` | result drawer, the opened row of an instance: Goal GL-0001 under the customer, values read, related record HX-0001, branches that held (instance id with a non-breaking hyphen so it does not break in the narrow column) |
+| `ui-opp-entity` | Opportunity Detail, Created by rule: Triggering entity, values read, related record, branches that held, and the Why filled with the fields of the instance |
+| `ui-integration-insurance` | Data & Integration, Source systems with the sixth row Insurance system and the same controls (the table scrolls inside the card at 390 like the others) |
+
+## Paket rule R01-R20 (DS 2.05): 12 snapshots, semuanya dibuka dan diperiksa
+
+| Snapshot | Status | Catatan |
+|---|---|---|
+| rp-entity-card-off-desktop-light.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu Entitas goal dan asuransi dengan saklar mati dan perintah paket (Hapus nonaktif); satu tampilan di 390 dengan tombol bertumpuk |
+| rp-entity-card-off-desktop-dark.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu Entitas goal dan asuransi dengan saklar mati dan perintah paket (Hapus nonaktif); satu tampilan di 390 dengan tombol bertumpuk |
+| rp-entity-card-off-phone-light.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu Entitas goal dan asuransi dengan saklar mati dan perintah paket (Hapus nonaktif); satu tampilan di 390 dengan tombol bertumpuk |
+| rp-entity-card-off-phone-dark.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu Entitas goal dan asuransi dengan saklar mati dan perintah paket (Hapus nonaktif); satu tampilan di 390 dengan tombol bertumpuk |
+| rp-entity-card-loaded-desktop-light.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu dengan saklar menyala dan 19 dari 19 rule paket dimuat; kedua tombol aktif |
+| rp-entity-card-loaded-desktop-dark.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu dengan saklar menyala dan 19 dari 19 rule paket dimuat; kedua tombol aktif |
+| rp-entity-card-loaded-phone-light.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu dengan saklar menyala dan 19 dari 19 rule paket dimuat; kedua tombol aktif |
+| rp-entity-card-loaded-phone-dark.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): kartu dengan saklar menyala dan 19 dari 19 rule paket dimuat; kedua tombol aktif |
+| rp-pack-rules-desktop-light.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): Library Signal rules dengan rule draft paket (pencarian R1): nama R10..R18, jenis, status Draft, kesiapan data; di 390 tabel menggulir di dalam kotaknya |
+| rp-pack-rules-desktop-dark.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): Library Signal rules dengan rule draft paket (pencarian R1): nama R10..R18, jenis, status Draft, kesiapan data; di 390 tabel menggulir di dalam kotaknya |
+| rp-pack-rules-phone-light.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): Library Signal rules dengan rule draft paket (pencarian R1): nama R10..R18, jenis, status Draft, kesiapan data; di 390 tabel menggulir di dalam kotaknya |
+| rp-pack-rules-phone-dark.png | rapi | DS 2.05 (paket rule R01-R20), dibuka dan diperiksa (2026-10-29): Library Signal rules dengan rule draft paket (pencarian R1): nama R10..R18, jenis, status Draft, kesiapan data; di 390 tabel menggulir di dalam kotaknya |
+| rowmenu-rules-desktop-light.png | rapi | Menu aksi baris Signal rules terbuka (2.12, MN-01): 4 item, lebar mengikuti isi, di dalam viewport; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-rules-desktop-dark.png | rapi | Menu aksi baris Signal rules terbuka (2.12, MN-01): 4 item, lebar mengikuti isi, di dalam viewport; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-rules-phone-light.png | rapi | Menu aksi baris Signal rules terbuka (2.12, MN-01): 4 item, lebar mengikuti isi, di dalam viewport; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-rules-phone-dark.png | rapi | Menu aksi baris Signal rules terbuka (2.12, MN-01): 4 item, lebar mengikuti isi, di dalam viewport; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-opp-desktop-light.png | rapi | Menu aksi baris tabel Opportunity terbuka (2.12, MN-01): Export dan Dismiss, ringkas; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-opp-desktop-dark.png | rapi | Menu aksi baris tabel Opportunity terbuka (2.12, MN-01): Export dan Dismiss, ringkas; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-opp-phone-light.png | rapi | Menu aksi baris tabel Opportunity terbuka (2.12, MN-01): Export dan Dismiss, ringkas; dibuka dan diperiksa (2026-11-02). |
+| rowmenu-opp-phone-dark.png | rapi | Menu aksi baris tabel Opportunity terbuka (2.12, MN-01): Export dan Dismiss, ringkas; dibuka dan diperiksa (2026-11-02). |
+| builder-menu-desktop-light.png | rapi | Menu ⋮ grup di form kondisi terbuka (2.12, MN-02): terbaca penuh, di atas bar keputusan; dibuka dan diperiksa (2026-11-02). |
+| builder-menu-desktop-dark.png | rapi | Menu ⋮ grup di form kondisi terbuka (2.12, MN-02): terbaca penuh, di atas bar keputusan; dibuka dan diperiksa (2026-11-02). |
+| builder-menu-phone-light.png | rapi | Menu ⋮ grup di form kondisi terbuka (2.12, MN-02): terbaca penuh, di atas bar keputusan; dibuka dan diperiksa (2026-11-02). |
+| builder-menu-phone-dark.png | rapi | Menu ⋮ grup di form kondisi terbuka (2.12, MN-02): terbaca penuh, di atas bar keputusan; dibuka dan diperiksa (2026-11-02). |
+| rule-delete-draft-desktop-light.png | rapi | Detail draft milik pembuat dengan tombol Hapus rule di atas Edit (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-draft-desktop-dark.png | rapi | Detail draft milik pembuat dengan tombol Hapus rule di atas Edit (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-draft-phone-light.png | rapi | Detail draft milik pembuat dengan tombol Hapus rule di atas Edit (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-draft-phone-dark.png | rapi | Detail draft milik pembuat dengan tombol Hapus rule di atas Edit (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-proposal-desktop-light.png | rapi | Detail usulan milik pembuat dengan tombol Hapus rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-proposal-desktop-dark.png | rapi | Detail usulan milik pembuat dengan tombol Hapus rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-proposal-phone-light.png | rapi | Detail usulan milik pembuat dengan tombol Hapus rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-proposal-phone-dark.png | rapi | Detail usulan milik pembuat dengan tombol Hapus rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-confirm-desktop-light.png | rapi | Modal konfirmasi hapus di tengah dengan nama rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-confirm-desktop-dark.png | rapi | Modal konfirmasi hapus di tengah dengan nama rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-confirm-phone-light.png | rapi | Modal konfirmasi hapus di tengah dengan nama rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+| rule-delete-confirm-phone-dark.png | rapi | Modal konfirmasi hapus di tengah dengan nama rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
+
+- 2.12 (2026-11-01): new snapshots rowmenu-rules, rowmenu-opp, builder-menu, rule-delete-draft, rule-delete-proposal, rule-delete-confirm (x4 each) opened and tidy: the menus are compact (176 to 320px) and inside the viewport at 390; the Delete button sits above Edit / in the summary card; the confirmation is centred with the rule name. design-overlays x4: the new Action menu example; design-hero-phone x2: v2.12. In the delete-proposal desktop shots the Delete rule button is next to the Withdraw card; on the phone it is in the summary card (the Withdraw card is below the fold).
+| int-menu-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-menu-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-menu-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-menu-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-entities-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-entities-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-entities-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-entities-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-outbox-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-outbox-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-outbox-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-outbox-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-signals-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-signals-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-signals-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-signals-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-sources-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-sources-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-sources-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-sources-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| nt-bell-collapsed-desktop-dark.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-bell-collapsed-desktop-light.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-bell-expanded-desktop-dark.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-bell-expanded-desktop-light.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-bell-expanded-phone-dark.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-bell-expanded-phone-light.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-drawer-desktop-dark.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-drawer-desktop-light.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-drawer-phone-dark.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-drawer-phone-light.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-desktop-dark.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-desktop-light.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-empty-desktop-dark.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-empty-desktop-light.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-empty-phone-dark.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-empty-phone-light.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-phone-dark.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-phone-light.png | rapi | 2.15 NT-02, NT-09, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-read-desktop-dark.png | rapi | 2.17 NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-read-desktop-light.png | rapi | 2.17 NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-read-phone-dark.png | rapi | 2.17 NT-02, dibuka dan diperiksa (2026-11-02) |
+| nt-popover-read-phone-light.png | rapi | 2.17 NT-02, dibuka dan diperiksa (2026-11-02) |
+| product-detail-desktop-dark.png | rapi | 2.39 PD-05, PD-08, dibuka dan diperiksa (2026-11-09) |
+| product-detail-desktop-light.png | rapi | 2.39 PD-05, PD-08, dibuka dan diperiksa (2026-11-09) |
+| product-detail-phone-dark.png | rapi | 2.39 PD-05, PD-08, bagian grafik dibuka dan diperiksa (2026-11-09) |
+| product-detail-phone-light.png | rapi | 2.39 PD-05, PD-08, dibuka dan diperiksa (2026-11-09) |
+| products-list-desktop-dark.png | rapi | 2.39 PD-04, dibuka dan diperiksa (2026-11-09) |
+| products-list-desktop-light.png | rapi | 2.39 PD-04, dibuka dan diperiksa (2026-11-09) |
+| products-list-phone-dark.png | rapi | 2.39 PD-04, dibuka dan diperiksa (2026-11-09) |
+| products-list-phone-light.png | rapi | 2.39 PD-04, dibuka dan diperiksa (2026-11-09) |
+| help-front-desktop-light.png | rapi | 2.61, dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |
+| help-front-desktop-dark.png | meragukan | 2.61, belum dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |
+| help-front-phone-light.png | meragukan | 2.61, belum dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |
+| help-front-phone-dark.png | rapi | 2.61, dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |

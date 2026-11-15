@@ -1,0 +1,92 @@
+// Visual sweep (principles.md "Design system changes"): screenshots of every changed area at 1440 and 390, light and dark, into test-results/shots/. Run: SHOTS=1 npx playwright test tests/e2e/visualSweep.spec.ts
+import { test, type Page } from '@playwright/test';
+
+test.skip(!process.env.SHOTS, 'set SHOTS=1 to take the screenshots');
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', adm: 'Fikri Ramadhan' };
+const OUT = 'test-results/shots/';
+
+async function start(page: Page, role: string, hash: string, theme: string) {
+  await page.addInitScript(([r, n, th]) => {
+    if (!sessionStorage.getItem('kora.react.sess')) {
+      sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: n, role: 'x', email: 'e2e@kora-demo.id' }));
+      sessionStorage.setItem('kora.react.role', JSON.stringify(r));
+    }
+    localStorage.setItem('kora.react.prefs', JSON.stringify({ mode: th }));
+  }, [role, NAME[role]!, theme]);
+  await page.goto('/' + hash);
+  await page.locator('aside.sb, .bn').first().waitFor({ timeout: 20000 });
+  await page.waitForTimeout(800);
+}
+const sec = (page: Page, id: string) => page.locator('#ds-' + id);
+
+for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
+  for (const theme of ['light', 'dark']) {
+    const tag = `${vp.w}-${theme}`;
+    test(`design page areas ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'adm', '#/design/signal-rules', theme);
+      for (const id of ['signal-rules', 'kanban', 'text-field', 'select', 'checkbox-radio', 'states', 'wizard', 'motion', 'drawer', 'card', 'alert', 'table', 'button']) {   // DS 2.75: one page per item
+        await page.goto('/#/design/' + id); await page.waitForTimeout(500);
+        const s = sec(page, id); await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
+        await s.screenshot({ path: `${OUT}design-${id}-${tag}.png`, animations: 'disabled' });
+      }
+      await page.goto('/#/design/signal-rules'); await page.waitForTimeout(500);
+      await page.locator('.sbtips').first().screenshot({ path: `${OUT}rule-tip-${tag}.png` });
+      await page.locator('.sbg.sbroot').first().screenshot({ path: `${OUT}condition-group-${tag}.png` });
+      await page.goto('/#/design/kanban'); await page.waitForTimeout(500);
+      await page.locator('#ds-kanban .kbk').first().screenshot({ path: `${OUT}kanban-card-${tag}.png` });
+      if (vp.w > 640) await page.screenshot({ path: `${OUT}sidebar-expanded-${tag}.png` });
+    });
+    if (vp.w > 640) {
+      test(`shell areas ${tag}`, async ({ page }) => {
+        await page.setViewportSize({ width: vp.w, height: vp.h });
+        await start(page, 'rm', '#/opportunities', theme);
+        await page.screenshot({ path: `${OUT}kanban-page-${tag}.png` });
+        await page.getByTestId('user').click(); await page.waitForTimeout(300);
+        await page.screenshot({ path: `${OUT}avatar-menu-${tag}.png` });
+        await page.keyboard.press('Escape');
+        await page.locator('aside.sb').getByTestId('sb-edge').click(); await page.mouse.move(900, 500); await page.waitForTimeout(400);
+        await page.screenshot({ path: `${OUT}sidebar-collapsed-${tag}.png` });
+        await page.evaluate(() => { location.hash = '#/opportunities/OPP-0002'; }); await page.waitForTimeout(1200);
+        await page.screenshot({ path: `${OUT}detail-page-${tag}.png` });
+      });
+    }
+  }
+}
+
+// Help Center and problem reports (DS 2.60): the front page, a topic, an article with a table, the report form (empty, with the error after a press, sent) and the Administrator screen with its drawers.
+for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
+  for (const theme of ['light', 'dark']) {
+    const tag = `${vp.w}-${theme}`;
+    test(`help center ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'rm', '#/help', theme);
+      await page.screenshot({ path: `${OUT}help-front-${tag}.png`, fullPage: true });
+      await page.getByRole('textbox', { name: 'Search the help articles' }).fill('zzzz');
+      await page.screenshot({ path: `${OUT}help-search-empty-${tag}.png` });
+      for (const [name, hash] of [['topic', '#/help/topic-trouble'], ['article', '#/help/rm-execution'], ['glossary', '#/help/help-glossary-kora'], ['notfound', '#/help/adm-start']] as const) {
+        await page.evaluate((h) => { location.hash = h; }, hash); await page.waitForTimeout(500);
+        await page.screenshot({ path: `${OUT}help-${name}-${tag}.png`, fullPage: true });
+      }
+      await page.evaluate(() => { location.hash = '#/help/report'; }); await page.waitForTimeout(500);
+      await page.screenshot({ path: `${OUT}help-report-${tag}.png`, fullPage: true });
+      await page.getByRole('button', { name: 'Send report' }).click(); await page.waitForTimeout(200);
+      await page.screenshot({ path: `${OUT}help-report-error-${tag}.png`, fullPage: true });
+      await page.getByLabel('What happened').fill('Tombol Simpan tidak muncul');
+      await page.getByRole('button', { name: 'Send report' }).click(); await page.waitForTimeout(300);
+      await page.screenshot({ path: `${OUT}help-report-sent-${tag}.png`, fullPage: true });
+    });
+    test(`problem reports ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'adm', '#/issues', theme);
+      await page.screenshot({ path: `${OUT}issues-list-${tag}.png`, fullPage: true });
+      await page.getByTestId('ir-view-RPT-0001').click(); await page.waitForTimeout(500);
+      await page.screenshot({ path: `${OUT}issues-view-${tag}.png` });
+      await page.getByRole('button', { name: 'Hold', exact: true }).click(); await page.waitForTimeout(200);
+      await page.screenshot({ path: `${OUT}issues-hold-error-${tag}.png` });
+      await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+      await page.getByRole('button', { name: 'Export', exact: true }).click(); await page.waitForTimeout(500);
+      await page.screenshot({ path: `${OUT}issues-export-${tag}.png` });
+    });
+  }
+}

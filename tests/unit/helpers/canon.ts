@@ -1,0 +1,202 @@
+// Canonical form of an HTML fragment for parity checks between the prototype's string helpers and the React components.
+// Equal canonical forms mean: same elements, same attributes (order-insensitive) and values, same class token order, same text.
+// Deliberately ignored: every data-* attribute EXCEPT data-tip (tooltip text, visible behaviour) and data-l (password-meter level,
+// used by CSS selectors [data-l="n"]). The other data-* attributes (data-act, data-fmt, data-val, data-opts, ...) are state hooks for the
+// prototype's delegated JavaScript; React uses props and handlers. CSS was checked: no other [data-*] selector exists except the
+// design-system page's data-act=dsgo / dslogclear (handled with that page). Whitespace-only text nodes are ignored too.
+// <x-raw> is a transparent wrapper used by tests to inject HTML-string props. An element with data-user (the profile-card trigger of a user name, rule UN-01) is transparent too.
+import { dictionaries } from '../../../src/i18n';
+import { legacyVars } from './legacy';
+const KEEP_DATA = new Set(['data-tip', 'data-l']);
+const ignored = (name: string) => name.startsWith('data-') && !KEEP_DATA.has(name);
+const BOOL = ['disabled', 'checked', 'hidden', 'readonly', 'required', 'selected', 'multiple'];
+const VOID = new Set(['br', 'hr', 'img', 'input', 'meta', 'link']);
+
+/** DS 2.76: components got names and class families of their own (Wizard `.wz-*`, SegmentedControl `.sgc*`, Accordion `.acc*`, AnchorNav `.anv*`, GlobalSearch `.gs*`, RadioCard `.rdc*`, bare Card `.card-bare`). The oracle (the prototype's markup) has the old names, so a class is read back as its old name here. */
+const LEGACY: Record<string, string> = { wz: 'sn', sgc: 'sgt', 'sgc-o': 'sgt-o', 'sgc-th': 'sgt-th', acc: 'cc', 'acc-h': 'cch', 'acc-b': 'ccb', 'acc-body': 'ccbody', 'acc-t': 'cct', 'acc-s': 'ccs', anv: 'jl', 'anv-nav': 'jnav', 'anv-list': 'jlist', 'anv-b': 'jb', 'anv-g': 'jg', 'anv-m': 'jm', 'anv-n': 'jn', 'anv-t': 'jt', 'anv-tools': 'jtools', gs: 'sse', 'gs-g': 'ssg', 'gs-i': 'ssi', 'gs-l': 'ssl', 'gs-p': 'ssp', 'card-bare': 'wo-card' };
+const legacyClass = (t: string): string => (Object.prototype.hasOwnProperty.call(LEGACY, t) ? LEGACY[t]! : /^wz-/.test(t) ? 'sn-' + t.slice(3) : /^rdc(-|$)/.test(t) ? 'sbtc' + t.slice(3) : t);
+
+
+/** DS 2.81: a date is a DateField (a text field with a calendar, the ISO value in a hidden input) and a date with a time is a DateField and a Select; the prototype has a native `<input type="date">` or
+ *  `type="datetime-local">`. Both are read as one `<x-date id type value>` after the label, so a drawer is still compared with the oracle. A sortable header (`th` with `aria-sort` and the arrow) is read as the plain header,
+ *  and the wrapper of a popover drawn in the overlay host is transparent. */
+function unifyDates(root: ParentNode) {
+  const mk = (id: string, type: string, value: string) => { const x = document.createElement('x-date'); x.setAttribute('id', id); x.setAttribute('type', type); x.setAttribute('value', /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(value) ? value : ''); return x; };
+  root.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach((i) => {   // the oracle
+    const inp = i.closest('.inp'), fld = i.closest('.fld'); if (!inp || !fld) return;
+    const v = i.getAttribute('value') ?? '';
+    inp.replaceWith(mk(i.id, (i as HTMLInputElement).type, /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(v) ? v : ''));   // a native field drops a value that is not a date: the oracle's "bad" is empty
+  });
+  root.querySelectorAll('.fld.fdt[data-mode="single"]').forEach((f) => {   // the DateField
+    const inp = f.querySelector('input[type="text"]:not(.dt-n)'), id = inp?.id ?? '', box = f.querySelector('.inp.dtf'); if (!inp || !box) return;
+    const g2 = f.parentElement?.classList.contains('g2') ? f.parentElement : null, tm = g2 ? [...g2.querySelectorAll('select')].find((x) => /-tm$/.test(x.id)) : null;
+    const from = f.getAttribute('data-from') ?? '', time = tm ? (tm as HTMLSelectElement).value : '';
+    box.replaceWith(mk(id, tm ? 'datetime-local' : 'date', tm ? (from ? from + 'T' + time : '') : from));
+    f.querySelectorAll('.dt-n, .fpop-fix').forEach((x) => x.remove());
+    ['class', 'data-mode', 'data-from', 'data-to'].forEach((a) => { if (a !== 'class') f.removeAttribute(a); }); f.className = 'fld';
+    if (g2 && tm) { const tf = tm.closest('.fld'); tf?.remove(); g2.replaceWith(...Array.from(g2.childNodes)); }
+  });
+  root.querySelectorAll('th.dt-orderable-asc, th.dt-orderable-desc').forEach((h) => {
+    if (h.hasAttribute('aria-sort') && h.getAttribute('tabindex') === '0') { h.removeAttribute('aria-sort'); h.removeAttribute('tabindex'); h.className = h.className.split(' ').filter((c) => !/^dt-(orderable|ordering)/.test(c)).join(' '); if (!h.className) h.removeAttribute('class'); h.querySelectorAll('.dt-column-order').forEach((x) => x.remove()); h.querySelectorAll('.dt-column-title').forEach((x) => x.replaceWith(...Array.from(x.childNodes))); }
+  });
+  root.querySelectorAll('.fpop-fix').forEach((w) => w.replaceWith(...Array.from(w.childNodes)));
+}
+
+function walk(n: Node): string {
+  if (n.nodeType === 3) {
+    const t = (n.textContent ?? '').replace(/\s+/g, ' ');
+    // a space next to a user-name trigger (rule UN-01) was part of the same text in the prototype ("Name <span>"): it stays when the trigger is unwrapped
+    const user = (x: Node | null) => !!x && x.nodeType === 1 && (x as Element).hasAttribute('data-user');
+    return t.trim() === '' ? (user(n.previousSibling) || user(n.nextSibling) ? ' ' : '') : t;
+  }
+  if (n.nodeType !== 1) return '';
+  const el = n as Element;
+  const tag = el.tagName.toLowerCase();
+  const kids = Array.from(el.childNodes).map(walk).join('');
+  if (tag === 'x-raw') return kids;
+  if (el.hasAttribute('data-user')) return kids;   // DS 1.85 (rule UN-01): the profile-card trigger around a user name is a transparent wrapper; the prototype shows the plain name
+  const attrs = Array.from(el.attributes)
+    .filter((a) => !ignored(a.name))
+    .map((a) => [a.name, a.name === 'class' ? a.value.trim().replace(/\s+/g, ' ').replace(/\brsnm\b/g, 'rsn').split(' ').map(legacyClass).join(' ') :   /* DS 2.72: the name of a RichSelect option is `.rsnm` (the bare `.rsn` collided with the notes of the rule result drawer, CD-23); the recorded markup says `rsn` */ a.name === 'style' ? legacyVars(a.value).replace(/calc\((\d+) \+ var\(--fwd,\s?0\)\)/g, '$1') : a.value] as const)
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+    .map(([k, v]) => (v === '' && BOOL.includes(k) ? k : `${k}="${v}"`))
+    .join(' ');
+  return `<${tag}${attrs ? ' ' + attrs : ''}>${VOID.has(tag) ? '' : kids + `</${tag}>`}`;
+}
+
+// Since DS 1.57 a permanent explanatory note is helper text (<p class="mut">), not an Alert. The frozen prototype's golden markup still has these notes as info / success
+// alerts. Both sides are brought to the helper-text form before comparing, for exactly these notes (their i18n texts); every other alert is compared unchanged.
+// Warning and danger alerts are never converted. A dedicated e2e (noInitialAlerts) checks that no note comes back as an alert.
+const NOTE_KEYS = ['sr.protoT', 'sr.protoT2', 'sr.mon.sim', 'users.note', 'adm.global', 'ph.integration', 'sr.noteRev', 'brf.viewOnly', 'sr.rv.s.proposed', 'sr.rv.s.draft',
+  'asg.hint', 'dis.hint', 'rx.take.safe', 'lg.note', 'prefs.noteG', 'toa.hint', 'brf.note', 'aud.saveHint', 'rsc.hint', 'rx.no.hint', 'lg.teamNote', 'lg.roNote', 'lg.lock',
+  'ov.insight.up', 'ov.insight.flat', 'sg.noActive', 'pm.al.inc', 'pm.sf.noacthi', 'pm.sf.rxdec', 'rx.dec.rec', 'rx.al.capped'];
+let NOTE_RE: RegExp[] | null = null;
+function noteRes(): RegExp[] {
+  if (NOTE_RE) return NOTE_RE;
+  const esc = (x: string) => x.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+  const out: RegExp[] = [];
+  for (const d of [dictionaries.en as Record<string, string>, dictionaries.id as Record<string, string>]) for (const k of NOTE_KEYS) if (d[k]) out.push(new RegExp('^' + d[k].split(/\{\w+\}/).map(esc).join('.*') + '.*$', 's'));
+  return (NOTE_RE = out);
+}
+function softenNotes(root: DocumentFragment): void {
+  root.querySelectorAll('div.al.i-info, div.al.i-success').forEach((al) => {
+    const span = Array.from(al.children).find((c) => c.tagName === 'SPAN' && !c.classList.contains('ic'));
+    if (!span || !al.getAttribute('role')) return;
+    const txt = (span.textContent ?? '').trim();
+    // the paragraph-after-the-alert rule: the Cust360 insight note and rx.dec.rec carry a trailing note / date text, so match on the start of the text
+    if (!noteRes().some((re) => re.test(txt))) return;
+    const p = document.createElement('p'); p.className = 'mut';
+    const extra = Array.from(al.childNodes).filter((n) => n !== span && !(n as Element).classList?.contains('ic'));
+    p.appendChild(document.createTextNode(extra.length ? txt + ' ' : txt));
+    extra.forEach((n) => p.appendChild(n));
+    al.replaceWith(p);
+  });
+}
+
+// Since DS 2.68 (rule CD-21, owner decision 2026-11-11) there is no class `.note`: the frozen prototype's blue box `<div class="note"><span class="ic">info</span><span>text</span></div>` (a note that did the job of an Alert)
+// is helper text, `<p class="mut">text</p>`, in the React app. Both sides are brought to the helper-text form before comparing; the text and the place stay checked.
+function softenBoxNotes(root: DocumentFragment): void {
+  root.querySelectorAll('div.note, div.alog-note').forEach((n) => {
+    const span = Array.from(n.children).find((c) => c.tagName === 'SPAN' && !c.classList.contains('ic'));
+    const p = document.createElement('p'); p.className = 'mut'; p.textContent = (span?.textContent ?? n.textContent ?? '').trim();
+    n.replaceWith(p);
+  });
+}
+
+// Since DS 1.64 every tooltip is the Tooltip component. The frozen prototype's golden markup has the old CSS tips: `<span class="hint" tabindex=0 role=note data-tip=TEXT aria-label=TEXT>` (TipIcon)
+// and `<button class="anv-b" data-tip=TEXT ...>` (jump rail). Both sides are brought to the old form before comparing: the Tooltip wrapper is replaced by that markup (the bubble text becomes
+// data-tip, the trigger keeps its own attributes). The new behaviour is covered by tooltip.test.tsx and tooltip.spec.ts.
+function legacyTips(root: DocumentFragment): void {
+  root.querySelectorAll('span.tt-wrap').forEach((w) => {
+    const bub = w.querySelector(':scope > [role="tooltip"]'), trig = w.querySelector(':scope > button, :scope > a');
+    if (!bub || !trig) return;
+    const text = (bub.querySelector('.tt-d')?.textContent ?? bub.textContent ?? '').trim();
+    if (trig.classList.contains('tt-trigger')) {
+      const s = document.createElement('span'); s.className = 'hint'; s.setAttribute('tabindex', '0'); s.setAttribute('role', 'note'); s.setAttribute('data-tip', text); s.setAttribute('aria-label', text);
+      const ic = trig.querySelector('.ic'); if (ic) { if (ic.textContent === 'info') ic.textContent = 'info_outline'; s.appendChild(ic); }
+      w.replaceWith(s);
+    } else {
+      trig.removeAttribute('aria-describedby'); trig.setAttribute('data-tip', text);
+      w.replaceWith(trig);
+    }
+  });
+}
+
+// Since DS 1.89 (rules BD-01 to BD-07, owner decision 2026-10-26) there is one badge look: a soft rectangle with an icon. The frozen prototype's golden markup has the old badges: the soft pill
+// `<span class="bdg t-soft i-X s-S">label</span>` and the status dot `<span class="dbg i-X s-S live"><i></i>label</span>`. Both sides are brought to one canonical form before comparing:
+// `<span class="bdg-c i-X">label</span>`. What stays checked: that it is a badge, its intent (colour) and its text, in the same place. What is no longer compared: the size, the dot, the pulse, the
+// icon and the optional title, which are the decision of the owner. The icon of every value is checked by tests/unit/rules/badge.rules.test.tsx (the central map) instead.
+// DS 1.92 (rule CH-01, owner decision 2026-10-26): some of the prototype's soft badges are a number, a tag, a name or a version, so they are static Chips now. They are recognised by where they sit or by their text
+// (the i18n dictionaries), and become `chp-c` like the Chip does; every other prototype badge keeps its intent in `bdg-c i-X`. The list is deliberate and short: tags and meta of the rule detail and the editor, the
+// permission names, the tags of an option card, the error count of the monitoring table, the analytics counts, the "n active" of the scenario panel.
+const CHIP_CTX = ['.sbtp-m .bdg', '.rdc .bdg', 'td.num > .bdg'];
+let CHIP_TEXT: RegExp[] | null = null;
+function chipTexts(): RegExp[] {
+  if (CHIP_TEXT) return CHIP_TEXT;
+  const esc = (x: string) => x.replace(/[.*+?^$()|[\]\\]/g, '\\$&'), out: RegExp[] = [];
+  for (const d of [dictionaries.en as Record<string, string>, dictionaries.id as Record<string, string>]) {
+    for (const k of Object.keys(d)) if (k.startsWith('pl.') || k.startsWith('pm.cnt.') || k === 'qa.activeN' || k === 'sr.ds.used') out.push(new RegExp('^' + d[k]!.split(/\{\w+\}/).map(esc).join('.*') + '$', 's'));
+  }
+  out.push(/^v\d/);
+  return (CHIP_TEXT = out);
+}
+// the tags of a rule: the badge sits in the field whose label is "Tags" (sr.f.tags)
+const inTagsField = (b: Element): boolean => { const l = b.closest('.c3f, .dl-item')?.firstElementChild?.textContent ?? ''; return l !== '' && [dictionaries.en, dictionaries.id].some((d) => (d as Record<string, string>)['sr.f.tags'] === l); };
+const isChipBadge = (b: Element, text: string): boolean => CHIP_CTX.some((q) => b.matches(q)) || inTagsField(b) || chipTexts().some((re) => re.test(text));
+
+function unifyBadges(root: DocumentFragment): void {
+  root.querySelectorAll('span.bdg, span.dbg').forEach((b) => {
+    const intent = Array.from(b.classList).find((c) => c.startsWith('i-')) ?? '';
+    const text = (b.querySelector(':scope > .bdg-t')?.textContent ?? b.textContent ?? '').trim();
+    const c = document.createElement('span'); c.className = isChipBadge(b, text) ? 'chp-c' : ('bdg-c ' + intent).trim(); c.textContent = text;
+    b.replaceWith(c);
+  });
+}
+
+// Since DS 1.91 (rules CH-01 to CH-03, owner decision 2026-10-26) the interactive tags are the Chip: the prototype's removable tag `<span class="chip">label<button aria-label>..</button></span>`, its suggestion / preset
+// buttons `<button class="fsg">` and the rule editor's value toggles `<button class="sbc on">` all become one canonical form: `<span class="chp-c">label<button aria-label></button></span>` for a removable tag and
+// `<button class="chp-c" aria-pressed>` for the others. What stays checked: the label, the aria-pressed state, the aria-label and the place; the legacy class names, the size and the selected class are not compared.
+function unifyChips(root: DocumentFragment): void {
+  root.querySelectorAll('span.chip, span.chp-r').forEach((c) => { c.className = 'chp-c'; c.querySelectorAll('button').forEach((b) => { b.removeAttribute('class'); b.querySelectorAll('.ic').forEach((i) => i.remove()); }); });
+  root.querySelectorAll('button.fsg, button.sbc, button.chp').forEach((b) => { b.className = 'chp-c'; });
+  // a count (`.cnt`, `.cnt.hot`, `.jcnt`, `.qa-n`, `.c3sc`) and the static Chip are one canonical form too: the label (and the title / aria-hidden the caller gave) in a `chp-c`
+  root.querySelectorAll('span.cnt, span.jcnt, span.qa-n, span.c3sc, span.chp-s').forEach((c) => { c.className = 'chp-c'; });
+}
+
+// DS 1.94 (rule CH-07, owner decision 2026-10-26): a button whose label ends in a count "(n)" shows the count as a static Chip inside the button (Button `count`), the label has no "(n)" and the
+// accessible name stays "label (n)". The prototype's golden has the text "label (n)" in the button. A button with a trailing numeric Chip and the aria-label "label (n)" becomes the prototype form:
+// the Chip text is folded back into the label as " (n)"; the aria-label is kept and compared.
+function foldButtonCounts(root: DocumentFragment): void {
+  root.querySelectorAll('button').forEach((b) => {
+    const c = b.lastElementChild; if (!c || !c.matches('span.chp-c') || !/^\d+$/.test(c.textContent ?? '')) return;
+    const n = c.textContent as string, al = b.getAttribute('aria-label'); if (c.nextSibling) return;
+    const label = Array.from(b.childNodes).filter((x) => x !== c && !(x as Element).classList?.contains('ic')).map((x) => x.textContent ?? '').join('');
+    if (al !== `${label} (${n})`) return;
+    c.replaceWith(document.createTextNode(` (${n})`));
+  });
+}
+
+// DS 2.88 (rules DL-01, DL-02): the label / value list classes got names that can be read (`.c3fl` is `.dl-grid`, `.c3f` is `.dl-item`); the oracle goldens keep the prototype's, so both sides are read with the old names.
+function legacyDetailList(root: DocumentFragment): void {
+  root.querySelectorAll('.dl-grid, .dl-item').forEach((e) => { e.classList.replace('dl-grid', 'c3fl'); e.classList.replace('dl-item', 'c3f'); });
+}
+
+// DS 2.92 (rules TB-03, TB-27, owner decision 2026-11-14): the Pagination was redrawn (arrows only, first and last page always shown, no rows label, `N /page` options, the count next to the select). The oracle goldens keep the prototype's
+// pagination, so on both sides the content of `.pgn` is left out of the comparison; the new markup is guarded by tests/unit/rules/pagination.rules.test.tsx and the tests that read the count and the buttons.
+function foldPagination(root: DocumentFragment): void { root.querySelectorAll('.pgn').forEach((p) => { p.replaceChildren(); }); }
+
+export function canon(html: string): string {
+  const t = document.createElement('template');
+  t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  legacyDetailList(t.content);
+  foldPagination(t.content);
+  unifyDates(t.content);
+  softenNotes(t.content);
+  softenBoxNotes(t.content);
+  legacyTips(t.content);
+  t.content.querySelectorAll('.ic').forEach((i) => { if (i.textContent === 'local_fire_department') i.textContent = 'fiber_new'; });   // DS 1.93 (BD-11, owner 2026-10-26): "new" is a flame; the prototype's golden has fiber_new
+  unifyBadges(t.content);
+  unifyChips(t.content);
+  foldButtonCounts(t.content);
+  return Array.from(t.content.childNodes).map(walk).join('');
+}

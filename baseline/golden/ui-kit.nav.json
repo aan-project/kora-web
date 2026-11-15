@@ -1,0 +1,2173 @@
+{
+ "cases": [
+  {
+   "args": [
+    {
+     "active": "mine",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "mine",
+       "Mine"
+      ],
+      [
+       "late",
+       "Late & <b>"
+      ]
+     ]
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"true\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late &amp; &lt;b&gt;</span></button></div>",
+   "id": "tabs.basic"
+  },
+  {
+   "args": [
+    {
+     "active": "zz",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "mine",
+       "Mine"
+      ],
+      [
+       "late",
+       "Late & <b>"
+      ]
+     ]
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late &amp; &lt;b&gt;</span></button></div>",
+   "id": "tabs.none-active"
+  },
+  {
+   "args": [
+    {
+     "active": "all",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All",
+       12
+      ],
+      [
+       "mine",
+       "Mine",
+       0
+      ],
+      [
+       "late",
+       "Late",
+       99
+      ]
+     ]
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab s-md\" aria-selected=\"true\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span><span class=\"cnt s-md\">12</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span><span class=\"cnt s-md\">0</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late</span><span class=\"cnt s-md\">99</span></button></div>",
+   "id": "tabs.counts"
+  },
+  {
+   "args": [
+    {
+     "active": "all",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "mine",
+       "Mine"
+      ],
+      [
+       "late",
+       "Late & <b>"
+      ]
+     ],
+     "size": "sm"
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab s-sm\" aria-selected=\"true\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span></button><button role=\"tab\" class=\"tab s-sm\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span></button><button role=\"tab\" class=\"tab s-sm\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late &amp; &lt;b&gt;</span></button></div>",
+   "id": "tabs.size.sm"
+  },
+  {
+   "args": [
+    {
+     "active": "all",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "mine",
+       "Mine"
+      ],
+      [
+       "late",
+       "Late & <b>"
+      ]
+     ],
+     "size": "md"
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab s-md\" aria-selected=\"true\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late &amp; &lt;b&gt;</span></button></div>",
+   "id": "tabs.size.md"
+  },
+  {
+   "args": [
+    {
+     "active": "all",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "mine",
+       "Mine"
+      ],
+      [
+       "late",
+       "Late & <b>"
+      ]
+     ],
+     "size": "lg"
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs\" role=\"tablist\"><button role=\"tab\" class=\"tab s-lg\" aria-selected=\"true\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span></button><button role=\"tab\" class=\"tab s-lg\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span></button><button role=\"tab\" class=\"tab s-lg\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late &amp; &lt;b&gt;</span></button></div>",
+   "id": "tabs.size.lg"
+  },
+  {
+   "args": [
+    {
+     "active": "late",
+     "g": "t1",
+     "items": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "mine",
+       "Mine"
+      ],
+      [
+       "late",
+       "Late & <b>"
+      ]
+     ],
+     "variant": "seg"
+    }
+   ],
+   "fn": "Tabs",
+   "html": "<div class=\"tabs t-seg\" role=\"tablist\"><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"all\"><span>All</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"t1\" data-v=\"mine\"><span>Mine</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"true\" data-act=\"tab\" data-g=\"t1\" data-v=\"late\"><span>Late &amp; &lt;b&gt;</span></button></div>",
+   "id": "tabs.seg"
+  },
+  {
+   "args": [
+    {
+     "active": "b",
+     "g": "d1",
+     "items": [
+      [
+       "a",
+       "A",
+       3
+      ],
+      [
+       "b",
+       "B"
+      ]
+     ]
+    }
+   ],
+   "fn": "DrawerTabs",
+   "html": "<div class=\"dtabs\"><div class=\"tabs t-seg\" role=\"tablist\"><button role=\"tab\" class=\"tab s-md\" aria-selected=\"false\" data-act=\"tab\" data-g=\"d1\" data-v=\"a\"><span>A</span><span class=\"cnt s-md\">3</span></button><button role=\"tab\" class=\"tab s-md\" aria-selected=\"true\" data-act=\"tab\" data-g=\"d1\" data-v=\"b\"><span>B</span></button></div></div>",
+   "id": "dtabs"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 3,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 0
+    },
+    "md",
+    {
+     "page": 1,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 1–10 of 23</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\" disabled aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\" disabled aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.first"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 3,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 10
+    },
+    "md",
+    {
+     "page": 2,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 11–20 of 23</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\"  aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\"  aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.mid"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 3,
+     "rows": [
+      null,
+      null,
+      null
+     ],
+     "start": 20
+    },
+    "md",
+    {
+     "page": 3,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 21–23 of 23</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\"  aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\"  aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\" disabled aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\" disabled aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.last"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 1,
+     "rows": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 0
+    },
+    "md",
+    {
+     "page": 1,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 1–4 of 4</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\" disabled aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\" disabled aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\" disabled aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\" disabled aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.single"
+  },
+  {
+   "args": [
+    {
+     "all": [],
+     "pages": 1,
+     "rows": [],
+     "start": 0
+    },
+    "md",
+    {
+     "page": 1,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">No records</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\" disabled aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\" disabled aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\" disabled aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\" disabled aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.empty"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 12,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 0
+    },
+    "md",
+    {
+     "page": 1,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 1–10 of 120</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\" disabled aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\" disabled aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"4\"  aria-label=\"4\">4</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"5\"  aria-label=\"5\">5</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.many-low"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 12,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 50
+    },
+    "md",
+    {
+     "page": 6,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 51–60 of 120</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\"  aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\"  aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"4\"  aria-label=\"4\">4</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"5\"  aria-label=\"5\">5</button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"6\"  aria-label=\"6\">6</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"7\"  aria-label=\"7\">7</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"8\"  aria-label=\"8\">8</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.many-mid"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 12,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 110
+    },
+    "md",
+    {
+     "page": 12,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 111–120 of 120</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\"  aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\"  aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"8\"  aria-label=\"8\">8</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"9\"  aria-label=\"9\">9</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"10\"  aria-label=\"10\">10</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"11\"  aria-label=\"11\">11</button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"12\"  aria-label=\"12\">12</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\" disabled aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\" disabled aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.many-high"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 5,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 0
+    },
+    "sm",
+    {
+     "page": 1,
+     "rpp": 5
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-sm\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\" selected>5</option><option value=\"10\">10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 1–5 of 23</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-sm io\"  data-act=\"pg\" data-v=\"first\" disabled aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm io\"  data-act=\"pg\" data-v=\"prev\" disabled aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-soft i-brand s-sm\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\"  data-act=\"pg\" data-v=\"4\"  aria-label=\"4\">4</button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\"  data-act=\"pg\" data-v=\"5\"  aria-label=\"5\">5</button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-sm io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.rpp5-sm"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 3,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 25
+    },
+    "lg",
+    {
+     "page": 2,
+     "rpp": 25
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Rows per page</span><span class=\"selw\"><select class=\"sel s-lg\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Rows per page\"><option value=\"5\">5</option><option value=\"10\">10</option><option value=\"25\" selected>25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Showing 26–50 of 60</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-lg io\"  data-act=\"pg\" data-v=\"first\"  aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-lg io\"  data-act=\"pg\" data-v=\"prev\"  aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-lg\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-soft i-brand s-lg\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-transparent i-neutral s-lg\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-lg io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-lg io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.rpp25-lg"
+  },
+  {
+   "args": [
+    {
+     "all": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "pages": 3,
+     "rows": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "start": 10
+    },
+    "md",
+    {
+     "page": 2,
+     "rpp": 10
+    }
+   ],
+   "fn": "Pagination",
+   "html": "<div class=\"pgn\"><div class=\"lf\"><span class=\"mut\">Baris per halaman</span><span class=\"selw\"><select class=\"sel s-md\" data-act=\"tbl\" data-k=\"rpp\" aria-label=\"Baris per halaman\"><option value=\"5\">5</option><option value=\"10\" selected>10</option><option value=\"25\">25</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span></div><div class=\"ctr mut\">Menampilkan 11–20 dari 23</div><div class=\"rt\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"first\"  aria-label=\"first\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">first_page</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"prev\"  aria-label=\"prev\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_left</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"1\"  aria-label=\"1\">1</button><button type=\"button\" class=\"btn b-soft i-brand s-md\"  data-act=\"pg\" data-v=\"2\"  aria-label=\"2\">2</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md\"  data-act=\"pg\" data-v=\"3\"  aria-label=\"3\">3</button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"next\"  aria-label=\"next\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chevron_right</span></button><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"pg\" data-v=\"last\"  aria-label=\"last\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">last_page</span></button></div></div>",
+   "id": "pg.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "id": "c1",
+     "sum": "Summary",
+     "title": "Title"
+    }
+   ],
+   "fn": "CollapseCard",
+   "html": "<section class=\"card cc\" id=\"c1\"><h2 class=\"cch\"><button type=\"button\" class=\"ccb\" data-act=\"cctog\" data-id=\"c1\" aria-expanded=\"false\" aria-controls=\"c1-b\"><span class=\"cct\">Title</span><span class=\"ccs mut\">Summary</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></h2><div class=\"ccbody\" id=\"c1-b\" hidden><p>Body</p></div></section>",
+   "id": "cc.closed"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "id": "c1",
+     "open": true,
+     "sum": "Summary",
+     "title": "Title"
+    }
+   ],
+   "fn": "CollapseCard",
+   "html": "<section class=\"card cc open\" id=\"c1\"><h2 class=\"cch\"><button type=\"button\" class=\"ccb\" data-act=\"cctog\" data-id=\"c1\" aria-expanded=\"true\" aria-controls=\"c1-b\"><span class=\"cct\">Title</span><span class=\"ccs mut\">Summary</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></h2><div class=\"ccbody\" id=\"c1-b\"><p>Body</p></div></section>",
+   "id": "cc.open"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "force": true,
+     "id": "c1",
+     "sum": "S",
+     "title": "Title"
+    }
+   ],
+   "fn": "CollapseCard",
+   "html": "<section class=\"card cc open\" id=\"c1\"><h2 class=\"cch\"><button type=\"button\" class=\"ccb\" data-act=\"cctog\" data-id=\"c1\" aria-expanded=\"true\" aria-controls=\"c1-b\" aria-disabled=\"true\"><span class=\"cct\">Title</span><span class=\"ccs mut\">S</span></button></h2><div class=\"ccbody\" id=\"c1-b\"><p>B</p></div></section>",
+   "id": "cc.force"
+  },
+  {
+   "args": [
+    {
+     "badge": "<span class=\"bdg\">New</span>",
+     "body": "<p>B</p>",
+     "id": "c1",
+     "sum": "S \"q\"",
+     "title": "T & <i>"
+    }
+   ],
+   "fn": "CollapseCard",
+   "html": "<section class=\"card cc\" id=\"c1\"><h2 class=\"cch\"><button type=\"button\" class=\"ccb\" data-act=\"cctog\" data-id=\"c1\" aria-expanded=\"false\" aria-controls=\"c1-b\"><span class=\"cct\">T &amp; &lt;i&gt;</span><span class=\"bdg\">New</span><span class=\"ccs mut\">S &quot;q&quot;</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></h2><div class=\"ccbody\" id=\"c1-b\" hidden><p>B</p></div></section>",
+   "id": "cc.badge"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "id": "c1",
+     "open": true,
+     "title": "T"
+    }
+   ],
+   "fn": "CollapseCard",
+   "html": "<section class=\"card cc open\" id=\"c1\"><h2 class=\"cch\"><button type=\"button\" class=\"ccb\" data-act=\"cctog\" data-id=\"c1\" aria-expanded=\"true\" aria-controls=\"c1-b\"><span class=\"cct\">T</span><span class=\"ccs mut\"></span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></h2><div class=\"ccbody\" id=\"c1-b\"><p>B</p></div></section>",
+   "id": "cc.nosum"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 1,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      },
+      {
+       "err": true,
+       "label": "Extra"
+      }
+     ],
+     "variant": "chevron"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-chevron\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-l\">Done</span></button></li><li class=\"sn-s err\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"3\" data-k=\"sn1\" aria-label=\"Extra: Needs attention\"><span class=\"sn-l\">Extra</span></button></li></ol></nav>",
+   "id": "step.chevron"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 0,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "chevron"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-chevron\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-l\">Done</span></button></li></ol></nav>",
+   "id": "step.chevron.first"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 3,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "chevron"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-chevron\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-l\">Done</span></button></li></ol></nav>",
+   "id": "step.chevron.all-done"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 1,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      },
+      {
+       "err": true,
+       "label": "Extra"
+      }
+     ],
+     "variant": "segment"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-segment\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span><span class=\"sn-l\">Details</span></span></button></li><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">radio_button_checked</span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">radio_button_unchecked</span><span class=\"sn-l\">Done</span></span></button></li><li class=\"sn-s err\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"3\" data-k=\"sn1\" aria-label=\"Extra: Needs attention\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error</span><span class=\"sn-l\">Extra</span></span></button></li></ol></nav>",
+   "id": "step.segment"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 0,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "segment"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-segment\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">radio_button_checked</span><span class=\"sn-l\">Details</span></span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">radio_button_unchecked</span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">radio_button_unchecked</span><span class=\"sn-l\">Done</span></span></button></li></ol></nav>",
+   "id": "step.segment.first"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 3,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "segment"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-segment\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span><span class=\"sn-l\">Details</span></span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-bar\"></span><span class=\"sn-row\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span><span class=\"sn-l\">Done</span></span></button></li></ol></nav>",
+   "id": "step.segment.all-done"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 1,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      },
+      {
+       "err": true,
+       "label": "Extra"
+      }
+     ],
+     "variant": "numbered"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-numbered\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">02</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">03</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span></button></li><li class=\"sn-s err\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"3\" data-k=\"sn1\" aria-label=\"Extra: Needs attention\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">priority_high</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Extra</span></button></li></ol></nav>",
+   "id": "step.numbered"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 0,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "numbered"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-numbered\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">01</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">02</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">03</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span></button></li></ol></nav>",
+   "id": "step.numbered.first"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 3,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "numbered"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-numbered\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span></button></li></ol></nav>",
+   "id": "step.numbered.all-done"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 1,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      },
+      {
+       "err": true,
+       "label": "Extra"
+      }
+     ],
+     "variant": "icon"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-icon\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:100%\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:50%\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><span class=\"sn-bar\"><i style=\"width:0%\"></i></span><span class=\"sn-l\">Done</span></button></li><li class=\"sn-s err\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"3\" data-k=\"sn1\" aria-label=\"Extra: Needs attention\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:0%\"></i></span><span class=\"sn-l\">Extra</span></button></li></ol></nav>",
+   "id": "step.icon"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 0,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "icon"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-icon\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\" aria-current=\"step\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:50%\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:0%\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><span class=\"sn-bar\"><i style=\"width:0%\"></i></span><span class=\"sn-l\">Done</span></button></li></ol></nav>",
+   "id": "step.icon.first"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 3,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "icon"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-icon\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:100%\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">circle</span></span><span class=\"sn-bar\"><i style=\"width:100%\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"2\" data-k=\"sn1\"><span class=\"sn-ico\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><span class=\"sn-bar\"><i style=\"width:100%\"></i></span><span class=\"sn-l\">Done</span></button></li></ol></nav>",
+   "id": "step.icon.all-done"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 1,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      },
+      {
+       "err": true,
+       "label": "Extra"
+      }
+     ],
+     "variant": "status"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-status\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-st\">Completed</span></button></li><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" aria-current=\"step\"><span class=\"sn-top\"><span class=\"sn-n\"><i></i></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span><span class=\"sn-st\">In progress</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span><span class=\"sn-st\">Pending</span></button></li><li class=\"sn-s err\"><button type=\"button\" class=\"sn-b\" aria-label=\"Extra: Needs attention\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">priority_high</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Extra</span><span class=\"sn-st\">Needs attention</span></button></li></ol></nav>",
+   "id": "step.status"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 0,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "status"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-status\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" aria-current=\"step\"><span class=\"sn-top\"><span class=\"sn-n\"><i></i></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-st\">In progress</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span><span class=\"sn-st\">Pending</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span><span class=\"sn-st\">Pending</span></button></li></ol></nav>",
+   "id": "step.status.first"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 3,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      }
+     ],
+     "variant": "status"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-status\" id=\"sn1\" aria-label=\"Steps\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-st\">Completed</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span><span class=\"sn-st\">Completed</span></button></li><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span><span class=\"sn-st\">Completed</span></button></li></ol></nav>",
+   "id": "step.status.all-done"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "aria": "My steps \"q\"",
+     "cur": 0,
+     "id": "sn2",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      }
+     ]
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-numbered\" id=\"sn2\" aria-label=\"My steps &quot;q&quot;\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn2\" aria-current=\"step\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">01</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn2\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">02</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li></ol></nav>",
+   "id": "step.aria"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "cur": 1,
+     "id": "sn1",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      },
+      {
+       "icon": "check",
+       "label": "Done"
+      },
+      {
+       "err": true,
+       "label": "Extra"
+      }
+     ],
+     "variant": "status"
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-status\" id=\"sn1\" aria-label=\"Langkah\"><ol><li class=\"sn-s done\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-st\">Selesai</span></button></li><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" aria-current=\"step\"><span class=\"sn-top\"><span class=\"sn-n\"><i></i></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span><span class=\"sn-st\">Sedang diisi</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\"><span class=\"sn-top\"><span class=\"sn-n\"></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Done</span><span class=\"sn-st\">Menunggu</span></button></li><li class=\"sn-s err\"><button type=\"button\" class=\"sn-b\" aria-label=\"Extra: Perlu perhatian\"><span class=\"sn-top\"><span class=\"sn-n\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">priority_high</span></span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Extra</span><span class=\"sn-st\">Perlu perhatian</span></button></li></ol></nav>",
+   "id": "step.status.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "id": "sn3",
+     "steps": [
+      {
+       "label": "Details",
+       "sub": "Who"
+      },
+      {
+       "label": "Review & <go>"
+      }
+     ]
+    }
+   ],
+   "fn": "StepNav",
+   "html": "<nav class=\"sn sn-numbered\" id=\"sn3\" aria-label=\"Steps\"><ol><li class=\"sn-s cur\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"0\" data-k=\"sn3\" aria-current=\"step\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">01</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Details</span><span class=\"sn-t\">Who</span></button></li><li class=\"sn-s todo\"><button type=\"button\" class=\"sn-b\" data-act=\"x\" data-i=\"1\" data-k=\"sn3\"><span class=\"sn-top\"><i class=\"sn-ln\"></i><span class=\"sn-n\">02</span><i class=\"sn-ln\"></i></span><span class=\"sn-l\">Review &amp; &lt;go&gt;</span></button></li></ol></nav>",
+   "id": "step.default"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "aria": "View",
+     "id": "sg1",
+     "items": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <c>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "val": "b"
+    }
+   ],
+   "fn": "SegToggle",
+   "html": "<div class=\"sgt\" id=\"sg1\" role=\"radiogroup\" aria-label=\"View\" style=\"--n:3;--i:1\"><span class=\"sgt-th\"  aria-hidden=\"true\"></span><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"a\" >Alpha</button><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"sgt-o on\" data-act=\"x\" data-v=\"b\" >Beta &amp; &lt;c&gt;</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"c\" >Gamma</button></div>",
+   "id": "seg.mid"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "aria": "View",
+     "id": "sg1",
+     "items": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <c>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "val": "a"
+    }
+   ],
+   "fn": "SegToggle",
+   "html": "<div class=\"sgt\" id=\"sg1\" role=\"radiogroup\" aria-label=\"View\" style=\"--n:3;--i:0\"><span class=\"sgt-th\"  aria-hidden=\"true\"></span><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"sgt-o on\" data-act=\"x\" data-v=\"a\" >Alpha</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"b\" >Beta &amp; &lt;c&gt;</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"c\" >Gamma</button></div>",
+   "id": "seg.first"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "aria": "V",
+     "id": "sg1",
+     "items": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <c>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "val": "zz"
+    }
+   ],
+   "fn": "SegToggle",
+   "html": "<div class=\"sgt\" id=\"sg1\" role=\"radiogroup\" aria-label=\"V\" style=\"--n:3;--i:0\"><span class=\"sgt-th\"  aria-hidden=\"true\"></span><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"a\" >Alpha</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"b\" >Beta &amp; &lt;c&gt;</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"c\" >Gamma</button></div>",
+   "id": "seg.unknown"
+  },
+  {
+   "args": [
+    {
+     "act": "x",
+     "aria": "V \"q\"",
+     "data": "data-q=\"1\"",
+     "full": true,
+     "id": "sg1",
+     "items": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <c>"
+      ]
+     ],
+     "val": "a"
+    }
+   ],
+   "fn": "SegToggle",
+   "html": "<div class=\"sgt full\" id=\"sg1\" role=\"radiogroup\" aria-label=\"V &quot;q&quot;\" style=\"--n:2;--i:0\"><span class=\"sgt-th\"  aria-hidden=\"true\"></span><button type=\"button\" role=\"radio\" aria-checked=\"true\" class=\"sgt-o on\" data-act=\"x\" data-v=\"a\" data-q=\"1\">Alpha</button><button type=\"button\" role=\"radio\" aria-checked=\"false\" class=\"sgt-o\" data-act=\"x\" data-v=\"b\" data-q=\"1\">Beta &amp; &lt;c&gt;</button></div>",
+   "id": "seg.full-data"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "success",
+     "title": "Title"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-success\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "mcard.success"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "success",
+     "title": "Title"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-success fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "modal.success"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "info",
+     "title": "Title"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-info\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "mcard.info"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "info",
+     "title": "Title"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-info fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "modal.info"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "progress",
+     "title": "Title"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-info\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">schedule</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "mcard.progress"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "progress",
+     "title": "Title"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-info fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">schedule</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "modal.progress"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "warning",
+     "title": "Title"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-warning\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "mcard.warning"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "warning",
+     "title": "Title"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-warning fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "modal.warning"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "danger",
+     "title": "Title"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-danger\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "mcard.danger"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "danger",
+     "title": "Title"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-danger fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "modal.danger"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "confirm",
+     "title": "Title"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-brand\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "mcard.confirm"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "kind": "confirm",
+     "title": "Title"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-brand fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"modal-t\">Title</h2><div class=\"mdl-b\" id=\"modal-d\"><p>Body</p></div></section>",
+   "id": "modal.confirm"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "cls": "zz",
+     "footer": "<button type=\"button\" class=\"btn\">OK</button>",
+     "icon": "bolt",
+     "id": "mm",
+     "kind": "warning",
+     "sub": "Sub \"q\"",
+     "title": "T & <i>"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-warning zz\" role=\"alertdialog\" aria-labelledby=\"mm-t\" aria-describedby=\"mm-d\" tabindex=\"-1\" id=\"mm\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">bolt</span></span><h2 id=\"mm-t\">T &amp; &lt;i&gt;</h2><p class=\"mdl-s2\">Sub &quot;q&quot;</p><div class=\"mdl-b\" id=\"mm-d\"><p>B</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn\">OK</button></div></section>",
+   "id": "mcard.full"
+  },
+  {
+   "args": [
+    {
+     "kind": "nope",
+     "title": "T"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-brand\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"modal-t\">T</h2><div class=\"mdl-b\" id=\"modal-d\"></div></section>",
+   "id": "mcard.unknown"
+  },
+  {
+   "args": [
+    {
+     "title": "T"
+    }
+   ],
+   "fn": "ModalCard",
+   "html": "<section class=\"mdl i-brand\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"modal-t\">T</h2><div class=\"mdl-b\" id=\"modal-d\"></div></section>",
+   "id": "mcard.default"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "title": "T",
+     "tone": "brand"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-brand fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"modal-t\">T</h2><div class=\"mdl-b\" id=\"modal-d\"><p>B</p></div></section>",
+   "id": "modal.tone-brand"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "cancel": "dsmdx",
+     "title": "T",
+     "tone": "danger"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"dsmdx\"></div><section aria-modal=\"true\" class=\"mdl i-danger fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span></span><h2 id=\"modal-t\">T</h2><div class=\"mdl-b\" id=\"modal-d\"><p>B</p></div></section>",
+   "id": "modal.tone-danger"
+  },
+  {
+   "args": [
+    {
+     "body": "",
+     "kind": "zz",
+     "title": "T"
+    }
+   ],
+   "fn": "Modal",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-brand fx\" role=\"alertdialog\" aria-labelledby=\"modal-t\" aria-describedby=\"modal-d\" tabindex=\"-1\" id=\"modal\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"modal-t\">T</h2><div class=\"mdl-b\" id=\"modal-d\"></div></section>",
+   "id": "modal.unknown-kind"
+  },
+  {
+   "args": [
+    "success"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-success fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span></span><h2 id=\"dlg-t\">Saved successfully</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">Your changes have been saved.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-fill i-success s-md full\"  data-act=\"close\"   aria-label=\"Done\">Done</button></div></section>",
+   "id": "dlg.success"
+  },
+  {
+   "args": [
+    "info"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-info fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span></span><h2 id=\"dlg-t\">Good to know</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">This change takes effect the next time the daily run starts.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-fill i-info s-md full\"  data-act=\"close\"   aria-label=\"Got it\">Got it</button></div></section>",
+   "id": "dlg.info"
+  },
+  {
+   "args": [
+    "progress"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-info fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">schedule</span></span><h2 id=\"dlg-t\">Sync in progress</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">We are fetching your latest data. This may take a few moments.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-info s-md full\"  data-act=\"close\"   aria-label=\"View progress\">View progress</button></div></section>",
+   "id": "dlg.progress"
+  },
+  {
+   "args": [
+    "warning"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-warning fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span></span><h2 id=\"dlg-t\">Are you sure?</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">This action can affect other users. Please review before you continue.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"close\"   aria-label=\"Cancel\">Cancel</button><button type=\"button\" class=\"btn b-fill i-warning s-md\"  data-act=\"close\"   aria-label=\"Continue anyway\">Continue anyway</button></div></section>",
+   "id": "dlg.warning"
+  },
+  {
+   "args": [
+    "danger"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-danger fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span></span><h2 id=\"dlg-t\">Delete this item?</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">This cannot be undone. The item and its history are removed.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"close\"   aria-label=\"Cancel\">Cancel</button><button type=\"button\" class=\"btn b-fill i-danger s-md\"  data-act=\"close\"   aria-label=\"Delete\">Delete</button></div></section>",
+   "id": "dlg.danger"
+  },
+  {
+   "args": [
+    "confirm"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-brand fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"dlg-t\">Please confirm</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">Do you want to go ahead with this action?</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"close\"   aria-label=\"Cancel\">Cancel</button><button type=\"button\" class=\"btn b-fill i-brand s-md\"  data-act=\"close\"   aria-label=\"Confirm\">Confirm</button></div></section>",
+   "id": "dlg.confirm"
+  },
+  {
+   "args": [
+    "danger",
+    {
+     "cancel": {
+      "act": "k",
+      "label": "Keep"
+     },
+     "icon": "delete",
+     "id": "dd",
+     "ok": {
+      "act": "rm",
+      "icon": "delete",
+      "label": "Remove"
+     },
+     "sub": "Sub",
+     "text": "Text \"q\"",
+     "title": "Delete & <go>?"
+    }
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"k\"></div><section aria-modal=\"true\" class=\"mdl i-danger fx\" role=\"alertdialog\" aria-labelledby=\"dd-t\" aria-describedby=\"dd-d\" tabindex=\"-1\" id=\"dd\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">delete</span></span><h2 id=\"dd-t\">Delete &amp; &lt;go&gt;?</h2><p class=\"mdl-s2\">Sub</p><div class=\"mdl-b\" id=\"dd-d\"><p class=\"mut\">Text &quot;q&quot;</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"k\"   aria-label=\"Keep\">Keep</button><button type=\"button\" class=\"btn b-fill i-danger s-md\"  data-act=\"rm\"   aria-label=\"Remove\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">delete</span>Remove</button></div></section>",
+   "id": "dlg.override"
+  },
+  {
+   "args": [
+    "info",
+    {
+     "body": "<ul><li>x</li></ul>",
+     "scrim": "zz"
+    }
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"zz\"></div><section aria-modal=\"true\" class=\"mdl i-info fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span></span><h2 id=\"dlg-t\">Good to know</h2><div class=\"mdl-b\" id=\"dlg-d\"><ul><li>x</li></ul></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-fill i-info s-md full\"  data-act=\"close\"   aria-label=\"Got it\">Got it</button></div></section>",
+   "id": "dlg.body"
+  },
+  {
+   "args": [
+    "warning",
+    {
+     "cancel": null
+    }
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-warning fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span></span><h2 id=\"dlg-t\">Are you sure?</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">This action can affect other users. Please review before you continue.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-fill i-warning s-md full\"  data-act=\"close\"   aria-label=\"Continue anyway\">Continue anyway</button></div></section>",
+   "id": "dlg.no-cancel"
+  },
+  {
+   "args": [
+    "confirm",
+    {
+     "ok": null
+    }
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-brand fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"dlg-t\">Please confirm</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">Do you want to go ahead with this action?</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"close\"   aria-label=\"Cancel\">Cancel</button></div></section>",
+   "id": "dlg.no-ok"
+  },
+  {
+   "args": [
+    "confirm",
+    {
+     "alt": {
+      "act": "later",
+      "label": "Later"
+     }
+    }
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-brand fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">help_outline</span></span><h2 id=\"dlg-t\">Please confirm</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">Do you want to go ahead with this action?</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"close\"   aria-label=\"Cancel\">Cancel</button><button type=\"button\" class=\"btn b-outlined i-brand s-md\"  data-act=\"later\"   aria-label=\"Later\">Later</button><button type=\"button\" class=\"btn b-fill i-brand s-md\"  data-act=\"close\"   aria-label=\"Confirm\">Confirm</button></div></section>",
+   "id": "dlg.alt"
+  },
+  {
+   "args": [
+    "progress",
+    {
+     "cancel": {
+      "act": "s",
+      "label": "Stop"
+     }
+    }
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"s\"></div><section aria-modal=\"true\" class=\"mdl i-info fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">schedule</span></span><h2 id=\"dlg-t\">Sync in progress</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">We are fetching your latest data. This may take a few moments.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-info s-md\"  data-act=\"s\"   aria-label=\"Stop\">Stop</button><button type=\"button\" class=\"btn b-fill i-info s-md\"  data-act=\"close\"   aria-label=\"View progress\">View progress</button></div></section>",
+   "id": "dlg.progress-two"
+  },
+  {
+   "args": [
+    "success"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-success fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle</span></span><h2 id=\"dlg-t\">Berhasil disimpan</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">Perubahan Anda sudah tersimpan.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-fill i-success s-md full\"  data-act=\"close\"   aria-label=\"Selesai\">Selesai</button></div></section>",
+   "id": "dlg.success.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    "danger"
+   ],
+   "fn": "DialogTpl",
+   "html": "<div class=\"scrim mdl-s\" data-act=\"close\"></div><section aria-modal=\"true\" class=\"mdl i-danger fx\" role=\"alertdialog\" aria-labelledby=\"dlg-t\" aria-describedby=\"dlg-d\" tabindex=\"-1\" id=\"dlg\"><span class=\"mdl-g\" aria-hidden=\"true\"></span><span class=\"mdl-ic\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span></span><h2 id=\"dlg-t\">Hapus item ini?</h2><div class=\"mdl-b\" id=\"dlg-d\"><p class=\"mut\">Tidak dapat dibatalkan. Item dan riwayatnya dihapus.</p></div><div class=\"mdl-f\"><button type=\"button\" class=\"btn b-soft i-neutral s-md\"  data-act=\"close\"   aria-label=\"Batal\">Batal</button><button type=\"button\" class=\"btn b-fill i-danger s-md\"  data-act=\"close\"   aria-label=\"Hapus\">Hapus</button></div></section>",
+   "id": "dlg.danger.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>Body</p>",
+     "title": "Title"
+    }
+   ],
+   "fn": "Drawer",
+   "html": "<div class=\"scrim \" data-act=\"close\"></div><aside class=\"drawer  dw-md\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Title\" tabindex=\"-1\" id=\"drawer\"><div class=\"dh \"><h2>Title</h2><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"close\"   aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div><div class=\"db\"><p>Body</p></div></aside>",
+   "id": "drawer.min"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "size": "sm",
+     "title": "Title"
+    }
+   ],
+   "fn": "Drawer",
+   "html": "<div class=\"scrim \" data-act=\"close\"></div><aside class=\"drawer  dw-sm\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Title\" tabindex=\"-1\" id=\"drawer\"><div class=\"dh \"><h2>Title</h2><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"close\"   aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div><div class=\"db\"><p>B</p></div></aside>",
+   "id": "drawer.size.sm"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "size": "md",
+     "title": "Title"
+    }
+   ],
+   "fn": "Drawer",
+   "html": "<div class=\"scrim \" data-act=\"close\"></div><aside class=\"drawer  dw-md\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Title\" tabindex=\"-1\" id=\"drawer\"><div class=\"dh \"><h2>Title</h2><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"close\"   aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div><div class=\"db\"><p>B</p></div></aside>",
+   "id": "drawer.size.md"
+  },
+  {
+   "args": [
+    {
+     "body": "<p>B</p>",
+     "size": "lg",
+     "title": "Title"
+    }
+   ],
+   "fn": "Drawer",
+   "html": "<div class=\"scrim \" data-act=\"close\"></div><aside class=\"drawer  dw-lg\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Title\" tabindex=\"-1\" id=\"drawer\"><div class=\"dh \"><h2>Title</h2><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"close\"   aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div><div class=\"db\"><p>B</p></div></aside>",
+   "id": "drawer.size.lg"
+  },
+  {
+   "args": [
+    {
+     "back": "Back",
+     "body": "<p>B</p>",
+     "cls": "dh-x",
+     "footer": "<button type=\"button\" class=\"btn\">Save</button>",
+     "id": "dd",
+     "layer": "prof",
+     "title": "T & <i>"
+    }
+   ],
+   "fn": "Drawer",
+   "html": "<div class=\"scrim prof\" data-act=\"close\"></div><aside class=\"drawer prof dw-md\" role=\"dialog\" aria-modal=\"true\" aria-label=\"T &amp; &lt;i&gt;\" tabindex=\"-1\" id=\"dd\"><div class=\"dh dh-x\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"dback\"   aria-label=\"Back\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">arrow_back</span></button><h2>T &amp; &lt;i&gt;</h2><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"close\"   aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div><div class=\"db\"><p>B</p></div><div class=\"df\"><button type=\"button\" class=\"btn\">Save</button></div></aside>",
+   "id": "drawer.full"
+  },
+  {
+   "args": [
+    {
+     "body": "",
+     "layer": "l2",
+     "title": "T"
+    }
+   ],
+   "fn": "Drawer",
+   "html": "<div class=\"scrim l2\" data-act=\"close\"></div><aside class=\"drawer l2 dw-md\" role=\"dialog\" aria-modal=\"true\" aria-label=\"T\" tabindex=\"-1\" id=\"drawer\"><div class=\"dh \"><h2>T</h2><button type=\"button\" class=\"btn b-transparent i-neutral s-md io\"  data-act=\"close\"   aria-label=\"Close\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div><div class=\"db\"></div></aside>",
+   "id": "drawer.layer"
+  }
+ ],
+ "meta": {
+  "cases": 84,
+  "group": "nav",
+  "pageErrors": [],
+  "sha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "source": "baseline/oracle/the first prototype"
+ }
+}

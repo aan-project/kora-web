@@ -1,0 +1,164 @@
+{
+ "cl-noresult": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "No results for \"…\"",
+   "Try a different keyword or search field.",
+   "Clear filters"
+  ]
+ },
+ "cl-error": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error."
+  ]
+ },
+ "cl-conflict": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "Conflicting filters",
+   "Re-engagement customers are active, yet Status = Inactive is applied. Reset the filters to continue."
+  ]
+ },
+ "cl-dup": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "2 duplicate customers detected (same ID). They are highlighted below.",
+   "Remove duplicates",
+   "Showing 1–10 of 92"
+  ]
+ },
+ "cl-forbidden": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "Permission denied",
+   "Your role does not allow viewing this data."
+  ]
+ },
+ "r-cl-owner": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "23 customers have no assigned RM.",
+   "Refresh"
+  ]
+ },
+ "r-cl-restrict": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Branch Manager role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ },
+ "cv-partial": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "signature": [
+   "CUS-0002 · —",
+   "Profile is incomplete: some customer fields are unavailable and shown as \"—\"."
+  ]
+ },
+ "c3-side": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "signature": [
+   "Summary unavailable",
+   "Portfolio, opportunities and activities could not be loaded. The tabs still work."
+  ]
+ },
+ "c3-noopp": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "signature": [
+   "This customer has no open opportunity right now."
+  ]
+ },
+ "c3-noact": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0005",
+  "signature": [
+   "No open activity for this customer."
+  ]
+ },
+ "cp-stale": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "signature": [
+   "Customer data as of 01 Oct 2026",
+   "Customer data was last refreshed 2 days ago and may be out of date.",
+   "Refresh"
+  ]
+ },
+ "r-cv-restrict": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Branch Manager role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ },
+ "cp-unavail": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "tab": "Portfolio",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error.",
+   "No holdings"
+  ]
+ },
+ "ct-error": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "tab": "Transactions",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error."
+  ]
+ },
+ "ce-error": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "tab": "Engagement",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error."
+  ]
+ },
+ "cv-chart": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "customers/CUS-0002",
+  "signature": [
+   "Chart data unavailable",
+   "The data for this chart could not be loaded."
+  ]
+ }
+}

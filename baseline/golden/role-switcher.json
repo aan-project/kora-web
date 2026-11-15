@@ -1,0 +1,288 @@
+{
+ "meta": {
+  "oracleSha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "pageErrors": []
+ },
+ "cases": [
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "closed",
+   "cfg": false,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Role: Relationship Manager\" title=\"Switch demo role\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"k\">Role:</span><span class=\"fw6\">RM</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "closed-cfg",
+   "cfg": true,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md warn\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Role: Relationship Manager\" title=\"Switch demo role\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span><span class=\"k\">Role:</span><span class=\"fw6\">RM</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "open",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "open-cfg",
+   "cfg": true,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>The role configuration could not be loaded. Your current role is kept.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Retry\">Retry</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "open-err",
+   "cfg": false,
+   "menu": true,
+   "err": "sup",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Switching to Branch Manager failed. You are still in the Relationship Manager role.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Retry\">Retry</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "open-busy",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "sup",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"mut\">Switching…</span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "rm",
+   "state": "open-err-adm-target",
+   "cfg": false,
+   "menu": true,
+   "err": "adm",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Switching to Admin failed. You are still in the Relationship Manager role.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Retry\">Retry</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "closed",
+   "cfg": false,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Role: Admin\" title=\"Switch demo role\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"k\">Role:</span><span class=\"fw6\">Admin</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "closed-cfg",
+   "cfg": true,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md warn\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Role: Admin\" title=\"Switch demo role\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span><span class=\"k\">Role:</span><span class=\"fw6\">Admin</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "open",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "open-cfg",
+   "cfg": true,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>The role configuration could not be loaded. Your current role is kept.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Retry\">Retry</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "open-err",
+   "cfg": false,
+   "menu": true,
+   "err": "sup",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Switching to Branch Manager failed. You are still in the Admin role.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Retry\">Retry</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "open-busy",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "sup",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"mut\">Switching…</span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "en",
+   "role": "adm",
+   "state": "open-err-adm-target",
+   "cfg": false,
+   "menu": true,
+   "err": "adm",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Switch demo role\"><div class=\"rh\"><span class=\"fw6\">Switch demo role</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Switching to Admin failed. You are still in the Admin role.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Retry\">Retry</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Who should I contact today?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Branch Manager</span><span>How is my team handling opportunities?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Which customer segments and engagement opportunities need attention?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>How is the Kora application configured and operating?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "closed",
+   "cfg": false,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Peran: Relationship Manager\" title=\"Ganti peran demo\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"k\">Peran:</span><span class=\"fw6\">RM</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "closed-cfg",
+   "cfg": true,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md warn\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Peran: Relationship Manager\" title=\"Ganti peran demo\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span><span class=\"k\">Peran:</span><span class=\"fw6\">RM</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "open",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "open-cfg",
+   "cfg": true,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Konfigurasi peran tidak dapat dimuat. Peran Anda saat ini dipertahankan.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Coba lagi\">Coba lagi</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "open-err",
+   "cfg": false,
+   "menu": true,
+   "err": "sup",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Gagal mengganti ke Kepala Cabang. Anda masih dalam peran Relationship Manager.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Coba lagi\">Coba lagi</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "open-busy",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "sup",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"mut\">Mengganti…</span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "rm",
+   "state": "open-err-adm-target",
+   "cfg": false,
+   "menu": true,
+   "err": "adm",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Gagal mengganti ke Admin. Anda masih dalam peran Relationship Manager.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Coba lagi\">Coba lagi</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "closed",
+   "cfg": false,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Peran: Admin\" title=\"Ganti peran demo\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"k\">Peran:</span><span class=\"fw6\">Admin</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "closed-cfg",
+   "cfg": true,
+   "menu": false,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"rel\"><button type=\"button\" id=\"rswb\" class=\"rsw s-md warn\" data-act=\"rmenu\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Peran: Admin\" title=\"Ganti peran demo\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">warning_amber</span><span class=\"k\">Peran:</span><span class=\"fw6\">Admin</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "open",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "open-cfg",
+   "cfg": true,
+   "menu": true,
+   "err": "",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Konfigurasi peran tidak dapat dimuat. Peran Anda saat ini dipertahankan.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Coba lagi\">Coba lagi</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "open-err",
+   "cfg": false,
+   "menu": true,
+   "err": "sup",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Gagal mengganti ke Kepala Cabang. Anda masih dalam peran Admin.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Coba lagi\">Coba lagi</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "open-busy",
+   "cfg": false,
+   "menu": true,
+   "err": "",
+   "busy": "sup",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"mut\">Mengganti…</span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\" disabled=\"\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  },
+  {
+   "lang": "id",
+   "role": "adm",
+   "state": "open-err-adm-target",
+   "cfg": false,
+   "menu": true,
+   "err": "adm",
+   "busy": "",
+   "html": "<div class=\"pop rpop\" role=\"menu\" aria-label=\"Ganti peran demo\"><div class=\"rh\"><span class=\"fw6\">Ganti peran demo</span></div><div class=\"al i-danger\" role=\"alert\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">error_outline</span><span>Gagal mengganti ke Admin. Anda masih dalam peran Admin.</span><button type=\"button\" class=\"btn b-transparent i-neutral s-sm\" aria-label=\"Coba lagi\">Coba lagi</button></div><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-rm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><span class=\"rt\"><span class=\"fw6\">Relationship Manager (RM)</span><span>Siapa yang perlu saya hubungi hari ini?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-sup\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">supervisor_account</span><span class=\"rt\"><span class=\"fw6\">Kepala Cabang</span><span>Bagaimana tim saya menangani peluang?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"false\" data-testid=\"role-mkt\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">campaign</span><span class=\"rt\"><span class=\"fw6\">Marketing</span><span>Segmen customer dan peluang engagement mana yang perlu perhatian?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button><button type=\"button\" class=\"ropt\" role=\"menuitemradio\" aria-checked=\"true\" data-testid=\"role-adm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">admin_panel_settings</span><span class=\"rt\"><span class=\"fw6\">Admin</span><span>Bagaimana aplikasi Kora dikonfigurasi dan beroperasi?</span></span><span class=\"chk2\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check</span></span></button></div>"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+// The table kit of the Signal-rules list (prototype Kit('sr') with KT.sr: search, filters, columns, table, pagination, and the filter / columns drawers; the review queue Kit('srq') is gone, rule RL-02).
+// No selection column and no export (noSel, noEx). Presentational: state and actions come in as props.
+import { PerfFlagBadge } from './PerfCard';
+import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { usePrefs } from '../../app/providers/PrefsProvider';
+import { dtKey, hasDT, useDataTable } from '../../design-system/adapters/useDataTable';
+import type { DtLib } from '../../design-system/adapters/dtTypes';
+import { Badge } from '../../design-system/components/Badge';
+import { Button, LinkButton } from '../../design-system/components/Button';
+import { SearchBar, Select } from '../../design-system/components/Controls';
+import { Drawer } from '../../design-system/components/Drawer';
+import { Pagination } from '../../design-system/components/Pagination';
+import { EmptyState } from '../../design-system/components/States';
+import type { PgTarget } from '../../domain/nav';
+import { pageOf } from '../../domain/opportunities';
+import { kitFc } from '../../domain/marketing';
+import type { KitState } from '../../domain/marketing/workspace.ts';
+import { srEval, srKitOrder, srKitSpec, srReady, type SrKitPre, type SrListCtx, type SrRule } from '../../domain/rules';
+import { fill } from '../../i18n/fill.ts';
+import { dfmt } from '../../lib/dateFormat';
+import { UserName } from '../shared/UserName';
+import { badgeProps } from '../../domain/badgeIcons';
+
+/** Minimum widths (px) of the columns of the library, so the status, the data readiness and the counts are not squeezed (the table scrolls sideways on a narrow screen). */
+const COL_MIN: Record<string, number> = { type: 220, status: 200, ver: 80, ready: 144, hit: 96, upd: 136 };
+
+export interface RulesKitActions {
+  onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onFilters(): void; onCols(): void;
+  onPage(v: PgTarget): void; onRpp(n: number): void; onOrder(k: string, d: 'asc' | 'desc'): void; onClear(): void;
+  onMenu(id: string, el: HTMLElement): void; onDtFail(e: unknown): void; onResult(id: string): void; onGo(id: string, tab: string): void;
+}
+export interface RulesKitProps { pre: SrKitPre; rows: readonly SrRule[]; state: KitState; ctx: SrListCtx; dtFail: boolean; rebuild: number; dtLib?: DtLib | null; actions: RulesKitActions }
+const mutStyle: CSSProperties = { fontWeight: 'calc(400 + var(--fw-shift,0))' };
+
+/** srStBadge / srRdBadge / srScoreBadge. */
+export function SrStBadge({ s }: { s: string; size?: string }) { const { t } = usePrefs(); return <Badge label={t('sr.st.' + s)} {...badgeProps('ruleStatus', s)} />; }
+export function SrRdBadge({ s }: { s: string; size?: string }) { const { t } = usePrefs(); return <Badge label={t('sr.rd.' + s)} {...badgeProps('ruleReady', s)} />; }
+export function SrScoreBadge(_p: { size?: string }) { const { t } = usePrefs(); return <Badge label={t('sr.scoreChanged')} {...badgeProps('fixed', 'sr.scoreChanged')} />; }
+
+export function RulesKitTable(p: RulesKitProps) {
+  const { t, prefs } = usePrefs(), { pre, state: O, actions: A, ctx: c } = p, size = 'md', tsz = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md';
+  const spec = srKitSpec(pre, t), lib = p.dtLib, useDT = hasDT(lib === undefined ? undefined : lib) && !p.dtFail;
+  const all = p.rows, pg = pageOf(all, O.page, O.rpp), vis = spec.cols.filter((x) => O.cols[x.k]);
+  const shown = useDT ? all : pg.rows, ids = shown.map((r) => r.id), dtKeys = [spec.first.k, ...vis.map((x) => x.k)];
+  const tableRef = useRef<HTMLTableElement>(null);
+  // no selection column here: without noSel the adapter counts one column too many (unsortable target past the last column, sort on the wrong column)
+  useDataTable(tableRef, { keys: dtKeys, order: O.order, page: pg.page, rpp: O.rpp, ids, noSel: true, lib: useDT ? lib : null, onFail: A.onDtFail, onOrder: (k, d) => A.onOrder(k, d) });
+  const fc = kitFc(O);
+  const tb = (
+    <div className="tb">
+      <SearchBar fields={spec.fields} size={size} fv={O.field} q={O.q} id={'kq-' + pre} onField={A.onField} onQuery={A.onQuery} onClear={A.onClearQuery} />
+      <Button label={t('tbl.adv')} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={A.onFilters} />
+      <span className="sp"></span>
+      <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={A.onCols} />
+    </div>);
+  if (!all.length) {
+    const srch = O.q.trim() || c.fx('srempty');
+    return <>{tb}<EmptyState size="lg" icon="search_off" title={srch ? fill(t('ost.noResT'), { q: O.q.trim() || '…' }) : t('ost.noFilT')} desc={srch ? t('ost.noResD') : t('ost.noFilD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={A.onClear} /></div></>;
+  }
+  const holderKey = useDT ? dtKey({ keys: dtKeys, order: O.order, page: pg.page, rpp: O.rpp, ids }) + '#' + p.rebuild : 'plain#' + p.rebuild;
+  const more = (id: string) => <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => A.onMenu(id, e.currentTarget)} />;
+  const run = c.fx('srrun');
+  const firstCell = (r: SrRule): ReactNode => <><div>{r.name}</div><div className="mut" style={mutStyle}>{r.id} · <UserName name={r.owner} /></div>{r.w ? <div style={{ marginTop: 4 }}><SrScoreBadge size="sm" /></div> : null}</>;
+  const colCell = (k: string, r: SrRule): ReactNode => {
+    switch (k) {
+      case 'type': return <Badge label={t('sig.' + r.type)} {...badgeProps('signalType', r.type)} />;
+      case 'status': return <><SrStBadge s={r.status} size={tsz} />{r.rev ? <div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))', marginTop: 4 }}>{fill(t('sr.revLine'), { v: r.rev.n, s: t('sr.st.' + r.rev.status) })}</div> : null}{r.status === 'active' ? <PerfFlagBadge rule={r.id} ver={r.ver} block /> : null}</>;
+      case 'ver': return r.ver ? 'v' + r.ver : '—';
+      case 'ready': return <SrRdBadge s={srReady(r, c.d, c.fx, c.lang).st} size={tsz} />;
+      case 'hit': return run ? '—' : srEval(r, c.d, {}, c.fx).matched;
+      default: return dfmt(r.updated, c.lang);
+    }
+  };
+  const actCell = (r: SrRule): ReactNode => <div className="acts"><LinkButton label={t('tbl.view')} href={'#/rules/' + r.id} type="transparent" size={tsz} /><Button label={t('sr.viewRes')} type="transparent" size={tsz} onClick={() => A.onResult(r.id)} />{more(r.id)}</div>;
+  return (
+    <>
+      {tb}
+      <div className={`tw t-${tsz}`} key={holderKey}>
+        <table id={'ktbl-' + pre} className="dtbl nosel" ref={tableRef} style={{ minWidth: 1280 }}>
+          <thead><tr>
+            <th className="fl f2">{t(spec.first.h)}</th>{vis.map((x) => <th key={x.k} className={x.num ? 'num' : ''} style={COL_MIN[x.k] ? { minWidth: COL_MIN[x.k] } : undefined}>{t(x.h)}</th>)}
+            <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>
+          </tr></thead>
+          <tbody>
+            {shown.map((r) => (
+              <tr key={r.id}>
+                <td className="fl f2" data-order={String(srKitOrder(pre, spec.first.k, r, c, t))}>{firstCell(r)}</td>
+                {vis.map((x) => <td key={x.k} className={x.num ? 'num' : ''} data-order={String(srKitOrder(pre, x.k, r, c, t))}>{colCell(x.k, r)}</td>)}
+                <td className="fr">{actCell(r)}</td>
+              </tr>))}
+          </tbody>
+        </table>
+      </div>
+      <Pagination total={all.length} start={pg.start} shown={pg.rows.length} pages={pg.pages} page={pg.page} rpp={O.rpp} size={size} onPage={A.onPage} onRpp={A.onRpp} />
+    </>);
+}
+
+/** kitDrawer('kfilter', 'sr' | 'srq'). */
+export function RulesFilterDrawer({ pre, state: O, onFilter, onReset, onClose }: { pre: SrKitPre; state: KitState; onFilter: (k: string, v: string) => void; onReset: () => void; onClose: () => void }) {
+  const { t } = usePrefs(), spec = srKitSpec(pre, t);
+  return (
+    <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
+      footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
+      {spec.filters.map((f) => <div className="sec" key={f[0]}><span className="fw6">{t(f[1])}</span><Select opts={[['', t('tbl.all')], ...f[2]]} val={O.f[f[0]] ?? ''} size="md" aria={t(f[1])} onChange={(v) => onFilter(f[0], v)} /></div>)}
+    </Drawer>);
+}
+/** kitDrawer('kcols', 'sr' | 'srq'). */
+export function RulesColsDrawer({ pre, state: O, onToggle, onReset, onClose }: { pre: SrKitPre; state: KitState; onToggle: (k: string, on: boolean) => void; onReset: () => void; onClose: () => void }) {
+  const { t } = usePrefs(), spec = srKitSpec(pre, t);
+  return (
+    <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
+      footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
+      <label className="chk"><input type="checkbox" checked disabled />{t(spec.first.h)}</label>
+      {spec.cols.map((x) => <label className="chk" key={x.k}><input type="checkbox" checked={!!O.cols[x.k]} onChange={(e) => onToggle(x.k, e.target.checked)} />{t(x.h)}</label>)}
+      <label className="chk"><input type="checkbox" checked disabled />{t('tbl.action')}</label>
+    </Drawer>);
+}

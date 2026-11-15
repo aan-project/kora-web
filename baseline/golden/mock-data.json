@@ -1,0 +1,3260 @@
+{
+ "ACTS": [
+  {
+   "at": "10:00",
+   "ch": "whatsapp",
+   "created": "2026-10-01",
+   "due": "2026-10-03",
+   "id": "ACT-0001",
+   "notes": "",
+   "oi": 17,
+   "outcome": "",
+   "rm": "Andi Wijaya",
+   "state": "open",
+   "title": ""
+  },
+  {
+   "at": "14:00",
+   "ch": "phone",
+   "created": "2026-10-01",
+   "due": "2026-10-03",
+   "id": "ACT-0002",
+   "notes": "",
+   "oi": 4,
+   "outcome": "",
+   "rm": "Andi Wijaya",
+   "state": "open",
+   "title": ""
+  },
+  {
+   "at": "11:00",
+   "ch": "email",
+   "created": "2026-09-30",
+   "due": "2026-10-02",
+   "id": "ACT-0003",
+   "notes": "",
+   "oi": 11,
+   "outcome": "",
+   "rm": "Andi Wijaya",
+   "state": "open",
+   "title": ""
+  },
+  {
+   "at": "15:00",
+   "ch": "meeting",
+   "created": "2026-10-03",
+   "due": "2026-10-05",
+   "id": "ACT-0004",
+   "notes": "",
+   "oi": 14,
+   "outcome": "",
+   "rm": "Andi Wijaya",
+   "state": "open",
+   "title": ""
+  },
+  {
+   "at": "09:30",
+   "ch": "phone",
+   "created": "2026-10-01",
+   "due": "2026-10-03",
+   "id": "ACT-0005",
+   "notes": "",
+   "oi": 8,
+   "outcome": "",
+   "rm": "Andi Wijaya",
+   "state": "followup",
+   "title": ""
+  },
+  {
+   "at": "13:00",
+   "ch": "meeting",
+   "created": "2026-10-01",
+   "due": "2026-10-03",
+   "id": "ACT-0006",
+   "notes": "",
+   "oi": 5,
+   "outcome": "",
+   "rm": "Maya Putri",
+   "state": "open",
+   "title": ""
+  },
+  {
+   "at": "10:30",
+   "ch": "phone",
+   "created": "2026-10-02",
+   "due": "2026-10-04",
+   "id": "ACT-0007",
+   "notes": "",
+   "oi": 2,
+   "outcome": "",
+   "rm": "Rizky Pratama",
+   "state": "followup",
+   "title": ""
+  },
+  {
+   "at": "11:00",
+   "ch": "email",
+   "created": "2026-09-26",
+   "due": "2026-09-28",
+   "exp": [
+    {
+     "act": "offer0",
+     "amt": null,
+     "code": "INS-D01",
+     "est": {
+      "kind": "ins"
+     },
+     "from": "",
+     "id": "RX-0010-INS",
+     "key": "INS",
+     "oid": "OPP-0010",
+     "rank": 1,
+     "score": 77
+    }
+   ],
+   "id": "ACT-0008",
+   "notes": "",
+   "oi": 9,
+   "outcome": "converted",
+   "recIds": [
+    "RX-0010-INS"
+   ],
+   "rm": "Maya Putri",
+   "state": "done",
+   "title": ""
+  },
+  {
+   "at": "09:00",
+   "ch": "email",
+   "created": "2026-09-28",
+   "due": "2026-09-30",
+   "exp": [
+    {
+     "act": "renew",
+     "amt": 1.2,
+     "code": "TD-03M",
+     "est": {
+      "amt": 1.2,
+      "days": 91,
+      "g": 13463013.698630137,
+      "kind": "dep",
+      "n": 10770410.95890411,
+      "ok": true,
+      "rate": 4.5,
+      "tax": 20,
+      "yrs": 0
+     },
+     "from": "",
+     "id": "RX-0005-RNW",
+     "key": "RNW",
+     "oid": "OPP-0005",
+     "rank": 1,
+     "score": 84
+    }
+   ],
+   "id": "ACT-0009",
+   "notes": "",
+   "oi": 4,
+   "outcome": "interested",
+   "recIds": [
+    "RX-0005-RNW"
+   ],
+   "rm": "Andi Wijaya",
+   "state": "done",
+   "title": ""
+  },
+  {
+   "at": "15:00",
+   "ch": "phone",
+   "created": "2026-09-25",
+   "due": "2026-09-27",
+   "id": "ACT-0010",
+   "notes": "",
+   "oi": 8,
+   "outcome": "need_info",
+   "rm": "Andi Wijaya",
+   "state": "done",
+   "title": ""
+  },
+  {
+   "at": "16:00",
+   "ch": "whatsapp",
+   "created": "2026-09-30",
+   "due": "2026-10-02",
+   "id": "ACT-0011",
+   "notes": "",
+   "oi": 14,
+   "outcome": "",
+   "rm": "Andi Wijaya",
+   "state": "followup",
+   "title": ""
+  }
+ ],
+ "BRIEFS": [
+  {
+   "ch": "branch",
+   "created": "2026-09-30",
+   "due": "2026-11-02",
+   "end": "2026-11-02",
+   "id": "BRF-001",
+   "metric": "20% of the audience books a portfolio review",
+   "msg": "Invite Priority customers holding idle cash to review fixed income options with their RM.",
+   "name": "Fixed income re-engagement",
+   "notes": "",
+   "obj": "conversion",
+   "otype": "investment",
+   "owner": "Ratih Anggraeni",
+   "pri": "high",
+   "product": "Fixed Income",
+   "rdesc": "Ask RMs to contact the Priority idle-cash audience within the campaign window.",
+   "reqId": "REQ-001",
+   "seg": "SEG-001",
+   "start": "2026-10-05",
+   "status": "submitted",
+   "updated": "2026-10-01"
+  },
+  {
+   "ch": "callcenter",
+   "created": "2026-10-02",
+   "due": "2026-11-07",
+   "end": "2026-11-07",
+   "id": "BRF-002",
+   "metric": "Reinvestment rate above 60%",
+   "msg": "Remind customers of the upcoming maturity and explain reinvestment options.",
+   "name": "Time deposit maturity follow-up",
+   "notes": "Coordinate with the call center script.",
+   "obj": "maturity",
+   "otype": "maturity",
+   "owner": "Ratih Anggraeni",
+   "pri": "medium",
+   "product": "Time Deposit",
+   "rdesc": "",
+   "reqId": "",
+   "seg": "SEG-002",
+   "start": "2026-10-08",
+   "status": "draft",
+   "updated": "2026-10-02"
+  },
+  {
+   "ch": "email",
+   "created": "2026-09-23",
+   "due": "2026-10-23",
+   "end": "2026-10-23",
+   "id": "BRF-003",
+   "metric": "Email open rate above 35%",
+   "msg": "Introduce the protection plan to eligible customers.",
+   "name": "Insurance awareness",
+   "notes": "",
+   "obj": "awareness",
+   "otype": "campaign",
+   "owner": "Ratih Anggraeni",
+   "pri": "low",
+   "product": "Insurance",
+   "rdesc": "Share the eligible list with RMs for awareness follow-up.",
+   "reqId": "REQ-002",
+   "seg": "SEG-003",
+   "start": "2026-09-28",
+   "status": "rejected",
+   "updated": "2026-09-27"
+  }
+ ],
+ "CUS": [
+  {
+   "age": 42,
+   "aum": 4.8,
+   "id": "CUS-0001",
+   "last": "2026-09-20",
+   "name": "Budi Santoso",
+   "risk": "Moderate",
+   "rm": "Andi Wijaya",
+   "seg": "Priority",
+   "since": "2019-10-05",
+   "st": "progress",
+   "status": "active",
+   "ten": 7
+  },
+  {
+   "age": 35,
+   "aum": 2.1,
+   "id": "CUS-0002",
+   "last": "2026-09-27",
+   "name": "Siti Rahma",
+   "risk": "Conservative",
+   "rm": "Andi Wijaya",
+   "seg": "Affluent",
+   "since": "2022-10-04",
+   "st": "new",
+   "status": "active",
+   "ten": 4
+  },
+  {
+   "age": 42,
+   "aum": 0.6,
+   "id": "CUS-0003",
+   "last": "2026-08-29",
+   "name": "Rina Pratama",
+   "risk": "Aggressive",
+   "rm": "Rizky Pratama",
+   "seg": "Mass",
+   "since": "2024-10-03",
+   "st": "done",
+   "status": "active",
+   "ten": 2
+  },
+  {
+   "age": 49,
+   "aum": 6.2,
+   "id": "CUS-0004",
+   "last": "2026-09-29",
+   "name": "Agus Hartono",
+   "risk": "Moderate",
+   "rm": "Rizky Pratama",
+   "seg": "Priority",
+   "since": "2017-10-05",
+   "st": "new",
+   "status": "active",
+   "ten": 9
+  },
+  {
+   "age": 29,
+   "aum": 3.4,
+   "id": "CUS-0005",
+   "last": "2026-09-02",
+   "name": "Dewi Anggraini",
+   "risk": "Moderate",
+   "rm": "Andi Wijaya",
+   "seg": "Affluent",
+   "since": "2021-10-04",
+   "st": "progress",
+   "status": "active",
+   "ten": 5
+  },
+  {
+   "age": 36,
+   "aum": 8.9,
+   "id": "CUS-0006",
+   "last": "2026-09-21",
+   "name": "Hendra Kusuma",
+   "risk": "Aggressive",
+   "rm": "Maya Putri",
+   "seg": "Priority",
+   "since": "2015-10-06",
+   "st": "done",
+   "status": "active",
+   "ten": 11
+  },
+  {
+   "age": 43,
+   "aum": 0.4,
+   "id": "CUS-0007",
+   "last": "2026-07-19",
+   "name": "Maya Safitri",
+   "risk": "Conservative",
+   "rm": "Maya Putri",
+   "seg": "Mass",
+   "since": "2025-10-03",
+   "st": "new",
+   "status": "inactive",
+   "ten": 1
+  },
+  {
+   "age": 50,
+   "aum": 2.8,
+   "id": "CUS-0008",
+   "last": "2026-09-10",
+   "name": "Fajar Nugroho",
+   "risk": "Aggressive",
+   "rm": "Rizky Pratama",
+   "seg": "Affluent",
+   "since": "2023-10-04",
+   "st": "progress",
+   "status": "active",
+   "ten": 3
+  },
+  {
+   "age": 30,
+   "aum": 5.5,
+   "id": "CUS-0009",
+   "last": "2026-09-02",
+   "name": "Lina Wijaya",
+   "risk": "Conservative",
+   "rm": "Andi Wijaya",
+   "seg": "Priority",
+   "since": "2018-10-05",
+   "st": "new",
+   "status": "active",
+   "ten": 8
+  },
+  {
+   "age": 37,
+   "aum": 0.9,
+   "id": "CUS-0010",
+   "last": "2026-08-13",
+   "name": "Rudi Hermawan",
+   "risk": "Moderate",
+   "rm": "Maya Putri",
+   "seg": "Mass",
+   "since": "2024-10-03",
+   "st": "done",
+   "status": "inactive",
+   "ten": 2
+  },
+  {
+   "age": 44,
+   "aum": 1.9,
+   "id": "CUS-0011",
+   "last": "2026-09-05",
+   "name": "Sari Indah",
+   "risk": "Conservative",
+   "rm": "Rizky Pratama",
+   "seg": "Affluent",
+   "since": "2020-10-04",
+   "st": "progress",
+   "status": "active",
+   "ten": 6
+  },
+  {
+   "age": 51,
+   "aum": 7.1,
+   "id": "CUS-0012",
+   "last": "2026-09-29",
+   "name": "Bambang Susilo",
+   "risk": "Moderate",
+   "rm": "Andi Wijaya",
+   "seg": "Priority",
+   "since": "2016-10-05",
+   "st": "new",
+   "status": "active",
+   "ten": 10
+  },
+  {
+   "age": 31,
+   "aum": 2.6,
+   "id": "CUS-0013",
+   "last": "2026-09-15",
+   "name": "Nadia Putri",
+   "risk": "Moderate",
+   "rm": "Dewi Lestari",
+   "seg": "Affluent",
+   "since": "2023-10-04",
+   "st": "new",
+   "status": "active",
+   "ten": 3
+  },
+  {
+   "age": 38,
+   "aum": 0.7,
+   "id": "CUS-0014",
+   "last": "2026-08-20",
+   "name": "Yoga Prakoso",
+   "risk": "Aggressive",
+   "rm": "Dewi Lestari",
+   "seg": "Mass",
+   "since": "2025-10-03",
+   "st": "new",
+   "status": "inactive",
+   "ten": 1
+  },
+  {
+   "age": 45,
+   "aum": 5.9,
+   "id": "CUS-0015",
+   "last": "2026-09-24",
+   "name": "Citra Ayu",
+   "risk": "Moderate",
+   "rm": "Andi Wijaya",
+   "seg": "Priority",
+   "since": "2020-10-04",
+   "st": "progress",
+   "status": "active",
+   "ten": 6
+  },
+  {
+   "age": 52,
+   "aum": 3.1,
+   "id": "CUS-0016",
+   "last": "2026-09-12",
+   "name": "Dimas Aditya",
+   "risk": "Aggressive",
+   "rm": "Dewi Lestari",
+   "seg": "Affluent",
+   "since": "2022-10-04",
+   "st": "new",
+   "status": "active",
+   "ten": 4
+  },
+  {
+   "age": 32,
+   "aum": 0.5,
+   "id": "CUS-0017",
+   "last": "2026-08-01",
+   "name": "Ratna Sari",
+   "risk": "Conservative",
+   "rm": "Maya Putri",
+   "seg": "Mass",
+   "since": "2024-10-03",
+   "st": "new",
+   "status": "inactive",
+   "ten": 2
+  },
+  {
+   "age": 39,
+   "aum": 2.3,
+   "id": "CUS-0018",
+   "last": "2026-09-18",
+   "name": "Eko Prasetyo",
+   "risk": "Moderate",
+   "rm": "Andi Wijaya",
+   "seg": "Affluent",
+   "since": "2021-10-04",
+   "st": "new",
+   "status": "active",
+   "ten": 5
+  },
+  {
+   "age": 46,
+   "aum": 4.4,
+   "id": "CUS-0019",
+   "last": "2026-09-26",
+   "name": "Wulan Dewi",
+   "risk": "Conservative",
+   "rm": "Rizky Pratama",
+   "seg": "Priority",
+   "since": "2014-10-06",
+   "st": "new",
+   "status": "active",
+   "ten": 12
+  }
+ ],
+ "DEMO_USERS": [
+  [
+   "Andi Wijaya",
+   "rm",
+   "TEAM-JKT-01",
+   "active"
+  ],
+  [
+   "Rizky Pratama",
+   "rm",
+   "TEAM-JKT-01",
+   "active"
+  ],
+  [
+   "Maya Putri",
+   "rm",
+   "TEAM-JKT-01",
+   "active"
+  ],
+  [
+   "Dewi Lestari",
+   "rm",
+   "TEAM-JKT-01",
+   "active"
+  ],
+  [
+   "Yohanes Setiawan",
+   "sup",
+   "TEAM-JKT-01",
+   "active"
+  ],
+  [
+   "Ratih Anggraeni",
+   "mkt",
+   "",
+   "active"
+  ],
+  [
+   "Fikri Ramadhan",
+   "adm",
+   "",
+   "active"
+  ],
+  [
+   "Siti Nurhaliza",
+   "apr",
+   "",
+   "active"
+  ],
+  [
+   "Bambang Hartono",
+   "aud",
+   "",
+   "active"
+  ]
+ ],
+ "OPPS": [
+  {
+   "a": 1.5,
+   "b": 38,
+   "ch": "whatsapp",
+   "cid": "CUS-0001",
+   "created": "2026-10-02",
+   "due": "2026-10-03",
+   "expiry": "2026-11-01",
+   "id": "OPP-0001",
+   "pri": "high",
+   "product": "Fixed Income",
+   "rm": "Andi Wijaya",
+   "score": 92,
+   "status": "assigned",
+   "type": "investment"
+  },
+  {
+   "a": 0.9,
+   "b": 34,
+   "ch": "phone",
+   "cid": "CUS-0002",
+   "created": "2026-10-02",
+   "due": "2026-10-03",
+   "expiry": "2026-10-23",
+   "id": "OPP-0002",
+   "pri": "high",
+   "product": "Mutual Fund",
+   "rm": "Andi Wijaya",
+   "score": 88,
+   "status": "new",
+   "type": "investment"
+  },
+  {
+   "a": 0,
+   "b": 35,
+   "ch": "phone",
+   "cid": "CUS-0003",
+   "created": "2026-09-24",
+   "due": "2026-10-05",
+   "expiry": "2026-10-13",
+   "id": "OPP-0003",
+   "pri": "medium",
+   "product": "Mutual Fund",
+   "rm": "Rizky Pratama",
+   "score": 61,
+   "status": "in_progress",
+   "type": "inactivity"
+  },
+  {
+   "a": 2,
+   "b": 41,
+   "ch": "meeting",
+   "cid": "CUS-0004",
+   "created": "2026-10-01",
+   "due": "2026-10-04",
+   "expiry": "2026-10-28",
+   "id": "OPP-0004",
+   "pri": "medium",
+   "product": "Fixed Income",
+   "rm": "Rizky Pratama",
+   "score": 74,
+   "status": "new",
+   "type": "investment"
+  },
+  {
+   "a": 1.2,
+   "b": 9,
+   "ch": "phone",
+   "cid": "CUS-0005",
+   "created": "2026-09-30",
+   "due": "2026-10-04",
+   "expiry": "2026-10-12",
+   "id": "OPP-0005",
+   "pri": "high",
+   "product": "Time Deposit",
+   "rm": "Andi Wijaya",
+   "score": 85,
+   "status": "in_progress",
+   "type": "maturity"
+  },
+  {
+   "a": 0,
+   "b": 12,
+   "ch": "meeting",
+   "cid": "CUS-0006",
+   "created": "2026-09-28",
+   "due": "2026-10-02",
+   "expiry": "2026-10-15",
+   "id": "OPP-0006",
+   "pri": "high",
+   "product": "Mutual Fund",
+   "rm": "Maya Putri",
+   "score": 90,
+   "status": "in_progress",
+   "type": "retention"
+  },
+  {
+   "a": 0,
+   "b": 76,
+   "ch": "email",
+   "cid": "CUS-0007",
+   "created": "2026-09-21",
+   "due": "2026-10-06",
+   "expiry": "2026-10-09",
+   "id": "OPP-0007",
+   "pri": "low",
+   "product": "Mutual Fund",
+   "rm": "Maya Putri",
+   "score": 42,
+   "status": "new",
+   "type": "inactivity"
+  },
+  {
+   "a": 0.8,
+   "b": 13,
+   "ch": "phone",
+   "cid": "CUS-0008",
+   "created": "2026-09-29",
+   "due": "2026-10-05",
+   "expiry": "2026-10-17",
+   "id": "OPP-0008",
+   "pri": "medium",
+   "product": "Time Deposit",
+   "rm": "Rizky Pratama",
+   "score": 70,
+   "status": "assigned",
+   "type": "maturity"
+  },
+  {
+   "a": 0,
+   "b": 31,
+   "ch": "whatsapp",
+   "cid": "CUS-0009",
+   "created": "2026-09-27",
+   "due": "2026-10-04",
+   "expiry": "2026-10-11",
+   "id": "OPP-0009",
+   "pri": "medium",
+   "product": "Fixed Income",
+   "rm": "Andi Wijaya",
+   "score": 66,
+   "status": "in_progress",
+   "type": "inactivity"
+  },
+  {
+   "a": 0,
+   "b": 0,
+   "ch": "email",
+   "cid": "CUS-0010",
+   "created": "2026-09-13",
+   "due": "2026-09-28",
+   "expiry": "2026-10-01",
+   "id": "OPP-0010",
+   "pri": "low",
+   "product": "Insurance",
+   "rm": "Maya Putri",
+   "score": 38,
+   "status": "completed",
+   "type": "campaign"
+  },
+  {
+   "a": 0.9,
+   "b": 24,
+   "ch": "email",
+   "cid": "CUS-0011",
+   "created": "2026-09-26",
+   "due": "2026-10-07",
+   "expiry": "2026-10-23",
+   "id": "OPP-0011",
+   "pri": "medium",
+   "product": "Fixed Income",
+   "rm": "Rizky Pratama",
+   "score": 68,
+   "status": "new",
+   "type": "maturity"
+  },
+  {
+   "a": 0,
+   "b": 9,
+   "ch": "phone",
+   "cid": "CUS-0012",
+   "created": "2026-10-01",
+   "due": "2026-10-03",
+   "expiry": "2026-10-29",
+   "id": "OPP-0012",
+   "pri": "high",
+   "product": "Equity Fund",
+   "rm": "Andi Wijaya",
+   "score": 83,
+   "status": "in_progress",
+   "type": "retention"
+  },
+  {
+   "a": 0.7,
+   "b": 33,
+   "ch": "whatsapp",
+   "cid": "CUS-0013",
+   "created": "2026-09-30",
+   "due": "2026-10-05",
+   "expiry": "2026-10-30",
+   "id": "OPP-0013",
+   "pri": "medium",
+   "product": "Equity Fund",
+   "rm": "Dewi Lestari",
+   "score": 72,
+   "status": "new",
+   "type": "investment"
+  },
+  {
+   "a": 0,
+   "b": 44,
+   "ch": "phone",
+   "cid": "CUS-0014",
+   "created": "2026-09-08",
+   "due": "2026-09-25",
+   "expiry": "2026-09-30",
+   "id": "OPP-0014",
+   "pri": "low",
+   "product": "Mutual Fund",
+   "rm": "Dewi Lestari",
+   "score": 35,
+   "status": "dismissed",
+   "type": "inactivity"
+  },
+  {
+   "a": 0,
+   "b": 0,
+   "ch": "email",
+   "cid": "CUS-0015",
+   "created": "2026-10-02",
+   "due": "2026-10-08",
+   "expiry": "2026-11-02",
+   "id": "OPP-0015",
+   "pri": "medium",
+   "product": "Insurance",
+   "rm": "Andi Wijaya",
+   "score": 64,
+   "status": "in_progress",
+   "type": "campaign"
+  },
+  {
+   "a": 0,
+   "b": 7,
+   "ch": "phone",
+   "cid": "CUS-0016",
+   "created": "2026-09-25",
+   "due": "2026-10-04",
+   "expiry": "2026-10-06",
+   "id": "OPP-0016",
+   "pri": "medium",
+   "product": "Mutual Fund",
+   "rm": "Dewi Lestari",
+   "score": 58,
+   "status": "assigned",
+   "type": "retention"
+  },
+  {
+   "a": 0.4,
+   "b": 0,
+   "ch": "whatsapp",
+   "cid": "CUS-0017",
+   "created": "2026-08-29",
+   "due": "2026-09-21",
+   "expiry": "2026-09-28",
+   "id": "OPP-0017",
+   "pri": "low",
+   "product": "Time Deposit",
+   "rm": "Maya Putri",
+   "score": 40,
+   "status": "expired",
+   "type": "maturity"
+  },
+  {
+   "a": 0,
+   "b": 0,
+   "ch": "whatsapp",
+   "cid": "CUS-0018",
+   "created": "2026-09-27",
+   "due": "2026-10-05",
+   "expiry": "2026-10-20",
+   "id": "OPP-0018",
+   "pri": "medium",
+   "product": "Mutual Fund",
+   "rm": "Andi Wijaya",
+   "score": 60,
+   "status": "in_progress",
+   "type": "campaign"
+  },
+  {
+   "a": 1.1,
+   "b": 36,
+   "ch": "meeting",
+   "cid": "CUS-0019",
+   "created": "2026-10-03",
+   "due": "2026-10-03",
+   "expiry": "2026-10-31",
+   "id": "OPP-0019",
+   "pri": "high",
+   "product": "Fixed Income",
+   "rm": "Rizky Pratama",
+   "score": 86,
+   "status": "new",
+   "type": "investment"
+  }
+ ],
+ "REQS": [
+  {
+   "acts": [],
+   "briefId": "BRF-001",
+   "by": "Ratih Anggraeni",
+   "date": "2026-10-01",
+   "desc": "Ask RMs to contact the Priority idle-cash audience within the campaign window.",
+   "due": "2026-11-02",
+   "id": "REQ-001",
+   "notes": "",
+   "otype": "investment",
+   "pri": "high",
+   "reviewed": "",
+   "reviewer": "",
+   "role": "sup",
+   "seg": "SEG-001",
+   "status": "submitted",
+   "team": "TEAM-JKT-01"
+  },
+  {
+   "acts": [],
+   "briefId": "BRF-003",
+   "by": "Ratih Anggraeni",
+   "date": "2026-09-25",
+   "desc": "Share the eligible list with RMs for awareness follow-up.",
+   "due": "2026-10-23",
+   "id": "REQ-002",
+   "notes": "Overlaps with the current insurance campaign. Resubmit after it ends.",
+   "otype": "campaign",
+   "pri": "low",
+   "reviewed": "2026-09-27",
+   "reviewer": "Yohanes Setiawan",
+   "role": "sup",
+   "seg": "SEG-003",
+   "status": "rejected",
+   "team": "TEAM-JKT-01"
+  }
+ ],
+ "RMS": [
+  "Andi Wijaya",
+  "Rizky Pratama",
+  "Maya Putri",
+  "Dewi Lestari"
+ ],
+ "RXW": {
+  "data": 10,
+  "needs": 30,
+  "outcome": 20,
+  "signal": 25,
+  "timing": 15
+ },
+ "SEGS": [
+  {
+   "created": "2026-09-21",
+   "crit": {
+    "aumMax": "",
+    "aumMin": "",
+    "eng": "",
+    "last": "",
+    "otype": "investment",
+    "product": "",
+    "seg": "Priority",
+    "signal": "",
+    "status": ""
+   },
+   "desc": "Priority customers with an open investment opportunity.",
+   "id": "SEG-001",
+   "inc": [],
+   "name": "Priority idle cash",
+   "owner": "Ratih Anggraeni",
+   "status": "active",
+   "updated": "2026-09-21"
+  },
+  {
+   "created": "2026-09-24",
+   "crit": {
+    "aumMax": "",
+    "aumMin": "",
+    "eng": "",
+    "last": "",
+    "otype": "maturity",
+    "product": "",
+    "seg": "",
+    "signal": "",
+    "status": ""
+   },
+   "desc": "Customers with a product approaching maturity.",
+   "id": "SEG-002",
+   "inc": [],
+   "name": "Upcoming maturities",
+   "owner": "Ratih Anggraeni",
+   "status": "active",
+   "updated": "2026-09-29"
+  },
+  {
+   "created": "2026-09-13",
+   "crit": {
+    "aumMax": "",
+    "aumMin": "",
+    "eng": "",
+    "last": "",
+    "otype": "campaign",
+    "product": "",
+    "seg": "",
+    "signal": "",
+    "status": ""
+   },
+   "desc": "Customers eligible for a current product campaign.",
+   "id": "SEG-003",
+   "inc": [],
+   "name": "Campaign-eligible customers",
+   "owner": "Ratih Anggraeni",
+   "status": "active",
+   "updated": "2026-09-18"
+  },
+  {
+   "created": "2026-08-24",
+   "crit": {
+    "aumMax": "",
+    "aumMin": "",
+    "eng": "",
+    "last": "",
+    "otype": "",
+    "product": "",
+    "seg": "Mass",
+    "signal": "",
+    "status": "inactive"
+   },
+   "desc": "Inactive customers in the Mass segment.",
+   "id": "SEG-004",
+   "inc": [],
+   "name": "Dormant mass customers",
+   "owner": "Ratih Anggraeni",
+   "status": "archived",
+   "updated": "2026-09-03"
+  }
+ ],
+ "SR": [
+  {
+   "conds": [
+    {
+     "f": "idle_days",
+     "op": "gt",
+     "v": "30"
+    },
+    {
+     "f": "last_cashin",
+     "op": "gte",
+     "v": "1"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-08-19",
+     "by": "Fikri Ramadhan",
+     "k": "draft",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "published",
+     "at": "2026-08-24",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "published",
+     "at": "2026-09-21",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 2
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-08-24",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "Idle cash > 30 days",
+      "obj": "Reach customers whose large cash inflow is sitting idle before they move it elsewhere.",
+      "recs": null,
+      "review": "",
+      "sev": "high",
+      "tags": [
+       "cash",
+       "investment"
+      ],
+      "to": "",
+      "tree": {
+       "id": "g64",
+       "kids": [
+        {
+         "f": "idle_days",
+         "id": "c62",
+         "op": "gt",
+         "t": "c",
+         "v": "14",
+         "v2": ""
+        },
+        {
+         "f": "last_cashin",
+         "id": "c63",
+         "op": "gte",
+         "t": "c",
+         "v": "0.5",
+         "v2": ""
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "investment",
+      "w": null,
+      "why": "Cash inflow {last_cashin}, idle for {idle_days}; risk profile {risk}."
+     },
+     "v": 1
+    },
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-09-21",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "Idle cash > 30 days",
+      "obj": "Reach customers whose large cash inflow is sitting idle before they move it elsewhere.",
+      "recs": null,
+      "review": "",
+      "sev": "high",
+      "tags": [
+       "cash",
+       "investment"
+      ],
+      "to": "",
+      "tree": {
+       "id": "g36",
+       "kids": [
+        {
+         "f": "idle_days",
+         "id": "c34",
+         "op": "gt",
+         "t": "c",
+         "v": "30",
+         "v2": ""
+        },
+        {
+         "f": "last_cashin",
+         "id": "c35",
+         "op": "gte",
+         "t": "c",
+         "v": "1",
+         "v2": ""
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "investment",
+      "w": null,
+      "why": "Cash inflow {last_cashin}, idle for {idle_days}; risk profile {risk}."
+     },
+     "v": 2
+    }
+   ],
+   "id": "SRL-001",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Idle cash > 30 days",
+   "note": "",
+   "obj": "Reach customers whose large cash inflow is sitting idle before they move it elsewhere.",
+   "owner": "Fikri Ramadhan",
+   "ownerRole": "adm",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "high",
+   "status": "active",
+   "tags": [
+    "cash",
+    "investment"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g36",
+    "kids": [
+     {
+      "f": "idle_days",
+      "id": "c34",
+      "op": "gt",
+      "t": "c",
+      "v": "30",
+      "v2": ""
+     },
+     {
+      "f": "last_cashin",
+      "id": "c35",
+      "op": "gte",
+      "t": "c",
+      "v": "1",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "investment",
+   "updated": "2026-09-26",
+   "ver": 2,
+   "w": null,
+   "why": "Cash inflow {last_cashin}, idle for {idle_days}; risk profile {risk}."
+  },
+  {
+   "conds": [
+    {
+     "f": "days_since_txn",
+     "op": "gte",
+     "v": "30"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-08-29",
+     "by": "Fikri Ramadhan",
+     "k": "draft",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "published",
+     "at": "2026-09-03",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-09-03",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "No transaction for 30 days",
+      "obj": "Spot customers who have gone quiet.",
+      "recs": null,
+      "review": "",
+      "sev": "medium",
+      "tags": [
+       "dormant"
+      ],
+      "to": "",
+      "tree": {
+       "id": "g38",
+       "kids": [
+        {
+         "f": "days_since_txn",
+         "id": "c37",
+         "op": "gte",
+         "t": "c",
+         "v": "30",
+         "v2": ""
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "inactivity",
+      "w": null,
+      "why": "No transaction for {days_since_txn}; last contact {days_since_contact} ago."
+     },
+     "v": 1
+    }
+   ],
+   "id": "SRL-002",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "No transaction for 30 days",
+   "note": "",
+   "obj": "Spot customers who have gone quiet.",
+   "owner": "Fikri Ramadhan",
+   "ownerRole": "adm",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "medium",
+   "status": "active",
+   "tags": [
+    "dormant"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g38",
+    "kids": [
+     {
+      "f": "days_since_txn",
+      "id": "c37",
+      "op": "gte",
+      "t": "c",
+      "v": "30",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "inactivity",
+   "updated": "2026-09-26",
+   "ver": 1,
+   "w": null,
+   "why": "No transaction for {days_since_txn}; last contact {days_since_contact} ago."
+  },
+  {
+   "conds": [
+    {
+     "f": "maturity_days",
+     "op": "btw",
+     "v": "1"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-08-29",
+     "by": "Fikri Ramadhan",
+     "k": "draft",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "published",
+     "at": "2026-09-03",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-09-03",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "Product maturing within 30 days",
+      "obj": "Give the RM time to discuss reinvestment before a product matures.",
+      "recs": null,
+      "review": "",
+      "sev": "high",
+      "tags": [
+       "maturity"
+      ],
+      "to": "",
+      "tree": {
+       "id": "g40",
+       "kids": [
+        {
+         "f": "maturity_days",
+         "id": "c39",
+         "op": "btw",
+         "t": "c",
+         "v": "1",
+         "v2": "30"
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "maturity",
+      "w": null,
+      "why": "A product matures in {maturity_days}."
+     },
+     "v": 1
+    }
+   ],
+   "id": "SRL-003",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Product maturing within 30 days",
+   "note": "",
+   "obj": "Give the RM time to discuss reinvestment before a product matures.",
+   "owner": "Fikri Ramadhan",
+   "ownerRole": "adm",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "high",
+   "status": "active",
+   "tags": [
+    "maturity"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g40",
+    "kids": [
+     {
+      "f": "maturity_days",
+      "id": "c39",
+      "op": "btw",
+      "t": "c",
+      "v": "1",
+      "v2": "30"
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "maturity",
+   "updated": "2026-09-26",
+   "ver": 1,
+   "w": null,
+   "why": "A product matures in {maturity_days}."
+  },
+  {
+   "conds": [
+    {
+     "f": "aum_drop_pct",
+     "op": "gte",
+     "v": "7"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-08-29",
+     "by": "Fikri Ramadhan",
+     "k": "draft",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "published",
+     "at": "2026-09-03",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "rev_started",
+     "at": "2026-09-29",
+     "by": "Maya Putri",
+     "k": "draft",
+     "note": "",
+     "role": "rm",
+     "v": 2
+    },
+    {
+     "act": "submitted",
+     "at": "2026-10-01",
+     "by": "Maya Putri",
+     "k": "audit",
+     "note": "",
+     "role": "rm",
+     "v": 2
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-09-03",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "AUM drop of 7% or more",
+      "obj": "Catch customers who are moving money out.",
+      "recs": null,
+      "review": "",
+      "sev": "high",
+      "tags": [
+       "retention"
+      ],
+      "to": "",
+      "tree": {
+       "id": "g42",
+       "kids": [
+        {
+         "f": "aum_drop_pct",
+         "id": "c41",
+         "op": "gte",
+         "t": "c",
+         "v": "7",
+         "v2": ""
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "retention",
+      "w": null,
+      "why": "AUM fell {aum_drop_pct}; current AUM {aum}."
+     },
+     "v": 1
+    }
+   ],
+   "id": "SRL-004",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "AUM drop of 7% or more",
+   "note": "",
+   "obj": "Catch customers who are moving money out.",
+   "owner": "Fikri Ramadhan",
+   "ownerRole": "adm",
+   "recs": null,
+   "rej": "",
+   "rev": {
+    "created": "2026-09-29",
+    "ev": [],
+    "from": "",
+    "g": {
+     "cap": 10,
+     "cool": 30,
+     "stale": 2
+    },
+    "miss": "ne",
+    "n": 2,
+    "name": "AUM drop of 7% or more",
+    "note": "A 5% drop already signals a risk for my customers. Please test a lower threshold.",
+    "obj": "Catch customers who are moving money out.",
+    "owner": "Maya Putri",
+    "ownerRole": "rm",
+    "recs": null,
+    "rej": "",
+    "review": "",
+    "sev": "high",
+    "status": "proposed",
+    "submitted": {
+     "at": "2026-10-01",
+     "by": "Maya Putri"
+    },
+    "tags": [
+     "retention"
+    ],
+    "to": "",
+    "tree": {
+     "id": "g66",
+     "kids": [
+      {
+       "f": "aum_drop_pct",
+       "id": "c65",
+       "op": "gte",
+       "t": "c",
+       "v": "5",
+       "v2": ""
+      }
+     ],
+     "op": "and",
+     "t": "g"
+    },
+    "type": "retention",
+    "updated": "2026-10-01",
+    "w": null,
+    "why": "AUM fell {aum_drop_pct}; current AUM {aum}."
+   },
+   "review": "",
+   "sev": "high",
+   "status": "active",
+   "tags": [
+    "retention"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g42",
+    "kids": [
+     {
+      "f": "aum_drop_pct",
+      "id": "c41",
+      "op": "gte",
+      "t": "c",
+      "v": "7",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "retention",
+   "updated": "2026-09-26",
+   "ver": 1,
+   "w": null,
+   "why": "AUM fell {aum_drop_pct}; current AUM {aum}."
+  },
+  {
+   "conds": [
+    {
+     "f": "segment",
+     "op": "is",
+     "v": "Priority"
+    },
+    {
+     "f": "aum",
+     "op": "gte",
+     "v": "5"
+    },
+    {
+     "f": "days_since_contact",
+     "op": "gte",
+     "v": "7"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-08-29",
+     "by": "Fikri Ramadhan",
+     "k": "draft",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "published",
+     "at": "2026-09-03",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "paused",
+     "at": "2026-09-24",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-09-03",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "Priority customers, Q4 campaign",
+      "obj": "Q4 campaign reach for Priority customers.",
+      "recs": null,
+      "review": "",
+      "sev": "medium",
+      "tags": [
+       "campaign",
+       "q4"
+      ],
+      "to": "2026-12-02",
+      "tree": {
+       "id": "g46",
+       "kids": [
+        {
+         "f": "segment",
+         "id": "c43",
+         "op": "is",
+         "t": "c",
+         "v": "Priority",
+         "v2": ""
+        },
+        {
+         "f": "aum",
+         "id": "c44",
+         "op": "gte",
+         "t": "c",
+         "v": "5",
+         "v2": ""
+        },
+        {
+         "f": "days_since_contact",
+         "id": "c45",
+         "op": "gte",
+         "t": "c",
+         "v": "7",
+         "v2": ""
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "campaign",
+      "w": {
+       "data": 10,
+       "needs": 35,
+       "outcome": 25,
+       "signal": 20,
+       "timing": 10
+      },
+      "why": "Priority customer, AUM {aum}, not contacted for {days_since_contact}."
+     },
+     "v": 1
+    }
+   ],
+   "id": "SRL-005",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Priority customers, Q4 campaign",
+   "note": "",
+   "obj": "Q4 campaign reach for Priority customers.",
+   "owner": "Fikri Ramadhan",
+   "ownerRole": "adm",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "medium",
+   "status": "paused",
+   "tags": [
+    "campaign",
+    "q4"
+   ],
+   "to": "2026-12-02",
+   "tree": {
+    "id": "g46",
+    "kids": [
+     {
+      "f": "segment",
+      "id": "c43",
+      "op": "is",
+      "t": "c",
+      "v": "Priority",
+      "v2": ""
+     },
+     {
+      "f": "aum",
+      "id": "c44",
+      "op": "gte",
+      "t": "c",
+      "v": "5",
+      "v2": ""
+     },
+     {
+      "f": "days_since_contact",
+      "id": "c45",
+      "op": "gte",
+      "t": "c",
+      "v": "7",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "campaign",
+   "updated": "2026-09-26",
+   "ver": 1,
+   "w": {
+    "data": 10,
+    "needs": 35,
+    "outcome": 25,
+    "signal": 20,
+    "timing": 10
+   },
+   "why": "Priority customer, AUM {aum}, not contacted for {days_since_contact}."
+  },
+  {
+   "conds": [
+    {
+     "f": "last_cashin",
+     "op": "gte",
+     "v": "1.5"
+    },
+    {
+     "f": "risk",
+     "op": "isnot",
+     "v": "Conservative"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-09-28",
+     "by": "Yohanes Setiawan",
+     "k": "draft",
+     "note": "",
+     "role": "sup",
+     "v": 0
+    },
+    {
+     "act": "submitted",
+     "at": "2026-09-30",
+     "by": "Yohanes Setiawan",
+     "k": "audit",
+     "note": "",
+     "role": "sup",
+     "v": 0
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [],
+   "id": "SRL-006",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Large cash inflow, not conservative",
+   "note": "Our RMs often learn about large inflows too late. This rule would flag them the day they arrive.",
+   "obj": "Flag large inflows the day they arrive.",
+   "owner": "Yohanes Setiawan",
+   "ownerRole": "sup",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "high",
+   "status": "proposed",
+   "submitted": {
+    "at": "2026-09-30",
+    "by": "Yohanes Setiawan"
+   },
+   "tags": [
+    "cash"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g49",
+    "kids": [
+     {
+      "f": "last_cashin",
+      "id": "c47",
+      "op": "gte",
+      "t": "c",
+      "v": "1.5",
+      "v2": ""
+     },
+     {
+      "f": "risk",
+      "id": "c48",
+      "op": "isnot",
+      "t": "c",
+      "v": "Conservative",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "investment",
+   "updated": "2026-09-26",
+   "ver": 0,
+   "w": null,
+   "why": "Large cash inflow {last_cashin}; risk profile {risk}."
+  },
+  {
+   "conds": [
+    {
+     "f": "days_since_contact",
+     "op": "gte",
+     "v": "14"
+    },
+    {
+     "f": "tenure_years",
+     "op": "lte",
+     "v": "3"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-09-26",
+     "by": "Andi Wijaya",
+     "k": "draft",
+     "note": "",
+     "role": "rm",
+     "v": 0
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [],
+   "id": "SRL-007",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Newer customers, no contact for 14 days",
+   "note": "",
+   "obj": "",
+   "owner": "Andi Wijaya",
+   "ownerRole": "rm",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "low",
+   "status": "draft",
+   "tags": [],
+   "to": "",
+   "tree": {
+    "id": "g52",
+    "kids": [
+     {
+      "f": "days_since_contact",
+      "id": "c50",
+      "op": "gte",
+      "t": "c",
+      "v": "14",
+      "v2": ""
+     },
+     {
+      "f": "tenure_years",
+      "id": "c51",
+      "op": "lte",
+      "t": "c",
+      "v": "3",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "inactivity",
+   "updated": "2026-09-26",
+   "ver": 0,
+   "w": null,
+   "why": "No contact for {days_since_contact}; customer for {tenure_years}."
+  },
+  {
+   "conds": [
+    {
+     "f": "days_since_txn",
+     "op": "gte",
+     "v": "45"
+    },
+    {
+     "f": "segment",
+     "op": "is",
+     "v": "Priority"
+    },
+    {
+     "f": "aum",
+     "op": "gte",
+     "v": "5"
+    }
+   ],
+   "created": "2026-08-24",
+   "dec": {
+    "at": "2026-09-29",
+    "by": "Siti Nurhaliza",
+    "kind": "changes",
+    "reason": "The AUM threshold is too low. Please raise it or add a segment condition, then resubmit.",
+    "sig": "and(c:days_since_txn|gte|45|,or(c:aum|gte|5|,c:segment|is|Priority|))"
+   },
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-09-25",
+     "by": "Ratih Anggraeni",
+     "k": "draft",
+     "note": "",
+     "role": "mkt",
+     "v": 0
+    },
+    {
+     "act": "submitted",
+     "at": "2026-09-27",
+     "by": "Ratih Anggraeni",
+     "k": "audit",
+     "note": "",
+     "role": "mkt",
+     "v": 0
+    },
+    {
+     "act": "changes",
+     "at": "2026-09-29",
+     "by": "Siti Nurhaliza",
+     "k": "audit",
+     "note": "The AUM threshold is too low. Please raise it or add a segment condition, then resubmit.",
+     "role": "apr",
+     "v": 0
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [],
+   "id": "SRL-008",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Dormant high-value customers",
+   "note": "Marketing wants a re-engagement list for dormant, high-value customers.",
+   "obj": "Re-engage dormant customers who matter most.",
+   "owner": "Ratih Anggraeni",
+   "ownerRole": "mkt",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "medium",
+   "status": "changes",
+   "submitted": {
+    "at": "2026-09-27",
+    "by": "Ratih Anggraeni"
+   },
+   "tags": [
+    "dormant",
+    "marketing"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g57",
+    "kids": [
+     {
+      "f": "days_since_txn",
+      "id": "c53",
+      "op": "gte",
+      "t": "c",
+      "v": "45",
+      "v2": ""
+     },
+     {
+      "id": "g56",
+      "kids": [
+       {
+        "f": "segment",
+        "id": "c54",
+        "op": "is",
+        "t": "c",
+        "v": "Priority",
+        "v2": ""
+       },
+       {
+        "f": "aum",
+        "id": "c55",
+        "op": "gte",
+        "t": "c",
+        "v": "5",
+        "v2": ""
+       }
+      ],
+      "op": "or",
+      "t": "g"
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "inactivity",
+   "updated": "2026-09-26",
+   "ver": 0,
+   "w": null,
+   "why": "No transaction for {days_since_txn}; AUM {aum}."
+  },
+  {
+   "appr": {
+    "at": "2026-10-01",
+    "by": "Siti Nurhaliza",
+    "note": "Clear and low risk."
+   },
+   "conds": [
+    {
+     "f": "maturity_days",
+     "op": "btw",
+     "v": "1"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "created",
+     "at": "2026-09-26",
+     "by": "Yohanes Setiawan",
+     "k": "draft",
+     "note": "",
+     "role": "sup",
+     "v": 0
+    },
+    {
+     "act": "submitted",
+     "at": "2026-09-28",
+     "by": "Yohanes Setiawan",
+     "k": "audit",
+     "note": "",
+     "role": "sup",
+     "v": 0
+    },
+    {
+     "act": "approved",
+     "at": "2026-10-01",
+     "by": "Siti Nurhaliza",
+     "k": "audit",
+     "note": "Clear and low risk.",
+     "role": "apr",
+     "v": 0
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [],
+   "id": "SRL-009",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Maturity reminder, 14 days",
+   "note": "A shorter, more urgent reminder for RMs.",
+   "obj": "Last reminder two weeks before maturity.",
+   "owner": "Yohanes Setiawan",
+   "ownerRole": "sup",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "high",
+   "status": "approved",
+   "submitted": {
+    "at": "2026-09-28",
+    "by": "Yohanes Setiawan"
+   },
+   "tags": [
+    "maturity"
+   ],
+   "to": "",
+   "tree": {
+    "id": "g59",
+    "kids": [
+     {
+      "f": "maturity_days",
+      "id": "c58",
+      "op": "btw",
+      "t": "c",
+      "v": "1",
+      "v2": "14"
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "maturity",
+   "updated": "2026-09-26",
+   "ver": 0,
+   "w": null,
+   "why": "A product matures in {maturity_days}."
+  },
+  {
+   "conds": [
+    {
+     "f": "idle_days",
+     "op": "gt",
+     "v": "90"
+    }
+   ],
+   "created": "2026-08-24",
+   "ev": [
+    {
+     "act": "published",
+     "at": "2026-09-03",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    },
+    {
+     "act": "archived",
+     "at": "2026-09-13",
+     "by": "Fikri Ramadhan",
+     "k": "audit",
+     "note": "",
+     "role": "adm",
+     "v": 1
+    }
+   ],
+   "from": "",
+   "g": {
+    "cap": 10,
+    "cool": 30,
+    "stale": 2
+   },
+   "hist": [
+    {
+     "act": "publish",
+     "ap": null,
+     "au": "Fikri Ramadhan",
+     "by": "Fikri Ramadhan",
+     "date": "2026-09-03",
+     "snap": {
+      "from": "",
+      "g": {
+       "cap": 10,
+       "cool": 30,
+       "stale": 2
+      },
+      "miss": "ne",
+      "name": "Idle cash > 90 days (retired)",
+      "obj": "Replaced by SRL-001.",
+      "recs": null,
+      "review": "",
+      "sev": "low",
+      "tags": [],
+      "to": "",
+      "tree": {
+       "id": "g61",
+       "kids": [
+        {
+         "f": "idle_days",
+         "id": "c60",
+         "op": "gt",
+         "t": "c",
+         "v": "90",
+         "v2": ""
+        }
+       ],
+       "op": "and",
+       "t": "g"
+      },
+      "type": "investment",
+      "w": null,
+      "why": "Idle for {idle_days}."
+     },
+     "v": 1
+    }
+   ],
+   "id": "SRL-010",
+   "kind": "signal",
+   "miss": "ne",
+   "mode": "all",
+   "name": "Idle cash > 90 days (retired)",
+   "note": "",
+   "obj": "Replaced by SRL-001.",
+   "owner": "Fikri Ramadhan",
+   "ownerRole": "adm",
+   "recs": null,
+   "rej": "",
+   "rev": null,
+   "review": "",
+   "sev": "low",
+   "status": "archived",
+   "tags": [],
+   "to": "",
+   "tree": {
+    "id": "g61",
+    "kids": [
+     {
+      "f": "idle_days",
+      "id": "c60",
+      "op": "gt",
+      "t": "c",
+      "v": "90",
+      "v2": ""
+     }
+    ],
+    "op": "and",
+    "t": "g"
+   },
+   "type": "investment",
+   "updated": "2026-09-13",
+   "ver": 1,
+   "w": null,
+   "why": "Idle for {idle_days}."
+  }
+ ],
+ "SRCFG": {
+  "appr": true,
+  "mc": true
+ },
+ "TEAM": {
+  "id": "TEAM-JKT-01",
+  "lead": "Yohanes Setiawan",
+  "members": [
+   "Andi Wijaya",
+   "Rizky Pratama",
+   "Maya Putri",
+   "Dewi Lestari"
+  ]
+ },
+ "TODAY": "2026-10-03",
+ "TXN": [
+  {
+   "amt": 0.8,
+   "cat": "cat.fi",
+   "cid": "CUS-0001",
+   "cur": "IDR",
+   "date": "2026-06-05",
+   "id": "TRX-0001",
+   "product": "Fixed Income",
+   "st": "failed",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.6,
+   "cat": "cat.fund",
+   "cid": "CUS-0001",
+   "cur": "IDR",
+   "date": "2026-03-17",
+   "id": "TRX-0002",
+   "product": "Mutual Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.fund",
+   "cid": "CUS-0001",
+   "cur": "IDR",
+   "date": "2026-07-20",
+   "id": "TRX-0003",
+   "product": "Mutual Fund",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.eq",
+   "cid": "CUS-0002",
+   "cur": "IDR",
+   "date": "2026-09-21",
+   "id": "TRX-0004",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fund",
+   "cid": "CUS-0002",
+   "cur": "IDR",
+   "date": "2026-08-04",
+   "id": "TRX-0005",
+   "product": "Mutual Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.cash",
+   "cid": "CUS-0002",
+   "cur": "IDR",
+   "date": "2026-07-02",
+   "id": "TRX-0006",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0002",
+   "cur": "IDR",
+   "date": "2026-05-15",
+   "id": "TRX-0007",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.eq",
+   "cid": "CUS-0003",
+   "cur": "IDR",
+   "date": "2026-06-11",
+   "id": "TRX-0008",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fi",
+   "cid": "CUS-0003",
+   "cur": "IDR",
+   "date": "2026-08-10",
+   "id": "TRX-0009",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.dep",
+   "cid": "CUS-0003",
+   "cur": "IDR",
+   "date": "2026-06-03",
+   "id": "TRX-0010",
+   "product": "Time Deposit",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fi",
+   "cid": "CUS-0003",
+   "cur": "IDR",
+   "date": "2026-08-21",
+   "id": "TRX-0011",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.6,
+   "cat": "cat.cash",
+   "cid": "CUS-0004",
+   "cur": "IDR",
+   "date": "2026-07-25",
+   "id": "TRX-0012",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.9,
+   "cat": "cat.cash",
+   "cid": "CUS-0004",
+   "cur": "IDR",
+   "date": "2026-04-29",
+   "id": "TRX-0013",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 1.1,
+   "cat": "cat.eq",
+   "cid": "CUS-0004",
+   "cur": "IDR",
+   "date": "2026-09-05",
+   "id": "TRX-0014",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.7,
+   "cat": "cat.cash",
+   "cid": "CUS-0004",
+   "cur": "IDR",
+   "date": "2026-06-19",
+   "id": "TRX-0015",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.5,
+   "cat": "cat.cash",
+   "cid": "CUS-0005",
+   "cur": "IDR",
+   "date": "2026-05-27",
+   "id": "TRX-0016",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.cash",
+   "cid": "CUS-0005",
+   "cur": "IDR",
+   "date": "2026-06-14",
+   "id": "TRX-0017",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.3,
+   "cat": "cat.cash",
+   "cid": "CUS-0005",
+   "cur": "IDR",
+   "date": "2026-08-01",
+   "id": "TRX-0018",
+   "product": "Cash",
+   "st": "failed",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.5,
+   "cat": "cat.cash",
+   "cid": "CUS-0005",
+   "cur": "IDR",
+   "date": "2026-04-25",
+   "id": "TRX-0019",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 1.1,
+   "cat": "cat.fund",
+   "cid": "CUS-0006",
+   "cur": "IDR",
+   "date": "2026-09-24",
+   "id": "TRX-0020",
+   "product": "Mutual Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.7,
+   "cat": "cat.cash",
+   "cid": "CUS-0006",
+   "cur": "IDR",
+   "date": "2026-08-18",
+   "id": "TRX-0021",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.cash",
+   "cid": "CUS-0006",
+   "cur": "IDR",
+   "date": "2026-09-27",
+   "id": "TRX-0022",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.8,
+   "cat": "cat.fi",
+   "cid": "CUS-0006",
+   "cur": "IDR",
+   "date": "2026-06-14",
+   "id": "TRX-0023",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0007",
+   "cur": "IDR",
+   "date": "2026-08-22",
+   "id": "TRX-0024",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fi",
+   "cid": "CUS-0007",
+   "cur": "IDR",
+   "date": "2026-06-28",
+   "id": "TRX-0025",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0007",
+   "cur": "IDR",
+   "date": "2026-07-19",
+   "id": "TRX-0026",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fi",
+   "cid": "CUS-0007",
+   "cur": "IDR",
+   "date": "2026-04-23",
+   "id": "TRX-0027",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0008",
+   "cur": "IDR",
+   "date": "2026-06-11",
+   "id": "TRX-0028",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0008",
+   "cur": "IDR",
+   "date": "2026-07-01",
+   "id": "TRX-0029",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.fi",
+   "cid": "CUS-0008",
+   "cur": "IDR",
+   "date": "2026-05-23",
+   "id": "TRX-0030",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.3,
+   "cat": "cat.fi",
+   "cid": "CUS-0008",
+   "cur": "IDR",
+   "date": "2026-08-27",
+   "id": "TRX-0031",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.5,
+   "cat": "cat.fi",
+   "cid": "CUS-0009",
+   "cur": "IDR",
+   "date": "2026-07-01",
+   "id": "TRX-0032",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.7,
+   "cat": "cat.eq",
+   "cid": "CUS-0009",
+   "cur": "IDR",
+   "date": "2026-08-19",
+   "id": "TRX-0033",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.5,
+   "cat": "cat.cash",
+   "cid": "CUS-0009",
+   "cur": "IDR",
+   "date": "2026-05-15",
+   "id": "TRX-0034",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.8,
+   "cat": "cat.cash",
+   "cid": "CUS-0009",
+   "cur": "IDR",
+   "date": "2026-05-05",
+   "id": "TRX-0035",
+   "product": "Cash",
+   "st": "failed",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fi",
+   "cid": "CUS-0010",
+   "cur": "IDR",
+   "date": "2026-07-01",
+   "id": "TRX-0036",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.dep",
+   "cid": "CUS-0010",
+   "cur": "IDR",
+   "date": "2026-06-06",
+   "id": "TRX-0037",
+   "product": "Time Deposit",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0010",
+   "cur": "IDR",
+   "date": "2026-09-12",
+   "id": "TRX-0038",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fund",
+   "cid": "CUS-0010",
+   "cur": "IDR",
+   "date": "2026-08-13",
+   "id": "TRX-0039",
+   "product": "Mutual Fund",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0011",
+   "cur": "IDR",
+   "date": "2026-06-22",
+   "id": "TRX-0040",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.dep",
+   "cid": "CUS-0011",
+   "cur": "IDR",
+   "date": "2026-07-11",
+   "id": "TRX-0041",
+   "product": "Time Deposit",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.eq",
+   "cid": "CUS-0011",
+   "cur": "IDR",
+   "date": "2026-07-19",
+   "id": "TRX-0042",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.3,
+   "cat": "cat.cash",
+   "cid": "CUS-0011",
+   "cur": "IDR",
+   "date": "2026-08-30",
+   "id": "TRX-0043",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.9,
+   "cat": "cat.eq",
+   "cid": "CUS-0012",
+   "cur": "IDR",
+   "date": "2026-05-22",
+   "id": "TRX-0044",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 1.2,
+   "cat": "cat.eq",
+   "cid": "CUS-0012",
+   "cur": "IDR",
+   "date": "2026-07-19",
+   "id": "TRX-0045",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.8,
+   "cat": "cat.cash",
+   "cid": "CUS-0012",
+   "cur": "IDR",
+   "date": "2026-09-25",
+   "id": "TRX-0046",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 1.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0012",
+   "cur": "IDR",
+   "date": "2026-08-20",
+   "id": "TRX-0047",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.cash",
+   "cid": "CUS-0013",
+   "cur": "IDR",
+   "date": "2026-08-26",
+   "id": "TRX-0048",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.3,
+   "cat": "cat.cash",
+   "cid": "CUS-0013",
+   "cur": "IDR",
+   "date": "2026-04-22",
+   "id": "TRX-0049",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.fi",
+   "cid": "CUS-0013",
+   "cur": "IDR",
+   "date": "2026-06-17",
+   "id": "TRX-0050",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0013",
+   "cur": "IDR",
+   "date": "2026-07-07",
+   "id": "TRX-0051",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fi",
+   "cid": "CUS-0014",
+   "cur": "IDR",
+   "date": "2026-08-20",
+   "id": "TRX-0052",
+   "product": "Fixed Income",
+   "st": "failed",
+   "type": "redemption"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.dep",
+   "cid": "CUS-0014",
+   "cur": "IDR",
+   "date": "2026-08-20",
+   "id": "TRX-0053",
+   "product": "Time Deposit",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.fund",
+   "cid": "CUS-0014",
+   "cur": "IDR",
+   "date": "2026-08-20",
+   "id": "TRX-0054",
+   "product": "Mutual Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.dep",
+   "cid": "CUS-0014",
+   "cur": "IDR",
+   "date": "2026-08-20",
+   "id": "TRX-0055",
+   "product": "Time Deposit",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.9,
+   "cat": "cat.cash",
+   "cid": "CUS-0015",
+   "cur": "IDR",
+   "date": "2026-05-13",
+   "id": "TRX-0056",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.6,
+   "cat": "cat.cash",
+   "cid": "CUS-0015",
+   "cur": "IDR",
+   "date": "2026-09-04",
+   "id": "TRX-0057",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.fi",
+   "cid": "CUS-0015",
+   "cur": "IDR",
+   "date": "2026-06-04",
+   "id": "TRX-0058",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "redemption"
+  },
+  {
+   "amt": 1,
+   "cat": "cat.cash",
+   "cid": "CUS-0015",
+   "cur": "IDR",
+   "date": "2026-05-11",
+   "id": "TRX-0059",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.cash",
+   "cid": "CUS-0016",
+   "cur": "IDR",
+   "date": "2026-05-03",
+   "id": "TRX-0060",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.5,
+   "cat": "cat.fi",
+   "cid": "CUS-0016",
+   "cur": "IDR",
+   "date": "2026-06-10",
+   "id": "TRX-0061",
+   "product": "Fixed Income",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0016",
+   "cur": "IDR",
+   "date": "2026-06-09",
+   "id": "TRX-0062",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.3,
+   "cat": "cat.cash",
+   "cid": "CUS-0016",
+   "cur": "IDR",
+   "date": "2026-08-24",
+   "id": "TRX-0063",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0017",
+   "cur": "IDR",
+   "date": "2026-08-04",
+   "id": "TRX-0064",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.dep",
+   "cid": "CUS-0017",
+   "cur": "IDR",
+   "date": "2026-06-07",
+   "id": "TRX-0065",
+   "product": "Time Deposit",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0017",
+   "cur": "IDR",
+   "date": "2026-05-15",
+   "id": "TRX-0066",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0017",
+   "cur": "IDR",
+   "date": "2026-07-04",
+   "id": "TRX-0067",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.3,
+   "cat": "cat.cash",
+   "cid": "CUS-0018",
+   "cur": "IDR",
+   "date": "2026-05-15",
+   "id": "TRX-0068",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.cash",
+   "cid": "CUS-0018",
+   "cur": "IDR",
+   "date": "2026-05-11",
+   "id": "TRX-0069",
+   "product": "Cash",
+   "st": "failed",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0018",
+   "cur": "IDR",
+   "date": "2026-06-09",
+   "id": "TRX-0070",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.eq",
+   "cid": "CUS-0018",
+   "cur": "IDR",
+   "date": "2026-07-10",
+   "id": "TRX-0071",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0019",
+   "cur": "IDR",
+   "date": "2026-05-07",
+   "id": "TRX-0072",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_out"
+  },
+  {
+   "amt": 0.4,
+   "cat": "cat.eq",
+   "cid": "CUS-0019",
+   "cur": "IDR",
+   "date": "2026-05-09",
+   "id": "TRX-0073",
+   "product": "Equity Fund",
+   "st": "settled",
+   "type": "subscription"
+  },
+  {
+   "amt": 0.2,
+   "cat": "cat.cash",
+   "cid": "CUS-0019",
+   "cur": "IDR",
+   "date": "2026-09-11",
+   "id": "TRX-0074",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.7,
+   "cat": "cat.cash",
+   "cid": "CUS-0019",
+   "cur": "IDR",
+   "date": "2026-05-03",
+   "id": "TRX-0075",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 1.5,
+   "cat": "cat.cash",
+   "cid": "CUS-0001",
+   "cur": "IDR",
+   "date": "2026-08-26",
+   "id": "TRX-0076",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.9,
+   "cat": "cat.cash",
+   "cid": "CUS-0002",
+   "cur": "IDR",
+   "date": "2026-08-30",
+   "id": "TRX-0077",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 2,
+   "cat": "cat.cash",
+   "cid": "CUS-0004",
+   "cur": "IDR",
+   "date": "2026-08-23",
+   "id": "TRX-0078",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 0.7,
+   "cat": "cat.cash",
+   "cid": "CUS-0013",
+   "cur": "IDR",
+   "date": "2026-08-31",
+   "id": "TRX-0079",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  },
+  {
+   "amt": 1.1,
+   "cat": "cat.cash",
+   "cid": "CUS-0019",
+   "cur": "IDR",
+   "date": "2026-08-28",
+   "id": "TRX-0080",
+   "product": "Cash",
+   "st": "settled",
+   "type": "cash_in"
+  }
+ ]
+}

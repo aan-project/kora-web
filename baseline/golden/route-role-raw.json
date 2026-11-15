@@ -1,0 +1,1054 @@
+{
+ "rm": {
+  "home": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 3189,
+   "txt": "Good afternoon, Andi Wijaya Know who to engage, why, when and what to do next. You have ",
+   "pageAllowed": true,
+   "route": "home"
+  },
+  "opportunities": {
+   "hash": "#/opportunities",
+   "restricted": false,
+   "h": "Opportunities",
+   "len": 2934,
+   "txt": "Home chevron_right Opportunities Opportunities Opportunities assigned to you, ranked by p",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-0001": {
+   "hash": "#/opportunities/OPP-0001",
+   "restricted": false,
+   "h": "Opportunity detail",
+   "len": 2509,
+   "txt": "Home chevron_right Opportunities chevron_right OPP-0001 arrow_back Opportunity detail Sig",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-9999": {
+   "hash": "#/opportunities/OPP-9999",
+   "restricted": false,
+   "h": "Opportunity detail",
+   "len": 228,
+   "txt": "Home chevron_right Opportunities chevron_right OPP-9999 arrow_back Opportunity detail Sig",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "customers": {
+   "hash": "#/customers",
+   "restricted": false,
+   "h": "Customers",
+   "len": 1194,
+   "txt": "Home chevron_right Customers Customers Customers you manage and their current relationshi",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "customers/CUS-0001": {
+   "hash": "#/customers/CUS-0001",
+   "restricted": false,
+   "h": "Customer 360",
+   "len": 1238,
+   "txt": "Home chevron_right Customers chevron_right CUS-0001 arrow_back Customer 360 Profile, port",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "customers/CUS-9999": {
+   "hash": "#/customers/CUS-9999",
+   "restricted": false,
+   "h": "CUS-9999",
+   "len": 271,
+   "txt": "Home chevron_right Customers chevron_right CUS-9999 arrow_back CUS-9999 Profile, portfoli",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "activities": {
+   "hash": "#/activities",
+   "restricted": false,
+   "h": "Activities",
+   "len": 997,
+   "txt": "Home chevron_right Activities Activities Your execution workspace for scheduled actions. ",
+   "pageAllowed": true,
+   "route": "activities"
+  },
+  "analytics": {
+   "hash": "#/analytics",
+   "restricted": false,
+   "h": "Analytics",
+   "len": 9080,
+   "txt": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res",
+   "pageAllowed": true,
+   "route": "analytics"
+  },
+  "users": {
+   "hash": "#/users",
+   "restricted": false,
+   "h": "Users & Roles",
+   "len": 258,
+   "txt": "Home chevron_right Users & Roles Users & Roles This page is not available for the current",
+   "pageAllowed": false,
+   "route": "users"
+  },
+  "branding": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 280,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization This page is not ava",
+   "pageAllowed": false,
+   "route": "branding"
+  },
+  "administration": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 280,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization This page is not ava",
+   "pageAllowed": false,
+   "route": "branding"
+  },
+  "integration": {
+   "hash": "#/integration",
+   "restricted": false,
+   "h": "Data & Integration",
+   "len": 268,
+   "txt": "Home chevron_right Data & Integration Data & Integration This page is not available for t",
+   "pageAllowed": false,
+   "route": "integration"
+  },
+  "rules": {
+   "hash": "#/rules",
+   "restricted": false,
+   "h": "Signal rules",
+   "len": 1672,
+   "txt": "Home chevron_right Signal rules Signal rules Create a rule when you see a pattern in the ",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/new": {
+   "hash": "#/rules/new",
+   "restricted": false,
+   "h": "New signal rule",
+   "len": 1784,
+   "txt": "Home chevron_right Signal rules chevron_right New signal rule arrow_back New signal rule ",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001": {
+   "hash": "#/rules/SRL-001",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 922,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-001 arrow_back Signal rule detail SRL-0",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001/edit": {
+   "hash": "#/rules/SRL-001/edit",
+   "restricted": false,
+   "h": "Signal rule SRL-001",
+   "len": 1154,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-001 chevron_right Edit arrow_back Signal",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-999": {
+   "hash": "#/rules/SRL-999",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 208,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-999 arrow_back Signal rule detail SRL-9",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "marketing": {
+   "hash": "#/marketing",
+   "restricted": false,
+   "h": "Marketing Workspace",
+   "len": 270,
+   "txt": "Home chevron_right Marketing Workspace Marketing Workspace This page is not available for",
+   "pageAllowed": false,
+   "route": "marketing"
+  },
+  "reports": {
+   "hash": "#/reports",
+   "restricted": false,
+   "h": "Reports",
+   "len": 769,
+   "txt": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep",
+   "pageAllowed": true,
+   "route": "reports"
+  },
+  "design": {
+   "hash": "#/design",
+   "restricted": false,
+   "h": "Design System",
+   "len": 258,
+   "txt": "Home chevron_right Design System Design System This page is not available for the current",
+   "pageAllowed": false,
+   "route": "design"
+  },
+  "audit": {
+   "hash": "#/audit",
+   "restricted": false,
+   "h": "Audit log",
+   "len": 250,
+   "txt": "Home chevron_right Audit log Audit log This page is not available for the current role. ",
+   "pageAllowed": false,
+   "route": "audit"
+  },
+  "mylog": {
+   "hash": "#/mylog",
+   "restricted": false,
+   "h": "Activity history",
+   "len": 1353,
+   "txt": "Home chevron_right Activity history Activity history What you did in Kora, newest first. ",
+   "pageAllowed": true,
+   "route": "mylog"
+  },
+  "scoring": {
+   "hash": "#/scoring",
+   "restricted": false,
+   "h": "Recommendation scoring",
+   "len": 276,
+   "txt": "Home chevron_right Recommendation scoring Recommendation scoring This page is not availab",
+   "pageAllowed": false,
+   "route": "scoring"
+  },
+  "catalog": {
+   "hash": "#/catalog",
+   "restricted": false,
+   "h": "Products & rates",
+   "len": 264,
+   "txt": "Home chevron_right Products & rates Products & rates This page is not available for the c",
+   "pageAllowed": false,
+   "route": "catalog"
+  },
+  "detection": {
+   "hash": "#/detection",
+   "restricted": false,
+   "h": "Opportunity detection",
+   "len": 274,
+   "txt": "Home chevron_right Opportunity detection Opportunity detection This page is not available",
+   "pageAllowed": false,
+   "route": "detection"
+  },
+  "logpolicy": {
+   "hash": "#/logpolicy",
+   "restricted": false,
+   "h": "Activity log policy",
+   "len": 270,
+   "txt": "Home chevron_right Activity log policy Activity log policy This page is not available for",
+   "pageAllowed": false,
+   "route": "logpolicy"
+  },
+  "login": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 3189,
+   "txt": "Good afternoon, Andi Wijaya Know who to engage, why, when and what to do next. You have ",
+   "pageAllowed": null,
+   "route": "home"
+  },
+  "no-such-route": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 3189,
+   "txt": "Good afternoon, Andi Wijaya Know who to engage, why, when and what to do next. You have ",
+   "pageAllowed": true,
+   "route": "home"
+  }
+ },
+ "sup": {
+  "home": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 5287,
+   "txt": "Good afternoon, Andi Wijaya Team TEAM-JKT-01 · 4 RMs · Lead: Yohanes Setiawan Your team ",
+   "pageAllowed": true,
+   "route": "home"
+  },
+  "opportunities": {
+   "hash": "#/opportunities",
+   "restricted": false,
+   "h": "Opportunities",
+   "len": 3866,
+   "txt": "Home chevron_right Opportunities Opportunities Your team’s opportunities and who they are",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-0001": {
+   "hash": "#/opportunities/OPP-0001",
+   "restricted": false,
+   "h": "Opportunity detail",
+   "len": 2419,
+   "txt": "Home chevron_right Opportunities chevron_right OPP-0001 arrow_back Opportunity detail Sig",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-9999": {
+   "hash": "#/opportunities/OPP-9999",
+   "restricted": false,
+   "h": "Opportunity detail",
+   "len": 228,
+   "txt": "Home chevron_right Opportunities chevron_right OPP-9999 arrow_back Opportunity detail Sig",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "customers": {
+   "hash": "#/customers",
+   "restricted": false,
+   "h": "Customers",
+   "len": 1490,
+   "txt": "Home chevron_right Customers Customers Customers managed by your team. 100% Total 19 79%",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "customers/CUS-0001": {
+   "hash": "#/customers/CUS-0001",
+   "restricted": false,
+   "h": "Customer 360",
+   "len": 1238,
+   "txt": "Home chevron_right Customers chevron_right CUS-0001 arrow_back Customer 360 Profile, port",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "customers/CUS-9999": {
+   "hash": "#/customers/CUS-9999",
+   "restricted": false,
+   "h": "CUS-9999",
+   "len": 271,
+   "txt": "Home chevron_right Customers chevron_right CUS-9999 arrow_back CUS-9999 Profile, portfoli",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "activities": {
+   "hash": "#/activities",
+   "restricted": false,
+   "h": "Activities",
+   "len": 1172,
+   "txt": "Home chevron_right Activities Activities Team activities, assignees and overdue work. 10",
+   "pageAllowed": true,
+   "route": "activities"
+  },
+  "analytics": {
+   "hash": "#/analytics",
+   "restricted": false,
+   "h": "Analytics",
+   "len": 10235,
+   "txt": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res",
+   "pageAllowed": true,
+   "route": "analytics"
+  },
+  "users": {
+   "hash": "#/users",
+   "restricted": false,
+   "h": "Users & Roles",
+   "len": 251,
+   "txt": "Home chevron_right Users & Roles Users & Roles This page is not available for the current",
+   "pageAllowed": false,
+   "route": "users"
+  },
+  "branding": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 273,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization This page is not ava",
+   "pageAllowed": false,
+   "route": "branding"
+  },
+  "administration": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 273,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization This page is not ava",
+   "pageAllowed": false,
+   "route": "branding"
+  },
+  "integration": {
+   "hash": "#/integration",
+   "restricted": false,
+   "h": "Data & Integration",
+   "len": 261,
+   "txt": "Home chevron_right Data & Integration Data & Integration This page is not available for t",
+   "pageAllowed": false,
+   "route": "integration"
+  },
+  "rules": {
+   "hash": "#/rules",
+   "restricted": false,
+   "h": "Signal rules",
+   "len": 1815,
+   "txt": "Home chevron_right Signal rules Signal rules Create a rule when you see a pattern in the ",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/new": {
+   "hash": "#/rules/new",
+   "restricted": false,
+   "h": "New signal rule",
+   "len": 1782,
+   "txt": "Home chevron_right Signal rules chevron_right New signal rule arrow_back New signal rule ",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001": {
+   "hash": "#/rules/SRL-001",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 922,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-001 arrow_back Signal rule detail SRL-0",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001/edit": {
+   "hash": "#/rules/SRL-001/edit",
+   "restricted": false,
+   "h": "Signal rule SRL-001",
+   "len": 1154,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-001 chevron_right Edit arrow_back Signal",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-999": {
+   "hash": "#/rules/SRL-999",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 208,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-999 arrow_back Signal rule detail SRL-9",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "marketing": {
+   "hash": "#/marketing",
+   "restricted": false,
+   "h": "Marketing Workspace",
+   "len": 263,
+   "txt": "Home chevron_right Marketing Workspace Marketing Workspace This page is not available for",
+   "pageAllowed": false,
+   "route": "marketing"
+  },
+  "reports": {
+   "hash": "#/reports",
+   "restricted": false,
+   "h": "Reports",
+   "len": 769,
+   "txt": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep",
+   "pageAllowed": true,
+   "route": "reports"
+  },
+  "design": {
+   "hash": "#/design",
+   "restricted": false,
+   "h": "Design System",
+   "len": 251,
+   "txt": "Home chevron_right Design System Design System This page is not available for the current",
+   "pageAllowed": false,
+   "route": "design"
+  },
+  "audit": {
+   "hash": "#/audit",
+   "restricted": false,
+   "h": "Audit log",
+   "len": 243,
+   "txt": "Home chevron_right Audit log Audit log This page is not available for the current role. ",
+   "pageAllowed": false,
+   "route": "audit"
+  },
+  "mylog": {
+   "hash": "#/mylog",
+   "restricted": false,
+   "h": "Activity history",
+   "len": 1361,
+   "txt": "Home chevron_right Activity history Activity history What you did in Kora, newest first. ",
+   "pageAllowed": true,
+   "route": "mylog"
+  },
+  "scoring": {
+   "hash": "#/scoring",
+   "restricted": false,
+   "h": "Recommendation scoring",
+   "len": 269,
+   "txt": "Home chevron_right Recommendation scoring Recommendation scoring This page is not availab",
+   "pageAllowed": false,
+   "route": "scoring"
+  },
+  "catalog": {
+   "hash": "#/catalog",
+   "restricted": false,
+   "h": "Products & rates",
+   "len": 257,
+   "txt": "Home chevron_right Products & rates Products & rates This page is not available for the c",
+   "pageAllowed": false,
+   "route": "catalog"
+  },
+  "detection": {
+   "hash": "#/detection",
+   "restricted": false,
+   "h": "Opportunity detection",
+   "len": 267,
+   "txt": "Home chevron_right Opportunity detection Opportunity detection This page is not available",
+   "pageAllowed": false,
+   "route": "detection"
+  },
+  "logpolicy": {
+   "hash": "#/logpolicy",
+   "restricted": false,
+   "h": "Activity log policy",
+   "len": 263,
+   "txt": "Home chevron_right Activity log policy Activity log policy This page is not available for",
+   "pageAllowed": false,
+   "route": "logpolicy"
+  },
+  "login": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 5287,
+   "txt": "Good afternoon, Andi Wijaya Team TEAM-JKT-01 · 4 RMs · Lead: Yohanes Setiawan Your team ",
+   "pageAllowed": null,
+   "route": "home"
+  },
+  "no-such-route": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 5287,
+   "txt": "Good afternoon, Andi Wijaya Team TEAM-JKT-01 · 4 RMs · Lead: Yohanes Setiawan Your team ",
+   "pageAllowed": true,
+   "route": "home"
+  }
+ },
+ "mkt": {
+  "home": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 5036,
+   "txt": "Good afternoon, Andi Wijaya Which customer segments and engagement opportunities need att",
+   "pageAllowed": true,
+   "route": "home"
+  },
+  "opportunities": {
+   "hash": "#/opportunities",
+   "restricted": false,
+   "h": "Opportunities",
+   "len": 3782,
+   "txt": "Home chevron_right Opportunities Opportunities All detected opportunities across segments",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-0001": {
+   "hash": "#/opportunities/OPP-0001",
+   "restricted": false,
+   "h": "Opportunity detail",
+   "len": 2479,
+   "txt": "Home chevron_right Opportunities chevron_right OPP-0001 arrow_back Opportunity detail Sig",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-9999": {
+   "hash": "#/opportunities/OPP-9999",
+   "restricted": false,
+   "h": "Opportunity detail",
+   "len": 228,
+   "txt": "Home chevron_right Opportunities chevron_right OPP-9999 arrow_back Opportunity detail Sig",
+   "pageAllowed": true,
+   "route": "opportunities"
+  },
+  "customers": {
+   "hash": "#/customers",
+   "restricted": false,
+   "h": "Customers",
+   "len": 1565,
+   "txt": "Home chevron_right Customers Customers All customers by segment, risk and engagement stat",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "customers/CUS-0001": {
+   "hash": "#/customers/CUS-0001",
+   "restricted": false,
+   "h": "Customer 360",
+   "len": 1221,
+   "txt": "Home chevron_right Customers chevron_right CUS-0001 arrow_back Customer 360 Profile, port",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "customers/CUS-9999": {
+   "hash": "#/customers/CUS-9999",
+   "restricted": false,
+   "h": "CUS-9999",
+   "len": 271,
+   "txt": "Home chevron_right Customers chevron_right CUS-9999 arrow_back CUS-9999 Profile, portfoli",
+   "pageAllowed": true,
+   "route": "customers"
+  },
+  "activities": {
+   "hash": "#/activities",
+   "restricted": false,
+   "h": "Activities",
+   "len": 241,
+   "txt": "Home chevron_right Activities Activities This page is not available for the current role.",
+   "pageAllowed": false,
+   "route": "activities"
+  },
+  "analytics": {
+   "hash": "#/analytics",
+   "restricted": false,
+   "h": "Analytics",
+   "len": 10062,
+   "txt": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res",
+   "pageAllowed": true,
+   "route": "analytics"
+  },
+  "users": {
+   "hash": "#/users",
+   "restricted": false,
+   "h": "Users & Roles",
+   "len": 247,
+   "txt": "Home chevron_right Users & Roles Users & Roles This page is not available for the current",
+   "pageAllowed": false,
+   "route": "users"
+  },
+  "branding": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 269,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization This page is not ava",
+   "pageAllowed": false,
+   "route": "branding"
+  },
+  "administration": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 269,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization This page is not ava",
+   "pageAllowed": false,
+   "route": "branding"
+  },
+  "integration": {
+   "hash": "#/integration",
+   "restricted": false,
+   "h": "Data & Integration",
+   "len": 257,
+   "txt": "Home chevron_right Data & Integration Data & Integration This page is not available for t",
+   "pageAllowed": false,
+   "route": "integration"
+  },
+  "rules": {
+   "hash": "#/rules",
+   "restricted": false,
+   "h": "Signal rules",
+   "len": 1677,
+   "txt": "Home chevron_right Signal rules Signal rules Create a rule when you see a pattern in the ",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/new": {
+   "hash": "#/rules/new",
+   "restricted": false,
+   "h": "New signal rule",
+   "len": 1777,
+   "txt": "Home chevron_right Signal rules chevron_right New signal rule arrow_back New signal rule ",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001": {
+   "hash": "#/rules/SRL-001",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 922,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-001 arrow_back Signal rule detail SRL-0",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001/edit": {
+   "hash": "#/rules/SRL-001/edit",
+   "restricted": false,
+   "h": "Signal rule SRL-001",
+   "len": 1154,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-001 chevron_right Edit arrow_back Signal",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-999": {
+   "hash": "#/rules/SRL-999",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 208,
+   "txt": "Home chevron_right Signal rules chevron_right SRL-999 arrow_back Signal rule detail SRL-9",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "marketing": {
+   "hash": "#/marketing",
+   "restricted": false,
+   "h": "Marketing Workspace",
+   "len": 1218,
+   "txt": "Home chevron_right Marketing Workspace Marketing Workspace Saved audience segments, engag",
+   "pageAllowed": true,
+   "route": "marketing"
+  },
+  "reports": {
+   "hash": "#/reports",
+   "restricted": false,
+   "h": "Reports",
+   "len": 769,
+   "txt": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep",
+   "pageAllowed": true,
+   "route": "reports"
+  },
+  "design": {
+   "hash": "#/design",
+   "restricted": false,
+   "h": "Design System",
+   "len": 247,
+   "txt": "Home chevron_right Design System Design System This page is not available for the current",
+   "pageAllowed": false,
+   "route": "design"
+  },
+  "audit": {
+   "hash": "#/audit",
+   "restricted": false,
+   "h": "Audit log",
+   "len": 239,
+   "txt": "Home chevron_right Audit log Audit log This page is not available for the current role. ",
+   "pageAllowed": false,
+   "route": "audit"
+  },
+  "mylog": {
+   "hash": "#/mylog",
+   "restricted": false,
+   "h": "Activity history",
+   "len": 1353,
+   "txt": "Home chevron_right Activity history Activity history What you did in Kora, newest first. ",
+   "pageAllowed": true,
+   "route": "mylog"
+  },
+  "scoring": {
+   "hash": "#/scoring",
+   "restricted": false,
+   "h": "Recommendation scoring",
+   "len": 265,
+   "txt": "Home chevron_right Recommendation scoring Recommendation scoring This page is not availab",
+   "pageAllowed": false,
+   "route": "scoring"
+  },
+  "catalog": {
+   "hash": "#/catalog",
+   "restricted": false,
+   "h": "Products & rates",
+   "len": 253,
+   "txt": "Home chevron_right Products & rates Products & rates This page is not available for the c",
+   "pageAllowed": false,
+   "route": "catalog"
+  },
+  "detection": {
+   "hash": "#/detection",
+   "restricted": false,
+   "h": "Opportunity detection",
+   "len": 263,
+   "txt": "Home chevron_right Opportunity detection Opportunity detection This page is not available",
+   "pageAllowed": false,
+   "route": "detection"
+  },
+  "logpolicy": {
+   "hash": "#/logpolicy",
+   "restricted": false,
+   "h": "Activity log policy",
+   "len": 259,
+   "txt": "Home chevron_right Activity log policy Activity log policy This page is not available for",
+   "pageAllowed": false,
+   "route": "logpolicy"
+  },
+  "login": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 5036,
+   "txt": "Good afternoon, Andi Wijaya Which customer segments and engagement opportunities need att",
+   "pageAllowed": null,
+   "route": "home"
+  },
+  "no-such-route": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 5036,
+   "txt": "Good afternoon, Andi Wijaya Which customer segments and engagement opportunities need att",
+   "pageAllowed": true,
+   "route": "home"
+  }
+ },
+ "adm": {
+  "home": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 3766,
+   "txt": "Good afternoon, Andi Wijaya How is the Kora application configured and operating? 9 demo",
+   "pageAllowed": true,
+   "route": "home"
+  },
+  "opportunities": {
+   "hash": "#/opportunities",
+   "restricted": false,
+   "h": "Opportunities",
+   "len": 243,
+   "txt": "Home chevron_right Opportunities Opportunities This page is not available for the current",
+   "pageAllowed": false,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-0001": {
+   "hash": "#/opportunities/OPP-0001",
+   "restricted": false,
+   "h": "Opportunities",
+   "len": 243,
+   "txt": "Home chevron_right Opportunities Opportunities This page is not available for the current",
+   "pageAllowed": false,
+   "route": "opportunities"
+  },
+  "opportunities/OPP-9999": {
+   "hash": "#/opportunities/OPP-9999",
+   "restricted": false,
+   "h": "Opportunities",
+   "len": 243,
+   "txt": "Home chevron_right Opportunities Opportunities This page is not available for the current",
+   "pageAllowed": false,
+   "route": "opportunities"
+  },
+  "customers": {
+   "hash": "#/customers",
+   "restricted": false,
+   "h": "Customers",
+   "len": 235,
+   "txt": "Home chevron_right Customers Customers This page is not available for the current role. ",
+   "pageAllowed": false,
+   "route": "customers"
+  },
+  "customers/CUS-0001": {
+   "hash": "#/customers/CUS-0001",
+   "restricted": false,
+   "h": "Customers",
+   "len": 235,
+   "txt": "Home chevron_right Customers Customers This page is not available for the current role. ",
+   "pageAllowed": false,
+   "route": "customers"
+  },
+  "customers/CUS-9999": {
+   "hash": "#/customers/CUS-9999",
+   "restricted": false,
+   "h": "Customers",
+   "len": 235,
+   "txt": "Home chevron_right Customers Customers This page is not available for the current role. ",
+   "pageAllowed": false,
+   "route": "customers"
+  },
+  "activities": {
+   "hash": "#/activities",
+   "restricted": false,
+   "h": "Activities",
+   "len": 237,
+   "txt": "Home chevron_right Activities Activities This page is not available for the current role.",
+   "pageAllowed": false,
+   "route": "activities"
+  },
+  "analytics": {
+   "hash": "#/analytics",
+   "restricted": false,
+   "h": "Analytics",
+   "len": 9354,
+   "txt": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res",
+   "pageAllowed": true,
+   "route": "analytics"
+  },
+  "users": {
+   "hash": "#/users",
+   "restricted": false,
+   "h": "Users & Roles",
+   "len": 9348,
+   "txt": "Home chevron_right Users & Roles Users & Roles Demo roles, what each role can see and do,",
+   "pageAllowed": true,
+   "route": "users"
+  },
+  "branding": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 1328,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization Client branding: nam",
+   "pageAllowed": true,
+   "route": "branding"
+  },
+  "administration": {
+   "hash": "#/branding",
+   "restricted": false,
+   "h": "Branding & Customization",
+   "len": 1328,
+   "txt": "Home chevron_right Branding & Customization Branding & Customization Client branding: nam",
+   "pageAllowed": true,
+   "route": "branding"
+  },
+  "integration": {
+   "hash": "#/integration",
+   "restricted": false,
+   "h": "Data & Integration",
+   "len": 538,
+   "txt": "Home chevron_right Data & Integration Data & Integration Source systems that feed Kora. ",
+   "pageAllowed": true,
+   "route": "integration"
+  },
+  "rules": {
+   "hash": "#/rules",
+   "restricted": false,
+   "h": "Signal rules",
+   "len": 2295,
+   "txt": "Home chevron_right Rules chevron_right Signal rules Signal rules Build rules, send them f",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/new": {
+   "hash": "#/rules/new",
+   "restricted": false,
+   "h": "New signal rule",
+   "len": 1798,
+   "txt": "Home chevron_right Rules chevron_right Signal rules chevron_right New signal rule arrow_ba",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001": {
+   "hash": "#/rules/SRL-001",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 961,
+   "txt": "Home chevron_right Rules chevron_right Signal rules chevron_right SRL-001 arrow_back Signa",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-001/edit": {
+   "hash": "#/rules/SRL-001/edit",
+   "restricted": false,
+   "h": "Signal rule SRL-001",
+   "len": 1180,
+   "txt": "Home chevron_right Rules chevron_right Signal rules chevron_right SRL-001 chevron_right Ed",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "rules/SRL-999": {
+   "hash": "#/rules/SRL-999",
+   "restricted": false,
+   "h": "Signal rule detail",
+   "len": 228,
+   "txt": "Home chevron_right Rules chevron_right Signal rules chevron_right SRL-999 arrow_back Signa",
+   "pageAllowed": true,
+   "route": "rules"
+  },
+  "marketing": {
+   "hash": "#/marketing",
+   "restricted": false,
+   "h": "Marketing Workspace",
+   "len": 255,
+   "txt": "Home chevron_right Marketing Workspace Marketing Workspace This page is not available for",
+   "pageAllowed": false,
+   "route": "marketing"
+  },
+  "reports": {
+   "hash": "#/reports",
+   "restricted": false,
+   "h": "Reports",
+   "len": 769,
+   "txt": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep",
+   "pageAllowed": true,
+   "route": "reports"
+  },
+  "design": {
+   "hash": "#/design",
+   "restricted": false,
+   "h": "Design System",
+   "len": 53369,
+   "txt": "Home chevron_right Design System Design System Foundations, components and rules of the C",
+   "pageAllowed": true,
+   "route": "design"
+  },
+  "audit": {
+   "hash": "#/audit",
+   "restricted": false,
+   "h": "Audit log",
+   "len": 2112,
+   "txt": "Home chevron_right Users & Roles chevron_right Audit log Audit log Every activity record ",
+   "pageAllowed": true,
+   "route": "audit"
+  },
+  "mylog": {
+   "hash": "#/mylog",
+   "restricted": false,
+   "h": "Activity history",
+   "len": 3363,
+   "txt": "Home chevron_right Activity history Activity history What you did in Kora, newest first. ",
+   "pageAllowed": true,
+   "route": "mylog"
+  },
+  "scoring": {
+   "hash": "#/scoring",
+   "restricted": false,
+   "h": "Recommendation scoring",
+   "len": 1674,
+   "txt": "Home chevron_right Rules chevron_right Recommendation scoring Recommendation scoring Fact",
+   "pageAllowed": true,
+   "route": "scoring"
+  },
+  "catalog": {
+   "hash": "#/catalog",
+   "restricted": false,
+   "h": "Products & rates",
+   "len": 1540,
+   "txt": "Home chevron_right Rules chevron_right Products & rates Products & rates Demo product cat",
+   "pageAllowed": true,
+   "route": "catalog"
+  },
+  "detection": {
+   "hash": "#/detection",
+   "restricted": false,
+   "h": "Opportunity detection",
+   "len": 448,
+   "txt": "Home chevron_right Rules chevron_right Opportunity detection Opportunity detection How ma",
+   "pageAllowed": true,
+   "route": "detection"
+  },
+  "logpolicy": {
+   "hash": "#/logpolicy",
+   "restricted": false,
+   "h": "Activity log policy",
+   "len": 2804,
+   "txt": "Home chevron_right Rules chevron_right Activity log policy Activity log policy Which acti",
+   "pageAllowed": true,
+   "route": "logpolicy"
+  },
+  "login": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 3766,
+   "txt": "Good afternoon, Andi Wijaya How is the Kora application configured and operating? 9 demo",
+   "pageAllowed": null,
+   "route": "home"
+  },
+  "no-such-route": {
+   "hash": "#/home",
+   "restricted": false,
+   "h": "Good afternoon, Andi Wijaya",
+   "len": 3766,
+   "txt": "Good afternoon, Andi Wijaya How is the Kora application configured and operating? 9 demo",
+   "pageAllowed": true,
+   "route": "home"
+  }
+ }
+}

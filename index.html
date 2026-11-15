@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kora</title>
+<link id="favl" rel="icon" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20139%22%3E%3Cpolygon%20fill%3D%22%23007bff%22%20points%3D%22104%2069.28%20120%20138.56%2068%2090.07%200%2069.28%2068%2048.5%20120%200%20104%2069.28%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- LD-01: the font stylesheets do not block the first paint (media print, then all when they are loaded): the skeleton shows at once and the text and the icons come when the fonts do -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons+Outlined&family=Material+Icons" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons+Outlined&family=Material+Icons"></noscript>
+<style id="tok"></style>
+<script>document.documentElement.dataset.icons='wait'</script>
+<style>
+/* LD-01 (2.111): before the application is drawn the page is a skeleton of the shell (the sidebar and the content); React replaces it when it mounts. It sits outside the tokens (they are built by the application), so it keeps its own greys. */
+#root>.boot{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh;background:var(--color-background-neutral-page,#fff)}
+.boot-s{display:flex;flex-direction:column;gap:16px;padding:16px;border-right:1px solid var(--color-border-neutral-subtle,#ececec)}
+.boot-m{display:flex;flex-direction:column;gap:16px;padding:24px 32px}
+.boot-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bk{display:block;border-radius:8px;background:var(--color-surface-neutral-tertiary,#e8e8e8);animation:bkp 1.2s ease-in-out infinite}
+.bk-l{width:120px;height:32px}.bk-s{height:40px}.bk-r{height:32px}.bk-t{width:240px;height:32px}.bk-p{width:360px;max-width:100%;height:16px}.bk-c{height:120px}
+@keyframes bkp{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.bk{animation:none}}
+@media(max-width:640px){#root>.boot{grid-template-columns:minmax(0,1fr)}.boot-s{display:none}.boot-m{padding:16px}.boot-g{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="root"><div class="boot" role="status" aria-busy="true" aria-label="Loading"><aside class="boot-s"><i class="bk bk-l"></i><i class="bk bk-s"></i><i class="bk bk-r"></i><i class="bk bk-r"></i><i class="bk bk-r"></i><i class="bk bk-r"></i><i class="bk bk-r"></i><i class="bk bk-r"></i></aside><main class="boot-m"><i class="bk bk-t"></i><i class="bk bk-p"></i><div class="boot-g"><i class="bk bk-c"></i><i class="bk bk-c"></i><i class="bk bk-c"></i></div><i class="bk bk-c"></i></main></div></div>
+<div id="overlay"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

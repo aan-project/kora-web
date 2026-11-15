@@ -1,0 +1,3420 @@
+{
+ "analytics_default": {
+  "acts": 8,
+  "base": [
+   {
+    "a": 1.5,
+    "b": 38,
+    "ch": "whatsapp",
+    "cid": "CUS-0001",
+    "created": "2026-10-02",
+    "due": "2026-10-03",
+    "expiry": "2026-11-01",
+    "id": "OPP-0001",
+    "pri": "high",
+    "product": "Fixed Income",
+    "rm": "Andi Wijaya",
+    "score": 92,
+    "status": "assigned",
+    "type": "investment"
+   },
+   {
+    "a": 0.9,
+    "b": 34,
+    "ch": "phone",
+    "cid": "CUS-0002",
+    "created": "2026-10-02",
+    "due": "2026-10-03",
+    "expiry": "2026-10-23",
+    "id": "OPP-0002",
+    "pri": "high",
+    "product": "Mutual Fund",
+    "rm": "Andi Wijaya",
+    "score": 88,
+    "status": "new",
+    "type": "investment"
+   },
+   {
+    "a": 1.2,
+    "b": 9,
+    "ch": "phone",
+    "cid": "CUS-0005",
+    "created": "2026-09-30",
+    "due": "2026-10-04",
+    "expiry": "2026-10-12",
+    "id": "OPP-0005",
+    "pri": "high",
+    "product": "Time Deposit",
+    "rm": "Andi Wijaya",
+    "score": 85,
+    "status": "in_progress",
+    "type": "maturity"
+   },
+   {
+    "a": 0,
+    "b": 31,
+    "ch": "whatsapp",
+    "cid": "CUS-0009",
+    "created": "2026-09-27",
+    "due": "2026-10-04",
+    "expiry": "2026-10-11",
+    "id": "OPP-0009",
+    "pri": "medium",
+    "product": "Fixed Income",
+    "rm": "Andi Wijaya",
+    "score": 66,
+    "status": "in_progress",
+    "type": "inactivity"
+   },
+   {
+    "a": 0,
+    "b": 9,
+    "ch": "phone",
+    "cid": "CUS-0012",
+    "created": "2026-10-01",
+    "due": "2026-10-03",
+    "expiry": "2026-10-29",
+    "id": "OPP-0012",
+    "pri": "high",
+    "product": "Equity Fund",
+    "rm": "Andi Wijaya",
+    "score": 83,
+    "status": "in_progress",
+    "type": "retention"
+   },
+   {
+    "a": 0,
+    "b": 0,
+    "ch": "email",
+    "cid": "CUS-0015",
+    "created": "2026-10-02",
+    "due": "2026-10-08",
+    "expiry": "2026-11-02",
+    "id": "OPP-0015",
+    "pri": "medium",
+    "product": "Insurance",
+    "rm": "Andi Wijaya",
+    "score": 64,
+    "status": "in_progress",
+    "type": "campaign"
+   },
+   {
+    "a": 0,
+    "b": 0,
+    "ch": "whatsapp",
+    "cid": "CUS-0018",
+    "created": "2026-09-27",
+    "due": "2026-10-05",
+    "expiry": "2026-10-20",
+    "id": "OPP-0018",
+    "pri": "medium",
+    "product": "Mutual Fund",
+    "rm": "Andi Wijaya",
+    "score": 60,
+    "status": "in_progress",
+    "type": "campaign"
+   }
+  ],
+  "conv": 0,
+  "eng": 31,
+  "opps": 7
+ },
+ "facts": [
+  {
+   "F": {
+    "aum": 4.8,
+    "aum_drop_pct": null,
+    "cash_balance": 1.5,
+    "days_since_contact": 13,
+    "days_since_txn": 38,
+    "idle_days": 38,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-08-04",
+    "last_cashin": 1.5,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Priority",
+    "tenure_years": 7
+   },
+   "id": "CUS-0001",
+   "kyc": {
+    "acct": "••••4417",
+    "asof": "2026-10-02",
+    "assessed": "2026-08-04",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-08-04"
+   }
+  },
+  {
+   "F": {
+    "aum": 2.1,
+    "aum_drop_pct": null,
+    "cash_balance": 0.9,
+    "days_since_contact": 6,
+    "days_since_txn": 12,
+    "idle_days": 34,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-07-24",
+    "last_cashin": 0.9,
+    "maturity_days": null,
+    "risk": "Conservative",
+    "segment": "Affluent",
+    "tenure_years": 4
+   },
+   "id": "CUS-0002",
+   "kyc": {
+    "acct": "••••4554",
+    "asof": "2026-10-02",
+    "assessed": "2026-07-24",
+    "liq": "",
+    "obj": "income",
+    "valid": "2027-07-24"
+   }
+  },
+  {
+   "F": {
+    "aum": 0.6,
+    "aum_drop_pct": null,
+    "cash_balance": 0.09,
+    "days_since_contact": 35,
+    "days_since_txn": 43,
+    "idle_days": null,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-07-13",
+    "last_cashin": null,
+    "maturity_days": null,
+    "risk": "Aggressive",
+    "segment": "Mass",
+    "tenure_years": 2
+   },
+   "id": "CUS-0003",
+   "kyc": {
+    "acct": "••••4691",
+    "asof": "2026-10-02",
+    "assessed": "2026-07-13",
+    "liq": "medium",
+    "obj": "",
+    "valid": "2027-07-13"
+   }
+  },
+  {
+   "F": {
+    "aum": 6.2,
+    "aum_drop_pct": null,
+    "cash_balance": 2,
+    "days_since_contact": 4,
+    "days_since_txn": 28,
+    "idle_days": 41,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-07-02",
+    "last_cashin": 2,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Priority",
+    "tenure_years": 9
+   },
+   "id": "CUS-0004",
+   "kyc": {
+    "acct": "••••4828",
+    "asof": "2026-10-02",
+    "assessed": "2026-07-02",
+    "liq": "",
+    "obj": "growth",
+    "valid": "2027-07-02"
+   }
+  },
+  {
+   "F": {
+    "aum": 3.4,
+    "aum_drop_pct": null,
+    "cash_balance": 0.39,
+    "days_since_contact": 31,
+    "days_since_txn": 63,
+    "idle_days": 63,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-06-21",
+    "last_cashin": 0.3,
+    "maturity_days": 9,
+    "risk": "Moderate",
+    "segment": "Affluent",
+    "tenure_years": 5
+   },
+   "id": "CUS-0005",
+   "kyc": {
+    "acct": "••••4965",
+    "asof": "2026-10-02",
+    "assessed": "2026-06-21",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-06-21"
+   }
+  },
+  {
+   "F": {
+    "aum": 8.9,
+    "aum_drop_pct": 12,
+    "cash_balance": 1.34,
+    "days_since_contact": 12,
+    "days_since_txn": 6,
+    "idle_days": 6,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-06-10",
+    "last_cashin": 0.4,
+    "maturity_days": null,
+    "risk": "Aggressive",
+    "segment": "Priority",
+    "tenure_years": 11
+   },
+   "id": "CUS-0006",
+   "kyc": {
+    "acct": "••••5102",
+    "asof": "2026-10-02",
+    "assessed": "2026-06-10",
+    "liq": "high",
+    "obj": "preservation",
+    "valid": "2027-06-10"
+   }
+  },
+  {
+   "F": {
+    "aum": 0.4,
+    "aum_drop_pct": null,
+    "cash_balance": 0.08,
+    "days_since_contact": 76,
+    "days_since_txn": 42,
+    "idle_days": 42,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-05-30",
+    "last_cashin": 0.1,
+    "maturity_days": null,
+    "risk": "Conservative",
+    "segment": "Mass",
+    "tenure_years": 1
+   },
+   "id": "CUS-0007",
+   "kyc": {
+    "acct": "••••5239",
+    "asof": "2026-10-02",
+    "assessed": "2026-05-30",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-05-30"
+   }
+  },
+  {
+   "F": {
+    "aum": 2.8,
+    "aum_drop_pct": null,
+    "cash_balance": 0.3,
+    "days_since_contact": 23,
+    "days_since_txn": 37,
+    "idle_days": 94,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-05-19",
+    "last_cashin": 0.2,
+    "maturity_days": 13,
+    "risk": "Aggressive",
+    "segment": "Affluent",
+    "tenure_years": 3
+   },
+   "id": "CUS-0008",
+   "kyc": {
+    "acct": "••••5376",
+    "asof": "2026-10-02",
+    "assessed": "2026-05-19",
+    "liq": "",
+    "obj": "income",
+    "valid": "2027-05-19"
+   }
+  },
+  {
+   "F": {
+    "aum": 5.5,
+    "aum_drop_pct": null,
+    "cash_balance": 1.1,
+    "days_since_contact": 31,
+    "days_since_txn": 45,
+    "idle_days": 141,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-05-08",
+    "last_cashin": 0.5,
+    "maturity_days": null,
+    "risk": "Conservative",
+    "segment": "Priority",
+    "tenure_years": 8
+   },
+   "id": "CUS-0009",
+   "kyc": {
+    "acct": "••••5513",
+    "asof": "2026-10-02",
+    "assessed": "2026-05-08",
+    "liq": "low",
+    "obj": "",
+    "valid": "2027-05-08"
+   }
+  },
+  {
+   "F": {
+    "aum": 0.9,
+    "aum_drop_pct": null,
+    "cash_balance": 0.14,
+    "days_since_contact": 51,
+    "days_since_txn": 21,
+    "idle_days": 21,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-04-27",
+    "last_cashin": 0.1,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Mass",
+    "tenure_years": 2
+   },
+   "id": "CUS-0010",
+   "kyc": {
+    "acct": "••••5650",
+    "asof": "2026-10-02",
+    "assessed": "2026-04-27",
+    "liq": "",
+    "obj": "growth",
+    "valid": "2027-04-27"
+   }
+  },
+  {
+   "F": {
+    "aum": 1.9,
+    "aum_drop_pct": null,
+    "cash_balance": 0.29,
+    "days_since_contact": 28,
+    "days_since_txn": 34,
+    "idle_days": null,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-04-16",
+    "last_cashin": null,
+    "maturity_days": 24,
+    "risk": "Conservative",
+    "segment": "Affluent",
+    "tenure_years": 6
+   },
+   "id": "CUS-0011",
+   "kyc": {
+    "acct": "••••5787",
+    "asof": "2026-10-02",
+    "assessed": "2026-04-16",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-04-16"
+   }
+  },
+  {
+   "F": {
+    "aum": 7.1,
+    "aum_drop_pct": 9,
+    "cash_balance": 1.07,
+    "days_since_contact": 4,
+    "days_since_txn": 8,
+    "idle_days": null,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-04-05",
+    "last_cashin": null,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Priority",
+    "tenure_years": 10
+   },
+   "id": "CUS-0012",
+   "kyc": {
+    "acct": "••••5924",
+    "asof": "2026-10-02",
+    "assessed": "2026-04-05",
+    "liq": "medium",
+    "obj": "preservation",
+    "valid": "2027-04-05"
+   }
+  },
+  {
+   "F": {
+    "aum": 2.6,
+    "aum_drop_pct": null,
+    "cash_balance": 0.7,
+    "days_since_contact": 18,
+    "days_since_txn": 33,
+    "idle_days": 33,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-03-25",
+    "last_cashin": 0.7,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Affluent",
+    "tenure_years": 3
+   },
+   "id": "CUS-0013",
+   "kyc": {
+    "acct": "••••6061",
+    "asof": "2026-10-02",
+    "assessed": "2026-03-25",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-03-25"
+   }
+  },
+  {
+   "F": {
+    "aum": 0.7,
+    "aum_drop_pct": null,
+    "cash_balance": 0.11,
+    "days_since_contact": 44,
+    "days_since_txn": 44,
+    "idle_days": null,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-03-14",
+    "last_cashin": null,
+    "maturity_days": null,
+    "risk": "Aggressive",
+    "segment": "Mass",
+    "tenure_years": 1
+   },
+   "id": "CUS-0014",
+   "kyc": {
+    "acct": "••••6198",
+    "asof": "2026-10-02",
+    "assessed": "2026-03-14",
+    "liq": "",
+    "obj": "income",
+    "valid": "2027-03-14"
+   }
+  },
+  {
+   "F": {
+    "aum": 5.9,
+    "aum_drop_pct": null,
+    "cash_balance": 0.89,
+    "days_since_contact": 9,
+    "days_since_txn": 29,
+    "idle_days": null,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-03-03",
+    "last_cashin": null,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Priority",
+    "tenure_years": 6
+   },
+   "id": "CUS-0015",
+   "kyc": {
+    "acct": "••••6335",
+    "asof": "2026-10-02",
+    "assessed": "2026-03-03",
+    "liq": "high",
+    "obj": "",
+    "valid": "2027-03-03"
+   }
+  },
+  {
+   "F": {
+    "aum": 3.1,
+    "aum_drop_pct": 7,
+    "cash_balance": 0.47,
+    "days_since_contact": 21,
+    "days_since_txn": 40,
+    "idle_days": 40,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-02-20",
+    "last_cashin": 0.3,
+    "maturity_days": null,
+    "risk": "Aggressive",
+    "segment": "Affluent",
+    "tenure_years": 4
+   },
+   "id": "CUS-0016",
+   "kyc": {
+    "acct": "••••6472",
+    "asof": "2026-10-02",
+    "assessed": "2026-02-20",
+    "liq": "",
+    "obj": "growth",
+    "valid": "2027-02-20"
+   }
+  },
+  {
+   "F": {
+    "aum": 0.5,
+    "aum_drop_pct": null,
+    "cash_balance": 0.03,
+    "days_since_contact": 63,
+    "days_since_txn": 60,
+    "idle_days": 60,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-02-09",
+    "last_cashin": 0.1,
+    "maturity_days": 0,
+    "risk": "Conservative",
+    "segment": "Mass",
+    "tenure_years": 2
+   },
+   "id": "CUS-0017",
+   "kyc": {
+    "acct": "••••6609",
+    "asof": "2026-10-02",
+    "assessed": "2026-02-09",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-02-09"
+   }
+  },
+  {
+   "F": {
+    "aum": 2.3,
+    "aum_drop_pct": null,
+    "cash_balance": 0.35,
+    "days_since_contact": 15,
+    "days_since_txn": 85,
+    "idle_days": 116,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-01-29",
+    "last_cashin": 0.2,
+    "maturity_days": null,
+    "risk": "Moderate",
+    "segment": "Affluent",
+    "tenure_years": 5
+   },
+   "id": "CUS-0018",
+   "kyc": {
+    "acct": "••••6746",
+    "asof": "2026-10-02",
+    "assessed": "2026-01-29",
+    "liq": "low",
+    "obj": "preservation",
+    "valid": "2027-01-29"
+   }
+  },
+  {
+   "F": {
+    "aum": 4.4,
+    "aum_drop_pct": null,
+    "cash_balance": 1.1,
+    "days_since_contact": 7,
+    "days_since_txn": 22,
+    "idle_days": 22,
+    "kyc_expired": false,
+    "kyc_valid_until": "2027-01-18",
+    "last_cashin": 0.2,
+    "maturity_days": null,
+    "risk": "Conservative",
+    "segment": "Priority",
+    "tenure_years": 12
+   },
+   "id": "CUS-0019",
+   "kyc": {
+    "acct": "••••6883",
+    "asof": "2026-10-02",
+    "assessed": "2026-01-18",
+    "liq": "",
+    "obj": "",
+    "valid": "2027-01-18"
+   }
+  }
+ ],
+ "perRole": {
+  "adm": {
+   "profStats": [
+    [
+     "Users",
+     "9"
+    ],
+    [
+     "Roles",
+     "6"
+    ],
+    [
+     "Active rules",
+     "4"
+    ]
+   ],
+   "scopeCounts": {
+    "cus": 0,
+    "opps": 0
+   }
+  },
+  "apr": {
+   "profStats": [
+    [
+     "Waiting for review",
+     "5"
+    ],
+    [
+     "Active rules",
+     "4"
+    ],
+    [
+     "Rules in total",
+     "10"
+    ]
+   ],
+   "scopeCounts": {
+    "cus": 0,
+    "opps": 0
+   }
+  },
+  "aud": {
+   "profStats": [
+    [
+     "Log entries",
+     "1"
+    ],
+    [
+     "Denied attempts",
+     "0"
+    ],
+    [
+     "Active rules",
+     "4"
+    ]
+   ],
+   "scopeCounts": {
+    "cus": 0,
+    "opps": 0
+   }
+  },
+  "mkt": {
+   "profStats": [
+    [
+     "Segments",
+     "4"
+    ],
+    [
+     "Briefs",
+     "3"
+    ],
+    [
+     "Requests",
+     "1"
+    ]
+   ],
+   "scopeCounts": {
+    "cus": 19,
+    "opps": 19
+   }
+  },
+  "rm": {
+   "profStats": [
+    [
+     "Customers managed",
+     "7"
+    ],
+    [
+     "Active opportunities",
+     "7"
+    ],
+    [
+     "Actions due",
+     "5"
+    ]
+   ],
+   "scopeCounts": {
+    "cus": 7,
+    "opps": 7
+   }
+  },
+  "sup": {
+   "profStats": [
+    [
+     "Team members",
+     "4"
+    ],
+    [
+     "Active opportunities",
+     "16"
+    ],
+    [
+     "Overdue actions",
+     "2"
+    ]
+   ],
+   "scopeCounts": {
+    "cus": 19,
+    "opps": 19
+   }
+  }
+ },
+ "recSheetRows_en": [
+  [
+   [
+    "OPP-0001",
+    "RX-0001-DEP",
+    1,
+    "Yes",
+    "Offer a Time Deposit, 1 month with an indicative placement of Rp1.0B",
+    "Offer",
+    "Time Deposit, 1 month",
+    "TD-01M",
+    1,
+    "About two-thirds of the verified available funds of Rp1.5B, rounded down to Rp0.1B, leaving Rp0.5B liquid. Demo allocation rule.",
+    78,
+    4,
+    "Rated 4 of 5 stars (score 78/100): strongest on Signal and evidence relevance and Potential business outcome; weakest on Data readiness and feasibility. Marked Needs verification because required customer data is missing.",
+    "May suit a confirmed short-term need with a fixed rate.",
+    "Deposit retention of Rp1.0B. Bank revenue: not enough data to estimate (funding margin not available).",
+    "Est. net interest Rp2.8M over 30 days (gross Rp3.5M, 20% final tax). Basis: Rp1.0B × demo indicative rate 4.25% p.a. × 30/365. The actual rate is set at placement; early withdrawal may incur a penalty.",
+    "Estimate",
+    "30 days",
+    "Locked until maturity; early withdrawal penalty may apply",
+    "Available in the product catalog | Product risk (Low) is within the Moderate profile | Meets the minimum amount (Rp10.0M) | Within verified available funds (Rp1.5B) | Indicative rate available in the catalog",
+    "Liquidity need not recorded: confirm the funds are not needed before the term ends | Investment objective not recorded",
+    "",
+    "The rate is a demo indicative rate. | Assumes the funds are not needed for 30 days. | Deposit guarantee limits apply. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-FIF",
+    3,
+    "Yes",
+    "Evaluate a Rp0.5B subscription to Fixed Income Fund D02",
+    "Subscribe",
+    "Fixed Income Fund D02",
+    "RDPT-D02",
+    0.5,
+    "About one-third of the verified available funds of Rp1.5B, rounded down to Rp0.1B. Demo allocation rule.",
+    71,
+    4,
+    "Rated 4 of 5 stars (score 71/100): strongest on Timing and urgency and Signal and evidence relevance; weakest on Data readiness and feasibility. Marked Needs verification because required customer data is missing.",
+    "May suit a confirmed income objective over 1–3 years.",
+    "Investment subscription of Rp0.5B. Est. selling-fee revenue Rp2.5M (0.5% demo fee on Rp0.5B).",
+    "Not enough data to estimate: fund returns are not guaranteed and no reliable return data is configured.",
+    "Not enough data to estimate",
+    "1–3 years",
+    "Redeemable, paid up to T+3",
+    "Available in the product catalog | Risk profile valid until 04 Aug 2027 | Product risk (Medium) is within the Moderate profile | Meets the minimum amount (Rp0.1M) | Within verified available funds (Rp1.5B)",
+    "Investment objective not recorded",
+    "",
+    "Value can go down; returns are not guaranteed. | Demo product with no performance data. | The selling fee is a demo value. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-BND",
+    4,
+    "Yes",
+    "Review Retail Government Bond, demo series SBR-D25 for a potential Rp0.3B purchase",
+    "Buy",
+    "Retail Government Bond, demo series SBR-D25",
+    "SBR-D25",
+    0.3,
+    "20% of the verified available funds of Rp1.5B, capped at the series limit of Rp5.0B. Demo allocation rule.",
+    68,
+    3,
+    "Rated 3 of 5 stars (score 68/100): strongest on Timing and urgency and Signal and evidence relevance; weakest on Potential business outcome. Marked Needs verification because required customer data is missing.",
+    "Fixed coupon if the customer can keep the funds invested.",
+    "Bond purchase of Rp0.3B.",
+    "Est. net coupon Rp17.0M per year (gross Rp18.9M, 10% final tax) for 2 years. Basis: Rp0.3B × demo fixed coupon 6.3% p.a. Selling before maturity may give a gain or loss.",
+    "Estimate",
+    "2 years (to 02 Oct 2028)",
+    "Early redemption only in set windows, or sale at market price",
+    "Available in the product catalog | Risk profile valid until 04 Aug 2027 | Product risk (Low) is within the Moderate profile | Meets the minimum amount (Rp1.0M) | Within verified available funds (Rp1.5B) | Offering period open until 12 Oct 2026 | Indicative rate available in the catalog",
+    "Liquidity need not recorded: confirm the funds are not needed before the term ends | Investment objective not recorded",
+    "",
+    "The price can change if sold before maturity. | Coupon and series are demo values. | The offering window may close before the customer decides. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-EQF",
+    "",
+    "No",
+    "Evaluate a Rp0.5B subscription to Equity Fund D04",
+    "Subscribe",
+    "Equity Fund D04",
+    "RDS-D04",
+    0.5,
+    "About one-third of the verified available funds of Rp1.5B, rounded down to Rp0.1B. Demo allocation rule.",
+    63,
+    3,
+    "Rated 3 of 5 stars (score 63/100): strongest on Timing and urgency and Customer needs and suitability; weakest on Signal and evidence relevance. Marked Needs verification because required customer data is missing.",
+    "Long-term growth with higher volatility.",
+    "Investment subscription of Rp0.5B. Est. selling-fee revenue Rp5.0M (1% demo fee on Rp0.5B).",
+    "Not enough data to estimate: fund returns are not guaranteed and no reliable return data is configured.",
+    "Not enough data to estimate",
+    "More than 5 years",
+    "Redeemable, paid up to T+3",
+    "Available in the product catalog | Risk profile valid until 04 Aug 2027 | Meets the minimum amount (Rp0.1M) | Within verified available funds (Rp1.5B)",
+    "Investment objective not recorded",
+    "Product risk (High) exceeds the Moderate risk profile",
+    "Value can go down; returns are not guaranteed. | High short-term volatility. | The selling fee is a demo value. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-VFY",
+    2,
+    "Yes",
+    "Confirm liquidity needs and objectives before proposing a product",
+    "Verify customer needs",
+    "",
+    "",
+    "",
+    "No amount: engagement action only.",
+    75,
+    4,
+    "Rated 4 of 5 stars (score 75/100): strongest on Data readiness and feasibility and Customer needs and suitability; weakest on Potential business outcome.",
+    "Needs and objectives are confirmed before any offer.",
+    "Better data for a suitable offer later.",
+    "No financial estimate for an engagement action.",
+    "Not enough data to estimate",
+    "Contact by 03 Oct 2026",
+    "Not applicable",
+    "No product or transaction involved",
+    "",
+    "",
+    "Delays a product conversation until needs are confirmed.",
+    "High"
+   ]
+  ],
+  [
+   [
+    "OPP-0002",
+    "RX-0002-DEP",
+    2,
+    "Yes",
+    "Offer a Time Deposit, 1 month with an indicative placement of Rp0.6B",
+    "Offer",
+    "Time Deposit, 1 month",
+    "TD-01M",
+    0.6,
+    "About two-thirds of the verified available funds of Rp0.9B, rounded down to Rp0.1B, leaving Rp0.3B liquid. Demo allocation rule.",
+    72,
+    4,
+    "Rated 4 of 5 stars (score 72/100): strongest on Signal and evidence relevance and Potential business outcome; weakest on Customer needs and suitability. Marked Needs verification because required customer data is missing.",
+    "May suit a confirmed short-term need with a fixed rate.",
+    "Deposit retention of Rp0.6B. Bank revenue: not enough data to estimate (funding margin not available).",
+    "Est. net interest Rp1.7M over 30 days (gross Rp2.1M, 20% final tax). Basis: Rp0.6B × demo indicative rate 4.25% p.a. × 30/365. The actual rate is set at placement; early withdrawal may incur a penalty.",
+    "Estimate",
+    "30 days",
+    "Locked until maturity; early withdrawal penalty may apply",
+    "Available in the product catalog | Product risk (Low) is within the Conservative profile | Meets the minimum amount (Rp10.0M) | Within verified available funds (Rp0.9B) | Indicative rate available in the catalog",
+    "Liquidity need not recorded: confirm the funds are not needed before the term ends | Recorded objective (Regular income) differs from this product’s purpose",
+    "",
+    "The rate is a demo indicative rate. | Assumes the funds are not needed for 30 days. | Deposit guarantee limits apply. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-FIF",
+    "",
+    "No",
+    "Evaluate a Rp0.3B subscription to Fixed Income Fund D02",
+    "Subscribe",
+    "Fixed Income Fund D02",
+    "RDPT-D02",
+    0.3,
+    "About one-third of the verified available funds of Rp0.9B, rounded down to Rp0.1B. Demo allocation rule.",
+    75,
+    4,
+    "Rated 4 of 5 stars (score 75/100): strongest on Customer needs and suitability and Timing and urgency; weakest on Potential business outcome.",
+    "May suit a confirmed income objective over 1–3 years.",
+    "Investment subscription of Rp0.3B. Est. selling-fee revenue Rp1.5M (0.5% demo fee on Rp0.3B).",
+    "Not enough data to estimate: fund returns are not guaranteed and no reliable return data is configured.",
+    "Not enough data to estimate",
+    "1–3 years",
+    "Redeemable, paid up to T+3",
+    "Available in the product catalog | Risk profile valid until 24 Jul 2027 | Meets the minimum amount (Rp0.1M) | Within verified available funds (Rp0.9B) | Matches the recorded objective (Regular income)",
+    "",
+    "Product risk (Medium) exceeds the Conservative risk profile",
+    "Value can go down; returns are not guaranteed. | Demo product with no performance data. | The selling fee is a demo value. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-BND",
+    3,
+    "Yes",
+    "Review Retail Government Bond, demo series SBR-D25 for a potential Rp0.1B purchase",
+    "Buy",
+    "Retail Government Bond, demo series SBR-D25",
+    "SBR-D25",
+    0.1,
+    "20% of the verified available funds of Rp0.9B, capped at the series limit of Rp5.0B. Demo allocation rule.",
+    69,
+    3,
+    "Rated 3 of 5 stars (score 69/100): strongest on Timing and urgency and Data readiness and feasibility; weakest on Potential business outcome. Marked Needs verification because required customer data is missing.",
+    "Fixed coupon if the customer can keep the funds invested.",
+    "Bond purchase of Rp0.1B.",
+    "Est. net coupon Rp5.7M per year (gross Rp6.3M, 10% final tax) for 2 years. Basis: Rp0.1B × demo fixed coupon 6.3% p.a. Selling before maturity may give a gain or loss.",
+    "Estimate",
+    "2 years (to 02 Oct 2028)",
+    "Early redemption only in set windows, or sale at market price",
+    "Available in the product catalog | Risk profile valid until 24 Jul 2027 | Product risk (Low) is within the Conservative profile | Meets the minimum amount (Rp1.0M) | Within verified available funds (Rp0.9B) | Offering period open until 12 Oct 2026 | Matches the recorded objective (Regular income) | Indicative rate available in the catalog",
+    "Liquidity need not recorded: confirm the funds are not needed before the term ends",
+    "",
+    "The price can change if sold before maturity. | Coupon and series are demo values. | The offering window may close before the customer decides. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-EQF",
+    "",
+    "No",
+    "Evaluate a Rp0.3B subscription to Equity Fund D04",
+    "Subscribe",
+    "Equity Fund D04",
+    "RDS-D04",
+    0.3,
+    "About one-third of the verified available funds of Rp0.9B, rounded down to Rp0.1B. Demo allocation rule.",
+    60,
+    3,
+    "Rated 3 of 5 stars (score 60/100): strongest on Timing and urgency and Data readiness and feasibility; weakest on Signal and evidence relevance. Marked Needs verification because required customer data is missing.",
+    "Long-term growth with higher volatility.",
+    "Investment subscription of Rp0.3B. Est. selling-fee revenue Rp3.0M (1% demo fee on Rp0.3B).",
+    "Not enough data to estimate: fund returns are not guaranteed and no reliable return data is configured.",
+    "Not enough data to estimate",
+    "More than 5 years",
+    "Redeemable, paid up to T+3",
+    "Available in the product catalog | Risk profile valid until 24 Jul 2027 | Meets the minimum amount (Rp0.1M) | Within verified available funds (Rp0.9B)",
+    "Recorded objective (Regular income) differs from this product’s purpose",
+    "Product risk (High) exceeds the Conservative risk profile",
+    "Value can go down; returns are not guaranteed. | High short-term volatility. | The selling fee is a demo value. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-VFY",
+    1,
+    "Yes",
+    "Confirm liquidity needs and objectives before proposing a product",
+    "Verify customer needs",
+    "",
+    "",
+    "",
+    "No amount: engagement action only.",
+    75,
+    4,
+    "Rated 4 of 5 stars (score 75/100): strongest on Data readiness and feasibility and Customer needs and suitability; weakest on Potential business outcome.",
+    "Needs and objectives are confirmed before any offer.",
+    "Better data for a suitable offer later.",
+    "No financial estimate for an engagement action.",
+    "Not enough data to estimate",
+    "Contact by 03 Oct 2026",
+    "Not applicable",
+    "No product or transaction involved",
+    "",
+    "",
+    "Delays a product conversation until needs are confirmed.",
+    "High"
+   ]
+  ],
+  [
+   [
+    "OPP-0003",
+    "RX-0003-VFY",
+    1,
+    "Yes",
+    "Call to re-engage and understand current needs",
+    "Follow-up",
+    "",
+    "",
+    "",
+    "No amount: engagement action only.",
+    77,
+    4,
+    "Rated 4 of 5 stars (score 77/100): strongest on Data readiness and feasibility and Customer needs and suitability; weakest on Potential business outcome.",
+    "The customer reconnects and current needs are understood.",
+    "Customer re-engagement.",
+    "No financial estimate for an engagement action.",
+    "Not enough data to estimate",
+    "Contact by 05 Oct 2026",
+    "Not applicable",
+    "No product or transaction involved",
+    "",
+    "",
+    "Delays a product conversation until needs are confirmed.",
+    "High"
+   ],
+   [
+    "OPP-0003",
+    "RX-0003-MMF",
+    "",
+    "No",
+    "Evaluate a subscription to Money Market Fund D01",
+    "Subscribe",
+    "Money Market Fund D01",
+    "RDPU-D01",
+    "",
+    "Half of the cash position of Rp0.1B (derived from portfolio data, not verified). Demo allocation rule.",
+    66,
+    3,
+    "Rated 3 of 5 stars (score 66/100): strongest on Customer needs and suitability and Data readiness and feasibility; weakest on Potential business outcome. Marked Needs verification because required customer data is missing.",
+    "Keeps funds liquid while invested in a low-risk fund.",
+    "Investment subscription of —. No selling fee for this product.",
+    "Not enough data to estimate: fund returns are not guaranteed and no reliable return data is configured.",
+    "Not enough data to estimate",
+    "Short term, under 1 year",
+    "Redeemable, paid T+1",
+    "Available in the product catalog | Risk profile valid until 13 Jul 2027 | Product risk (Low) is within the Aggressive profile",
+    "Investment objective not recorded",
+    "No cash position is available for this option",
+    "Value can go down; returns are not guaranteed. | Demo product with no performance data. | The amount is an indicative proposal, not an instruction.",
+    "Medium"
+   ],
+   [
+    "OPP-0003",
+    "RX-0003-CCD",
+    "",
+    "No",
+    "Offer Platinum Credit Card D01",
+    "Offer",
+    "Platinum Credit Card D01",
+    "CC-D01",
+    "",
+    "No amount: set after discussion with the customer.",
+    54,
+    2,
+    "Rated 2 of 5 stars (score 54/100): strongest on Timing and urgency and Data readiness and feasibility; weakest on Signal and evidence relevance. Marked Needs verification because required customer data is missing.",
+    "Card benefits, if approved.",
+    "Card cross-sell, if approved.",
+    "No financial estimate: issuance depends on credit approval.",
+    "Not enough data to estimate",
+    "Ongoing",
+    "Not applicable",
+    "Available in the product catalog",
+    "Pre-screen only: approval depends on the bank’s credit assessment",
+    "Segment Mass is not eligible for this product",
+    "No approval is implied; the credit team decides. | Requires a credit assessment and income documents.",
+    "Medium"
+   ],
+   [
+    "OPP-0003",
+    "RX-0003-PLN",
+    "",
+    "No",
+    "Offer Personal Loan D01",
+    "Offer",
+    "Personal Loan D01",
+    "PL-D01",
+    "",
+    "No amount: set after discussion with the customer.",
+    50,
+    2,
+    "Rated 2 of 5 stars (score 50/100): strongest on Timing and urgency and Data readiness and feasibility; weakest on Signal and evidence relevance.",
+    "Access to credit, if approved.",
+    "Loan cross-sell, if approved.",
+    "No financial estimate: issuance depends on credit approval.",
+    "Not enough data to estimate",
+    "Loan term per product",
+    "Not applicable",
+    "Available in the product catalog",
+    "",
+    "Requires verified income data, which Kora does not hold",
+    "No approval is implied; the credit team decides. | Requires a credit assessment and income documents.",
+    "Medium"
+   ]
+  ]
+ ],
+ "recSheetRows_id": [
+  [
+   [
+    "OPP-0001",
+    "RX-0001-DEP",
+    1,
+    "Ya",
+    "Tawarkan Deposito 1 bulan dengan penempatan indikatif Rp 1,0 M",
+    "Tawarkan",
+    "Deposito 1 bulan",
+    "TD-01M",
+    1,
+    "Sekitar dua pertiga dari dana tersedia terverifikasi Rp 1,5 M, dibulatkan ke bawah ke Rp0,1 M, menyisakan Rp 0,5 M tetap likuid. Aturan alokasi demo.",
+    78,
+    4,
+    "Diberi 4 dari 5 bintang (skor 78/100): terkuat pada Relevansi sinyal dan bukti dan Potensi hasil bisnis; terlemah pada Kesiapan data dan kelayakan eksekusi. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Dapat sesuai untuk kebutuhan jangka pendek yang sudah dikonfirmasi dengan bunga tetap.",
+    "Retensi dana deposito Rp 1,0 M. Pendapatan bank: data tidak cukup untuk estimasi (margin dana tidak tersedia).",
+    "Estimasi bunga bersih Rp 2,8 jt selama 30 hari (bruto Rp 3,5 jt, pajak final 20%). Dasar: Rp 1,0 M × suku bunga indikatif demo 4.25% p.a. × 30/365. Suku bunga aktual ditetapkan saat penempatan; pencairan sebelum jatuh tempo dapat dikenai penalti.",
+    "Estimasi",
+    "30 hari",
+    "Terkunci hingga jatuh tempo; pencairan lebih awal dapat dikenai penalti",
+    "Tersedia di katalog produk | Risiko produk (Rendah) sesuai profil Moderat | Memenuhi nominal minimum (Rp 10,0 jt) | Dalam batas dana tersedia terverifikasi (Rp 1,5 M) | Suku bunga indikatif tersedia di katalog",
+    "Kebutuhan likuiditas belum tercatat: pastikan dana tidak dibutuhkan sebelum jangka waktu berakhir | Tujuan investasi belum tercatat",
+    "",
+    "Suku bunga adalah suku bunga indikatif demo. | Mengasumsikan dana tidak dibutuhkan selama 30 hari. | Berlaku batas penjaminan simpanan. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-FIF",
+    3,
+    "Ya",
+    "Evaluasi pembelian Reksa Dana Pendapatan Tetap D02 sebesar Rp 0,5 M",
+    "Beli (subscribe)",
+    "Reksa Dana Pendapatan Tetap D02",
+    "RDPT-D02",
+    0.5,
+    "Sekitar sepertiga dari dana tersedia terverifikasi Rp 1,5 M, dibulatkan ke bawah ke Rp0,1 M. Aturan alokasi demo.",
+    71,
+    4,
+    "Diberi 4 dari 5 bintang (skor 71/100): terkuat pada Waktu dan urgensi dan Relevansi sinyal dan bukti; terlemah pada Kesiapan data dan kelayakan eksekusi. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Dapat sesuai untuk tujuan pendapatan yang sudah dikonfirmasi selama 1–3 tahun.",
+    "Pembelian investasi Rp 0,5 M. Estimasi pendapatan fee penjualan Rp 2,5 jt (fee demo 0.5% dari Rp 0,5 M).",
+    "Data tidak cukup untuk estimasi: imbal hasil reksa dana tidak dijamin dan tidak ada data imbal hasil yang andal.",
+    "Data tidak cukup untuk estimasi",
+    "1–3 tahun",
+    "Dapat dicairkan, dana diterima paling lambat T+3",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 04 Agu 2027 | Risiko produk (Sedang) sesuai profil Moderat | Memenuhi nominal minimum (Rp 0,1 jt) | Dalam batas dana tersedia terverifikasi (Rp 1,5 M)",
+    "Tujuan investasi belum tercatat",
+    "",
+    "Nilai dapat turun; imbal hasil tidak dijamin. | Produk demo tanpa data kinerja. | Fee penjualan adalah nilai demo. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-BND",
+    4,
+    "Ya",
+    "Tinjau SBN Ritel seri demo SBR-D25 untuk potensi pembelian Rp 0,3 M",
+    "Beli",
+    "SBN Ritel seri demo SBR-D25",
+    "SBR-D25",
+    0.3,
+    "20% dari dana tersedia terverifikasi Rp 1,5 M, dibatasi limit seri Rp 5,0 M. Aturan alokasi demo.",
+    68,
+    3,
+    "Diberi 3 dari 5 bintang (skor 68/100): terkuat pada Waktu dan urgensi dan Relevansi sinyal dan bukti; terlemah pada Potensi hasil bisnis. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Kupon tetap jika customer dapat menahan dana tetap diinvestasikan.",
+    "Pembelian obligasi Rp 0,3 M.",
+    "Estimasi kupon bersih Rp 17,0 jt per tahun (bruto Rp 18,9 jt, pajak final 10%) selama 2 tahun. Dasar: Rp 0,3 M × kupon tetap demo 6.3% p.a. Penjualan sebelum jatuh tempo dapat untung atau rugi.",
+    "Estimasi",
+    "2 tahun (hingga 02 Okt 2028)",
+    "Pencairan awal hanya pada periode tertentu, atau dijual dengan harga pasar",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 04 Agu 2027 | Risiko produk (Rendah) sesuai profil Moderat | Memenuhi nominal minimum (Rp 1,0 jt) | Dalam batas dana tersedia terverifikasi (Rp 1,5 M) | Masa penawaran dibuka hingga 12 Okt 2026 | Suku bunga indikatif tersedia di katalog",
+    "Kebutuhan likuiditas belum tercatat: pastikan dana tidak dibutuhkan sebelum jangka waktu berakhir | Tujuan investasi belum tercatat",
+    "",
+    "Harga dapat berubah jika dijual sebelum jatuh tempo. | Kupon dan seri adalah nilai demo. | Masa penawaran dapat ditutup sebelum customer memutuskan. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-EQF",
+    "",
+    "Tidak",
+    "Evaluasi pembelian Reksa Dana Saham D04 sebesar Rp 0,5 M",
+    "Beli (subscribe)",
+    "Reksa Dana Saham D04",
+    "RDS-D04",
+    0.5,
+    "Sekitar sepertiga dari dana tersedia terverifikasi Rp 1,5 M, dibulatkan ke bawah ke Rp0,1 M. Aturan alokasi demo.",
+    63,
+    3,
+    "Diberi 3 dari 5 bintang (skor 63/100): terkuat pada Waktu dan urgensi dan Kebutuhan dan kesesuaian customer; terlemah pada Relevansi sinyal dan bukti. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Pertumbuhan jangka panjang dengan volatilitas lebih tinggi.",
+    "Pembelian investasi Rp 0,5 M. Estimasi pendapatan fee penjualan Rp 5,0 jt (fee demo 1% dari Rp 0,5 M).",
+    "Data tidak cukup untuk estimasi: imbal hasil reksa dana tidak dijamin dan tidak ada data imbal hasil yang andal.",
+    "Data tidak cukup untuk estimasi",
+    "Lebih dari 5 tahun",
+    "Dapat dicairkan, dana diterima paling lambat T+3",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 04 Agu 2027 | Memenuhi nominal minimum (Rp 0,1 jt) | Dalam batas dana tersedia terverifikasi (Rp 1,5 M)",
+    "Tujuan investasi belum tercatat",
+    "Risiko produk (Tinggi) melebihi profil risiko Moderat",
+    "Nilai dapat turun; imbal hasil tidak dijamin. | Volatilitas jangka pendek tinggi. | Fee penjualan adalah nilai demo. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0001",
+    "RX-0001-VFY",
+    2,
+    "Ya",
+    "Konfirmasi kebutuhan likuiditas dan tujuan sebelum mengusulkan produk",
+    "Verifikasi kebutuhan customer",
+    "",
+    "",
+    "",
+    "Tanpa nominal: hanya aksi engagement.",
+    75,
+    4,
+    "Diberi 4 dari 5 bintang (skor 75/100): terkuat pada Kesiapan data dan kelayakan eksekusi dan Kebutuhan dan kesesuaian customer; terlemah pada Potensi hasil bisnis.",
+    "Kebutuhan dan tujuan dikonfirmasi sebelum penawaran apa pun.",
+    "Data lebih baik untuk penawaran yang sesuai nanti.",
+    "Tidak ada estimasi keuangan untuk aksi engagement.",
+    "Data tidak cukup untuk estimasi",
+    "Hubungi sebelum 03 Okt 2026",
+    "Tidak berlaku",
+    "Tidak melibatkan produk atau transaksi",
+    "",
+    "",
+    "Menunda pembahasan produk sampai kebutuhan dikonfirmasi.",
+    "Tinggi"
+   ]
+  ],
+  [
+   [
+    "OPP-0002",
+    "RX-0002-DEP",
+    2,
+    "Ya",
+    "Tawarkan Deposito 1 bulan dengan penempatan indikatif Rp 0,6 M",
+    "Tawarkan",
+    "Deposito 1 bulan",
+    "TD-01M",
+    0.6,
+    "Sekitar dua pertiga dari dana tersedia terverifikasi Rp 0,9 M, dibulatkan ke bawah ke Rp0,1 M, menyisakan Rp 0,3 M tetap likuid. Aturan alokasi demo.",
+    72,
+    4,
+    "Diberi 4 dari 5 bintang (skor 72/100): terkuat pada Relevansi sinyal dan bukti dan Potensi hasil bisnis; terlemah pada Kebutuhan dan kesesuaian customer. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Dapat sesuai untuk kebutuhan jangka pendek yang sudah dikonfirmasi dengan bunga tetap.",
+    "Retensi dana deposito Rp 0,6 M. Pendapatan bank: data tidak cukup untuk estimasi (margin dana tidak tersedia).",
+    "Estimasi bunga bersih Rp 1,7 jt selama 30 hari (bruto Rp 2,1 jt, pajak final 20%). Dasar: Rp 0,6 M × suku bunga indikatif demo 4.25% p.a. × 30/365. Suku bunga aktual ditetapkan saat penempatan; pencairan sebelum jatuh tempo dapat dikenai penalti.",
+    "Estimasi",
+    "30 hari",
+    "Terkunci hingga jatuh tempo; pencairan lebih awal dapat dikenai penalti",
+    "Tersedia di katalog produk | Risiko produk (Rendah) sesuai profil Konservatif | Memenuhi nominal minimum (Rp 10,0 jt) | Dalam batas dana tersedia terverifikasi (Rp 0,9 M) | Suku bunga indikatif tersedia di katalog",
+    "Kebutuhan likuiditas belum tercatat: pastikan dana tidak dibutuhkan sebelum jangka waktu berakhir | Tujuan tercatat (Pendapatan rutin) berbeda dengan fungsi produk ini",
+    "",
+    "Suku bunga adalah suku bunga indikatif demo. | Mengasumsikan dana tidak dibutuhkan selama 30 hari. | Berlaku batas penjaminan simpanan. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-FIF",
+    "",
+    "Tidak",
+    "Evaluasi pembelian Reksa Dana Pendapatan Tetap D02 sebesar Rp 0,3 M",
+    "Beli (subscribe)",
+    "Reksa Dana Pendapatan Tetap D02",
+    "RDPT-D02",
+    0.3,
+    "Sekitar sepertiga dari dana tersedia terverifikasi Rp 0,9 M, dibulatkan ke bawah ke Rp0,1 M. Aturan alokasi demo.",
+    75,
+    4,
+    "Diberi 4 dari 5 bintang (skor 75/100): terkuat pada Kebutuhan dan kesesuaian customer dan Waktu dan urgensi; terlemah pada Potensi hasil bisnis.",
+    "Dapat sesuai untuk tujuan pendapatan yang sudah dikonfirmasi selama 1–3 tahun.",
+    "Pembelian investasi Rp 0,3 M. Estimasi pendapatan fee penjualan Rp 1,5 jt (fee demo 0.5% dari Rp 0,3 M).",
+    "Data tidak cukup untuk estimasi: imbal hasil reksa dana tidak dijamin dan tidak ada data imbal hasil yang andal.",
+    "Data tidak cukup untuk estimasi",
+    "1–3 tahun",
+    "Dapat dicairkan, dana diterima paling lambat T+3",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 24 Jul 2027 | Memenuhi nominal minimum (Rp 0,1 jt) | Dalam batas dana tersedia terverifikasi (Rp 0,9 M) | Sesuai tujuan tercatat (Pendapatan rutin)",
+    "",
+    "Risiko produk (Sedang) melebihi profil risiko Konservatif",
+    "Nilai dapat turun; imbal hasil tidak dijamin. | Produk demo tanpa data kinerja. | Fee penjualan adalah nilai demo. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-BND",
+    3,
+    "Ya",
+    "Tinjau SBN Ritel seri demo SBR-D25 untuk potensi pembelian Rp 0,1 M",
+    "Beli",
+    "SBN Ritel seri demo SBR-D25",
+    "SBR-D25",
+    0.1,
+    "20% dari dana tersedia terverifikasi Rp 0,9 M, dibatasi limit seri Rp 5,0 M. Aturan alokasi demo.",
+    69,
+    3,
+    "Diberi 3 dari 5 bintang (skor 69/100): terkuat pada Waktu dan urgensi dan Kesiapan data dan kelayakan eksekusi; terlemah pada Potensi hasil bisnis. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Kupon tetap jika customer dapat menahan dana tetap diinvestasikan.",
+    "Pembelian obligasi Rp 0,1 M.",
+    "Estimasi kupon bersih Rp 5,7 jt per tahun (bruto Rp 6,3 jt, pajak final 10%) selama 2 tahun. Dasar: Rp 0,1 M × kupon tetap demo 6.3% p.a. Penjualan sebelum jatuh tempo dapat untung atau rugi.",
+    "Estimasi",
+    "2 tahun (hingga 02 Okt 2028)",
+    "Pencairan awal hanya pada periode tertentu, atau dijual dengan harga pasar",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 24 Jul 2027 | Risiko produk (Rendah) sesuai profil Konservatif | Memenuhi nominal minimum (Rp 1,0 jt) | Dalam batas dana tersedia terverifikasi (Rp 0,9 M) | Masa penawaran dibuka hingga 12 Okt 2026 | Sesuai tujuan tercatat (Pendapatan rutin) | Suku bunga indikatif tersedia di katalog",
+    "Kebutuhan likuiditas belum tercatat: pastikan dana tidak dibutuhkan sebelum jangka waktu berakhir",
+    "",
+    "Harga dapat berubah jika dijual sebelum jatuh tempo. | Kupon dan seri adalah nilai demo. | Masa penawaran dapat ditutup sebelum customer memutuskan. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-EQF",
+    "",
+    "Tidak",
+    "Evaluasi pembelian Reksa Dana Saham D04 sebesar Rp 0,3 M",
+    "Beli (subscribe)",
+    "Reksa Dana Saham D04",
+    "RDS-D04",
+    0.3,
+    "Sekitar sepertiga dari dana tersedia terverifikasi Rp 0,9 M, dibulatkan ke bawah ke Rp0,1 M. Aturan alokasi demo.",
+    60,
+    3,
+    "Diberi 3 dari 5 bintang (skor 60/100): terkuat pada Waktu dan urgensi dan Kesiapan data dan kelayakan eksekusi; terlemah pada Relevansi sinyal dan bukti. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Pertumbuhan jangka panjang dengan volatilitas lebih tinggi.",
+    "Pembelian investasi Rp 0,3 M. Estimasi pendapatan fee penjualan Rp 3,0 jt (fee demo 1% dari Rp 0,3 M).",
+    "Data tidak cukup untuk estimasi: imbal hasil reksa dana tidak dijamin dan tidak ada data imbal hasil yang andal.",
+    "Data tidak cukup untuk estimasi",
+    "Lebih dari 5 tahun",
+    "Dapat dicairkan, dana diterima paling lambat T+3",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 24 Jul 2027 | Memenuhi nominal minimum (Rp 0,1 jt) | Dalam batas dana tersedia terverifikasi (Rp 0,9 M)",
+    "Tujuan tercatat (Pendapatan rutin) berbeda dengan fungsi produk ini",
+    "Risiko produk (Tinggi) melebihi profil risiko Konservatif",
+    "Nilai dapat turun; imbal hasil tidak dijamin. | Volatilitas jangka pendek tinggi. | Fee penjualan adalah nilai demo. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0002",
+    "RX-0002-VFY",
+    1,
+    "Ya",
+    "Konfirmasi kebutuhan likuiditas dan tujuan sebelum mengusulkan produk",
+    "Verifikasi kebutuhan customer",
+    "",
+    "",
+    "",
+    "Tanpa nominal: hanya aksi engagement.",
+    75,
+    4,
+    "Diberi 4 dari 5 bintang (skor 75/100): terkuat pada Kesiapan data dan kelayakan eksekusi dan Kebutuhan dan kesesuaian customer; terlemah pada Potensi hasil bisnis.",
+    "Kebutuhan dan tujuan dikonfirmasi sebelum penawaran apa pun.",
+    "Data lebih baik untuk penawaran yang sesuai nanti.",
+    "Tidak ada estimasi keuangan untuk aksi engagement.",
+    "Data tidak cukup untuk estimasi",
+    "Hubungi sebelum 03 Okt 2026",
+    "Tidak berlaku",
+    "Tidak melibatkan produk atau transaksi",
+    "",
+    "",
+    "Menunda pembahasan produk sampai kebutuhan dikonfirmasi.",
+    "Tinggi"
+   ]
+  ],
+  [
+   [
+    "OPP-0003",
+    "RX-0003-VFY",
+    1,
+    "Ya",
+    "Telepon untuk re-engagement dan memahami kebutuhan saat ini",
+    "Tindak lanjut",
+    "",
+    "",
+    "",
+    "Tanpa nominal: hanya aksi engagement.",
+    77,
+    4,
+    "Diberi 4 dari 5 bintang (skor 77/100): terkuat pada Kesiapan data dan kelayakan eksekusi dan Kebutuhan dan kesesuaian customer; terlemah pada Potensi hasil bisnis.",
+    "Customer terhubung kembali dan kebutuhannya dipahami.",
+    "Re-engagement customer.",
+    "Tidak ada estimasi keuangan untuk aksi engagement.",
+    "Data tidak cukup untuk estimasi",
+    "Hubungi sebelum 05 Okt 2026",
+    "Tidak berlaku",
+    "Tidak melibatkan produk atau transaksi",
+    "",
+    "",
+    "Menunda pembahasan produk sampai kebutuhan dikonfirmasi.",
+    "Tinggi"
+   ],
+   [
+    "OPP-0003",
+    "RX-0003-MMF",
+    "",
+    "Tidak",
+    "Evaluasi pembelian Reksa Dana Pasar Uang D01",
+    "Beli (subscribe)",
+    "Reksa Dana Pasar Uang D01",
+    "RDPU-D01",
+    "",
+    "Setengah dari posisi kas Rp 0,1 M (turunan dari data portofolio, belum diverifikasi). Aturan alokasi demo.",
+    66,
+    3,
+    "Diberi 3 dari 5 bintang (skor 66/100): terkuat pada Kebutuhan dan kesesuaian customer dan Kesiapan data dan kelayakan eksekusi; terlemah pada Potensi hasil bisnis. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Dana tetap likuid sambil diinvestasikan di reksa dana berisiko rendah.",
+    "Pembelian investasi —. Tidak ada fee penjualan untuk produk ini.",
+    "Data tidak cukup untuk estimasi: imbal hasil reksa dana tidak dijamin dan tidak ada data imbal hasil yang andal.",
+    "Data tidak cukup untuk estimasi",
+    "Jangka pendek, di bawah 1 tahun",
+    "Dapat dicairkan, dana diterima T+1",
+    "Tersedia di katalog produk | Profil risiko berlaku hingga 13 Jul 2027 | Risiko produk (Rendah) sesuai profil Agresif",
+    "Tujuan investasi belum tercatat",
+    "Tidak ada posisi kas yang tersedia untuk opsi ini",
+    "Nilai dapat turun; imbal hasil tidak dijamin. | Produk demo tanpa data kinerja. | Nominal adalah usulan indikatif, bukan instruksi.",
+    "Sedang"
+   ],
+   [
+    "OPP-0003",
+    "RX-0003-CCD",
+    "",
+    "Tidak",
+    "Tawarkan Kartu Kredit Platinum D01",
+    "Tawarkan",
+    "Kartu Kredit Platinum D01",
+    "CC-D01",
+    "",
+    "Tanpa nominal: ditentukan setelah diskusi dengan customer.",
+    54,
+    2,
+    "Diberi 2 dari 5 bintang (skor 54/100): terkuat pada Waktu dan urgensi dan Kesiapan data dan kelayakan eksekusi; terlemah pada Relevansi sinyal dan bukti. Ditandai Perlu verifikasi karena data customer yang dibutuhkan belum ada.",
+    "Manfaat kartu, jika disetujui.",
+    "Cross-sell kartu, jika disetujui.",
+    "Tidak ada estimasi keuangan: penerbitan bergantung pada persetujuan kredit.",
+    "Data tidak cukup untuk estimasi",
+    "Berkelanjutan",
+    "Tidak berlaku",
+    "Tersedia di katalog produk",
+    "Hanya pra-seleksi: persetujuan bergantung pada penilaian kredit bank",
+    "Segmen Mass tidak layak untuk produk ini",
+    "Tidak ada persetujuan yang tersirat; tim kredit yang memutuskan. | Membutuhkan penilaian kredit dan dokumen penghasilan.",
+    "Sedang"
+   ],
+   [
+    "OPP-0003",
+    "RX-0003-PLN",
+    "",
+    "Tidak",
+    "Tawarkan Kredit Tanpa Agunan D01",
+    "Tawarkan",
+    "Kredit Tanpa Agunan D01",
+    "PL-D01",
+    "",
+    "Tanpa nominal: ditentukan setelah diskusi dengan customer.",
+    50,
+    2,
+    "Diberi 2 dari 5 bintang (skor 50/100): terkuat pada Waktu dan urgensi dan Kesiapan data dan kelayakan eksekusi; terlemah pada Relevansi sinyal dan bukti.",
+    "Akses kredit, jika disetujui.",
+    "Cross-sell pinjaman, jika disetujui.",
+    "Tidak ada estimasi keuangan: penerbitan bergantung pada persetujuan kredit.",
+    "Data tidak cukup untuk estimasi",
+    "Tenor pinjaman sesuai produk",
+    "Tidak berlaku",
+    "Tersedia di katalog produk",
+    "",
+    "Membutuhkan data penghasilan terverifikasi, yang tidak ada di Kora",
+    "Tidak ada persetujuan yang tersirat; tim kredit yang memutuskan. | Membutuhkan penilaian kredit dan dokumen penghasilan.",
+    "Sedang"
+   ]
+  ]
+ ],
+ "rxFor": {
+  "OPP-0001": {
+   "all": [
+    {
+     "act": "offer",
+     "amt": 1,
+     "cat": "dep",
+     "code": "TD-01M",
+     "elig": true,
+     "id": "RX-0001-DEP",
+     "rank": 1,
+     "score": 78,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.5,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": true,
+     "id": "RX-0001-FIF",
+     "rank": 3,
+     "score": 71,
+     "stars": 4
+    },
+    {
+     "act": "buy",
+     "amt": 0.3,
+     "cat": "bond",
+     "code": "SBR-D25",
+     "elig": true,
+     "id": "RX-0001-BND",
+     "rank": 4,
+     "score": 68,
+     "stars": 3
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.5,
+     "cat": "eq",
+     "code": "RDS-D04",
+     "elig": false,
+     "id": "RX-0001-EQF",
+     "rank": null,
+     "score": 63,
+     "stars": 3
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0001-VFY",
+     "rank": 2,
+     "score": 75,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0001-EQF"
+   ],
+   "ranked": [
+    "RX-0001-DEP",
+    "RX-0001-VFY",
+    "RX-0001-FIF",
+    "RX-0001-BND"
+   ]
+  },
+  "OPP-0002": {
+   "all": [
+    {
+     "act": "offer",
+     "amt": 0.6,
+     "cat": "dep",
+     "code": "TD-01M",
+     "elig": true,
+     "id": "RX-0002-DEP",
+     "rank": 2,
+     "score": 72,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.3,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": false,
+     "id": "RX-0002-FIF",
+     "rank": null,
+     "score": 75,
+     "stars": 4
+    },
+    {
+     "act": "buy",
+     "amt": 0.1,
+     "cat": "bond",
+     "code": "SBR-D25",
+     "elig": true,
+     "id": "RX-0002-BND",
+     "rank": 3,
+     "score": 69,
+     "stars": 3
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.3,
+     "cat": "eq",
+     "code": "RDS-D04",
+     "elig": false,
+     "id": "RX-0002-EQF",
+     "rank": null,
+     "score": 60,
+     "stars": 3
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0002-VFY",
+     "rank": 1,
+     "score": 75,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0002-FIF",
+    "RX-0002-EQF"
+   ],
+   "ranked": [
+    "RX-0002-VFY",
+    "RX-0002-DEP",
+    "RX-0002-BND"
+   ]
+  },
+  "OPP-0003": {
+   "all": [
+    {
+     "act": "reengage",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0003-VFY",
+     "rank": 1,
+     "score": 77,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": false,
+     "id": "RX-0003-MMF",
+     "rank": null,
+     "score": 66,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": false,
+     "id": "RX-0003-CCD",
+     "rank": null,
+     "score": 54,
+     "stars": 2
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0003-PLN",
+     "rank": null,
+     "score": 50,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0003-MMF",
+    "RX-0003-CCD",
+    "RX-0003-PLN"
+   ],
+   "ranked": [
+    "RX-0003-VFY"
+   ]
+  },
+  "OPP-0004": {
+   "all": [
+    {
+     "act": "offer",
+     "amt": 1.3,
+     "cat": "dep",
+     "code": "TD-01M",
+     "elig": true,
+     "id": "RX-0004-DEP",
+     "rank": 2,
+     "score": 75,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.6,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": true,
+     "id": "RX-0004-FIF",
+     "rank": 3,
+     "score": 68,
+     "stars": 3
+    },
+    {
+     "act": "buy",
+     "amt": 0.4,
+     "cat": "bond",
+     "code": "SBR-D25",
+     "elig": true,
+     "id": "RX-0004-BND",
+     "rank": 4,
+     "score": 65,
+     "stars": 3
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.6,
+     "cat": "eq",
+     "code": "RDS-D04",
+     "elig": false,
+     "id": "RX-0004-EQF",
+     "rank": null,
+     "score": 68,
+     "stars": 3
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0004-VFY",
+     "rank": 1,
+     "score": 75,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0004-EQF"
+   ],
+   "ranked": [
+    "RX-0004-VFY",
+    "RX-0004-DEP",
+    "RX-0004-FIF",
+    "RX-0004-BND"
+   ]
+  },
+  "OPP-0005": {
+   "all": [
+    {
+     "act": "renew",
+     "amt": 1.2,
+     "cat": "dep",
+     "code": "TD-03M",
+     "elig": true,
+     "id": "RX-0005-RNW",
+     "rank": 1,
+     "score": 84,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.6,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": true,
+     "id": "RX-0005-FIF",
+     "rank": 4,
+     "score": 73,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 1.2,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": true,
+     "id": "RX-0005-MMF",
+     "rank": 2,
+     "score": 78,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0005-VFY",
+     "rank": 3,
+     "score": 76,
+     "stars": 4
+    }
+   ],
+   "excluded": [],
+   "ranked": [
+    "RX-0005-RNW",
+    "RX-0005-MMF",
+    "RX-0005-VFY",
+    "RX-0005-FIF"
+   ]
+  },
+  "OPP-0006": {
+   "all": [
+    {
+     "act": "review",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0006-VFY",
+     "rank": 2,
+     "score": 67,
+     "stars": 3
+    },
+    {
+     "act": "switch",
+     "amt": 0.6,
+     "cat": "bal",
+     "code": "RDC-D03",
+     "elig": true,
+     "id": "RX-0006-SWT",
+     "rank": 1,
+     "score": 72,
+     "stars": 4
+    },
+    {
+     "act": "offer",
+     "amt": 0.6,
+     "cat": "dep",
+     "code": "TD-03M",
+     "elig": true,
+     "id": "RX-0006-DEP",
+     "rank": 3,
+     "score": 67,
+     "stars": 3
+    }
+   ],
+   "excluded": [],
+   "ranked": [
+    "RX-0006-SWT",
+    "RX-0006-VFY",
+    "RX-0006-DEP"
+   ]
+  },
+  "OPP-0007": {
+   "all": [
+    {
+     "act": "reengage",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0007-VFY",
+     "rank": 1,
+     "score": 79,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": false,
+     "id": "RX-0007-MMF",
+     "rank": null,
+     "score": 62,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": false,
+     "id": "RX-0007-CCD",
+     "rank": null,
+     "score": 56,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0007-PLN",
+     "rank": null,
+     "score": 52,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0007-MMF",
+    "RX-0007-CCD",
+    "RX-0007-PLN"
+   ],
+   "ranked": [
+    "RX-0007-VFY"
+   ]
+  },
+  "OPP-0008": {
+   "all": [
+    {
+     "act": "renew",
+     "amt": 0.8,
+     "cat": "dep",
+     "code": "TD-03M",
+     "elig": true,
+     "id": "RX-0008-RNW",
+     "rank": 1,
+     "score": 79,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.4,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": true,
+     "id": "RX-0008-FIF",
+     "rank": 2,
+     "score": 79,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.8,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": true,
+     "id": "RX-0008-MMF",
+     "rank": 4,
+     "score": 74,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0008-VFY",
+     "rank": 3,
+     "score": 75,
+     "stars": 4
+    }
+   ],
+   "excluded": [],
+   "ranked": [
+    "RX-0008-RNW",
+    "RX-0008-FIF",
+    "RX-0008-VFY",
+    "RX-0008-MMF"
+   ]
+  },
+  "OPP-0009": {
+   "all": [
+    {
+     "act": "reengage",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0009-VFY",
+     "rank": 1,
+     "score": 77,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.5,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": true,
+     "id": "RX-0009-MMF",
+     "rank": 2,
+     "score": 66,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": true,
+     "id": "RX-0009-CCD",
+     "rank": 3,
+     "score": 54,
+     "stars": 2
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0009-PLN",
+     "rank": null,
+     "score": 50,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0009-PLN"
+   ],
+   "ranked": [
+    "RX-0009-VFY",
+    "RX-0009-MMF",
+    "RX-0009-CCD"
+   ]
+  },
+  "OPP-0010": {
+   "all": [
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "ins",
+     "code": "INS-D01",
+     "elig": true,
+     "id": "RX-0010-INS",
+     "rank": 1,
+     "score": 77,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0010-VFY",
+     "rank": 2,
+     "score": 73,
+     "stars": 4
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": false,
+     "id": "RX-0010-CCD",
+     "rank": null,
+     "score": 57,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0010-PLN",
+     "rank": null,
+     "score": 52,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0010-CCD",
+    "RX-0010-PLN"
+   ],
+   "ranked": [
+    "RX-0010-INS",
+    "RX-0010-VFY"
+   ]
+  },
+  "OPP-0011": {
+   "all": [
+    {
+     "act": "buy",
+     "amt": 0.9,
+     "cat": "bond",
+     "code": "SBR-D25",
+     "elig": true,
+     "id": "RX-0011-RNB",
+     "rank": 2,
+     "score": 72,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.4,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": false,
+     "id": "RX-0011-FIF",
+     "rank": null,
+     "score": 68,
+     "stars": 3
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.9,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": true,
+     "id": "RX-0011-MMF",
+     "rank": 3,
+     "score": 72,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0011-VFY",
+     "rank": 1,
+     "score": 72,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0011-FIF"
+   ],
+   "ranked": [
+    "RX-0011-VFY",
+    "RX-0011-RNB",
+    "RX-0011-MMF"
+   ]
+  },
+  "OPP-0012": {
+   "all": [
+    {
+     "act": "review",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0012-VFY",
+     "rank": 2,
+     "score": 67,
+     "stars": 3
+    },
+    {
+     "act": "switch",
+     "amt": 0.1,
+     "cat": "bal",
+     "code": "RDC-D03",
+     "elig": true,
+     "id": "RX-0012-SWT",
+     "rank": 3,
+     "score": 65,
+     "stars": 3
+    },
+    {
+     "act": "offer",
+     "amt": 0.5,
+     "cat": "dep",
+     "code": "TD-03M",
+     "elig": true,
+     "id": "RX-0012-DEP",
+     "rank": 1,
+     "score": 74,
+     "stars": 4
+    }
+   ],
+   "excluded": [],
+   "ranked": [
+    "RX-0012-DEP",
+    "RX-0012-VFY",
+    "RX-0012-SWT"
+   ]
+  },
+  "OPP-0013": {
+   "all": [
+    {
+     "act": "offer",
+     "amt": 0.4,
+     "cat": "dep",
+     "code": "TD-01M",
+     "elig": true,
+     "id": "RX-0013-DEP",
+     "rank": 1,
+     "score": 77,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.2,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": true,
+     "id": "RX-0013-FIF",
+     "rank": 3,
+     "score": 70,
+     "stars": 4
+    },
+    {
+     "act": "buy",
+     "amt": 0.1,
+     "cat": "bond",
+     "code": "SBR-D25",
+     "elig": true,
+     "id": "RX-0013-BND",
+     "rank": 4,
+     "score": 68,
+     "stars": 3
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.2,
+     "cat": "eq",
+     "code": "RDS-D04",
+     "elig": false,
+     "id": "RX-0013-EQF",
+     "rank": null,
+     "score": 63,
+     "stars": 3
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0013-VFY",
+     "rank": 2,
+     "score": 75,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0013-EQF"
+   ],
+   "ranked": [
+    "RX-0013-DEP",
+    "RX-0013-VFY",
+    "RX-0013-FIF",
+    "RX-0013-BND"
+   ]
+  },
+  "OPP-0014": {
+   "all": [
+    {
+     "act": "reengage",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0014-VFY",
+     "rank": 1,
+     "score": 78,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": false,
+     "id": "RX-0014-MMF",
+     "rank": null,
+     "score": 61,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": false,
+     "id": "RX-0014-CCD",
+     "rank": null,
+     "score": 55,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0014-PLN",
+     "rank": null,
+     "score": 51,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0014-MMF",
+    "RX-0014-CCD",
+    "RX-0014-PLN"
+   ],
+   "ranked": [
+    "RX-0014-VFY"
+   ]
+  },
+  "OPP-0015": {
+   "all": [
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "ins",
+     "code": "INS-D01",
+     "elig": true,
+     "id": "RX-0015-INS",
+     "rank": 1,
+     "score": 75,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0015-VFY",
+     "rank": 2,
+     "score": 71,
+     "stars": 4
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": true,
+     "id": "RX-0015-CCD",
+     "rank": 3,
+     "score": 55,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0015-PLN",
+     "rank": null,
+     "score": 50,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0015-PLN"
+   ],
+   "ranked": [
+    "RX-0015-INS",
+    "RX-0015-VFY",
+    "RX-0015-CCD"
+   ]
+  },
+  "OPP-0016": {
+   "all": [
+    {
+     "act": "review",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0016-VFY",
+     "rank": 1,
+     "score": 77,
+     "stars": 4
+    },
+    {
+     "act": "switch",
+     "amt": 0.2,
+     "cat": "bal",
+     "code": "RDC-D03",
+     "elig": true,
+     "id": "RX-0016-SWT",
+     "rank": 2,
+     "score": 76,
+     "stars": 4
+    },
+    {
+     "act": "offer",
+     "amt": 0.2,
+     "cat": "dep",
+     "code": "TD-03M",
+     "elig": true,
+     "id": "RX-0016-DEP",
+     "rank": 3,
+     "score": 62,
+     "stars": 3
+    }
+   ],
+   "excluded": [],
+   "ranked": [
+    "RX-0016-VFY",
+    "RX-0016-SWT",
+    "RX-0016-DEP"
+   ]
+  },
+  "OPP-0017": {
+   "all": [
+    {
+     "act": "renew",
+     "amt": 0.4,
+     "cat": "dep",
+     "code": "TD-03M",
+     "elig": true,
+     "id": "RX-0017-RNW",
+     "rank": 1,
+     "score": 81,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.2,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": false,
+     "id": "RX-0017-FIF",
+     "rank": null,
+     "score": 73,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.4,
+     "cat": "mm",
+     "code": "RDPU-D01",
+     "elig": true,
+     "id": "RX-0017-MMF",
+     "rank": 3,
+     "score": 75,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0017-VFY",
+     "rank": 2,
+     "score": 76,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0017-FIF"
+   ],
+   "ranked": [
+    "RX-0017-RNW",
+    "RX-0017-VFY",
+    "RX-0017-MMF"
+   ]
+  },
+  "OPP-0018": {
+   "all": [
+    {
+     "act": "subscribe",
+     "amt": 0.1,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": true,
+     "id": "RX-0018-CMP",
+     "rank": 1,
+     "score": 76,
+     "stars": 4
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0018-VFY",
+     "rank": 2,
+     "score": 60,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "cc",
+     "code": "CC-D01",
+     "elig": true,
+     "id": "RX-0018-CCD",
+     "rank": 3,
+     "score": 55,
+     "stars": 3
+    },
+    {
+     "act": "offer0",
+     "amt": null,
+     "cat": "loan",
+     "code": "PL-D01",
+     "elig": false,
+     "id": "RX-0018-PLN",
+     "rank": null,
+     "score": 50,
+     "stars": 2
+    }
+   ],
+   "excluded": [
+    "RX-0018-PLN"
+   ],
+   "ranked": [
+    "RX-0018-CMP",
+    "RX-0018-VFY",
+    "RX-0018-CCD"
+   ]
+  },
+  "OPP-0019": {
+   "all": [
+    {
+     "act": "offer",
+     "amt": 0.7,
+     "cat": "dep",
+     "code": "TD-01M",
+     "elig": true,
+     "id": "RX-0019-DEP",
+     "rank": 2,
+     "score": 75,
+     "stars": 4
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.3,
+     "cat": "fif",
+     "code": "RDPT-D02",
+     "elig": false,
+     "id": "RX-0019-FIF",
+     "rank": null,
+     "score": 70,
+     "stars": 4
+    },
+    {
+     "act": "buy",
+     "amt": 0.2,
+     "cat": "bond",
+     "code": "SBR-D25",
+     "elig": true,
+     "id": "RX-0019-BND",
+     "rank": 3,
+     "score": 65,
+     "stars": 3
+    },
+    {
+     "act": "subscribe",
+     "amt": 0.3,
+     "cat": "eq",
+     "code": "RDS-D04",
+     "elig": false,
+     "id": "RX-0019-EQF",
+     "rank": null,
+     "score": 63,
+     "stars": 3
+    },
+    {
+     "act": "verify",
+     "amt": null,
+     "cat": null,
+     "code": null,
+     "elig": true,
+     "id": "RX-0019-VFY",
+     "rank": 1,
+     "score": 75,
+     "stars": 4
+    }
+   ],
+   "excluded": [
+    "RX-0019-FIF",
+    "RX-0019-EQF"
+   ],
+   "ranked": [
+    "RX-0019-VFY",
+    "RX-0019-DEP",
+    "RX-0019-BND"
+   ]
+  }
+ },
+ "srEval": {
+  "SRL-001": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 2,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 2,
+    "nNew": 0,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 17,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0001",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0004",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 17,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 2,
+    "neMiss": 2,
+    "neStale": 0,
+    "nomatch": 17,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 1,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 1,
+    "nNew": 0,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 8,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0004",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-002": {
+   "live": {
+    "evald": 19,
+    "flood": true,
+    "matched": 12,
+    "nCool": 1,
+    "nDef": 0,
+    "nEx": 3,
+    "nNew": 8,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 7,
+    "pct": 63,
+    "rows": [
+     [
+      "CUS-0001",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0003",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0005",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0007",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0009",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0011",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0013",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0014",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0016",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0017",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0018",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 0,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 19,
+    "neMiss": 19,
+    "neStale": 0,
+    "nomatch": 0,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 4,
+    "nCool": 1,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 3,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 5,
+    "pct": 44,
+    "rows": [
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0014",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0016",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0018",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-003": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 3,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 3,
+    "nNew": 0,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 16,
+    "pct": 16,
+    "rows": [
+     [
+      "CUS-0005",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0011",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 0,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 19,
+    "neMiss": 19,
+    "neStale": 0,
+    "nomatch": 0,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 1,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 1,
+    "nNew": 0,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 8,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-004": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 3,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 3,
+    "nNew": 0,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 16,
+    "pct": 16,
+    "rows": [
+     [
+      "CUS-0006",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0012",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0016",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 0,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 19,
+    "neMiss": 19,
+    "neStale": 0,
+    "nomatch": 0,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 3,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 3,
+    "nNew": 0,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 6,
+    "pct": 33,
+    "rows": [
+     [
+      "CUS-0006",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0012",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0016",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-005": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 3,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 1,
+    "nNew": 2,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 16,
+    "pct": 16,
+    "rows": [
+     [
+      "CUS-0006",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0009",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0015",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 16,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 3,
+    "neMiss": 3,
+    "neStale": 0,
+    "nomatch": 16,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 1,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 1,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 8,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0006",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-006": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 2,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 2,
+    "nNew": 0,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 17,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0001",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0004",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 6,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 13,
+    "neMiss": 13,
+    "neStale": 0,
+    "nomatch": 6,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 1,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 1,
+    "nNew": 0,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 8,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0004",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-007": {
+   "live": {
+    "evald": 19,
+    "flood": true,
+    "matched": 7,
+    "nCool": 1,
+    "nDef": 0,
+    "nEx": 2,
+    "nNew": 4,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 12,
+    "pct": 37,
+    "rows": [
+     [
+      "CUS-0003",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0007",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0010",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0013",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0014",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0017",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 12,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 7,
+    "neMiss": 7,
+    "neStale": 0,
+    "nomatch": 12,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 3,
+    "nCool": 1,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 2,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 6,
+    "pct": 33,
+    "rows": [
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0010",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0014",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-008": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 1,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 1,
+    "nNew": 0,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 18,
+    "pct": 5,
+    "rows": [
+     [
+      "CUS-0009",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 12,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 7,
+    "neMiss": 7,
+    "neStale": 0,
+    "nomatch": 12,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 9,
+    "pct": 0,
+    "rows": [],
+    "stale": 10
+   }
+  },
+  "SRL-009": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 2,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 2,
+    "nNew": 0,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 17,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0005",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 0,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 19,
+    "neMiss": 19,
+    "neStale": 0,
+    "nomatch": 0,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 1,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 1,
+    "nNew": 0,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 8,
+    "pct": 11,
+    "rows": [
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  },
+  "SRL-010": {
+   "live": {
+    "evald": 19,
+    "flood": false,
+    "matched": 3,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 3,
+    "ne": 0,
+    "neMiss": 0,
+    "neStale": 0,
+    "nomatch": 16,
+    "pct": 16,
+    "rows": [
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0009",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0018",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 0
+   },
+   "missing": {
+    "evald": 0,
+    "flood": false,
+    "matched": 0,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 0,
+    "ne": 19,
+    "neMiss": 19,
+    "neStale": 0,
+    "nomatch": 0,
+    "pct": 0,
+    "rows": [],
+    "stale": 0
+   },
+   "stale": {
+    "evald": 9,
+    "flood": false,
+    "matched": 2,
+    "nCool": 0,
+    "nDef": 0,
+    "nEx": 0,
+    "nNew": 2,
+    "ne": 10,
+    "neMiss": 0,
+    "neStale": 10,
+    "nomatch": 7,
+    "pct": 22,
+    "rows": [
+     [
+      "CUS-0008",
+      "match",
+      "",
+      1
+     ],
+     [
+      "CUS-0018",
+      "match",
+      "",
+      1
+     ]
+    ],
+    "stale": 10
+   }
+  }
+ }
+}

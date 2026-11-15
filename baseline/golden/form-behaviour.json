@@ -1,0 +1,3066 @@
+{
+ "cases": [
+  {
+   "args": {
+    "v": ""
+   },
+   "id": "fmtNum.0",
+   "op": "fmtNum",
+   "result": ""
+  },
+  {
+   "args": {
+    "v": "0"
+   },
+   "id": "fmtNum.1",
+   "op": "fmtNum",
+   "result": "0"
+  },
+  {
+   "args": {
+    "v": "00012"
+   },
+   "id": "fmtNum.2",
+   "op": "fmtNum",
+   "result": "12"
+  },
+  {
+   "args": {
+    "v": "1234"
+   },
+   "id": "fmtNum.3",
+   "op": "fmtNum",
+   "result": "1,234"
+  },
+  {
+   "args": {
+    "v": "1234567"
+   },
+   "id": "fmtNum.4",
+   "op": "fmtNum",
+   "result": "1,234,567"
+  },
+  {
+   "args": {
+    "v": "1234567.891"
+   },
+   "id": "fmtNum.5",
+   "op": "fmtNum",
+   "result": "1,234,567.891"
+  },
+  {
+   "args": {
+    "v": "12345.6.7"
+   },
+   "id": "fmtNum.6",
+   "op": "fmtNum",
+   "result": "12,345.67"
+  },
+  {
+   "args": {
+    "v": "-1234"
+   },
+   "id": "fmtNum.7",
+   "op": "fmtNum",
+   "result": "-1,234"
+  },
+  {
+   "args": {
+    "v": "-"
+   },
+   "id": "fmtNum.8",
+   "op": "fmtNum",
+   "result": "-"
+  },
+  {
+   "args": {
+    "v": "- 5"
+   },
+   "id": "fmtNum.9",
+   "op": "fmtNum",
+   "result": "-5"
+  },
+  {
+   "args": {
+    "v": "abc"
+   },
+   "id": "fmtNum.10",
+   "op": "fmtNum",
+   "result": ""
+  },
+  {
+   "args": {
+    "v": "1a2b3"
+   },
+   "id": "fmtNum.11",
+   "op": "fmtNum",
+   "result": "123"
+  },
+  {
+   "args": {
+    "v": "0.5"
+   },
+   "id": "fmtNum.12",
+   "op": "fmtNum",
+   "result": "0.5"
+  },
+  {
+   "args": {
+    "v": "000.5"
+   },
+   "id": "fmtNum.13",
+   "op": "fmtNum",
+   "result": "0.5"
+  },
+  {
+   "args": {
+    "v": ".5"
+   },
+   "id": "fmtNum.14",
+   "op": "fmtNum",
+   "result": ".5"
+  },
+  {
+   "args": {
+    "v": "1."
+   },
+   "id": "fmtNum.15",
+   "op": "fmtNum",
+   "result": "1."
+  },
+  {
+   "args": {
+    "v": "Rp 1,000,000"
+   },
+   "id": "fmtNum.16",
+   "op": "fmtNum",
+   "result": "1,000,000"
+  },
+  {
+   "args": {
+    "v": "١٢٣"
+   },
+   "id": "fmtNum.17",
+   "op": "fmtNum",
+   "result": ""
+  },
+  {
+   "args": {
+    "v": "  42  "
+   },
+   "id": "fmtNum.18",
+   "op": "fmtNum",
+   "result": "42"
+  },
+  {
+   "args": {
+    "v": "-0"
+   },
+   "id": "fmtNum.19",
+   "op": "fmtNum",
+   "result": "-0"
+  },
+  {
+   "args": {
+    "v": "1,2,3,4,5,6,7"
+   },
+   "id": "fmtNum.20",
+   "op": "fmtNum",
+   "result": "1,234,567"
+  },
+  {
+   "args": {
+    "v": ""
+   },
+   "id": "ffDig.0",
+   "op": "ffDig",
+   "result": ""
+  },
+  {
+   "args": {
+    "v": "abc"
+   },
+   "id": "ffDig.1",
+   "op": "ffDig",
+   "result": ""
+  },
+  {
+   "args": {
+    "v": "12 34"
+   },
+   "id": "ffDig.2",
+   "op": "ffDig",
+   "result": "1234"
+  },
+  {
+   "args": {
+    "v": "+62 812-345"
+   },
+   "id": "ffDig.3",
+   "op": "ffDig",
+   "result": "62812345"
+  },
+  {
+   "args": {
+    "v": "٣٤"
+   },
+   "id": "ffDig.4",
+   "op": "ffDig",
+   "result": ""
+  },
+  {
+   "args": {
+    "v": " 0 "
+   },
+   "id": "ffDig.5",
+   "op": "ffDig",
+   "result": "0"
+  },
+  {
+   "args": {
+    "v": ""
+   },
+   "id": "pwScore.0",
+   "op": "pwScore",
+   "result": 0
+  },
+  {
+   "args": {
+    "v": "a"
+   },
+   "id": "pwScore.1",
+   "op": "pwScore",
+   "result": 1
+  },
+  {
+   "args": {
+    "v": "abcdefg"
+   },
+   "id": "pwScore.2",
+   "op": "pwScore",
+   "result": 1
+  },
+  {
+   "args": {
+    "v": "abcdefgh"
+   },
+   "id": "pwScore.3",
+   "op": "pwScore",
+   "result": 1
+  },
+  {
+   "args": {
+    "v": "Abcdefgh"
+   },
+   "id": "pwScore.4",
+   "op": "pwScore",
+   "result": 2
+  },
+  {
+   "args": {
+    "v": "Abcdefg1"
+   },
+   "id": "pwScore.5",
+   "op": "pwScore",
+   "result": 3
+  },
+  {
+   "args": {
+    "v": "Abcdefg1!"
+   },
+   "id": "pwScore.6",
+   "op": "pwScore",
+   "result": 4
+  },
+  {
+   "args": {
+    "v": "abcdefghijkl"
+   },
+   "id": "pwScore.7",
+   "op": "pwScore",
+   "result": 2
+  },
+  {
+   "args": {
+    "v": "Abcdefghijkl"
+   },
+   "id": "pwScore.8",
+   "op": "pwScore",
+   "result": 3
+  },
+  {
+   "args": {
+    "v": "12345678"
+   },
+   "id": "pwScore.9",
+   "op": "pwScore",
+   "result": 2
+  },
+  {
+   "args": {
+    "v": "1"
+   },
+   "id": "pwScore.10",
+   "op": "pwScore",
+   "result": 1
+  },
+  {
+   "args": {
+    "v": "!"
+   },
+   "id": "pwScore.11",
+   "op": "pwScore",
+   "result": 1
+  },
+  {
+   "args": {
+    "v": "Aa"
+   },
+   "id": "pwScore.12",
+   "op": "pwScore",
+   "result": 1
+  },
+  {
+   "args": {
+    "v": "Aa1"
+   },
+   "id": "pwScore.13",
+   "op": "pwScore",
+   "result": 2
+  },
+  {
+   "args": {
+    "v": "Aa1!"
+   },
+   "id": "pwScore.14",
+   "op": "pwScore",
+   "result": 3
+  },
+  {
+   "args": {
+    "v": "aaaaaaaaaaaaaaaaaaaa"
+   },
+   "id": "pwScore.15",
+   "op": "pwScore",
+   "result": 2
+  },
+  {
+   "args": {
+    "v": "        "
+   },
+   "id": "pwScore.16",
+   "op": "pwScore",
+   "result": 2
+  },
+  {
+   "args": {
+    "v": "Passw0rd"
+   },
+   "id": "pwScore.17",
+   "op": "pwScore",
+   "result": 3
+  },
+  {
+   "args": {
+    "v": "P@ssw0rd!x"
+   },
+   "id": "pwScore.18",
+   "op": "pwScore",
+   "result": 4
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "1234567890123456"
+     }
+    ]
+   },
+   "id": "grp.ktp.0",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "1234 5678 9012 3456"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "12345678901234567890"
+     }
+    ]
+   },
+   "id": "grp.ktp.1",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "1234 5678 9012 3456"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "1234 5678"
+     }
+    ]
+   },
+   "id": "grp.ktp.2",
+   "op": "grp",
+   "result": [
+    {
+     "c": 9,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "8/16 digits",
+     "inv": null,
+     "v": "1234 5678"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "abcd1234"
+     }
+    ]
+   },
+   "id": "grp.ktp.3",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "4/16 digits",
+     "inv": null,
+     "v": "1234"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": ""
+     }
+    ]
+   },
+   "id": "grp.ktp.4",
+   "op": "grp",
+   "result": [
+    {
+     "c": 0,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "0/16 digits",
+     "inv": null,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "npwp",
+    "max": 15,
+    "steps": [
+     {
+      "caret": null,
+      "val": "123456789012345"
+     }
+    ]
+   },
+   "id": "grp.npwp.0",
+   "op": "grp",
+   "result": [
+    {
+     "c": 18,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "15/15 digits",
+     "inv": null,
+     "v": "1234 5678 9012 345"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "npwp",
+    "max": 15,
+    "steps": [
+     {
+      "caret": null,
+      "val": "1234567890123456"
+     }
+    ]
+   },
+   "id": "grp.npwp.1",
+   "op": "grp",
+   "result": [
+    {
+     "c": 18,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "15/15 digits",
+     "inv": null,
+     "v": "1234 5678 9012 345"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "4242424242424242"
+     }
+    ]
+   },
+   "id": "grp.card.0",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "4242 4242 4242 4242"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "4242 4242 4242 4242"
+     }
+    ]
+   },
+   "id": "grp.card.1",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "4242 4242 4242 4242"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": 2,
+      "val": "1234"
+     }
+    ]
+   },
+   "id": "grp.card.2",
+   "op": "grp",
+   "result": [
+    {
+     "c": 2,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "4/16 digits",
+     "inv": null,
+     "v": "1234"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": 3,
+      "val": "12345"
+     }
+    ]
+   },
+   "id": "grp.card.3",
+   "op": "grp",
+   "result": [
+    {
+     "c": 3,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "5/16 digits",
+     "inv": null,
+     "v": "1234 5"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": 4,
+      "val": "1234 5"
+     }
+    ]
+   },
+   "id": "grp.card.4",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "5/16 digits",
+     "inv": null,
+     "v": "1234 5"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": 4,
+      "val": "12345678"
+     }
+    ]
+   },
+   "id": "grp.card.5",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "8/16 digits",
+     "inv": null,
+     "v": "1234 5678"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": 2,
+      "val": "12345678"
+     }
+    ]
+   },
+   "id": "grp.card.6",
+   "op": "grp",
+   "result": [
+    {
+     "c": 2,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "8/16 digits",
+     "inv": null,
+     "v": "1234 5678"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "caret": 5,
+      "val": "1234 5678"
+     }
+    ]
+   },
+   "id": "grp.card.7",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "8/16 digits",
+     "inv": null,
+     "v": "1234 5678"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "caret": null,
+      "val": "1234 56"
+     },
+     {
+      "caret": 5,
+      "val": "12345 56"
+     },
+     {
+      "caret": 2,
+      "val": "1234 56"
+     }
+    ]
+   },
+   "id": "grp.seq.edit",
+   "op": "grp",
+   "result": [
+    {
+     "c": 7,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "6/16 digits",
+     "inv": null,
+     "v": "1234 56"
+    },
+    {
+     "c": 6,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "7/16 digits",
+     "inv": null,
+     "v": "1234 556"
+    },
+    {
+     "c": 2,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "6/16 digits",
+     "inv": null,
+     "v": "1234 56"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "1234"
+     }
+    ]
+   },
+   "id": "grp.blur.0",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-e",
+     "err": "Enter all 16 digits.",
+     "errCls": true,
+     "help": "4/16 digits",
+     "inv": "true",
+     "v": "1234"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "1234567890123456"
+     }
+    ]
+   },
+   "id": "grp.blur.1",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "1234 5678 9012 3456"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "ktp",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": ""
+     }
+    ]
+   },
+   "id": "grp.blur.2",
+   "op": "grp",
+   "result": [
+    {
+     "c": 0,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "0/16 digits",
+     "inv": null,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "4242424242424242"
+     }
+    ]
+   },
+   "id": "grp.blur.3",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "4242 4242 4242 4242"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "4242424242424241"
+     }
+    ]
+   },
+   "id": "grp.blur.4",
+   "op": "grp",
+   "result": [
+    {
+     "c": 19,
+     "desc": "g-e",
+     "err": "This card number is not valid. Check the digits.",
+     "errCls": true,
+     "help": "16/16 digits",
+     "inv": "true",
+     "v": "4242 4242 4242 4241"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "4242"
+     }
+    ]
+   },
+   "id": "grp.blur.5",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-e",
+     "err": "Enter all 16 digits.",
+     "errCls": true,
+     "help": "4/16 digits",
+     "inv": "true",
+     "v": "4242"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "npwp",
+    "max": 15,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "123456789012345"
+     }
+    ]
+   },
+   "id": "grp.blur.6",
+   "op": "grp",
+   "result": [
+    {
+     "c": 18,
+     "desc": "g-d",
+     "err": null,
+     "errCls": false,
+     "help": "15/15 digits",
+     "inv": null,
+     "v": "1234 5678 9012 345"
+    }
+   ]
+  },
+  {
+   "args": {
+    "kind": "card",
+    "max": 16,
+    "steps": [
+     {
+      "blur": true,
+      "caret": null,
+      "val": "4242"
+     },
+     {
+      "blur": false,
+      "caret": null,
+      "val": "4242424242424242"
+     },
+     {
+      "blur": true,
+      "caret": null,
+      "val": "4242"
+     },
+     {
+      "blur": false,
+      "caret": null,
+      "val": ""
+     }
+    ]
+   },
+   "id": "grp.blur.then-fix",
+   "op": "grp",
+   "result": [
+    {
+     "c": 4,
+     "desc": "g-e",
+     "err": "Enter all 16 digits.",
+     "errCls": true,
+     "help": "4/16 digits",
+     "inv": "true",
+     "v": "4242"
+    },
+    {
+     "c": 19,
+     "desc": "g-e",
+     "err": null,
+     "errCls": false,
+     "help": "16/16 digits",
+     "inv": null,
+     "v": "4242 4242 4242 4242"
+    },
+    {
+     "c": 4,
+     "desc": "g-e",
+     "err": "Enter all 16 digits.",
+     "errCls": true,
+     "help": "4/16 digits",
+     "inv": "true",
+     "v": "4242"
+    },
+    {
+     "c": 0,
+     "desc": "g-e",
+     "err": null,
+     "errCls": false,
+     "help": "0/16 digits",
+     "inv": null,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "81234567890"
+     }
+    ]
+   },
+   "id": "phone.0",
+   "op": "phone",
+   "result": [
+    {
+     "c": 13,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 4567 890"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "081234567890"
+     }
+    ]
+   },
+   "id": "phone.1",
+   "op": "phone",
+   "result": [
+    {
+     "c": 13,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 4567 890"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "6281234567890"
+     }
+    ]
+   },
+   "id": "phone.2",
+   "op": "phone",
+   "result": [
+    {
+     "c": 13,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 4567 890"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "62812"
+     }
+    ]
+   },
+   "id": "phone.3",
+   "op": "phone",
+   "result": [
+    {
+     "c": 6,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "6281 2"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "00812345"
+     }
+    ]
+   },
+   "id": "phone.4",
+   "op": "phone",
+   "result": [
+    {
+     "c": 7,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 45"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "+62 812 3456 7890"
+     }
+    ]
+   },
+   "id": "phone.5",
+   "op": "phone",
+   "result": [
+    {
+     "c": 13,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 4567 890"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": "812345678901234"
+     }
+    ]
+   },
+   "id": "phone.6",
+   "op": "phone",
+   "result": [
+    {
+     "c": 16,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 4567 8901 2"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "MY",
+    "steps": [
+     {
+      "caret": null,
+      "val": "60123456789"
+     }
+    ]
+   },
+   "id": "phone.7",
+   "op": "phone",
+   "result": [
+    {
+     "c": 11,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "1234 5678 9"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "MY",
+    "steps": [
+     {
+      "caret": null,
+      "val": "0123456789"
+     }
+    ]
+   },
+   "id": "phone.8",
+   "op": "phone",
+   "result": [
+    {
+     "c": 11,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "1234 5678 9"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "US",
+    "steps": [
+     {
+      "caret": null,
+      "val": "12025550123"
+     }
+    ]
+   },
+   "id": "phone.9",
+   "op": "phone",
+   "result": [
+    {
+     "c": 12,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "2025 5501 23"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "AE",
+    "steps": [
+     {
+      "caret": null,
+      "val": "971501234567"
+     }
+    ]
+   },
+   "id": "phone.10",
+   "op": "phone",
+   "result": [
+    {
+     "c": 11,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "5012 3456 7"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": 2,
+      "val": "8123"
+     }
+    ]
+   },
+   "id": "phone.11",
+   "op": "phone",
+   "result": [
+    {
+     "c": 2,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": 3,
+      "val": "81234"
+     }
+    ]
+   },
+   "id": "phone.12",
+   "op": "phone",
+   "result": [
+    {
+     "c": 3,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "8123 4"
+    }
+   ]
+  },
+  {
+   "args": {
+    "cc": "ID",
+    "steps": [
+     {
+      "caret": null,
+      "val": ""
+     }
+    ]
+   },
+   "id": "phone.13",
+   "op": "phone",
+   "result": [
+    {
+     "c": 0,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": null,
+      "val": "1234567"
+     }
+    ]
+   },
+   "id": "num.0",
+   "op": "num",
+   "result": [
+    {
+     "c": 9,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "1,234,567"
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": null,
+      "val": "1234567.5"
+     }
+    ]
+   },
+   "id": "num.1",
+   "op": "num",
+   "result": [
+    {
+     "c": 11,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "1,234,567.5"
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": 9,
+      "val": "1,234,5678"
+     }
+    ]
+   },
+   "id": "num.2",
+   "op": "num",
+   "result": [
+    {
+     "c": 9,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "12,345,678"
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": 3,
+      "val": "12,3456"
+     }
+    ]
+   },
+   "id": "num.3",
+   "op": "num",
+   "result": [
+    {
+     "c": 2,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "123,456"
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": null,
+      "val": "abc"
+     }
+    ]
+   },
+   "id": "num.4",
+   "op": "num",
+   "result": [
+    {
+     "c": 0,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": ""
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": null,
+      "val": "-1234"
+     }
+    ]
+   },
+   "id": "num.5",
+   "op": "num",
+   "result": [
+    {
+     "c": 6,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "-1,234"
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": 2,
+      "val": "1,234"
+     }
+    ]
+   },
+   "id": "num.6",
+   "op": "num",
+   "result": [
+    {
+     "c": 1,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "1,234"
+    }
+   ]
+  },
+  {
+   "args": {
+    "steps": [
+     {
+      "caret": null,
+      "val": "0001"
+     }
+    ]
+   },
+   "id": "num.7",
+   "op": "num",
+   "result": [
+    {
+     "c": 1,
+     "desc": null,
+     "err": null,
+     "errCls": false,
+     "help": null,
+     "inv": null,
+     "v": "1"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     1,
+     1,
+     -1
+    ],
+    "max": 99,
+    "min": 0,
+    "step": 1,
+    "val": 5
+   },
+   "id": "stepper.0",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": false,
+     "id": false,
+     "v": "5"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "6"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "7"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "6"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     1,
+     1,
+     1
+    ],
+    "max": 3,
+    "min": 0,
+    "step": 1,
+    "val": 2
+   },
+   "id": "stepper.1",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": false,
+     "id": false,
+     "v": "2"
+    },
+    {
+     "dd": false,
+     "id": true,
+     "v": "3"
+    },
+    {
+     "dd": false,
+     "id": true,
+     "v": "3"
+    },
+    {
+     "dd": false,
+     "id": true,
+     "v": "3"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     -1,
+     -1,
+     -1
+    ],
+    "max": 3,
+    "min": 0,
+    "step": 1,
+    "val": 1
+   },
+   "id": "stepper.2",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": false,
+     "id": false,
+     "v": "1"
+    },
+    {
+     "dd": true,
+     "id": false,
+     "v": "0"
+    },
+    {
+     "dd": true,
+     "id": false,
+     "v": "0"
+    },
+    {
+     "dd": true,
+     "id": false,
+     "v": "0"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     1,
+     1,
+     -1,
+     -1,
+     -1
+    ],
+    "max": 100,
+    "min": 1,
+    "step": 5,
+    "val": 1
+   },
+   "id": "stepper.3",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": true,
+     "id": false,
+     "v": "1"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "6"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "11"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "6"
+    },
+    {
+     "dd": true,
+     "id": false,
+     "v": "1"
+    },
+    {
+     "dd": true,
+     "id": false,
+     "v": "1"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     1,
+     1
+    ],
+    "max": 10,
+    "min": 0,
+    "step": 3,
+    "val": 9
+   },
+   "id": "stepper.4",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": false,
+     "id": false,
+     "v": "9"
+    },
+    {
+     "dd": false,
+     "id": true,
+     "v": "10"
+    },
+    {
+     "dd": false,
+     "id": true,
+     "v": "10"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     -1
+    ],
+    "max": 99,
+    "min": 0,
+    "step": 1,
+    "val": 0
+   },
+   "id": "stepper.5",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": true,
+     "id": false,
+     "v": "0"
+    },
+    {
+     "dd": true,
+     "id": false,
+     "v": "0"
+    }
+   ]
+  },
+  {
+   "args": {
+    "clicks": [
+     -1,
+     1
+    ],
+    "max": 50,
+    "min": 5,
+    "step": 10,
+    "val": 52
+   },
+   "id": "stepper.6",
+   "op": "stepper",
+   "result": [
+    {
+     "dd": false,
+     "id": true,
+     "v": "52"
+    },
+    {
+     "dd": false,
+     "id": false,
+     "v": "42"
+    },
+    {
+     "dd": false,
+     "id": true,
+     "v": "50"
+    }
+   ]
+  },
+  {
+   "args": {
+    "val": "12"
+   },
+   "id": "int.0",
+   "op": "int",
+   "result": "12"
+  },
+  {
+   "args": {
+    "val": "abc"
+   },
+   "id": "int.1",
+   "op": "int",
+   "result": ""
+  },
+  {
+   "args": {
+    "val": "1234567"
+   },
+   "id": "int.2",
+   "op": "int",
+   "result": "123456"
+  },
+  {
+   "args": {
+    "val": "00099"
+   },
+   "id": "int.3",
+   "op": "int",
+   "result": "00099"
+  },
+  {
+   "args": {
+    "val": "1a2b"
+   },
+   "id": "int.4",
+   "op": "int",
+   "result": "12"
+  },
+  {
+   "args": {
+    "steps": [
+     "",
+     "a",
+     "abcdefgh",
+     "Abcdefgh",
+     "Abcdefg1",
+     "Abcdefg1!",
+     "abcdefghijkl",
+     ""
+    ],
+    "toggle": 2
+   },
+   "id": "pw.seq",
+   "op": "pw",
+   "result": {
+    "out": [
+     {
+      "l": "0",
+      "t": "—"
+     },
+     {
+      "l": "1",
+      "t": "Weak"
+     },
+     {
+      "l": "1",
+      "t": "Weak"
+     },
+     {
+      "l": "2",
+      "t": "Fair"
+     },
+     {
+      "l": "3",
+      "t": "Good"
+     },
+     {
+      "l": "4",
+      "t": "Strong"
+     },
+     {
+      "l": "2",
+      "t": "Fair"
+     },
+     {
+      "l": "0",
+      "t": "—"
+     }
+    ],
+    "tg": [
+     {
+      "icon": "visibility_off",
+      "label": "Hide password",
+      "pressed": "true",
+      "type": "text"
+     },
+     {
+      "icon": "visibility",
+      "label": "Show password",
+      "pressed": "false",
+      "type": "password"
+     }
+    ]
+   }
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      0,
+      "5"
+     ],
+     [
+      "type",
+      1,
+      "7"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.type-advance",
+   "op": "otp",
+   "result": [
+    {
+     "act": 1,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "5",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 2,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "5",
+      "7",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      0,
+      "x"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.type-nondigit",
+   "op": "otp",
+   "result": [
+    {
+     "act": 0,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      0,
+      "123456"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.type-multi",
+   "op": "otp",
+   "result": [
+    {
+     "act": 5,
+     "code": "123456",
+     "done": true,
+     "help": "Code complete (6 digits).",
+     "prevented": null,
+     "v": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      2,
+      "99"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.type-multi-mid",
+   "op": "otp",
+   "result": [
+    {
+     "act": 4,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "",
+      "",
+      "9",
+      "9",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      4,
+      "12345"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.type-multi-overflow",
+   "op": "otp",
+   "result": [
+    {
+     "act": 5,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "1",
+      "2"
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "paste",
+      0,
+      "12 34-56"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.paste",
+   "op": "otp",
+   "result": [
+    {
+     "act": 5,
+     "code": "123456",
+     "done": true,
+     "help": "Code complete (6 digits).",
+     "prevented": true,
+     "v": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "paste",
+      3,
+      "789"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.paste-mid",
+   "op": "otp",
+   "result": [
+    {
+     "act": 5,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": true,
+     "v": [
+      "",
+      "",
+      "",
+      "7",
+      "8",
+      "9"
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "paste",
+      0,
+      "abc"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.paste-text-nodigit",
+   "op": "otp",
+   "result": [
+    {
+     "act": 0,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": true,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      0,
+      "1"
+     ],
+     [
+      "type",
+      1,
+      "2"
+     ],
+     [
+      "key",
+      2,
+      "Backspace"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.backspace-empty",
+   "op": "otp",
+   "result": [
+    {
+     "act": 1,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 2,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "1",
+      "2",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 1,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": true,
+     "v": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "key",
+      0,
+      "Backspace"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.backspace-first",
+   "op": "otp",
+   "result": [
+    {
+     "act": 0,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": false,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "key",
+      2,
+      "ArrowLeft"
+     ],
+     [
+      "key",
+      2,
+      "ArrowRight"
+     ],
+     [
+      "key",
+      0,
+      "ArrowLeft"
+     ],
+     [
+      "key",
+      5,
+      "ArrowRight"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.arrows",
+   "op": "otp",
+   "result": [
+    {
+     "act": 1,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": true,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 3,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": true,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 0,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": false,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 5,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": false,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "key",
+      1,
+      "a"
+     ],
+     [
+      "key",
+      1,
+      "5"
+     ],
+     [
+      "key",
+      1,
+      "Tab"
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.key-nondigit",
+   "op": "otp",
+   "result": [
+    {
+     "act": 1,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": true,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 1,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": false,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "act": 1,
+     "code": null,
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": false,
+     "v": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "paste",
+      0,
+      "123456"
+     ],
+     [
+      "type",
+      5,
+      ""
+     ]
+    ],
+    "len": 6
+   },
+   "id": "otp.complete",
+   "op": "otp",
+   "result": [
+    {
+     "act": 5,
+     "code": "123456",
+     "done": true,
+     "help": "Code complete (6 digits).",
+     "prevented": true,
+     "v": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "act": 5,
+     "code": "",
+     "done": false,
+     "help": "Enter the 6-digit code sent to you.",
+     "prevented": null,
+     "v": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      ""
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "paste",
+      0,
+      "1234"
+     ]
+    ],
+    "len": 4
+   },
+   "id": "otp.len4",
+   "op": "otp",
+   "result": [
+    {
+     "act": 3,
+     "code": "1234",
+     "done": true,
+     "help": "Code complete (4 digits).",
+     "prevented": true,
+     "v": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      "one"
+     ],
+     [
+      "key",
+      "Enter"
+     ],
+     [
+      "type",
+      "two"
+     ],
+     [
+      "key",
+      ","
+     ],
+     [
+      "type",
+      "one"
+     ],
+     [
+      "key",
+      "Enter"
+     ],
+     [
+      "type",
+      "  sp  "
+     ],
+     [
+      "key",
+      "Enter"
+     ],
+     [
+      "key",
+      "Enter"
+     ]
+    ],
+    "val": []
+   },
+   "id": "tag.add",
+   "op": "tag",
+   "result": [
+    {
+     "chips": [],
+     "input": "one",
+     "prevented": null,
+     "rmv": [],
+     "val": "[]"
+    },
+    {
+     "chips": [
+      "one"
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "one"
+     ],
+     "val": "[\"one\"]"
+    },
+    {
+     "chips": [
+      "one"
+     ],
+     "input": "two",
+     "prevented": null,
+     "rmv": [
+      "one"
+     ],
+     "val": "[\"one\"]"
+    },
+    {
+     "chips": [
+      "one",
+      "two"
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "one",
+      "two"
+     ],
+     "val": "[\"one\",\"two\"]"
+    },
+    {
+     "chips": [
+      "one",
+      "two"
+     ],
+     "input": "one",
+     "prevented": null,
+     "rmv": [
+      "one",
+      "two"
+     ],
+     "val": "[\"one\",\"two\"]"
+    },
+    {
+     "chips": [
+      "one",
+      "two"
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "one",
+      "two"
+     ],
+     "val": "[\"one\",\"two\"]"
+    },
+    {
+     "chips": [
+      "one",
+      "two"
+     ],
+     "input": "  sp  ",
+     "prevented": null,
+     "rmv": [
+      "one",
+      "two"
+     ],
+     "val": "[\"one\",\"two\"]"
+    },
+    {
+     "chips": [
+      "one",
+      "two",
+      "sp"
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "one",
+      "two",
+      "sp"
+     ],
+     "val": "[\"one\",\"two\",\"sp\"]"
+    },
+    {
+     "chips": [
+      "one",
+      "two",
+      "sp"
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "one",
+      "two",
+      "sp"
+     ],
+     "val": "[\"one\",\"two\",\"sp\"]"
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      "x,y"
+     ],
+     [
+      "key",
+      "Enter"
+     ]
+    ],
+    "val": [
+     "a"
+    ]
+   },
+   "id": "tag.comma-in-text",
+   "op": "tag",
+   "result": [
+    {
+     "chips": [
+      "a"
+     ],
+     "input": "x,y",
+     "prevented": null,
+     "rmv": [
+      "a"
+     ],
+     "val": "[\"a\"]"
+    },
+    {
+     "chips": [
+      "a",
+      "xy"
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "a",
+      "xy"
+     ],
+     "val": "[\"a\",\"xy\"]"
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "key",
+      "Backspace"
+     ],
+     [
+      "type",
+      "z"
+     ],
+     [
+      "key",
+      "Backspace"
+     ]
+    ],
+    "val": [
+     "a",
+     "b"
+    ]
+   },
+   "id": "tag.backspace",
+   "op": "tag",
+   "result": [
+    {
+     "chips": [
+      "a"
+     ],
+     "input": "",
+     "prevented": false,
+     "rmv": [
+      "a"
+     ],
+     "val": "[\"a\"]"
+    },
+    {
+     "chips": [
+      "a"
+     ],
+     "input": "z",
+     "prevented": null,
+     "rmv": [
+      "a"
+     ],
+     "val": "[\"a\"]"
+    },
+    {
+     "chips": [
+      "a"
+     ],
+     "input": "z",
+     "prevented": false,
+     "rmv": [
+      "a"
+     ],
+     "val": "[\"a\"]"
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "rm",
+      "b"
+     ]
+    ],
+    "val": [
+     "a",
+     "b",
+     "c"
+    ]
+   },
+   "id": "tag.rm-click",
+   "op": "tag",
+   "result": [
+    {
+     "chips": [
+      "a",
+      "c"
+     ],
+     "input": "",
+     "prevented": null,
+     "rmv": [
+      "a",
+      "c"
+     ],
+     "val": "[\"a\",\"c\"]"
+    }
+   ]
+  },
+  {
+   "args": {
+    "actions": [
+     [
+      "type",
+      "a & <b> \"q\""
+     ],
+     [
+      "key",
+      "Enter"
+     ]
+    ],
+    "val": []
+   },
+   "id": "tag.escape",
+   "op": "tag",
+   "result": [
+    {
+     "chips": [],
+     "input": "a & <b> \"q\"",
+     "prevented": null,
+     "rmv": [],
+     "val": "[]"
+    },
+    {
+     "chips": [
+      "a & <b> \"q\""
+     ],
+     "input": "",
+     "prevented": true,
+     "rmv": [
+      "a & <b> \"q\""
+     ],
+     "val": "[\"a & <b> \\\"q\\\"\"]"
+    }
+   ]
+  },
+  {
+   "args": {
+    "files": [
+     [
+      "a.pdf",
+      2048
+     ],
+     [
+      "b \"x\".pdf",
+      5242880
+     ]
+    ],
+    "maxMb": 5
+   },
+   "id": "file.ok",
+   "op": "file",
+   "result": [
+    {
+     "err": "",
+     "hidden": true,
+     "items": [
+      [
+       "a.pdf",
+       "2 KB",
+       "Remove a.pdf"
+      ],
+      [
+       "b \"x\".pdf",
+       "5120 KB",
+       "Remove b \"x\".pdf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "files": [
+     [
+      "big.pdf",
+      1048577
+     ],
+     [
+      "ok.pdf",
+      100
+     ]
+    ],
+    "maxMb": 1
+   },
+   "id": "file.big",
+   "op": "file",
+   "result": [
+    {
+     "err": "big.pdf is larger than 1 MB.",
+     "hidden": false,
+     "items": [
+      [
+       "ok.pdf",
+       "0 KB",
+       "Remove ok.pdf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "files": [
+     [
+      "b1.pdf",
+      2000000
+     ],
+     [
+      "b2.pdf",
+      3000000
+     ]
+    ],
+    "maxMb": 1
+   },
+   "id": "file.two-big",
+   "op": "file",
+   "result": [
+    {
+     "err": "b1.pdf, b2.pdf is larger than 1 MB.",
+     "hidden": false,
+     "items": []
+    }
+   ]
+  },
+  {
+   "args": {
+    "files": [],
+    "maxMb": 5
+   },
+   "id": "file.none",
+   "op": "file",
+   "result": [
+    {
+     "err": "",
+     "hidden": true,
+     "items": []
+    }
+   ]
+  },
+  {
+   "args": {
+    "files": [
+     [
+      "a.pdf",
+      1024
+     ],
+     [
+      "b.pdf",
+      2048
+     ]
+    ],
+    "maxMb": 5,
+    "rm": 0
+   },
+   "id": "file.rm",
+   "op": "file",
+   "result": [
+    {
+     "err": "",
+     "hidden": true,
+     "items": [
+      [
+       "a.pdf",
+       "1 KB",
+       "Remove a.pdf"
+      ],
+      [
+       "b.pdf",
+       "2 KB",
+       "Remove b.pdf"
+      ]
+     ]
+    },
+    {
+     "err": "",
+     "hidden": true,
+     "items": [
+      [
+       "b.pdf",
+       "2 KB",
+       "Remove b.pdf"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "args": {
+    "files": [
+     [
+      "a",
+      1535
+     ],
+     [
+      "b",
+      1536
+     ],
+     [
+      "c",
+      0
+     ]
+    ],
+    "maxMb": 5
+   },
+   "id": "file.kb-round",
+   "op": "file",
+   "result": [
+    {
+     "err": "",
+     "hidden": true,
+     "items": [
+      [
+       "a",
+       "1 KB",
+       "Remove a"
+      ],
+      [
+       "b",
+       "2 KB",
+       "Remove b"
+      ],
+      [
+       "c",
+       "0 KB",
+       "Remove c"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "cases": 130,
+  "pageErrors": [],
+  "sha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "source": "baseline/oracle/the first prototype"
+ }
+}

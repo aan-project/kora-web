@@ -1,0 +1,1358 @@
+{
+ "cases": [
+  {
+   "args": [
+    {
+     "id": "f1"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.min"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Name"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name</label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.label"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Name",
+     "req": true
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span></label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"   aria-required=\"true\" ></div></div>",
+   "id": "input.req"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Name",
+     "opt": true
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name<span class=\"opt\">(optional)</span></label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.opt"
+  },
+  {
+   "args": [
+    {
+     "hint": "Help \"me\"",
+     "id": "f1",
+     "label": "Name"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name<span class=\"hint\" tabindex=\"0\" role=\"note\" data-tip=\"Help &quot;me&quot;\" aria-label=\"Help &quot;me&quot;\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info_outline</span></span></label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.hint"
+  },
+  {
+   "args": [
+    {
+     "hint": "h",
+     "id": "f1",
+     "label": "N",
+     "opt": true,
+     "req": true
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">N<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span><span class=\"opt\">(optional)</span><span class=\"hint\" tabindex=\"0\" role=\"note\" data-tip=\"h\" aria-label=\"h\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info_outline</span></span></label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"   aria-required=\"true\" ></div></div>",
+   "id": "input.req-opt-hint"
+  },
+  {
+   "args": [
+    {
+     "err": "A & <b> \"q\"",
+     "id": "f1",
+     "label": "Name"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name</label><div class=\"inp s-md err\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"  aria-invalid=\"true\"  aria-describedby=\"f1-d\" ></div><span class=\"hlp\" id=\"f1-d\">A &amp; &lt;b&gt; &quot;q&quot;</span></div>",
+   "id": "input.err"
+  },
+  {
+   "args": [
+    {
+     "help": "Some help",
+     "id": "f1",
+     "label": "Name"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name</label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    aria-describedby=\"f1-d\" ></div><span class=\"fhelp\" id=\"f1-d\">Some help</span></div>",
+   "id": "input.help"
+  },
+  {
+   "args": [
+    {
+     "err": "E",
+     "help": "H",
+     "id": "f1",
+     "label": "N"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">N</label><div class=\"inp s-md err\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"  aria-invalid=\"true\"  aria-describedby=\"f1-d\" ></div><span class=\"hlp\" id=\"f1-d\">E</span></div>",
+   "id": "input.err-and-help"
+  },
+  {
+   "args": [
+    {
+     "icon": "person_outline",
+     "id": "f1",
+     "label": "Name"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name</label><div class=\"inp s-md\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.icon"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Amount",
+     "pre": "Rp",
+     "suf": "kg"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Amount</label><div class=\"inp s-md\"><span class=\"pre\" aria-hidden=\"true\">Rp</span><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    aria-label=\"Amount (Rp) (kg)\" ><span class=\"suf\" aria-hidden=\"true\">kg</span></div></div>",
+   "id": "input.pre-suf"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "pre": "Rp"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><span class=\"pre\" aria-hidden=\"true\">Rp</span><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    aria-label=\" (Rp)\" ></div></div>",
+   "id": "input.pre"
+  },
+  {
+   "args": [
+    {
+     "dis": true,
+     "id": "f1",
+     "label": "Name",
+     "val": "x"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name</label><div class=\"inp s-md dis\"><input id=\"f1\" type=\"text\" value=\"x\" placeholder=\"\"    disabled ></div></div>",
+   "id": "input.dis"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Name",
+     "ro": true,
+     "val": "x"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Name</label><div class=\"inp s-md ro\"><svg class=\"dshb\" aria-hidden=\"true\" focusable=\"false\"><rect/></svg><input id=\"f1\" type=\"text\" value=\"x\" placeholder=\"\"    readonly ></div></div>",
+   "id": "input.ro"
+  },
+  {
+   "args": [
+    {
+     "cls": "a b",
+     "id": "f1",
+     "size": "sm"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld a b\"><div class=\"inp s-sm\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.cls-size"
+  },
+  {
+   "args": [
+    {
+     "auto": "current-password",
+     "id": "f1",
+     "ph": "ph \"q\"",
+     "type": "password",
+     "val": "A & <b> \"q\""
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><input id=\"f1\" type=\"password\" value=\"A &amp; &lt;b&gt; &quot;q&quot;\" placeholder=\"ph &quot;q&quot;\" autocomplete=\"current-password\"   ></div></div>",
+   "id": "input.type-auto"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "trail": "<button type=\"button\" class=\"btn\">T</button>"
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ><button type=\"button\" class=\"btn\">T</button></div></div>",
+   "id": "input.trail"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Amt",
+     "sugg": [
+      [
+       "10k",
+       10000
+      ],
+      [
+       "50k",
+       "50000"
+      ]
+     ]
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Amt</label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div><div class=\"fsug\" role=\"group\" aria-label=\"Suggestions\"><button type=\"button\" class=\"fsg\" data-act=\"fsug\" data-for=\"f1\" data-v=\"10000\">10k</button><button type=\"button\" class=\"fsg\" data-act=\"fsug\" data-for=\"f1\" data-v=\"50000\">50k</button></div></div>",
+   "id": "input.sugg"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "sugg": []
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div></div>",
+   "id": "input.sugg-empty"
+  },
+  {
+   "args": [
+    {
+     "id": "m1",
+     "label": "Amount"
+    }
+   ],
+   "fn": "MoneyInput",
+   "html": "<div class=\"fld\"><label for=\"m1\">Amount</label><div class=\"inp s-md\"><span class=\"pre\" aria-hidden=\"true\">Rp</span><input id=\"m1\" type=\"text\" value=\"\" placeholder=\"0\"    aria-label=\"Amount (Rp)\" data-fmt=\"num\" inputmode=\"decimal\" autocomplete=\"off\" ></div></div>",
+   "id": "money.min"
+  },
+  {
+   "args": [
+    {
+     "cur": "USD",
+     "id": "m1",
+     "label": "Amount",
+     "ph": "5",
+     "req": true,
+     "suf": "/mo",
+     "sugg": [
+      [
+       "1jt",
+       1000000
+      ]
+     ],
+     "val": "1.000"
+    }
+   ],
+   "fn": "MoneyInput",
+   "html": "<div class=\"fld\"><label for=\"m1\">Amount<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span></label><div class=\"inp s-md\"><span class=\"pre\" aria-hidden=\"true\">USD</span><input id=\"m1\" type=\"text\" value=\"1.000\" placeholder=\"5\"   aria-required=\"true\" aria-label=\"Amount (USD) (/mo)\" data-fmt=\"num\" inputmode=\"decimal\" autocomplete=\"off\" ><span class=\"suf\" aria-hidden=\"true\">/mo</span></div><div class=\"fsug\" role=\"group\" aria-label=\"Suggestions\"><button type=\"button\" class=\"fsg\" data-act=\"fsug\" data-for=\"m1\" data-v=\"1000000\">1jt</button></div></div>",
+   "id": "money.full"
+  },
+  {
+   "args": [
+    {
+     "id": "g1",
+     "kind": "ktp",
+     "label": "KTP",
+     "val": "1234 5678"
+    }
+   ],
+   "fn": "GroupInput",
+   "html": "<div class=\"fld\"><label for=\"g1\">KTP</label><div class=\"inp s-md\"><input id=\"g1\" type=\"text\" value=\"1234 5678\" placeholder=\"0000 0000 0000 0000\"    aria-describedby=\"g1-d\" data-fmt=\"g4\" data-max=\"16\" data-kind=\"ktp\" inputmode=\"numeric\" autocomplete=\"off\"></div><span class=\"fhelp\" id=\"g1-d\">8/16 digits</span></div>",
+   "id": "group.ktp"
+  },
+  {
+   "args": [
+    {
+     "id": "g1",
+     "kind": "npwp",
+     "label": "NPWP",
+     "max": 15
+    }
+   ],
+   "fn": "GroupInput",
+   "html": "<div class=\"fld\"><label for=\"g1\">NPWP</label><div class=\"inp s-md\"><input id=\"g1\" type=\"text\" value=\"\" placeholder=\"0000 0000 0000 000\"    aria-describedby=\"g1-d\" data-fmt=\"g4\" data-max=\"15\" data-kind=\"npwp\" inputmode=\"numeric\" autocomplete=\"off\"></div><span class=\"fhelp\" id=\"g1-d\">0/15 digits</span></div>",
+   "id": "group.npwp-max"
+  },
+  {
+   "args": [
+    {
+     "id": "g1",
+     "kind": "card",
+     "ph": "xxxx"
+    }
+   ],
+   "fn": "GroupInput",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><input id=\"g1\" type=\"text\" value=\"\" placeholder=\"xxxx\"    aria-describedby=\"g1-d\" data-fmt=\"g4\" data-max=\"16\" data-kind=\"card\" inputmode=\"numeric\" autocomplete=\"off\"></div><span class=\"fhelp\" id=\"g1-d\">0/16 digits</span></div>",
+   "id": "group.card-ph"
+  },
+  {
+   "args": [
+    {
+     "id": "g1",
+     "kind": "zzz",
+     "val": "12"
+    }
+   ],
+   "fn": "GroupInput",
+   "html": "<div class=\"fld\"><div class=\"inp s-md\"><input id=\"g1\" type=\"text\" value=\"12\" placeholder=\"0000 0000 0000 0000\"    aria-describedby=\"g1-d\" data-fmt=\"g4\" data-max=\"16\" data-kind=\"zzz\" inputmode=\"numeric\" autocomplete=\"off\"></div><span class=\"fhelp\" id=\"g1-d\">2/16 digits</span></div>",
+   "id": "group.unknown-kind"
+  },
+  {
+   "args": [
+    {
+     "cc": "ID",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"ID\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Indonesia +62\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"10\" fill=\"#ce1126\"/><rect x=\"0\" y=\"10\" width=\"30\" height=\"10\" fill=\"#fff\"/></svg><span class=\"ccn\">+62</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.ID"
+  },
+  {
+   "args": [
+    {
+     "cc": "MY",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"MY\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Malaysia +60\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"2.857142857142857\" fill=\"#cc0001\"/><rect x=\"0\" y=\"2.857142857142857\" width=\"30\" height=\"2.857142857142857\" fill=\"#fff\"/><rect x=\"0\" y=\"5.714285714285714\" width=\"30\" height=\"2.857142857142857\" fill=\"#cc0001\"/><rect x=\"0\" y=\"8.571428571428571\" width=\"30\" height=\"2.857142857142857\" fill=\"#fff\"/><rect x=\"0\" y=\"11.428571428571429\" width=\"30\" height=\"2.857142857142857\" fill=\"#cc0001\"/><rect x=\"0\" y=\"14.285714285714286\" width=\"30\" height=\"2.857142857142857\" fill=\"#fff\"/><rect x=\"0\" y=\"17.142857142857142\" width=\"30\" height=\"2.857142857142857\" fill=\"#cc0001\"/><rect width=\"15\" height=\"11.4\" fill=\"#010066\"/><circle cx=\"6.5\" cy=\"5.7\" r=\"3.6\" fill=\"#fc0\"/><circle cx=\"7.6\" cy=\"5.7\" r=\"3\" fill=\"#010066\"/><circle cx=\"11.2\" cy=\"5.7\" r=\"1.6\" fill=\"#fc0\"/></svg><span class=\"ccn\">+60</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.MY"
+  },
+  {
+   "args": [
+    {
+     "cc": "SG",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"SG\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Singapore +65\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"10\" fill=\"#ef3340\"/><rect x=\"0\" y=\"10\" width=\"30\" height=\"10\" fill=\"#fff\"/><circle cx=\"6.5\" cy=\"5\" r=\"3.3\" fill=\"#fff\"/><circle cx=\"7.8\" cy=\"5\" r=\"3\" fill=\"#ef3340\"/></svg><span class=\"ccn\">+65</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.SG"
+  },
+  {
+   "args": [
+    {
+     "cc": "TH",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"TH\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Thailand +66\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#a51931\"/><rect x=\"0\" y=\"3.3\" width=\"30\" height=\"13.4\" fill=\"#f4f5f8\"/><rect x=\"0\" y=\"6.7\" width=\"30\" height=\"6.6\" fill=\"#2d2a4a\"/></svg><span class=\"ccn\">+66</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.TH"
+  },
+  {
+   "args": [
+    {
+     "cc": "PH",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"PH\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Philippines +63\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"10\" fill=\"#0038a8\"/><rect x=\"0\" y=\"10\" width=\"30\" height=\"10\" fill=\"#ce1126\"/><path d=\"M0,0 L17,10 L0,20Z\" fill=\"#fff\"/><circle cx=\"5.5\" cy=\"10\" r=\"2.2\" fill=\"#fcd116\"/></svg><span class=\"ccn\">+63</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.PH"
+  },
+  {
+   "args": [
+    {
+     "cc": "VN",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"VN\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Vietnam +84\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#da251d\"/><path d=\"M15,4 L16.8,9.3 L22.4,9.3 L17.9,12.6 L19.6,17.9 L15,14.6 L10.4,17.9 L12.1,12.6 L7.6,9.3 L13.2,9.3Z\" fill=\"#ff0\"/></svg><span class=\"ccn\">+84</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.VN"
+  },
+  {
+   "args": [
+    {
+     "cc": "JP",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"JP\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Japan +81\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#fff\"/><circle cx=\"15\" cy=\"10\" r=\"6\" fill=\"#bc002d\"/></svg><span class=\"ccn\">+81</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.JP"
+  },
+  {
+   "args": [
+    {
+     "cc": "KR",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"KR\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: South Korea +82\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#fff\"/><circle cx=\"15\" cy=\"10\" r=\"5\" fill=\"#0047a0\"/><path d=\"M10,10 A5,5 0 0 1 20,10 A2.5,2.5 0 0 1 15,10 A2.5,2.5 0 0 0 10,10Z\" fill=\"#cd2e3a\"/></svg><span class=\"ccn\">+82</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.KR"
+  },
+  {
+   "args": [
+    {
+     "cc": "CN",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"CN\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: China +86\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#de2910\"/><path d=\"M6,3 L7.2,6.5 L10.8,6.5 L7.9,8.6 L9,12 L6,9.9 L3,12 L4.1,8.6 L1.2,6.5 L4.8,6.5Z\" fill=\"#ffde00\"/></svg><span class=\"ccn\">+86</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.CN"
+  },
+  {
+   "args": [
+    {
+     "cc": "IN",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"IN\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: India +91\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"6.7\" fill=\"#f93\"/><rect x=\"0\" y=\"6.7\" width=\"30\" height=\"6.6\" fill=\"#fff\"/><rect x=\"0\" y=\"13.3\" width=\"30\" height=\"6.7\" fill=\"#128807\"/><circle cx=\"15\" cy=\"10\" r=\"2.6\" fill=\"none\" stroke=\"#008\" stroke-width=\".8\"/></svg><span class=\"ccn\">+91</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.IN"
+  },
+  {
+   "args": [
+    {
+     "cc": "AE",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"AE\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: United Arab Emirates +971\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"6.7\" fill=\"#00732f\"/><rect x=\"0\" y=\"6.7\" width=\"30\" height=\"6.6\" fill=\"#fff\"/><rect x=\"0\" y=\"13.3\" width=\"30\" height=\"6.7\" fill=\"#000\"/><rect x=\"0\" y=\"0\" width=\"7.5\" height=\"20\" fill=\"#f00\"/></svg><span class=\"ccn\">+971</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.AE"
+  },
+  {
+   "args": [
+    {
+     "cc": "NL",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"NL\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Netherlands +31\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"6.7\" fill=\"#ae1c28\"/><rect x=\"0\" y=\"6.7\" width=\"30\" height=\"6.6\" fill=\"#fff\"/><rect x=\"0\" y=\"13.3\" width=\"30\" height=\"6.7\" fill=\"#21468b\"/></svg><span class=\"ccn\">+31</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.NL"
+  },
+  {
+   "args": [
+    {
+     "cc": "DE",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"DE\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Germany +49\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"6.7\" fill=\"#000\"/><rect x=\"0\" y=\"6.7\" width=\"30\" height=\"6.6\" fill=\"#d00\"/><rect x=\"0\" y=\"13.3\" width=\"30\" height=\"6.7\" fill=\"#ffce00\"/></svg><span class=\"ccn\">+49</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.DE"
+  },
+  {
+   "args": [
+    {
+     "cc": "FR",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"FR\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: France +33\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"10\" height=\"20\" fill=\"#002395\"/><rect x=\"10\" y=\"0\" width=\"10\" height=\"20\" fill=\"#fff\"/><rect x=\"20\" y=\"0\" width=\"10\" height=\"20\" fill=\"#ed2939\"/></svg><span class=\"ccn\">+33</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.FR"
+  },
+  {
+   "args": [
+    {
+     "cc": "GB",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"GB\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: United Kingdom +44\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#012169\"/><path d=\"M0,0 L30,20 M30,0 L0,20\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0,0 L30,20 M30,0 L0,20\" stroke=\"#c8102e\" stroke-width=\"1.6\"/><path d=\"M15,0 V20 M0,10 H30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M15,0 V20 M0,10 H30\" stroke=\"#c8102e\" stroke-width=\"3.4\"/></svg><span class=\"ccn\">+44</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.GB"
+  },
+  {
+   "args": [
+    {
+     "cc": "US",
+     "id": "p1",
+     "label": "Phone"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"US\"><label for=\"p1\">Phone</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: United States +1\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"3.076923076923077\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"6.153846153846154\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"9.23076923076923\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"12.307692307692308\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"15.384615384615385\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"18.46153846153846\" width=\"30\" height=\"1.5384615384615385\" fill=\"#b22234\"/><rect x=\"0\" y=\"1.5384615384615385\" width=\"30\" height=\"1.5384615384615385\" fill=\"#fff\"/><rect x=\"0\" y=\"4.615384615384616\" width=\"30\" height=\"1.5384615384615385\" fill=\"#fff\"/><rect x=\"0\" y=\"7.6923076923076925\" width=\"30\" height=\"1.5384615384615385\" fill=\"#fff\"/><rect x=\"0\" y=\"10.769230769230768\" width=\"30\" height=\"1.5384615384615385\" fill=\"#fff\"/><rect x=\"0\" y=\"13.846153846153847\" width=\"30\" height=\"1.5384615384615385\" fill=\"#fff\"/><rect x=\"0\" y=\"16.923076923076923\" width=\"30\" height=\"1.5384615384615385\" fill=\"#fff\"/><rect width=\"13\" height=\"10.8\" fill=\"#3c3b6e\"/></svg><span class=\"ccn\">+1</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.US"
+  },
+  {
+   "args": [
+    {
+     "cc": "ID",
+     "err": "Bad",
+     "hint": "h",
+     "id": "p1",
+     "label": "Phone",
+     "opt": true,
+     "req": true,
+     "size": "sm",
+     "val": "812 3456"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"ID\"><label for=\"p1\">Phone<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span><span class=\"opt\">(optional)</span><span class=\"tt-wrap\"><button type=\"button\" class=\"tt-trigger\" aria-label=\"More information\" aria-describedby=\":R11:\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span></button><div id=\":R11:\" role=\"tooltip\" class=\"tt tt-text tt-top\" style=\"left:0;top:0;--tt-arrow:24px\"><div class=\"tt-d\">h</div></div></span></label><div class=\"inp tel s-sm err\"><button type=\"button\" class=\"ccb\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Indonesia +62\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"10\" fill=\"#ce1126\"/><rect x=\"0\" y=\"10\" width=\"30\" height=\"10\" fill=\"#fff\"/></svg><span class=\"ccn\">+62</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputMode=\"tel\" autoComplete=\"tel-national\" placeholder=\"812 3456 7890\" aria-invalid=\"true\" aria-required=\"true\" aria-describedby=\"p1-d\" value=\"812 3456\"/></div><span class=\"hlp\" id=\"p1-d\">Bad</span></div>",
+   "id": "phone.val-err-req"
+  },
+  {
+   "args": [
+    {
+     "id": "p1"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"ID\"><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Country code: Indonesia +62\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"10\" fill=\"#ce1126\"/><rect x=\"0\" y=\"10\" width=\"30\" height=\"10\" fill=\"#fff\"/></svg><span class=\"ccn\">+62</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.nolabel"
+  },
+  {
+   "args": [
+    {
+     "id": "d1",
+     "label": "Date"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"single\" data-from=\"\" data-to=\"\"><label for=\"d1\">Date</label><div class=\"inp s-md dtf\"><input id=\"d1\" type=\"text\" readonly value=\"\" placeholder=\"Select a date\" data-act=\"dpopen\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><button type=\"button\" class=\"ib\" data-act=\"dpopen\" aria-label=\"Open calendar\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">calendar_today</span></button></div></div>",
+   "id": "date.single"
+  },
+  {
+   "args": [
+    {
+     "from": "2026-10-03",
+     "id": "d1",
+     "label": "Date"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"single\" data-from=\"2026-10-03\" data-to=\"\"><label for=\"d1\">Date</label><div class=\"inp s-md dtf\"><input id=\"d1\" type=\"text\" readonly value=\"03 Oct 2026\" placeholder=\"Select a date\" data-act=\"dpopen\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><button type=\"button\" class=\"ib\" data-act=\"dpopen\" aria-label=\"Open calendar\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">calendar_today</span></button></div></div>",
+   "id": "date.single-val"
+  },
+  {
+   "args": [
+    {
+     "id": "d1",
+     "label": "Period",
+     "mode": "range"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"range\" data-from=\"\" data-to=\"\"><label for=\"d1\">Period</label><div class=\"inp s-md dtf\"><input id=\"d1\" type=\"text\" readonly value=\"\" placeholder=\"Select a date range\" data-act=\"dpopen\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><button type=\"button\" class=\"ib\" data-act=\"dpopen\" aria-label=\"Open calendar\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">date_range</span></button></div></div>",
+   "id": "date.range"
+  },
+  {
+   "args": [
+    {
+     "from": "2026-10-01",
+     "id": "d1",
+     "mode": "range",
+     "to": "2026-10-31"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"range\" data-from=\"2026-10-01\" data-to=\"2026-10-31\"><div class=\"inp s-md dtf\"><input id=\"d1\" type=\"text\" readonly value=\"01 Oct 2026 – 31 Oct 2026\" placeholder=\"Select a date range\" data-act=\"dpopen\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><button type=\"button\" class=\"ib\" data-act=\"dpopen\" aria-label=\"Open calendar\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">date_range</span></button></div></div>",
+   "id": "date.range-val"
+  },
+  {
+   "args": [
+    {
+     "from": "2026-10-01",
+     "id": "d1",
+     "mode": "range"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"range\" data-from=\"2026-10-01\" data-to=\"\"><div class=\"inp s-md dtf\"><input id=\"d1\" type=\"text\" readonly value=\"01 Oct 2026 – …\" placeholder=\"Select a date range\" data-act=\"dpopen\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><button type=\"button\" class=\"ib\" data-act=\"dpopen\" aria-label=\"Open calendar\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">date_range</span></button></div></div>",
+   "id": "date.range-open"
+  },
+  {
+   "args": [
+    {
+     "hint": "h",
+     "id": "d1",
+     "label": "D",
+     "opt": true,
+     "ph": "Pick",
+     "req": true,
+     "size": "sm"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"single\" data-from=\"\" data-to=\"\"><label for=\"d1\">D<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span><span class=\"opt\">(optional)</span><span class=\"tt-wrap\"><button type=\"button\" class=\"tt-trigger\" aria-label=\"More information\" aria-describedby=\":R11:\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info</span></button><div id=\":R11:\" role=\"tooltip\" class=\"tt tt-text tt-top\" style=\"left:0;top:0;--tt-arrow:24px\"><div class=\"tt-d\">h</div></div></span></label><div class=\"inp s-sm dtf\"><input id=\"d1\" type=\"text\" readonly=\"\" placeholder=\"Pick\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-required=\"true\" value=\"\"/><button type=\"button\" class=\"ib\" aria-label=\"Open calendar\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">calendar_today</span></button></div></div>",
+   "id": "date.ph-req"
+  },
+  {
+   "args": [
+    {
+     "id": "s1",
+     "label": "Pick",
+     "opts": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <i>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ]
+    }
+   ],
+   "fn": "MultiSelect",
+   "html": "<div class=\"fld fms\" data-val=\"[]\" data-opts=\"[[&quot;a&quot;,&quot;Alpha&quot;],[&quot;b&quot;,&quot;Beta &amp; &lt;i&gt;&quot;],[&quot;c&quot;,&quot;Gamma&quot;]]\" data-ph=\"Select one or more\"><label id=\"s1-l\">Pick</label><div class=\"inp ms s-md\" role=\"combobox\" tabindex=\"0\" id=\"s1\" aria-labelledby=\"s1-l\" aria-haspopup=\"listbox\" aria-expanded=\"false\" data-act=\"msopen\"><span class=\"msv\"><span class=\"msph\">Select one or more</span></span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></div></div>",
+   "id": "ms.none"
+  },
+  {
+   "args": [
+    {
+     "id": "s1",
+     "label": "Pick",
+     "opts": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <i>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "val": [
+      "a",
+      "b"
+     ]
+    }
+   ],
+   "fn": "MultiSelect",
+   "html": "<div class=\"fld fms\" data-val=\"[&quot;a&quot;,&quot;b&quot;]\" data-opts=\"[[&quot;a&quot;,&quot;Alpha&quot;],[&quot;b&quot;,&quot;Beta &amp; &lt;i&gt;&quot;],[&quot;c&quot;,&quot;Gamma&quot;]]\" data-ph=\"Select one or more\"><label id=\"s1-l\">Pick</label><div class=\"inp ms s-md\" role=\"combobox\" tabindex=\"0\" id=\"s1\" aria-labelledby=\"s1-l\" aria-haspopup=\"listbox\" aria-expanded=\"false\" data-act=\"msopen\"><span class=\"msv\"><span class=\"chip\">Alpha<button type=\"button\" data-act=\"msrm\" data-v=\"a\" aria-label=\"Remove Alpha\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></span><span class=\"chip\">Beta &amp; &lt;i&gt;<button type=\"button\" data-act=\"msrm\" data-v=\"b\" aria-label=\"Remove Beta &amp; &lt;i&gt;\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></span></span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></div></div>",
+   "id": "ms.two"
+  },
+  {
+   "args": [
+    {
+     "id": "s1",
+     "label": "Pick",
+     "opts": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <i>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "ph": "Choose",
+     "req": true,
+     "size": "sm"
+    }
+   ],
+   "fn": "MultiSelect",
+   "html": "<div class=\"fld fms\" data-val=\"[]\" data-opts=\"[[&quot;a&quot;,&quot;Alpha&quot;],[&quot;b&quot;,&quot;Beta &amp; &lt;i&gt;&quot;],[&quot;c&quot;,&quot;Gamma&quot;]]\" data-ph=\"Choose\"><label id=\"s1-l\">Pick<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span></label><div class=\"inp ms s-sm\" role=\"combobox\" tabindex=\"0\" id=\"s1\" aria-labelledby=\"s1-l\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-required=\"true\"><span class=\"msv\"><span class=\"msph\">Choose</span></span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></div></div>",
+   "id": "ms.ph-req"
+  },
+  {
+   "args": [
+    {
+     "id": "s1",
+     "opts": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <i>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "val": [
+      "c"
+     ]
+    }
+   ],
+   "fn": "MultiSelect",
+   "html": "<div class=\"fld fms\" data-val=\"[&quot;c&quot;]\" data-opts=\"[[&quot;a&quot;,&quot;Alpha&quot;],[&quot;b&quot;,&quot;Beta &amp; &lt;i&gt;&quot;],[&quot;c&quot;,&quot;Gamma&quot;]]\" data-ph=\"Select one or more\"><div class=\"inp ms s-md\" role=\"combobox\" tabindex=\"0\" id=\"s1\" aria-labelledby=\"s1-l\" aria-haspopup=\"listbox\" aria-expanded=\"false\" data-act=\"msopen\"><span class=\"msv\"><span class=\"chip\">Gamma<button type=\"button\" data-act=\"msrm\" data-v=\"c\" aria-label=\"Remove Gamma\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></span></span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></div></div>",
+   "id": "ms.nolabel"
+  },
+  {
+   "args": [
+    {
+     "id": "o1",
+     "label": "Code"
+    }
+   ],
+   "fn": "OtpInput",
+   "html": "<div class=\"fld fotp\" data-len=\"6\" id=\"o1\"><label for=\"o1-0\">Code</label><div class=\"otp\" role=\"group\" aria-label=\"Code\"><input id=\"o1-0\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"one-time-code\" aria-label=\"Digit 1 of 6\"><input id=\"o1-1\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 2 of 6\"><input id=\"o1-2\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 3 of 6\"><input id=\"o1-3\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 4 of 6\"><input id=\"o1-4\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 5 of 6\"><input id=\"o1-5\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 6 of 6\"></div><span class=\"fhelp\" aria-live=\"polite\">Enter the 6-digit code sent to you.</span></div>",
+   "id": "otp.6"
+  },
+  {
+   "args": [
+    {
+     "hint": "h",
+     "id": "o1",
+     "label": "Code",
+     "len": 4
+    }
+   ],
+   "fn": "OtpInput",
+   "html": "<div class=\"fld fotp\" data-len=\"4\" id=\"o1\"><label for=\"o1-0\">Code<span class=\"hint\" tabindex=\"0\" role=\"note\" data-tip=\"h\" aria-label=\"h\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">info_outline</span></span></label><div class=\"otp\" role=\"group\" aria-label=\"Code\"><input id=\"o1-0\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"one-time-code\" aria-label=\"Digit 1 of 4\"><input id=\"o1-1\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 2 of 4\"><input id=\"o1-2\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 3 of 4\"><input id=\"o1-3\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 4 of 4\"></div><span class=\"fhelp\" aria-live=\"polite\">Enter the 4-digit code sent to you.</span></div>",
+   "id": "otp.4"
+  },
+  {
+   "args": [
+    {
+     "id": "o1"
+    }
+   ],
+   "fn": "OtpInput",
+   "html": "<div class=\"fld fotp\" data-len=\"6\" id=\"o1\"><div class=\"otp\" role=\"group\" aria-label=\"Verification code\"><input id=\"o1-0\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"one-time-code\" aria-label=\"Digit 1 of 6\"><input id=\"o1-1\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 2 of 6\"><input id=\"o1-2\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 3 of 6\"><input id=\"o1-3\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 4 of 6\"><input id=\"o1-4\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 5 of 6\"><input id=\"o1-5\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 6 of 6\"></div><span class=\"fhelp\" aria-live=\"polite\">Enter the 6-digit code sent to you.</span></div>",
+   "id": "otp.nolabel"
+  },
+  {
+   "args": [
+    {
+     "id": "w1",
+     "label": "Password"
+    }
+   ],
+   "fn": "PasswordInput",
+   "html": "<div class=\"fld fpwd\"><label for=\"w1\">Password</label><div class=\"inp s-md\"><input id=\"w1\" type=\"password\" value=\"\" autocomplete=\"new-password\" data-fmt=\"pw\"><button type=\"button\" class=\"ib\" data-act=\"pwtog\" aria-pressed=\"false\" aria-label=\"Show password\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">visibility</span></button></div><div class=\"pwm\" data-l=\"0\" aria-live=\"polite\"><span class=\"pwb\"><i></i><i></i><i></i><i></i></span><span class=\"pwt\">—</span></div></div>",
+   "id": "pwd.default"
+  },
+  {
+   "args": [
+    {
+     "id": "w1",
+     "label": "Password",
+     "meter": false,
+     "req": true,
+     "val": "abc"
+    }
+   ],
+   "fn": "PasswordInput",
+   "html": "<div class=\"fld fpwd\"><label for=\"w1\">Password<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (required)</span></label><div class=\"inp s-md\"><input id=\"w1\" type=\"password\" value=\"abc\" autocomplete=\"new-password\" data-fmt=\"pw\"><button type=\"button\" class=\"ib\" data-act=\"pwtog\" aria-pressed=\"false\" aria-label=\"Show password\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">visibility</span></button></div></div>",
+   "id": "pwd.nometer"
+  },
+  {
+   "args": [
+    {
+     "id": "w1"
+    }
+   ],
+   "fn": "PasswordInput",
+   "html": "<div class=\"fld fpwd\"><div class=\"inp s-md\"><input id=\"w1\" type=\"password\" value=\"\" autocomplete=\"new-password\" data-fmt=\"pw\"><button type=\"button\" class=\"ib\" data-act=\"pwtog\" aria-pressed=\"false\" aria-label=\"Show password\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">visibility</span></button></div><div class=\"pwm\" data-l=\"0\" aria-live=\"polite\"><span class=\"pwb\"><i></i><i></i><i></i><i></i></span><span class=\"pwt\">—</span></div></div>",
+   "id": "pwd.nolabel"
+  },
+  {
+   "args": [
+    {
+     "id": "t1",
+     "label": "Qty",
+     "val": 5
+    }
+   ],
+   "fn": "Stepper",
+   "html": "<div class=\"fld fstp\"><label for=\"t1\">Qty</label><div class=\"stp\" data-min=\"0\" data-max=\"99\" data-step=\"1\"><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"-1\" aria-label=\"Decrease\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">remove</span></button><div class=\"inp s-md\"><input id=\"t1\" type=\"text\" inputmode=\"numeric\" value=\"5\" data-fmt=\"int\" aria-label=\"Qty\"></div><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"1\" aria-label=\"Increase\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span></button></div></div>",
+   "id": "stepper.mid"
+  },
+  {
+   "args": [
+    {
+     "id": "t1",
+     "label": "Qty",
+     "val": 0
+    }
+   ],
+   "fn": "Stepper",
+   "html": "<div class=\"fld fstp\"><label for=\"t1\">Qty</label><div class=\"stp\" data-min=\"0\" data-max=\"99\" data-step=\"1\"><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"-1\" aria-label=\"Decrease\" disabled ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">remove</span></button><div class=\"inp s-md\"><input id=\"t1\" type=\"text\" inputmode=\"numeric\" value=\"0\" data-fmt=\"int\" aria-label=\"Qty\"></div><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"1\" aria-label=\"Increase\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span></button></div></div>",
+   "id": "stepper.min"
+  },
+  {
+   "args": [
+    {
+     "id": "t1",
+     "label": "Qty",
+     "suf": "pcs",
+     "val": 99
+    }
+   ],
+   "fn": "Stepper",
+   "html": "<div class=\"fld fstp\"><label for=\"t1\">Qty</label><div class=\"stp\" data-min=\"0\" data-max=\"99\" data-step=\"1\"><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"-1\" aria-label=\"Decrease\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">remove</span></button><div class=\"inp s-md\"><input id=\"t1\" type=\"text\" inputmode=\"numeric\" value=\"99\" data-fmt=\"int\" aria-label=\"Qty\"><span class=\"suf\">pcs</span></div><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"1\" aria-label=\"Increase\" disabled ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span></button></div></div>",
+   "id": "stepper.max"
+  },
+  {
+   "args": [
+    {
+     "id": "t1",
+     "max": 10,
+     "min": 3,
+     "step": 2,
+     "val": 3
+    }
+   ],
+   "fn": "Stepper",
+   "html": "<div class=\"fld fstp\"><div class=\"stp\" data-min=\"3\" data-max=\"10\" data-step=\"2\"><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"-1\" aria-label=\"Decrease\" disabled ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">remove</span></button><div class=\"inp s-md\"><input id=\"t1\" type=\"text\" inputmode=\"numeric\" value=\"3\" data-fmt=\"int\" aria-label=\"\"></div><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"1\" aria-label=\"Increase\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span></button></div></div>",
+   "id": "stepper.custom"
+  },
+  {
+   "args": [
+    {
+     "id": "t1"
+    }
+   ],
+   "fn": "Stepper",
+   "html": "<div class=\"fld fstp\"><div class=\"stp\" data-min=\"0\" data-max=\"99\" data-step=\"1\"><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"-1\" aria-label=\"Decrease\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">remove</span></button><div class=\"inp s-md\"><input id=\"t1\" type=\"text\" inputmode=\"numeric\" value=\"1\" data-fmt=\"int\" aria-label=\"\"></div><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"1\" aria-label=\"Increase\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span></button></div></div>",
+   "id": "stepper.nolabel"
+  },
+  {
+   "args": [
+    {
+     "id": "u1",
+     "label": "Upload"
+    }
+   ],
+   "fn": "FileDrop",
+   "html": "<div class=\"fld ffd\" data-max=\"5\"><label for=\"u1\">Upload</label><div class=\"fdz\"><svg class=\"dshb\" aria-hidden=\"true\" focusable=\"false\"><rect/></svg><span class=\"fdi\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">cloud_upload</span></span><span class=\"fw6\">Choose a file or drag &amp; drop it here.</span><small>PDF, JPG or PNG, up to 5 MB each</small><button type=\"button\" class=\"btn b-outlined i-neutral s-md\"  data-act=\"fdpick\"   aria-label=\"Browse file\">Browse file</button><input id=\"u1\" type=\"file\"  multiple class=\"sr-only\" tabindex=\"-1\"></div><ul class=\"fdl\"></ul><span class=\"hlp\" hidden></span></div>",
+   "id": "file.default"
+  },
+  {
+   "args": [
+    {
+     "accept": ".pdf",
+     "hint": "PDF only",
+     "id": "u1",
+     "maxMb": 2,
+     "multiple": false
+    }
+   ],
+   "fn": "FileDrop",
+   "html": "<div class=\"fld ffd\" data-max=\"2\"><div class=\"fdz\"><svg class=\"dshb\" aria-hidden=\"true\" focusable=\"false\"><rect/></svg><span class=\"fdi\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">cloud_upload</span></span><span class=\"fw6\">Choose a file or drag &amp; drop it here.</span><small>PDF only</small><button type=\"button\" class=\"btn b-outlined i-neutral s-md\"  data-act=\"fdpick\"   aria-label=\"Browse file\">Browse file</button><input id=\"u1\" type=\"file\" accept=\".pdf\"  class=\"sr-only\" tabindex=\"-1\"></div><ul class=\"fdl\"></ul><span class=\"hlp\" hidden></span></div>",
+   "id": "file.opts"
+  },
+  {
+   "args": [
+    {
+     "id": "u1"
+    }
+   ],
+   "fn": "FileDrop",
+   "html": "<div class=\"fld ffd\" data-max=\"5\"><div class=\"fdz\"><svg class=\"dshb\" aria-hidden=\"true\" focusable=\"false\"><rect/></svg><span class=\"fdi\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">cloud_upload</span></span><span class=\"fw6\">Choose a file or drag &amp; drop it here.</span><small>PDF, JPG or PNG, up to 5 MB each</small><button type=\"button\" class=\"btn b-outlined i-neutral s-md\"  data-act=\"fdpick\"   aria-label=\"Browse file\">Browse file</button><input id=\"u1\" type=\"file\"  multiple class=\"sr-only\" tabindex=\"-1\"></div><ul class=\"fdl\"></ul><span class=\"hlp\" hidden></span></div>",
+   "id": "file.nolabel"
+  },
+  {
+   "args": [
+    {
+     "id": "tg1",
+     "label": "Tags"
+    }
+   ],
+   "fn": "TagInput",
+   "html": "<div class=\"fld ftag\" data-val=\"[]\"><label for=\"tg1\">Tags</label><div class=\"inp tagi s-md\"><input id=\"tg1\" type=\"text\" placeholder=\"Type and press Enter\" data-fmt=\"tag\"></div></div>",
+   "id": "tag.none"
+  },
+  {
+   "args": [
+    {
+     "id": "tg1",
+     "label": "Tags",
+     "ph": "Add",
+     "val": [
+      "one",
+      "t & <w>"
+     ]
+    }
+   ],
+   "fn": "TagInput",
+   "html": "<div class=\"fld ftag\" data-val=\"[&quot;one&quot;,&quot;t &amp; &lt;w&gt;&quot;]\"><label for=\"tg1\">Tags</label><div class=\"inp tagi s-md\"><span class=\"chip\">one<button type=\"button\" data-act=\"tagrm\" data-v=\"one\" aria-label=\"Remove one\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></span><span class=\"chip\">t &amp; &lt;w&gt;<button type=\"button\" data-act=\"tagrm\" data-v=\"t &amp; &lt;w&gt;\" aria-label=\"Remove t &amp; &lt;w&gt;\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></span><input id=\"tg1\" type=\"text\" placeholder=\"Add\" data-fmt=\"tag\"></div></div>",
+   "id": "tag.vals"
+  },
+  {
+   "args": [],
+   "fn": "DashBox",
+   "html": "<svg class=\"dshb\" aria-hidden=\"true\" focusable=\"false\"><rect/></svg>",
+   "id": "dash"
+  },
+  {
+   "args": [
+    {
+     "id": "sw1",
+     "label": "Notify"
+    }
+   ],
+   "fn": "Switch",
+   "html": "<label class=\"swi\" for=\"sw1\"><input id=\"sw1\" type=\"checkbox\" role=\"switch\"  ><span class=\"swt\" aria-hidden=\"true\"></span><span>Notify</span></label>",
+   "id": "switch.off"
+  },
+  {
+   "args": [
+    {
+     "dis": true,
+     "id": "sw1",
+     "label": "Notify \"x\"",
+     "on": true
+    }
+   ],
+   "fn": "Switch",
+   "html": "<label class=\"swi\" for=\"sw1\"><input id=\"sw1\" type=\"checkbox\" role=\"switch\" checked disabled><span class=\"swt\" aria-hidden=\"true\"></span><span>Notify &quot;x&quot;</span></label>",
+   "id": "switch.on-dis"
+  },
+  {
+   "args": [
+    {
+     "label": "Choose",
+     "name": "r1",
+     "opts": [
+      [
+       "a",
+       "A"
+      ],
+      [
+       "b",
+       "B & <c>"
+      ]
+     ],
+     "val": "b"
+    }
+   ],
+   "fn": "RadioGroup",
+   "html": "<fieldset class=\"rg\"><legend>Choose</legend><label class=\"rad\"><input type=\"radio\" name=\"r1\" value=\"a\" ><span>A</span></label><label class=\"rad\"><input type=\"radio\" name=\"r1\" value=\"b\" checked><span>B &amp; &lt;c&gt;</span></label></fieldset>",
+   "id": "radio"
+  },
+  {
+   "args": [
+    {
+     "label": "Choose",
+     "name": "r1",
+     "opts": [
+      [
+       "a",
+       "A"
+      ]
+     ],
+     "val": "zz"
+    }
+   ],
+   "fn": "RadioGroup",
+   "html": "<fieldset class=\"rg\"><legend>Choose</legend><label class=\"rad\"><input type=\"radio\" name=\"r1\" value=\"a\" ><span>A</span></label></fieldset>",
+   "id": "radio.none"
+  },
+  {
+   "args": [
+    {
+     "opts": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ],
+     "val": "x"
+    }
+   ],
+   "fn": "Select",
+   "html": "<span class=\"selw\"><select class=\"sel s-md\"  aria-label=\"\"><option value=\"all\">All</option><option value=\"x\" selected>Ex &amp; &lt;y&gt;</option><option value=\"n1\">N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span>",
+   "id": "select.min"
+  },
+  {
+   "args": [
+    {
+     "act": "f",
+     "aria": "Filter \"a\"",
+     "dis": true,
+     "k": "k",
+     "opts": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ],
+     "size": "sm",
+     "val": "n1"
+    }
+   ],
+   "fn": "Select",
+   "html": "<span class=\"selw\"><select class=\"sel s-sm\" data-act=\"f\" data-k=\"k\" aria-label=\"Filter &quot;a&quot;\" disabled><option value=\"all\">All</option><option value=\"x\">Ex &amp; &lt;y&gt;</option><option value=\"n1\" selected>N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span>",
+   "id": "select.opts"
+  },
+  {
+   "args": [
+    {
+     "opts": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ]
+    }
+   ],
+   "fn": "Select",
+   "html": "<span class=\"selw\"><select class=\"sel s-md\"  aria-label=\"\"><option value=\"all\">All</option><option value=\"x\">Ex &amp; &lt;y&gt;</option><option value=\"n1\">N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span>",
+   "id": "select.noval"
+  },
+  {
+   "args": [
+    {
+     "opts": [
+      [
+       1,
+       "One"
+      ],
+      [
+       2,
+       "Two"
+      ]
+     ],
+     "val": "2"
+    }
+   ],
+   "fn": "Select",
+   "html": "<span class=\"selw\"><select class=\"sel s-md\"  aria-label=\"\"><option value=\"1\">One</option><option value=\"2\" selected>Two</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span>",
+   "id": "select.numeric"
+  },
+  {
+   "args": [
+    {
+     "fields": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ]
+    }
+   ],
+   "fn": "SearchCombo",
+   "html": "<div class=\"combo\"><span class=\"selw\"><select class=\"sel s-md\"  aria-label=\"Search by\"><option value=\"all\" selected>All</option><option value=\"x\">Ex &amp; &lt;y&gt;</option><option value=\"n1\">N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span><div class=\"inp s-md\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">search</span><input  type=\"text\" value=\"\" placeholder=\"Search…\" aria-label=\"Search…\"></div></div>",
+   "id": "combo.min"
+  },
+  {
+   "args": [
+    {
+     "fields": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ],
+     "q": "abc"
+    }
+   ],
+   "fn": "SearchCombo",
+   "html": "<div class=\"combo\"><span class=\"selw\"><select class=\"sel s-md\"  aria-label=\"Search by\"><option value=\"all\" selected>All</option><option value=\"x\">Ex &amp; &lt;y&gt;</option><option value=\"n1\">N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span><div class=\"inp s-md\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">search</span><input  type=\"text\" value=\"abc\" placeholder=\"Search…\" aria-label=\"Search…\"></div></div>",
+   "id": "combo.q-noid"
+  },
+  {
+   "args": [
+    {
+     "fields": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ],
+     "fv": "x",
+     "id": "sq1",
+     "q": "abc \"q\"",
+     "size": "sm"
+    }
+   ],
+   "fn": "SearchCombo",
+   "html": "<div class=\"combo\"><span class=\"selw\"><select class=\"sel s-sm\"  aria-label=\"Search by\"><option value=\"all\">All</option><option value=\"x\" selected>Ex &amp; &lt;y&gt;</option><option value=\"n1\">N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span><div class=\"inp s-sm\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">search</span><input id=\"sq1\" type=\"text\" value=\"abc &quot;q&quot;\" placeholder=\"Search…\" aria-label=\"Search…\"><button type=\"button\" class=\"btn b-transparent i-neutral s-sm io scl\"  data-act=\"scl\" data-id=\"sq1\"  aria-label=\"Clear search\" title=\"Clear search\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div></div>",
+   "id": "combo.q-id"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Nama",
+     "req": true
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Nama<span class=\"req\" aria-hidden=\"true\">*</span><span class=\"sr-only\"> (wajib)</span></label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"   aria-required=\"true\" ></div></div>",
+   "id": "input.req.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "f1",
+     "label": "Nama",
+     "opt": true,
+     "sugg": [
+      [
+       "1",
+       1
+      ]
+     ]
+    }
+   ],
+   "fn": "Input",
+   "html": "<div class=\"fld\"><label for=\"f1\">Nama<span class=\"opt\">(opsional)</span></label><div class=\"inp s-md\"><input id=\"f1\" type=\"text\" value=\"\" placeholder=\"\"    ></div><div class=\"fsug\" role=\"group\" aria-label=\"Saran\"><button type=\"button\" class=\"fsg\" data-act=\"fsug\" data-for=\"f1\" data-v=\"1\">1</button></div></div>",
+   "id": "input.opt.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "g1",
+     "label": "KTP",
+     "val": "123"
+    }
+   ],
+   "fn": "GroupInput",
+   "html": "<div class=\"fld\"><label for=\"g1\">KTP</label><div class=\"inp s-md\"><input id=\"g1\" type=\"text\" value=\"123\" placeholder=\"0000 0000 0000 0000\"    aria-describedby=\"g1-d\" data-fmt=\"g4\" data-max=\"16\" data-kind=\"ktp\" inputmode=\"numeric\" autocomplete=\"off\"></div><span class=\"fhelp\" id=\"g1-d\">3/16 digit</span></div>",
+   "id": "group.ktp.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "cc": "GB",
+     "id": "p1",
+     "label": "Telepon"
+    }
+   ],
+   "fn": "PhoneInput",
+   "html": "<div class=\"fld fpw\" data-cc=\"GB\"><label for=\"p1\">Telepon</label><div class=\"inp tel s-md\"><button type=\"button\" class=\"ccb\" data-act=\"ccopen\" aria-haspopup=\"listbox\" aria-expanded=\"false\" aria-label=\"Kode negara: Inggris +44\"><svg class=\"flag\" viewBox=\"0 0 30 20\" width=\"20\" height=\"14\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"30\" height=\"20\" fill=\"#012169\"/><path d=\"M0,0 L30,20 M30,0 L0,20\" stroke=\"#fff\" stroke-width=\"4\"/><path d=\"M0,0 L30,20 M30,0 L0,20\" stroke=\"#c8102e\" stroke-width=\"1.6\"/><path d=\"M15,0 V20 M0,10 H30\" stroke=\"#fff\" stroke-width=\"6\"/><path d=\"M15,0 V20 M0,10 H30\" stroke=\"#c8102e\" stroke-width=\"3.4\"/></svg><span class=\"ccn\">+44</span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></button><input id=\"p1\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel-national\" value=\"\" placeholder=\"812 3456 7890\" data-fmt=\"phone\" data-max=\"13\"></div></div>",
+   "id": "phone.GB.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "from": "2026-10-01",
+     "id": "d1",
+     "mode": "range",
+     "to": "2026-10-31"
+    }
+   ],
+   "fn": "DateField",
+   "html": "<div class=\"fld fdt\" data-mode=\"range\" data-from=\"2026-10-01\" data-to=\"2026-10-31\"><div class=\"inp s-md dtf\"><input id=\"d1\" type=\"text\" readonly value=\"01 Okt 2026 – 31 Okt 2026\" placeholder=\"Pilih rentang tanggal\" data-act=\"dpopen\" aria-haspopup=\"dialog\" aria-expanded=\"false\"><button type=\"button\" class=\"ib\" data-act=\"dpopen\" aria-label=\"Buka kalender\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">date_range</span></button></div></div>",
+   "id": "date.range-val.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "s1",
+     "label": "Pilih",
+     "opts": [
+      [
+       "a",
+       "Alpha"
+      ],
+      [
+       "b",
+       "Beta & <i>"
+      ],
+      [
+       "c",
+       "Gamma"
+      ]
+     ],
+     "val": [
+      "a"
+     ]
+    }
+   ],
+   "fn": "MultiSelect",
+   "html": "<div class=\"fld fms\" data-val=\"[&quot;a&quot;]\" data-opts=\"[[&quot;a&quot;,&quot;Alpha&quot;],[&quot;b&quot;,&quot;Beta &amp; &lt;i&gt;&quot;],[&quot;c&quot;,&quot;Gamma&quot;]]\" data-ph=\"Pilih satu atau lebih\"><label id=\"s1-l\">Pilih</label><div class=\"inp ms s-md\" role=\"combobox\" tabindex=\"0\" id=\"s1\" aria-labelledby=\"s1-l\" aria-haspopup=\"listbox\" aria-expanded=\"false\" data-act=\"msopen\"><span class=\"msv\"><span class=\"chip\">Alpha<button type=\"button\" data-act=\"msrm\" data-v=\"a\" aria-label=\"Hapus Alpha\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></span></span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></div></div>",
+   "id": "ms.two.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "o1",
+     "label": "Kode"
+    }
+   ],
+   "fn": "OtpInput",
+   "html": "<div class=\"fld fotp\" data-len=\"6\" id=\"o1\"><label for=\"o1-0\">Kode</label><div class=\"otp\" role=\"group\" aria-label=\"Kode\"><input id=\"o1-0\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"one-time-code\" aria-label=\"Digit 1 dari 6\"><input id=\"o1-1\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 2 dari 6\"><input id=\"o1-2\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 3 dari 6\"><input id=\"o1-3\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 4 dari 6\"><input id=\"o1-4\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 5 dari 6\"><input id=\"o1-5\" class=\"otpd\" type=\"text\" inputmode=\"numeric\" maxlength=\"1\" autocomplete=\"off\" aria-label=\"Digit 6 dari 6\"></div><span class=\"fhelp\" aria-live=\"polite\">Masukkan 6 digit kode yang dikirim kepada Anda.</span></div>",
+   "id": "otp.6.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "w1",
+     "label": "Kata sandi"
+    }
+   ],
+   "fn": "PasswordInput",
+   "html": "<div class=\"fld fpwd\"><label for=\"w1\">Kata sandi</label><div class=\"inp s-md\"><input id=\"w1\" type=\"password\" value=\"\" autocomplete=\"new-password\" data-fmt=\"pw\"><button type=\"button\" class=\"ib\" data-act=\"pwtog\" aria-pressed=\"false\" aria-label=\"Tampilkan kata sandi\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">visibility</span></button></div><div class=\"pwm\" data-l=\"0\" aria-live=\"polite\"><span class=\"pwb\"><i></i><i></i><i></i><i></i></span><span class=\"pwt\">—</span></div></div>",
+   "id": "pwd.default.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "t1",
+     "label": "Jml",
+     "val": 5
+    }
+   ],
+   "fn": "Stepper",
+   "html": "<div class=\"fld fstp\"><label for=\"t1\">Jml</label><div class=\"stp\" data-min=\"0\" data-max=\"99\" data-step=\"1\"><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"-1\" aria-label=\"Kurangi\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">remove</span></button><div class=\"inp s-md\"><input id=\"t1\" type=\"text\" inputmode=\"numeric\" value=\"5\" data-fmt=\"int\" aria-label=\"Jml\"></div><button type=\"button\" class=\"btn b-outlined i-neutral s-md io\"  data-act=\"stp\" data-d=\"1\" aria-label=\"Tambah\"  ><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">add</span></button></div></div>",
+   "id": "stepper.mid.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "u1",
+     "label": "Unggah"
+    }
+   ],
+   "fn": "FileDrop",
+   "html": "<div class=\"fld ffd\" data-max=\"5\"><label for=\"u1\">Unggah</label><div class=\"fdz\"><svg class=\"dshb\" aria-hidden=\"true\" focusable=\"false\"><rect/></svg><span class=\"fdi\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">cloud_upload</span></span><span class=\"fw6\">Pilih file atau seret &amp; lepas di sini.</span><small>PDF, JPG, atau PNG, maks. 5 MB per file</small><button type=\"button\" class=\"btn b-outlined i-neutral s-md\"  data-act=\"fdpick\"   aria-label=\"Pilih file\">Pilih file</button><input id=\"u1\" type=\"file\"  multiple class=\"sr-only\" tabindex=\"-1\"></div><ul class=\"fdl\"></ul><span class=\"hlp\" hidden></span></div>",
+   "id": "file.default.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "id": "tg1",
+     "label": "Tag"
+    }
+   ],
+   "fn": "TagInput",
+   "html": "<div class=\"fld ftag\" data-val=\"[]\"><label for=\"tg1\">Tag</label><div class=\"inp tagi s-md\"><input id=\"tg1\" type=\"text\" placeholder=\"Ketik lalu tekan Enter\" data-fmt=\"tag\"></div></div>",
+   "id": "tag.none.id",
+   "lang": "id"
+  },
+  {
+   "args": [
+    {
+     "fields": [
+      [
+       "all",
+       "All"
+      ],
+      [
+       "x",
+       "Ex & <y>"
+      ],
+      [
+       "n1",
+       "N"
+      ]
+     ],
+     "id": "sq1",
+     "q": "x"
+    }
+   ],
+   "fn": "SearchCombo",
+   "html": "<div class=\"combo\"><span class=\"selw\"><select class=\"sel s-md\"  aria-label=\"Cari berdasarkan\"><option value=\"all\" selected>All</option><option value=\"x\">Ex &amp; &lt;y&gt;</option><option value=\"n1\">N</option></select><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">expand_more</span></span><div class=\"inp s-md\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">search</span><input id=\"sq1\" type=\"text\" value=\"x\" placeholder=\"Cari…\" aria-label=\"Cari…\"><button type=\"button\" class=\"btn b-transparent i-neutral s-md io scl\"  data-act=\"scl\" data-id=\"sq1\"  aria-label=\"Hapus pencarian\" title=\"Hapus pencarian\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">close</span></button></div></div>",
+   "id": "combo.q-id.id",
+   "lang": "id"
+  }
+ ],
+ "meta": {
+  "cases": 93,
+  "group": "forms",
+  "pageErrors": [],
+  "sha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "source": "baseline/oracle/the first prototype"
+ }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "kora",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "node --max-old-space-size=8192 ./node_modules/typescript/bin/tsc --noEmit",
+    "test": "vitest run",
+    "check:css": "node tools/check_css.mjs",
+    "test:e2e": "playwright test",
+    "test:visual": "playwright test tests/e2e/visual",
+    "test:visual:update": "node tools/visual_update.mjs",
+    "test:rules": "vitest run tests/unit/rules tests/unit/rulesRegister.test.ts && playwright test tests/e2e/rules",
+    "test:e2e:dev": "playwright test -c playwright.dev.config.ts",
+    "test:e2e:adapters": "playwright test tests/e2e/adapters.spec.ts",
+    "docs:ds": "node tools/gen_rules_log.mjs && node --experimental-strip-types tools/gen_ds_doc.mjs"
+  },
+  "dependencies": {
+    "apexcharts": "3.54.1",
+    "datatables.net": "2.1.8",
+    "jquery": "3.7.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.56.0",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/jquery": "^3.5.32",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.0.0",
+    "jsdom": "^26.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.19 <21 || >=22.12"
+  }
+}

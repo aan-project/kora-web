@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import golden from '../../baseline/golden/permissions.json';
+import matrix from '../../baseline/golden/route-role-matrix.json';
+import { ACTION_PERMS, ROLES, ROLE_KEYS, isRoleKey } from '../../src/domain/roles/roles';
+import { can, inScope, pageAllowed, permOf, teamMembers } from '../../src/domain/roles/access';
+import { resolveRoute } from '../../src/app/routing/routes';
+
+describe('roles equal the golden permission map', () => {
+  it('nav, perms (as set), scope and analytics scope per role', () => {
+    for (const k of ROLE_KEYS) {
+      const g = (golden.ROLES as Record<string, { nav: string[]; perms: string[]; scope: string; an: string }>)[k]!;
+      expect(ROLES[k].nav.filter((n) => n !== 'help' && n !== 'issues' && (k === 'adm' || n !== 'catalog'))).toEqual(g.nav);   // 'help' (HC-01) is not in the prototype   // rule PD-01 (owner decision 2026-11-09): the other roles have Products & rates too
+      expect([...ROLES[k].perms].sort()).toEqual([...g.perms].sort());
+      expect(ROLES[k].scope).toBe(g.scope);
+      expect(ROLES[k].an).toBe(g.an);
+    }
+    expect(ACTION_PERMS).toEqual(golden.ACTION_PERMS);
+    expect(new Set(ROLE_KEYS.flatMap((k) => ROLES[k].perms)).size).toBe(37);   // 40 until 2026-10-30: sig.approve and sig.audit belonged to the removed roles (RL-01); sig.review went with the maker-checker (RL-02)
+  });
+});
+
+describe('pageAllowed equals the golden route x role matrix', () => {
+  it('every page cell (104)', () => {
+    let n = 0;
+    for (const [role, rows] of Object.entries(matrix.matrix as Record<string, Record<string, { result: string }>>)) {
+      for (const [key, cell] of Object.entries(rows)) {
+        const r = resolveRoute('#/' + key, true);
+        if (r.kind !== 'page') continue;
+        n++;
+        // rule PD-01 (owner decision 2026-11-09): Products & rates is open to every role (the prototype matrix had it for the Administrator only)
+        expect(pageAllowed(role as never, r.route), `${role} ${key}`).toBe(key === 'catalog' ? true : cell.result === 'ALLOWED');
+      }
+    }
+    expect(n).toBe(104);   // 156 for six roles until 2026-10-30 (RL-01)
+  });
+});
+
+describe('scenario flags and scope', () => {
+  it('actdeny only denies action permissions; restricted spares home', () => {
+    expect(can('rm', 'opp.take')).toBe(true);
+    expect(can('rm', 'opp.take', { actdeny: true })).toBe(false);
+    expect(can('rm', 'opp.view', { actdeny: true })).toBe(true);
+    expect(pageAllowed('rm', 'home', { restricted: true })).toBe(true);
+    expect(pageAllowed('rm', 'customers', { restricted: true })).toBe(false);
+  });
+  it('inScope own/team/all/none, noteam drops two RMs', () => {
+    expect(inScope('rm', 'Andi Wijaya', 'Andi Wijaya')).toBe(true);
+    expect(inScope('rm', 'Rizky Pratama', 'Andi Wijaya')).toBe(false);
+    expect(inScope('rm', 'Andi Wijaya', null)).toBe(false);
+    expect(teamMembers({ noteam: true })).toEqual(['Andi Wijaya', 'Rizky Pratama']);
+    expect(inScope('sup', 'Maya Putri', 'x', { noteam: true })).toBe(false);
+    expect(inScope('mkt', 'anyone', null)).toBe(true);
+    expect(inScope('adm', 'Andi Wijaya', 'Fikri Ramadhan')).toBe(false);
+  });
+  it('permOf falls back to export; isRoleKey is strict', () => {
+    expect(permOf('srPublish')).toBe('sig.publish');
+    expect(permOf('take')).toBe('opp.take');
+    expect(permOf('nope')).toBe('export');
+    expect(isRoleKey('rm')).toBe(true);
+    expect(isRoleKey('constructor')).toBe(false);
+  });
+});

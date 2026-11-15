@@ -1,0 +1,653 @@
+{
+ "role": "adm",
+ "total": 57,
+ "rows": [
+  {
+   "route": "home",
+   "rule": "aria-progressbar-name",
+   "impact": "serious",
+   "nodes": 8,
+   "help": "ARIA progressbar nodes must have an accessible name",
+   "sample": ".mini:nth-child(1) > .pb[role=\"progressbar\"][aria-valuemin=\"0\"]"
+  },
+  {
+   "route": "home",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 31,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "home",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "opportunities",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 5,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "opportunities",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "opportunities/OPP-0001",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 5,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "opportunities/OPP-9999",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 5,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "customers",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "customers",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "customers/CUS-0001",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 5,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "customers/CUS-9999",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 5,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "activities",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "activities",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "analytics",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 32,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "analytics",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 18,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".qa-hd > .qab[data-d=\"qa\"][data-s=\"md\"]"
+  },
+  {
+   "route": "analytics",
+   "rule": "scrollable-region-focusable",
+   "impact": "serious",
+   "nodes": 1,
+   "help": "Scrollable region must have keyboard access",
+   "sample": ".card:nth-child(4) > .cb > .tw.t-md"
+  },
+  {
+   "route": "users",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 101,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt"
+  },
+  {
+   "route": "users",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".qa-hd > .qab[data-d=\"qa\"][data-s=\"md\"]"
+  },
+  {
+   "route": "users",
+   "rule": "scrollable-region-focusable",
+   "impact": "serious",
+   "nodes": 2,
+   "help": "Scrollable region must have keyboard access",
+   "sample": "#um-g1 > .card > .cb > .tw.t-md"
+  },
+  {
+   "route": "branding",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 12,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "branding",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 7,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "administration",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 12,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "administration",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 7,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "integration",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 10,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt"
+  },
+  {
+   "route": "integration",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "rules",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 17,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "rules",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 22,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".qa-hd > .qab[data-d=\"qa\"][aria-label=\"Scenario\"]"
+  },
+  {
+   "route": "rules/new",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 14,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": ".sn-b[data-i=\"1\"][data-k=\"srstp\"] > .sn-top > .sn-n"
+  },
+  {
+   "route": "rules/new",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 11,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "rules/SRL-001",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 19,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "button[data-act=\"sredit\"]"
+  },
+  {
+   "route": "rules/SRL-001",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 10,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "rules/SRL-001/edit",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 15,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "button[data-i=\"0\"] > .sn-t"
+  },
+  {
+   "route": "rules/SRL-001/edit",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 11,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "rules/SRL-999",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 6,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".tipi"
+  },
+  {
+   "route": "marketing",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "marketing",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "reports",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 9,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "reports",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 8,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "design",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 206,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "design",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 43,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".qa-hd > .qab[data-d=\"qa\"][aria-label=\"Scenario\"]"
+  },
+  {
+   "route": "design",
+   "rule": "aria-allowed-attr",
+   "impact": "critical",
+   "nodes": 2,
+   "help": "Elements must only use supported ARIA attributes",
+   "sample": "#ds-d1"
+  },
+  {
+   "route": "design",
+   "rule": "dlitem",
+   "impact": "serious",
+   "nodes": 6,
+   "help": "<dt> and <dd> elements must be contained by a <dl>",
+   "sample": ".rxi-k > div:nth-child(1) > dt"
+  },
+  {
+   "route": "design",
+   "rule": "label",
+   "impact": "critical",
+   "nodes": 2,
+   "help": "Form elements must have labels",
+   "sample": "#dsc1"
+  },
+  {
+   "route": "design",
+   "rule": "aria-progressbar-name",
+   "impact": "serious",
+   "nodes": 1,
+   "help": "ARIA progressbar nodes must have an accessible name",
+   "sample": ".pb"
+  },
+  {
+   "route": "design",
+   "rule": "aria-prohibited-attr",
+   "impact": "serious",
+   "nodes": 14,
+   "help": "Elements must only use permitted ARIA attributes",
+   "sample": ".n > .dlt.i-success[aria-label=\"Up +25%\"]"
+  },
+  {
+   "route": "audit",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 28,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "audit",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 7,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "mylog",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 53,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt"
+  },
+  {
+   "route": "mylog",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "scoring",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 32,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt"
+  },
+  {
+   "route": "scoring",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".qa-hd > .qab[data-d=\"qa\"][data-s=\"md\"]"
+  },
+  {
+   "route": "catalog",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "catalog",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "detection",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 9,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]"
+  },
+  {
+   "route": "detection",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  },
+  {
+   "route": "logpolicy",
+   "rule": "color-contrast",
+   "impact": "serious",
+   "nodes": 32,
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "sample": "div[aria-label=\"Administration\"] > .ngt"
+  },
+  {
+   "route": "logpolicy",
+   "rule": "label-content-name-mismatch",
+   "impact": "serious",
+   "nodes": 4,
+   "help": "Elements must have their visible text as part of their accessible name",
+   "sample": ".b-transparent.qab[data-d=\"qa\"]"
+  }
+ ],
+ "colorContrastCoverage": [
+  {
+   "route": "home",
+   "viol": 31,
+   "pass": 201,
+   "inc": 35,
+   "runs": 1
+  },
+  {
+   "route": "opportunities",
+   "viol": 5,
+   "pass": 40,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "opportunities/OPP-0001",
+   "viol": 0,
+   "pass": 28,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "opportunities/OPP-9999",
+   "viol": 0,
+   "pass": 28,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "customers",
+   "viol": 4,
+   "pass": 40,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "customers/CUS-0001",
+   "viol": 0,
+   "pass": 28,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "customers/CUS-9999",
+   "viol": 0,
+   "pass": 28,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "activities",
+   "viol": 4,
+   "pass": 40,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "analytics",
+   "viol": 32,
+   "pass": 313,
+   "inc": 18,
+   "runs": 1
+  },
+  {
+   "route": "users",
+   "viol": 101,
+   "pass": 233,
+   "inc": 5,
+   "runs": 1
+  },
+  {
+   "route": "branding",
+   "viol": 12,
+   "pass": 94,
+   "inc": 5,
+   "runs": 1
+  },
+  {
+   "route": "administration",
+   "viol": 12,
+   "pass": 94,
+   "inc": 5,
+   "runs": 1
+  },
+  {
+   "route": "integration",
+   "viol": 10,
+   "pass": 56,
+   "inc": 4,
+   "runs": 1
+  },
+  {
+   "route": "rules",
+   "viol": 17,
+   "pass": 166,
+   "inc": 16,
+   "runs": 1
+  },
+  {
+   "route": "rules/new",
+   "viol": 14,
+   "pass": 96,
+   "inc": 8,
+   "runs": 1
+  },
+  {
+   "route": "rules/SRL-001",
+   "viol": 19,
+   "pass": 66,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "rules/SRL-001/edit",
+   "viol": 15,
+   "pass": 70,
+   "inc": 9,
+   "runs": 1
+  },
+  {
+   "route": "rules/SRL-999",
+   "viol": 0,
+   "pass": 33,
+   "inc": 2,
+   "runs": 1
+  },
+  {
+   "route": "marketing",
+   "viol": 4,
+   "pass": 40,
+   "inc": 3,
+   "runs": 1
+  },
+  {
+   "route": "reports",
+   "viol": 9,
+   "pass": 52,
+   "inc": 4,
+   "runs": 1
+  },
+  {
+   "route": "design",
+   "viol": 206,
+   "pass": 1185,
+   "inc": 71,
+   "runs": 29
+  },
+  {
+   "route": "audit",
+   "viol": 28,
+   "pass": 136,
+   "inc": 14,
+   "runs": 1
+  },
+  {
+   "route": "mylog",
+   "viol": 53,
+   "pass": 91,
+   "inc": 21,
+   "runs": 1
+  },
+  {
+   "route": "scoring",
+   "viol": 32,
+   "pass": 88,
+   "inc": 4,
+   "runs": 1
+  },
+  {
+   "route": "catalog",
+   "viol": 4,
+   "pass": 116,
+   "inc": 4,
+   "runs": 1
+  },
+  {
+   "route": "detection",
+   "viol": 9,
+   "pass": 61,
+   "inc": 4,
+   "runs": 1
+  },
+  {
+   "route": "logpolicy",
+   "viol": 32,
+   "pass": 103,
+   "inc": 10,
+   "runs": 1
+  }
+ ]
+}

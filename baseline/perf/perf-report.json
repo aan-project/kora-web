@@ -1,0 +1,91 @@
+{
+ "login": 1411095,
+ "home": 1484596,
+ "routes": {
+  "opportunities": {
+   "role": "rm",
+   "addedJs": 237821,
+   "ms": 556
+  },
+  "opportunities/OPP-0001": {
+   "role": "rm",
+   "addedJs": 77986,
+   "ms": 111
+  },
+  "customers": {
+   "role": "rm",
+   "addedJs": 13309,
+   "ms": 65
+  },
+  "customers/CUS-0001": {
+   "role": "rm",
+   "addedJs": 31736,
+   "ms": 36
+  },
+  "activities": {
+   "role": "rm",
+   "addedJs": 29243,
+   "ms": 59
+  },
+  "analytics": {
+   "role": "rm",
+   "addedJs": 27019,
+   "ms": 28
+  },
+  "marketing": {
+   "role": "mkt",
+   "addedJs": 14830,
+   "ms": 544
+  },
+  "reports": {
+   "role": "rm",
+   "addedJs": 17693,
+   "ms": 46
+  },
+  "rules": {
+   "role": "rm",
+   "addedJs": 41503,
+   "ms": 240
+  },
+  "rules/SRL-001": {
+   "role": "rm",
+   "addedJs": 25448,
+   "ms": 76
+  },
+  "rules/SRL-001/edit": {
+   "role": "rm",
+   "addedJs": 60063,
+   "ms": 52
+  },
+  "users": {
+   "role": "adm",
+   "addedJs": 14151,
+   "ms": 78
+  },
+  "branding": {
+   "role": "adm",
+   "addedJs": 13906,
+   "ms": 75
+  },
+  "scoring": {
+   "role": "adm",
+   "addedJs": 35409,
+   "ms": 47
+  },
+  "audit": {
+   "role": "adm",
+   "addedJs": 2671,
+   "ms": 46
+  },
+  "mylog": {
+   "role": "rm",
+   "addedJs": 1182,
+   "ms": 63
+  },
+  "design": {
+   "role": "adm",
+   "addedJs": 849332,
+   "ms": 654
+  }
+ }
+}

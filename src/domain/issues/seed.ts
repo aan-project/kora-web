@@ -1,0 +1,9 @@
+// The demo reports (rule IR-11): one of each status, none with customer data. They are what a reset of the demo brings back.
+import type { IssueReport } from './types.ts';
+
+export const seedIssues = (): IssueReport[] => [
+  { id: 'RPT-0001', at: '2026-11-03T08:12:00.000Z', kind: 'data', role: 'rm', name: 'Maya Putri', page: '#/customers', appVersion: '2.59', lang: 'en', lastError: '', what: 'The total assets on the customer page is not the same as in the core banking screen.', expected: 'The same total in both places.', events: [{ at: '2026-11-03T08:12:00.000Z', by: 'Maya Putri', type: 'created' }] },
+  { id: 'RPT-0002', at: '2026-11-04T02:40:00.000Z', kind: 'bug', role: 'mkt', name: 'Ratih Anggraeni', page: '#/marketing', appVersion: '2.59', lang: 'id', lastError: 'Export failed', what: 'Ekspor audiens berhenti di tengah dan tidak ada berkas.', expected: 'Berkas audiens terunduh.', events: [{ at: '2026-11-04T02:40:00.000Z', by: 'Ratih Anggraeni', type: 'created' }, { at: '2026-11-05T09:00:00.000Z', by: 'Fikri Ramadhan', type: 'exported', batch: 'EXP-0001' }] },
+  { id: 'RPT-0003', at: '2026-11-05T10:05:00.000Z', kind: 'bug', role: 'rm', name: 'Dewi Lestari', page: '#/opportunities', appVersion: '2.59', lang: 'en', lastError: '', what: 'I cannot take an opportunity of a customer in my team list.', expected: 'The Take button works.', events: [{ at: '2026-11-05T10:05:00.000Z', by: 'Dewi Lestari', type: 'created' }, { at: '2026-11-05T11:20:00.000Z', by: 'Fikri Ramadhan', type: 'held', reason: 'The text may point to a customer; check before it leaves the bank.' }] },
+  { id: 'RPT-0004', at: '2026-11-06T03:30:00.000Z', kind: 'idea', role: 'sup', name: 'Yohanes Setiawan', page: '#/analytics', appVersion: '2.59', lang: 'id', lastError: '', what: 'Akan membantu jika grafik tim bisa dibagi per minggu.', expected: 'Pilihan periode mingguan.', events: [{ at: '2026-11-06T03:30:00.000Z', by: 'Yohanes Setiawan', type: 'created' }] },
+];

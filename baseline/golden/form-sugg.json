@@ -1,0 +1,129 @@
+{
+ "cases": [
+  {
+   "args": {
+    "id": "g",
+    "sugg": [
+     [
+      "10k",
+      10000
+     ],
+     [
+      "50k",
+      "50000"
+     ],
+     [
+      "1jt",
+      "1000000"
+     ]
+    ]
+   },
+   "clicks": [
+    1
+   ],
+   "comp": "MoneyInput",
+   "id": "sugg.money",
+   "result": [
+    {
+     "focus": true,
+     "help": null,
+     "pressed": [
+      "false",
+      "true",
+      "false"
+     ],
+     "v": "50,000"
+    }
+   ]
+  },
+  {
+   "args": {
+    "id": "g",
+    "sugg": [
+     [
+      "10k",
+      10000
+     ],
+     [
+      "50k",
+      "50000"
+     ]
+    ]
+   },
+   "clicks": [
+    0,
+    1
+   ],
+   "comp": "MoneyInput",
+   "id": "sugg.money-two",
+   "result": [
+    {
+     "focus": true,
+     "help": null,
+     "pressed": [
+      "true",
+      "false"
+     ],
+     "v": "10,000"
+    },
+    {
+     "focus": true,
+     "help": null,
+     "pressed": [
+      "false",
+      "true"
+     ],
+     "v": "50,000"
+    }
+   ]
+  },
+  {
+   "args": {
+    "id": "g",
+    "kind": "ktp",
+    "sugg": [
+     [
+      "full",
+      "1234567890123456"
+     ],
+     [
+      "short",
+      "1234"
+     ]
+    ]
+   },
+   "clicks": [
+    0,
+    1
+   ],
+   "comp": "GroupInput",
+   "id": "sugg.group",
+   "result": [
+    {
+     "focus": true,
+     "help": "16/16 digits",
+     "pressed": [
+      "true",
+      "false"
+     ],
+     "v": "1234 5678 9012 3456"
+    },
+    {
+     "focus": true,
+     "help": "4/16 digits",
+     "pressed": [
+      "false",
+      "true"
+     ],
+     "v": "1234"
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "cases": 3,
+  "pageErrors": [],
+  "sha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "source": "baseline/oracle/the first prototype"
+ }
+}

@@ -1,0 +1,263 @@
+{
+ "an-nodata": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "No analytics data yet",
+   "Analytics appear once opportunities and actions exist."
+  ]
+ },
+ "an-partial": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Some analytics sources did not respond. Action performance and outcome data are incomplete.",
+   "Refresh",
+   "Partial data: some values are missing."
+  ]
+ },
+ "an-chart": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Chart data unavailable",
+   "The data for this chart could not be loaded."
+  ]
+ },
+ "an-invalid": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Invalid filter",
+   "The date range is invalid: the start date must be on or before the end date.",
+   "Reset filters"
+  ]
+ },
+ "an-timeout": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Loading…"
+  ]
+ },
+ "an-forbidden": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Permission denied",
+   "Your role does not allow viewing this data."
+  ]
+ },
+ "r-an-data": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Something went wrong",
+   "The service returned an error."
+  ]
+ },
+ "r-an-team": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Maya Putri and Dewi Lestari have no team assignment. Their work is excluded from this team view.",
+   "2 of 3 comparable KPIs declined and 0 improved, so performance is declining relative to the previous period.",
+   "2 declined",
+   "1 stable",
+   "Customer engagements: 69 → 55 (-14 (-20%), Declined)",
+   "0% (0/37)"
+  ]
+ },
+ "r-an-restrict": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "This page is not available for the current role.",
+   "Access restricted",
+   "The Branch Manager role cannot open this page. Use the navigation to go to a page available to your role.",
+   "Back to Home"
+  ]
+ },
+ "an-cmp": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "The comparison period (05 Aug 2026 – 09 Sept 2026) overlaps the current period, so it is invalid. No KPI is compared until it is corrected.",
+   "Use the previous equivalent period",
+   "Insufficient data to assess performance",
+   "Insufficient data to assess performance: only 0 KPI(s) can be compared with enough data (at least 3 needed). Values are shown, but no overall status is given.",
+   "0 improved",
+   "0 declined"
+  ]
+ },
+ "an-insuff": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Comparison data could not be loaded. Values are shown without comparison and no overall status is given.",
+   "Refresh",
+   "Insufficient data to assess performance",
+   "Insufficient data to assess performance: only 0 KPI(s) can be compared with enough data (at least 3 needed). Values are shown, but no overall status is given.",
+   "0 improved",
+   "0 declined"
+  ]
+ },
+ "an-stage": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Stage data is inconsistent: a later stage has more opportunities than the stage before it. Rates for this period are unreliable.",
+   "Refresh",
+   "14% (8/56)"
+  ]
+ },
+ "an-stale": {
+  "kind": "load",
+  "role": "sup",
+  "hash": "analytics",
+  "signature": [
+   "Data was last refreshed on 2026-10-01 06:00. Recent activity may be missing.",
+   "Refresh",
+   "Relative performance vs the previous comparable period (no targets configured) · Data as of 2026-10-01 06:00"
+  ]
+ },
+ "ex-empty": {
+  "kind": "exp",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "No records match this scope. Change the scope or filters; nothing will be exported.",
+   "Refresh"
+  ]
+ },
+ "ex-perm": {
+  "kind": "exp",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "Your role cannot export these fields: Customer ID, Customer name, Source account (masked). Remove them to continue.",
+   "Remove restricted fields"
+  ]
+ },
+ "ex-fail": {
+  "kind": "exp",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "The file could not be generated. Nothing was downloaded."
+  ]
+ },
+ "ex-name": {
+  "kind": "exp",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "Use 1–100 letters, numbers, spaces, dots, dashes or underscores, starting with a letter or number.",
+   "File: report:Q3/final.csv"
+  ]
+ },
+ "ex-format": {
+  "kind": "exp",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "(unavailable)"
+  ]
+ },
+ "ex-stale": {
+  "kind": "exp",
+  "role": "sup",
+  "hash": "customers",
+  "signature": [
+   "Data was last refreshed on 2026-10-01 06:00. The export will include this timestamp.",
+   "Refresh"
+  ]
+ },
+ "rp-fail": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "The report could not be generated. No preview or file was created."
+  ]
+ },
+ "rp-scope": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "The scope \"Organization (aggregated)\" exceeds your permissions. Choose a scope available to your role.",
+   "Use an allowed scope"
+  ]
+ },
+ "rp-saved": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "View configurations (1)",
+   "Q3 review (saved earlier)",
+   "References unavailable data",
+   "RCF-SIM · Previous month · One RM in my team: Taufik Hidayat · 13 Sept 2026",
+   "RM \"Taufik Hidayat\" is not in your team"
+  ]
+ },
+ "rp-empty": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "Customer segment: __none__ · Team view",
+   "No data for this period and scope. Nothing can be exported; change the period or scope.",
+   "Refresh"
+  ]
+ },
+ "rp-partial": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "Partial data: some sources were last refreshed on 2026-10-01 06:00. Figures may be understated.",
+   "Refresh",
+   "Data as of 2026-10-01 06:00; recent records may be missing."
+  ]
+ },
+ "rp-insuff": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "Comparison data could not be loaded. Values are shown without comparison and no overall status is given.",
+   "Refresh",
+   "Insufficient data to assess performance",
+   "Insufficient data to assess performance: only 0 KPI(s) can be compared with enough data (at least 3 needed). Values are shown, but no overall status is given.",
+   "0 improved · 0 declined · 0 stable · 14 not comparable or volume only",
+   "Comparison data unavailable."
+  ]
+ },
+ "rp-cmp": {
+  "kind": "rep",
+  "role": "sup",
+  "hash": "reports",
+  "signature": [
+   "The comparison period (05 Aug 2026 – 09 Sept 2026) overlaps the current period, so it is invalid. No KPI is compared until it is corrected.",
+   "Use the previous equivalent period",
+   "Insufficient data to assess performance",
+   "Insufficient data to assess performance: only 0 KPI(s) can be compared with enough data (at least 3 needed). Values are shown, but no overall status is given.",
+   "0 improved · 0 declined · 0 stable · 14 not comparable or volume only",
+   "Comparison period is invalid."
+  ]
+ }
+}

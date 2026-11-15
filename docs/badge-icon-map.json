@@ -1,0 +1,2152 @@
+{
+ "note": "Icon and intent of every badge value. Source of the central map src/domain/badgeIcons.ts (a unit test keeps the two equal). Decisions of the owner 2026-10-26 are applied: Approver purple, Auditor cyan, risk profile neutral with shield / balance / trending_up, the first option of every value that had options, one badge size.",
+ "icon_scale": {
+  "badge": 14,
+  "unit": "px"
+ },
+ "domains": [
+  {
+   "id": "opp-status",
+   "title": "Opportunity status (os.*)",
+   "source": "StBadge -> DotBadge; `STS` in src/domain/badgeMaps.ts; Kanban column headers use the same map",
+   "note": "All six already have an icon in `STI_IC` (Home); the badge reuses it, so the app has one icon per status.",
+   "values": [
+    {
+     "value": "new",
+     "label": "New",
+     "intent": "info",
+     "icon": "local_fire_department",
+     "why": "owner 2026-10-26: new = flame",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "assigned",
+     "label": "Assigned",
+     "intent": "cyan",
+     "icon": "assignment_ind",
+     "why": "STI_IC (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "in_progress",
+     "label": "In Progress",
+     "intent": "purple",
+     "icon": "autorenew",
+     "why": "STI_IC (Home): work going on",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "completed",
+     "label": "Completed",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "STI_IC (Home): done = checked circle",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "dismissed",
+     "label": "Dismissed",
+     "intent": "neutral",
+     "icon": "block",
+     "why": "STI_IC (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "expired",
+     "label": "Expired",
+     "intent": "danger",
+     "icon": "event_busy",
+     "why": "STI_IC (Home): the date passed",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "act-status",
+   "title": "Activity status (as.*)",
+   "source": "AStBadge -> DotBadge; `ASTS`",
+   "note": "",
+   "values": [
+    {
+     "value": "open",
+     "label": "Open",
+     "intent": "info",
+     "icon": "radio_button_unchecked",
+     "why": "empty circle = still to do; pairs with the checked circle of Completed",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26: first option"
+    },
+    {
+     "value": "followup",
+     "label": "Follow-up",
+     "intent": "warning",
+     "icon": "update",
+     "why": "clock with arrow = come back to it; same icon for the outcome \"Follow-up Required\"",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "done",
+     "label": "Completed",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "same value as Opportunity \"Completed\": same icon",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "overdue",
+     "label": "Overdue",
+     "intent": "danger",
+     "icon": "alarm",
+     "why": "time has run out; differs from Expired (event_busy) because the two can sit in one row",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26: first option"
+    }
+   ]
+  },
+  {
+   "id": "brief-status",
+   "title": "Marketing brief / request status (bs.*)",
+   "source": "BStBadge -> DotBadge; `BSI`",
+   "note": "",
+   "values": [
+    {
+     "value": "draft",
+     "label": "Draft",
+     "intent": "neutral",
+     "icon": "edit_note",
+     "why": "same icon for Draft of a Signal rule",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "submitted",
+     "label": "Submitted",
+     "intent": "info",
+     "icon": "send",
+     "why": "sent to review",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "accepted",
+     "label": "Accepted",
+     "intent": "success",
+     "icon": "thumb_up_off_alt",
+     "why": "not the checked circle, so that Accepted and Completed differ when they sit in one list",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rejected",
+     "label": "Rejected",
+     "intent": "danger",
+     "icon": "highlight_off",
+     "why": "same icon for Rejected of a Signal rule (already used in the excluded list of the recommendations)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "completed",
+     "label": "Completed",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "same value, same icon",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "cancelled",
+     "label": "Cancelled",
+     "intent": "neutral",
+     "icon": "block",
+     "why": "same icon as Dismissed (both: stopped, neutral)",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "person-status",
+   "title": "Customer and user status (cst.*, users.*, sgs.*)",
+   "source": "CStBadge, DotBadge in UsersView, UserName, KitTable (segments), catalog",
+   "note": "",
+   "values": [
+    {
+     "value": "active",
+     "label": "Active",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "\"active / on / available\": the success icon of the Alert; one icon for every \"Active\"",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "inactive",
+     "label": "Inactive",
+     "intent": "neutral",
+     "icon": "remove_circle_outline",
+     "why": "minus in a circle = off",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "archived",
+     "label": "Archived",
+     "intent": "neutral",
+     "icon": "inventory_2",
+     "why": "same icon as Archived of a Signal rule",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "availability",
+   "title": "Catalog availability (rl.c.*)",
+   "source": "DotBadge in RulesCfgView (product catalog)",
+   "note": "",
+   "values": [
+    {
+     "value": "on",
+     "label": "Available (catalog)",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "same as Active",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "off",
+     "label": "Unavailable (catalog)",
+     "intent": "neutral",
+     "icon": "block",
+     "why": "not offered",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "tx-status",
+   "title": "Transaction status (txs.*)",
+   "source": "DotBadge in Cust360Tx; `TXS`",
+   "note": "",
+   "values": [
+    {
+     "value": "settled",
+     "label": "Settled",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "completed money movement",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "pending",
+     "label": "Pending",
+     "intent": "warning",
+     "icon": "schedule",
+     "why": "waiting",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "failed",
+     "label": "Failed",
+     "intent": "danger",
+     "icon": "error_outline",
+     "why": "the danger icon of the Alert",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "rule-status",
+   "title": "Signal rule status (sr.st.*)",
+   "source": "DotBadge in RulesKitTable, rule detail, drawers; `SR_SI`",
+   "note": "Nine values, nine icons: none repeats, so the whole legend can sit in one filter list.",
+   "values": [
+    {
+     "value": "draft",
+     "label": "Draft",
+     "intent": "neutral",
+     "icon": "edit_note",
+     "why": "same as Draft of a brief",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "proposed",
+     "label": "In review",
+     "intent": "info",
+     "icon": "rate_review",
+     "why": "review",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rejected",
+     "label": "Rejected",
+     "intent": "danger",
+     "icon": "highlight_off",
+     "why": "same as a rejected brief",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "scheduled",
+     "label": "Scheduled",
+     "intent": "purple",
+     "icon": "event",
+     "why": "starts on a date",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "active",
+     "label": "Active",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "one icon for every Active",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "paused",
+     "label": "Paused",
+     "intent": "warning",
+     "icon": "pause_circle_outline",
+     "why": "paused",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "archived",
+     "label": "Archived",
+     "intent": "neutral",
+     "icon": "inventory_2",
+     "why": "stored away",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "rule-ready",
+   "title": "Rule readiness (sr.rd.*)",
+   "source": "DotBadge via `SR_RI`",
+   "note": "",
+   "values": [
+    {
+     "value": "ready",
+     "label": "Ready",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "ok",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "warn",
+     "label": "Warning",
+     "intent": "warning",
+     "icon": "warning_amber",
+     "why": "the warning icon of the Alert",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "blocked",
+     "label": "Blocked",
+     "intent": "danger",
+     "icon": "block",
+     "why": "cannot run; same glyph as Dismissed, a different list",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26: first option"
+    }
+   ]
+  },
+  {
+   "id": "rule-run",
+   "title": "Rule last run (sr.ex.*)",
+   "source": "DotBadge in RuleDetailView",
+   "note": "",
+   "values": [
+    {
+     "value": "ok",
+     "label": "Last run succeeded",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "ok",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "fail",
+     "label": "Last run failed",
+     "intent": "danger",
+     "icon": "error_outline",
+     "why": "failed",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "none",
+     "label": "Not running",
+     "intent": "neutral",
+     "icon": "remove_circle_outline",
+     "why": "off",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "data-source",
+   "title": "Data source status (sr.rd.s.*)",
+   "source": "DotBadge in rule editor drawers, AdmHome, RulesCfgView",
+   "note": "",
+   "values": [
+    {
+     "value": "ok",
+     "label": "Connected",
+     "intent": "success",
+     "icon": "link",
+     "why": "linked",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "warn",
+     "label": "Delayed",
+     "intent": "warning",
+     "icon": "sync_problem",
+     "why": "sync problem",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "err",
+     "label": "Not connected",
+     "intent": "danger",
+     "icon": "link_off",
+     "why": "unlinked",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "title": "Integration status (int.*)",
+   "source": "DotBadge in AdmHome, RulesCfgView",
+   "note": "",
+   "values": [
+    {
+     "value": "nc",
+     "label": "Not connected (neutral, integration list)",
+     "intent": "neutral",
+     "icon": "link_off",
+     "why": "same value, same icon; the neutral intent stays (it is not an error there)",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "rx-selection",
+   "title": "Recommendation selection (rx.st.*)",
+   "source": "DotBadge in OppDetailParts, HomeCards",
+   "note": "",
+   "values": [
+    {
+     "value": "confirmed",
+     "label": "Activity created",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "done",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "pending",
+     "label": "Pending confirmation",
+     "intent": "warning",
+     "icon": "schedule",
+     "why": "waiting",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "unavail",
+     "label": "No longer available",
+     "intent": "danger",
+     "icon": "block",
+     "why": "not available",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "none",
+     "label": "No recommendation",
+     "intent": "neutral",
+     "icon": "remove_circle_outline",
+     "why": "nothing",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "priority",
+   "title": "Priority, risk level and severity (pri.*, lvl.*, sev.*)",
+   "source": "PriBadge; Badge with `PRI`; SEV_INTENT",
+   "note": "Priority is the one place where the label is very short and sits in dense rows (Kanban, tables): \"noIcon\" is allowed there if the owner prefers.",
+   "values": [
+    {
+     "value": "high",
+     "label": "High",
+     "intent": "danger",
+     "icon": "keyboard_double_arrow_up",
+     "why": "double arrow up; the same icon for every \"High\" (sev High keeps its warning intent)",
+     "noIcon": "ya",
+     "decision": null
+    },
+    {
+     "value": "medium",
+     "label": "Medium",
+     "intent": "warning",
+     "icon": "drag_handle",
+     "why": "level bar",
+     "noIcon": "ya",
+     "decision": null
+    },
+    {
+     "value": "low",
+     "label": "Low",
+     "intent": "neutral",
+     "icon": "keyboard_arrow_down",
+     "why": "arrow down",
+     "noIcon": "ya",
+     "decision": null
+    },
+    {
+     "value": "crit",
+     "label": "Critical (scenario severity)",
+     "intent": "danger",
+     "icon": "error",
+     "why": "only in the scenario panel",
+     "noIcon": "ya",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "outcome",
+   "title": "Activity outcome (out.*)",
+   "source": "OutBadge; `OUT_I`",
+   "note": "",
+   "values": [
+    {
+     "value": "agreed",
+     "label": "Customer agreed",
+     "intent": "brand",
+     "icon": "handshake",
+     "why": "owner 2026-11-10: the RM saved that the customer agreed; the purchase is not confirmed yet (rule XR-02)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "converted",
+     "label": "Converted",
+     "intent": "success",
+     "icon": "paid",
+     "why": "money",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "interested",
+     "label": "Interested",
+     "intent": "info",
+     "icon": "favorite_border",
+     "why": "interest",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "need_info",
+     "label": "Need More Information",
+     "intent": "info",
+     "icon": "help_outline",
+     "why": "question",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "follow_up",
+     "label": "Follow-up Required",
+     "intent": "warning",
+     "icon": "update",
+     "why": "same as the activity status Follow-up",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "no_response",
+     "label": "No Response",
+     "intent": "neutral",
+     "icon": "phone_missed",
+     "why": "nobody answered",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "not_interested",
+     "label": "Not Interested",
+     "intent": "neutral",
+     "icon": "thumb_down_off_alt",
+     "why": "declined",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "segment",
+   "title": "Customer segment",
+   "source": "SegBadge; `SEGI`; the label is the segment name",
+   "note": "",
+   "values": [
+    {
+     "value": "Priority",
+     "label": "Priority",
+     "intent": "brand",
+     "icon": "workspace_premium",
+     "why": "premium tier",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "Affluent",
+     "label": "Affluent",
+     "intent": "cyan",
+     "icon": "diamond",
+     "why": "upper tier",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "Mass",
+     "label": "Mass",
+     "intent": "neutral",
+     "icon": "people_outline",
+     "why": "many customers (not `groups`, which is the Meeting channel)",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "role",
+   "title": "User role (role.*.name)",
+   "source": "Badge with `ROLE_I`",
+   "note": "`ROLE_I` has no entry for apr and aud: the badge silently falls back to brand. The two share one colour and the icon is what tells them apart; the owner decides whether they get their own intent.",
+   "values": [
+    {
+     "value": "rm",
+     "label": "Relationship Manager",
+     "intent": "brand",
+     "icon": "person_outline",
+     "why": "one person",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sup",
+     "label": "RM Supervisor",
+     "intent": "info",
+     "icon": "supervisor_account",
+     "why": "supervises",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "mkt",
+     "label": "Marketing",
+     "intent": "cyan",
+     "icon": "campaign",
+     "why": "campaign (also the campaign signal type)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "adm",
+     "label": "Admin",
+     "intent": "purple",
+     "icon": "admin_panel_settings",
+     "why": "admin",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "mgt",
+     "label": "Management",
+     "intent": "neutral",
+     "icon": "account_balance",
+     "why": "institution",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "confidence",
+   "title": "Data confidence (rx.cf.*, pm.cf.*)",
+   "source": "Badge with `CONF_I` (RxPanel plan card, compare, detail row; Analytics findings)",
+   "note": "",
+   "values": [
+    {
+     "value": "high",
+     "label": "High",
+     "intent": "success",
+     "icon": "check_circle",
+     "why": "owner 2026-10-26: readable at 14px",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26"
+    },
+    {
+     "value": "medium",
+     "label": "Medium",
+     "intent": "warning",
+     "icon": "error_outline",
+     "why": "owner 2026-10-26: readable at 14px",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26"
+    },
+    {
+     "value": "low",
+     "label": "Low",
+     "intent": "danger",
+     "icon": "help_outline",
+     "why": "owner 2026-10-26: readable at 14px",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26"
+    },
+    {
+     "value": "hyp",
+     "label": "Possible contributor (hypothesis)",
+     "intent": "purple",
+     "icon": "psychology",
+     "why": "a hypothesis",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "data",
+     "label": "Data limitation",
+     "intent": "neutral",
+     "icon": "info",
+     "why": "information",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "signal-origin",
+   "title": "Origin of a signal on the evidence of an opportunity (xs.origin.*)",
+   "source": "RunSource on the Opportunity detail (rule XS-03, owner decision 2026-10-28)",
+   "note": "A category, not a status: where the signal came from. Only the external one is shown (a rule signal keeps showing its rule name as before).",
+   "values": [
+    {
+     "value": "rule",
+     "label": "Kora rule",
+     "intent": "brand",
+     "icon": "rule",
+     "why": "owner 2026-10-28: the rule engine of Kora",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "external",
+     "label": "External system",
+     "intent": "cyan",
+     "icon": "hub",
+     "why": "owner 2026-10-28: a system outside Kora (WMS, CRM, ...); cyan is an accent for categories (BG-04)",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "outbound",
+   "title": "Outbound message status (xs.out.*)",
+   "source": "Outbound log of Data & Integration (rule XS-10, owner decision 2026-10-28)",
+   "note": "sent = delivered at the first attempt, retried = delivered after a Retry, failed = not delivered.",
+   "values": [
+    {
+     "value": "sent",
+     "label": "Sent",
+     "intent": "success",
+     "icon": "send",
+     "why": "owner 2026-10-28: delivered",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "failed",
+     "label": "Failed",
+     "intent": "danger",
+     "icon": "error_outline",
+     "why": "owner 2026-10-28: not delivered; Retry is possible",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "retried",
+     "label": "Retried",
+     "intent": "info",
+     "icon": "replay",
+     "why": "owner 2026-10-28: delivered after a Retry",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "exec-status",
+   "title": "Execution request status (xr.s.*)",
+   "source": "Execution request card of the Opportunity detail and Execution routing (rules XR-01, XR-08, owner decision 2026-11-10)",
+   "note": "waiting = sent, not confirmed yet; overdue = waiting past the due date (kept nowhere, derived); failed = the email did not go.",
+   "values": [
+    {
+     "value": "waiting",
+     "label": "Waiting for confirmation",
+     "intent": "warning",
+     "icon": "hourglass_empty",
+     "why": "owner 2026-11-10: sent, the source system has not shown the purchase yet",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "overdue",
+     "label": "Overdue",
+     "intent": "danger",
+     "icon": "alarm",
+     "why": "owner 2026-11-10: waiting past the due date",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "failed",
+     "label": "Email failed",
+     "intent": "danger",
+     "icon": "error_outline",
+     "why": "owner 2026-11-10: the email did not go; the RM can resend",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "confirmed",
+     "label": "Confirmed",
+     "intent": "success",
+     "icon": "verified",
+     "why": "owner 2026-11-10: the source system showed the purchase",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "cancelled",
+     "label": "Cancelled",
+     "intent": "neutral",
+     "icon": "cancel",
+     "why": "owner 2026-11-10: the RM cancelled the request",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "feature-category",
+   "title": "Category of a derived feature in the field list of the rule editor (ft.cat.*)",
+   "source": "FieldPanel of the Signal-rule editor, group \"Derived\" (rule FT-03, owner decision 2026-10-29, P6b)",
+   "note": "A category, never a status: what kind of data a derived feature reads. Accent and neutral intents only (BG-04); the Badge sits in the heading of the group, never inside the option button (BD-10).",
+   "values": [
+    {
+     "value": "cash",
+     "label": "Cash",
+     "intent": "info",
+     "icon": "payments",
+     "why": "owner 2026-10-29: the kind of data of the feature (cash)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "transactions",
+     "label": "Transactions",
+     "intent": "brand",
+     "icon": "receipt_long",
+     "why": "owner 2026-10-29: the kind of data of the feature (transactions)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "transfers",
+     "label": "Transfers",
+     "intent": "cyan",
+     "icon": "swap_horiz",
+     "why": "owner 2026-10-29: the kind of data of the feature (transfers)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "investing",
+     "label": "Investing",
+     "intent": "purple",
+     "icon": "trending_up",
+     "why": "owner 2026-10-29: the kind of data of the feature (investing)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "obligations",
+     "label": "Obligations",
+     "intent": "neutral",
+     "icon": "event_repeat",
+     "why": "owner 2026-10-29: the kind of data of the feature (obligations)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "portfolio",
+     "label": "Portfolio",
+     "intent": "info",
+     "icon": "pie_chart",
+     "why": "owner 2026-10-29: the kind of data of the feature (portfolio)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "failures",
+     "label": "Failures",
+     "intent": "neutral",
+     "icon": "report_problem",
+     "why": "owner 2026-10-29: the kind of data of the feature (failures)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "service",
+     "label": "Service",
+     "intent": "cyan",
+     "icon": "support_agent",
+     "why": "owner 2026-10-29: the kind of data of the feature (service)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "warnings",
+     "label": "Warnings",
+     "intent": "neutral",
+     "icon": "flag",
+     "why": "owner 2026-10-29: the kind of data of the feature (warnings)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "goals",
+     "label": "Goals",
+     "intent": "purple",
+     "icon": "emoji_events",
+     "why": "owner 2026-10-29: the kind of data of the feature (goals), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "holdings",
+     "label": "Product holdings",
+     "intent": "info",
+     "icon": "account_balance",
+     "why": "owner 2026-10-29: the kind of data of the feature (holdings), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "instructions",
+     "label": "Recurring instructions",
+     "intent": "cyan",
+     "icon": "autorenew",
+     "why": "owner 2026-10-29: the kind of data of the feature (instructions), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "insurance",
+     "label": "Insurance",
+     "intent": "brand",
+     "icon": "shield",
+     "why": "owner 2026-10-29: the kind of data of the feature (insurance), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "perf-status",
+   "title": "Performance status (pm.st.*) and change (pm.cnt.*, Cust360 change %)",
+   "source": "DotBadge with `ST_I`; Badge for the counts and the percentage",
+   "note": "",
+   "values": [
+    {
+     "value": "improving",
+     "label": "Improving",
+     "intent": "success",
+     "icon": "trending_up",
+     "why": "up",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "stable",
+     "label": "Stable",
+     "intent": "info",
+     "icon": "trending_flat",
+     "why": "flat",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "declining",
+     "label": "Declining",
+     "intent": "danger",
+     "icon": "trending_down",
+     "why": "down",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "inconclusive",
+     "label": "Inconclusive",
+     "intent": "warning",
+     "icon": "help_outline",
+     "why": "unknown",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "insufficient",
+     "label": "Insufficient data",
+     "intent": "neutral",
+     "icon": "hourglass_empty",
+     "why": "not enough yet; same glyph as the signal type \"No transaction detected\" (another list)",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26: first option"
+    }
+   ]
+  },
+  {
+   "id": "signal-type",
+   "title": "Signal type (sig.*)",
+   "source": "Badge intent info in KitTable, RulesCfgView, MktHome, OppDetailParts",
+   "note": "The Home screen already pairs each type with an icon and an intent (`TYI`). The badge keeps its current intent (info) and takes only the icon, so no meaning changes.",
+   "values": [
+    {
+     "value": "investment",
+     "label": "Idle cash > 30 days",
+     "intent": "info",
+     "icon": "savings",
+     "why": "TYI (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "inactivity",
+     "label": "No transaction detected",
+     "intent": "info",
+     "icon": "hourglass_empty",
+     "why": "TYI (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "maturity",
+     "label": "Product near maturity",
+     "intent": "info",
+     "icon": "event_repeat",
+     "why": "TYI (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "retention",
+     "label": "AUM decrease",
+     "intent": "info",
+     "icon": "trending_down",
+     "why": "TYI (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "campaign",
+     "label": "Campaign eligibility",
+     "intent": "info",
+     "icon": "campaign",
+     "why": "TYI (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "digital",
+     "label": "Digital activity increase",
+     "intent": "info",
+     "icon": "devices",
+     "why": "no icon exists yet (not in TYI)",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26: first option"
+    }
+   ]
+  },
+  {
+   "id": "channel",
+   "title": "Activity channel (ch.*)",
+   "source": "Badge in Cust360Tabs (intent missing: brand); CHI icons exist",
+   "note": "Home colours the channel (CHINT); the Customer 360 badge shows it in brand. The audit keeps today's colour and asks the owner.",
+   "values": [
+    {
+     "value": "phone",
+     "label": "Call",
+     "intent": "brand",
+     "icon": "call",
+     "why": "CHI (Home)",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "whatsapp",
+     "label": "WhatsApp",
+     "intent": "brand",
+     "icon": "chat",
+     "why": "CHI",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "email",
+     "label": "Email",
+     "intent": "brand",
+     "icon": "mail_outline",
+     "why": "CHI",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "meeting",
+     "label": "Meeting",
+     "intent": "brand",
+     "icon": "groups",
+     "why": "CHI",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-10-26: channel stays brand"
+    }
+   ]
+  },
+  {
+   "id": "brief-channel",
+   "title": "Brief channel",
+   "source": "BCHI icons exist (Home); badges: none today (listed for the day it becomes one)",
+   "note": "",
+   "values": [
+    {
+     "value": "email",
+     "label": "Email",
+     "intent": "neutral",
+     "icon": "mail_outline",
+     "why": "BCHI",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "whatsapp",
+     "label": "WhatsApp",
+     "intent": "neutral",
+     "icon": "chat",
+     "why": "BCHI",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "callcenter",
+     "label": "Call center",
+     "intent": "neutral",
+     "icon": "support_agent",
+     "why": "BCHI",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "branch",
+     "label": "Branch",
+     "intent": "neutral",
+     "icon": "storefront",
+     "why": "BCHI",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "other",
+     "label": "Other",
+     "intent": "neutral",
+     "icon": "hub",
+     "why": "BCHI",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "rx-action",
+   "title": "Recommendation action (rx.a.*)",
+   "source": "Badge intent brand in RxPanel (detail header tags)",
+   "note": "",
+   "values": [
+    {
+     "value": "buy",
+     "label": "Buy",
+     "intent": "brand",
+     "icon": "shopping_cart",
+     "why": "buy",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "offer",
+     "label": "Offer",
+     "intent": "brand",
+     "icon": "local_offer",
+     "why": "offer",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "renew",
+     "label": "Renew",
+     "intent": "brand",
+     "icon": "event_repeat",
+     "why": "same as Product near maturity",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "subscribe",
+     "label": "Subscribe",
+     "intent": "brand",
+     "icon": "add_circle_outline",
+     "why": "add",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "switch",
+     "label": "Switch (redeem and subscribe)",
+     "intent": "brand",
+     "icon": "swap_horiz",
+     "why": "swap",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "reengage",
+     "label": "Follow-up",
+     "intent": "brand",
+     "icon": "update",
+     "why": "same as Follow-up",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "verify",
+     "label": "Verify customer needs",
+     "intent": "brand",
+     "icon": "fact_check",
+     "why": "check",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "offer0",
+     "label": "Offer",
+     "intent": "brand",
+     "icon": "local_offer",
+     "why": "same label as offer (i18n variant), same icon",
+     "noIcon": "tidak",
+     "decision": null,
+     "alias": "offer"
+    },
+    {
+     "value": "review",
+     "label": "Follow-up",
+     "intent": "brand",
+     "icon": "update",
+     "why": "same label as reengage (i18n variant), same icon",
+     "noIcon": "tidak",
+     "decision": null,
+     "alias": "reengage"
+    },
+    {
+     "value": "verifyrp",
+     "label": "Verify customer needs",
+     "intent": "brand",
+     "icon": "fact_check",
+     "why": "same label as verify (i18n variant), same icon",
+     "noIcon": "tidak",
+     "decision": null,
+     "alias": "verify"
+    }
+   ]
+  },
+  {
+   "id": "provenance",
+   "title": "Data provenance (rx.pv.*)",
+   "source": "Badge with `PROV`",
+   "note": "",
+   "values": [
+    {
+     "value": "ver",
+     "label": "Verified",
+     "intent": "success",
+     "icon": "verified",
+     "why": "seal",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "der",
+     "label": "Derived",
+     "intent": "info",
+     "icon": "calculate",
+     "why": "calculated",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "demo",
+     "label": "Demo data",
+     "intent": "purple",
+     "icon": "science",
+     "why": "demonstration",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "miss",
+     "label": "Needs check",
+     "intent": "warning",
+     "icon": "fact_check",
+     "why": "same as Verify",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "est",
+     "label": "Estimate",
+     "intent": "cyan",
+     "icon": "query_stats",
+     "why": "estimate",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "validation",
+   "title": "Validation level (sr.fd.cnt.*) and the Alert icons",
+   "source": "Badge in RulesLogic",
+   "note": "",
+   "values": [
+    {
+     "value": "err",
+     "label": "blocking",
+     "intent": "danger",
+     "icon": "error_outline",
+     "why": "Alert icon",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "warn",
+     "label": "warning",
+     "intent": "warning",
+     "icon": "warning_amber",
+     "why": "Alert icon",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "info",
+     "label": "info",
+     "intent": "info",
+     "icon": "info",
+     "why": "Alert icon",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "title": "Risk profile (risk.*)",
+   "source": "Badge without intent in Cust360Tabs:136 (brand)",
+   "note": "",
+   "values": [
+    {
+     "value": "Conservative",
+     "label": "Conservative",
+     "intent": "info",
+     "icon": "shield",
+     "why": "protected",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-11-10: four levels, the colour follows the position on the scale (info, success, warning, danger)"
+    },
+    {
+     "value": "Moderate",
+     "label": "Moderate",
+     "intent": "success",
+     "icon": "balance",
+     "why": "balanced",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-11-10: four levels, the colour follows the position on the scale (info, success, warning, danger)"
+    },
+    {
+     "value": "Growth",
+     "label": "Growth",
+     "intent": "warning",
+     "icon": "show_chart",
+     "why": "grows",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-11-10: four levels, the colour follows the position on the scale (info, success, warning, danger)"
+    },
+    {
+     "value": "Aggressive",
+     "label": "Aggressive",
+     "intent": "danger",
+     "icon": "trending_up",
+     "why": "bold",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-11-10: four levels, the colour follows the position on the scale (info, success, warning, danger)"
+    }
+   ]
+  },
+  {
+   "id": "rule-log-status",
+   "title": "Status of a rule in the Rules log (Design page)",
+   "source": "RulesLog; docs/design-system/rules-register.md (aktif, digantikan, perlu keputusan owner)",
+   "note": "Active is an outlined checked circle like every active or done status; Replaced is a swap; Pending owner waits for a person (hourglass).",
+   "values": [
+    {
+     "value": "active",
+     "label": "Active",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "same outlined check circle as every active status",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "replaced",
+     "label": "Replaced",
+     "intent": "neutral",
+     "icon": "swap_horiz",
+     "why": "a rule swapped for another",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "pending",
+     "label": "Pending owner",
+     "intent": "warning",
+     "icon": "hourglass_empty",
+     "why": "waits for the owner",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "rule-log-audience",
+   "title": "Who a rule is for in the Rules log: DS or Skill (owner decision 2026-11-14: different colours)",
+   "source": "RulesLog; docs/design-system/rules-audience.json",
+   "note": "Two short labels, each with its icon like every status Badge. DS is brand, Skill is warning (orange): owner decision 2026-11-14, the two never share a colour.",
+   "values": [
+    {
+     "value": "ds",
+     "label": "DS",
+     "intent": "brand",
+     "icon": "design_services",
+     "why": "the Design System",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "skill",
+     "label": "Skill",
+     "intent": "warning",
+     "icon": "psychology",
+     "why": "the Praisindo skill",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "fixed",
+   "title": "Fixed single-value labels (one badge, one meaning)",
+   "source": "Badge / DotBadge with a literal i18n key",
+   "note": "",
+   "values": [
+    {
+     "value": "own.missing",
+     "label": "Owner missing",
+     "intent": "warning",
+     "icon": "person_off",
+     "why": "no owner",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rx.scoreNa",
+     "label": "Score N/A",
+     "intent": "warning",
+     "icon": "question_mark",
+     "why": "unknown score",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "moved off help_outline: it shows in one row with Low confidence (owner 2026-10-26 rule: no equal icons together)"
+    },
+    {
+     "value": "rx.needsVer",
+     "label": "Needs verification",
+     "intent": "warning",
+     "icon": "fact_check",
+     "why": "same as Verify",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.scoreChanged",
+     "label": "Score changed",
+     "intent": "purple",
+     "icon": "tune",
+     "why": "weights; not `change_circle`, which is \"Changes requested\" in the same cell",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "act.conflictB",
+     "label": "Conflict",
+     "intent": "warning",
+     "icon": "warning_amber",
+     "why": "conflict",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "users.current",
+     "label": "Current",
+     "intent": "brand",
+     "icon": "radio_button_checked",
+     "why": "the current one",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.vr.cur",
+     "label": "Current (version)",
+     "intent": "success",
+     "icon": "radio_button_checked",
+     "why": "same value, same icon",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "cal.now",
+     "label": "Now",
+     "intent": "brand",
+     "icon": "radio_button_checked",
+     "why": "the current one",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "cal.done",
+     "label": "Completed",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "same value",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "team.none",
+     "label": "No team",
+     "intent": "warning",
+     "icon": "group_off",
+     "why": "no team",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "aud.manual",
+     "label": "Manual",
+     "intent": "purple",
+     "icon": "edit",
+     "why": "typed by hand",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "ph.badge",
+     "label": "Placeholder",
+     "intent": "warning",
+     "icon": "construction",
+     "why": "not built",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rq.pending",
+     "label": "n waiting",
+     "intent": "info",
+     "icon": "hourglass_top",
+     "why": "waiting",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "hr.wl.over",
+     "label": "n overdue",
+     "intent": "danger",
+     "icon": "alarm",
+     "why": "same as Overdue",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "hr.wl.ok",
+     "label": "On track",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "ok",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "c3.chk",
+     "label": "To check",
+     "intent": "warning",
+     "icon": "fact_check",
+     "why": "check",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "c3.exp",
+     "label": "Expired",
+     "intent": "danger",
+     "icon": "event_busy",
+     "why": "same as Expired",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.family",
+     "label": "Family",
+     "intent": "brand",
+     "icon": "account_tree",
+     "why": "a family of rules",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.rd.evs",
+     "label": "Event",
+     "intent": "info",
+     "icon": "bolt",
+     "why": "event",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.rd.unmapped",
+     "label": "Not mapped",
+     "intent": "danger",
+     "icon": "link_off",
+     "why": "unlinked",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.cs.attn",
+     "label": "Needs attention",
+     "intent": "danger",
+     "icon": "error_outline",
+     "why": "attention",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.w.same",
+     "label": "Same as master",
+     "intent": "neutral",
+     "icon": "link",
+     "why": "follows the master",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.r.new",
+     "label": "New (rule run)",
+     "intent": "success",
+     "icon": "local_fire_department",
+     "why": "owner 2026-10-26: new = flame",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.r.def",
+     "label": "Deferred",
+     "intent": "warning",
+     "icon": "schedule",
+     "why": "postponed",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.r.cool",
+     "label": "In pause",
+     "intent": "neutral",
+     "icon": "pause_circle_outline",
+     "why": "pause",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.r.ex",
+     "label": "Already open",
+     "intent": "info",
+     "icon": "link",
+     "why": "linked to an open one",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.rn.stale",
+     "label": "Stale data",
+     "intent": "warning",
+     "icon": "update",
+     "why": "old",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.rn.miss",
+     "label": "Missing data",
+     "intent": "warning",
+     "icon": "help_outline",
+     "why": "unknown",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rx.cmp.allPass",
+     "label": "All checks pass",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "ok",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rx.cmp.warnN",
+     "label": "n warnings",
+     "intent": "warning",
+     "icon": "warning_amber",
+     "why": "warning",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "rp.st.generated",
+     "label": "File generated",
+     "intent": "success",
+     "icon": "task_alt",
+     "why": "done",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "um.kAct",
+     "label": "Action (permission kind)",
+     "intent": "info",
+     "icon": "edit",
+     "why": "acts",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "um.kView",
+     "label": "View (permission kind)",
+     "intent": "neutral",
+     "icon": "visibility",
+     "why": "looks",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "hr.adm.av",
+     "label": "Available (Home product table)",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "same as Active",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by the migration (B2): a value the audit had not listed"
+    },
+    {
+     "value": "hr.adm.na",
+     "label": "Not available (Home product table)",
+     "intent": "danger",
+     "icon": "block",
+     "why": "not offered; danger as the page shows it today",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by the migration (B2): a value the audit had not listed"
+    },
+    {
+     "value": "lg.p.req",
+     "label": "Required (activity log policy)",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "recorded for sure",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by the migration (B2): a value the audit had not listed"
+    },
+    {
+     "value": "lg.p.rec",
+     "label": "Recommended (activity log policy)",
+     "intent": "info",
+     "icon": "recommend",
+     "why": "recommended",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by the migration (B2): a value the audit had not listed"
+    },
+    {
+     "value": "lg.p.no",
+     "label": "Not recorded (activity log policy)",
+     "intent": "neutral",
+     "icon": "remove_circle_outline",
+     "why": "nothing recorded",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by the migration (B2): a value the audit had not listed"
+    },
+    {
+     "value": "int.nc",
+     "label": "Not connected (integration)",
+     "intent": "neutral",
+     "icon": "link_off",
+     "why": "same value, same icon as the data source",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "rp.cfgOk",
+     "label": "Report configuration ready",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "ok",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "rp.cfgBad",
+     "label": "References unavailable data",
+     "intent": "warning",
+     "icon": "warning_amber",
+     "why": "warning",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "rp.cfgScope",
+     "label": "Scope not permitted",
+     "intent": "danger",
+     "icon": "block",
+     "why": "not allowed",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "sr.res.tN",
+     "label": "Not matched (rule result)",
+     "intent": "neutral",
+     "icon": "remove_circle_outline",
+     "why": "no match",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "rx.top",
+     "label": "Top pick (detail header tag)",
+     "intent": "success",
+     "icon": "emoji_events",
+     "why": "the best option",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "pm.cnt.better",
+     "label": "n improved",
+     "intent": "success",
+     "icon": "trending_up",
+     "why": "up",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "pm.cnt.worse",
+     "label": "n declined",
+     "intent": "danger",
+     "icon": "trending_down",
+     "why": "down",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "pm.cnt.stable",
+     "label": "n stable",
+     "intent": "neutral",
+     "icon": "trending_flat",
+     "why": "flat",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "added by migration step 2 (B3-B5): a value the audit had not listed"
+    },
+    {
+     "value": "sr.rt.r.pass",
+     "label": "Passed",
+     "intent": "success",
+     "icon": "check_circle_outline",
+     "why": "a condition of the result of a rule that holds",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.rt.r.fail",
+     "label": "Failed",
+     "intent": "danger",
+     "icon": "highlight_off",
+     "why": "a condition that does not hold",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "sr.rt.r.na",
+     "label": "Not evaluated",
+     "intent": "warning",
+     "icon": "help_outline",
+     "why": "a condition without data",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "ir.s.new",
+     "label": "New report",
+     "intent": "info",
+     "icon": "mark_email_unread",
+     "why": "owner 2026-11-11: a problem report not yet exported",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "ir.s.held",
+     "label": "Held report",
+     "intent": "warning",
+     "icon": "pause_circle_outline",
+     "why": "owner 2026-11-11: held by the Administrator, not exported",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "ir.s.exported",
+     "label": "Exported report",
+     "intent": "success",
+     "icon": "outbox",
+     "why": "owner 2026-11-11: exported for the team that fixes Kora",
+     "noIcon": "tidak",
+     "decision": null
+    }
+   ]
+  },
+  {
+   "id": "no-icon",
+   "title": "Status or category labels without a meaningful icon: the noIcon Badge (still a Badge). Names, numbers, versions and tags moved to the static Chip (CH-01)",
+   "source": "Badge with a dynamic text",
+   "note": "",
+   "values": [
+    {
+     "value": "rk.elig",
+     "label": "Eligible product names (Customer 360)",
+     "intent": "success",
+     "icon": "-",
+     "why": "product names from the catalog; an icon per product would be arbitrary",
+     "noIcon": "ya",
+     "decision": null
+    },
+    {
+     "value": "rk.not",
+     "label": "Not eligible product names",
+     "intent": "neutral",
+     "icon": "-",
+     "why": "same",
+     "noIcon": "ya",
+     "decision": null
+    },
+    {
+     "value": "qa.*",
+     "label": "Scenario panel severity, active and mode labels",
+     "intent": "purple",
+     "icon": "-",
+     "why": "tool UI statuses",
+     "noIcon": "ya",
+     "decision": null
+    }
+   ]
+  }
+ ],
+ "distinct_icons": [
+  "account_balance",
+  "account_tree",
+  "add_circle_outline",
+  "admin_panel_settings",
+  "alarm",
+  "assignment_ind",
+  "autorenew",
+  "balance",
+  "block",
+  "bolt",
+  "calculate",
+  "call",
+  "campaign",
+  "cancel",
+  "change_circle",
+  "chat",
+  "check_circle",
+  "check_circle_outline",
+  "construction",
+  "design_services",
+  "devices",
+  "diamond",
+  "drag_handle",
+  "edit",
+  "edit_note",
+  "emoji_events",
+  "error",
+  "error_outline",
+  "event",
+  "event_busy",
+  "event_repeat",
+  "fact_check",
+  "favorite_border",
+  "group_off",
+  "groups",
+  "handshake",
+  "help_outline",
+  "highlight_off",
+  "hourglass_empty",
+  "hourglass_top",
+  "how_to_reg",
+  "hub",
+  "info",
+  "inventory_2",
+  "keyboard_arrow_down",
+  "keyboard_double_arrow_up",
+  "link",
+  "link_off",
+  "local_fire_department",
+  "local_offer",
+  "mail_outline",
+  "mark_email_unread",
+  "outbox",
+  "paid",
+  "pause_circle_outline",
+  "people_outline",
+  "person_off",
+  "person_outline",
+  "phone_missed",
+  "psychology",
+  "query_stats",
+  "question_mark",
+  "radio_button_checked",
+  "radio_button_unchecked",
+  "rate_review",
+  "recommend",
+  "remove_circle_outline",
+  "savings",
+  "schedule",
+  "science",
+  "send",
+  "shield",
+  "shopping_cart",
+  "show_chart",
+  "storefront",
+  "supervisor_account",
+  "support_agent",
+  "swap_horiz",
+  "sync_problem",
+  "task_alt",
+  "thumb_down_off_alt",
+  "thumb_up_off_alt",
+  "trending_down",
+  "trending_flat",
+  "trending_up",
+  "tune",
+  "update",
+  "verified",
+  "visibility",
+  "warning_amber",
+  "workspace_premium"
+ ]
+}

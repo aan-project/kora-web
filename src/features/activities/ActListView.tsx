@@ -1,0 +1,130 @@
+// Activities list (prototype actView / aRow): stat cards, tabs, toolbar, alerts, table, pagination. Presentational: every piece of state and every action comes in as props.
+// Without the table library the visible rows are the current page of the filtered rows; with it, all filtered rows are rendered and the library sorts and pages them.
+import { Fragment, useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { usePrefs } from '../../app/providers/PrefsProvider';
+import { dtKey, hasDT, useDataTable } from '../../design-system/adapters/useDataTable';
+import type { DtLib } from '../../design-system/adapters/dtTypes';
+import { Alert } from '../../design-system/components/Alert';
+import { Badge } from '../../design-system/components/Badge';
+import { Button, LinkButton } from '../../design-system/components/Button';
+import { Card } from '../../design-system/components/Card';
+import { SearchBar } from '../../design-system/components/Controls';
+import { AStBadge } from '../../design-system/components/DomainBadges';
+import { Pagination } from '../../design-system/components/Pagination';
+import { AlertAction, EmptyState, LoadingState } from '../../design-system/components/States';
+import { StatCards } from '../../design-system/components/Widgets';
+import { ACH, ACOLS, actStatItems, aConf, aFc, AORD, aStatus, type ActListEnv, type ActListState } from '../../domain/activities';
+import { dfmt, dueLabel, oTitle } from '../../domain/data/format.ts';
+import type { Activity, Customer } from '../../domain/data/types.ts';
+import { aTitle } from '../../domain/home/util.ts';
+import { pageOf } from '../../domain/opportunities';
+import type { PgTarget } from '../../domain/nav';
+import { ROLES, type RoleKey } from '../../domain/roles/roles.ts';
+import { fill } from '../../i18n/fill.ts';
+import { StateErr } from '../home/HomeParts';
+import { CustomerName, UserName } from '../shared/UserName';
+import { badgeProps } from '../../domain/badgeIcons';
+
+export type ActStatus = 'idle' | 'loading' | 'ok' | 'error';
+export interface ActListPerms { complete: boolean; canComplete: boolean; manage: boolean; canManage: boolean; export: boolean; canExport: boolean }
+export interface ActListFx { stale: boolean; conflict: boolean; noteam: boolean; noresult?: boolean }
+export interface ActListActions {
+  onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onStat(k: string): void;
+  onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'reschedule' | 'export' | 'clear'): void;
+  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onMenu(id: string, el: HTMLElement): void;
+  onPage(v: PgTarget): void; onRpp(n: number): void; onOrder(k: string, d: 'asc' | 'desc'): void;
+  onClear(): void; onRefresh(): void; onResolve(): void; onRetryLoad(): void; onRetryPage(): void; onDtFail(e: unknown): void;
+}
+export interface ActListViewProps {
+  state: ActListState; status: ActStatus; err: string; base: readonly Activity[]; all: readonly Activity[]; env: ActListEnv; role: RoleKey; fx: ActListFx; perms: ActListPerms;
+  /** rows that glow for a moment (rule MO-06) */ fresh?: readonly string[]; pgErr: string | null; dtFail: boolean; rebuild: number; dtLib?: DtLib | null; actions: ActListActions;
+}
+
+export function ActListView(p: ActListViewProps) {
+  const { t, prefs } = usePrefs(), { state: A, actions: X, env, perms } = p, size = 'md', tsz = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md', lang = env.lang;
+  const lib = p.dtLib, useDT = hasDT(lib === undefined ? undefined : lib) && !p.dtFail;
+  const ok = p.status === 'ok', base = ok ? p.base : [], all = ok ? p.all : [];
+  const ns = A.sel.size, fc = aFc(A), pg = pageOf(all, A.page, A.rpp), cols = ACOLS.filter((k) => A.cols[k]);
+  const shown = useDT ? all : pg.rows, ids = shown.map((a) => a.id), dtKeys = ['act', ...cols];
+  const tableRef = useRef<HTMLTableElement>(null), allRef = useRef<HTMLInputElement>(null);
+  const allOn = all.length > 0 && all.every((a) => A.sel.has(a.id)), indet = ns > 0 && !all.every((a) => A.sel.has(a.id));
+  useEffect(() => { if (allRef.current) allRef.current.indeterminate = indet; });
+  useDataTable(tableRef, { keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids, lib: useDT ? lib : null, onFail: X.onDtFail, onOrder: (k, d) => X.onOrder(k, d) });
+  const conf = aConf(base, p.fx.conflict), cus = (a: Activity) => env.customers.find((c) => c.id === env.opps[a.oi]!.cid) as Customer;
+  const team = ROLES[p.role].scope === 'team';
+  const fields = [['act', t('f.act')], ['cust', t('f.customer')], ['opp', t('f.opp')], ['id', t('f.aid')]] as const;
+
+  const bulk = ns ? (
+    <div className="bulk" role="region"><span>{fill(t('ost.selected'), { n: ns })}</span><span className="sp"></span>
+      {perms.manage ? <Button label={t('tbl.reschedule')} icon="event" type="transparent" size={size} disabled={!perms.canManage} onClick={() => X.onBulk('reschedule')} /> : null}
+      <Button label={t('tbl.export')} icon="file_download" type="transparent" size={size} onClick={() => X.onBulk('export')} />
+      <Button icon="close" type="transparent" intent="neutral" size={size} aria={t('tbl.clear')} onClick={() => X.onBulk('clear')} />
+    </div>) : null;
+  const tb = (
+    <div className="tb">
+      <SearchBar fields={fields} size={size} fv={A.field} q={A.q} id="aq" onField={X.onField} onQuery={X.onQuery} onClear={X.onClearQuery} />
+      <Button label={t('tbl.adv')} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={X.onFilters} />
+      <span className="sp"></span>
+      {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!perms.canExport} onClick={X.onExport} /> : null}
+      <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={X.onCols} />
+      {bulk}
+    </div>);
+  const alerts = (
+    <>
+      {team && p.fx.noteam ? <Alert intent="warning" text={t('team.alert')} /> : null}
+      {p.fx.stale ? <Alert intent="warning" text={t('act.stale')} extra={<AlertAction k="det.refresh" onClick={X.onRefresh as never} />} /> : null}
+      {conf.length ? <Alert intent="warning" text={fill(t('act.conflict'), { n: conf.length })} extra={<Button label={t('act.resolve')} type="transparent" intent="neutral" size="sm" onClick={X.onResolve} />} /> : null}
+      {p.pgErr ? <Alert intent="danger" text={t('act.pagefail')} extra={<AlertAction k="state.retry" onClick={X.onRetryPage as never} />} /> : null}
+    </>);
+
+  let body: ReactNode;
+  if (p.status === 'loading' || p.status === 'idle') body = <LoadingState size="lg" />;
+  else if (p.status === 'error') body = <StateErr code={p.err} onAction={X.onRetryLoad as never} />;
+  else if (!base.length) body = <EmptyState size="lg" icon="task_alt" title={t('act.noData')} desc={t('act.noDataD')} />;
+  else if (!all.length) {
+    const srch = A.q.trim() || p.fx.noresult, flt = fc > 0;
+    body = srch || flt
+      ? <><EmptyState size="lg" icon="search_off" title={srch ? fill(t('ost.noResT'), { q: A.q.trim() || '…' }) : t('ost.noFilT')} desc={srch ? t('ost.noResD') : t('ost.noFilD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={X.onClear} /></div></>
+      : <EmptyState size="lg" icon="inbox" title={t('act.noTab')} desc={t('act.noTabD')} />;
+  } else {
+    const holderKey = (useDT ? dtKey({ keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids }) : 'plain') + '#' + p.rebuild;
+    body = (
+      <>
+        <div className={`tw t-${tsz}`} key={holderKey}>
+          <table id="atbl" className="dtbl" ref={tableRef}>
+            <thead><tr>
+              <th className="ck"><input ref={allRef} type="checkbox" id="aselall" checked={allOn} aria-label="Select all" onChange={(e) => X.onSelAll(e.target.checked)} /></th>
+              <th className="fl f2">{t('col.act')}</th>{cols.map((k) => <th key={k}>{t(ACH[k])}</th>)}
+              <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>
+            </tr></thead>
+            <tbody>
+              {shown.map((a) => {
+                const o = env.opps[a.oi]!, c = cus(a), x = aStatus(a), done = a.state === 'done';
+                const cell: Record<string, ReactNode> = {
+                  cust: <td data-order={c.name.toLowerCase()}><CustomerName name={c.name} id={c.id} />{team ? <div className="mut"><UserName name={a.rm} /></div> : null}</td>,
+                  opp: <td data-order={oTitle(o, lang)}><LinkButton label={oTitle(o, lang)} href={'#/opportunities/' + o.id} type="link" size={tsz} /><div className="mut">{o.id}</div></td>,
+                  ch: <td data-order={a.ch}>{t('ch.' + a.ch)}</td>,
+                  due: <td data-order={a.due + 'T' + (a.at || '00:00')}>{dueLabel(a.due, lang)}<div className="mut">{dfmt(a.due, lang)}{a.at ? ' · ' + a.at : ''}</div></td>,
+                  status: <td data-order={AORD[x]}><AStBadge st={x} size={tsz} /></td>,
+                };
+                return (
+                  <tr key={a.id} className={p.fresh?.includes(a.id) ? 'mo-new' : undefined}>
+                    <td className="ck"><input type="checkbox" data-id={a.id} checked={A.sel.has(a.id)} aria-label={a.id} onChange={(e) => X.onSel(a.id, e.target.checked)} /></td>
+                    <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div>{aTitle(a, lang)}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}</div></td>
+                    {cols.map((k) => <Fragment key={k}>{cell[k]}</Fragment>)}
+                    <td className="fr"><div className="acts">
+                      {perms.complete ? <Button label={t('act.complete')} type="transparent" size={tsz} disabled={done || !perms.canComplete} onClick={() => X.onComplete(a.id)} /> : null}
+                      <LinkButton label={t('act.opp')} href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size={tsz} />
+                      <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => X.onMenu(a.id, e.currentTarget)} />
+                    </div></td>
+                  </tr>);
+              })}
+            </tbody>
+          </table>
+        </div>
+        <Pagination total={all.length} start={pg.start} shown={pg.rows.length} pages={pg.pages} page={pg.page} rpp={A.rpp} size={size} onPage={X.onPage} onRpp={X.onRpp} />
+      </>);
+  }
+  const stats = ok && base.length ? <StatCards items={actStatItems(base, A).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => X.onStat(k.slice(2))} /> : null;
+  return <>{stats}<Card body={<>{tb}{alerts}{body}</>} /></>;
+}

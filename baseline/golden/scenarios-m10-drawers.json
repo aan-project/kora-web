@@ -1,0 +1,1084 @@
+{
+ "ab-nomatch": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "No matching customers",
+   "No customer meets all selected criteria. Remove a criterion or widen the AUM range.",
+   "Clear criteria"
+  ]
+ },
+ "ab-invalid": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "AUM from must be less than or equal to AUM to.",
+   "Fix the criteria"
+  ]
+ },
+ "ab-conflict": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "Conflicting criteria: an opportunity type is selected while Engagement status is \"No active opportunity\".",
+   "Fix the criteria"
+  ]
+ },
+ "ab-unavail": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "Customer data unavailable",
+   "Customer records could not be loaded for the preview. Your criteria are kept."
+  ]
+ },
+ "ab-partial": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "Some customer fields could not be loaded and are shown as \"—\".",
+   "Refresh"
+  ]
+ },
+ "ab-count": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "The audience count is unavailable. The list may be incomplete."
+  ]
+ },
+ "ab-preview": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "Preview could not be loaded",
+   "The audience preview failed to load. Your criteria are kept."
+  ]
+ },
+ "ab-save": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Save segment\")"
+   ],
+   [
+    "fill",
+    "#aud-name",
+    "E2E cohort"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Save segment\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "The segment could not be saved. Your entries are kept; try again.",
+   "(required)",
+   "Give the audience a name so you can reuse it in engagement briefs. The customer list is recalculated from the criteria whenever the data changes.",
+   "Segment name",
+   "Description",
+   "(optional)"
+  ]
+ },
+ "ab-dup": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Save segment\")"
+   ],
+   [
+    "fill",
+    "#aud-name",
+    "E2E duplicate name"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "wait",
+    300
+   ]
+  ],
+  "signature": [
+   "A segment named \"Priority idle cash\" already exists (SEG-001). Choose another name or edit the existing segment.",
+   "Open the existing segment"
+  ]
+ },
+ "ab-export": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Build audience\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Customer segment\"]",
+    "Priority"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Export audience\")"
+   ],
+   [
+    "wait",
+    400
+   ]
+  ],
+  "signature": [
+   "You do not have permission to export this audience. Nothing was downloaded."
+  ]
+ },
+ "eb-missing": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "This field is required.",
+   "Select an active saved segment as the target audience.",
+   "Enter the key message."
+  ]
+ },
+ "eb-noaud": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "fill",
+    "#brf-name",
+    "E2E brief"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Business objective\"]",
+    "awareness"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Target audience\"]",
+    "SEG-001"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Planned channel\"]",
+    "email"
+   ],
+   [
+    "fill",
+    "#brf-msg",
+    "Key message for the e2e"
+   ],
+   [
+    "fill",
+    "#brf-start",
+    "2026-10-10"
+   ],
+   [
+    "fill",
+    "#brf-end",
+    "2026-10-20"
+   ],
+   [
+    "fill",
+    "#brf-metric",
+    "Open rate"
+   ],
+   [
+    "fill",
+    "#brf-due",
+    "2026-10-30"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Submit for review\")"
+   ],
+   [
+    "wait",
+    800
+   ]
+  ],
+  "signature": [
+   "Planning only. Saving or submitting a brief does not send any message to customers.",
+   "(required)",
+   "Select an active saved segment as the target audience.",
+   "Business objective",
+   "Select…",
+   "Product awareness"
+  ]
+ },
+ "eb-date": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "This field is required.",
+   "Planned end must be on or after the planned start."
+  ]
+ },
+ "eb-save": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "fill",
+    "#brf-name",
+    "E2E brief"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Business objective\"]",
+    "awareness"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Target audience\"]",
+    "SEG-001"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Planned channel\"]",
+    "email"
+   ],
+   [
+    "fill",
+    "#brf-msg",
+    "Key message for the e2e"
+   ],
+   [
+    "fill",
+    "#brf-start",
+    "2026-10-10"
+   ],
+   [
+    "fill",
+    "#brf-end",
+    "2026-10-20"
+   ],
+   [
+    "fill",
+    "#brf-metric",
+    "Open rate"
+   ],
+   [
+    "fill",
+    "#brf-due",
+    "2026-10-30"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Save draft\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "Planning only. Saving or submitting a brief does not send any message to customers.",
+   "The brief could not be saved. Your entries are kept; try again.",
+   "(required)",
+   "Business objective",
+   "Select…",
+   "Product awareness"
+  ]
+ },
+ "eb-dup": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "fill",
+    "#brf-name",
+    "E2E brief"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Business objective\"]",
+    "awareness"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Target audience\"]",
+    "SEG-001"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Planned channel\"]",
+    "email"
+   ],
+   [
+    "fill",
+    "#brf-msg",
+    "Key message for the e2e"
+   ],
+   [
+    "fill",
+    "#brf-start",
+    "2026-10-10"
+   ],
+   [
+    "fill",
+    "#brf-end",
+    "2026-10-20"
+   ],
+   [
+    "fill",
+    "#brf-metric",
+    "Open rate"
+   ],
+   [
+    "fill",
+    "#brf-due",
+    "2026-10-30"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Submit for review\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "Planning only. Saving or submitting a brief does not send any message to customers.",
+   "This brief has already been submitted (—). It cannot be submitted twice.",
+   "(required)",
+   "Business objective",
+   "Select…",
+   "Product awareness"
+  ]
+ },
+ "eb-trans": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "fill",
+    "#brf-name",
+    "E2E brief"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Business objective\"]",
+    "awareness"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Target audience\"]",
+    "SEG-001"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Planned channel\"]",
+    "email"
+   ],
+   [
+    "fill",
+    "#brf-msg",
+    "Key message for the e2e"
+   ],
+   [
+    "fill",
+    "#brf-start",
+    "2026-10-10"
+   ],
+   [
+    "fill",
+    "#brf-end",
+    "2026-10-20"
+   ],
+   [
+    "fill",
+    "#brf-metric",
+    "Open rate"
+   ],
+   [
+    "fill",
+    "#brf-due",
+    "2026-10-30"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Submit for review\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "Planning only. Saving or submitting a brief does not send any message to customers.",
+   "Invalid status change: a brief cannot move from Completed to Submitted.",
+   "(required)",
+   "Business objective",
+   "Select…",
+   "Product awareness"
+  ]
+ },
+ "eb-unavail": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "Brief data unavailable",
+   "The brief could not be loaded."
+  ]
+ },
+ "er-submit": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "fill",
+    "#brf-name",
+    "E2E brief"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Business objective\"]",
+    "awareness"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Target audience\"]",
+    "SEG-001"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Planned channel\"]",
+    "email"
+   ],
+   [
+    "fill",
+    "#brf-msg",
+    "Key message for the e2e"
+   ],
+   [
+    "fill",
+    "#brf-start",
+    "2026-10-10"
+   ],
+   [
+    "fill",
+    "#brf-end",
+    "2026-10-20"
+   ],
+   [
+    "fill",
+    "#brf-metric",
+    "Open rate"
+   ],
+   [
+    "fill",
+    "#brf-due",
+    "2026-10-30"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Submit for review\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "Planning only. Saving or submitting a brief does not send any message to customers.",
+   "The engagement request could not be submitted. The brief was not changed; try again.",
+   "(required)",
+   "Business objective",
+   "Select…",
+   "Product awareness"
+  ]
+ },
+ "er-reviewer": {
+  "role": "mkt",
+  "steps": [
+   [
+    "go",
+    "marketing"
+   ],
+   [
+    "click",
+    "button:has-text(\"Create engagement brief\")"
+   ],
+   [
+    "wait",
+    400
+   ],
+   [
+    "fill",
+    "#brf-name",
+    "E2E brief"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Business objective\"]",
+    "awareness"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Target audience\"]",
+    "SEG-001"
+   ],
+   [
+    "select",
+    "aside.drawer select[aria-label=\"Planned channel\"]",
+    "email"
+   ],
+   [
+    "fill",
+    "#brf-msg",
+    "Key message for the e2e"
+   ],
+   [
+    "fill",
+    "#brf-start",
+    "2026-10-10"
+   ],
+   [
+    "fill",
+    "#brf-end",
+    "2026-10-20"
+   ],
+   [
+    "fill",
+    "#brf-metric",
+    "Open rate"
+   ],
+   [
+    "fill",
+    "#brf-due",
+    "2026-10-30"
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Submit for review\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "Planning only. Saving or submitting a brief does not send any message to customers.",
+   "(required)",
+   "No reviewer is available for team TEAM-JKT-01. Nothing was submitted. Try again later or contact the Branch Manager.",
+   "Business objective",
+   "Select…",
+   "Product awareness"
+  ]
+ },
+ "er-rejected": {
+  "role": "sup",
+  "steps": [
+   [
+    "go",
+    "home"
+   ],
+   [
+    "wait",
+    800
+   ],
+   [
+    "click",
+    "main .li:has-text(\"REQ-001\") button:has-text(\"Review\")"
+   ],
+   [
+    "wait",
+    500
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "No request waits for your review.",
+   "03 Oct 2026",
+   "Simulated rejection: the audience overlaps with an ongoing campaign."
+  ]
+ },
+ "er-noreason": {
+  "role": "sup",
+  "steps": [
+   [
+    "go",
+    "home"
+   ],
+   [
+    "wait",
+    800
+   ],
+   [
+    "click",
+    "main .li:has-text(\"REQ-001\") button:has-text(\"Review\")"
+   ],
+   [
+    "wait",
+    500
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "(required)",
+   "Enter a rejection reason so Marketing can revise the brief.",
+   "Confirm rejection",
+   "Rejection reason"
+  ]
+ },
+ "er-unauth": {
+  "role": "sup",
+  "steps": [
+   [
+    "go",
+    "home"
+   ],
+   [
+    "wait",
+    800
+   ],
+   [
+    "click",
+    "main .li:has-text(\"REQ-001\") button:has-text(\"Review\")"
+   ],
+   [
+    "wait",
+    500
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "You are not authorized to review this request."
+  ]
+ },
+ "er-dup": {
+  "role": "sup",
+  "steps": [
+   [
+    "go",
+    "home"
+   ],
+   [
+    "wait",
+    800
+   ],
+   [
+    "click",
+    "main .li:has-text(\"REQ-001\") button:has-text(\"Review\")"
+   ],
+   [
+    "wait",
+    500
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Accept\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "This request has already been reviewed. Its status was not changed.",
+   "Submitted",
+   "(optional)",
+   "Reject",
+   "Accept"
+  ]
+ },
+ "er-status": {
+  "role": "sup",
+  "steps": [
+   [
+    "go",
+    "home"
+   ],
+   [
+    "wait",
+    800
+   ],
+   [
+    "click",
+    "main .li:has-text(\"REQ-001\") button:has-text(\"Review\")"
+   ],
+   [
+    "wait",
+    500
+   ],
+   [
+    "scn"
+   ]
+  ],
+  "signature": [
+   "Request status unavailable",
+   "The current status could not be loaded."
+  ]
+ },
+ "er-convert": {
+  "role": "sup",
+  "steps": [
+   [
+    "go",
+    "home"
+   ],
+   [
+    "wait",
+    800
+   ],
+   [
+    "click",
+    "main .li:has-text(\"REQ-001\") button:has-text(\"Review\")"
+   ],
+   [
+    "wait",
+    500
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Accept\")"
+   ],
+   [
+    "wait",
+    1500
+   ],
+   [
+    "scn"
+   ],
+   [
+    "click",
+    "aside.drawer button:has-text(\"Create RM activities\")"
+   ],
+   [
+    "wait",
+    1500
+   ]
+  ],
+  "signature": [
+   "The accepted request could not be converted into activities. Nothing was created; try again.",
+   "Create RM activities adds one open activity for each audience customer with an active opportunity owned by your team, assigned to that opportunity’s RM."
+  ]
+ }
+}

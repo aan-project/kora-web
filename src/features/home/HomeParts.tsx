@@ -1,0 +1,147 @@
+// Shared building blocks of the Home screens (prototype section "HOME": Mascot, MiniC, Rem*, homeShell, railCard, PrioRow, homeLoading, StateErr ...).
+// Markup equals the prototype helpers' output (golden: baseline/golden/home-parts.json); behaviour is passed in as callbacks.
+import type { MouseEventHandler, ReactNode } from 'react';
+import { usePrefs } from '../../app/providers/PrefsProvider';
+import { Alert } from '../../design-system/components/Alert';
+import { Badge } from '../../design-system/components/Badge';
+import { Button, LinkButton } from '../../design-system/components/Button';
+import { Card } from '../../design-system/components/Card';
+import { EmptyState, ErrorState, AlertAction, LoadingState, RetryButton } from '../../design-system/components/States';
+import { Icon } from '../../design-system/components/Icon';
+import { STI_IC, TYI, CHI } from '../../domain/badgeMaps';
+import { TODAY, diff } from '../../domain/data/dates.ts';
+import { isActive } from '../../domain/data/derive.ts';
+import { dueLabel, oReason, oTitle, oWhat } from '../../domain/data/format.ts';
+import type { Activity, Opportunity } from '../../domain/data/types.ts';
+import { CHINT, calDays, dotOf, greetKey, hm, isNow, tmin, type CalState, type Reminders } from '../../domain/home/schedule.ts';
+import { aTitle, cusName, initials } from '../../domain/home/util.ts';
+import type { Lang } from '../../i18n';
+import { fill } from '../../i18n/fill.ts';
+import { dfmt, localeOf } from '../../lib/dateFormat';
+import { MASCOT_SVG } from './mascotSvg';
+import { UserName } from '../shared/UserName';
+import { badgeProps } from '../../domain/badgeIcons';
+
+type Click = MouseEventHandler<HTMLElement>;
+
+export const Mascot = () => <div className="mascot" aria-hidden="true" dangerouslySetInnerHTML={{ __html: MASCOT_SVG + '<span class="m-sh"></span>' }} />;
+export const MiniC = ({ icon, title, children }: { icon: string; title: string; children?: ReactNode }) => <div className="mini"><div className="mh"><Icon name={icon} /><span className="fw6">{title}</span></div>{children}</div>;
+export const MiniBtn = ({ label, onClick, disabled }: { label: string; onClick?: Click; disabled?: boolean }) => <Button label={label} type="outlined" intent="neutral" size="md" disabled={disabled} iconRight="chevron_right" onClick={onClick as never} />;
+export const MiniLink = ({ label, href }: { label: string; href: string }) => <LinkButton label={label} href={href} type="outlined" intent="neutral" size="md" iconRight="chevron_right" />;
+export const HLink = ({ label, href }: { label: string; href: string }) => <LinkButton label={label} href={href} type="link" size="md" />;
+export const HAct = ({ label, onClick }: { label: string; onClick?: Click }) => <Button label={label} type="link" size="md" onClick={onClick as never} />;
+export function MiniErr({ onRetry }: { onRetry?: Click }) { const { t } = usePrefs(); return <><span className="mut">{t('hr.dataErr')}</span><RetryButton size="sm" onClick={onRetry as never} /></>; }
+
+export function HPartial({ on, onRetry }: { on: boolean; onRetry?: Click }) { const { t } = usePrefs(); return on ? <Alert intent="warning" text={t('hm.partial')} extra={<AlertAction k="det.refresh" onClick={onRetry as never} />} /> : null; }
+export function HStale({ on, lang, onRetry }: { on: boolean; lang: Lang; onRetry?: Click }) {
+  const { t } = usePrefs(); if (!on) return null;
+  const d = dfmt(new Date(Date.parse(TODAY) - 2 * 864e5).toISOString().slice(0, 10), lang);
+  return <Alert intent="warning" text={fill(t('hr.stale'), { d })} extra={<AlertAction k="det.refresh" onClick={onRetry as never} />} />;
+}
+export function RailErr({ onRetry }: { onRetry?: Click }) {
+  const { t } = usePrefs();
+  return <section className="card rail" tabIndex={0} aria-label={t('hr.rail')}><div className="cb"><div className="rs"><ErrorState size="sm" icon="error_outline" title={t('hr.railErr')} desc={t('hr.railErrD')} cta={<RetryButton onClick={onRetry as never} />} /></div></div></section>;
+}
+export const HomeShell = ({ main, rail, railError }: { main: ReactNode; rail: ReactNode; railError?: ReactNode }) => <div className="hmain"><div className="hcol">{main}</div><aside className="hrail">{railError ?? rail}</aside></div>;
+export const Avatar = ({ name }: { name?: string | null }) => <span className="hav" aria-hidden="true">{initials(name)}</span>;
+const RemInner = ({ ic, ti, sub, chevron = true }: { ic: string; ti: string; sub: string; chevron?: boolean }) => <><span className="ri"><Icon name={ic} /></span><span className="rt"><span className="fw6">{ti}</span><span>{sub}</span></span>{chevron ? <Icon name="chevron_right" /> : null}</>;
+export const RemB = ({ cls, ic, ti, sub, onClick }: { cls: string; ic: string; ti: string; sub: string; onClick?: Click }) => <button type="button" className={`rem ${cls}`} onClick={onClick as never}><RemInner ic={ic} ti={ti} sub={sub} /></button>;
+export const RemA = ({ cls, ic, ti, sub, href }: { cls: string; ic: string; ti: string; sub: string; href: string }) => <a className={`rem ${cls}`} href={href}><RemInner ic={ic} ti={ti} sub={sub} /></a>;
+export const RemD = ({ cls, ic, ti, sub }: { cls: string; ic: string; ti: string; sub: string }) => <div className={`rem ${cls}`} style={{ cursor: 'default' }}><RemInner ic={ic} ti={ti} sub={sub} chevron={false} /></div>;
+
+export function HomeLoading() {
+  const { t } = usePrefs();
+  const sk = <Card title={t('state.loading')} body={<LoadingState size="lg" />} />;
+  return <div className="hmain"><div className="hcol"><div className="ph hero"><section className="hero-card"><div className="hero-txt"><div className="sk" style={{ width: '50%', height: 28 }} /><div className="sk" style={{ width: '80%' }} /><div className="sk" style={{ width: '35%' }} /></div></section></div>{sk}{sk}</div><aside className="hrail">{sk}</aside></div>;
+}
+/** Shared error state (prototype StateErr). `onAction` is the Retry (or sign-in again) handler. */
+export function StateErr({ code, size = 'lg', back, onAction }: { code: string; size?: string; back?: [string, string]; onAction?: Click }) {
+  const { t } = usePrefs();
+  const ic = ({ timeout: 'schedule', error: 'error_outline', forbidden: 'lock', session: 'timer_off', unavailable: 'person_off' } as Record<string, string>)[code] || 'error_outline';
+  const bk = back || ['#/opportunities', t('err.back')];
+  const cta = code === 'session' ? <Button label={t('err.relogin')} onClick={onAction as never} /> : code === 'forbidden' || code === 'unavailable' ? <LinkButton label={bk[1]} href={bk[0]} type="outlined" intent="neutral" /> : <RetryButton onClick={onAction as never} />;
+  return <ErrorState size={size} icon={ic} title={t('err.' + code + '.t')} desc={t('err.' + code + '.d')} cta={cta} />;
+}
+export function RoleHeroRich({ name, hour, tag, sum, cta, side }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side: ReactNode }) {
+  const { t } = usePrefs();
+  return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
+}
+
+export interface PrioRowProps {
+  o: Opportunity; lang: Lang; customer: string; opt?: { inCust?: boolean; assign?: boolean; rm?: boolean }; noActHi?: boolean;
+  roleTake: boolean; canTake: boolean; roleAssign: boolean; canAssign: boolean; onTake?: Click; onAssign?: Click;
+}
+export function PrioRow({ o, lang, customer, opt = {}, noActHi, roleTake, canTake, roleAssign, canAssign, onTake, onAssign }: PrioRowProps) {
+  const { t } = usePrefs();
+  const ty = TYI[o.type] || ['lightbulb', 'brand'], d = diff(o.due), dc = d < 0 ? ' over' : d === 0 ? ' today' : '', tip = oReason(o, lang) + ' · ' + t('home.next') + ' ' + oWhat(o, lang);
+  const scoreLbl = t('hr.score') + ' ' + o.score + '/100';
+  return (
+    <div className="hp"><span className={`hp-ic i-${ty[1]}`} title={t('type.' + o.type)}><Icon name={ty[0]} /></span>
+      <a className="hp-m" href={`#/opportunities/${o.id}`} title={tip}>
+        <span className="hp-t"><span className="fw6">{opt.inCust ? oTitle(o, lang) : customer}</span><Badge label={t('pri.' + o.pri)} {...badgeProps('priority', o.pri)} /></span>
+        <span className="hp-s">{opt.inCust ? oReason(o, lang) : oTitle(o, lang)}</span>
+        <span className="hp-meta"><span><Icon name={CHI[o.ch] || 'call'} />{t('ch.' + o.ch)}</span><span className={`hp-due${dc}`}><Icon name="event" />{dueLabel(o.due, lang)}</span>{opt.rm ? <span><Icon name="person_outline" />{o.rm}</span> : null}
+          <span className="hp-st"><Icon name={STI_IC[o.status] || 'radio_button_unchecked'} />{t('os.' + o.status)}</span>{noActHi && opt.rm ? <span className="hp-due over"><Icon name="report_problem" />{t('hr.noAct')}</span> : null}</span></a>
+      <span className="hp-sc" style={{ ['--ring-v' as string]: o.score }} role="img" aria-label={scoreLbl} title={scoreLbl}><span className="fw6">{o.score}</span></span>
+      <span className="hp-x">
+        {opt.assign && roleAssign ? <Button icon="person_add" type="transparent" intent="neutral" size="sm" title={t('hr.assign')} aria={t('hr.assign') + ' · ' + customer} disabled={!canAssign} onClick={onAssign as never} /> : null}
+        {roleTake && isActive(o) ? <Button icon="bolt" type="soft" intent="brand" size="sm" title={t('nba.cta')} aria={t('nba.cta') + ' · ' + customer} disabled={!canTake} onClick={onTake as never} /> : null}
+      </span></div>
+  );
+}
+
+export interface RailProps {
+  cal: CalState; acts: readonly Activity[]; opps: readonly Opportunity[]; customers: readonly { id: string; name: string }[]; now: number; lang: Lang; sup?: boolean;
+  rem?: Reminders | null; supRem?: ReactNode; onSel?: (iso: string) => void; onNav?: (v: number) => void; onGo?: (id: string) => void; onRem?: (tab: string) => void;
+}
+export function CalBlock({ title, cal, acts, lang, onSel, onNav, dotFn }: { title: string; cal: CalState; acts: readonly Activity[]; lang: Lang; onSel?: (iso: string) => void; onNav?: (v: number) => void; dotFn?: (iso: string) => string }) {
+  const { t } = usePrefs(), L = localeOf(lang), mt = new Date(Date.UTC(cal.y, cal.m, 1)).toLocaleDateString(L, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return (
+    <div className="rs"><div className="rs-h"><h2>{title}</h2></div>
+      <div className="cal-n"><Button icon="chevron_left" type="transparent" intent="neutral" size="sm" aria={t('cal.prev')} onClick={() => onNav?.(-1)} /><span className="fw6" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{mt}</span><Button icon="chevron_right" type="transparent" intent="neutral" size="sm" aria={t('cal.next')} onClick={() => onNav?.(1)} /></div>
+      <div className="cal-g">
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => <span key={'w' + i} className="cal-w">{new Date(Date.UTC(2023, 0, 1 + i)).toLocaleDateString(L, { weekday: 'short', timeZone: 'UTC' })}</span>)}
+        {calDays(cal).map((d) => { const dot = dotFn ? dotFn(d.iso) : dotOf(acts, d.iso); return <button key={d.iso} type="button" className={`cal-d${d.out ? ' o' : ''}${d.iso === TODAY ? ' today' : ''}${d.iso === cal.sel ? ' is-sel' : ''}`} aria-pressed={d.iso === cal.sel} aria-label={dfmt(d.iso, lang)} onClick={() => onSel?.(d.iso)}>{d.n}{dot ? <i className={`dot ${dot}`} /> : null}</button>; })}
+      </div></div>
+  );
+}
+export function RailCard({ cal, acts, opps, customers, now, lang, sup, rem, supRem, onSel, onNav, onGo, onRem }: RailProps) {
+  const { t } = usePrefs();
+  const items = acts.filter((a) => a.due === cal.sel).sort((x, y) => tmin(x.at) - tmin(y.at));
+  const sch = items.length ? items.map((a) => {
+    const st = tmin(a.at), done = a.state === 'done', cur = isNow(a, cal.sel, now), o = opps[a.oi];
+    return <button key={a.id} type="button" className={`si2 i-${CHINT[a.ch]}`} disabled={done || undefined} onClick={() => onGo?.(a.id)}><span className="tm"><span className="fw6">{hm(st)}</span></span><span className="bd"><span className="fw6">{aTitle(a, lang)}</span><span>{cusName(customers, o.cid)}{sup ? ' · ' + a.rm : ''} · {t('ch.' + a.ch)}</span></span><span className="st">{cur ? <Badge label={t('cal.now')} {...badgeProps('fixed', 'cal.now')} /> : done ? <Badge label={t('cal.done')} {...badgeProps('fixed', 'cal.done')} /> : null}</span></button>;
+  }) : <EmptyState size="sm" icon="event_available" title={t('cal.none')} desc={t('cal.noneD')} />;
+  const schTitle = cal.sel === TODAY ? t(sup ? 'hr.sup.sched' : 'cal.sched') : fill(t('cal.on'), { d: dfmt(cal.sel, lang) });
+  const remNode = sup ? supRem : rem && (
+    <div className="rs"><div className="rs-h"><h2>{t('rem.title')}</h2></div>
+      <div><RemB cls="i-purple" ic="schedule" ti={t('rem.up')} sub={rem.upSub} onClick={() => onRem?.('tasks')} /><RemB cls="i-warning" ic="assignment_late" ti={t('rem.over')} sub={rem.overSub} onClick={() => onRem?.('over')} /><RemB cls="i-success" ic="event_available" ti={t('rem.free')} sub={rem.freeSub} onClick={() => onRem?.('tasks')} /></div>
+      <LinkButton label={t('rem.all')} href="#/activities" type="link" size="sm" iconRight="arrow_forward" /></div>
+  );
+  return (
+    <section className="card rail" tabIndex={0} aria-label={t('hr.rail')}><div className="cb">
+      <CalBlock title={t(sup ? 'hr.sup.cal' : 'cal.title')} cal={cal} acts={acts} lang={lang} onSel={onSel} onNav={onNav} />
+      <div className="rs"><div className="rs-h"><h2>{schTitle}</h2><LinkButton label={t('cal.view')} href="#/activities" type="link" size="sm" iconRight="arrow_forward" /></div><div className="sch">{sch}</div></div>
+      {remNode}
+    </div></section>
+  );
+}
+
+/** Hero without the side cards (prototype roleHero): the role's question and one-line help. */
+export function RoleHero({ name, hour, roleKey, extra }: { name: string; hour: number; roleKey: string; extra?: ReactNode }) {
+  const { t } = usePrefs();
+  return <div className="ph hero" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{t('role.' + roleKey + '.q')}</p><p>{t('hh.' + roleKey)}</p>{extra}</div></section></div>;
+}
+
+export interface SupRemProps { reminders: { overN: number; overRms: number; pend: { id: string }[]; hpNo: number }; onGo?: (tab: string) => void; onReq?: (id: string) => void; onAn?: () => void }
+/** Supervisor reminders of the rail (prototype supRem). */
+export function SupRem({ reminders: R, onGo, onReq, onAn }: SupRemProps) {
+  const { t } = usePrefs();
+  return (
+    <div className="rs"><div className="rs-h"><h2>{t('hr.sup.remT')}</h2></div><div>
+      <RemB cls="i-warning" ic="assignment_late" ti={t('rem.over')} sub={R.overN ? fill(t('hr.overTeam'), { n: R.overN, r: R.overRms }) : t('rem.overOk')} onClick={() => onGo?.('over')} />
+      {R.pend.length ? <RemB cls="i-info" ic="outbox" ti={t('hr.reqT')} sub={fill(t('hr.reqN'), { n: R.pend.length })} onClick={() => onReq?.(R.pend[0].id)} /> : <RemD cls="i-info" ic="outbox" ti={t('hr.reqT')} sub={t('hr.reqNone')} />}
+      <RemB cls="i-danger" ic="priority_high" ti={t('hr.hpT')} sub={R.hpNo ? fill(t('hr.hpN'), { n: R.hpNo }) : t('hr.hpNone')} onClick={() => onAn?.()} />
+    </div><LinkButton label={t('sh.cta')} href="#/activities" type="link" size="sm" iconRight="arrow_forward" /></div>
+  );
+}

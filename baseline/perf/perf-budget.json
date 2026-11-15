@@ -1,0 +1,5 @@
+{
+ "_": "JavaScript (decoded bytes) the app may download before the first Home render, from tests/e2e/perf.spec.ts (Mac 2026-10-21, 914 kB / 979 kB measured), with about 5 % headroom. Enforced with PERF_STRICT=1. Lower it when the eager part shrinks.",
+ "loginKb": 960,
+ "homeKb": 1030
+}

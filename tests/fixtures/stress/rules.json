@@ -1,0 +1,983 @@
+[
+  {
+    "id": "STRESS-SR01",
+    "name": "[stress-test] SR-01 Dana menganggur dan keterlibatan investasi menurun",
+    "type": "investment",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g100",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c101",
+          "f": "cash_balance",
+          "op": "gte",
+          "v": "0.5",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c102",
+          "f": "idle_days",
+          "op": "gte",
+          "v": "45",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: idle cash with falling investment activity.",
+    "tags": [
+      "stress-test"
+    ],
+    "review": "",
+    "note": "Stress test SR-01: A AND B AND C AND D. Only a necessary-condition pre-filter: represented A, B; NOT represented C, D. It over-matches by design.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "cash_balance",
+        "op": "gte",
+        "v": "0.5"
+      },
+      {
+        "f": "idle_days",
+        "op": "gte",
+        "v": "45"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-01",
+      "logic": "A AND B AND C AND D",
+      "represented": [
+        "A",
+        "B"
+      ],
+      "notRepresented": [
+        "C",
+        "D"
+      ],
+      "blocked": false,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR02",
+    "name": "[stress-test] SR-02 Tujuan investasi tertinggal dan portofolio di bawah benchmar",
+    "type": "investment",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g200",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: lagging goal with underperforming linked portfolio.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-02: A AND B AND C AND D. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-02",
+      "logic": "A AND B AND C AND D",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR03",
+    "name": "[stress-test] SR-03 Konsentrasi portofolio meningkat dan risiko",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g300",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: rising equity concentration and risk.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-03: A AND B AND C AND (D OR E). No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-03",
+      "logic": "A AND B AND C AND (D OR E)",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR04",
+    "name": "[stress-test] SR-04 Kegagalan transaksi berulang lintas hari",
+    "type": "inactivity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g400",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: repeated transaction failures across days.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-04: A AND B AND (C OR D) AND NOT E. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-04",
+      "logic": "A AND B AND (C OR D) AND NOT E",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": true,
+      "outOfScope": true
+    }
+  },
+  {
+    "id": "STRESS-SR05",
+    "name": "[stress-test] SR-05 Dana masuk lalu keluar cepat",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g500",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c501",
+          "f": "last_cashin",
+          "op": "gte",
+          "v": "0.2",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: large inflow followed by fast outflow (synthetic pattern).",
+    "tags": [
+      "stress-test"
+    ],
+    "review": "",
+    "note": "Stress test SR-05: A AND B AND C AND D AND NOT E. Only a necessary-condition pre-filter: represented A; NOT represented B, C, D, E. It over-matches by design.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "last_cashin",
+        "op": "gte",
+        "v": "0.2"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-05",
+      "logic": "A AND B AND C AND D AND NOT E",
+      "represented": [
+        "A"
+      ],
+      "notRepresented": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": false,
+      "outOfScope": true
+    }
+  },
+  {
+    "id": "STRESS-SR06",
+    "name": "[stress-test] SR-06 Jatuh tempo investasi mendekat dan kebutuhan kas berubah",
+    "type": "maturity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g600",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c601",
+          "f": "maturity_days",
+          "op": "btw",
+          "v": "0",
+          "v2": "14"
+        }
+      ]
+    },
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: nearing maturity with changing cash needs.",
+    "tags": [
+      "stress-test"
+    ],
+    "review": "",
+    "note": "Stress test SR-06: A AND B AND C AND NOT D. Only a necessary-condition pre-filter: represented A; NOT represented B, C, D. It over-matches by design.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "maturity_days",
+        "op": "btw",
+        "v": "0"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-06",
+      "logic": "A AND B AND C AND NOT D",
+      "represented": [
+        "A"
+      ],
+      "notRepresented": [
+        "B",
+        "C",
+        "D"
+      ],
+      "blocked": false,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR07",
+    "name": "[stress-test] SR-07 Komitmen investasi berkala berisiko",
+    "type": "investment",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g700",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: at-risk recurring investment commitment.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-07: A AND B AND C AND NOT D. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-07",
+      "logic": "A AND B AND C AND NOT D",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR08",
+    "name": "[stress-test] SR-08 Jatuh tempo investasi dan kekurangan pendanaan goal",
+    "type": "maturity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g800",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c801",
+          "f": "maturity_days",
+          "op": "btw",
+          "v": "0",
+          "v2": "30"
+        }
+      ]
+    },
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: maturity of a goal-linked product against a goal funding gap.",
+    "tags": [
+      "stress-test"
+    ],
+    "review": "",
+    "note": "Stress test SR-08: A AND B AND C AND D AND E. Only a necessary-condition pre-filter: represented A; NOT represented B, C, D, E. It over-matches by design.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "maturity_days",
+        "op": "btw",
+        "v": "0"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-08",
+      "logic": "A AND B AND C AND D AND E",
+      "represented": [
+        "A"
+      ],
+      "notRepresented": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": false,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR09",
+    "name": "[stress-test] SR-09 Perubahan eksposur lintas produk",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g900",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: cross-product exposure change.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-09: A AND B AND C AND NOT (D OR E). No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-09",
+      "logic": "A AND B AND C AND NOT (D OR E)",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR10",
+    "name": "[stress-test] SR-10 Polis asuransi akan berakhir dan kasus layanan belum selesai",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g1000",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: policy ending with an unresolved service case.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-10: A AND B AND C AND NOT D. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-10",
+      "logic": "A AND B AND C AND NOT D",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR11",
+    "name": "[stress-test] SR-11 Keluhan layanan berulang lintas kanal",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g1100",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: repeated cross-channel service complaints.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-11: A AND B AND C AND D AND NOT E. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-11",
+      "logic": "A AND B AND C AND D AND NOT E",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR12",
+    "name": "[stress-test] SR-12 Customer dorman dengan aktivitas bernilai tinggi baru",
+    "type": "inactivity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g1200",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c1201",
+          "f": "aum",
+          "op": "gt",
+          "v": "0",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c1202",
+          "f": "idle_days",
+          "op": "lte",
+          "v": "7",
+          "v2": ""
+        },
+        {
+          "t": "c",
+          "id": "c1203",
+          "f": "last_cashin",
+          "op": "gte",
+          "v": "0.1",
+          "v2": ""
+        }
+      ]
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: dormant customer with new high-value activity.",
+    "tags": [
+      "stress-test"
+    ],
+    "review": "",
+    "note": "Stress test SR-12: A AND B AND C AND D AND NOT E. Only a necessary-condition pre-filter: represented B, C, D; NOT represented A, E. It over-matches by design.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "aum",
+        "op": "gt",
+        "v": "0"
+      },
+      {
+        "f": "idle_days",
+        "op": "lte",
+        "v": "7"
+      },
+      {
+        "f": "last_cashin",
+        "op": "gte",
+        "v": "0.1"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-12",
+      "logic": "A AND B AND C AND D AND NOT E",
+      "represented": [
+        "B",
+        "C",
+        "D"
+      ],
+      "notRepresented": [
+        "A",
+        "E"
+      ],
+      "blocked": false,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR13",
+    "name": "[stress-test] SR-13 Kecepatan transaksi dibanding baseline historis",
+    "type": "inactivity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g1300",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: transaction velocity against a historical baseline.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-13: A AND B AND C AND D AND NOT E. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-13",
+      "logic": "A AND B AND C AND D AND NOT E",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": true,
+      "outOfScope": true
+    }
+  },
+  {
+    "id": "STRESS-SR14",
+    "name": "[stress-test] SR-14 Beberapa indikator peringatan independen",
+    "type": "retention",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g1400",
+      "op": "and",
+      "kids": []
+    },
+    "sev": "medium",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: several independent warning indicators.",
+    "tags": [
+      "stress-test",
+      "blocked"
+    ],
+    "review": "",
+    "note": "Stress test SR-14: A AND (B OR C) AND D AND NOT E. No condition can be represented; empty draft.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-14",
+      "logic": "A AND (B OR C) AND D AND NOT E",
+      "represented": [],
+      "notRepresented": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "blocked": true,
+      "outOfScope": false
+    }
+  },
+  {
+    "id": "STRESS-SR15",
+    "name": "[stress-test] SR-15 Aturan komposit goal, portofolio, dan jatuh tempo",
+    "type": "maturity",
+    "kind": "signal",
+    "status": "draft",
+    "ver": 0,
+    "owner": "Stress test",
+    "ownerRole": "adm",
+    "created": "2026-10-03",
+    "updated": "2026-10-03",
+    "tree": {
+      "t": "g",
+      "id": "g1500",
+      "op": "and",
+      "kids": [
+        {
+          "t": "c",
+          "id": "c1501",
+          "f": "maturity_days",
+          "op": "btw",
+          "v": "0",
+          "v2": "21"
+        }
+      ]
+    },
+    "sev": "high",
+    "why": "",
+    "from": "",
+    "to": "",
+    "g": {
+      "cool": 30,
+      "stale": 2,
+      "cap": 10
+    },
+    "w": null,
+    "recs": null,
+    "miss": "ne",
+    "obj": "Stress test: composite of goal, portfolio and maturity.",
+    "tags": [
+      "stress-test"
+    ],
+    "review": "",
+    "note": "Stress test SR-15: A AND B AND C AND D AND (E OR F) AND NOT G. Only a necessary-condition pre-filter: represented C; NOT represented A, B, D, E, F, G. It over-matches by design.",
+    "rej": "",
+    "hist": [],
+    "ev": [],
+    "rev": null,
+    "conds": [
+      {
+        "f": "maturity_days",
+        "op": "btw",
+        "v": "0"
+      }
+    ],
+    "mode": "all",
+    "stress": {
+      "scenario": "SR-15",
+      "logic": "A AND B AND C AND D AND (E OR F) AND NOT G",
+      "represented": [
+        "C"
+      ],
+      "notRepresented": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "blocked": false,
+      "outOfScope": false
+    }
+  }
+]

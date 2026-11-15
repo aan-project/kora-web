@@ -1,0 +1,43 @@
+// Preferences drawer (prototype logoOrPrefs). The profile drawer (prototype profDrawer) was removed in 1.83: nothing opened it since 1.66 (owner decision 2026-10-25).
+import { useState } from 'react';
+import { Alert } from '../../design-system/components/Alert';
+import { Button } from '../../design-system/components/Button';
+import { Drawer } from '../../design-system/components/Drawer';
+import { Icon } from '../../design-system/components/Icon';
+import { IconTile } from '../../design-system/components/Hints';
+import { SegmentedControl } from '../../design-system/components/SegmentedControl';
+import { usePrefs } from '../../app/providers/PrefsProvider';
+import { PANEL_ITEMS, type PanelPos } from '../../app/providers/prefsModel';
+
+/** The second drawer of My Preferences: where each item of the panel sits, the sidebar or the toolbar (rule PP-01). Opened from a link of the Preferences drawer, with Back (DR-03). */
+export function PanelItemsDrawer({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
+  const { t, prefs, setPref } = usePrefs();
+  return (
+    <Drawer title={t('prefs.panel')} size="sm" id="pf-panel" layer="l2" back={t('hdr.back')} onBack={onBack} onClose={onClose}
+      footer={<Button label={t('prefs.done')} testid="prefs-panel-done" onClick={onBack} />}>
+      <p className="mut">{t('prefs.panelH')}</p>
+      {PANEL_ITEMS.map((k) => <div className="rw" key={k} style={{ justifyContent: 'space-between' }}><span>{t('prefs.pi.' + k)}</span>
+        <SegmentedControl id={'pf-pi-' + k} aria={t('prefs.pi.' + k)} val={prefs.items[k]} onChange={(v) => setPref('items', { ...prefs.items, [k]: v as PanelPos })} items={[['sidebar', t('prefs.piSb')], ['toolbar', t('prefs.piTb')]]} /></div>)}
+    </Drawer>
+  );
+}
+
+export function PrefsDrawer({ onClose }: { onClose: () => void }) {
+  const { t, prefs, setPref, resetPrefs } = usePrefs(), [panel, setPanel] = useState(false);
+  if (panel) return <PanelItemsDrawer onBack={() => setPanel(false)} onClose={onClose} />;
+  return (
+    <Drawer title={t('prefs.title')} size="sm" onClose={onClose}
+      footer={<>
+        <button type="button" className="btn b-transparent i-neutral s-md" data-testid="prefs-reset" onClick={resetPrefs}>{t('prefs.reset2')}</button>
+        <button type="button" className="btn b-fill i-brand s-md" data-testid="prefs-done" onClick={onClose}>{t('prefs.done')}</button>
+      </>}>
+      <Alert intent="info" text={t('prefs.noteG')} />
+      <SegmentedControl id="pf-fs" label={t('prefs.fs')} val={prefs.fs} onChange={(v) => setPref('fs', v as 'small' | 'regular' | 'large')} items={(['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)] as const)} full />
+      <SegmentedControl id="pf-tbl" label={t('prefs.table')} val={prefs.table} onChange={(v) => setPref('table', v as 'sm' | 'md' | 'lg')} items={(['sm', 'md', 'lg'] as const).map((v) => [v, t('size.' + v)] as const)} full />
+      {/* the only row of the drawer that is a link: it opens the second drawer; it sits last, under the choices (owner revision 2026-11-12) */}
+      <a className="li prefs-link" href="#" role="button" data-testid="prefs-panel-open" onClick={(e) => { e.preventDefault(); setPanel(true); }}>
+        <IconTile icon="dashboard_customize" /><div className="m"><span className="t">{t('prefs.panel')}</span><span className="mut">{t('prefs.panelL')}</span></div><Icon name="chevron_right" />
+      </a>
+    </Drawer>
+  );
+}

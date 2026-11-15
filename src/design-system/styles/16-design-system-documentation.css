@@ -1,0 +1,48 @@
+/* ===== Design System documentation ===== */
+.ds{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.dstoc{position:sticky;top:var(--page-pad);max-height:calc(100vh - 2 * var(--page-pad));overflow-y:auto;padding:12px 8px;gap:4px;scrollbar-width:thin}
+.dstoc>button{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;font-size:var(--fs-sm);color:var(--color-text-secondary);padding:8px 8px;border-radius:6px;cursor:pointer}
+.dstoc>button:hover{background:var(--color-surface-neutral-secondary);color:var(--color-text-primary)}
+.dsq .inp input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--color-text-primary)}
+.dsq .inp:focus-within{border-color:var(--color-border-brand-strong)}
+
+.dsq input::-webkit-search-cancel-button{display:none}
+.dsq .btn{padding:0}
+.dsq.off{opacity:.6}
+.dsnote{margin:0 8px 8px;font-size:var(--fs-xs);color:var(--color-foreground-warning-default)}
+.dsnone{display:none}
+.dsmain{display:flex;flex-direction:column;gap:20px;min-width:0}
+.dss{scroll-margin-top:var(--page-pad)}.dss .cb{padding:16px;--card-gap:16px}
+.dslead{margin:0;max-width:72ch;color:var(--color-text-secondary)}
+.dsh{margin:8px 0 0;font-size:var(--fs-md);font-weight:calc(500 + var(--fw-shift,0))}
+.dsx{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--color-border-neutral-subtle)}
+.dsl{font-size:var(--fs-xs);color:var(--color-text-secondary)}
+.dsv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.dsc{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:var(--fs-xs);background:var(--color-surface-neutral-secondary);padding:1px 8px;border-radius:4px;white-space:nowrap}
+.dsdd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dsdd .fw6{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm)}.dsdd ul{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm)}
+.dsy .fw6{color:var(--color-foreground-success-default)}.dsn .fw6{color:var(--color-foreground-danger-default)}
+.dsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.dssw{display:flex;align-items:center;gap:12px;min-width:0}.dssw .m{display:flex;flex-direction:column;min-width:0}.dssw .fw6{font-weight:calc(500 + var(--fw-shift,0));font-size:var(--fs-xs);overflow-wrap:anywhere}.dssw .mut{font-size:var(--fs-xs)}
+.dsk{width:36px;height:36px;border-radius:8px;border:1px solid var(--color-border-neutral-default);flex:none}
+.dsint{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:16px}
+.dsi{display:flex;flex-direction:column;gap:8px;font-size:var(--fs-sm)}.dsi .mut{font-size:var(--fs-xs)}
+.dsramp{display:flex;height:28px;border-radius:6px;overflow:hidden;border:1px solid var(--color-border-neutral-subtle)}.dsramp span{flex:1}
+.dstype{display:flex;flex-direction:column}.dst{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--color-border-neutral-subtle)}
+.dsspace{display:flex;flex-direction:column;gap:8px}.dsspace>div{display:flex;align-items:center;gap:12px}.dsbar{display:block;height:12px;border-radius:2px;background:var(--color-surface-brand-default)}
+.dsrad{display:flex;flex-wrap:wrap;gap:24px}.dsrad>div{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-sm)}.dsr{width:72px;height:48px;border:1px solid var(--color-border-brand-default);background:var(--color-surface-brand-subtle-1)}
+.dsicons{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px}.dsicons>div{display:flex;align-items:center;gap:8px;padding:8px;font-size:var(--fs-xs);color:var(--color-text-secondary);min-width:0}.dsicons>div span:last-child{overflow:hidden;text-overflow:ellipsis}
+.dsicons .ic{color:var(--color-text-primary);font-size:20px}
+.dsframe{border-top:0;border-bottom:0}
+.dsfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}.dsfacts>div{display:flex;flex-direction:column;gap:4px}.dsfacts .mut{font-size:var(--fs-xs);color:var(--color-text-tertiary)}.dsfacts .fw6{font-weight:calc(500 + var(--fw-shift,0));font-size:var(--fs-sm);color:var(--color-text-secondary)}
+.dsp{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}.dsp>li{position:relative;display:flex;flex-direction:column;gap:4px;padding-left:16px}.dsp>li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--color-text-secondary)}.dsp>li>span,.dsp-m>span:not(.bdg):not(.tt-wrap){color:var(--color-text-secondary);font-size:var(--fs-sm)}   /* BD-15 (2.110): only the texts of the list, never a badge or its tooltip wrapper (a descendant rule recoloured and resized the label of the badge) */.dsp .fw6{color:var(--color-text-primary)}.dsp-m{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.dsp-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.rlg-for{display:inline-flex;gap:4px}.rlg-t{flex:none;min-width:0;display:flex;flex-direction:column;gap:16px}.rlg-d{max-width:300px;white-space:normal}.rlg-d .tt-wrap{display:block}.rlg-d .c2{display:-webkit-box;white-space:normal}   /* Rules log card (rules RLG-01, RLG-03): a dot list flush with the lead, the meta line of three parts, the two buttons under it */
+.dsrules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:var(--fs-sm)}
+@media(max-width:1100px){.ds{grid-template-columns:minmax(0,1fr)}.dstoc{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px}.dstoc>button{width:auto}}
+@media(max-width:640px){.dsx,.dst{grid-template-columns:1fr;gap:8px}.dsdd{grid-template-columns:1fr}}
+
+.dsal{display:flex;flex-direction:column;gap:12px;width:100%}
+/* States & feedback (DS 2.73): the four states side by side, each in its own card under a caption */
+.dsstates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%}
+.dsst{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dsst>.card{flex:1}
+@media(max-width:1100px){.dsstates{grid-template-columns:minmax(0,1fr)}}

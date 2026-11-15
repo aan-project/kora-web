@@ -1,0 +1,955 @@
+{
+ "meta": {
+  "oracleSha256": "9f7510b624e29b653548026064d327f489c4edeaf57f73ac602402c4eb5d4474",
+  "pageErrors": []
+ },
+ "data": {
+  "mk": {
+   "v": 1,
+   "acts": [],
+   "segs": [
+    {
+     "id": "SEG-001",
+     "name": "Priority idle cash",
+     "desc": "Priority customers with an open investment opportunity.",
+     "crit": {
+      "seg": "Priority",
+      "product": "",
+      "otype": "investment",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-21",
+     "updated": "2026-09-21",
+     "status": "active"
+    },
+    {
+     "id": "SEG-002",
+     "name": "Upcoming maturities",
+     "desc": "Customers with a product approaching maturity.",
+     "crit": {
+      "seg": "",
+      "product": "",
+      "otype": "maturity",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-24",
+     "updated": "2026-09-29",
+     "status": "active"
+    },
+    {
+     "id": "SEG-003",
+     "name": "Campaign-eligible customers",
+     "desc": "Customers eligible for a current product campaign.",
+     "crit": {
+      "seg": "",
+      "product": "",
+      "otype": "campaign",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-13",
+     "updated": "2026-09-18",
+     "status": "active"
+    },
+    {
+     "id": "SEG-004",
+     "name": "Dormant mass customers",
+     "desc": "Inactive customers in the Mass segment.",
+     "crit": {
+      "seg": "Mass",
+      "product": "",
+      "otype": "",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "inactive",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-08-24",
+     "updated": "2026-09-03",
+     "status": "archived"
+    }
+   ],
+   "briefs": [
+    {
+     "id": "BRF-001",
+     "name": "Fixed income re-engagement",
+     "obj": "conversion",
+     "seg": "SEG-001",
+     "otype": "investment",
+     "product": "Fixed Income",
+     "ch": "branch",
+     "msg": "Invite Priority customers holding idle cash to review fixed income options with their RM.",
+     "start": "2026-10-05",
+     "end": "2026-11-02",
+     "metric": "20% of the audience books a portfolio review",
+     "notes": "",
+     "pri": "high",
+     "due": "2026-11-02",
+     "rdesc": "Ask RMs to contact the Priority idle-cash audience within the campaign window.",
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-30",
+     "updated": "2026-10-01",
+     "status": "submitted",
+     "reqId": "REQ-001"
+    },
+    {
+     "id": "BRF-002",
+     "name": "Time deposit maturity follow-up",
+     "obj": "maturity",
+     "seg": "SEG-002",
+     "otype": "maturity",
+     "product": "Time Deposit",
+     "ch": "callcenter",
+     "msg": "Remind customers of the upcoming maturity and explain reinvestment options.",
+     "start": "2026-10-08",
+     "end": "2026-11-07",
+     "metric": "Reinvestment rate above 60%",
+     "notes": "Coordinate with the call center script.",
+     "pri": "medium",
+     "due": "2026-11-07",
+     "rdesc": "",
+     "owner": "Ratih Anggraeni",
+     "created": "2026-10-02",
+     "updated": "2026-10-02",
+     "status": "draft",
+     "reqId": ""
+    },
+    {
+     "id": "BRF-003",
+     "name": "Insurance awareness",
+     "obj": "awareness",
+     "seg": "SEG-003",
+     "otype": "campaign",
+     "product": "Insurance",
+     "ch": "email",
+     "msg": "Introduce the protection plan to eligible customers.",
+     "start": "2026-09-28",
+     "end": "2026-10-23",
+     "metric": "Email open rate above 35%",
+     "notes": "",
+     "pri": "low",
+     "due": "2026-10-23",
+     "rdesc": "Share the eligible list with RMs for awareness follow-up.",
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-23",
+     "updated": "2026-09-27",
+     "status": "rejected",
+     "reqId": "REQ-002"
+    }
+   ],
+   "reqs": [
+    {
+     "id": "REQ-001",
+     "briefId": "BRF-001",
+     "seg": "SEG-001",
+     "otype": "investment",
+     "team": "TEAM-JKT-01",
+     "role": "sup",
+     "date": "2026-10-01",
+     "due": "2026-11-02",
+     "pri": "high",
+     "desc": "Ask RMs to contact the Priority idle-cash audience within the campaign window.",
+     "status": "submitted",
+     "reviewer": "",
+     "notes": "",
+     "reviewed": "",
+     "acts": [],
+     "by": "Ratih Anggraeni"
+    },
+    {
+     "id": "REQ-002",
+     "briefId": "BRF-003",
+     "seg": "SEG-003",
+     "otype": "campaign",
+     "team": "TEAM-JKT-01",
+     "role": "sup",
+     "date": "2026-09-25",
+     "due": "2026-10-23",
+     "pri": "low",
+     "desc": "Share the eligible list with RMs for awareness follow-up.",
+     "status": "rejected",
+     "reviewer": "Yohanes Setiawan",
+     "notes": "Overlaps with the current insurance campaign. Resubmit after it ends.",
+     "reviewed": "2026-09-27",
+     "acts": [],
+     "by": "Ratih Anggraeni"
+    }
+   ]
+  },
+  "seed": {
+   "v": 1,
+   "acts": [],
+   "segs": [
+    {
+     "id": "SEG-001",
+     "name": "Priority idle cash",
+     "desc": "Priority customers with an open investment opportunity.",
+     "crit": {
+      "seg": "Priority",
+      "product": "",
+      "otype": "investment",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-21",
+     "updated": "2026-09-21",
+     "status": "active"
+    },
+    {
+     "id": "SEG-002",
+     "name": "Upcoming maturities",
+     "desc": "Customers with a product approaching maturity.",
+     "crit": {
+      "seg": "",
+      "product": "",
+      "otype": "maturity",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-24",
+     "updated": "2026-09-29",
+     "status": "active"
+    },
+    {
+     "id": "SEG-003",
+     "name": "Campaign-eligible customers",
+     "desc": "Customers eligible for a current product campaign.",
+     "crit": {
+      "seg": "",
+      "product": "",
+      "otype": "campaign",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-13",
+     "updated": "2026-09-18",
+     "status": "active"
+    },
+    {
+     "id": "SEG-004",
+     "name": "Dormant mass customers",
+     "desc": "Inactive customers in the Mass segment.",
+     "crit": {
+      "seg": "Mass",
+      "product": "",
+      "otype": "",
+      "signal": "",
+      "eng": "",
+      "last": "",
+      "status": "inactive",
+      "aumMin": "",
+      "aumMax": ""
+     },
+     "inc": [],
+     "owner": "Ratih Anggraeni",
+     "created": "2026-08-24",
+     "updated": "2026-09-03",
+     "status": "archived"
+    }
+   ],
+   "briefs": [
+    {
+     "id": "BRF-001",
+     "name": "Fixed income re-engagement",
+     "obj": "conversion",
+     "seg": "SEG-001",
+     "otype": "investment",
+     "product": "Fixed Income",
+     "ch": "branch",
+     "msg": "Invite Priority customers holding idle cash to review fixed income options with their RM.",
+     "start": "2026-10-05",
+     "end": "2026-11-02",
+     "metric": "20% of the audience books a portfolio review",
+     "notes": "",
+     "pri": "high",
+     "due": "2026-11-02",
+     "rdesc": "Ask RMs to contact the Priority idle-cash audience within the campaign window.",
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-30",
+     "updated": "2026-10-01",
+     "status": "submitted",
+     "reqId": "REQ-001"
+    },
+    {
+     "id": "BRF-002",
+     "name": "Time deposit maturity follow-up",
+     "obj": "maturity",
+     "seg": "SEG-002",
+     "otype": "maturity",
+     "product": "Time Deposit",
+     "ch": "callcenter",
+     "msg": "Remind customers of the upcoming maturity and explain reinvestment options.",
+     "start": "2026-10-08",
+     "end": "2026-11-07",
+     "metric": "Reinvestment rate above 60%",
+     "notes": "Coordinate with the call center script.",
+     "pri": "medium",
+     "due": "2026-11-07",
+     "rdesc": "",
+     "owner": "Ratih Anggraeni",
+     "created": "2026-10-02",
+     "updated": "2026-10-02",
+     "status": "draft",
+     "reqId": ""
+    },
+    {
+     "id": "BRF-003",
+     "name": "Insurance awareness",
+     "obj": "awareness",
+     "seg": "SEG-003",
+     "otype": "campaign",
+     "product": "Insurance",
+     "ch": "email",
+     "msg": "Introduce the protection plan to eligible customers.",
+     "start": "2026-09-28",
+     "end": "2026-10-23",
+     "metric": "Email open rate above 35%",
+     "notes": "",
+     "pri": "low",
+     "due": "2026-10-23",
+     "rdesc": "Share the eligible list with RMs for awareness follow-up.",
+     "owner": "Ratih Anggraeni",
+     "created": "2026-09-23",
+     "updated": "2026-09-27",
+     "status": "rejected",
+     "reqId": "REQ-002"
+    }
+   ],
+   "reqs": [
+    {
+     "id": "REQ-001",
+     "briefId": "BRF-001",
+     "seg": "SEG-001",
+     "otype": "investment",
+     "team": "TEAM-JKT-01",
+     "role": "sup",
+     "date": "2026-10-01",
+     "due": "2026-11-02",
+     "pri": "high",
+     "desc": "Ask RMs to contact the Priority idle-cash audience within the campaign window.",
+     "status": "submitted",
+     "reviewer": "",
+     "notes": "",
+     "reviewed": "",
+     "acts": [],
+     "by": "Ratih Anggraeni"
+    },
+    {
+     "id": "REQ-002",
+     "briefId": "BRF-003",
+     "seg": "SEG-003",
+     "otype": "campaign",
+     "team": "TEAM-JKT-01",
+     "role": "sup",
+     "date": "2026-09-25",
+     "due": "2026-10-23",
+     "pri": "low",
+     "desc": "Share the eligible list with RMs for awareness follow-up.",
+     "status": "rejected",
+     "reviewer": "Yohanes Setiawan",
+     "notes": "Overlaps with the current insurance campaign. Resubmit after it ends.",
+     "reviewed": "2026-09-27",
+     "acts": [],
+     "by": "Ratih Anggraeni"
+    }
+   ]
+  },
+  "live": [
+   "draft",
+   "submitted",
+   "accepted",
+   "rejected"
+  ],
+  "bt": {
+   "draft": [
+    "submitted",
+    "cancelled"
+   ],
+   "rejected": [
+    "draft",
+    "submitted",
+    "cancelled"
+   ],
+   "submitted": [
+    "accepted",
+    "rejected"
+   ],
+   "accepted": [
+    "completed"
+   ],
+   "completed": [],
+   "cancelled": []
+  },
+  "crit": [
+   {
+    "seg": "",
+    "product": "",
+    "otype": "",
+    "signal": "",
+    "eng": "",
+    "last": "",
+    "status": "",
+    "aumMin": "",
+    "aumMax": ""
+   },
+   {
+    "seg": "",
+    "product": "",
+    "otype": "",
+    "signal": "",
+    "eng": "",
+    "last": "",
+    "status": "",
+    "aumMin": "",
+    "aumMax": ""
+   },
+   {
+    "seg": "Mass",
+    "product": "",
+    "otype": "",
+    "signal": "",
+    "eng": "",
+    "last": "",
+    "status": "",
+    "aumMin": 5,
+    "aumMax": ""
+   },
+   {
+    "seg": "X",
+    "product": "",
+    "otype": "",
+    "signal": "",
+    "eng": "",
+    "last": "",
+    "status": "",
+    "aumMin": "",
+    "aumMax": "",
+    "bogus": 1
+   }
+  ],
+  "nextId": [
+   [
+    "SEG",
+    [],
+    "SEG-001"
+   ],
+   [
+    "SEG",
+    [
+     {
+      "id": "SEG-001"
+     },
+     {
+      "id": "SEG-007"
+     },
+     {
+      "id": "SEG-003"
+     }
+    ],
+    "SEG-008"
+   ],
+   [
+    "REQ",
+    [
+     {
+      "id": "REQ-x"
+     },
+     {
+      "id": "REQ-012"
+     }
+    ],
+    "REQ-013"
+   ],
+   [
+    "BRF",
+    [
+     {
+      "id": "SEG-001",
+      "name": "Priority idle cash",
+      "desc": "Priority customers with an open investment opportunity.",
+      "crit": {
+       "seg": "Priority",
+       "product": "",
+       "otype": "investment",
+       "signal": "",
+       "eng": "",
+       "last": "",
+       "status": "",
+       "aumMin": "",
+       "aumMax": ""
+      },
+      "inc": [],
+      "owner": "Ratih Anggraeni",
+      "created": "2026-09-21",
+      "updated": "2026-09-21",
+      "status": "active"
+     },
+     {
+      "id": "SEG-002",
+      "name": "Upcoming maturities",
+      "desc": "Customers with a product approaching maturity.",
+      "crit": {
+       "seg": "",
+       "product": "",
+       "otype": "maturity",
+       "signal": "",
+       "eng": "",
+       "last": "",
+       "status": "",
+       "aumMin": "",
+       "aumMax": ""
+      },
+      "inc": [],
+      "owner": "Ratih Anggraeni",
+      "created": "2026-09-24",
+      "updated": "2026-09-29",
+      "status": "active"
+     },
+     {
+      "id": "SEG-003",
+      "name": "Campaign-eligible customers",
+      "desc": "Customers eligible for a current product campaign.",
+      "crit": {
+       "seg": "",
+       "product": "",
+       "otype": "campaign",
+       "signal": "",
+       "eng": "",
+       "last": "",
+       "status": "",
+       "aumMin": "",
+       "aumMax": ""
+      },
+      "inc": [],
+      "owner": "Ratih Anggraeni",
+      "created": "2026-09-13",
+      "updated": "2026-09-18",
+      "status": "active"
+     },
+     {
+      "id": "SEG-004",
+      "name": "Dormant mass customers",
+      "desc": "Inactive customers in the Mass segment.",
+      "crit": {
+       "seg": "Mass",
+       "product": "",
+       "otype": "",
+       "signal": "",
+       "eng": "",
+       "last": "",
+       "status": "inactive",
+       "aumMin": "",
+       "aumMax": ""
+      },
+      "inc": [],
+      "owner": "Ratih Anggraeni",
+      "created": "2026-08-24",
+      "updated": "2026-09-03",
+      "status": "archived"
+     }
+    ],
+    "BRF-005"
+   ]
+  ],
+  "nextAct": [
+   [
+    [],
+    "ACT-0001"
+   ],
+   [
+    [
+     "ACT-0001",
+     "ACT-0002",
+     "ACT-0003",
+     "ACT-0004",
+     "ACT-0005",
+     "ACT-0006",
+     "ACT-0007",
+     "ACT-0008",
+     "ACT-0009",
+     "ACT-0010",
+     "ACT-0011"
+    ],
+    "ACT-0012"
+   ],
+   [
+    [
+     "ACT-0099"
+    ],
+    "ACT-0100"
+   ]
+  ],
+  "valid": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   true
+  ],
+  "dots": [
+   [
+    "2026-09-23",
+    ""
+   ],
+   [
+    "2026-09-24",
+    ""
+   ],
+   [
+    "2026-09-25",
+    ""
+   ],
+   [
+    "2026-09-26",
+    ""
+   ],
+   [
+    "2026-09-27",
+    ""
+   ],
+   [
+    "2026-09-28",
+    "open"
+   ],
+   [
+    "2026-09-29",
+    ""
+   ],
+   [
+    "2026-09-30",
+    ""
+   ],
+   [
+    "2026-10-01",
+    ""
+   ],
+   [
+    "2026-10-02",
+    ""
+   ],
+   [
+    "2026-10-03",
+    ""
+   ],
+   [
+    "2026-10-04",
+    ""
+   ],
+   [
+    "2026-10-05",
+    "open"
+   ],
+   [
+    "2026-10-06",
+    ""
+   ],
+   [
+    "2026-10-07",
+    ""
+   ],
+   [
+    "2026-10-08",
+    "open"
+   ],
+   [
+    "2026-10-09",
+    ""
+   ],
+   [
+    "2026-10-10",
+    ""
+   ],
+   [
+    "2026-10-11",
+    ""
+   ],
+   [
+    "2026-10-12",
+    ""
+   ],
+   [
+    "2026-10-13",
+    ""
+   ],
+   [
+    "2026-10-14",
+    ""
+   ],
+   [
+    "2026-10-15",
+    ""
+   ],
+   [
+    "2026-10-16",
+    ""
+   ],
+   [
+    "2026-10-17",
+    ""
+   ],
+   [
+    "2026-10-18",
+    ""
+   ],
+   [
+    "2026-10-19",
+    ""
+   ],
+   [
+    "2026-10-20",
+    ""
+   ],
+   [
+    "2026-10-21",
+    ""
+   ],
+   [
+    "2026-10-22",
+    ""
+   ],
+   [
+    "2026-10-23",
+    "over"
+   ],
+   [
+    "2026-10-24",
+    ""
+   ],
+   [
+    "2026-10-25",
+    ""
+   ],
+   [
+    "2026-10-26",
+    ""
+   ],
+   [
+    "2026-10-27",
+    ""
+   ],
+   [
+    "2026-10-28",
+    ""
+   ],
+   [
+    "2026-10-29",
+    ""
+   ],
+   [
+    "2026-10-30",
+    ""
+   ],
+   [
+    "2026-10-31",
+    ""
+   ],
+   [
+    "2026-11-01",
+    ""
+   ],
+   [
+    "2026-11-02",
+    "over"
+   ],
+   [
+    "2026-11-03",
+    ""
+   ],
+   [
+    "2026-11-04",
+    ""
+   ],
+   [
+    "2026-11-05",
+    ""
+   ],
+   [
+    "2026-11-06",
+    ""
+   ],
+   [
+    "2026-11-07",
+    "over"
+   ],
+   [
+    "2026-11-08",
+    ""
+   ],
+   [
+    "2026-11-09",
+    ""
+   ],
+   [
+    "2026-11-10",
+    ""
+   ],
+   [
+    "2026-11-11",
+    ""
+   ],
+   [
+    "2026-11-12",
+    ""
+   ],
+   [
+    "2026-11-13",
+    ""
+   ],
+   [
+    "2026-11-14",
+    ""
+   ],
+   [
+    "2026-11-15",
+    ""
+   ],
+   [
+    "2026-11-16",
+    ""
+   ],
+   [
+    "2026-11-17",
+    ""
+   ],
+   [
+    "2026-11-18",
+    ""
+   ],
+   [
+    "2026-11-19",
+    ""
+   ],
+   [
+    "2026-11-20",
+    ""
+   ],
+   [
+    "2026-11-21",
+    ""
+   ],
+   [
+    "2026-11-22",
+    ""
+   ],
+   [
+    "2026-11-23",
+    ""
+   ],
+   [
+    "2026-11-24",
+    ""
+   ],
+   [
+    "2026-11-25",
+    ""
+   ],
+   [
+    "2026-11-26",
+    ""
+   ],
+   [
+    "2026-11-27",
+    ""
+   ],
+   [
+    "2026-11-28",
+    ""
+   ],
+   [
+    "2026-11-29",
+    ""
+   ],
+   [
+    "2026-11-30",
+    ""
+   ],
+   [
+    "2026-12-01",
+    ""
+   ],
+   [
+    "2026-12-02",
+    ""
+   ],
+   [
+    "2026-12-03",
+    ""
+   ],
+   [
+    "2026-12-04",
+    ""
+   ],
+   [
+    "2026-12-05",
+    ""
+   ],
+   [
+    "2026-12-06",
+    ""
+   ],
+   [
+    "2026-12-07",
+    ""
+   ],
+   [
+    "2026-12-08",
+    ""
+   ],
+   [
+    "2026-12-09",
+    ""
+   ],
+   [
+    "2026-12-10",
+    ""
+   ],
+   [
+    "2026-12-11",
+    ""
+   ]
+  ]
+ }
+}

@@ -1,0 +1,942 @@
+{
+ "legend": "ALLOWED = route rendered for role; DENIED = restricted view rendered (pageAllowed false); redirect→ = hash replaced. Captured from frozen oracle with no scenario active, one navigation per cell from #/home.",
+ "matrix": {
+  "rm": {
+   "home": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 3189,
+    "text_start": "Good afternoon, Andi Wijaya Know who to engage, why, when and what to do next. You have "
+   },
+   "opportunities": {
+    "final_hash": "#/opportunities",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunities",
+    "main_text_len": 2934,
+    "text_start": "Home chevron_right Opportunities Opportunities Opportunities assigned to you, ranked by p"
+   },
+   "opportunities/OPP-0001": {
+    "final_hash": "#/opportunities/OPP-0001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detail",
+    "main_text_len": 2509,
+    "text_start": "Home chevron_right Opportunities chevron_right OPP-0001 arrow_back Opportunity detail Sig"
+   },
+   "opportunities/OPP-9999": {
+    "final_hash": "#/opportunities/OPP-9999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detail",
+    "main_text_len": 228,
+    "text_start": "Home chevron_right Opportunities chevron_right OPP-9999 arrow_back Opportunity detail Sig"
+   },
+   "customers": {
+    "final_hash": "#/customers",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Customers",
+    "main_text_len": 1194,
+    "text_start": "Home chevron_right Customers Customers Customers you manage and their current relationshi"
+   },
+   "customers/CUS-0001": {
+    "final_hash": "#/customers/CUS-0001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Customer 360",
+    "main_text_len": 1238,
+    "text_start": "Home chevron_right Customers chevron_right CUS-0001 arrow_back Customer 360 Profile, port"
+   },
+   "customers/CUS-9999": {
+    "final_hash": "#/customers/CUS-9999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "CUS-9999",
+    "main_text_len": 271,
+    "text_start": "Home chevron_right Customers chevron_right CUS-9999 arrow_back CUS-9999 Profile, portfoli"
+   },
+   "activities": {
+    "final_hash": "#/activities",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activities",
+    "main_text_len": 997,
+    "text_start": "Home chevron_right Activities Activities Your execution workspace for scheduled actions. "
+   },
+   "analytics": {
+    "final_hash": "#/analytics",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Analytics",
+    "main_text_len": 9080,
+    "text_start": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res"
+   },
+   "users": {
+    "final_hash": "#/users",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Users & Roles",
+    "main_text_len": 258,
+    "text_start": "Home chevron_right Users & Roles Users & Roles This page is not available for the current"
+   },
+   "branding": {
+    "final_hash": "#/branding",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Branding & Customization",
+    "main_text_len": 280,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization This page is not ava"
+   },
+   "administration": {
+    "final_hash": "#/branding",
+    "pageAllowed": false,
+    "result": "redirect→#/branding",
+    "h1": "Branding & Customization",
+    "main_text_len": 280,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization This page is not ava"
+   },
+   "integration": {
+    "final_hash": "#/integration",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Data & Integration",
+    "main_text_len": 268,
+    "text_start": "Home chevron_right Data & Integration Data & Integration This page is not available for t"
+   },
+   "rules": {
+    "final_hash": "#/rules",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rules",
+    "main_text_len": 1672,
+    "text_start": "Home chevron_right Signal rules Signal rules Create a rule when you see a pattern in the "
+   },
+   "rules/new": {
+    "final_hash": "#/rules/new",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "New signal rule",
+    "main_text_len": 1784,
+    "text_start": "Home chevron_right Signal rules chevron_right New signal rule arrow_back New signal rule "
+   },
+   "rules/SRL-001": {
+    "final_hash": "#/rules/SRL-001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 922,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-001 arrow_back Signal rule detail SRL-0"
+   },
+   "rules/SRL-001/edit": {
+    "final_hash": "#/rules/SRL-001/edit",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule SRL-001",
+    "main_text_len": 1154,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-001 chevron_right Edit arrow_back Signal"
+   },
+   "rules/SRL-999": {
+    "final_hash": "#/rules/SRL-999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 208,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-999 arrow_back Signal rule detail SRL-9"
+   },
+   "marketing": {
+    "final_hash": "#/marketing",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Marketing Workspace",
+    "main_text_len": 270,
+    "text_start": "Home chevron_right Marketing Workspace Marketing Workspace This page is not available for"
+   },
+   "reports": {
+    "final_hash": "#/reports",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Reports",
+    "main_text_len": 769,
+    "text_start": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep"
+   },
+   "design": {
+    "final_hash": "#/design",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Design System",
+    "main_text_len": 258,
+    "text_start": "Home chevron_right Design System Design System This page is not available for the current"
+   },
+   "audit": {
+    "final_hash": "#/audit",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Audit log",
+    "main_text_len": 250,
+    "text_start": "Home chevron_right Audit log Audit log This page is not available for the current role. "
+   },
+   "mylog": {
+    "final_hash": "#/mylog",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activity history",
+    "main_text_len": 1353,
+    "text_start": "Home chevron_right Activity history Activity history What you did in Kora, newest first. "
+   },
+   "scoring": {
+    "final_hash": "#/scoring",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Recommendation scoring",
+    "main_text_len": 276,
+    "text_start": "Home chevron_right Recommendation scoring Recommendation scoring This page is not availab"
+   },
+   "catalog": {
+    "final_hash": "#/catalog",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Products & rates",
+    "main_text_len": 264,
+    "text_start": "Home chevron_right Products & rates Products & rates This page is not available for the c"
+   },
+   "detection": {
+    "final_hash": "#/detection",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Opportunity detection",
+    "main_text_len": 274,
+    "text_start": "Home chevron_right Opportunity detection Opportunity detection This page is not available"
+   },
+   "logpolicy": {
+    "final_hash": "#/logpolicy",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Activity log policy",
+    "main_text_len": 270,
+    "text_start": "Home chevron_right Activity log policy Activity log policy This page is not available for"
+   },
+   "login": {
+    "final_hash": "#/home",
+    "pageAllowed": null,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 3189,
+    "text_start": "Good afternoon, Andi Wijaya Know who to engage, why, when and what to do next. You have "
+   },
+   "no-such-route": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 3189,
+    "text_start": "Good afternoon, Andi Wijaya Know who to engage, why, when and what to do next. You have "
+   }
+  },
+  "sup": {
+   "home": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 5287,
+    "text_start": "Good afternoon, Andi Wijaya Team TEAM-JKT-01 · 4 RMs · Lead: Yohanes Setiawan Your team "
+   },
+   "opportunities": {
+    "final_hash": "#/opportunities",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunities",
+    "main_text_len": 3866,
+    "text_start": "Home chevron_right Opportunities Opportunities Your team’s opportunities and who they are"
+   },
+   "opportunities/OPP-0001": {
+    "final_hash": "#/opportunities/OPP-0001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detail",
+    "main_text_len": 2419,
+    "text_start": "Home chevron_right Opportunities chevron_right OPP-0001 arrow_back Opportunity detail Sig"
+   },
+   "opportunities/OPP-9999": {
+    "final_hash": "#/opportunities/OPP-9999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detail",
+    "main_text_len": 228,
+    "text_start": "Home chevron_right Opportunities chevron_right OPP-9999 arrow_back Opportunity detail Sig"
+   },
+   "customers": {
+    "final_hash": "#/customers",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Customers",
+    "main_text_len": 1490,
+    "text_start": "Home chevron_right Customers Customers Customers managed by your team. 100% Total 19 79%"
+   },
+   "customers/CUS-0001": {
+    "final_hash": "#/customers/CUS-0001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Customer 360",
+    "main_text_len": 1238,
+    "text_start": "Home chevron_right Customers chevron_right CUS-0001 arrow_back Customer 360 Profile, port"
+   },
+   "customers/CUS-9999": {
+    "final_hash": "#/customers/CUS-9999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "CUS-9999",
+    "main_text_len": 271,
+    "text_start": "Home chevron_right Customers chevron_right CUS-9999 arrow_back CUS-9999 Profile, portfoli"
+   },
+   "activities": {
+    "final_hash": "#/activities",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activities",
+    "main_text_len": 1172,
+    "text_start": "Home chevron_right Activities Activities Team activities, assignees and overdue work. 10"
+   },
+   "analytics": {
+    "final_hash": "#/analytics",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Analytics",
+    "main_text_len": 10235,
+    "text_start": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res"
+   },
+   "users": {
+    "final_hash": "#/users",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Users & Roles",
+    "main_text_len": 251,
+    "text_start": "Home chevron_right Users & Roles Users & Roles This page is not available for the current"
+   },
+   "branding": {
+    "final_hash": "#/branding",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Branding & Customization",
+    "main_text_len": 273,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization This page is not ava"
+   },
+   "administration": {
+    "final_hash": "#/branding",
+    "pageAllowed": false,
+    "result": "redirect→#/branding",
+    "h1": "Branding & Customization",
+    "main_text_len": 273,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization This page is not ava"
+   },
+   "integration": {
+    "final_hash": "#/integration",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Data & Integration",
+    "main_text_len": 261,
+    "text_start": "Home chevron_right Data & Integration Data & Integration This page is not available for t"
+   },
+   "rules": {
+    "final_hash": "#/rules",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rules",
+    "main_text_len": 1815,
+    "text_start": "Home chevron_right Signal rules Signal rules Create a rule when you see a pattern in the "
+   },
+   "rules/new": {
+    "final_hash": "#/rules/new",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "New signal rule",
+    "main_text_len": 1782,
+    "text_start": "Home chevron_right Signal rules chevron_right New signal rule arrow_back New signal rule "
+   },
+   "rules/SRL-001": {
+    "final_hash": "#/rules/SRL-001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 922,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-001 arrow_back Signal rule detail SRL-0"
+   },
+   "rules/SRL-001/edit": {
+    "final_hash": "#/rules/SRL-001/edit",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule SRL-001",
+    "main_text_len": 1154,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-001 chevron_right Edit arrow_back Signal"
+   },
+   "rules/SRL-999": {
+    "final_hash": "#/rules/SRL-999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 208,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-999 arrow_back Signal rule detail SRL-9"
+   },
+   "marketing": {
+    "final_hash": "#/marketing",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Marketing Workspace",
+    "main_text_len": 263,
+    "text_start": "Home chevron_right Marketing Workspace Marketing Workspace This page is not available for"
+   },
+   "reports": {
+    "final_hash": "#/reports",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Reports",
+    "main_text_len": 769,
+    "text_start": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep"
+   },
+   "design": {
+    "final_hash": "#/design",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Design System",
+    "main_text_len": 251,
+    "text_start": "Home chevron_right Design System Design System This page is not available for the current"
+   },
+   "audit": {
+    "final_hash": "#/audit",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Audit log",
+    "main_text_len": 243,
+    "text_start": "Home chevron_right Audit log Audit log This page is not available for the current role. "
+   },
+   "mylog": {
+    "final_hash": "#/mylog",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activity history",
+    "main_text_len": 1361,
+    "text_start": "Home chevron_right Activity history Activity history What you did in Kora, newest first. "
+   },
+   "scoring": {
+    "final_hash": "#/scoring",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Recommendation scoring",
+    "main_text_len": 269,
+    "text_start": "Home chevron_right Recommendation scoring Recommendation scoring This page is not availab"
+   },
+   "catalog": {
+    "final_hash": "#/catalog",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Products & rates",
+    "main_text_len": 257,
+    "text_start": "Home chevron_right Products & rates Products & rates This page is not available for the c"
+   },
+   "detection": {
+    "final_hash": "#/detection",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Opportunity detection",
+    "main_text_len": 267,
+    "text_start": "Home chevron_right Opportunity detection Opportunity detection This page is not available"
+   },
+   "logpolicy": {
+    "final_hash": "#/logpolicy",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Activity log policy",
+    "main_text_len": 263,
+    "text_start": "Home chevron_right Activity log policy Activity log policy This page is not available for"
+   },
+   "login": {
+    "final_hash": "#/home",
+    "pageAllowed": null,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 5287,
+    "text_start": "Good afternoon, Andi Wijaya Team TEAM-JKT-01 · 4 RMs · Lead: Yohanes Setiawan Your team "
+   },
+   "no-such-route": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 5287,
+    "text_start": "Good afternoon, Andi Wijaya Team TEAM-JKT-01 · 4 RMs · Lead: Yohanes Setiawan Your team "
+   }
+  },
+  "mkt": {
+   "home": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 5036,
+    "text_start": "Good afternoon, Andi Wijaya Which customer segments and engagement opportunities need att"
+   },
+   "opportunities": {
+    "final_hash": "#/opportunities",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunities",
+    "main_text_len": 3782,
+    "text_start": "Home chevron_right Opportunities Opportunities All detected opportunities across segments"
+   },
+   "opportunities/OPP-0001": {
+    "final_hash": "#/opportunities/OPP-0001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detail",
+    "main_text_len": 2479,
+    "text_start": "Home chevron_right Opportunities chevron_right OPP-0001 arrow_back Opportunity detail Sig"
+   },
+   "opportunities/OPP-9999": {
+    "final_hash": "#/opportunities/OPP-9999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detail",
+    "main_text_len": 228,
+    "text_start": "Home chevron_right Opportunities chevron_right OPP-9999 arrow_back Opportunity detail Sig"
+   },
+   "customers": {
+    "final_hash": "#/customers",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Customers",
+    "main_text_len": 1565,
+    "text_start": "Home chevron_right Customers Customers All customers by segment, risk and engagement stat"
+   },
+   "customers/CUS-0001": {
+    "final_hash": "#/customers/CUS-0001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Customer 360",
+    "main_text_len": 1221,
+    "text_start": "Home chevron_right Customers chevron_right CUS-0001 arrow_back Customer 360 Profile, port"
+   },
+   "customers/CUS-9999": {
+    "final_hash": "#/customers/CUS-9999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "CUS-9999",
+    "main_text_len": 271,
+    "text_start": "Home chevron_right Customers chevron_right CUS-9999 arrow_back CUS-9999 Profile, portfoli"
+   },
+   "activities": {
+    "final_hash": "#/activities",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Activities",
+    "main_text_len": 241,
+    "text_start": "Home chevron_right Activities Activities This page is not available for the current role."
+   },
+   "analytics": {
+    "final_hash": "#/analytics",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Analytics",
+    "main_text_len": 10062,
+    "text_start": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res"
+   },
+   "users": {
+    "final_hash": "#/users",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Users & Roles",
+    "main_text_len": 247,
+    "text_start": "Home chevron_right Users & Roles Users & Roles This page is not available for the current"
+   },
+   "branding": {
+    "final_hash": "#/branding",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Branding & Customization",
+    "main_text_len": 269,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization This page is not ava"
+   },
+   "administration": {
+    "final_hash": "#/branding",
+    "pageAllowed": false,
+    "result": "redirect→#/branding",
+    "h1": "Branding & Customization",
+    "main_text_len": 269,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization This page is not ava"
+   },
+   "integration": {
+    "final_hash": "#/integration",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Data & Integration",
+    "main_text_len": 257,
+    "text_start": "Home chevron_right Data & Integration Data & Integration This page is not available for t"
+   },
+   "rules": {
+    "final_hash": "#/rules",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rules",
+    "main_text_len": 1677,
+    "text_start": "Home chevron_right Signal rules Signal rules Create a rule when you see a pattern in the "
+   },
+   "rules/new": {
+    "final_hash": "#/rules/new",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "New signal rule",
+    "main_text_len": 1777,
+    "text_start": "Home chevron_right Signal rules chevron_right New signal rule arrow_back New signal rule "
+   },
+   "rules/SRL-001": {
+    "final_hash": "#/rules/SRL-001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 922,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-001 arrow_back Signal rule detail SRL-0"
+   },
+   "rules/SRL-001/edit": {
+    "final_hash": "#/rules/SRL-001/edit",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule SRL-001",
+    "main_text_len": 1154,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-001 chevron_right Edit arrow_back Signal"
+   },
+   "rules/SRL-999": {
+    "final_hash": "#/rules/SRL-999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 208,
+    "text_start": "Home chevron_right Signal rules chevron_right SRL-999 arrow_back Signal rule detail SRL-9"
+   },
+   "marketing": {
+    "final_hash": "#/marketing",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Marketing Workspace",
+    "main_text_len": 1218,
+    "text_start": "Home chevron_right Marketing Workspace Marketing Workspace Saved audience segments, engag"
+   },
+   "reports": {
+    "final_hash": "#/reports",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Reports",
+    "main_text_len": 769,
+    "text_start": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep"
+   },
+   "design": {
+    "final_hash": "#/design",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Design System",
+    "main_text_len": 247,
+    "text_start": "Home chevron_right Design System Design System This page is not available for the current"
+   },
+   "audit": {
+    "final_hash": "#/audit",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Audit log",
+    "main_text_len": 239,
+    "text_start": "Home chevron_right Audit log Audit log This page is not available for the current role. "
+   },
+   "mylog": {
+    "final_hash": "#/mylog",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activity history",
+    "main_text_len": 1353,
+    "text_start": "Home chevron_right Activity history Activity history What you did in Kora, newest first. "
+   },
+   "scoring": {
+    "final_hash": "#/scoring",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Recommendation scoring",
+    "main_text_len": 265,
+    "text_start": "Home chevron_right Recommendation scoring Recommendation scoring This page is not availab"
+   },
+   "catalog": {
+    "final_hash": "#/catalog",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Products & rates",
+    "main_text_len": 253,
+    "text_start": "Home chevron_right Products & rates Products & rates This page is not available for the c"
+   },
+   "detection": {
+    "final_hash": "#/detection",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Opportunity detection",
+    "main_text_len": 263,
+    "text_start": "Home chevron_right Opportunity detection Opportunity detection This page is not available"
+   },
+   "logpolicy": {
+    "final_hash": "#/logpolicy",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Activity log policy",
+    "main_text_len": 259,
+    "text_start": "Home chevron_right Activity log policy Activity log policy This page is not available for"
+   },
+   "login": {
+    "final_hash": "#/home",
+    "pageAllowed": null,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 5036,
+    "text_start": "Good afternoon, Andi Wijaya Which customer segments and engagement opportunities need att"
+   },
+   "no-such-route": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 5036,
+    "text_start": "Good afternoon, Andi Wijaya Which customer segments and engagement opportunities need att"
+   }
+  },
+  "adm": {
+   "home": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 3766,
+    "text_start": "Good afternoon, Andi Wijaya How is the Kora application configured and operating? 9 demo"
+   },
+   "opportunities": {
+    "final_hash": "#/opportunities",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Opportunities",
+    "main_text_len": 243,
+    "text_start": "Home chevron_right Opportunities Opportunities This page is not available for the current"
+   },
+   "opportunities/OPP-0001": {
+    "final_hash": "#/opportunities/OPP-0001",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Opportunities",
+    "main_text_len": 243,
+    "text_start": "Home chevron_right Opportunities Opportunities This page is not available for the current"
+   },
+   "opportunities/OPP-9999": {
+    "final_hash": "#/opportunities/OPP-9999",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Opportunities",
+    "main_text_len": 243,
+    "text_start": "Home chevron_right Opportunities Opportunities This page is not available for the current"
+   },
+   "customers": {
+    "final_hash": "#/customers",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Customers",
+    "main_text_len": 235,
+    "text_start": "Home chevron_right Customers Customers This page is not available for the current role. "
+   },
+   "customers/CUS-0001": {
+    "final_hash": "#/customers/CUS-0001",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Customers",
+    "main_text_len": 235,
+    "text_start": "Home chevron_right Customers Customers This page is not available for the current role. "
+   },
+   "customers/CUS-9999": {
+    "final_hash": "#/customers/CUS-9999",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Customers",
+    "main_text_len": 235,
+    "text_start": "Home chevron_right Customers Customers This page is not available for the current role. "
+   },
+   "activities": {
+    "final_hash": "#/activities",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Activities",
+    "main_text_len": 237,
+    "text_start": "Home chevron_right Activities Activities This page is not available for the current role."
+   },
+   "analytics": {
+    "final_hash": "#/analytics",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Analytics",
+    "main_text_len": 9354,
+    "text_start": "Home chevron_right Analytics Analytics What happened, what was done, and what was the res"
+   },
+   "users": {
+    "final_hash": "#/users",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Users & Roles",
+    "main_text_len": 9348,
+    "text_start": "Home chevron_right Users & Roles Users & Roles Demo roles, what each role can see and do,"
+   },
+   "branding": {
+    "final_hash": "#/branding",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Branding & Customization",
+    "main_text_len": 1328,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization Client branding: nam"
+   },
+   "administration": {
+    "final_hash": "#/branding",
+    "pageAllowed": true,
+    "result": "redirect→#/branding",
+    "h1": "Branding & Customization",
+    "main_text_len": 1328,
+    "text_start": "Home chevron_right Branding & Customization Branding & Customization Client branding: nam"
+   },
+   "integration": {
+    "final_hash": "#/integration",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Data & Integration",
+    "main_text_len": 538,
+    "text_start": "Home chevron_right Data & Integration Data & Integration Source systems that feed Kora. "
+   },
+   "rules": {
+    "final_hash": "#/rules",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rules",
+    "main_text_len": 2295,
+    "text_start": "Home chevron_right Rules chevron_right Signal rules Signal rules Build rules, send them f"
+   },
+   "rules/new": {
+    "final_hash": "#/rules/new",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "New signal rule",
+    "main_text_len": 1798,
+    "text_start": "Home chevron_right Rules chevron_right Signal rules chevron_right New signal rule arrow_ba"
+   },
+   "rules/SRL-001": {
+    "final_hash": "#/rules/SRL-001",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 961,
+    "text_start": "Home chevron_right Rules chevron_right Signal rules chevron_right SRL-001 arrow_back Signa"
+   },
+   "rules/SRL-001/edit": {
+    "final_hash": "#/rules/SRL-001/edit",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule SRL-001",
+    "main_text_len": 1180,
+    "text_start": "Home chevron_right Rules chevron_right Signal rules chevron_right SRL-001 chevron_right Ed"
+   },
+   "rules/SRL-999": {
+    "final_hash": "#/rules/SRL-999",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Signal rule detail",
+    "main_text_len": 228,
+    "text_start": "Home chevron_right Rules chevron_right Signal rules chevron_right SRL-999 arrow_back Signa"
+   },
+   "marketing": {
+    "final_hash": "#/marketing",
+    "pageAllowed": false,
+    "result": "DENIED (restricted view)",
+    "h1": "Marketing Workspace",
+    "main_text_len": 255,
+    "text_start": "Home chevron_right Marketing Workspace Marketing Workspace This page is not available for"
+   },
+   "reports": {
+    "final_hash": "#/reports",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Reports",
+    "main_text_len": 769,
+    "text_start": "Home chevron_right Reports Reports Configure, preview and export periodic performance rep"
+   },
+   "design": {
+    "final_hash": "#/design",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Design System",
+    "main_text_len": 53369,
+    "text_start": "Home chevron_right Design System Design System Foundations, components and rules of the C"
+   },
+   "audit": {
+    "final_hash": "#/audit",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Audit log",
+    "main_text_len": 2112,
+    "text_start": "Home chevron_right Users & Roles chevron_right Audit log Audit log Every activity record "
+   },
+   "mylog": {
+    "final_hash": "#/mylog",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activity history",
+    "main_text_len": 3363,
+    "text_start": "Home chevron_right Activity history Activity history What you did in Kora, newest first. "
+   },
+   "scoring": {
+    "final_hash": "#/scoring",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Recommendation scoring",
+    "main_text_len": 1674,
+    "text_start": "Home chevron_right Rules chevron_right Recommendation scoring Recommendation scoring Fact"
+   },
+   "catalog": {
+    "final_hash": "#/catalog",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Products & rates",
+    "main_text_len": 1540,
+    "text_start": "Home chevron_right Rules chevron_right Products & rates Products & rates Demo product cat"
+   },
+   "detection": {
+    "final_hash": "#/detection",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Opportunity detection",
+    "main_text_len": 448,
+    "text_start": "Home chevron_right Rules chevron_right Opportunity detection Opportunity detection How ma"
+   },
+   "logpolicy": {
+    "final_hash": "#/logpolicy",
+    "pageAllowed": true,
+    "result": "ALLOWED",
+    "h1": "Activity log policy",
+    "main_text_len": 2804,
+    "text_start": "Home chevron_right Rules chevron_right Activity log policy Activity log policy Which acti"
+   },
+   "login": {
+    "final_hash": "#/home",
+    "pageAllowed": null,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 3766,
+    "text_start": "Good afternoon, Andi Wijaya How is the Kora application configured and operating? 9 demo"
+   },
+   "no-such-route": {
+    "final_hash": "#/home",
+    "pageAllowed": true,
+    "result": "redirect→#/home",
+    "h1": "Good afternoon, Andi Wijaya",
+    "main_text_len": 3766,
+    "text_start": "Good afternoon, Andi Wijaya How is the Kora application configured and operating? 9 demo"
+   }
+  }
+ },
+ "cross_check_anomalies": []
+}
