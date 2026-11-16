@@ -127,7 +127,7 @@ describe('style source', () => {
   it('only tokens: no hex or rgb colour, the surface is the darkest neutral token, text is inverse white', () => {
     expect(CSS).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
     expect(CSS).toContain('--tt-bg:var(--color-text-black)'); expect(CSS).toContain('color:var(--color-text-white)');
-    expect(CSS).toContain(':root[data-theme=dark] .tt{border-color:var(--color-border-neutral-strong)}');
+    expect(CSS).toContain(':root[data-theme=dark] .tt{border-color:var(--color-border-neutral-subtle)}');   // CD-25 (2026-11-16): the dark border is faint
     expect(CSS).not.toMatch(/box-shadow\s*:/);
   });
   it('the documentation previews sit in the flow, one per column, so they cannot overlap', () => {
