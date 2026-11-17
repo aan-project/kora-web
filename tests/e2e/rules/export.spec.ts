@@ -49,7 +49,7 @@ test('[EX-05] two file types download two files', async ({ page }) => {
 test('[EX-02] Selected columns opens Choose columns on top of the Export drawer with Back, a search, the columns in groups and a count; the choice shows in Data to send', async ({ page }) => {
   await openExport(page); const c = await columnsDrawer(page); await expect(c.getByTestId('dback')).toBeVisible();
   for (const g of ['Customer', 'Opportunity', 'Status and dates', 'Recommendation']) await expect(c.locator('.grpt', { hasText: g })).toBeVisible();
-  await c.locator('#ex-cq').fill('priority'); await expect(c.locator('label.chk')).toHaveCount(2); await c.locator('#ex-cq').fill('');
+  await c.locator('#ex-cq').fill('priority'); await expect(c.locator('.chk')).toHaveCount(2); await c.locator('#ex-cq').fill('');
   await c.locator('.sec', { hasText: 'Recommendation' }).getByRole('button', { name: 'Clear' }).click(); await expect(c.locator('.df')).toContainText('17 of 23 selected');
   await c.getByTestId('dback').click(); await expect(page.locator('#ex-cols')).toHaveCount(0);
   await expect(page.locator('aside.drawer').locator('select[aria-label="Data to send"]')).toHaveValue('sel'); await expect(page.locator('aside.drawer').locator('select[aria-label="Data to send"]').locator('option:checked')).toHaveText('Selected columns (17 of 23 columns)');

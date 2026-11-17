@@ -1,31 +1,82 @@
-// The frame of an add / edit form PAGE (rule DK-01; Marketing and Data & Integration): page head with the breadcrumb back to the list page, the steps when the form has several (DK-02), the card(s) with the fields and the footer
-// (Cancel then Save, the primary last; rule DK-17: the title of a card is never the title of the page, and a form with several groups of fields is one card per group, the footer on the last), and the warning dialog when the person leaves with unsaved changes (DR-06). Made of existing parts only (PageHeader, Wizard, Card, Dialog); shared by the form pages of the features.
+// The frame of an add / edit form PAGE (rule DK-01; Marketing, Reports and Data & Integration): page head with the breadcrumb back to the list page, the content on the left and the side column on the RIGHT with the action buttons in a card without a header (DK-24).
+// A form of several groups of fields is a stepper form (DK-02, DK-24): every group is a step, the groups are the cards of the content (rule DK-17: the title of a card is never the title of the page) and the person chooses the layout with the icon toggle at the right end of the page title:
+//   horizontal: the numbered Wizard along the top of the content, one group at a time, Back and Next in the card of actions (a step with an error turns red);
+//   vertical: the whole form as one page, the vertical Wizard is the rail in the right column above the card of actions, no Back and Next.
+// A flow whose steps are states of the page (the audience builder) gives its own `steps` and `cur`. A form of one group has no Wizard. Warns when the person leaves with unsaved changes (DR-06). Made of existing parts only (PageHeader, Wizard, Card, Dialog, SegmentedControl).
 import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
+import { Button } from '../../design-system/components/Button';
+import { Chip } from '../../design-system/components/Chip';
+import { Drawer } from '../../design-system/components/Drawer';
+import { EmptyState } from '../../design-system/components/States';
+import { Icon } from '../../design-system/components/Icon';
+import { Tooltip } from '../../design-system/components/Tooltip';
+import { LogList } from '../log/LogList';
+import { useLogOptional } from '../log/LogProvider';
 import { Card } from '../../design-system/components/Card';
 import { DetailLayout } from '../../design-system/components/DetailLayout';
-import { AnchorNav } from '../../design-system/components/AnchorNav';
 import { Dialog } from '../../design-system/components/Modal';
-import { useFormLayout, type FormLayout } from '../../lib/formLayout';
 import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { Wizard, type Step } from '../../design-system/components/Wizard';
+import { useFormLayout, type FormLayout } from '../../lib/formLayout';
 
+/** A group of fields: a card in the content and a step in the Wizard. `err` turns its step red (a field of the group has an error). */
+export interface FormGroup { title: string; body: ReactNode; err?: boolean }
 /** `leave` asks for confirmation when the form is dirty, else leaves at once. The footer receives it so that Cancel and the Back arrow behave the same. */
-export interface FormShellProps { title: string; sub: string; /** the pages above this one, as [href, label]: Home is added in front, `crumb` is the leaf */ parents: readonly (readonly [string, string])[]; crumb: string; steps?: readonly Step[]; /** the page under which the layout choice is remembered (DK-24) */ layoutKey?: string; cur?: number; dirty: boolean; onLeave(): void; footer: (leave: () => void) => ReactNode; /** the title of the one card (a form of one group, or a state); it is never the page title (DK-17) */ cardTitle?: string; /** a form of several groups: one card per group, the footer on the last card */ groups?: readonly { title: string; body: ReactNode }[]; /** the key of a jump rail (AnchorNav) beside the groups: a numbered rail that scrolls to each group (a long form, rule DK-21) */ jump?: string; /** cards in the narrow column next to the groups (two columns: the criteria of the audience builder, its summary); on a narrow screen they come first */ aside?: ReactNode; asideSide?: 'left' | 'right'; children?: ReactNode }
-export function FormShell({ title, sub, parents, crumb, steps, layoutKey = 'form', cur = 0, dirty, onLeave, footer, cardTitle, groups, jump, aside, asideSide = 'left', children }: FormShellProps) {
-  const { t } = usePrefs(), [layout, setLayout] = useFormLayout(layoutKey), [ask, setAsk] = useState(false), [sec, setSec] = useState(0), vert = !!steps && layout === 'v';   // DK-24: horizontal (the steps along the top, Back and Next) or vertical (one page of sections with a rail, no Back and Next: the page builds its groups)
-  const leave = () => { if (dirty) setAsk(true); else onLeave(); };
-  const cards = groups && jump ? <AnchorNav k={jump} groups={groups.map((g, i) => [g.title, <Card key={g.title} title={g.title} body={g.body} footer={i === groups.length - 1 ? footer(leave) : undefined} />] as const)} /> : groups ? groups.map((g, i) => <Card key={g.title} title={g.title} body={g.body} footer={i === groups.length - 1 ? footer(leave) : undefined} />) : <Card title={cardTitle ?? ''} body={children} footer={footer(leave)} />;
-  // DK-24, vertical: every group is a section of one page and the Wizard (variant vertical) is the rail in the side column on the right, it scrolls to the section; no Back and Next
-  const vStack = vert && groups ? groups.map((g, i) => <div key={g.title} id={'fs-sec-' + i}><Card title={g.title} body={g.body} /></div>) : null;
-  const vRail = vert && groups ? <div className="stpv"><Wizard id="mf-steps" variant="vertical" steps={groups.map((g) => ({ label: g.title }))} cur={sec} aria={t('mf.aria')} onStep={(i) => { setSec(i); document.getElementById('fs-sec-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} /></div> : null;
-  const vActs = vert && groups ? <Card title="" body={<div className="stpa">{footer(leave)}</div>} /> : null;   // the actions of the form sit in a card under the rail, on the right (DK-24)
+export interface FormShellProps {
+  title: string; sub: string;
+  /** the pages above this one, as [href, label]: Home is added in front, `crumb` is the leaf */ parents: readonly (readonly [string, string])[]; crumb: string;
+  /** the page under which the layout choice is remembered (DK-24) */ layoutKey?: string;
+  /** the layout the form starts with: 'h' for a flow of steps (the audience builder, the rule editor), 'v' (the default) for a form whose groups are all shown on one page */ defaultLayout?: FormLayout;
+  /** a flow whose steps are states of the page: the steps and the current one (the page builds the content of the current step) */ steps?: readonly Step[]; cur?: number;
+  dirty: boolean; onLeave(): void;
+  /** the buttons of the form (Cancel then the primary action, the primary last), shown in the card of actions on the right */ footer: (leave: () => void) => ReactNode;
+  /** the title of the one card (a form of one group, or a state); it is never the page title (DK-17) */ cardTitle?: string;
+  /** a form of several groups: one card and one step per group */ groups?: readonly FormGroup[];
+  /** the tips of the form (DK-26): at least one; the button Tips with their count above the card of actions */ tips?: readonly string[];
+  /** the actions of the activity log this form writes (rule DK-26; given only when the record exists, an add form has no activity yet and shows no button): the button Recent activity opens the latest entries of those actions */ activity?: readonly string[];
+  /** only a form whose data needs an integration (DK-26): the button Data readiness with its state (a dot) opens the drawer with `body` */ readiness?: { dot: 'success' | 'warning' | 'danger'; body: ReactNode };
+  /** more cards in the right column under the card of actions (for example the summary of a step) */ aside?: ReactNode;
+  children?: ReactNode;
+}
+/** The keys `ft.<page>.1..n` of the tips of a form page (DK-26). */
+export const ftTips = (t: (k: string) => string, page: string, n: number): string[] => Array.from({ length: n }, (_, i) => t(`ft.${page}.${i + 1}`));
+
+export function FormShell({ title, sub, parents, crumb, layoutKey = 'form', defaultLayout, steps, cur = 0, dirty, onLeave, footer, cardTitle, groups, tips, activity, readiness, aside, children }: FormShellProps) {
+  const { t } = usePrefs(), explicit = !!steps, multi = !explicit && !!groups && groups.length >= 2, stepped = explicit || multi;
+  const log = useLogOptional(), [tool, setTool] = useState<'tips' | 'act' | 'rd' | null>(null);
+  const [layout, setLayout] = useFormLayout(layoutKey, defaultLayout ?? (explicit ? 'h' : 'v')), [ask, setAsk] = useState(false), [sec, setSec] = useState(0), [step, setStep] = useState(0);
+  const vert = stepped && layout === 'v', leave = () => { if (dirty) setAsk(true); else onLeave(); };
+  const last = multi ? groups!.length - 1 : 0, at = Math.min(step, last);
+  // content: the cards of the groups (vertical: all of them as sections with an id; horizontal of a form of groups: the current one; a flow with its own steps: the groups the page gives for the current step)
+  const shown = groups ? (multi && !vert ? [groups[at]!] : groups) : null;
+  const content = shown ? shown.map((g) => <div key={g.title} id={vert ? 'fs-sec-' + groups!.indexOf(g) : undefined}><Card title={g.title} body={g.body} /></div>) : <Card title={cardTitle ?? ''} body={children} />;
+  const wz = (variant: 'numbered' | 'vertical') => {
+    const own = variant === 'numbered' && explicit;   // the flow with its own steps: the Wizard only shows where it is (a status, not a control)
+    return <Wizard id="mf-steps" variant={variant} aria={t('mf.aria')} readOnly={own} steps={own ? steps! : groups!.map((g) => ({ label: g.title, err: g.err }))} cur={own ? cur : variant === 'vertical' ? sec : at}
+      onStep={own ? undefined : variant === 'vertical' ? (i) => { setSec(i); document.getElementById('fs-sec-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } : setStep} />;
+  };
+  const nav = multi && !vert ? (
+    <>{at > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(at - 1)} /> : null}
+      {at < last ? <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('sn.next')} iconRight="arrow_forward" onClick={() => setStep(at + 1)} /></> : footer(leave)}</>) : footer(leave);
+  // DK-26: the tools of the form, above the card of actions: Tips (always), Recent activity (always), Data readiness (only a form whose data needs an integration)
+  const tb = (d: 'tips' | 'act' | 'rd', ic: string, lab: string, dot?: string, cnt?: number) => (
+    <Tooltip key={d} placement="top" trigger={
+      <button type="button" className="anv-b jtl" aria-label={lab} aria-haspopup="dialog" onClick={() => setTool(d)}>
+        <span className="anv-n"><Icon name={ic} /></span>{dot ? <span className={`jdot i-${dot}`} aria-hidden="true" /> : null}{cnt ? <Chip label={String(cnt)} selected hidden /> : null}<span className="anv-t">{lab}</span></button>}>{lab}</Tooltip>);
+  const tools = tips || activity || readiness ? <div className="anv-tools" role="group" aria-label={t('ft.t')}>{readiness ? tb('rd', 'fact_check', t('ft.rd'), readiness.dot) : null}{tb('tips', 'lightbulb', t('ft.tips'), undefined, tips?.length)}{activity ? tb('act', 'history', t('ft.act')) : null}</div> : null;
+  const recent = log && activity ? log.all.filter((e) => activity.includes(e.a)).slice().sort((a, b) => (a.ts < b.ts ? 1 : -1)).slice(0, 10) : [];
+  const close = () => setTool(null), doneBtn = <Button label={t('take.close')} onClick={close} />;
   return (
     <>
-      <PageHeader crumbs={[['#/home', t('nav.home')], ...parents, ['#' + location.hash.replace(/^#/, ''), crumb]]} title={title} sub={sub} onBack={leave} backLabel={t('hdr.back')} actions={steps ? <SegmentedControl id="formlayout" aria={t('fl.t')} val={layout} onChange={(v) => setLayout(v as FormLayout)} items={[['h', t('fl.h'), 'view_week'], ['v', t('fl.v'), 'view_agenda']]} /> : undefined} />
-      {steps && !vert ? <Wizard id="mf-steps" variant="numbered" steps={steps} cur={cur} aria={t('mf.aria')} readOnly /> : null}
-      {vStack ? <DetailLayout side="right" panel={<div className="odside odstk">{vRail}{vActs}</div>}>{vStack}</DetailLayout> : aside ? <DetailLayout side={asideSide} panel={<div className="odside">{aside}</div>}>{cards}</DetailLayout> : cards}
+      <PageHeader crumbs={[['#/home', t('nav.home')], ...parents, ['#' + location.hash.replace(/^#/, ''), crumb]]} title={title} sub={sub} onBack={leave} backLabel={t('hdr.back')} actions={stepped ? <SegmentedControl id="formlayout" aria={t('fl.t')} val={layout} onChange={(v) => setLayout(v as FormLayout)} items={[['h', t('fl.h'), 'view_week'], ['v', t('fl.v'), 'view_agenda']]} /> : undefined} />
+      <DetailLayout side="right" panel={<div className="odside odstk">{vert && groups ? <div className="stpv">{wz('vertical')}</div> : null}{tools}<Card title="" body={<div className="stpa">{nav}</div>} />{aside}</div>}>
+        {stepped && !vert ? wz('numbered') : null}{content}
+      </DetailLayout>
+      {tool === 'tips' ? <Drawer title={t('ft.tips')} size="sm" onClose={close} footer={doneBtn}><ul className="sbtips">{(tips ?? []).map((x, i) => <li key={i} className="sbtip i-info"><span className="sbtp-i"><Icon name="lightbulb" /></span><div className="sbtp-b"><span>{x}</span></div></li>)}</ul></Drawer> : null}
+      {tool === 'act' ? <Drawer title={t('ft.act')} size="sm" onClose={close} footer={doneBtn}>{recent.length && log ? <LogList entries={recent} who rows="static" env={log.env} /> : <EmptyState size="md" icon="history" title={t('sr.act.none')} />}</Drawer> : null}
+      {tool === 'rd' && readiness ? <Drawer title={t('ft.rd')} size="sm" onClose={close} footer={doneBtn}>{readiness.body}</Drawer> : null}
       {ask ? <Dialog kind="warning" title={t('mf.leave.t')} text={t('mf.leave.d')} ok={{ label: t('mf.leave.b'), onClick: () => { setAsk(false); onLeave(); } }} cancel={{ label: t('mf.stay'), onClick: () => setAsk(false) }} onClose={() => setAsk(false)} /> : null}
     </>);
 }

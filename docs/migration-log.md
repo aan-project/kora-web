@@ -1323,3 +1323,8 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - 2.117.0 (2026-11-17) Revisions TB-31 (stat cards filter), DK-24 (step layout), BT-10 (.seg .btn), CT-01 (multi-line charts), TB-29 amended (detail tabs segmented); goldens css-source, analytics (an-trend), cust360, opp-detail, rules-detail, ds-page and visual snapshots updated on purpose.
 
 - Visual baselines updated (2026-11-17): TB-31 stat cards are filters, DK-24 form layout toggle (horizontal or vertical) per page, BT-10 .seg buttons as wide as their label, CT-01 multi-line charts, TB-29 amended: detail page tabs segmented; screens with those parts changed on purpose (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+- 2.117.0 addendum: every form page of several groups is a stepper form (FormShell generic: groups are steps, actions card on the right, toggle per page); DK-02, DK-17, DK-21 and DK-24 changed by the owner.
+
+- Visual baselines updated (2026-11-17): 2.118.0: form pages with Wizard, tools row and actions card, switches instead of checkbox lists, chips instead of radio, tooltip (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-17): 2.118.0 correction: every line and area chart like the Opportunity trend (CT-01), switches and chips (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

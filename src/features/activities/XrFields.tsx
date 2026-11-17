@@ -4,7 +4,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
 import { GroupTitle } from '../../design-system/components/Card';
-import { Select } from '../../design-system/components/Controls';
+import { Select, Switch } from '../../design-system/components/Controls';
 import { DateField } from '../../design-system/components/Pickers';
 import { Input } from '../../design-system/components/Field';
 import { outErr, type OutForm } from '../../domain/activities';
@@ -40,7 +40,7 @@ export function XrForm({ O, kit, onChange }: XrFormProps) {
       const last4 = kit.account.slice(-4);
       return <Fld key={f.k} label={label(f)} err={err(f.k)}><Select opts={[['', t('xr.sel')], [last4, t('xr.o.account') + ' ' + kit.account]]} val={String(v ?? '')} size="md" aria={label(f)} onChange={(x) => set(f.k, x)} /></Fld>;
     }
-    if (f.type === 'bool') return <div key={f.k} className="sec"><label className="chk"><input type="checkbox" checked={v === true} onChange={(e) => set(f.k, e.target.checked)} />{label(f)}</label>{err(f.k) ? <span className="hlp">{t(err(f.k)!)}</span> : null}</div>;
+    if (f.type === 'bool') return <div key={f.k} className="sec"><Switch id={'xrf-' + f.k} label={label(f)} checked={v === true} onChange={(on) => set(f.k, on)} />{err(f.k) ? <span className="hlp">{t(err(f.k)!)}</span> : null}</div>;
     if (f.type === 'money') { const cur = currencyOf(cat as ProductCat, O.xf); return <Input key={f.k} format="money" id={id} req={need} opt={!need} label={label(f)} cur={cur === 'IDR' ? 'Rp' : cur} val={fmtNum(String(v ?? ''))} err={err(f.k) ? t(err(f.k)!) : ''} onValue={(x) => set(f.k, x.replace(/,/g, ''))} />; }
     if (f.type === 'date') return <DateField key={f.k} id={id} req={need} opt={!need} label={label(f)} from={String(v ?? '')} err={err(f.k) ? t(err(f.k)!) : ''} onChange={(x) => set(f.k, x)} />;
     return <Input key={f.k} id={id} req={need} opt={!need} label={label(f)} type="text" val={String(v ?? '')} err={err(f.k) ? t(err(f.k)!) : ''} onChange={(x) => set(f.k, x)} inputProps={f.type === 'int' ? { inputMode: 'numeric' } : f.type === 'num' ? { inputMode: 'decimal' } : undefined} />;

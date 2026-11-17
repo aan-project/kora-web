@@ -52,7 +52,7 @@ describe('configure and generate', () => {
   });
   it('a saved configuration appears in the list, can be reused and deleted', async () => {
     await mount(); await openCfg();
-    fireEvent.click([...document.querySelectorAll('label.chk')].find((l) => (l.textContent || '').includes(T('rp.saveCfg')))!.querySelector('input')!);
+    fireEvent.click([...document.querySelectorAll('label.swi')].find((l) => (l.textContent || '').includes(T('rp.saveCfg')))!.querySelector('input')!);
     await settle(0);
     expect(q('#rp-name')).toBeTruthy();
     fireEvent.change(q('#rp-name'), { target: { value: 'Weekly' } });

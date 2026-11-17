@@ -23,7 +23,7 @@ import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useLogOptional } from '../log/LogProvider';
 import type { IntForm, IntPage } from '../../domain/integration/pages.ts';
 import { goBack } from '../../app/routing/navHistory';
-import { FormShell } from '../shared/FormShell';
+import { FormShell, ftTips } from '../shared/FormShell';
 import { intHref, intParents, LeaveForm } from './intForms';
 import { ExternalBody } from './ExternalBody';
 import { ExecRoutingBody } from './ExecRouting';
@@ -36,7 +36,7 @@ function ThrPage({ name, cur, onSave, onClose }: { name: string; cur: number; on
   const { t } = usePrefs(), [raw, setRaw] = useState(String(cur)), [err, setErr] = useState('');
   const go = () => { const e = onSave(raw); if (e) setErr(e); else onClose(); };
   return (
-    <FormShell title={fill(t('di.thr.t'), { s: name })} sub={t('di.thr.d')} parents={intParents(t, 'sources')} crumb={name} dirty={raw.trim() !== String(cur)} onLeave={onClose} cardTitle={t('fs.c.thr')}
+    <FormShell title={fill(t('di.thr.t'), { s: name })} sub={t('di.thr.d')} parents={intParents(t, 'sources')} crumb={name} dirty={raw.trim() !== String(cur)} onLeave={onClose} cardTitle={t('fs.c.thr')} tips={ftTips(t, 'th', 2)} activity={['srintthr']}
       footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('di.thr.save')} testid="di-thr-save" onClick={go} /></>}>
       <Input id="di-thr" label={t('di.thr.l')} req val={raw} err={err ? t(err) : ''} hint={fill(t('di.thr.h'), { a: INT_THR_MIN, b: INT_THR_MAX })} onChange={(v) => { setRaw(v); setErr(''); }} inputProps={{ inputMode: 'numeric' }} />
     </FormShell>);

@@ -7,7 +7,7 @@ import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
-import { SearchBar, Select } from '../../design-system/components/Controls';
+import { SearchBar, Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Pagination } from '../../design-system/components/Pagination';
 import { EmptyState } from '../../design-system/components/States';
@@ -114,7 +114,7 @@ export function TxColsDrawer({ cols, onToggle, onReset, onClose }: { cols: TxSta
   return (
     <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tx.date')}</label>
-      {XCOLS.map((k) => <label className="chk" key={k}><input type="checkbox" checked={!!cols[k]} onChange={(e) => onToggle(k, e.target.checked)} />{t(HEAD[k]!)}</label>)}
+      <Switch id="colfix-1" label={t('tx.date')} checked dis />
+      {XCOLS.map((k) => <Switch key={k} id={'col-' + k} label={t(HEAD[k]!)} checked={!!cols[k]} onChange={(v) => onToggle(k, v)} />)}
     </Drawer>);
 }

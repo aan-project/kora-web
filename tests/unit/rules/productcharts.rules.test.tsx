@@ -37,11 +37,11 @@ describe('product detail 2026-11-11', () => {
     expect(c.querySelector('.odside')!.textContent).toMatch(/Early redemption fee[\d.]+% if redeemed or sold within (30|90|180) days/);
     cleanup(); const n = detail(without[0]!.code); fireEvent.click([...n.querySelectorAll('.odside [role="tab"]')].find((x) => x.textContent === 'Fees')!); expect(n.querySelector('.odside')!.textContent).not.toContain('Early redemption fee');
   });
-  it('[PD-14] Return by period has an icon switch (SegmentedControl, icon only, each option has a name) with the variant Spline Area; the chart is an area with a smooth curve and two series', () => {
+  it('[PD-14] Return by period has an icon switch (SegmentedControl, icon only, each option has a name) with the variant Spline Area; the chart is an area (CT-01: straight lines like the Opportunity trend) with two series', () => {
     const c = detail('RDPT-D02'), sw = c.querySelector('#pd-rtype')!; expect(sw.getAttribute('role')).toBe('radiogroup'); const o = [...sw.querySelectorAll('button')];
     expect(o).toHaveLength(2); expect(o.map((b) => b.textContent)).toEqual(['bar_chart', 'area_chart']); expect(o.map((b) => b.getAttribute('aria-label'))).toEqual(['Bar chart', 'Spline area chart']); expect(o[0]!.getAttribute('aria-checked')).toBe('true');
     const p = DIRECTORY.find((x) => x.code === 'RDPT-D02')!, rows = returnRows(p, priceSeries(p, 1500)), opt = returnSplineOptions(chartBase(false, cv), cv, rows, ['A', 'B']) as { chart: { type: string }; stroke: { curve: string }; series: unknown[] };
-    expect(opt.chart.type).toBe('area'); expect(opt.stroke.curve).toBe('smooth'); expect(opt.series).toHaveLength(2);
+    expect(opt.chart.type).toBe('area'); expect(opt.stroke.curve).toBe('straight');   // CT-01 (owner 2026-11-17): the line charts are straight like the Opportunity trend expect(opt.series).toHaveLength(2);
   });
   it('[PD-14] the price of a stock has an icon switch with the variant Candlestick + Bar (candles with the volume as bars); a fund has no such switch', () => {
     const c = detail(stock.code), sw = c.querySelector('#pd-ptype')!; expect([...sw.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['area_chart', 'candlestick_chart']); expect([...sw.querySelectorAll('button')].map((b) => b.getAttribute('aria-label'))).toEqual(['Area chart', 'Candlestick and volume chart']);

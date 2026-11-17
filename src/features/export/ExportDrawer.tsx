@@ -6,7 +6,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
 import { DetailRow, GroupTitle } from '../../design-system/components/Card';
 import { Chip } from '../../design-system/components/Chip';
-import { Select, Switch, TagInput, type TagSuggestion } from '../../design-system/components/Controls';
+import { Select, Switch, TagInput, type TagSuggestion, RadioGroup } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { FieldLabel, Input, Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
@@ -97,10 +97,10 @@ export function ExportDrawer({ E, ctx, rep, actions: A }: ExportDrawerProps) {
             </>);
         })() : SC2.length ? (
           <div className="sec"><GroupTitle text={t('ex.secs')} />
-            {E.kind === 'opp' || E.kind === 'c360' ? <div className="rw">{(['summary', 'detailed'] as const).map((m) => <label className="chk" key={m}><input type="radio" name="exmode" checked={E.mode === m} onChange={() => A.onMode(m)} />{t('ex.mode.' + m)}</label>)}</div> : null}
+            {E.kind === 'opp' || E.kind === 'c360' ? <RadioGroup name="exmode" label={t('ex.secs')} hideLabel val={E.mode} opts={(['summary', 'detailed'] as const).map((m) => [m, t('ex.mode.' + m)] as const)} onChange={(v) => A.onMode(v as 'summary' | 'detailed')} /> : null}
             {SC2.map((s) => {
               const o = !!E.secs?.has(s.k) && s.ok && (E.mode === 'detailed' || !s.det);
-              return <label className="chk" key={s.k}><input type="checkbox" checked={o} disabled={!s.ok || (E.mode === 'summary' && !!s.det)} onChange={(e) => A.onSec(s.k, e.target.checked)} />{s.l}{s.ok ? null : <> <span className="mut"><Icon name="lock" /> {s.why}</span></>}</label>;
+              return <div className="chk" key={s.k}><Switch id={'exsec-' + s.k} label={s.l} checked={o} dis={!s.ok || (E.mode === 'summary' && !!s.det)} onChange={(v) => A.onSec(s.k, v)} />{s.ok ? null : <span className="mut"><Icon name="lock" /> {s.why}</span>}</div>;
             })}
             {sh && I.secs ? <span className="hlp">{t('ex.v.secs')}</span> : null}
           </div>) : null}

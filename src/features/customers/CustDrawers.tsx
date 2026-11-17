@@ -2,7 +2,7 @@
 import { RISK_KEYS } from '../../domain/risk/scale.ts';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Button } from '../../design-system/components/Button';
-import { Select } from '../../design-system/components/Controls';
+import { Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { CCOLS, type CustFilters, type CustListState } from '../../domain/custList.ts';
 import { RMS } from '../../domain/data/seed.ts';
@@ -30,8 +30,8 @@ export function CustColsDrawer({ cols, onToggle, onReset, onClose }: { cols: Cus
   return (
     <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tbl.customer')}</label>
-      {CCOLS.map((k) => <label className="chk" key={k}><input type="checkbox" checked={!!cols[k]} onChange={(e) => onToggle(k, e.target.checked)} />{t(HEAD[k]!)}</label>)}
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tbl.action')}</label>
+      <Switch id="colfix-1" label={t('tbl.customer')} checked dis />
+      {CCOLS.map((k) => <Switch key={k} id={'col-' + k} label={t(HEAD[k]!)} checked={!!cols[k]} onChange={(v) => onToggle(k, v)} />)}
+      <Switch id="colfix-2" label={t('tbl.action')} checked dis />
     </Drawer>);
 }

@@ -1,5 +1,6 @@
 // The Choose columns drawer of the Export drawer (rules EX-02, EX-03): search, the presets Essential / All / My last choice, the columns in groups with a Clear per group, Reset and Apply.
 // It edits the columns of the open export at once; Apply remembers the choice for the next export of the same kind. Opened on top of the Export drawer (layer l2, with Back).
+import { Switch } from '../../design-system/components/Controls';
 import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Button } from '../../design-system/components/Button';
@@ -34,7 +35,7 @@ export function ExportColumnsDrawer({ kind, fields, cols, onSet, onClose }: Expo
         <div className="sec" key={g.g}>
           <div className="rw" style={{ justifyContent: 'space-between' }}><GroupTitle text={t('ex.g.' + g.g)} /><Button label={t('ex.cols.clear')} type="transparent" intent="neutral" size="sm" onClick={() => { const c = new Set(cols); g.fields.forEach((f) => c.delete(f.k)); onSet(c); }} /></div>
           <div className="rw" style={{ gap: '8px 16px' }}>{g.fields.map((f) => (
-            <label className="chk" key={f.k} style={{ flex: '1 1 40%' }}><input type="checkbox" checked={cols.has(f.k) && f.ok} disabled={!f.ok} onChange={(e) => toggle(f.k, e.target.checked)} />{f.l}{f.ok ? null : <> <span className="mut"><Icon name="lock" /> {t('ex.cols.locked')}</span></>}</label>))}
+            <div className="chk" key={f.k} style={{ flex: '1 1 40%' }}><Switch id={'excol-' + f.k} label={f.l} checked={cols.has(f.k) && f.ok} dis={!f.ok} onChange={(v) => toggle(f.k, v)} />{f.ok ? null : <span className="mut"><Icon name="lock" /> {t('ex.cols.locked')}</span>}</div>))}
           </div>
         </div>)) : <p className="mut">{t('ex.cols.none')}</p>}
     </Drawer>);

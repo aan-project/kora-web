@@ -7,7 +7,7 @@ import { dtKey, hasDT, useDataTable } from '../../design-system/adapters/useData
 import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
-import { SearchBar, Select } from '../../design-system/components/Controls';
+import { SearchBar, Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Pagination } from '../../design-system/components/Pagination';
 import { EmptyState } from '../../design-system/components/States';
@@ -110,8 +110,8 @@ export function RulesColsDrawer({ pre, state: O, onToggle, onReset, onClose }: {
   return (
     <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      <label className="chk"><input type="checkbox" checked disabled />{t(spec.first.h)}</label>
-      {spec.cols.map((x) => <label className="chk" key={x.k}><input type="checkbox" checked={!!O.cols[x.k]} onChange={(e) => onToggle(x.k, e.target.checked)} />{t(x.h)}</label>)}
-      <label className="chk"><input type="checkbox" checked disabled />{t('tbl.action')}</label>
+      <Switch id="colfix-1" label={t(spec.first.h)} checked dis />
+      {spec.cols.map((x) => <Switch key={x.k} id={'col-' + x.k} label={t(x.h)} checked={!!O.cols[x.k]} onChange={(v) => onToggle(x.k, v)} />)}
+      <Switch id="colfix-2" label={t('tbl.action')} checked dis />
     </Drawer>);
 }

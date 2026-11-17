@@ -1,6 +1,7 @@
 // M6 slice 6.6c: the Marketing Home equals the prototype's homeView() as Ratih Anggraeni for 31 scenario / data / language combinations, and its four chart
 // option builders equal mkChart (baseline/golden/home-mkt.json; fixed clock 10:15; ApexCharts and the activity-log card stubbed in the oracle).
 // The analytics chart `an-funnel` renders its container only (its options arrive with the Analytics milestone).
+import { multiLine } from '../../src/design-system/adapters/chartBase';
 import { modernVars } from './helpers/legacy';
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/home-mkt.json';
@@ -23,7 +24,7 @@ describe('chart options equal mkChart()', () => {
   for (const key of Object.keys(golden.charts)) {
     it(key, () => {
       const [lang, mode, id] = key.split('/');
-      expect(mktChart(id, lang as 'en' | 'id', mode === 'dark', modernVars(golden.cv as Record<string, string>))).toEqual((golden.charts as Record<string, unknown>)[key]);
+      expect(mktChart(id, lang as 'en' | 'id', mode === 'dark', modernVars(golden.cv as Record<string, string>))).toEqual(multiLine((golden.charts as Record<string, unknown>)[key] as never));   // CT-01: the line charts of the app share one look, the oracle is read through it
     });
   }
 });

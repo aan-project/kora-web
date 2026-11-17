@@ -2,7 +2,7 @@
 import { useRef } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Button } from '../../design-system/components/Button';
-import { Select } from '../../design-system/components/Controls';
+import { Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { toOverlay } from '../../design-system/components/overlayHost';
 import { useActionMenu } from '../../design-system/components/popoverHost';
@@ -37,9 +37,9 @@ export function ColsDrawer({ cols, onToggle, onReset, onClose }: { cols: OppList
   return (
     <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tbl.customer')}</label>
-      {OCOLS.map((k) => <label className="chk" key={k}><input type="checkbox" checked={!!cols[k]} onChange={(e) => onToggle(k, e.target.checked)} />{t(k === 'status' ? 'tbl.status' : 'col.' + k)}</label>)}
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tbl.action')}</label>
+      <Switch id="colfix-1" label={t('tbl.customer')} checked dis />
+      {OCOLS.map((k) => <Switch key={k} id={'col-' + k} label={t(k === 'status' ? 'tbl.status' : 'col.' + k)} checked={!!cols[k]} onChange={(v) => onToggle(k, v)} />)}
+      <Switch id="colfix-2" label={t('tbl.action')} checked dis />
     </Drawer>);
 }
 

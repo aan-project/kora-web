@@ -4,7 +4,7 @@ import { modernVars } from './helpers/legacy';
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/cust360tabs.json';
 import { callocOptions, ctrendOptions } from '../../src/domain/cust360Tabs';
-import { chartBase } from '../../src/design-system/adapters/chartBase';
+import { chartBase, multiLine } from '../../src/design-system/adapters/chartBase';
 import { createHomeData } from '../../src/domain/home/data';
 import { canon } from './helpers/canon';
 import { renderTab, type TabCase } from './helpers/c360TabsFixture';
@@ -22,7 +22,7 @@ describe('chart options equal mkChart()', () => {
   for (const [key, want] of Object.entries(golden.charts as Record<string, unknown>)) {
     it(key, () => {
       const [lang, mode, cid, ch] = key.split('/') as ['en' | 'id', string, string, string], c = D.CUS.find((x) => x.id === cid)!, base = chartBase(mode === 'dark', cv);
-      expect(SER(ch === 'calloc' ? callocOptions(base, cv, c, D.OPPS, lang) : ctrendOptions(base, cv, c, D.CUS, D.OPPS, lang))).toEqual(want);
+      expect(SER(ch === 'calloc' ? callocOptions(base, cv, c, D.OPPS, lang) : ctrendOptions(base, cv, c, D.CUS, D.OPPS, lang))).toEqual(multiLine(want as never));   // CT-01: the line charts of the app share one look, the oracle is read through it
     });
   }
 });

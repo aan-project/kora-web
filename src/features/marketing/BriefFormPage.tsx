@@ -16,7 +16,7 @@ import { audMatch, BCH, BOBJ, BPROD, briefErr, critSummary, type BriefForm, type
 import { TEAM } from '../../domain/roles/roles';
 import { fill } from '../../i18n/fill.ts';
 import { Fld } from '../shared/Fld';
-import { FormShell } from '../shared/FormShell';
+import { FormShell, ftTips, type FormGroup } from '../shared/FormShell';
 import type { MktPerm } from './AudFormPage';
 
 export interface BriefPerms { view: boolean; create: MktPerm; update: MktPerm; submit: MktPerm; segCreate: MktPerm }
@@ -27,7 +27,7 @@ export function BriefFormPage({ B, mk, D, on: fx, perms, actions: X, dirty }: Br
   const { t, prefs } = usePrefs(), lang = prefs.lang;
   const title = B.id ? fill(t('brf.titleE'), { id: B.id }) : t('brf.create');
   const closeB = <Button label={t('take.close')} type="transparent" intent="neutral" onClick={X.onClose} />;
-  const shell = (footer: (leave: () => void) => ReactNode, children: ReactNode, groups?: readonly { title: string; body: ReactNode }[]) => <FormShell title={title} sub={t('brf.pg.sub')} parents={[['#/marketing', t('nav.marketing')]]} crumb={B.id ?? t('brf.create')} dirty={dirty && !B.done} onLeave={X.onClose} footer={footer} cardTitle={t('fs.c.brief')} groups={groups} jump={groups ? 'brf' : undefined}>{children}</FormShell>;
+  const shell = (footer: (leave: () => void) => ReactNode, children: ReactNode, groups?: readonly FormGroup[]) => <FormShell title={title} sub={t('brf.pg.sub')} parents={[['#/marketing', t('nav.marketing')]]} crumb={B.id ?? t('brf.create')} dirty={dirty && !B.done} onLeave={X.onClose} footer={footer} cardTitle={t('fs.c.brief')} groups={groups} tips={ftTips(t, 'brf', 4)} activity={B.id ? ['briefsave', 'briefsub'] : undefined}>{children}</FormShell>;
   if (fx('briefdown')) return shell(() => closeB, <ErrorState size="lg" icon="error_outline" title={t('brf.downT')} desc={t('brf.downD')} cta={<RetryButton onClick={X.onRetry as never} />} />);
   const ex = B.id ? mk.briefs.find((x) => x.id === B.id) : null, st = ex ? ex.status : 'draft', r = ex && ex.reqId ? mk.reqs.find((x) => x.id === ex.reqId) : null;
   if (B.done) {
@@ -54,21 +54,21 @@ export function BriefFormPage({ B, mk, D, on: fx, perms, actions: X, dirty }: Br
           {perms.submit.has ? <Button label={B.busy ? t('brf.saving') : t('brf.submit')} icon="send" disabled={B.busy || !perms.submit.can} onClick={() => X.onSave(true)} /> : null}</div></>,
     null,
     [
-      { title: t('brf.g.basics'), body: <>
+      { title: t('brf.g.basics'), err: !!(ek('name') || ek('obj')), body: <>
         <Alert intent="info" text={t('brf.note')} />{al}{rej}
         <Input id="brf-name" req label={t('brf.name')} val={B.name} err={et('name')} onChange={(v) => X.onField('name', v)} inputProps={{ maxLength: 100 }} />
         {sel('obj', t('brf.obj'), BOBJ.map((k) => [k, t('brf.obj.' + k)] as const), true)}</> },
-      { title: t('brf.g.aud'), body: <>
+      { title: t('brf.g.aud'), err: !!(ek('seg') || ek('otype') || ek('product')), body: <>
         {sel('seg', t('brf.aud'), segs.map((x) => [x.id, x.name + ' · ' + x.id] as const), true)}{audInfo}
         <div className="g2">{sel('otype', t('brf.otype'), TYPES.map((k) => [k, t('type.' + k)] as const), false)}{sel('product', t('brf.product'), BPROD.map((x) => [x, x] as const), false)}</div></> },
-      { title: t('brf.g.msg'), body: <>
+      { title: t('brf.g.msg'), err: !!(ek('ch') || ek('msg')), body: <>
         {sel('ch', t('brf.ch'), BCH.map((k) => [k, t('brf.ch.' + k)] as const), true)}
         <Textarea id="brf-msg" req label={t('brf.msg') + ' (' + B.msg.length + '/500)'} val={B.msg} max={500} err={ek('msg')} onChange={(v) => X.onField('msg', v)} /></> },
-      { title: t('brf.g.when'), body: <>
+      { title: t('brf.g.when'), err: !!(ek('start') || ek('end') || ek('metric') || ek('notes')), body: <>
         <div className="g2"><DateField id="brf-start" req label={t('brf.start')} from={B.start} err={et('start')} onChange={(f) => X.onField('start', f)} /><DateField id="brf-end" req label={t('brf.end')} from={B.end} err={et('end')} onChange={(f) => X.onField('end', f)} /></div>
         <Input id="brf-metric" req hint={t('brf.metricH')} label={t('brf.metric')} val={B.metric} err={et('metric')} onChange={(v) => X.onField('metric', v)} inputProps={{ maxLength: 160 }} />
         <Textarea id="brf-notes" opt label={t('brf.notes')} val={B.notes} max={500} err={ek('notes')} onChange={(v) => X.onField('notes', v)} /></> },
-      { title: t('brf.secReq'), body: <>
+      { title: t('brf.secReq'), err: !!(ek('pri') || ek('due')), body: <>
         <p className="mut">{t('brf.reqHint')}</p>
         <div className="pv box"><DetailRow label={t('brf.team')}>{TEAM.id}</DetailRow><DetailRow label={t('brf.reviewer')}>{fill(t('brf.reviewerV'), { t: TEAM.id })}</DetailRow></div>
         <div className="g2"><Fld label={t('brf.pri')} req><Select opts={['high', 'medium', 'low'].map((k) => [k, t('pri.' + k)] as const)} val={B.pri} size="md" aria={t('brf.pri')} onChange={(v) => X.onField('pri', v)} /></Fld>

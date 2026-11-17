@@ -15,7 +15,7 @@ import { fill } from '../../i18n/fill.ts';
 import { useFormLayout } from '../../lib/formLayout';
 import { dfmt } from '../../lib/dateFormat';
 import { Fld } from '../shared/Fld';
-import { FormShell } from '../shared/FormShell';
+import { FormShell, ftTips } from '../shared/FormShell';
 import { AudPreview } from './AudPreview';
 import { UserName } from '../shared/UserName';
 
@@ -29,7 +29,7 @@ export function AudFormPage({ A, mk, D, on: fx, perms, actions: X, dirty }: AudF
   const title = A.id ? fill(t('aud.titleE'), { id: A.id }) : t('aud.title'), E = critErr(A.crit), has = critHas(A.crit) || A.inc.length > 0;
   const steps = [{ label: t('mf.step.crit') }, { label: t('mf.step.save') }];
   const crumb = A.id ?? t('aud.build');
-  const shell = (cur: number, footer: (leave: () => void) => ReactNode, children: ReactNode, cols?: { groups: readonly { title: string; body: ReactNode }[]; aside?: ReactNode; asideSide?: 'left' | 'right'; jump?: string }) => <FormShell title={title} sub={t('aud.pg.sub')} parents={[['#/marketing', t('nav.marketing')]]} crumb={crumb} steps={steps} layoutKey="aud" cur={cur} dirty={dirty && !A.saved} onLeave={X.onClose} footer={footer} cardTitle={t('fs.c.seg')} {...cols}>{children}</FormShell>;
+  const shell = (cur: number, footer: (leave: () => void) => ReactNode, children: ReactNode, cols?: { groups?: readonly { title: string; body: ReactNode }[]; aside?: ReactNode }) => <FormShell title={title} sub={t('aud.pg.sub')} parents={[['#/marketing', t('nav.marketing')]]} crumb={crumb} steps={steps} layoutKey="aud" cur={cur} dirty={dirty && !A.saved} onLeave={X.onClose} {...cols} footer={footer} tips={ftTips(t, 'aud', 3)} activity={A.id ? ['export'] : undefined} readiness={{ dot: fx('custdown') ? 'danger' : fx('partial') || fx('nocount') ? 'warning' : 'success', body: <><p className="mut">{t('aud.rd.d')}</p>{(['Customer Master', 'Core Banking', 'WMS'] as const).map((sys) => <DetailRow key={sys} label={sys}>{t(fx('custdown') ? 'aud.rd.down' : fx('partial') || fx('nocount') ? 'aud.rd.part' : 'aud.rd.ok')}</DetailRow>)}</> }} cardTitle={t('fs.c.seg')}>{children}</FormShell>;
   const msgs: Record<string, string> = { empty: 'aud.e.empty', crit: 'aud.e.crit', save: 'aud.e.save', export: 'aud.e.export' };
   const al = A.err ? <Alert intent="danger" text={t(msgs[A.err]!)} extra={A.err === 'save' ? <AlertAction k="state.retry" onClick={X.onRetry as never} /> : undefined} /> : null;
   const upd = perms.update, mkPerm = A.id ? upd : perms.create;
@@ -52,7 +52,7 @@ export function AudFormPage({ A, mk, D, on: fx, perms, actions: X, dirty }: AudF
     return shell(1,
       (leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><div className="rw"><Button label={t('aud.back')} type="outlined" intent="neutral" onClick={X.onBack} /><Button label={A.busy ? t('aud.saving') : t('aud.save')} icon="save" disabled={A.busy || !mkPerm.can} onClick={X.onSave} /></div></>,
       null,
-      { aside: <Card title={t('aud.g.sum')} body={<><DetailRow label={t('aud.summary')}>{critSummary(A.crit, A.inc, lang)}</DetailRow><DetailRow label={t('aud.count')}>{fx('nocount') ? '—' : String(rows.length)}</DetailRow><DetailRow label={t('aud.owner')}>{A.owner}</DetailRow><DetailRow label={t('aud.created')}>{dfmt(A.created, lang)}</DetailRow></>} />, asideSide: 'right',
+      { aside: <Card title={t('aud.g.sum')} body={<><DetailRow label={t('aud.summary')}>{critSummary(A.crit, A.inc, lang)}</DetailRow><DetailRow label={t('aud.count')}>{fx('nocount') ? '—' : String(rows.length)}</DetailRow><DetailRow label={t('aud.owner')}>{A.owner}</DetailRow><DetailRow label={t('aud.created')}>{dfmt(A.created, lang)}</DetailRow></>} />,
         groups: [{ title: t('fs.c.save'), body: saveBody }] });
   }
   const sel = (k: string, opts: readonly (readonly [string, string])[]) => (
@@ -75,7 +75,6 @@ export function AudFormPage({ A, mk, D, on: fx, perms, actions: X, dirty }: AudF
         </div>
         {E.conflict ? <Alert intent="danger" text={t(E.conflict)} /> : null}{A.inc.length ? <p className="mut">{fill(t('aud.c.inc'), { n: A.inc.length })}</p> : null}</> },
   ];
-  const crit = <>{critGroups.map((g) => <Card key={g.title} title={g.title} body={g.body} />)}</>;
   const errState = (ic: string, h: string, d: string) => <ErrorState size="md" icon={ic} title={t(h)} desc={t(d)} cta={<RetryButton onClick={X.onRetry as never} />} />;
   let pv;
   if (fx('custdown')) pv = errState('person_off', 'aud.downT', 'aud.downD');
@@ -102,5 +101,5 @@ export function AudFormPage({ A, mk, D, on: fx, perms, actions: X, dirty }: AudF
   return shell(0,
     (leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><div className="rw">{perms.export.has ? <Button label={t('aud.export')} icon="file_download" type="outlined" intent="neutral" disabled={!perms.export.can} onClick={X.onExport} /> : null}<Button label={t('aud.next')} icon="arrow_forward" disabled={!mkPerm.can} onClick={X.onNext} /></div></>,
     null,
-    { aside: crit, groups: [{ title: t('aud.secPrev'), body: <>{al}{pv}</> }] });
+    { groups: [...critGroups, { title: t('aud.secPrev'), body: <>{al}{pv}</> }] });   // the criteria and the preview are the content; the actions are in the card on the right
 }

@@ -4,7 +4,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
 import { DetailRow } from '../../design-system/components/Card';
-import { Select } from '../../design-system/components/Controls';
+import { Select, RadioGroup, Switch } from '../../design-system/components/Controls';
 import { DateField } from '../../design-system/components/Pickers';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Input } from '../../design-system/components/Field';
@@ -20,7 +20,7 @@ import { dfmt } from '../../lib/dateFormat.ts';
 import { TODAY } from '../../domain/time.ts';
 import { fill } from '../../i18n/fill.ts';
 import { Fld } from '../shared/Fld';
-import { FormShell } from '../shared/FormShell';
+import { FormShell, ftTips } from '../shared/FormShell';
 import { badgeProps } from '../../domain/badgeIcons';
 
 export interface RepCfgActions {
@@ -37,12 +37,8 @@ export function RepCfgPage({ env, c, touched, busy, err, dirty, actions: A }: Re
     rm: teamMembers(env.flags, env.sessName).map((r) => [r, r] as const), seg: SEGS3.map((s) => [s, s] as const), type: TYPES.map((k) => [k, t('type.' + k)] as const), ch: CHS4.map((k) => [k, t('ch.' + k)] as const),
   } as Record<string, readonly (readonly [string, string])[]>)[c.scope];
   const perErr = sh && I.per ? t('pm.p.err.' + I.per) : '';
-  return (
-    <FormShell title={t('rp.cfgT')} sub={t('rp.cfgD')} parents={[['#/reports', t('nav.reports')]]} crumb={t('rp.cfgT')} dirty={dirty && !busy} onLeave={A.onClose} cardTitle={t('fs.c.rep')}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={busy ? t('rp.genBusy') : t('rp.gen')} icon="preview" disabled={busy || !can(role, 'rep.view', env.flags)} onClick={A.onGen} /></>}>
-      {err ? <Alert intent="danger" text={t('rp.e.gen')} extra={<AlertAction k="state.retry" onClick={A.onGen as never} />} /> : null}
-      {I.scope ? <Alert intent="danger" text={I.scope} extra={<Button label={t('rp.useAllowed')} type="transparent" intent="neutral" size="sm" onClick={A.onScopeFix} />} /> : null}
-      {I.ref ? <Alert intent="warning" text={fill(t('rp.e.ref'), { r: I.ref.join('; ') })} extra={<Button label={t('rp.fixRef')} type="transparent" intent="neutral" size="sm" onClick={A.onRefFix} />} /> : null}
+  const groups = [
+        { title: t('fs.g.rpPeriod'), err: !!perErr, body: <>
       <Fld label={t('rp.period')}><Select opts={PRESETS.filter((p) => p !== 'all').map((p) => [p, t('pm.pre.' + p)] as const)} val={c.preset} size="md" aria={t('rp.period')} onChange={(v) => A.onField('preset', v)} /></Fld>
       {c.preset === 'custom' ? <div className="g2">
         <DateField id="rp-from" req label={t('an.from')} from={c.from} max={TODAY} err={perErr} onChange={(f) => A.onFrom(f)} />
@@ -50,25 +46,33 @@ export function RepCfgPage({ env, c, touched, busy, err, dirty, actions: A }: Re
       <div className="pv box">
         <DetailRow label={t('pm.cur')}>{P.err ? t('pm.p.err.' + P.err) : pd(P.from) + ' – ' + pd(P.to) + ' (' + P.days + ' ' + t('pm.days') + ')'}</DetailRow>
         <DetailRow label={t('pm.cmp')}>{P.err ? '—' : pd(P.cfrom) + ' – ' + pd(P.cto)}</DetailRow><DetailRow label={t('pm.rule')}>{t('pm.p.rule.' + c.preset)}</DetailRow>
-        <p className="mut">{fill(t('pm.yoy'), { d: pd(srcStart(env, 'eng')) })}</p></div>
+        <p className="mut">{fill(t('pm.yoy'), { d: pd(srcStart(env, 'eng')) })}</p></div></> },
+        { title: t('fs.g.rpScope'), err: !!(I.scope || I.ref || (sh && I.sv)), body: <>
+      {I.scope ? <Alert intent="danger" text={I.scope} extra={<Button label={t('rp.useAllowed')} type="transparent" intent="neutral" size="sm" onClick={A.onScopeFix} />} /> : null}
+      {I.ref ? <Alert intent="warning" text={fill(t('rp.e.ref'), { r: I.ref.join('; ') })} extra={<Button label={t('rp.fixRef')} type="transparent" intent="neutral" size="sm" onClick={A.onRefFix} />} /> : null}
       {sel('scope', t('rp.scope'), repScopes(env).map((s) => [s, t('rp.sc.' + s)] as const), c.scope, true)}
       {svOpts ? <Fld label={t('rp.sc.' + c.scope)} err={sh && I.sv ? 'v.req' : ''}><Select opts={[['', t('brf.sel')], ...svOpts]} val={c.sv} size="md" aria={t('rp.sc.' + c.scope)} onChange={(v) => A.onField('sv', v)} /></Fld> : null}
       <div className="sec"><span className="fw6">{t('rp.opt')}</span><div className="g2">
         {c.scope !== 'seg' ? sel('seg', t('flt.seg'), SEGS3.map((s) => [s, s] as const), c.seg) : null}
         {c.scope !== 'type' ? sel('type', t('flt.type'), TYPES.map((k) => [k, t('type.' + k)] as const), c.type) : null}
-        {c.scope !== 'ch' ? sel('ch', t('col.ch'), CHS4.map((k) => [k, t('ch.' + k)] as const), c.ch) : null}</div></div>
+        {c.scope !== 'ch' ? sel('ch', t('col.ch'), CHS4.map((k) => [k, t('ch.' + k)] as const), c.ch) : null}</div></div></> },
+        { title: t('fs.g.rpOut'), err: !!(sh && I.secs), body: <>
       <div className="sec"><span className="fw6">{t('rp.secs')}</span>
         {REP_SECS.map((k, i) => {
           const ok = repSecOk(env, k);
-          return <label className="chk" key={k}><input type="checkbox" checked={c.sections.includes(k) && ok} disabled={!ok} onChange={(e) => A.onSec(k, e.target.checked)} />{i + 1}. {t('rp.s.' + k)}{ok ? null : <> <span className="mut"><Icon name="lock" /> {t('rp.s.na')}</span></>}</label>;
+          return <div className="chk" key={k}><Switch id={'rpsec-' + k} label={`${i + 1}. ${t('rp.s.' + k)}`} checked={c.sections.includes(k) && ok} dis={!ok} onChange={(v) => A.onSec(k, v)} />{ok ? null : <span className="mut"><Icon name="lock" /> {t('rp.s.na')}</span>}</div>;
         })}
         {sh && I.secs ? <span className="hlp">{t('ex.v.secs')}</span> : null}</div>
-      <div className="sec"><span className="fw6">{t('rp.fmt')}</span><div className="rw">{(['pdf', 'xlsx', 'json'] as const).map((f) => <label className="chk" key={f}><input type="radio" name="rpfmt" checked={c.fmt === f} onChange={() => A.onFmt(f)} />{t('ex.fmt.' + f)}</label>)}</div></div>
+      <div className="sec"><span className="fw6">{t('rp.fmt')}</span><RadioGroup name="rpfmt" label={t('rp.fmt')} hideLabel val={c.fmt} opts={(['pdf', 'xlsx', 'json'] as const).map((f) => [f, t('ex.fmt.' + f)] as const)} onChange={(v) => A.onFmt(v as 'pdf' | 'xlsx' | 'json')} /></div></> },
+        { title: t('fs.g.rpSave'), err: !!(sh && (I.file || I.name)), body: <>
       <Input id="rp-file" opt label={t('ex.file')} val={c.file} hint={t('rp.fileH')} err={sh && I.file ? t('ex.v.file') : ''} inputProps={{ maxLength: 100 }} onChange={A.onFile} />
-      <div className="sec"><label className="chk"><input type="checkbox" checked={c.save} onChange={A.onSave} />{t('rp.saveCfg')}</label>
+      <div className="sec"><Switch id="rp-save" label={t('rp.saveCfg')} checked={c.save} onChange={() => A.onSave()} />
         {c.save ? <Input id="rp-name" req label={t('rp.cfgName')} val={c.name} err={sh && I.name ? t('v.req') : ''} inputProps={{ maxLength: 60 }} onChange={A.onName} /> : null}
-        <span className="mut">{t('rp.saveNote')}</span></div>
-    </FormShell>);
+        <span className="mut">{t('rp.saveNote')}</span></div></> }
+  ];
+  return (
+    <FormShell title={t('rp.cfgT')} sub={t('rp.cfgD')} parents={[['#/reports', t('nav.reports')]]} crumb={t('rp.cfgT')} dirty={dirty && !busy} onLeave={A.onClose} layoutKey="report" groups={groups} tips={ftTips(t, 'rp', 3)} readiness={{ dot: 'success', body: <><p className="mut">{t('rp.rd.d')}</p>{(['Customer Master', 'Transaction System', 'Core Banking', 'CRM'] as const).map((sys) => <DetailRow key={sys} label={sys}>{t('aud.rd.ok')}</DetailRow>)}</> }}
+      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={busy ? t('rp.genBusy') : t('rp.gen')} icon="preview" disabled={busy || !can(role, 'rep.view', env.flags)} onClick={A.onGen} /></>} aside={err ? <Alert intent="danger" text={t('rp.e.gen')} extra={<AlertAction k="state.retry" onClick={A.onGen as never} />} /> : null} />);
 }
 
 export interface RepListActions { onUse(id: string): void; onDel(id: string): void; onOpen(): void; onClose(): void }

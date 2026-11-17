@@ -92,7 +92,7 @@ describe('columns, selection, paging', () => {
     expect(heads()).toContain(T('col.reason'));
     fireEvent.click(btn(container, T('tbl.colsT'))); await settle(0);
     const dlg = document.querySelector('[role="dialog"]') as HTMLElement;
-    const box = qa(dlg, 'label.chk').find((l) => l.textContent === T('col.reason'))!.querySelector('input') as HTMLInputElement;
+    const box = qa(dlg, 'label.swi').find((l) => l.textContent === T('col.reason'))!.querySelector('input') as HTMLInputElement;
     fireEvent.click(box); await settle(0); expect(heads()).not.toContain(T('col.reason'));
     fireEvent.click(qa(dlg, 'button').find((b) => b.getAttribute('aria-label') === T('tbl.reset'))!); await settle(0); expect(heads()).toContain(T('col.reason'));
   });
