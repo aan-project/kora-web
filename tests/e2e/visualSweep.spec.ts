@@ -25,7 +25,7 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
     test(`design page areas ${tag}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.w, height: vp.h });
       await start(page, 'adm', '#/design/signal-rules', theme);
-      for (const id of ['signal-rules', 'kanban', 'text-field', 'select', 'checkbox-radio', 'states', 'wizard', 'motion', 'drawer', 'card', 'alert', 'table', 'button']) {   // DS 2.75: one page per item
+      for (const id of ['signal-rules', 'kanban', 'text-field', 'select', 'checkbox-radio', 'states', 'wizard', 'motion', 'drawer', 'card', 'alert', 'table', 'button', 'stats', 'widgets']) {   // DS 2.75: one page per item
         await page.goto('/#/design/' + id); await page.waitForTimeout(500);
         const s = sec(page, id); await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
         await s.screenshot({ path: `${OUT}design-${id}-${tag}.png`, animations: 'disabled' });

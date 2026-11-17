@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
-import { KPI, StatCards, WIconStat } from '../../../src/design-system/components/Widgets';
+import { KPI, StatCards, StatIcon } from '../../../src/design-system/components/Widgets';
 import { countText, motionOn } from '../../../src/lib/countUp';
 
 describe('count-up of the numbers [MO-02]', () => {
@@ -16,7 +16,7 @@ describe('count-up of the numbers [MO-02]', () => {
   });
   it('[MO-02] stat cards, KPI and widgets take the prop animate (on by default) and draw the final value on the server and where motion is off', () => {
     localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: 'en' }));
-    const h = renderToStaticMarkup(<PrefsProvider><StatCards items={[{ intent: 'brand', n: 1284, label: 'Events', pct: 100 }]} /><KPI label="Rate" n="12.5%" /><WIconStat icon="bolt" value="Rp 1,250,000" label="Value" /></PrefsProvider>);
+    const h = renderToStaticMarkup(<PrefsProvider><StatCards items={[{ intent: 'brand', n: 1284, label: 'Events', pct: 100 }]} /><KPI label="Rate" n="12.5%" /><StatIcon icon="bolt" value="Rp 1,250,000" label="Value" /></PrefsProvider>);
     for (const t of ['1284', '12.5%', 'Rp 1,250,000']) expect(h).toContain(t);
     const src = readFileSync('src/design-system/components/Widgets.tsx', 'utf8'); expect(src).toContain('animate = true'); expect(src).toContain('useCountUp');
     expect(readFileSync('src/features/design/PatternSections.tsx', 'utf8')).toContain('Replay count-up');   // the live example on the Design page

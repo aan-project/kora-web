@@ -15,9 +15,9 @@ async function open(page: Page, hash = '#/design') {
 const active = (page: Page) => page.locator('.dstoc button.on').first().getAttribute('data-id');
 const topOf = (page: Page, id: string) => page.evaluate((i) => document.getElementById('ds-' + i)!.getBoundingClientRect().top, id);
 
-test('[DS-19] the 60 pages are one under the other and every one has its entry; the menu is open, there is no group button', async ({ page }) => {
+test('[DS-19] the 61 pages are one under the other and every one has its entry; the menu is open, there is no group button', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await open(page);
-  await expect(page.locator('section.dss')).toHaveCount(60); await expect(page.locator('.dstoc [data-act="dsgo"]')).toHaveCount(60);   // 2.102: Highlight text is a page of its own (owner decision 2026-11-15, HT-01)
+  await expect(page.locator('section.dss')).toHaveCount(61); await expect(page.locator('.dstoc [data-act="dsgo"]')).toHaveCount(61);   // 2.119: Stat and KPI cards is a page of its own (WG-04); 2.102: Highlight text is a page of its own (owner decision 2026-11-15, HT-01)
   await expect(page.locator('.dstoc button[aria-expanded]')).toHaveCount(0);
   await expect(page.locator('.dstoc .dsn-t')).toHaveCount(6); await expect(page.locator('.dstoc .dsn-s')).toHaveCount(7);   // 2.103: six groups (Assembled components, DG-01)
 });

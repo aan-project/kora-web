@@ -52,7 +52,7 @@ const KNOWN: Record<string, string> = {
   'Wizard.tsx': 'Wizard',
   'Tabs.tsx': 'Tabs,DrawerTabs',
   'Tooltip.tsx': 'ttPlace,Tooltip,useHoverTip',   // useHoverTip: the Tooltip bubble for a trigger that cannot take focus, used by the Badge (BD-13, owner decision 2026-10-30); a hook, not a component
-  'Widgets.tsx': 'Delta,Spark,Ring,DonutSegs,KPI,StatCards,WTrend,WIconStat,WRingStat,WArea,WDonut,WBars,WLine,WProgressList,WGauge,WRingList,WSolid,WSegments,WCompact',
+  'Widgets.tsx': 'Delta,Spark,Ring,DonutSegs,KPI,statIntents,StatCards,KpiTrend,StatIcon,StatRing,WArea,WDonut,WBars,WLine,WProgressList,WGauge,WRingList,StatSolid,WSegments,KpiCompact',
   'HighlightText.tsx': 'HighlightText',   // owner request 2026-11-14 (WG-03), named and made a category of its own 2026-11-15 (HT-01)
 };
 const exportsOf = (f: string) => [...readFileSync(COMP + f, 'utf8').matchAll(/^export (?:function|const|class) ([A-Za-z0-9_]+)/gm)].map((m) => m[1]!).join(',');

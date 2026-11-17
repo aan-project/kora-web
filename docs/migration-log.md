@@ -1328,3 +1328,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-17): 2.118.0: form pages with Wizard, tools row and actions card, switches instead of checkbox lists, chips instead of radio, tooltip (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-17): 2.118.0 correction: every line and area chart like the Opportunity trend (CT-01), switches and chips (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-17): 2.119.0: Stat and KPI cards page, stat colours, smooth line charts with the legend below, switches and chips (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
