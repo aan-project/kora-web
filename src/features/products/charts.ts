@@ -24,7 +24,7 @@ const brand = (cv: Cv) => [cv('--color-surface-brand-strong-2'), cv('--color-sur
 
 /** The price, NAV or rate over the chosen period: an area line. */
 export function lineOptions(base: Base, cv: Cv, s: readonly SeriesPoint[], name: string, lang: 'en' | 'id'): ChartOptions {
-  return withChart(base, { type: 'area', height: 280 }, { series: [{ name, data: s.map((x) => x.v) }], xaxis: { categories: s.map((x) => dfmt(x.d, lang).slice(3)), tickAmount: 6, labels: { rotate: 0 } }, colors: [cv('--color-surface-brand-default')], stroke: { curve: 'straight', width: 2 }, fill: { type: 'solid', opacity: 0.12 }, legend: { show: false }, yaxis: { labels: { formatter: (v: number) => v.toFixed(2) } }, ...phone() });
+  return withChart(base, { type: 'area', height: 280 }, { series: [{ name, data: s.map((x) => x.v) }], xaxis: { categories: s.map((x) => dfmt(x.d, lang).slice(3)), tickAmount: 6, labels: { rotate: 0 } }, colors: [s.length > 1 && s[s.length - 1]!.v < s[0]!.v ? cv('--color-surface-danger-default') : cv('--color-surface-brand-default')], stroke: { curve: 'straight', width: 2 }, fill: { type: 'solid', opacity: 0.12 }, legend: { show: false }, yaxis: { labels: { formatter: (v: number) => v.toFixed(2) } }, ...phone() });
 }
 /** The return by period: paired bars, the product and its benchmark. */
 export function returnOptions(base: Base, cv: Cv, rows: readonly ReturnRow[], names: [string, string]): ChartOptions {

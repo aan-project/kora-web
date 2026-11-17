@@ -212,6 +212,14 @@ function unifyChoices(root: DocumentFragment): void {
   });
 }
 
+/** DS 2.121 (WG-08, WG-09; owner 2026-11-17): a signed number carries `.tnd-up` or `.tnd-dn` (green or red) and the sparkline or the bars of a chart take the colour of the change (brand up, red down). The oracle has neither: the two classes and the
+ *  colour of a chart are read away, and `wg-sml` of the compact KPI too (WG-11), so the markup is still compared with the prototype. */
+function trendColours(root: DocumentFragment): void {
+  root.querySelectorAll('.tnd-up, .tnd-dn').forEach((e) => { e.classList.remove('tnd-up', 'tnd-dn'); if (!e.classList.length) e.removeAttribute('class'); });
+  root.querySelectorAll('svg.wg-spark, .wg-bars').forEach((e) => { [...e.classList].filter((c) => /^i-/.test(c)).forEach((c) => e.classList.remove(c)); });   // the colour of a chart follows its change (WG-09), the oracle drew it by the intent
+  root.querySelectorAll('.wg-sml').forEach((e) => { e.classList.remove('wg-sml'); });   // WG-11: the KPI and stat cards do not use wg-sml (KpiCompact); the widgets that keep it keep it on both sides
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
@@ -223,6 +231,7 @@ export function canon(html: string): string {
   legacyTips(t.content);
   t.content.querySelectorAll('.ic').forEach((i) => { if (i.textContent === 'local_fire_department') i.textContent = 'fiber_new'; });   // DS 1.93 (BD-11, owner 2026-10-26): "new" is a flame; the prototype's golden has fiber_new
   unifyChoices(t.content);
+  trendColours(t.content);
   unifyBadges(t.content);
   unifyChips(t.content);
   foldButtonCounts(t.content);

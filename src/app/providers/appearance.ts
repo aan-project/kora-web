@@ -16,6 +16,7 @@ export function applyAppearance(doc: Document, brand: Brand, prefs: Prefs): void
   tok.textContent = buildTokens(brand, ':root', prefs.fs);
   const h = doc.documentElement;
   h.dataset.theme = prefs.mode; h.lang = prefs.lang;
+  h.dataset.sg = prefs.cards.statGroup; h.dataset.kg = prefs.cards.kpiGroup;   // the cards of a row: separate or one card (WG-10)
   doc.title = brand.appName;
   let ic = doc.getElementById('favl') as HTMLLinkElement | null;
   if (!ic) { ic = doc.createElement('link'); ic.id = 'favl'; ic.rel = 'icon'; doc.head.appendChild(ic); }

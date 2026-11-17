@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
-import { KPI, StatCards } from '../../../src/design-system/components/Widgets';
+import { KPI, KpiTrend, StatCards } from '../../../src/design-system/components/Widgets';
+import { chartIntentOfDelta, trendCls } from '../../../src/domain/widgets';
 import { CARD_DEFAULTS, CARD_SLOTS, CARD_SLOT_IDS, effPrefs, resolveCards } from '../../../src/app/providers/prefsModel';
 import { BDEF } from '../../../src/design-system/tokens/palette';
 
@@ -11,21 +12,46 @@ const withPrefs = (cards: object, el: JSX.Element) => { localStorage.setItem('ko
 
 describe('Number card looks (2.120.0)', () => {
   it('[WG-07] every number card of the Design System is a look: the stat card Ring, Icon, Percent, Solid and the KPI card Card, Compact, Trend; the place reads its look from the preferences and keeps the filter and the colours', () => {
-    expect(CARD_SLOTS.statList).toEqual(['ring', 'icon', 'percent', 'solid']); expect(CARD_SLOTS.kpiPage).toEqual(['card', 'compact', 'trend']);
+    expect(CARD_SLOTS.statList).toEqual(['ring', 'icon', 'percent', 'solid', 'soft']); expect(CARD_SLOTS.kpiPage).toEqual(['card', 'compact', 'trend']);
     const it = [{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }, { k: 'b', icon: 'groups', intent: 'brand', n: 7, label: 'B', pct: 70 }];
     const ring = withPrefs({}, <StatCards items={it} />), icon = withPrefs({ statList: 'icon' }, <StatCards items={it} />), pct = withPrefs({ statList: 'percent' }, <StatCards items={it} />), solid = withPrefs({ statList: 'solid' }, <StatCards items={it} />);
     expect(ring).toContain('sring'); expect(icon).not.toContain('sring'); expect(icon).toContain('wg wg-row'); expect(pct).toContain('wg wg-row'); expect(pct).toContain('50%'); expect(solid).toContain('wg-solid');
     const flt = withPrefs({ statList: 'icon' }, <StatCards items={it} onStat={() => undefined} />); expect(flt).toContain('<button'); expect(flt).toContain('aria-pressed'); expect(flt).toContain('i-brand'); expect(flt).toContain('i-info');   // the filter and the colours (WG-06)
     expect(withPrefs({ statDetail: 'solid' }, <StatCards slot="statDetail" items={it} />)).toContain('wg-solid'); expect(withPrefs({ statDetail: 'solid' }, <StatCards items={it} />)).toContain('sring');   // another place is not changed
-    expect(withPrefs({}, <KPI label="x" n={1} />)).toContain('class="kpi'); expect(withPrefs({ kpiPage: 'compact' }, <KPI label="x" n={1} note="n" spark={[1, 3, 2]} />)).toContain('wg-sml'); expect(withPrefs({ kpiCard: 'trend' }, <KPI slot="kpiCard" label="x" n={1} delta={5} spark={[1, 3, 2]} />)).toContain('wg-trend');
+    expect(withPrefs({}, <KPI label="x" n={1} />)).toContain('class="kpi'); expect(withPrefs({ kpiPage: 'compact' }, <KPI label="x" n={1} note="n" spark={[1, 3, 2]} />)).not.toContain('wg-sml'); expect(withPrefs({ kpiCard: 'trend' }, <KPI slot="kpiCard" label="x" n={1} delta={5} spark={[1, 3, 2]} />)).toContain('wg-trend');
     expect(withPrefs({ kpiPage: 'trend' }, <KPI label="x" n={1} />)).toContain('wg-trend');   // without a sparkline or a delta a look still shows the number
     expect(withPrefs({ statList: 'ring' }, <StatCards variant="solid" items={it} />)).toContain('wg-solid');   // the `variant` prop wins over the place
   });
   it('[PP-05] the choice of a place is saved in the preferences, a wrong stored value is the default and My Preferences has the Number cards drawer', () => {
-    expect(CARD_SLOT_IDS).toEqual(['statList', 'statDetail', 'statOther', 'kpiPage', 'kpiCard']);
+    expect(CARD_SLOT_IDS).toEqual(['statList', 'statDetail', 'statOther', 'kpiPage', 'kpiCard', 'statGroup', 'kpiGroup']);
     expect(resolveCards({ statList: 'trend', kpiPage: 'trend', nope: 'x' })).toEqual({ ...CARD_DEFAULTS, kpiPage: 'trend' }); expect(resolveCards(null)).toEqual(CARD_DEFAULTS); expect(resolveCards([1])).toEqual(CARD_DEFAULTS);
     expect(effPrefs(BDEF, { cards: { statDetail: 'percent' } }).cards).toEqual({ ...CARD_DEFAULTS, statDetail: 'percent' }); expect(effPrefs(BDEF, {}).cards).toEqual(CARD_DEFAULTS);
     const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).toContain('CardLooksDrawer'); expect(d).toContain('prefs-cards-open'); expect(d).toContain("setPref('cards'");
     for (const k of CARD_SLOT_IDS) for (const v of CARD_SLOTS[k]) expect(readFileSync('src/i18n/en.json', 'utf8'), v).toContain('"prefs.cd.v.' + v + '"');
+  });
+  it('[WG-08] a number that goes up is green and one that goes down is red wherever it is written (.tnd-up, .tnd-dn)', () => {
+    expect(trendCls(5)).toBe('tnd-up'); expect(trendCls('-2.5')).toBe('tnd-dn'); expect(trendCls(0)).toBe(''); expect(trendCls(undefined)).toBe(''); expect(trendCls('x')).toBe('');
+    const css = readFileSync('src/design-system/styles/42-widgets.css', 'utf8'); expect(css).toMatch(/\.tnd-up\{color:var\(--color-foreground-success-default\)\}\.tnd-dn\{color:var\(--color-foreground-danger-default\)\}/);
+    for (const f of ['src/features/products/ProductsView.tsx', 'src/features/products/ProductDetailView.tsx', 'src/features/rules/RulesDrawers.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('trendCls(');
+  });
+  it('[WG-09] the chart of a number that goes up is brand and the chart of a number that goes down is red', () => {
+    expect(chartIntentOfDelta(5)).toBe('brand'); expect(chartIntentOfDelta(-3)).toBe('danger'); expect(chartIntentOfDelta(0)).toBe('neutral'); expect(chartIntentOfDelta(undefined, 'info')).toBe('info');
+    expect(withPrefs({}, <KPI label="x" n={1} delta={-6} spark={[3, 2, 1]} />)).toContain('wg-spark i-danger'); expect(withPrefs({}, <KPI label="x" n={1} delta={6} spark={[1, 2, 3]} intent="success" />)).toContain('wg-spark i-brand');
+    expect(withPrefs({}, <KpiTrend title="t" value="1" delta={-6} spark={[3, 2, 1]} />)).toContain('wg-spark i-danger'); expect(withPrefs({}, <KpiTrend title="t" value="1" delta={6} spark={[1, 2, 3]} />)).toContain('wg-spark i-brand');
+    expect(readFileSync('src/features/products/charts.ts', 'utf8')).toContain("cv('--color-surface-danger-default') : cv('--color-surface-brand-default')");   // the price or NAV line of a product
+  });
+  it('[WG-10] the cards of a row can be one card: statGroup and kpiGroup in the preferences, data-sg and data-kg on the page, the dividers in the CSS', () => {
+    expect(CARD_SLOTS.statGroup).toEqual(['separate', 'one']); expect(CARD_SLOTS.kpiGroup).toEqual(['separate', 'one']); expect(CARD_DEFAULTS.statGroup).toBe('separate');
+    expect(readFileSync('src/app/providers/appearance.ts', 'utf8')).toContain('h.dataset.sg = prefs.cards.statGroup; h.dataset.kg = prefs.cards.kpiGroup');
+    const css = readFileSync('src/design-system/styles/42-widgets.css', 'utf8'); expect(css).toContain('html[data-sg=one] .stats,html[data-kg=one] .kpis{gap:0;'); expect(css).toContain('html[data-sg=one] .stats>.stat');
+  });
+  it('[WG-11] KPI and stat cards do not use wg-sml and the stat card has the look Soft', () => {
+    const w = readFileSync('src/design-system/components/Widgets.tsx', 'utf8'), k = w.slice(w.indexOf('export function KpiCompact'), w.indexOf('\n}\n', w.indexOf('export function KpiCompact')));
+    expect(k).not.toContain('wg-sml'); expect(CARD_SLOTS.statList).toContain('soft');
+    expect(withPrefs({ statList: 'soft' }, <StatCards items={[{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }]} />)).toContain('wg-soft');
+  });
+  it('[PP-06] the Preferences drawer keeps the fields apart from the links and the link rows have no gap', () => {
+    const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).toContain('<div className="prefs-links">'); expect(d.indexOf('pf-fs')).toBeLessThan(d.indexOf('prefs-links'));
+    expect(readFileSync('src/design-system/styles/09-profile-drawer.css', 'utf8')).toContain('.prefs-links{display:flex;flex-direction:column;gap:0}');
   });
 });

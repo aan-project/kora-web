@@ -25,12 +25,14 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
     // 2.120.0 (WG-07, PP-05): the looks of the number cards in two places and the drawer of My Preferences where they are chosen
     test(`number card looks ${tag}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.w, height: vp.h });
-      await start(page, 'adm', '#/', theme, { cards: { statList: 'icon', kpiPage: 'trend' } });
+      await start(page, 'adm', '#/', theme, { cards: { statList: 'soft', kpiPage: 'trend', statGroup: 'one', kpiGroup: 'one' } });
       await page.locator('.kpis').first().screenshot({ path: `${OUT}cards-kpi-trend-${tag}.png`, animations: 'disabled' });
       await page.evaluate(() => { location.hash = '#/users'; }); await page.locator('.stats').first().waitFor(); await page.waitForTimeout(500);
-      await page.locator('.stats').first().screenshot({ path: `${OUT}cards-stat-icon-${tag}.png`, animations: 'disabled' });
+      await page.locator('.stats').first().screenshot({ path: `${OUT}cards-stat-soft-${tag}.png`, animations: 'disabled' });
       if (vp.w > 800) {   // on a phone My Preferences opens from the bottom bar
-        await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.getByTestId('prefs-cards-open').click(); await page.locator('#pf-cards').waitFor(); await page.waitForTimeout(400);
+        await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.locator('aside.drawer').first().waitFor(); await page.waitForTimeout(400);
+        await page.locator('aside.drawer').first().screenshot({ path: `${OUT}prefs-drawer-${tag}.png`, animations: 'disabled' });
+        await page.getByTestId('prefs-cards-open').click(); await page.locator('#pf-cards').waitFor(); await page.waitForTimeout(400);
         await page.locator('#pf-cards').screenshot({ path: `${OUT}cards-drawer-${tag}.png`, animations: 'disabled' });
       }
     });
