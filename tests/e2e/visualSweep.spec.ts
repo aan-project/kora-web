@@ -5,14 +5,14 @@ test.skip(!process.env.SHOTS, 'set SHOTS=1 to take the screenshots');
 const NAME: Record<string, string> = { rm: 'Andi Wijaya', adm: 'Fikri Ramadhan' };
 const OUT = 'test-results/shots/';
 
-async function start(page: Page, role: string, hash: string, theme: string) {
-  await page.addInitScript(([r, n, th]) => {
+async function start(page: Page, role: string, hash: string, theme: string, extra: Record<string, unknown> = {}) {
+  await page.addInitScript(([r, n, th, ex]) => {
     if (!sessionStorage.getItem('kora.react.sess')) {
       sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: n, role: 'x', email: 'e2e@kora-demo.id' }));
       sessionStorage.setItem('kora.react.role', JSON.stringify(r));
     }
-    localStorage.setItem('kora.react.prefs', JSON.stringify({ mode: th }));
-  }, [role, NAME[role]!, theme]);
+    localStorage.setItem('kora.react.prefs', JSON.stringify({ mode: th, ...(ex as object) }));
+  }, [role, NAME[role]!, theme, extra] as [string, string, string, Record<string, unknown>]);
   await page.goto('/' + hash);
   await page.locator('aside.sb, .bn').first().waitFor({ timeout: 20000 });
   await page.waitForTimeout(800);
@@ -22,6 +22,18 @@ const sec = (page: Page, id: string) => page.locator('#ds-' + id);
 for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
   for (const theme of ['light', 'dark']) {
     const tag = `${vp.w}-${theme}`;
+    // 2.120.0 (WG-07, PP-05): the looks of the number cards in two places and the drawer of My Preferences where they are chosen
+    test(`number card looks ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'adm', '#/', theme, { cards: { statList: 'icon', kpiPage: 'trend' } });
+      await page.locator('.kpis').first().screenshot({ path: `${OUT}cards-kpi-trend-${tag}.png`, animations: 'disabled' });
+      await page.evaluate(() => { location.hash = '#/users'; }); await page.locator('.stats').first().waitFor(); await page.waitForTimeout(500);
+      await page.locator('.stats').first().screenshot({ path: `${OUT}cards-stat-icon-${tag}.png`, animations: 'disabled' });
+      if (vp.w > 800) {   // on a phone My Preferences opens from the bottom bar
+        await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.getByTestId('prefs-cards-open').click(); await page.locator('#pf-cards').waitFor(); await page.waitForTimeout(400);
+        await page.locator('#pf-cards').screenshot({ path: `${OUT}cards-drawer-${tag}.png`, animations: 'disabled' });
+      }
+    });
     test(`design page areas ${tag}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.w, height: vp.h });
       await start(page, 'adm', '#/design/signal-rules', theme);

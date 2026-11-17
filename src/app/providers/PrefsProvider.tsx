@@ -11,7 +11,7 @@ interface PrefsApi {
   prefs: Prefs;
   /** the sidebar choice as stored: 'auto' (collapse on detail pages and narrow windows; nothing stored), 'expanded' or 'collapsed' (rule SB-28) */ sidebarMode: 'auto' | 'expanded' | 'collapsed';
   brand: Brand;
-  setPref: <K extends 'mode' | 'fs' | 'lang' | 'sidebar' | 'table' | 'items'>(key: K, value: NonNullable<PrefOverrides[K]>) => void;
+  setPref: <K extends 'mode' | 'fs' | 'lang' | 'sidebar' | 'table' | 'items' | 'cards'>(key: K, value: NonNullable<PrefOverrides[K]>) => void;
   setBrand: (patch: Partial<Brand>) => { ok: boolean; error?: string };
   resetBrand: () => void;
   /** Prototype act 'reset': clears every personal override (brand is untouched). */

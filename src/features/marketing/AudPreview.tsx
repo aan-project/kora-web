@@ -44,7 +44,7 @@ export function AudPreview({ id, rows, D, lang, part = false, nc = false }: { id
   ];
   return (
     <>
-      <StatCards items={stats} onStat={(k) => setSf((s) => (k === 'all' || s === k ? '' : k))} />
+      <StatCards slot="statOther" items={stats} onStat={(k) => setSf((s) => (k === 'all' || s === k ? '' : k))} />
       <ListTable id={id} rows={sf ? rows.filter((m) => m.c.seg === sf) : rows} rowKey={(m) => m.c.id} first={first} cols={cols} filters={filters} minW={880} rpp={5} />
     </>);
 }

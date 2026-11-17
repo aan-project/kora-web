@@ -123,10 +123,10 @@ export function PerfCard() {
     : !P.any ? <EmptyState size="sm" icon="insights" title={t('pf.none.t')} desc={t('pf.none.d')} />
     : <>
       <div className="kpis k4">
-        <KPI label={t('pf.k.rules')} n={P.views.length} note={fill(t('pf.k.rulesN'), { n: enough })} intent="brand" />
-        <KPI label={t('pf.k.rev')} n={nReview} note={t('pf.k.revN')} intent={nReview ? 'warning' : 'neutral'} />
-        <KPI label={t('pf.k.p0')} n={pct(P.p0)} note={t('pf.k.p0N')} intent="neutral" />
-        <KPI label={t('pf.k.demo')} n={P.demo} note={t('pf.k.demoN')} intent="neutral" />
+        <KPI slot="kpiCard" label={t('pf.k.rules')} n={P.views.length} note={fill(t('pf.k.rulesN'), { n: enough })} intent="brand" />
+        <KPI slot="kpiCard" label={t('pf.k.rev')} n={nReview} note={t('pf.k.revN')} intent={nReview ? 'warning' : 'neutral'} />
+        <KPI slot="kpiCard" label={t('pf.k.p0')} n={pct(P.p0)} note={t('pf.k.p0N')} intent="neutral" />
+        <KPI slot="kpiCard" label={t('pf.k.demo')} n={P.demo} note={t('pf.k.demoN')} intent="neutral" />
       </div>
       {nReview ? <Alert intent="warning" text={fill(t('pf.al.rev'), { n: nReview })} /> : null}
       {P.views.length ? <Table minW={980} head={head} rows={<>{rows}</>} /> : <EmptyState size="sm" icon="insights" title={t('pf.none.w')} desc={t('pf.none.wd')} />}
