@@ -70,6 +70,10 @@ describe('Number card looks (2.120.0)', () => {
     for (const f of ['src/i18n/en.json']) { const g = JSON.parse(readFileSync(f, 'utf8')) as Record<string, string>; expect(g['prefs.title']).toBe(g['hdr.prefs']); expect(g['prefs.title']).toBe('My preferences'); }
     const id = JSON.parse(readFileSync('src/i18n/id.json', 'utf8')) as Record<string, string>; expect(id['prefs.title']).toBe(id['hdr.prefs']);
   });
+  it('2.124.0: the pages Stat cards and KPI cards have no sub-heading that repeats the title of the page; the icons of the Preferences link rows are in the icon font', () => {
+    const cs = readFileSync('src/features/design/ComponentSections.tsx', 'utf8'); expect(cs).not.toContain("<DsH>{B('KPI card'"); expect(cs).not.toContain("<DsH>{B('Stat card'");
+    const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).not.toContain('icon="monitoring"');   // that ligature is not in the Material Icons Outlined font of the app: it drew a stray glyph
+  });
   it('[WG-12] the active border of a number card is soft and follows its colour', () => {
     const it2 = [{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }, { k: 'b', icon: 'groups', intent: 'success', n: 7, label: 'B', pct: 70 }];
     for (const look of ['icon', 'percent', 'solid', 'soft']) { const h = withPrefs({ statList: look }, <StatCards items={it2} onStat={() => undefined} />); expect(h, look).toMatch(/<button[^>]*class="[^"]*\bi-brand\b[^"]*wg-act|<button[^>]*class="[^"]*wg-act[^"]*\bi-brand\b/); expect(h, look).toMatch(/\bi-success\b/); }   // every filter card carries its intent, so its colour variables exist

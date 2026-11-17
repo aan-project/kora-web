@@ -1342,3 +1342,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-17): 2.123.0: soft active border in every look, the Total stat card never active, 16px between the fields of Number cards (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-17): 2.123.0: soft active border, the Total stat card never active, Stat view and KPI view in My preferences, My preferences title, Stat cards and KPI cards pages (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-17): 2.124.0: no repeated sub-heading on the Stat cards and KPI cards pages, KPI view icon (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
