@@ -8,9 +8,9 @@ const open = async (page: Page, hash: string, role = 'adm', who = 'Fikri Ramadha
 const look = (page: Page, sel: string) => page.locator(sel).first().evaluate((e) => { const c = getComputedStyle(e); return { bg: c.backgroundColor, radius: c.borderTopLeftRadius, line: c.borderBottomWidth }; });
 const underline = { bg: 'rgba(0, 0, 0, 0)', line: '1px' };
 
-test('[TB-29] the tab bar of a detail page (outside a card) is underline', async ({ page }) => {
+test('[TB-29] the tab bar of a detail page (outside a card) is segmented (owner decision 2026-11-17)', async ({ page }) => {
   await open(page, '#/customers/CUS-0001', 'rm', 'Andi Wijaya'); await expect(page.locator('.c3tabs .tab').first()).toBeVisible({ timeout: 20000 });
-  const l = await look(page, '.c3tabs .tabs'); expect(l.bg).toBe(underline.bg); expect(l.line).toBe(underline.line);
+  const l = await look(page, '.c3tabs .tabs'); expect(l.bg).not.toBe(underline.bg); expect(l.line).toBe('0px');
 });
 test('[TB-29] the tabs of a list page (a bare card: no border, no surface) are underline', async ({ page }) => {
   await open(page, '#/users'); await expect(page.locator('.srtabs .tab').first()).toBeVisible({ timeout: 20000 });

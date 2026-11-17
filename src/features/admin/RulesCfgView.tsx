@@ -1,6 +1,6 @@
 // Rules area, configuration pages (prototype rlCards / logPolicyGroup / placeholderView + pageHead): Scoring, Catalog, Detection, Log policy, Integration.
 // Presentational: the weights draft, the catalogue and the opportunities come from the page; edits go back through the handlers.
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Alert } from '../../design-system/components/Alert';
@@ -72,19 +72,19 @@ export function ScoringView({ role, canAct, saved, draft, onField, onReset, onSa
 }
 
 export function DetectionView({ opps }: { opps: readonly Opportunity[] }) {
-  const { t } = usePrefs();
+  const { t } = usePrefs(), [sf, setSf] = useState('');   // TB-31: a stat card above the table is a filter: Active keeps the types with an active opportunity, Closed the types with a closed one
   // the List pattern of the Signal rules page (DK-22, owner revision 2026-11-12): stat cards, one card with the toolbar and the table, the standard Pagination
   type Row = { k: string; act: number; tot: number };
   const rows: Row[] = TYPES.map((k) => ({ k, act: opps.filter((o) => o.type === k && isActive(o)).length, tot: opps.filter((o) => o.type === k).length }));
   const tot = rows.reduce((n, r) => n + r.tot, 0), act = rows.reduce((n, r) => n + r.act, 0), pc = (n: number) => (tot ? Math.round((n / tot) * 100) : 0);
-  const stats: StatItem[] = [{ intent: 'brand', n: tot, label: t('rules.tot'), pct: 100 }, { intent: 'success', n: act, label: t('rules.act'), pct: pc(act) }, { intent: 'secondary', n: tot - act, label: t('rules.closed'), pct: pc(tot - act) }, { intent: 'info', n: rows.length, label: t('rules.type'), pct: 100 }];
+  const stats: StatItem[] = [{ k: 'all', on: false, intent: 'brand', n: tot, label: t('rules.tot'), pct: 100 }, { k: 'act', on: sf === 'act', intent: 'success', n: act, label: t('rules.act'), pct: pc(act) }, { k: 'closed', on: sf === 'closed', intent: 'secondary', n: tot - act, label: t('rules.closed'), pct: pc(tot - act) }, { intent: 'info', n: rows.length, label: t('rules.type'), pct: 100 }];
   const first: LtCol<Row> = { k: 'type', h: t('rules.type'), cell: (r) => t('type.' + r.k), text: (r) => t('type.' + r.k) };
   const cols: LtCol<Row>[] = [
     { k: 'sig', h: t('rules.sig'), cell: (r) => <Badge label={t('sig.' + r.k)} {...badgeProps('signalType', r.k)} />, text: (r) => t('sig.' + r.k) },
     { k: 'act', h: t('rules.act'), num: true, cell: (r) => String(r.act), text: (r) => String(r.act) },
     { k: 'tot', h: t('rules.tot'), num: true, cell: (r) => String(r.tot), text: (r) => String(r.tot) },
   ];
-  return <><StatCards items={stats} /><Card body={<ListTable id="detection" rows={rows} rowKey={(r) => r.k} first={first} cols={cols} minW={560} rpp={10} />} /></>;
+  return <><StatCards items={stats} onStat={(k) => setSf((s) => (k === 'all' || s === k ? '' : k))} /><Card body={<ListTable id="detection" rows={sf === 'act' ? rows.filter((r) => r.act > 0) : sf === 'closed' ? rows.filter((r) => r.tot - r.act > 0) : rows} rowKey={(r) => r.k} first={first} cols={cols} minW={560} rpp={10} />} /></>;
 }
 
 const LAYERS: [string, string, string, [string, string]][] = [

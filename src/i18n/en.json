@@ -5496,5 +5496,8 @@
  "rules.closed": "Closed",
  "bdg.d.ruleLogStatus": "Rules log status",
  "bdg.d.ruleLogAudience": "Rule audience",
- "tbl.perPage": "/page"
+ "tbl.perPage": "/page",
+ "fl.t": "Form layout",
+ "fl.h": "Horizontal",
+ "fl.v": "Vertical"
 }

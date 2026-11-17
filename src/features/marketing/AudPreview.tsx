@@ -1,5 +1,6 @@
 // The preview of an audience (DS 2.68, owner revision 2026-11-11, rule AU-01): the stat cards by segment above the customers as a TABLE of the List pattern (search, Advanced filter, Show / hide columns, Pagination), shared by
 // the audience builder (step 1, card Preview) and the engagement request (card Audience preview). Made of existing parts only (StatCards, ListTable, SegBadge, Badge). Presentational.
+import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
 import { SegBadge } from '../../design-system/components/DomainBadges';
@@ -16,13 +17,13 @@ import { CustomerName, UserName } from '../shared/UserName';
 const SEGS = ['Priority', 'Affluent', 'Mass'] as const;
 
 export function AudPreview({ id, rows, D, lang, part = false, nc = false }: { id: string; rows: readonly AudMatch[]; D: SeedData; lang: 'en' | 'id'; /** some values could not be read (the scenario "partial") */ part?: boolean; /** the count is unavailable (the scenario "nocount") */ nc?: boolean }) {
-  const { t } = usePrefs();
+  const { t } = usePrefs(), [sf, setSf] = useState('');   // TB-31: a stat card above the table is a filter: it keeps the customers of its segment
   const n = rows.length, pc = (k: number) => (n ? Math.round((k / n) * 100) : 0), by = (s: string) => rows.filter((m) => m.c.seg === s).length;
   const stats: StatItem[] = [
-    { intent: 'info', n: nc ? '—' : n, label: t('aud.st.total'), pct: nc ? 0 : 100 },
-    { intent: 'brand', n: by('Priority'), label: 'Priority', pct: pc(by('Priority')) },
-    { intent: 'cyan', n: by('Affluent'), label: 'Affluent', pct: pc(by('Affluent')) },
-    { intent: 'secondary', n: by('Mass'), label: 'Mass', pct: pc(by('Mass')) },
+    { k: 'all', on: false, intent: 'info', n: nc ? '—' : n, label: t('aud.st.total'), pct: nc ? 0 : 100 },
+    { k: 'Priority', on: sf === 'Priority', intent: 'brand', n: by('Priority'), label: 'Priority', pct: pc(by('Priority')) },
+    { k: 'Affluent', on: sf === 'Affluent', intent: 'cyan', n: by('Affluent'), label: 'Affluent', pct: pc(by('Affluent')) },
+    { k: 'Mass', on: sf === 'Mass', intent: 'secondary', n: by('Mass'), label: 'Mass', pct: pc(by('Mass')) },
   ];
   const idx = new Map(rows.map((m, i) => [m.c.id, i] as const));
   const gap = (m: AudMatch) => part && (idx.get(m.c.id) ?? 0) % 3 === 0;
@@ -43,7 +44,7 @@ export function AudPreview({ id, rows, D, lang, part = false, nc = false }: { id
   ];
   return (
     <>
-      <StatCards items={stats} />
-      <ListTable id={id} rows={rows} rowKey={(m) => m.c.id} first={first} cols={cols} filters={filters} minW={880} rpp={5} />
+      <StatCards items={stats} onStat={(k) => setSf((s) => (k === 'all' || s === k ? '' : k))} />
+      <ListTable id={id} rows={sf ? rows.filter((m) => m.c.seg === sf) : rows} rowKey={(m) => m.c.id} first={first} cols={cols} filters={filters} minW={880} rpp={5} />
     </>);
 }

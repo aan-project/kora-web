@@ -50,7 +50,7 @@ export interface AuditViewProps {
   state: AuditState; L: readonly LogEntry[]; users: readonly string[]; env: LogLabelEnv; canExport: boolean; failed: boolean;
   onField(k: 'qf', v: string): void; onQuery(v: string): void; onClearQuery(): void; onReset(): void; onPage(v: PgTarget): void; onRpp(n: number): void; onOpen(id: string): void; onExport(): void; onRetry(): void; onFilters(): void;
   /** visible columns of the log table and the opener of the Show / hide columns drawer (the button shows only when onCols is given) */ cols?: Record<string, boolean>; onCols?: () => void;
-  /** summary stat cards above the log (rule TB-12); shown only when given */ stats?: readonly StatItem[];
+  /** summary stat cards above the log (rule TB-12); shown only when given */ stats?: readonly StatItem[]; /** a press on a stat card (TB-31) */ onStat?: (k: string) => void;
 }
 /** The Audit log in the List pattern (rule TB-17): stat cards, one card with the toolbar (search combo, Advanced filter, Export, Show / hide columns), the table with a frozen first and action column, the standard Pagination, and the read-only note as Disclaimers (DC-01). */
 export function AuditView(p: AuditViewProps) {
@@ -96,7 +96,7 @@ export function AuditView(p: AuditViewProps) {
         <Pagination total={L.length} start={pg.start} shown={rows.length} pages={pg.pages} page={pg.page} rpp={G.rpp} size={size} onPage={p.onPage} onRpp={p.onRpp} />
       </>
     : <><EmptyState size="lg" icon="search_off" title={t('lg.noneT')} desc={t('lg.noneD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.reset')} type="outlined" intent="neutral" size={size} onClick={p.onReset} /></div></>;
-  return <>{p.stats ? <StatCards items={p.stats} /> : null}<Card body={<>{tb}{body}</>} /><Disclaimers items={[t('lg.roNote')]} /></>;
+  return <>{p.stats ? <StatCards items={p.stats} onStat={p.onStat} /> : null}<Card body={<>{tb}{body}</>} /><Disclaimers items={[t('lg.roNote')]} /></>;
 }
 
 export interface AuditFilterDrawerProps {

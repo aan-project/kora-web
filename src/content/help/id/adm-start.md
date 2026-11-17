@@ -5,7 +5,7 @@ roles: [adm]
 topic: start
 order: 10
 related: [adm-issues]
-checked: 2.116.0
+checked: 2.117.0
 ---
 Sebagai Administrator Anda menjaga Kora tetap berjalan: pengguna dan peran, signal rule, sumber data, branding, dan activity log. Anda tidak melihat nama nasabah (scope: none).
 

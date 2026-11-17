@@ -5496,5 +5496,8 @@
  "rules.closed": "Ditutup",
  "bdg.d.ruleLogStatus": "Status di log aturan",
  "bdg.d.ruleLogAudience": "Untuk siapa aturan",
- "tbl.perPage": "/halaman"
+ "tbl.perPage": "/halaman",
+ "fl.t": "Tata letak form",
+ "fl.h": "Horizontal",
+ "fl.v": "Vertikal"
 }

@@ -39,7 +39,7 @@ export function UsersPage() {
   const rows = useMemo(() => userRows(DEMO_IDENTITIES, org.users), [org]);
   const sources = useMemo(() => [...new Set(DEMO_IDENTITIES.map((i) => i.sourceRole))].map((src) => ({ src, n: DEMO_IDENTITIES.filter((i) => i.sourceRole === src).length })), []);
   const nAct = rows.filter((u) => u.status !== 'inactive').length, nTot = rows.length, pc = (n: number) => (nTot ? Math.round((n / nTot) * 100) : 0);
-  const stats: StatItem[] = [{ intent: 'brand', n: nTot, label: t('users.st.total'), pct: 100 }, { intent: 'success', n: nAct, label: t('users.active'), pct: pc(nAct) }, { intent: 'neutral', n: nTot - nAct, label: t('users.inactive'), pct: pc(nTot - nAct) }];
+  const stats: StatItem[] = [{ k: 'all', on: false, intent: 'brand', n: nTot, label: t('users.st.total'), pct: 100 }, { k: 'active', on: ls.f.status === 'active', intent: 'success', n: nAct, label: t('users.active'), pct: pc(nAct) }, { k: 'inactive', on: ls.f.status === 'inactive', intent: 'neutral', n: nTot - nAct, label: t('users.inactive'), pct: pc(nTot - nAct) }];   // TB-31: a stat card above the table is a filter: it sets the status filter of the table
   const row = openId ? rows.find((r) => r.id === openId) : undefined, showLog = !!row && roleHas(role, 'log.view.all') && tab === 'log';
   useEffect(() => { if (showLog && !logFail && row) log?.logView('user:' + row.name, { t: 'user', id: row.name }); }, [showLog, logFail, row, log]);
   const list = useMemo(() => (showLog && row && log ? userLogList(log.all, row.name, F) : []), [showLog, row, log, F]);
@@ -68,7 +68,7 @@ export function UsersPage() {
   return (
     <>
       <UsersHead />
-      <UsersView role={role} rows={rows} issues={org.issues.length} cfg={cfg} noTeam={noTeam} tsz={prefs.table} cols={cols} onCols={() => setColsOpen(true)} stats={stats}
+      <UsersView role={role} rows={rows} issues={org.issues.length} cfg={cfg} noTeam={noTeam} tsz={prefs.table} cols={cols} onCols={() => setColsOpen(true)} stats={stats} onStat={(k) => setLs((s) => ({ ...s, f: { ...s.f, status: k === 'all' || s.f.status === k ? '' : k }, page: 1 }))}
         tab={uTab} ls={ls} map={map} sources={sources} canMap={roleHas(role, 'adm.users') && can(role, 'adm.users')} onTab={setUTab} onView={view} onMap={setMap}
         onField={(v) => setLs((s) => ({ ...s, qf: v, page: 1 }))} onQuery={(v) => setLs((s) => ({ ...s, q: v, page: 1 }))} onClearQuery={() => setLs((s) => ({ ...s, q: '', page: 1 }))}
         onFilters={() => setFiltOpen(true)} onPage={(v: PgTarget) => setLs((s) => ({ ...s, page: pgTarget(v, s.page, pageOf(filterUsers(rows, s, t), s.page, s.rpp).pages) }))} onRpp={(n) => setLs((s) => ({ ...s, rpp: n, page: 1 }))} onClear={() => setLs(USERS_LIST0)}

@@ -22,7 +22,7 @@ export function Cust360View({ c, data, flags, perms, tab, lt, histN, body, actio
       <CustPanel c={c} data={data} lt={lt} onLt={A.onLt} quick={perms.quick} source={perms.source} qId={o?.id} qDis={!o || !perms.canTake} qWhy={why} onQuick={A.onQuick} partial={flags.partial} stale={flags.stale} />
       <section className="c3m">
         {flags.stale ? <Alert intent="warning" text={t('c360.stale')} extra={<AlertAction k="det.refresh" onClick={A.onRetry as never} />} /> : null}
-        <div className="c3tabs"><Tabs items={items} active={tab} size="md" onChange={A.onTab} /></div>
+        <div className="c3tabs"><Tabs items={items} active={tab} size="md" variant="seg" onChange={A.onTab} /></div>
         {body}
       </section>
       <C3Right c={c} data={data} flags={flags} actView={perms.actView} onTab={A.onTab} onSideRetry={A.onSideRetry} />

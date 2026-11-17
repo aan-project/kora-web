@@ -70,7 +70,7 @@ export interface UsersViewProps {
   onTab(v: UsersTab): void; onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onFilters(): void; onPage(v: PgTarget): void; onRpp(n: number): void; onClear(): void;
   onView(id: string): void; onMap(src: string, role: string): void; onRetry(): void; onRefresh(): void;
   /** visible columns of the users table and the opener of the Show / hide columns drawer (the button shows only when onCols is given) */ cols?: Record<string, boolean>; onCols?: () => void;
-  /** summary stat cards above the lists (rule TB-12); shown only when given */ stats?: readonly StatItem[];
+  /** summary stat cards above the lists (rule TB-12); shown only when given */ stats?: readonly StatItem[]; /** a press on a stat card (TB-31) */ onStat?: (k: string) => void;
 }
 /** Users & Roles (rules TB-17, ID-01, ID-02, OG-06): Kora manages no account. The Users tab is a read-only list of what the identity source sends; the Role mapping tab is where the Administrator says which Kora role each source role stands for. */
 export function UsersView(p: UsersViewProps) {
@@ -136,7 +136,7 @@ export function UsersView(p: UsersViewProps) {
     </>);
   const tabs = <Tabs items={[['users', t('um.g.users'), p.rows.length], ['map', t('um.g.map')], ['roles', t('um.g.roles')], ['perm', t('um.g.perm')]]} active={p.tab} size="md" onChange={(v) => p.onTab(v as UsersTab)} />;
   return <>
-    {p.stats ? <StatCards items={p.stats} /> : null}
+    {p.stats ? <StatCards items={p.stats} onStat={p.onStat} /> : null}
     {p.issues ? <Alert intent="warning" text={fill(t('um.issue'), { n: p.issues })} extra={<Button label={t('um.g.map')} type="transparent" intent="neutral" size="sm" onClick={() => p.onTab('map')} />} /> : null}
     {p.noTeam ? <Alert intent="warning" text={t('team.alert')} extra={<AlertAction k="det.refresh" onClick={p.onRefresh as never} />} /> : null}
     <Card body={<><div className="srtabs">{tabs}</div>{p.tab === 'map' ? mapBody : p.tab === 'roles' ? rolesBody : p.tab === 'perm' ? permBody : usersBody}</>} />

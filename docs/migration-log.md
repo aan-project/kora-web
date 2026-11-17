@@ -1319,3 +1319,7 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 
 - Visual baselines updated (2026-11-15): Compare recommendations drawer is XL, the dark Tooltip border is faint, only the glyph of the Alert icon rings (still for reduced motion), segmented tabs are as wide as their label (drawer tab bar, Customer 360 left tabs); screens with those parts changed on purpose (DR-12, CD-25, CD-26, TB-30) (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 - 2.116.0 addendum: CD-27 (the glyph of the Empty and Error state icon bounces, the tile stays).
+
+- 2.117.0 (2026-11-17) Revisions TB-31 (stat cards filter), DK-24 (step layout), BT-10 (.seg .btn), CT-01 (multi-line charts), TB-29 amended (detail tabs segmented); goldens css-source, analytics (an-trend), cust360, opp-detail, rules-detail, ds-page and visual snapshots updated on purpose.
+
+- Visual baselines updated (2026-11-17): TB-31 stat cards are filters, DK-24 form layout toggle (horizontal or vertical) per page, BT-10 .seg buttons as wide as their label, CT-01 multi-line charts, TB-29 amended: detail page tabs segmented; screens with those parts changed on purpose (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

@@ -75,7 +75,7 @@ export function OppDetailView(p: OppDetailViewProps) {
         <OdOpp o={o} st={st} owner={owner} acts={D.ACTS} opps={D.OPPS} side={fx.odside} noact={fx.odnoact} actView={P.actView} onSideRetry={A.onSideRetry}
           take={<TakeBlock o={o} sel={sel} roleTake={P.take} canAct={P.canTake} canTakeIt={canTakeIt} awaiting={fx.awaiting} mkt={P.mkt} onTake={A.onTake} onAudience={A.onAudience} onBrief={A.onBrief} />} />
         {p.xr ? <XrRequests {...p.xr} /> : null}
-        <div className="c3tabs"><Tabs items={items} active={tab} size="md" onChange={A.onTab} /></div>
+        <div className="c3tabs"><Tabs items={items} active={tab} size="md" variant="seg" onChange={A.onTab} /></div>
         <div className="odbody">{body}</div>
         {sel ? <DecisionBar o={o} sel={sel} acts={D.ACTS} outs={D.OUTS} opps={D.OPPS} catalog={p.catalog} open={p.barOpen} canTakeIt={canTakeIt} canAct={P.canTake} canSelect={P.rxSelect} actView={P.actView} canRxSelect={P.canRxSelect} onToggle={A.onBar} onClear={A.onBarClear} onContinue={A.onBarContinue} /> : null}
       </>

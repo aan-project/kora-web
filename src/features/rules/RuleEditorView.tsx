@@ -3,6 +3,7 @@
 import { Fragment, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useActionMenu } from '../../design-system/components/popoverHost';
 import { usePrefs } from '../../app/providers/PrefsProvider';
+import { useFormLayout, type FormLayout } from '../../lib/formLayout';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
@@ -10,11 +11,11 @@ import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { ChangeNotice } from '../../design-system/components/ChangeNotice';
 import { Select } from '../../design-system/components/Controls';
+import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { DateField } from '../../design-system/components/Pickers';
 import { Input, Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
 import { Tooltip } from '../../design-system/components/Tooltip';
-import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { ErrorState, AlertAction } from '../../design-system/components/States';
 import { Wizard } from '../../design-system/components/Wizard';
 import { can, roleHas } from '../../domain/roles/access.ts';
@@ -55,12 +56,12 @@ const wTxt = (t: (k: string) => string, w: RxWeights): string => RX_F.map((k) =>
 
 /** srHead() in edit mode. */
 export function RuleEditorHead({ role, id, onBack }: { role: string; id: string; onBack: () => void }) {
-  const { t } = usePrefs();
+  const { t } = usePrefs(), [layout, setLayout] = useFormLayout('rule');
   const crumbs: [string, string][] = [['#/home', t('nav.home')]];
   if (role === 'adm') crumbs.push(['#/rules', t('nav.rules')]);
   crumbs.push(['#/rules', t('nav.rulesL')]);
   if (!id) crumbs.push(['#/rules/new', t('sr.titleN')]); else crumbs.push(['#/rules/' + id, id], ['#/rules/' + id + '/edit', t('sr.crumbE')]);
-  return <PageHeader crumbs={crumbs} title={id ? fill(t('sr.titleE'), { id }) : t('sr.titleN')} sub={t(roleHas(role as any, 'adm.signals') ? 'sr.noteA' : 'sr.noteP')} onBack={onBack} backLabel={t('hdr.back')} />;
+  return <PageHeader crumbs={crumbs} title={id ? fill(t('sr.titleE'), { id }) : t('sr.titleN')} sub={t(roleHas(role as any, 'adm.signals') ? 'sr.noteA' : 'sr.noteP')} onBack={onBack} backLabel={t('hdr.back')} actions={<SegmentedControl id="formlayout" aria={t('fl.t')} val={layout} onChange={(v) => setLayout(v as FormLayout)} items={[['h', t('fl.h'), 'view_week'], ['v', t('fl.v'), 'view_agenda']]} />} />;
 }
 
 /** The node menu (srNodePop). `m` is where it opens. */
@@ -277,17 +278,19 @@ export function RuleEditorView(p: RuleEditorProps) {
       <Button label={t('sr.saveD')} type="transparent" intent="neutral" disabled={S.busy || !canP('sig.propose')} title={why0} onClick={A.onSave} /></div></div>;
   const flood = S.flood ? <Alert intent="warning" text={fill(t('sr.floodT'), { p: SR_FLOOD.pct, m: SR_FLOOD.min })} /> : null;
   const cur = Math.min(Math.max(S.step || 0, 0), 4), stE = srStepErr(E, sh);
-  const stp = <Wizard id="srstp" variant="numbered" cur={cur} aria={t('sr.stp.aria')} onStep={A.onStep} steps={[
+  const [layout] = useFormLayout('rule'), vert = layout === 'v';   // DK-24: horizontal (the stepper along the top, one step at a time, Back and Next) or vertical (every step is a section of one page, a rail of the steps in the side column, no Back and Next)
+  const stp = <Wizard id="srstp" variant={vert ? 'vertical' : 'numbered'} cur={cur} aria={t('sr.stp.aria')} onStep={vert ? (i) => { A.onStep(i); document.getElementById('sbs-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } : A.onStep} steps={[
     { label: t('sr.stp.1'), sub: S.name.trim() || '—', err: stE[0] },
     { label: t('sr.stp.2'), sub: fill(t('sr.stp.cond'), { n: srLeaves(S.tree).length }), err: stE[1] },
     { label: t('sr.stp.3'), sub: S.recAll ? t('sr.cs.rec.all') : fill(t('sr.cs.rec.n'), { n: S.recSel.length }), err: stE[2] },
     { label: t('sr.stp.4'), sub: S.wOn && wChanged ? fill(t('sr.cs.w.custom'), { n: wsum }) : t('sr.cs.w.master'), err: stE[3] },
     { label: t('sr.stp.5'), sub: `${S.cool} ${t('sr.u.d')} · ${S.stale} ${t('sr.u.d')} · ${S.cap}`, err: stE[4] }]} />;
-  const body = [c1, c2, c3, c5, c6][cur];
-  const nav = <div className={`sbnav${cur === 4 ? ' last' : ''}`}>{cur > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => A.onStep(cur - 1)} /> : null}
+  const panes = [c1, c2, c3, c5, c6];
+  const body = vert ? <div className="sbstack">{panes.map((c, i) => <section key={i} id={'sbs-' + i} aria-label={t('sr.stp.' + (i + 1))}>{c}</section>)}</div> : panes[cur];
+  const nav = vert ? <Card title="" body={<div className="sbnav last">{subBtn}</div>} /> : <div className={`sbnav${cur === 4 ? ' last' : ''}`}>{cur > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => A.onStep(cur - 1)} /> : null}
     {cur < 4 ? <Button label={t('sn.next')} iconRight="arrow_forward" intent="brand" onClick={() => A.onStep(cur + 1)} /> : subBtn}</div>;
   const tips = srTipsVis(srTips(S, F, lang), p.hidden).length;
-  return <div className="sbpage"><div className="sbmain">{al}{dec}{rev}{flood}<div className="sbstw">{stp}</div>
-    <div className={`sbpane${p.stDir ? ' sb-' + p.stDir : ''}`} data-step={cur}>{body}</div></div>
-    <aside className="sbaside" aria-label={t('sr.bar.t')}><Tools F={F} nTips={tips} A={A} />{bar}{nav}</aside></div>;
+  return <div className="sbpage"><div className="sbmain">{al}{dec}{rev}{flood}{vert ? null : <div className="sbstw">{stp}</div>}
+    {vert ? body : <div className={`sbpane${p.stDir ? ' sb-' + p.stDir : ''}`} data-step={cur}>{body}</div>}</div>
+    <aside className={`sbaside${vert ? ' sbs' : ''}`} aria-label={t('sr.bar.t')}>{vert ? <div className="stpv">{stp}</div> : null}<Tools F={F} nTips={tips} A={A} />{bar}{nav}</aside></div>;
 }

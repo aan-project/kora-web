@@ -1042,11 +1042,11 @@
    "impact": "serious",
    "nodes": 5,
    "help": "Elements must meet minimum color contrast ratio thresholds",
-   "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
+   "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
-    "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
+    "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
     "a[title=\"Opportunities\"] > .on.chp-s.chp [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
-    "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
+    "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     ".chp-d.on.chp-s [<span class=\"chp chp-s chp-d on\">12</span>]"
    ]
