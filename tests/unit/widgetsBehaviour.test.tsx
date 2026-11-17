@@ -45,7 +45,7 @@ describe('interactive bits', () => {
     const { container } = P(<StatCards onStat={on} items={[{ k: 'o:all', on: true, intent: 'brand', n: 12, label: 'Total', pct: 100 }, { k: 'o:x', intent: 'info', n: 1, label: 'X', pct: 5 }, { intent: 'neutral', n: 2, label: 'Plain', pct: 1 }]} />);
     const bs = container.querySelectorAll('button.stat');
     expect(bs).toHaveLength(2);
-    expect(Array.from(bs).map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
+    expect(Array.from(bs).map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false']);   // WG-13: the Total card (`o:all`) is never shown active, even when `on` is given
     expect(container.querySelectorAll('div.stat')).toHaveLength(1);
     fireEvent.click(bs[1]!);
     expect(on).toHaveBeenCalledWith('o:x');

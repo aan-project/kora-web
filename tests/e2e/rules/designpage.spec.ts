@@ -48,8 +48,8 @@ test('[DS-12] the chevron stepper in dark mode: the finished step is not white a
 test('[DS-17] the Widget section shows the name of every variant next to it: a label (the component name) on the left, the widget on the right', async ({ page }) => {
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await open(page, vp); const sec = page.locator('#ds-widgets'); await sec.scrollIntoViewIfNeeded();
-    const rows = sec.locator('.dsx').filter({ has: page.locator('.wgrid') }); expect(await rows.count()).toBe(17);   // 3 KPI + 4 compact + 5 trend + 5 share and progress
-    const names = await rows.locator('.dsl').allTextContents(); for (const n of ['KPI', 'WIconStat', 'WRingStat', 'WSolid', 'WCompact', 'WTrend', 'WArea', 'WLine', 'WBars', 'WDonut', 'WSegments', 'WGauge', 'WProgressList', 'WRingList']) expect(names.some((x) => x.includes(n)), `${n} at ${vp.width}`).toBe(true);
+    const rows = sec.locator('.dsx').filter({ has: page.locator('.wgrid') }); expect(await rows.count()).toBe(18);   // 2.121: the stat card has the look Soft (StatSoft, WG-11); before: 3 KPI + 4 compact + 5 trend + 5 share and progress
+    const names = await rows.locator('.dsl').allTextContents(); for (const n of ['KPI', 'StatIcon', 'StatRing', 'StatSolid', 'StatSoft', 'KpiCompact', 'KpiTrend', 'WArea', 'WLine', 'WBars', 'WDonut', 'WSegments', 'WGauge', 'WProgressList', 'WRingList']) expect(names.some((x) => x.includes(n)), `${n} at ${vp.width}`).toBe(true);
     expect(await sec.locator('.wgrid, .kpi, .stats').evaluateAll((g) => g.filter((x) => !x.closest('.dsx')).length), 'no widget, KPI or stat card outside a labelled row').toBe(0);
     expect((await sec.locator('.dsx .dsl').allTextContents()).some((x) => x.includes('StatCards')), 'the stat cards have their row').toBe(true);
     const b = await rows.first().evaluate((r) => { const l = r.querySelector('.dsl')!.getBoundingClientRect(), v = r.querySelector('.wgrid')!.getBoundingClientRect(); return { lx: l.left, vx: v.left, ly: l.top, vy: v.top }; });
@@ -76,4 +76,16 @@ test('[DS-18] the version chip of What\'s new shows the whole version (v2.29), a
     const m = await chip.evaluate((e) => ({ sw: e.scrollWidth, cw: e.clientWidth, w: e.getBoundingClientRect().width, h: e.getBoundingClientRect().height, shrink: getComputedStyle(e).flexShrink }));
     expect(m.shrink).toBe('0'); expect(m.sw, `${vp.width}: the text fits`).toBeLessThanOrEqual(m.cw + 1); expect(m.w, 'a pill, wider than high').toBeGreaterThan(m.h + 8);
   }
+});
+
+// DS-28 (owner 2026-11-17): a change of the language keeps the page in view where it is on the screen (the pages are in A to Z order of the language shown, so the order changes).
+test('[DS-28] changing the language does not move the page in view', async ({ page }) => {
+  await open(page, { width: 1440, height: 900 }); await page.goto('/#/design/stat'); await expect(page.locator('#ds-stat')).toBeAttached({ timeout: 25000 }); await page.waitForTimeout(800);
+  const sec = page.locator('#ds-stat'); await sec.scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 500)); await page.waitForTimeout(600);
+  const top = async () => (await sec.boundingBox())!.y;
+  const before = await top();
+  await page.locator('.sb .lgt button[lang="id"]').first().click(); await page.waitForTimeout(800);
+  const after = await top(); expect(Math.abs(after - before), `before ${before}, after ${after}`).toBeLessThan(80);
+  await page.locator('.sb .lgt button[lang="en"]').first().click(); await page.waitForTimeout(800);
+  const back = await top(); expect(Math.abs(back - before), `before ${before}, back ${back}`).toBeLessThan(80);
 });

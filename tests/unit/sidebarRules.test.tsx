@@ -2,6 +2,7 @@
 //  R1 list / overview pages: expanded (or collapsed when the stored preference says so)   R2 a detail page collapses it   R3 back to a list: the preference applies again
 //  R4 narrow window (< 1100px) collapses it   R5 the edge button toggles it: on a list page it stores the preference, elsewhere it only overrides the current page
 //  R6 a collapsed sidebar expands on hover / focus as an overlay (232px over 68px) but not right after the edge button was clicked   R7 (removed 1.87) tip card: title + text + action, only when expanded
+import { prefsKeyOf } from '../../src/app/providers/PrefsProvider';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
@@ -36,7 +37,7 @@ const signIn = (role: string) => {
 const wide = (w: number) => Object.defineProperty(window, 'innerWidth', { configurable: true, value: w });
 const coll = () => document.querySelector('.shell')!.classList.contains('coll');
 const edge = () => screen.getByTestId('sb-edge');
-const prefs = () => JSON.parse(localStorage.getItem('kora.react.prefs') || '{}') as { sidebar?: string };
+const prefs = () => JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf()) || '{}') as { sidebar?: string };
 const css = readFileSync('src/design-system/styles/11-sidebar-collapsed-by-default-expands-on.css', 'utf8') + readFileSync('src/design-system/styles/39-sidebar-groups-level-2-3-sidenav.css', 'utf8');
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); wide(1440); });

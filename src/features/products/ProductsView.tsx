@@ -1,5 +1,6 @@
 // Products & rates, the list (rule PD-04): the List pattern WITHOUT a card: stat cards, toolbar, tabs of the eight categories, chips of the sub classes, the table with a frozen product and action column, Pagination, note.
 // Presentational: the list state and the handlers come from the page. Rates and fees are shown as the source sends them; nothing here edits them (PD-02).
+import { trendCls } from '../../domain/widgets';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -113,7 +114,7 @@ export function ProductsView(p: ProductsViewProps) {
         {vis('issuer') ? <td style={{ whiteSpace: 'normal', minWidth: '160px', overflowWrap: 'anywhere' }}>{ISSUERS[x.issuer] ?? x.issuer}</td> : null}
         {vis('risk') ? <td>{risk(x)}</td> : null}
         {!p.admin && vis('avail') ? availCell(x, '') : null}
-        {spec.map((c) => (vis(c.k) ? <td key={c.k} className={numCls(c.k)}>{fmtVal(x, c.k, c.kind, lang, t)}</td> : null))}
+        {spec.map((c) => (vis(c.k) ? <td key={c.k} className={numCls(c.k) + (c.kind === 'pcts' ? ' ' + trendCls(x.m[c.k]) : '')}>{fmtVal(x, c.k, c.kind, lang, t)}</td> : null))}
         {vis('customers') ? <td className="num">{p.holders(x)}</td> : null}
         {p.admin && vis('avail') ? availCell(x, 'fr fa') : null}
         <td className="fr" style={p.admin ? AC : undefined}><div className="acts"><LinkButton label={t('tbl.view')} href={'#/catalog/' + x.code} type="transparent" size={ts} /></div></td>

@@ -26,10 +26,10 @@ const RENDER: Record<string, (a: any[]) => ReactElement> = {
   DonutSegs: ([segs, o]) => <W.DonutSegs segs={segs} {...h(o)} inner={raw(o?.inner)} />,
   KPI: ([o]) => <W.KPI {...h(o)} />,
   StatCards: ([items, size]) => <W.StatCards items={items.map((x: any) => ({ ...x }))} size={size} />,
-  WTrend: ([o]) => <W.WTrend {...h(o)} />, WIconStat: ([o]) => <W.WIconStat {...h(o)} />, WRingStat: ([o]) => <W.WRingStat {...h(o)} />,
+  WTrend: ([o]) => <W.KpiTrend {...h(o)} />, WIconStat: ([o]) => <W.StatIcon {...h(o)} />, WRingStat: ([o]) => <W.StatRing {...h(o)} />,
   WArea: ([o]) => <W.WArea {...h(o)} />, WDonut: ([o]) => <W.WDonut {...h(o)} />, WBars: ([o]) => <W.WBars {...h(o)} />, WLine: ([o]) => <W.WLine {...h(o)} />,
   WProgressList: ([o]) => <W.WProgressList {...h(o)} />, WGauge: ([o]) => <W.WGauge {...h(o)} />, WRingList: ([o]) => <W.WRingList {...h(o)} />,
-  WSolid: ([o]) => <W.WSolid {...h(o)} />, WSegments: ([o]) => <W.WSegments {...h(o)} />, WCompact: ([o]) => <W.WCompact {...h(o)} />,
+  WSolid: ([o]) => <W.StatSolid {...h(o)} />, WSegments: ([o]) => <W.WSegments {...h(o)} />, WCompact: ([o]) => <W.KpiCompact {...h(o)} />,
 };
 
 beforeEach(() => { localStorage.clear(); });

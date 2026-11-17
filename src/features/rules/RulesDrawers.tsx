@@ -1,4 +1,5 @@
 // The Signal-rules drawers: the result drawer "View result" (prototype srResBase / srResTree / srResDrawer) (the governance drawer is gone with the maker-checker, rule RL-02). Presentational.
+import { trendCls } from '../../domain/widgets';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -108,11 +109,11 @@ function srResParts({ B, X, ctx, env, inScope, deny, actions: A, inDrawer }: SrR
   const seeAll = ROLES[ctx.role].scope === 'none', pre = X.preset || 'live', ev = srEval(R, d, { preset: pre }, fx), base = B.base ? srEval(B.base, d, { preset: pre }, fx) : null;
   const lim = Number((R.g || {}).stale) || 2, tab = X.tab || 'match';
   const kp = <div className="kpis k5">
-    <KPI label={t('sr.res.kE')} n={ev.evald} note={fill(t('sr.res.kEn'), { n: ev.basis })} intent="neutral" />
-    <KPI label={t('sr.res.kM')} n={ev.matched} note={fill(t('sr.res.k1n'), { p: ev.pct, e: ev.evald })} intent="brand" />
-    <KPI label={t('sr.res.kN')} n={ev.nomatch} note={t('sr.res.kNn')} intent="neutral" />
-    <KPI label={t('sr.res.kU')} n={ev.ne} note={fill(t('sr.res.kUn'), { s: ev.neStale, m: ev.neMiss })} intent={ev.ne ? 'warning' : 'neutral'} />
-    <KPI label={t('sr.res.kR')} n={ev.pct + '%'} note={fill(t('sr.res.kRn'), { x: SR_FLOOD.pct })} intent={ev.flood ? 'warning' : 'success'} /></div>;
+    <KPI slot="kpiCard" label={t('sr.res.kE')} n={ev.evald} note={fill(t('sr.res.kEn'), { n: ev.basis })} intent="neutral" />
+    <KPI slot="kpiCard" label={t('sr.res.kM')} n={ev.matched} note={fill(t('sr.res.k1n'), { p: ev.pct, e: ev.evald })} intent="brand" />
+    <KPI slot="kpiCard" label={t('sr.res.kN')} n={ev.nomatch} note={t('sr.res.kNn')} intent="neutral" />
+    <KPI slot="kpiCard" label={t('sr.res.kU')} n={ev.ne} note={fill(t('sr.res.kUn'), { s: ev.neStale, m: ev.neMiss })} intent={ev.ne ? 'warning' : 'neutral'} />
+    <KPI slot="kpiCard" label={t('sr.res.kR')} n={ev.pct + '%'} note={fill(t('sr.res.kRn'), { x: SR_FLOOD.pct })} intent={ev.flood ? 'warning' : 'success'} /></div>;
   const rsi = (w: boolean, x: string) => <p className={`rsi${w ? ' warn' : ''}`}><Icon name={w ? 'warning_amber' : 'info'} /><span>{x}</span></p>;
   const tool = <div className="rw sbrt"><span className="mut">{t('sr.pre.t')}</span><Select opts={SR_PRESETS.map((k) => [k, t('sr.pre.' + k)] as [string, string])} val={pre} size="md" aria={t('sr.pre.t')} onChange={A.onPreset} />
     <Button label={t('sr.res.refresh')} icon="refresh" type="outlined" intent="neutral" size="md" onClick={A.onRefresh} /><span className="mut">{fill(t('sr.res.ms'), { n: ev.ms })}</span></div>;
@@ -123,7 +124,7 @@ function srResParts({ B, X, ctx, env, inScope, deny, actions: A, inDrawer }: SrR
     const tag = rel == null ? (ev.matched ? 'sr.imp.fromZero' : 'sr.imp.same') : rel >= 1.5 ? 'sr.imp.broader' : rel <= 0.5 ? 'sr.imp.narrower' : 'sr.imp.similar';
     imp = <Card title={t('sr.imp.t')} body={<>
       <div className="g3"><DetailRow label={fill(t('sr.imp.live'), { v: B.base.ver })}><span className="fw6">{base.matched}</span></DetailRow><DetailRow label={t('sr.imp.draft')}><span className="fw6">{ev.matched}</span></DetailRow>
-        <DetailRow label={t('sr.imp.delta')}><span className="fw6">{ev.matched - base.matched >= 0 ? '+' : ''}{ev.matched - base.matched}</span> <span className="mut">(+{gain} / −{lost})</span></DetailRow></div>
+        <DetailRow label={t('sr.imp.delta')}><span className={`fw6 ${trendCls(ev.matched - base.matched)}`.trim()}>{ev.matched - base.matched >= 0 ? '+' : ''}{ev.matched - base.matched}</span> <span className="mut">(+{gain} / −{lost})</span></DetailRow></div>
       {rsi(tag === 'sr.imp.broader' || tag === 'sr.imp.narrower' || tag === 'sr.imp.fromZero', t(tag))}</>} />;
   }
   const nt: [string, string][] = [];

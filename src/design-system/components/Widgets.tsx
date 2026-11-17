@@ -1,8 +1,8 @@
 // Port of the chart widgets: Delta, Spark, Ring, DonutSegs, KPI, StatCards and W* (golden: baseline/golden/ui-kit.widgets.json). Geometry lives in domain/widgets.ts.
 import type { CSSProperties, ReactNode } from 'react';
 import { fill } from '../../i18n/fill';
-import { usePrefs } from '../../app/providers/PrefsProvider';
-import { barHeight, deltaModel, dirOf, donutArcs, gaugeModel, intentOfDir, progressPct, ringModel, segTotal, sparkModel, statPct, wgN } from '../../domain/widgets';
+import { usePrefs, usePrefsOptional } from '../../app/providers/PrefsProvider';
+import { barHeight, deltaModel, dirOf, donutArcs, gaugeModel, chartIntentOfDelta, intentOfDir, progressPct, ringModel, segTotal, sparkModel, statPct, wgN } from '../../domain/widgets';
 import { localeOf } from '../../lib/dateFormat';
 import { Icon } from './Icon';
 import { IconTile } from './Hints';
@@ -65,30 +65,53 @@ export function DonutSegs({ segs, size = 140, stroke = 22, inner, label = '' }: 
 const WgHead = ({ title, actions }: { title: string; actions?: ReactNode }) => <div className="wg-h"><h3 className="wg-ht">{title}</h3>{actions}</div>;
 const WgDot = ({ intent }: { intent: string }) => <i className={`wg-dot i-${intent}`} aria-hidden="true" />;
 
-export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1, spark, intent = 'brand' }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; label: string; n: ReactNode; note?: string; size?: string; delta?: unknown; good?: number; spark?: readonly unknown[]; intent?: string }) {
+export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1, spark, intent = 'brand', slot = 'kpiPage', variant }: { /** the place of the card (rule PP-05): the look comes from My Preferences */ slot?: 'kpiPage' | 'kpiCard'; /** a look that does not depend on the place (Design page): card, solid or compact */ variant?: string; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; label: string; n: ReactNode; note?: string; size?: string; delta?: unknown; good?: number; spark?: readonly unknown[]; intent?: string }) {
+  const pf = usePrefsOptional(), v = variant ?? pf?.prefs.cards[slot] ?? 'card';
+  if (v === 'compact') return <KpiCompact animate={animate} title={label} value={n} label={note} spark={spark} intent={intent} delta={delta} good={good} />;
+  if (v === 'trend' && (spark || delta != null)) return <KpiTrend animate={animate} title={label} value={n} spark={spark} delta={delta} good={good} note={note} />;
   return (
     <div className={`kpi s-${size}${spark ? ' has-sp' : ''}`}>
       <span className="l">{label}</span><span className="n"><Cnt v={n} animate={animate} />{delta != null ? <> <Delta v={delta} good={good} /></> : null}</span>
-      {note ? <span className="mut">{note}</span> : null}{spark ? <Spark vals={spark} intent={intent} h={32} label={label} /> : null}
+      {note ? <span className="mut">{note}</span> : null}{spark ? <Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} h={32} label={label} /> : null}
     </div>
   );
 }
 
 export interface StatItem { k?: string; on?: boolean; intent: string; label: string; n: ReactNode; pct?: number; icon?: string }
-export function StatCards({ animate = true, items, size = SZ, onStat }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; items: readonly StatItem[]; size?: string; onStat?: (k: string) => void }) {
+/** The colours of the stat cards of one row (rule WG-06, owner 2026-11-17): no two cards of a row have the same colour. A card keeps the intent it was given when it is the only one with it;
+ *  a card that repeats an intent takes the next colour of the palette that no card of the row uses. */
+const STAT_PALETTE = ['brand', 'info', 'success', 'warning', 'purple', 'cyan', 'danger', 'secondary', 'neutral'] as const;
+export function statIntents(given: readonly string[]): string[] {
+  if (given.length < 2) return [...given];
+  const taken = new Set<string>(), keep = given.map((g) => { if (taken.has(g)) return false; taken.add(g); return true; });
+  return given.map((g, i) => { if (keep[i]) return g; const n = STAT_PALETTE.find((c) => !taken.has(c)); if (!n) return g; taken.add(n); return n; });
+}
+/** The Total card of a row (`all`, `c:all` ...): it stands for no filter. */
+const isAllStat = (k?: string): boolean => k === 'all' || (k != null && k.endsWith(':all'));
+/** The icon of a stat card that was given none, by its intent (the looks Icon, Solid and Soft need one). */
+const STAT_ICONS: Record<string, string> = { brand: 'list_alt', success: 'check_circle', warning: 'schedule', danger: 'priority_high', info: 'info', purple: 'category', cyan: 'insights', secondary: 'label', neutral: 'remove_circle_outline' };
+export function StatCards({ animate = true, items, size = SZ, onStat, slot = 'statList', variant }: { /** the place of the cards (rule PP-05): the look comes from My Preferences */ slot?: 'statList' | 'statDetail' | 'statOther'; /** a look that does not depend on the place (Design page): ring, bar or plain */ variant?: string; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; items: readonly StatItem[]; size?: string; onStat?: (k: string) => void }) {
+  const pf = usePrefsOptional(), look = variant ?? pf?.prefs.cards[slot] ?? 'ring';
   return (
     <div className="stats">
       {items.map((x, i) => {
+        const intent = statIntents(items.map((y) => y.intent))[i]!, v = look;
         const p = statPct(x.pct), b = !!x.k;
+        const click = b ? () => onStat?.(x.k!) : undefined;
+        const on = !!x.on && !isAllStat(x.k);   // the Total card is never shown active (WG-13): with no filter nothing is active, and pressing it clears the filter
+        if (v === 'icon') return <StatIcon key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} onClick={click} pressed={on} />;
+        if (v === 'soft') return <StatSoft key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} onClick={click} pressed={on} />;
+        if (v === 'solid') return <StatSolid key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} onClick={click} pressed={on} />;
+        if (v === 'percent') return <StatRing key={x.k ?? i} animate={animate} pct={p} intent={intent} label={x.label} note={String(x.n)} onClick={click} pressed={on} />;
         const inner = (
           <>
             <span className="sring" role="progressbar" aria-valuenow={p} aria-valuemin={0} aria-valuemax={100} aria-label={`${x.label}: ${p}%`} style={{ '--seg-from': p } as CSSProperties}><span className="fw6"><Cnt v={p} animate={animate} /><small>%</small></span></span>
             <span className="nv"><span className="l">{x.label}</span><span className="n"><Cnt v={x.n} animate={animate} /></span></span>
           </>
         );
-        const cls = `stat i-${x.intent} s-${size}${b ? ' act' : ''}`;
+        const cls = `stat i-${intent} s-${size}${b ? ' act' : ''}`;
         return b
-          ? <button key={x.k} type="button" className={cls} aria-pressed={!!x.on} onClick={() => onStat?.(x.k!)}>{inner}</button>
+          ? <button key={x.k} type="button" className={cls} aria-pressed={on} onClick={() => onStat?.(x.k!)}>{inner}</button>
           : <div key={i} className={cls}>{inner}</div>;
       })}
     </div>
@@ -97,29 +120,34 @@ export function StatCards({ animate = true, items, size = SZ, onStat }: { /** co
 
 const Fw = ({ children }: { children: ReactNode }) => <span className="fw6">{children}</span>;
 
-export function WTrend({ animate = true, title, value, spark, delta, good = 1, note }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; title: string; value: string; spark: readonly unknown[]; delta?: unknown; good?: number; note?: string }) {
+export function KpiTrend({ animate = true, title, value, spark, delta, good = 1, note }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; title: string; value: ReactNode; spark?: readonly unknown[]; delta?: unknown; good?: number; note?: string }) {
   const { prefs } = usePrefs();
   const dir = dirOf(delta), intent = intentOfDir(dir, good);
   return (
     <section className="wg wg-trend">
-      <div className="wg-tr"><div className="wg-c"><span className="wg-t">{title}</span><span className="wg-v wg-big"><Cnt v={value} animate={animate} /></span></div><div className="wg-sp"><Spark vals={spark} intent={intent} h={44} label={title} /></div></div>
-      <div className={`wg-f i-${intent}`}><Icon name={dir > 0 ? 'trending_up' : dir < 0 ? 'trending_down' : 'trending_flat'} /><Fw>{(dir > 0 ? '+' : dir < 0 ? '−' : '') + Math.abs(wgN(delta)).toLocaleString(localeOf(prefs.lang)) + '%'}</Fw><span>{note || ''}</span></div>
+      <div className="wg-tr"><div className="wg-c"><span className="wg-t">{title}</span><span className="wg-v wg-big"><Cnt v={value} animate={animate} /></span></div>{spark ? <div className="wg-sp"><Spark vals={spark} intent={intent} h={44} label={title} /></div> : null}</div>
+      {delta == null ? (note ? <div className="wg-n">{note}</div> : null) : <div className={`wg-f i-${intent}`}><Icon name={dir > 0 ? 'trending_up' : dir < 0 ? 'trending_down' : 'trending_flat'} /><Fw>{(dir > 0 ? '+' : dir < 0 ? '−' : '') + Math.abs(wgN(delta)).toLocaleString(localeOf(prefs.lang)) + '%'}</Fw><span>{note || ''}</span></div>}
     </section>
   );
 }
-export function WIconStat({ animate = true, icon, intent = 'brand', value, label, delta, good = 1 }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; intent?: string; value: string; label: string; delta?: unknown; good?: number }) {
-  return <section className="wg wg-row"><IconTile icon={icon} intent={intent} /><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-t">{label}</span></div>{delta != null ? <D v={delta} good={good} /> : null}</section>;
+/** The root of a number card: a `section`, or a `button` (a filter: TB-31) when the card has `onClick`. */
+function WgRoot({ cls, intent, onClick, pressed, children }: { cls: string; intent?: string; onClick?: () => void; pressed?: boolean; children: ReactNode }) {
+  // a filter carries its intent on the card itself: the soft border and the soft background of the active state use its colour (WG-12)
+  return onClick ? <button type="button" className={`${cls} wg-act${intent && !cls.includes(' i-') ? ' i-' + intent : ''}`} aria-pressed={!!pressed} onClick={onClick}>{children}</button> : <section className={cls}>{children}</section>;
 }
-export function WRingStat({ animate = true, pct, label, intent = 'brand', note }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; pct: unknown; label: string; intent?: string; note?: string }) {
+export function StatIcon({ animate = true, icon, intent = 'brand', value, label, delta, good = 1, onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; intent?: string; value: ReactNode; label: string; delta?: unknown; good?: number }) {
+  return <WgRoot cls="wg wg-row" intent={intent} onClick={onClick} pressed={pressed}><IconTile icon={icon} intent={intent} /><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-t">{label}</span></div>{delta != null ? <D v={delta} good={good} /> : null}</WgRoot>;
+}
+export function StatRing({ animate = true, pct, label, intent = 'brand', note, onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; pct: unknown; label: string; intent?: string; note?: string }) {
   return (
-    <section className="wg wg-row"><Ring pct={pct} intent={intent} size={48} stroke={7} label={label + ' ' + Math.round(wgN(pct)) + '%'} />
-      <div className="wg-c"><span className="wg-v"><Cnt v={Math.round(wgN(pct)) + '%'} animate={animate} /></span><span className="wg-t">{label}</span>{note ? <span className="wg-n">{note}</span> : null}</div></section>
+    <WgRoot cls="wg wg-row" intent={intent} onClick={onClick} pressed={pressed}><Ring pct={pct} intent={intent} size={48} stroke={7} label={label + ' ' + Math.round(wgN(pct)) + '%'} />
+      <div className="wg-c"><span className="wg-v"><Cnt v={Math.round(wgN(pct)) + '%'} animate={animate} /></span><span className="wg-t">{label}</span>{note ? <span className="wg-n">{note}</span> : null}</div></WgRoot>
   );
 }
 export function WArea({ animate = true, icon, intent = 'brand', label, value, delta, good = 1, spark }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; intent?: string; label: string; value: string; delta?: unknown; good?: number; spark: readonly unknown[] }) {
   return (
     <section className="wg"><div className="wg-row0"><IconTile icon={icon} intent={intent} /><div className="wg-c"><span className="wg-t">{label}</span><span className="wg-v"><Cnt v={value} animate={animate} /></span></div>{delta != null ? <D v={delta} good={good} /> : null}</div>
-      <Spark vals={spark} intent={intent} w={280} h={96} area dot label={label} /></section>
+      <Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} w={280} h={96} area dot label={label} /></section>
   );
 }
 export function WDonut({ animate = true, pct, center, value, label, intent = 'brand' }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; pct: unknown; center?: string; value: string; label: string; intent?: string }) {
@@ -134,7 +162,7 @@ export function WBars({ animate = true, title, value, delta, good = 1, note, val
   return (
     <section className="wg"><WgHead title={title} actions={actions} />
       <div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-n">{delta != null ? <><Delta v={delta} good={good} /> </> : null}{note || ''}</span></div>
-      <div className={`wg-bars i-${intent}`} role="img" aria-label={title + ': ' + labels.map((l, i) => l + ' ' + vals[i]).join(', ')}>
+      <div className={`wg-bars i-${chartIntentOfDelta(delta, intent)}`} role="img" aria-label={title + ': ' + labels.map((l, i) => l + ' ' + vals[i]).join(', ')}>
         {vals.map((v, i) => <span key={i} className="wg-b"><i className={i === h ? 'wg-hi' : ''} style={{ height: `${barHeight(v, mx)}%` }} /><small>{labels[i] || ''}</small></span>)}
       </div></section>
   );
@@ -143,7 +171,7 @@ export function WLine({ animate = true, title, value, delta, good = 1, note, spa
   return (
     <section className="wg"><WgHead title={title} actions={actions} />
       <div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} />{delta != null ? <> <Delta v={delta} good={good} /></> : null}</span>{note ? <span className="wg-n">{note}</span> : null}</div>
-      <Spark vals={spark} intent={intent} w={280} h={110} area label={title} />
+      <Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} w={280} h={110} area label={title} />
       {labels.length ? <div className="wg-xl">{labels.map((l, i) => <small key={i}>{l}</small>)}</div> : null}</section>
   );
 }
@@ -184,8 +212,11 @@ export function WRingList({ animate = true, title, items, actions }: { /** count
       ))}</div></section>
   );
 }
-export function WSolid({ animate = true, icon, value, label, delta, good = 1, intent = 'brand' }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; value: string; label: string; delta?: unknown; good?: number; intent?: string }) {
-  return <section className={`wg wg-row wg-solid i-${intent}`}><span className="wg-si"><Icon name={icon} /></span><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-t">{label}</span></div>{delta != null ? <D v={delta} good={good} /> : null}</section>;
+export function StatSolid({ animate = true, icon, value, label, delta, good = 1, intent = 'brand', onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; value: ReactNode; label: string; delta?: unknown; good?: number; intent?: string }) {
+  return <WgRoot cls={`wg wg-row wg-solid i-${intent}`} onClick={onClick} pressed={pressed}><span className="wg-si"><Icon name={icon} /></span><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-t">{label}</span></div>{delta != null ? <D v={delta} good={good} /> : null}</WgRoot>;
+}
+export function StatSoft({ animate = true, icon, value, label, delta, good = 1, intent = 'brand', onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; value: ReactNode; label: string; delta?: unknown; good?: number; intent?: string }) {
+  return <WgRoot cls={`wg wg-row wg-soft i-${intent}`} onClick={onClick} pressed={pressed}><IconTile icon={icon} intent={intent} /><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-t">{label}</span></div>{delta != null ? <D v={delta} good={good} /> : null}</WgRoot>;
 }
 export function WSegments({ title, segs, center, actions }: { title: string; segs: readonly Seg[]; center?: string; actions?: ReactNode }) {
   const tot = segTotal(segs);
@@ -195,9 +226,9 @@ export function WSegments({ title, segs, center, actions }: { title: string; seg
         <ul className="wg-lg">{segs.map((x, i) => <li key={i}><WgDot intent={x.intent} /><span>{x.label}</span><Fw>{Math.round(wgN(x.v) / tot * 100)}%</Fw></li>)}</ul></div></section>
   );
 }
-export function WCompact({ animate = true, title, value, label, spark, intent = 'brand' }: { /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; title: string; value: string; label: string; spark: readonly unknown[]; intent?: string }) {
+export function KpiCompact({ animate = true, title, value, label, spark, intent = 'brand', delta, good = 1 }: { /** the change: a chip beside the value (only when it is given: a card whose number does not go up or down has none) and the colour of the sparkline (WG-09) */ delta?: unknown; good?: number; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; title: string; value: ReactNode; label?: string; spark?: readonly unknown[]; intent?: string }) {
   return (
     <section className="wg"><WgHead title={title} />
-      <div className="wg-tr"><div className="wg-c"><span className="wg-v wg-sml"><Cnt v={value} animate={animate} /></span><span className="wg-t">{label}</span></div><div className="wg-sp"><Spark vals={spark} intent={intent} h={36} dot label={title} /></div></div></section>
+      <div className="wg-tr"><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} />{delta != null ? <> <Delta v={delta} good={good} /></> : null}</span>{label ? <span className="wg-t">{label}</span> : null}</div>{spark ? <div className="wg-sp"><Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} h={36} dot label={title} /></div> : null}</div></section>
   );
 }

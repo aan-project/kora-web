@@ -93,7 +93,7 @@ export function TxTab(p: TxTabProps) {
         <Pagination total={all.length} start={pg.start} shown={pg.rows.length} pages={pg.pages} page={pg.page} rpp={O.rpp} size={size} onPage={A.onPage} onRpp={A.onRpp} />
       </>);
   }
-  const stats = <StatCards items={txStatItems(p.base, O).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => A.onStat(k.slice(2))} />;
+  const stats = <StatCards slot="statDetail" items={txStatItems(p.base, O).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => A.onStat(k.slice(2))} />;
   return <>{stats}<Card body={kit} /></>;
 }
 

@@ -1,11 +1,12 @@
 // Rule guards BT-10, CT-01, TB-31 and the detail-page part of TB-29 (owner revisions 2026-11-17, DS 2.117.0). Do not weaken a test to make it pass.
+import { wgPath } from '../../../src/domain/widgets';
 import { readFileSync } from 'node:fs';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
 import { DetectionView } from '../../../src/features/admin/RulesCfgView';
 import { FormShell } from '../../../src/features/shared/FormShell';
-import { chartBase, multiLine, withChart } from '../../../src/design-system/adapters/chartBase';
+import { chartBase, multiLine, legendBottom, withChart } from '../../../src/design-system/adapters/chartBase';
 
 afterEach(() => { cleanup(); localStorage.clear(); });
 const drawer = readFileSync('src/design-system/styles/08-drawer.css', 'utf8');
@@ -13,14 +14,21 @@ describe('Revisions of 2026-11-17', () => {
   it('[BT-10] the buttons of a choice group (.seg) are as wide as their label: no flex on .seg .btn', () => {
     expect(drawer).toContain('.seg{display:flex;gap:8px;flex-wrap:wrap}'); expect(drawer).not.toMatch(/\.seg \.btn\{[^}]*flex/);
   });
-  it('[CT-01] every line or area chart is the Opportunity trend look: straight 2px lines, no markers, a shared tooltip, the legend on top with more than one series; bars, donuts and mixed charts keep their own look', () => {
+  it('[CT-01] every line or area chart is the Opportunity trend look: smooth 2px lines, no markers, a shared tooltip; bars, donuts and mixed charts keep their own look', () => {
     const b = chartBase(false, () => 'x');
     const two = withChart(b, { type: 'area' }, { series: [{ name: 'a', data: [1] }, { name: 'b', data: [2] }], stroke: { curve: 'smooth', width: 3 }, markers: { size: 4 }, legend: { position: 'bottom' } }) as Record<string, Record<string, unknown>>;
-    expect(two.stroke).toMatchObject({ curve: 'straight', width: 2 }); expect(two.fill).toMatchObject({ type: 'solid', opacity: 0.12 }); expect(two.markers).toMatchObject({ size: 0 }); expect(two.legend).toMatchObject({ position: 'top' }); expect(two.tooltip).toMatchObject({ shared: true, intersect: false });
-    const one = withChart(b, { type: 'area' }, { series: [{ name: 'a', data: [1] }] }) as Record<string, Record<string, unknown>>; expect(one.stroke).toMatchObject({ curve: 'straight' }); expect(one.tooltip).toMatchObject({ shared: true, intersect: false }); expect(one.legend).toBeUndefined();
+    expect(two.stroke).toMatchObject({ curve: 'smooth', width: 2 }); expect(two.fill).toMatchObject({ type: 'solid', opacity: 0.12 }); expect(two.markers).toMatchObject({ size: 0 }); expect(two.tooltip).toMatchObject({ shared: true, intersect: false });
+    const one = withChart(b, { type: 'area' }, { series: [{ name: 'a', data: [1] }] }) as Record<string, Record<string, unknown>>; expect(one.stroke).toMatchObject({ curve: 'smooth' }); expect(one.tooltip).toMatchObject({ shared: true, intersect: false }); expect(one.legend).toBeUndefined(); expect(legendBottom({ legend: { position: 'top' } }).legend).toMatchObject({ position: 'bottom' }); expect(legendBottom({ legend: { show: false } }).legend).toMatchObject({ show: false });   // CT-02
     const bar = withChart(b, { type: 'bar' }, { series: [{ name: 'a', data: [1] }, { name: 'b', data: [2] }] }) as Record<string, unknown>; expect(bar.tooltip).toBeUndefined();
     const mixed = withChart(b, { type: 'line' }, { series: [{ name: 'a', type: 'candlestick', data: [] }, { name: 'b', type: 'bar', data: [] }] }) as Record<string, unknown>; expect(mixed.tooltip).toBeUndefined();
     expect(multiLine({ chart: { type: 'donut' }, series: [1, 2] })).toEqual({ chart: { type: 'donut' }, series: [1, 2] });
+    expect(wgPath([[0, 0], [10, 8], [20, 2], [30, 9]])).toContain(' C');   // the SVG lines of the widgets and the sparklines are smooth curves too
+    for (const f of ['src/domain/cust360Tabs.ts', 'src/domain/home/mktHome.ts', 'src/features/products/charts.ts', 'src/domain/analytics/anState.ts']) expect(readFileSync(f, 'utf8'), f).toContain('withChart(');   // every Apex line chart goes through withChart
+  });
+  it('[CT-02] the legend of every chart is under the chart; a hidden legend stays hidden; withChart does it for every builder', () => {
+    const b = chartBase(false, () => 'x');
+    for (const type of ['area', 'line', 'bar', 'donut'] as const) expect((withChart(b, { type }, { series: [{ name: 'a', data: [1] }, { name: 'b', data: [2] }], legend: { position: 'top' } }) as Record<string, Record<string, unknown>>).legend).toMatchObject({ position: 'bottom' });
+    expect((withChart(b, { type: 'bar' }, { series: [{ name: 'a', data: [1] }], legend: { show: false } }) as Record<string, Record<string, unknown>>).legend).toMatchObject({ show: false });
   });
   it('[TB-29] the tab bar of a detail page is segmented (see tabvariant.rules.test.ts)', () => { expect(readFileSync('src/features/rules/RuleDetailView.tsx', 'utf8')).toMatch(/<div className="c3tabs srtabs"><Tabs [^>]*variant="seg"/); });
   it('[TB-31] every stat card of a list page is wired to its table: each page that shows StatCards passes onStat (the Design page is the only exception)', () => {

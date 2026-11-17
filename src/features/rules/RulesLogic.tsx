@@ -1,4 +1,5 @@
 // Shared pieces of the Signal-rules pages: the readable condition list (srSumHtml / srCondList), the findings panel (srFindHtml) and the change table (Object, Before, After).
+import { trendCls } from '../../domain/widgets';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
@@ -35,7 +36,7 @@ export function SrDiffTable({ rows, matched }: { rows: readonly SrDiffRow[]; mat
   const d = matched ? matched[1] - matched[0] : 0;
   return <Table head={<><th>{t('lg.th.obj')}</th><th>{t('lg.before')}</th><th>{t('lg.after')}</th></>} minW={480}
     rows={<>{rows.map((c, k) => <tr key={k}><td>{t(c[0])}</td><td>{c[1]}</td><td>{c[2]}</td></tr>)}
-      {matched ? <tr data-testid="sr-diff-imp"><td className="fw6">{t('sr.rv.imp')}</td><td>{matched[0]}</td><td><span className="fw6">{matched[1]}</span> <span className="mut">({(d >= 0 ? '+' : '') + d})</span></td></tr> : null}</>} />;
+      {matched ? <tr data-testid="sr-diff-imp"><td className="fw6">{t('sr.rv.imp')}</td><td>{matched[0]}</td><td><span className="fw6">{matched[1]}</span> <span className={`mut ${trendCls(d)}`.trim()}>({(d >= 0 ? '+' : '') + d})</span></td></tr> : null}</>} />;
 }
 
 /** srFindHtml(S, F): blocking errors, warnings and information with an optional "go to" button. */

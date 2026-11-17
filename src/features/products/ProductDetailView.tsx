@@ -1,5 +1,6 @@
 // Products & rates, the detail (rules PD-05, PD-06, PD-08): a full page, two columns: the charts and tables on the left; Key information and Documents on the right (wider than the 288px of DT-01: 360px, `od-w`).
 // Presentational. Rates and fees are read-only (PD-02); every role may download a document (the page writes the activity log); the holders follow the scope of the role (an Administrator sees only the numbers).
+import { trendCls } from '../../domain/widgets';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { useMemo, useRef, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -84,10 +85,10 @@ export function ProductDetailView(a: ProductDetailProps) {
     left.push(<Card key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<>
       {trend.name === 'nav' ? null : <p className="mut">{t('pd.ch.' + trend.name + 'D')}</p>}
       <div className="kpis k4">
-        <KPI animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
-        <KPI animate={false} label={t('pd.k.ret')} n={r == null ? '—' : (r > 0 ? '+' : '') + num(r, 2, lang) + '%'} intent={r != null && r < 0 ? 'danger' : 'success'} />
-        <KPI animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
-        <KPI animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
+        <KPI slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
+        <KPI slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
+        <KPI slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
+        <KPI slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
       </div>
       <ApexChart id="pd-nav" minHeight={cd ? 320 : 280} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
       {period}
@@ -161,7 +162,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   const key = (
     <Card key="key" title={t('pd.ki.t')} body={<>
       <div className="srtabs"><Tabs items={kgroups.map((g) => [g.g, t('pd.kt.' + g.g)] as const)} active={kact?.g} variant="seg" size="sm" onChange={setKt} /></div>   {/* the groups of Key information are tabs (PD-12) */}
-      {kact ? <DetailList layout="rows" key={kact.g}>{kact.rows.map(([r, v]) => <DetailItem key={r.k} label={t('pd.col.' + r.k)}>{v}</DetailItem>)}</DetailList> : null}
+      {kact ? <DetailList layout="rows" key={kact.g}>{kact.rows.map(([r, v]) => <DetailItem key={r.k} label={t('pd.col.' + r.k)}>{r.kind === 'pcts' ? <span className={trendCls(p.m[r.k])}>{v}</span> : v}</DetailItem>)}</DetailList> : null}
     </>} />);
 
   return <>

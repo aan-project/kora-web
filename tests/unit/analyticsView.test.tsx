@@ -3,7 +3,7 @@
 import { modernVars } from './helpers/legacy';
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/analytics.json';
-import { chartBase, multiLine } from '../../src/design-system/adapters/chartBase';
+import { chartBase, chartLook } from '../../src/design-system/adapters/chartBase';
 import { AN_CHARTS, anChartOptions, perApply, emptyAnFilters } from '../../src/domain/analytics/anState';
 import { canon } from './helpers/canon';
 import { anSetup, renderDrawer, renderHead, renderView, type AnCase } from './helpers/anFixture';
@@ -24,7 +24,7 @@ describe('chart options equal mkChart()', () => {
     for (const id of AN_CHARTS) it(`${i} ${id} ${s.role} ${s.lang} ${s.mode} ${s.per} ${JSON.stringify(s.f)}${s.part ? ' partial' : ''}`, () => {
       const base = chartBase(s.mode === 'dark', cv), { env } = anSetup({ role: s.role, lang: s.lang, per: s.per, f: s.f, sc: [], table: null, r: {}, meta: { empty: false, partial: s.part }, st: 'ok', err: '', crit: false, cfail: [] });
       let A = perApply({ per: 'last30', f: emptyAnFilters() }, s.per); A = { ...A, f: { ...A.f, ...s.f } };
-      expect(SER(anChartOptions(id, base, cv, env, A, s.part))).toEqual(multiLine((golden.charts as Record<string, unknown>)[`${i}/${id}`] as never));   // CT-01: the line charts of the app share one look, the oracle is read through it
+      expect(SER(anChartOptions(id, base, cv, env, A, s.part))).toEqual(chartLook((golden.charts as Record<string, unknown>)[`${i}/${id}`] as never));   // CT-01 and CT-02: the charts of the app share one look, the oracle is read through it
     });
   });
 });

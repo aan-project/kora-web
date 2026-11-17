@@ -1,6 +1,6 @@
 // Design System page (route `design`): the 53 pages one under the other (DS 2.77, owner choice B of 2026-11-12), the menu on the left always open in three levels, the spy marks the page in view, `#/design/<id>` scrolls to a page, the search by name in the hero.
 // `DesignSections` renders every section whole (the long page of before) for the golden tests; the product only shows `DesignPage`.
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import { useVeil } from '../../app/providers/VeilProvider';
@@ -167,6 +167,15 @@ export function DesignPage({ page: pageId, onToast, onVeil }: DesignPageProps) {
   const pages = orderedPages(prefs.lang), subs = orderedSubs(prefs.lang);   // A to Z by the names of the language shown (rule DS-25)
   const nameOf = (p: { en: string; idn: string }) => B(p.en, p.idn);
 
+  // DS-28 (owner 2026-11-17): the pages are in A to Z order of the language shown (DS-25), so a change of language moves every page; the page in view stays where it is on the screen.
+  const anchor = useRef<{ id: string; top: number } | null>(null), langSeen = useRef(prefs.lang);
+  useLayoutEffect(() => {
+    if (langSeen.current === prefs.lang) return;
+    langSeen.current = prefs.lang;
+    const a = anchor.current, el = a ? document.getElementById('ds-' + a.id) : null;
+    if (a && el && window.scrollTo) { window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - a.top, behavior: 'auto' }); }
+  }, [prefs.lang]);
+
   // The hero and the back-to-top button follow the scroll like before (rule DS-15).
   useEffect(() => {
     let raf = 0;
@@ -182,7 +191,7 @@ export function DesignPage({ page: pageId, onToast, onVeil }: DesignPageProps) {
       const el = root.current; if (!el || Date.now() < lock.current) return;
       const S = [...el.querySelectorAll<HTMLElement>('.dss')];
       const i = dsSpyPick(S.map((e) => e.getBoundingClientRect().top), window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4);
-      const id = S[i]?.dataset.ds; if (id) setOn(id);
+      const id = S[i]?.dataset.ds; if (id) { setOn(id); anchor.current = { id, top: S[i]!.getBoundingClientRect().top }; }
     };
     const onScroll = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; spy(); place(); setShowTop(window.scrollY > DS_SHOW_TOP_AT); }); };
     window.addEventListener('scroll', onScroll, { passive: true });

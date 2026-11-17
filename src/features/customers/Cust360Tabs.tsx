@@ -184,7 +184,7 @@ export function SignalsTab({ x, st, onTabRetry, rxEnv, perms, onTake }: { x: Tab
   const nAct = rows.filter((r) => r.act).length, anyActive = cActiveOf(c, D.OPPS).length > 0, many = rows.length >= 4;
   const nNew = rows.filter((r) => r.act && ['new', 'assigned'].includes(r.o!.status)).length;   // active and not started yet
   const shown = rows.filter((r) => flt === 'all' || (flt === 'act' ? r.act : !r.o));
-  const kpi = <div className="sgk"><KPI label={t('sg.k1')} n={rows.length} note={t('sg.k1n')} /><KPI label={t('sg.k2')} n={nAct} note={t('sg.k2n')} intent="brand" /><KPI label={t('sg.k3')} n={nNew} note={t('sg.k3n')} intent={nNew ? 'warning' : 'neutral'} /></div>;
+  const kpi = <div className="sgk"><KPI slot="kpiCard" label={t('sg.k1')} n={rows.length} note={t('sg.k1n')} /><KPI slot="kpiCard" label={t('sg.k2')} n={nAct} note={t('sg.k2n')} intent="brand" /><KPI slot="kpiCard" label={t('sg.k3')} n={nNew} note={t('sg.k3n')} intent={nNew ? 'warning' : 'neutral'} /></div>;
   const list = shown.map(({ s, o, act }, i) => (
     <div className="li sgr" key={i}>
       <IconTile icon="sensors" intent="info" />

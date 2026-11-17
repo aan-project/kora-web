@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { applyBrandPatch, effPrefs, faviconHref, normalizeBrand, sanitizeOverrides } from '../../src/app/providers/prefsModel';
+import { applyBrandPatch, effPrefs, faviconHref, normalizeBrand, sanitizeOverrides, CARD_DEFAULTS } from '../../src/app/providers/prefsModel';
 import { BDEF } from '../../src/design-system/tokens/palette';
 
 const ALL_SIDEBAR = { search: 'sidebar', lang: 'sidebar', theme: 'sidebar', notif: 'sidebar', qa: 'sidebar', profile: 'sidebar' };   // DS 2.71: the items of the panel are in the sidebar by default (PP-01)
 describe('effPrefs (prototype section 1)', () => {
   it('defaults come from DEF and the brand defaults', () => {
-    expect(effPrefs(BDEF, {})).toEqual({ mode: 'light', fs: 'regular', lang: 'en', sidebar: 'expanded', table: 'md', items: ALL_SIDEBAR });
+    expect(effPrefs(BDEF, {})).toEqual({ mode: 'light', fs: 'regular', lang: 'en', sidebar: 'expanded', table: 'md', items: ALL_SIDEBAR, cards: CARD_DEFAULTS });
     expect(effPrefs({ ...BDEF, defaultMode: 'dark', defaultLang: 'id' }, {})).toMatchObject({ mode: 'dark', lang: 'id' });
   });
   it("user overrides win; 'system' becomes the brand default; sidebar 'auto' becomes 'expanded'", () => {
-    expect(effPrefs(BDEF, { mode: 'dark', lang: 'id', fs: 'large', table: 'lg', sidebar: 'collapsed' })).toEqual({ mode: 'dark', fs: 'large', lang: 'id', sidebar: 'collapsed', table: 'lg', items: ALL_SIDEBAR });
+    expect(effPrefs(BDEF, { mode: 'dark', lang: 'id', fs: 'large', table: 'lg', sidebar: 'collapsed' })).toEqual({ mode: 'dark', fs: 'large', lang: 'id', sidebar: 'collapsed', table: 'lg', items: ALL_SIDEBAR, cards: CARD_DEFAULTS });   // 2.120: the looks of the number cards (PP-05)
     expect(effPrefs({ ...BDEF, defaultMode: 'dark' }, { mode: 'system' }).mode).toBe('dark');
     expect(effPrefs(BDEF, { sidebar: 'auto' }).sidebar).toBe('expanded');
   });

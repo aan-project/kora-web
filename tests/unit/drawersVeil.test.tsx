@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { prefsKeyOf } from '../../src/app/providers/PrefsProvider';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { LoginView } from '../../src/features/auth/LoginView';
@@ -37,13 +38,13 @@ describe('profile stats and preferences drawer', () => {
   it('preferences: opened from profile with Back; the table size and the panel items are stored under kora.react.prefs; reset clears them (the language switch is in the sidebar since DS 2.71, PP-01)', () => {
     signIn('rm', 'Andi Wijaya'); render(<Shell at="/home" />);
     fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('prefs-open')); // from the user menu, so there is no Back button
-    expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('User Control Panel');
+    expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('My preferences')   // PP-08: the drawer is titled like the button that opens it;
     const tbl = () => document.querySelector('#pf-tbl')!, big = () => [...tbl().querySelectorAll('button')].find((b) => b.textContent === 'Large')!;   // DS 2.72: the table size is a segmented choice (SegToggle)
     fireEvent.click(big());
-    expect(JSON.parse(localStorage.getItem('kora.react.prefs')!)).toMatchObject({ table: 'lg' });
+    expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toMatchObject({ table: 'lg' });
     expect(big().getAttribute('aria-checked')).toBe('true'); expect(screen.queryByTestId('seg-id')).toBeNull();
     fireEvent.click(screen.getByTestId('prefs-reset'));
-    expect(JSON.parse(localStorage.getItem('kora.react.prefs')!)).toEqual({});
+    expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toEqual({});
     expect([...tbl().querySelectorAll('button')].find((b) => b.textContent === 'Medium')!.getAttribute('aria-checked')).toBe('true');
     expect(screen.queryByTestId('dback')).toBeNull();
     expect(localStorage.getItem('kora.prefs')).toBeNull();
