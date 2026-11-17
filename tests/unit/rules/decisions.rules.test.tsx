@@ -82,6 +82,10 @@ describe('decisions: the one surface of each intent', () => {
     for (const { f, tag } of shells) { expect(tag, f).toMatch(/cardTitle=|groups=|\.\.\.cols/); expect(tag, f).not.toMatch(/cardTitle=\{title\}/); }
     const fs = src('src/features/shared/FormShell.tsx'); expect(fs).not.toMatch(/<Card title=\{title\}/); expect(fs).toMatch(/aside/);
   });
+  it('[DK-27] one rule for a form page: no page that goes through FormShell puts GroupTitle captions in a card or the buttons in a card footer, and FormShell keeps the buttons in the card of actions without a header', () => {
+    for (const f of files.filter((x) => /\.tsx$/.test(x) && /<FormShell\b/.test(readFileSync(x, 'utf8')) && !x.endsWith('FormShell.tsx'))) { const s = readFileSync(f, 'utf8'); expect(s, f).not.toMatch(/<GroupTitle\b/); expect(s, f).not.toMatch(/<Card\b[^>]*\bfooter=/); }
+    const fs = src('src/features/shared/FormShell.tsx'); expect(fs).toContain('<Card title="" body={<div className="stpa">{nav}</div>} />'); expect(fs).not.toMatch(/<Card[^>]*footer=/); expect(fs).toContain("kind=\"warning\"");
+  });
   it('[DK-18] the problem report, the engagement request and the read-only brief are detail pages (two columns, the report three panels), not drawers', () => {
     for (const k of ['issuesd', 'mktreq', 'mktbrief'] as const) expect(PAGE_LAYOUT[k], k).toBe('detail');
     for (const f of ['marketing/ReqPage', 'marketing/BriefDetailPage']) { const t = src(`src/features/${f}.tsx`); expect(t, f).toMatch(/<DetailLayout side="right"/); expect(t, f).not.toMatch(/<Drawer\b/); }
