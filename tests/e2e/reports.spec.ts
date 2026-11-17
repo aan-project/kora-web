@@ -63,7 +63,7 @@ test('reports: configure, generate the preview and export it as a PDF; the file 
 test('reports: a saved configuration is listed, reused and deleted', async ({ page }) => {
   await signIn(page, 'yohanes.setiawan');
   await openReports(page); await openCfg(page);
-  await cfgp(page).getByLabel('Save this configuration for reuse').check();
+  await cfgp(page).locator('label.swi', { hasText: 'Save this configuration for reuse' }).click();   // FM-22: a Switch, its input is hidden, the label is pressed
   await cfgp(page).locator('#rp-name').fill('Weekly team');
   await generate(page);
   await expect(page.locator('section.rps').first()).toBeVisible({ timeout: 8000 });

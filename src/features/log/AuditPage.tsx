@@ -25,13 +25,14 @@ const DEF_COLS = { user: true, cat: true, obj: true, res: true };
 const init = (): AuditState => ({ q: '', qf: 'all', u: '', cat: '', res: '', per: '7', pg: 1, rpp: AUDIT_RPP });
 export function AuditPage() {
   const { t } = usePrefs(), { role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
-  const [G, setG] = useState<AuditState>(init), [, bump] = useState(0), [cols, setCols] = useState(() => loadCols('audit', DEF_COLS)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false);
+  const [G, setG] = useState<AuditState>(init), [sf, setSf] = useState<'today' | 'fail' | ''>(''), [, bump] = useState(0), [cols, setCols] = useState(() => loadCols('audit', DEF_COLS)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false);
   useEffect(() => { saveCols('audit', cols); }, [cols]);
   const failed = !!sc?.isOn('audit', 'logerr');
   const all = log?.all ?? [], env = log?.env;
   const L = useMemo(() => (env ? auditList(all, G, env) : []), [all, G, env]);
   const nL = L.length, nToday = L.filter((e) => e.ts.slice(0, 10) === TODAY).length, nFail = L.filter((e) => e.ok === false).length, pc = (n: number) => (nL ? Math.round((n / nL) * 100) : 0);
-  const stats: StatItem[] = [{ intent: 'brand', n: nL, label: t('lg.st.total'), pct: 100 }, { intent: 'info', n: nToday, label: t('lg.st.today'), pct: pc(nToday) }, { intent: 'danger', n: nFail, label: t('lg.st.fail'), pct: pc(nFail) }];
+  const stats: StatItem[] = [{ k: 'all', on: false, intent: 'brand', n: nL, label: t('lg.st.total'), pct: 100 }, { k: 'today', on: sf === 'today', intent: 'info', n: nToday, label: t('lg.st.today'), pct: pc(nToday) }, { k: 'fail', on: sf === 'fail', intent: 'danger', n: nFail, label: t('lg.st.fail'), pct: pc(nFail) }];   // TB-31: a stat card above the table is a filter
+  const Lv = useMemo(() => (sf === 'today' ? L.filter((e) => e.ts.slice(0, 10) === TODAY) : sf === 'fail' ? L.filter((e) => e.ok === false) : L), [L, sf]);
   useEffect(() => { if (!failed) log?.logView('audit:' + window.location.hash, { t: 'page', id: 'audit' }); }, [failed, log]);
   const exportCsv = useCallback(() => {
     if (!can(role, 'log.export')) { toast(t('perm.action')); return; }
@@ -45,10 +46,10 @@ export function AuditPage() {
   return (
     <>
       <AuditHead />
-      <AuditView state={G} L={L} users={USER_NAMES} env={env} canExport={can(role, 'log.export')} failed={failed}
+      <AuditView state={G} L={Lv} users={USER_NAMES} env={env} canExport={can(role, 'log.export')} failed={failed}
         onField={(k, v) => setG((g) => ({ ...g, [k]: v, pg: 1 }))} onQuery={(v) => setG((g) => ({ ...g, q: v, pg: 1 }))} onClearQuery={() => setG((g) => ({ ...g, q: '', pg: 1 }))} onReset={() => setG(init())}
-        onPage={(v: PgTarget) => setG((g) => ({ ...g, pg: pgTarget(v, g.pg, pageOf(L, g.pg, g.rpp).pages) }))} onRpp={(n) => setG((g) => ({ ...g, rpp: n, pg: 1 }))}
-        onFilters={() => setFiltOpen(true)} onOpen={log.openDetail} onExport={exportCsv} cols={cols} onCols={() => setColsOpen(true)} stats={stats} onRetry={() => { sc?.drop(...logErrIds()); bump((n) => n + 1); }} />
+        onPage={(v: PgTarget) => setG((g) => ({ ...g, pg: pgTarget(v, g.pg, pageOf(Lv, g.pg, g.rpp).pages) }))} onRpp={(n) => setG((g) => ({ ...g, rpp: n, pg: 1 }))}
+        onFilters={() => setFiltOpen(true)} onOpen={log.openDetail} onExport={exportCsv} cols={cols} onCols={() => setColsOpen(true)} stats={stats} onStat={(k) => { setSf((s) => (k === 'all' || s === k ? '' : (k as 'today' | 'fail'))); setG((g) => ({ ...g, pg: 1 })); }} onRetry={() => { sc?.drop(...logErrIds()); bump((n) => n + 1); }} />
       {filtOpen ? <AuditFilterDrawer state={G} users={USER_NAMES} onField={(k, v) => setG((g) => ({ ...g, [k]: v, pg: 1 }))} onReset={() => setG((g) => ({ ...g, u: '', cat: '', res: '', per: '7', pg: 1 }))} onClose={() => setFiltOpen(false)} /> : null}
       {colsOpen ? <ColumnsDrawer first={t('lg.th.time')} last={t('lg.th.act')} cols={[{ k: 'user', label: t('lg.th.user') }, { k: 'cat', label: t('lg.th.cat') }, { k: 'obj', label: t('lg.th.obj') }, { k: 'res', label: t('lg.th.res') }]} state={cols} onToggle={(k, on) => setCols((c) => ({ ...c, [k]: on }))} onReset={() => setCols(DEF_COLS)} onClose={() => setColsOpen(false)} /> : null}
     </>);

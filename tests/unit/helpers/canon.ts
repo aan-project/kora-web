@@ -185,6 +185,33 @@ function legacyDetailList(root: DocumentFragment): void {
 // pagination, so on both sides the content of `.pgn` is left out of the comparison; the new markup is guarded by tests/unit/rules/pagination.rules.test.tsx and the tests that read the count and the buttons.
 function foldPagination(root: DocumentFragment): void { root.querySelectorAll('.pgn').forEach((p) => { p.replaceChildren(); }); }
 
+
+/** DS 2.118 (FM-21, FM-22; owner 2026-11-17): an option to switch on or off is a Switch (it was a `label.chk` with a checkbox) and a single choice is a Chip with a check (it was a radio button in
+ *  `label.chk` / `label.rad`). The oracle and the React output are read as one `<x-opt checked disabled>` / `<x-pick checked>` with the same text. Only the Switches of the converted lists are read this way
+ *  (the ids below are React only); the other switches of the app (a table cell, a saved setting) keep their markup and are still compared with the oracle as they are. */
+const SW_ID = /^(cols-|col-|colfix-|excol-|exsec-|rpsec-|rp-save$|srd-recall$|srd-rec-|srd-won$|xrf-)/;
+function unifyChoices(root: DocumentFragment): void {
+  const el = (tag: string, on: boolean, dis: boolean, kids: Node[]) => { const x = document.createElement(tag); if (on) x.setAttribute('checked', ''); if (dis) x.setAttribute('disabled', ''); x.append(...kids); return x; };
+  root.querySelectorAll('label.chk, label.rad').forEach((l) => {   // the oracle
+    const i = l.querySelector(':scope > input[type="checkbox"], :scope > input[type="radio"]') as HTMLInputElement | null; if (!i) return;
+    const kids = Array.from(l.childNodes).filter((n) => n !== i);
+    if (i.type === 'radio') { const x = el('x-pick', i.hasAttribute('checked'), false, []); x.textContent = (l.textContent ?? '').trim(); l.replaceWith(x); } else { const x = el('x-opt', i.hasAttribute('checked'), i.hasAttribute('disabled'), kids); x.childNodes.forEach((n) => { if (n.nodeType === 3 && n.nextSibling) n.textContent = (n.textContent ?? '').replace(/\s+$/, ''); }); l.replaceWith(x); }   // the space before a note is layout (the Switch row has a gap)
+  });
+  const sw = (l: Element) => { const i = l.querySelector('input') as HTMLInputElement; return { on: i.hasAttribute('checked'), dis: i.hasAttribute('disabled'), text: l.querySelector(':scope > span:last-child')?.textContent ?? '' }; };
+  root.querySelectorAll('div.chk').forEach((d) => {   // a Switch with a note next to it (a locked option)
+    const l = d.querySelector(':scope > label.swi'); if (!l || !SW_ID.test(l.querySelector('input')?.id ?? '')) return;
+    const a = sw(l), rest = Array.from(d.childNodes).filter((n) => n !== l);
+    d.replaceWith(el('x-opt', a.on, a.dis, [document.createTextNode(a.text), ...rest]));
+  });
+  root.querySelectorAll('label.swi').forEach((l) => { if (!SW_ID.test(l.querySelector('input')?.id ?? '')) return; const a = sw(l); l.replaceWith(el('x-opt', a.on, a.dis, [document.createTextNode(a.text)])); });
+  root.querySelectorAll('fieldset.rg').forEach((f) => {   // the React RadioGroup: chips with role radio
+    const chips = Array.from(f.querySelectorAll(':scope > button.chp[role="radio"]')); if (!chips.length) return;
+    const xs = chips.map((c) => { const x = el('x-pick', c.getAttribute('aria-checked') === 'true', false, []); x.textContent = (c.textContent ?? '').replace(/^check/, '').trim(); return x; });
+    const lg = f.querySelector(':scope > legend');
+    if (lg?.classList.contains('sr-only')) { const d = document.createElement('div'); d.className = 'rw'; d.append(...xs); f.replaceWith(d); } else { f.removeAttribute('role'); f.removeAttribute('data-name'); f.replaceChildren(...(lg ? [lg] : []), ...xs); }
+  });
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
@@ -195,6 +222,7 @@ export function canon(html: string): string {
   softenBoxNotes(t.content);
   legacyTips(t.content);
   t.content.querySelectorAll('.ic').forEach((i) => { if (i.textContent === 'local_fire_department') i.textContent = 'fiber_new'; });   // DS 1.93 (BD-11, owner 2026-10-26): "new" is a flame; the prototype's golden has fiber_new
+  unifyChoices(t.content);
   unifyBadges(t.content);
   unifyChips(t.content);
   foldButtonCounts(t.content);

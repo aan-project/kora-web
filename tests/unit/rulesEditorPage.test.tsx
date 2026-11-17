@@ -94,10 +94,10 @@ describe('builder', () => {
 
 describe('form', () => {
   it('Message: the recommendation types switch between all and a chosen set', async () => {
-    await mount('adm', ''); await step(2); expect(has(q('.srl'))).toBe(false); await click(q('.sec .chk input')); expect(qa('.srl .chk').length).toBeGreaterThan(1);
+    await mount('adm', ''); await step(2); expect(has(q('.srl'))).toBe(false); await click(q('.sec .swi input')); expect(qa('.srl .swi').length).toBeGreaterThan(1);
   });
   it('Scoring: own weights show a table whose total follows the inputs', async () => {
-    await mount('adm', ''); await step(3); await click(q('.card .chk input')); expect(has(q('.tw table'))).toBe(true);
+    await mount('adm', ''); await step(3); await click(q('.card .swi input')); expect(has(q('.tw table'))).toBe(true);
     const i = qa('.tw input[type=number]')[0] as HTMLInputElement; await type('.tw input[type=number]', String(Number(i.value) + 10)); expect(q('#srw-sum').textContent).toBe('110%');
     await click(btn(T('sr.w.reset'))); expect(q('#srw-sum').textContent).toBe('100%');
   });

@@ -1,20 +1,21 @@
 // The Signal-rule editor page (prototype srHead() in edit mode, srEditPage() with srBuilder / srGroupHtml / srLeafHtml / srValueCtl / srFieldPanel / srLogicSummary / srTools and the node menu srNodePop).
 // Presentational: the editor state (SrEditorState) and the commands come in as props (RuleEditorPage supplies them).
-import { Fragment, useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useActionMenu } from '../../design-system/components/popoverHost';
 import { usePrefs } from '../../app/providers/PrefsProvider';
+import { useFormLayout, type FormLayout } from '../../lib/formLayout';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { ChangeNotice } from '../../design-system/components/ChangeNotice';
-import { Select } from '../../design-system/components/Controls';
+import { Select, Switch } from '../../design-system/components/Controls';
+import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { DateField } from '../../design-system/components/Pickers';
 import { Input, Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
 import { Tooltip } from '../../design-system/components/Tooltip';
-import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { ErrorState, AlertAction } from '../../design-system/components/States';
 import { Wizard } from '../../design-system/components/Wizard';
 import { can, roleHas } from '../../domain/roles/access.ts';
@@ -55,12 +56,12 @@ const wTxt = (t: (k: string) => string, w: RxWeights): string => RX_F.map((k) =>
 
 /** srHead() in edit mode. */
 export function RuleEditorHead({ role, id, onBack }: { role: string; id: string; onBack: () => void }) {
-  const { t } = usePrefs();
+  const { t } = usePrefs(), [layout, setLayout] = useFormLayout('rule');
   const crumbs: [string, string][] = [['#/home', t('nav.home')]];
   if (role === 'adm') crumbs.push(['#/rules', t('nav.rules')]);
   crumbs.push(['#/rules', t('nav.rulesL')]);
   if (!id) crumbs.push(['#/rules/new', t('sr.titleN')]); else crumbs.push(['#/rules/' + id, id], ['#/rules/' + id + '/edit', t('sr.crumbE')]);
-  return <PageHeader crumbs={crumbs} title={id ? fill(t('sr.titleE'), { id }) : t('sr.titleN')} sub={t(roleHas(role as any, 'adm.signals') ? 'sr.noteA' : 'sr.noteP')} onBack={onBack} backLabel={t('hdr.back')} />;
+  return <PageHeader crumbs={crumbs} title={id ? fill(t('sr.titleE'), { id }) : t('sr.titleN')} sub={t(roleHas(role as any, 'adm.signals') ? 'sr.noteA' : 'sr.noteP')} onBack={onBack} backLabel={t('hdr.back')} actions={<SegmentedControl id="formlayout" aria={t('fl.t')} val={layout} onChange={(v) => setLayout(v as FormLayout)} items={[['h', t('fl.h'), 'view_week'], ['v', t('fl.v'), 'view_agenda']]} />} />;
 }
 
 /** The node menu (srNodePop). `m` is where it opens. */
@@ -249,13 +250,13 @@ export function RuleEditorView(p: RuleEditorProps) {
   const c3 = <Card title={t('sr.s3')} body={<>
     <Textarea id="srd-why" opt label={t('sr.f.why') + ' (' + S.why.length + '/200)'} val={S.why} max={200} err={ek('why')} hint={fill(t('sr.f.whyH'), { v: used.map((k) => '{' + k + '}').join(' ') || '—' })} onChange={(v) => A.onForm('why', v)} />
     <div className="sec"><span className="fw6">{t('sr.s4')}</span> <span className="mut">{t('sr.s4d')}</span>
-      <label className="chk"><input type="checkbox" checked={S.recAll} onChange={A.onRecAll} />{t('sr.rec.all')}</label>
-      {S.recAll ? null : <><div className="srl">{(SR_CAND[S.type] as readonly string[]).map((k) => <label key={k} className="chk"><input type="checkbox" checked={S.recSel.includes(k)} onChange={() => A.onRec(k)} />{t('sr.cand.' + k)}</label>)}</div>{ek('recs') ? <span className="hlp">{t(E.recs as string)}</span> : null}</>}</div>
+      <Switch id="srd-recall" label={t('sr.rec.all')} checked={S.recAll} onChange={() => A.onRecAll()} />
+      {S.recAll ? null : <><div className="srl">{(SR_CAND[S.type] as readonly string[]).map((k) => <Switch key={k} id={'srd-rec-' + k} label={t('sr.cand.' + k)} checked={S.recSel.includes(k)} onChange={() => A.onRec(k)} />)}</div>{ek('recs') ? <span className="hlp">{t(E.recs as string)}</span> : null}</>}</div>
     {A.rc && typeof A.rc === 'object' ? <RcSection rc={S.rc} E={E.rc as RcError[] | undefined} sh={sh} R={A.rc} /> : null}</>} />;
   const wRows = RX_F.map((k) => <tr key={k}><td><span className="fw6">{t('rx.f.' + k)}</span></td><td className="num" style={{ width: 112 }}><div className={`inp s-sm${E.w && sh ? ' err' : ''}`}>
     <input type="number" min={0} max={100} step={1} value={String(S.wv[k])} aria-label={t('rx.f.' + k)} onChange={(e) => A.onW(k, e.target.value)} /></div></td><td className="num">{(p.weights as any)[k]}%</td></tr>);
   const c5 = <Card title={t('sr.s5')} body={<><p className="mut">{t('sr.s5d')}</p>
-    <label className="chk"><input type="checkbox" checked={S.wOn} onChange={A.onWon} />{t('sr.w.use')}</label>
+    <Switch id="srd-won" label={t('sr.w.use')} checked={S.wOn} onChange={() => A.onWon()} />
     {S.wOn ? <><div className="rw">{wChanged ? <SrScoreBadge size="sm" /> : <Badge label={t('sr.w.same')} {...badgeProps('fixed', 'sr.w.same')} />}<Button label={t('sr.w.reset')} type="transparent" intent="neutral" size="sm" onClick={A.onWReset} /></div>
       <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('sr.w.rule')}</th><th className="num">{t('sr.w.master')}</th></>}
         rows={<>{wRows}<tr><td><span className="fw6">{t('rx.th.tot')}</span></td><td className="num"><span className="fw6" id="srw-sum">{wsum}%</span></td><td className="num">100%</td></tr></>} minW={420} />
@@ -277,17 +278,19 @@ export function RuleEditorView(p: RuleEditorProps) {
       <Button label={t('sr.saveD')} type="transparent" intent="neutral" disabled={S.busy || !canP('sig.propose')} title={why0} onClick={A.onSave} /></div></div>;
   const flood = S.flood ? <Alert intent="warning" text={fill(t('sr.floodT'), { p: SR_FLOOD.pct, m: SR_FLOOD.min })} /> : null;
   const cur = Math.min(Math.max(S.step || 0, 0), 4), stE = srStepErr(E, sh);
-  const stp = <Wizard id="srstp" variant="numbered" cur={cur} aria={t('sr.stp.aria')} onStep={A.onStep} steps={[
+  const [layout] = useFormLayout('rule'), vert = layout === 'v', [vsec, setVsec] = useState(0);   // DK-24: horizontal (the stepper along the top, one step at a time, Back and Next) or vertical (every step is a section of one page, a rail of the steps in the side column, no Back and Next)
+  const stp = <Wizard id="srstp" variant={vert ? 'vertical' : 'numbered'} cur={vert ? vsec : cur} aria={t('sr.stp.aria')} onStep={vert ? (i) => { setVsec(i); document.getElementById('sbs-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } : A.onStep} steps={[
     { label: t('sr.stp.1'), sub: S.name.trim() || '—', err: stE[0] },
     { label: t('sr.stp.2'), sub: fill(t('sr.stp.cond'), { n: srLeaves(S.tree).length }), err: stE[1] },
     { label: t('sr.stp.3'), sub: S.recAll ? t('sr.cs.rec.all') : fill(t('sr.cs.rec.n'), { n: S.recSel.length }), err: stE[2] },
     { label: t('sr.stp.4'), sub: S.wOn && wChanged ? fill(t('sr.cs.w.custom'), { n: wsum }) : t('sr.cs.w.master'), err: stE[3] },
     { label: t('sr.stp.5'), sub: `${S.cool} ${t('sr.u.d')} · ${S.stale} ${t('sr.u.d')} · ${S.cap}`, err: stE[4] }]} />;
-  const body = [c1, c2, c3, c5, c6][cur];
-  const nav = <div className={`sbnav${cur === 4 ? ' last' : ''}`}>{cur > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => A.onStep(cur - 1)} /> : null}
-    {cur < 4 ? <Button label={t('sn.next')} iconRight="arrow_forward" intent="brand" onClick={() => A.onStep(cur + 1)} /> : subBtn}</div>;
+  const panes = [c1, c2, c3, c5, c6];
+  const body = vert ? <div className="sbstack">{panes.map((c, i) => <section key={i} id={'sbs-' + i} aria-label={t('sr.stp.' + (i + 1))}>{c}</section>)}</div> : panes[cur];
+  const nav = vert ? <Card title="" body={<div className="sbnav last">{subBtn}</div>} /> : <Card title="" body={<div className={`sbnav${cur === 4 ? ' last' : ''}`}>{cur > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => A.onStep(cur - 1)} /> : null}
+    {cur < 4 ? <Button label={t('sn.next')} iconRight="arrow_forward" intent="brand" onClick={() => A.onStep(cur + 1)} /> : subBtn}</div>} />;
   const tips = srTipsVis(srTips(S, F, lang), p.hidden).length;
-  return <div className="sbpage"><div className="sbmain">{al}{dec}{rev}{flood}<div className="sbstw">{stp}</div>
-    <div className={`sbpane${p.stDir ? ' sb-' + p.stDir : ''}`} data-step={cur}>{body}</div></div>
-    <aside className="sbaside" aria-label={t('sr.bar.t')}><Tools F={F} nTips={tips} A={A} />{bar}{nav}</aside></div>;
+  return <div className="sbpage"><div className="sbmain">{al}{dec}{rev}{flood}{vert ? null : <div className="sbstw">{stp}</div>}
+    {vert ? body : <div className={`sbpane${p.stDir ? ' sb-' + p.stDir : ''}`} data-step={cur}>{body}</div>}</div>
+    <aside className={`sbaside${vert ? ' sbs' : ''}`} aria-label={t('sr.bar.t')}>{vert ? <div className="stpv">{stp}</div> : null}<Tools F={F} nTips={tips} A={A} />{bar}{nav}</aside></div>;
 }

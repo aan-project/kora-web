@@ -9,7 +9,7 @@ import { Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { goBack } from '../../app/routing/navHistory';
 import type { IntForm } from '../../domain/integration/pages.ts';
-import { FormShell } from '../shared/FormShell';
+import { FormShell, ftTips } from '../shared/FormShell';
 import { intHref, intParents, LeaveForm } from './intForms';
 import { Input } from '../../design-system/components/Field';
 import { Tabs } from '../../design-system/components/Tabs';
@@ -92,13 +92,15 @@ export function RoutePage({ cat, route, onSave, onClose }: { cat: ProductCat; ro
   const r: XRoute = { team: team.trim(), email: email.trim(), within: /^\d+$/.test(within.trim()) ? Number(within) : NaN }, e = routeErr(r), bad = (k: string) => (touched && e === k ? t(k) : '');
   const go = () => { setTouched(true); if (!e) onSave(r); };
   const dirty = team !== route.team || email !== route.email || within !== String(route.within);
+  const groups = [
+        { title: t('fs.g.rtTeam'), err: !!(bad('xr.rt.team') || bad('xr.rt.email')), body: <>
+          <Input id="xr-rt-team" req label={t('xr.rt.l.team')} val={team} err={bad('xr.rt.team')} onChange={setTeam} />
+          <Input id="xr-rt-email" opt label={t('xr.rt.l.email')} hint={t('xr.rt.emailH')} val={email} err={bad('xr.rt.email')} onChange={setEmail} /></> },
+        { title: t('fs.g.rtWithin'), err: !!bad('xr.rt.within'), body: <Input id="xr-rt-within" req label={t('xr.rt.l.within')} val={within} err={bad('xr.rt.within')} onChange={setWithin} inputProps={{ inputMode: 'numeric' }} /> }
+  ];
   return (
-    <FormShell title={fill(t('xr.rt.ed.t'), { c: t('pd.cat.' + cat) })} sub={t('xr.rt.note')} parents={intParents(t, 'routing')} crumb={t('pd.cat.' + cat)} dirty={dirty} onLeave={onClose} cardTitle={t('fs.c.route')}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xr.rt.save')} testid="xr-route-save" onClick={go} /></>}>
-      <Input id="xr-rt-team" req label={t('xr.rt.l.team')} val={team} err={bad('xr.rt.team')} onChange={setTeam} />
-      <Input id="xr-rt-email" opt label={t('xr.rt.l.email')} hint={t('xr.rt.emailH')} val={email} err={bad('xr.rt.email')} onChange={setEmail} />
-      <Input id="xr-rt-within" req label={t('xr.rt.l.within')} val={within} err={bad('xr.rt.within')} onChange={setWithin} inputProps={{ inputMode: 'numeric' }} />
-    </FormShell>);
+    <FormShell title={fill(t('xr.rt.ed.t'), { c: t('pd.cat.' + cat) })} sub={t('xr.rt.note')} parents={intParents(t, 'routing')} crumb={t('pd.cat.' + cat)} dirty={dirty} onLeave={onClose} layoutKey="routing" tips={ftTips(t, 'rt', 3)} activity={['xrroute', 'xrtest']} groups={groups}
+      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xr.rt.save')} testid="xr-route-save" onClick={go} /></>} />);
 }
 
 /** A sent email as the Administrator may see it: the labels and the group, never the values of a request (the values of a test email are made up and shown). */

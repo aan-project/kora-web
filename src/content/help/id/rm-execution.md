@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 50
 related: [rm-outcome, rm-products]
-checked: 2.116.0
+checked: 2.118.0
 ---
 Memilih **Customer agreed** belum membeli apa pun. Pembelian terjadi di sistem bank lain, dikerjakan tim operasional, dealer, atau spesialis investasi. Kora mengirim **permintaan eksekusi** lewat email kepada mereka.
 

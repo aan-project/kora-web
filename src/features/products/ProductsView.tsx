@@ -53,7 +53,7 @@ export function filterProducts(all: readonly ProductInfo[], s: ProductsListState
 
 export interface ProductsViewProps {
   admin: boolean; all: readonly ProductInfo[]; custom: readonly CustomSub[]; ls: ProductsListState; cols: Record<string, boolean>; availOf: (code: string) => boolean; holders: (p: ProductInfo) => number; tsz: string; syncAt: string;
-  onCat(c: ProductCat): void; onSub(s: string): void; onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onFilters(): void; onCols(): void; onPage(v: PgTarget): void; onRpp(n: number): void; onClear(): void;
+  onCat(c: ProductCat): void; /** a press on a stat card (TB-31) */ onStat?(k: string): void; onSub(s: string): void; onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onFilters(): void; onCols(): void; onPage(v: PgTarget): void; onRpp(n: number): void; onClear(): void;
   onAvail(p: ProductInfo): void; onManageSubs(): void;
   /** the codes ticked (an Administrator) and what to do with them */ sel: ReadonlySet<string>; onSel(code: string, on: boolean): void; onSelPage(codes: readonly string[], on: boolean): void; onSelAvail(on: boolean): void; onSelClear(): void; onSort(k: string): void;
 }
@@ -64,8 +64,8 @@ export function ProductsView(p: ProductsViewProps) {
   crumbs.push(['#/catalog', t('nav.catalog')]);
   const inCat = p.all.filter((x) => x.category === cat), nOn = inCat.filter((x) => p.availOf(x.code)).length, nNm = inCat.filter((x) => isUnmapped(x, p.custom)).length;
   const pc = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
-  const stats: StatItem[] = [{ intent: 'brand', n: inCat.length, label: t('pd.cat.' + cat), pct: pc(inCat.length, p.all.length) }, { intent: 'success', n: nOn, label: t('rl.c.on'), pct: pc(nOn, inCat.length) },
-    { intent: 'neutral', n: inCat.length - nOn, label: t('pd.stat.off'), pct: pc(inCat.length - nOn, inCat.length) }, { intent: 'warning', n: nNm, label: t('pd.notMapped'), pct: pc(nNm, inCat.length) }];
+  const stats: StatItem[] = [{ k: 'all', on: false, intent: 'brand', n: inCat.length, label: t('pd.cat.' + cat), pct: pc(inCat.length, p.all.length) }, { k: 'on', on: s.f.avail === 'on', intent: 'success', n: nOn, label: t('rl.c.on'), pct: pc(nOn, inCat.length) },
+    { k: 'off', on: s.f.avail === 'off', intent: 'neutral', n: inCat.length - nOn, label: t('pd.stat.off'), pct: pc(inCat.length - nOn, inCat.length) }, { k: 'nm', on: s.sub === NOT_MAPPED, intent: 'warning', n: nNm, label: t('pd.notMapped'), pct: pc(nNm, inCat.length) }];   // TB-31: a stat card above the table is a filter
   const spec = LIST_COLS[cat], isDate = (k: string) => spec.find((c) => c.k === k)?.kind === 'date';
   const subLbl = (x: ProductInfo) => subLabel(x.category, x.sub, p.custom, lang, t);
   const sortVal = (x: ProductInfo, k: string): string | number | null => {
@@ -141,7 +141,7 @@ export function ProductsView(p: ProductsViewProps) {
     : <><EmptyState size="lg" icon="search_off" title={s.q.trim() ? fill(t('ost.noResT'), { q: s.q.trim() }) : t('pd.noneT')} desc={s.q.trim() ? t('ost.noResD') : t('ost.noFilD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={p.onClear} /></div></>;
   return <>
     <PageHeader crumbs={crumbs} title={t('nav.catalog')} sub={fill(t('pd.sub'), { d: dfmt(p.syncAt, lang) })} />
-    <StatCards items={stats} />
+    <StatCards items={stats} onStat={p.onStat} />
     {tb}<div className="sec">{tabs}{chips}</div>{body}
     <Disclaimers items={[t('pd.note')]} />   {/* rule DC-01 */}
   </>;

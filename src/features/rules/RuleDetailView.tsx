@@ -154,7 +154,7 @@ export function RuleDetailView(p: RuleDetailProps) {
   return <DetailLayout side="right" panel={<RuleSide p={{ ...p, x }} x={x} cur={cur} w={w} />}>
     {alerts}
     <RuleIdentity x={x} cur={cur} />
-    <div className="c3tabs srtabs"><Tabs items={T} active={tab} size="md" onChange={A.onTab} /></div>
+    <div className="c3tabs srtabs"><Tabs items={T} active={tab} size="md" variant="seg" onChange={A.onTab} /></div>
     {sw}
     <div className="odbody">{body}</div>
   </DetailLayout>;

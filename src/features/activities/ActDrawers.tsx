@@ -1,7 +1,7 @@
 // Drawers and the row menu of the activities list (prototype drawer ids `afilter`, `acols`, and rowMenuItems for activity ids).
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Button } from '../../design-system/components/Button';
-import { Select } from '../../design-system/components/Controls';
+import { Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { ACH, ACOLS, type ActFilters, type ActListState } from '../../domain/activities';
 import { TYPES } from '../../domain/home/rmHome.ts';
@@ -23,9 +23,9 @@ export function ActColsDrawer({ cols, onToggle, onReset, onClose }: { cols: ActL
   return (
     <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('col.act')}</label>
-      {ACOLS.map((k) => <label className="chk" key={k}><input type="checkbox" checked={!!cols[k]} onChange={(e) => onToggle(k, e.target.checked)} />{t(ACH[k])}</label>)}
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tbl.action')}</label>
+      <Switch id="colfix-1" label={t('col.act')} checked dis />
+      {ACOLS.map((k) => <Switch key={k} id={'col-' + k} label={t(ACH[k])} checked={!!cols[k]} onChange={(v) => onToggle(k, v)} />)}
+      <Switch id="colfix-2" label={t('tbl.action')} checked dis />
     </Drawer>);
 }
 export const ACT_MENU_ITEMS: readonly (readonly [string, string])[] = [['reschedule', 'event'], ['export', 'file_download']];

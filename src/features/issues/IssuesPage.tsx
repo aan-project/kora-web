@@ -51,7 +51,7 @@ function IssuesList() {
     toast(fill(t('ir.a.exported'), { n: out.ids.length })); setExp(null); done();
   };
   const noNew = by3('new').length === 0, total = all.length, pc = (n: number) => (total ? Math.round((n / total) * 100) : 0);
-  const stats: StatItem[] = [{ intent: 'info', n: by3('new').length, label: t('ir.s.new'), pct: pc(by3('new').length) }, { intent: 'warning', n: by3('held').length, label: t('ir.s.held'), pct: pc(by3('held').length) }, { intent: 'success', n: by3('exported').length, label: t('ir.s.exported'), pct: pc(by3('exported').length) }];
+  const stats: StatItem[] = [{ k: 'new', on: tab === 'new', intent: 'info', n: by3('new').length, label: t('ir.s.new'), pct: pc(by3('new').length) }, { k: 'held', on: tab === 'held', intent: 'warning', n: by3('held').length, label: t('ir.s.held'), pct: pc(by3('held').length) }, { k: 'exported', on: tab === 'exported', intent: 'success', n: by3('exported').length, label: t('ir.s.exported'), pct: pc(by3('exported').length) }];   // TB-31: a stat card above the table is a filter: it opens the tab of its status
   const pageOfR = (r: IssueReport) => (r.page ? t('nav.' + r.page.replace(/^#\//, '')) : '—');
   const first: LtCol<IssueReport> = { k: 'id', h: t('ir.th.id'), cell: (r) => <span className="fw6">{r.id}</span>, text: (r) => r.id };
   const cols: LtCol<IssueReport>[] = [
@@ -71,7 +71,7 @@ function IssuesList() {
     <>
       <PageHeader crumbs={[['#/home', t('nav.home')], ['#/issues', t('nav.issues')]]} title={t('nav.issues')} sub={t('ir.a.sub')} actions={<Button label={t('ir.a.export')} icon="download" disabled={noNew} onClick={() => setExp('new')} />} />
       {noNew ? <p className="mut">{t('ir.a.noExpWhy')}</p> : null}
-      <StatCards items={stats} />
+      <StatCards items={stats} onStat={(k) => setTab(k as IssueStatus)} />
       <Card body={<>{tabs}{rows.length ? <ListTable id="issues" rows={rows} rowKey={(r) => r.id} first={first} cols={cols} filters={filters} minW={960} rpp={10}
         tools={tab === 'exported' ? <Button label={t('ir.a.again')} icon="download" type="outlined" intent="neutral" size="md" onClick={() => setExp('again')} /> : undefined}
         action={(r) => <Button label={t('ir.a.view')} type="transparent" size="md" testid={'ir-view-' + r.id} onClick={() => { window.location.hash = '#/issues/' + r.id; }} />} /> : null}

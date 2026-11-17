@@ -13,6 +13,9 @@ describe('Tab variant by place (TB-29)', () => {
   it('[TB-29] the segmented tabs of the entity panel keep 16px of margin at the sides: they do not reach the lines of the card (owner request 2026-11-15)', () => {
     expect(css).toContain('.c3lt .tabs{margin:0 16px;padding:0 12px;overflow:visible}');
   });
+  it('[TB-29] the tab bar of a detail page (Customer 360, Opportunity detail, Signal rule detail) is the segmented variant, outside a card (owner decision 2026-11-17)', () => {
+    for (const f of ['src/features/customers/Cust360View.tsx', 'src/features/opportunities/OppDetailView.tsx', 'src/features/rules/RuleDetailView.tsx']) expect(readFileSync(f, 'utf8')).toMatch(/<div className="c3tabs[^"]*"><Tabs [^>]*variant="seg"/);
+  });
   it('[TB-29] My log has no segmented variant on its tabs (they sit above the card)', () => {
     expect(readFileSync('src/features/log/LogViews.tsx', 'utf8')).not.toMatch(/variant="seg"/);
   });

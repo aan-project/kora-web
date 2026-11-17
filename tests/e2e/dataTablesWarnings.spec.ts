@@ -46,7 +46,7 @@ for (const role of Object.keys(gold)) {
       const colsBtn = page.locator('button[aria-label="Show / hide columns"]');
       if (await colsBtn.count()) {
         await colsBtn.first().click({ timeout: 3000 }).catch(() => undefined);
-        const boxes = page.locator('aside[role="dialog"] input[type="checkbox"]');
+        const boxes = page.locator('aside[role="dialog"] label.swi, aside[role="dialog"] label.chk');
         const n = Math.min(await boxes.count(), 8);
         for (let i = 0; i < n; i++) { await boxes.nth(i).click({ timeout: 3000 }).catch(() => undefined); await page.waitForTimeout(150); }
         for (let i = 0; i < n; i++) { await boxes.nth(i).click({ timeout: 3000 }).catch(() => undefined); await page.waitForTimeout(150); }

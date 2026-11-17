@@ -17,7 +17,7 @@ import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useLogOptional } from '../log/LogProvider';
 import { ColumnsDrawer } from '../shared/ColumnsDrawer';
 import { ProductsFilterDrawer, SubsDrawer } from './ProductsDrawers';
-import { filterProducts, PRODUCT_FILTERS0, PRODUCTS_LIST0, ProductsView, type ProductsListState } from './ProductsView';
+import { filterProducts, NOT_MAPPED, PRODUCT_FILTERS0, PRODUCTS_LIST0, ProductsView, type ProductsListState } from './ProductsView';
 import { useProductState } from './useProductState';
 import { toggleSort } from './sort';
 import { type ProductCat } from '../../domain/products/taxonomy.ts';
@@ -53,6 +53,7 @@ export function ProductsPage() {
   return (
     <>
       <ProductsView admin={admin} all={DIRECTORY} custom={ps.custom} ls={ls} cols={cols} availOf={ps.availOf} holders={holders} tsz={prefs.table} syncAt={TODAY}
+        onStat={(k) => setLs((s) => (k === 'all' ? { ...s, sub: '', f: { ...s.f, avail: '' }, page: 1 } : k === 'nm' ? { ...s, sub: s.sub === NOT_MAPPED ? '' : NOT_MAPPED, page: 1 } : { ...s, f: { ...s.f, avail: s.f.avail === k ? '' : k }, page: 1 }))}
         onCat={(c: ProductCat) => { setSel(new Set()); setLs((s) => ({ ...s, cat: c, sub: '', page: 1, sort: null, f: { ...s.f, issuer: '' } })); }} onSub={(v) => setLs((s) => ({ ...s, sub: v, page: 1 }))}
         onField={(v) => setLs((s) => ({ ...s, qf: v, page: 1 }))} onQuery={(v) => setLs((s) => ({ ...s, q: v, page: 1 }))} onClearQuery={() => setLs((s) => ({ ...s, q: '', page: 1 }))}
         onFilters={() => setDrawer('filt')} onCols={() => setDrawer('cols')} onPage={(v: PgTarget) => setLs((s) => ({ ...s, page: pgTarget(v, s.page, pageOf(list, s.page, s.rpp).pages) }))}

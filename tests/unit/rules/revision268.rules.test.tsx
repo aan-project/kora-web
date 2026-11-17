@@ -103,9 +103,9 @@ describe('the table of the List pattern for a short list (AU-01)', () => {
 });
 
 describe('long forms and notes (DS 2.68)', () => {
-  it('[DK-21] the engagement brief form (five groups) has a jump rail; FormShell offers it as `jump`', () => {
-    expect(readFileSync('src/features/marketing/BriefFormPage.tsx', 'utf8')).toMatch(/jump=\{groups \? 'brf'/);
-    expect(readFileSync('src/features/shared/FormShell.tsx', 'utf8')).toContain('<AnchorNav');
+  it('[DK-21] the engagement brief form (five groups) has the vertical Wizard as its rail on the right, never a jump rail (owner 2026-11-17)', () => {
+    expect(readFileSync('src/features/marketing/BriefFormPage.tsx', 'utf8')).not.toMatch(/jump/); expect(readFileSync('src/features/marketing/BriefFormPage.tsx', 'utf8')).toContain('groups={groups}');
+    const fs = readFileSync('src/features/shared/FormShell.tsx', 'utf8'); expect(fs).not.toContain('AnchorNav'); expect(fs).toContain("variant === 'vertical'");
   });
   it('[CD-21] there is no class `.note` (a note that stays is helper text, a condition is an Alert) and no element of the app uses it', () => {
     expect(allCssText()).not.toMatch(/(^|[},\s])\.note\s*\{/);

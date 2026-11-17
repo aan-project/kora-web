@@ -1,7 +1,7 @@
 {
  "note": "Stylesheet migrated verbatim from the prototype's main <style> block (the first prototype, sha256 9f7510b6...d4474). Concatenation of the files listed in styles/index.css, in order, must equal this hash.",
- "css_sha256": "71fae82b22df4143afa7f76cba2a810a48cd4d91aeb57d541744c77e67dae1c9",
- "css_length_chars": 221824,
+ "css_sha256": "6859b8e3723548974c9466775c9b7f73c2686252913cc20e803ded0ea694d92b",
+ "css_length_chars": 223236,
  "files": [
   "01-base.css",
   "02-button.css",

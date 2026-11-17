@@ -29,7 +29,7 @@ const settle = async (ms = 0) => { await act(async () => { vi.advanceTimersByTim
 const q = (s: string) => document.querySelector(s) as HTMLElement;
 const qa = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
 const tid = (id: string) => q(`[data-testid="${id}"]`);
-const btn = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('button')].find((b) => (b.getAttribute('aria-label') || b.textContent || '') === label || (b.textContent || '').includes(label));
+const btn = (label: string) => [...document.querySelectorAll<HTMLButtonElement>('button:not(.stat)')].find((b) => (b.getAttribute('aria-label') || b.textContent || '') === label || (b.textContent || '').includes(label));
 const text = () => document.body.textContent || '';
 const rows = (pre: string) => qa(`#ktbl-${pre} tbody tr`);
 const mount = async (role = 'mkt', active: string[] = []) => { signIn(role); render(<Host active={active}><Probe /><Qa id="mw-briefs" /><Qa id="mw-status" /><MarketingPage /></Host>); await settle(0); };
@@ -51,7 +51,9 @@ describe('tabs and stat cards', () => {
     await click(tab('mw.briefs')); expect(q('#ktbl-br')).toBeTruthy(); expect(!!(q('#ktbl-sg'))).toBe(false); expect(qa('.stats .stat').length).toBe(5);
     await click(tab('mw.reqs')); expect(q('#ktbl-rq')).toBeTruthy(); expect(qa('.stats .stat').length).toBe(5);
   });
-  it('the stat cards are not clickable on the Marketing screens', async () => { await mount(); expect(qa('.stats button').length).toBe(0); });
+  it('the stat cards are filters on the Marketing screens (TB-31, owner 2026-11-17): a press keeps the rows of the group, a second press shows every row', async () => {
+    await mount(); const cards = qa('.stats button'); expect(cards.length).toBeGreaterThan(0); expect(cards[0]!.getAttribute('aria-pressed')).toBe('false');
+  });
 });
 
 describe('table kit', () => {

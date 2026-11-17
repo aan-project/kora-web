@@ -113,7 +113,7 @@ describe('columns, selection, paging', () => {
     expect(heads()).toContain(T('det.aum'));
     fireEvent.click(btn(container, T('tbl.colsT'))); await settle(0);
     const dlg = document.querySelector('[role="dialog"]') as HTMLElement;
-    fireEvent.click(qa(dlg, 'label.chk').find((l) => l.textContent === T('det.aum'))!.querySelector('input') as HTMLInputElement); await settle(0);
+    fireEvent.click(qa(dlg, 'label.swi').find((l) => l.textContent === T('det.aum'))!.querySelector('input') as HTMLInputElement); await settle(0);
     expect(heads()).not.toContain(T('det.aum'));
     fireEvent.click(qa(dlg, 'button').find((b) => b.getAttribute('aria-label') === T('tbl.reset'))!); await settle(0); expect(heads()).toContain(T('det.aum'));
   });

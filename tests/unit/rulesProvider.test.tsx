@@ -73,7 +73,7 @@ describe('table kit', () => {
   });
   it('the columns drawer hides a column', async () => {
     await mount(); const n = qa('#ktbl-sr thead th').length; await click(btn(T('tbl.colsT')));
-    await click([...document.querySelectorAll<HTMLInputElement>('.chk input')].find((i) => (i.parentElement?.textContent || '') === T('sr.th.ver'))!);
+    await click([...document.querySelectorAll<HTMLInputElement>('.swi input')].find((i) => (i.parentElement?.textContent || '') === T('sr.th.ver'))!);
     expect(qa('#ktbl-sr thead th').length).toBe(n - 1);
   });
   // removed 2026-10-30 (RL-02): 'the queue filter "needs my action" keeps only the rules waiting for this user' (the review queue is gone; it ran as the Approver, which fell back to RM)

@@ -5,7 +5,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { dtKey, hasDT, useDataTable } from '../../design-system/adapters/useDataTable';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { Button } from '../../design-system/components/Button';
-import { SearchBar } from '../../design-system/components/Controls';
+import { SearchBar, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Pagination } from '../../design-system/components/Pagination';
 import { EmptyState } from '../../design-system/components/States';
@@ -88,8 +88,8 @@ export function TeamColsDrawer({ cols, onToggle, onReset, onClose }: { cols: RmT
   return (
     <Drawer title={t('tbl.colsT')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('f.rm')}</label>
-      {RM_COLS.map((k) => <label className="chk" key={k}><input type="checkbox" checked={!!cols[k]} onChange={(e) => onToggle(k, e.target.checked)} />{t(RM_HEAD[k])}</label>)}
-      <label className="chk"><input type="checkbox" checked disabled readOnly />{t('tbl.action')}</label>
+      <Switch id="colfix-1" label={t('f.rm')} checked dis />
+      {RM_COLS.map((k) => <Switch key={k} id={'col-' + k} label={t(RM_HEAD[k])} checked={!!cols[k]} onChange={(v) => onToggle(k, v)} />)}
+      <Switch id="colfix-2" label={t('tbl.action')} checked dis />
     </Drawer>);
 }

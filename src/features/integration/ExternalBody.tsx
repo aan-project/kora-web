@@ -24,7 +24,7 @@ import { useExternal } from './useExternal';
 import { useIntegration } from './useIntegration';
 import { goBack } from '../../app/routing/navHistory';
 import type { IntForm } from '../../domain/integration/pages.ts';
-import { FormShell } from '../shared/FormShell';
+import { FormShell, ftTips } from '../shared/FormShell';
 import { intHref, intParents, LeaveForm } from './intForms';
 
 interface MapDraft { source: string; code: string; sigType: string; oppType: string; sev: string; active: boolean; expect: number; edit: boolean }
@@ -39,22 +39,25 @@ function MapPage({ d0, onSave, onClose }: { d0: MapDraft; onSave(d: MapDraft): X
   const go = () => { setSeen(true); if (local) return; const r = onSave(d); if (r) setErr(r); };
   const typeOpts = XS_TYPES.map((x) => [x, t('type.' + x)] as [string, string]);
   const dirty = JSON.stringify({ ...d, edit: 0 }) !== JSON.stringify({ ...d0, edit: 0 });
-  return (
-    <FormShell title={d.edit ? fill(t('xs.md.te'), { k: d.source + ' · ' + d.code }) : t('xs.md.t')} sub={t('xs.md.d')} parents={intParents(t, 'signals')} crumb={d.edit ? d.source + ' · ' + d.code : t('xs.md.t')} dirty={dirty} onLeave={onClose} cardTitle={t('fs.c.map')}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xs.md.save')} testid="xs-map-save" onClick={go} /></>}>
+  const groups = [
+        { title: t('fs.g.mapSrc'), err: !!(e('source') || e('code')), body: <>
       <Fld label={t('xs.md.src')} req err={e('source')}><Select opts={INT_SOURCES.map((s) => [s, s] as [string, string])} val={d.source} size="md" aria={t('xs.md.src')} dis={d.edit} onChange={(v) => up({ source: v })} /></Fld>
-      <Input id="xs-code" label={t('xs.md.code')} req val={d.code} err={e('code')} hint={t('xs.md.codeH')} inputProps={{ disabled: d.edit }} onChange={(v) => up({ code: v.toUpperCase() })} />
+      <Input id="xs-code" label={t('xs.md.code')} req val={d.code} err={e('code')} hint={t('xs.md.codeH')} inputProps={{ disabled: d.edit }} onChange={(v) => up({ code: v.toUpperCase() })} /></> },
+        { title: t('fs.g.mapSig'), err: !!(e('sigType') || e('oppType') || e('sev')), body: <>
       <Fld label={t('xs.md.sig')} req err={e('sigType')}><Select opts={typeOpts} val={d.sigType} size="md" aria={t('xs.md.sig')} onChange={(v) => up({ sigType: v })} /></Fld>
       <Fld label={t('xs.md.opp')} req err={e('oppType')}><Select opts={typeOpts} val={d.oppType} size="md" aria={t('xs.md.opp')} onChange={(v) => up({ oppType: v })} /></Fld>
       <Fld label={t('xs.md.sev')} req err={e('sev')}><Select opts={XS_SEVS.map((s) => [s, t('pri.' + s)] as [string, string])} val={d.sev} size="md" aria={t('xs.md.sev')} onChange={(v) => up({ sev: v })} /></Fld>
-      <Fld label={t('xs.md.st')} req={false}><Select opts={[['1', t('xs.map.on')], ['0', t('xs.map.off')]]} val={d.active ? '1' : '0'} size="md" aria={t('xs.md.st')} onChange={(v) => up({ active: v === '1' })} /></Fld>
-    </FormShell>);
+      <Fld label={t('xs.md.st')} req={false}><Select opts={[['1', t('xs.map.on')], ['0', t('xs.map.off')]]} val={d.active ? '1' : '0'} size="md" aria={t('xs.md.st')} onChange={(v) => up({ active: v === '1' })} /></Fld></> }
+  ];
+  return (
+    <FormShell title={d.edit ? fill(t('xs.md.te'), { k: d.source + ' · ' + d.code }) : t('xs.md.t')} sub={t('xs.md.d')} parents={intParents(t, 'signals')} crumb={d.edit ? d.source + ' · ' + d.code : t('xs.md.t')} dirty={dirty} onLeave={onClose} layoutKey="signalmap" tips={ftTips(t, 'xm', 3)} activity={d.edit ? ['xsmap', 'xspause', 'xsprio', 'xsrecv', 'xsretry'] : undefined} groups={groups}
+      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xs.md.save')} testid="xs-map-save" onClick={go} /></>} />);
 }
 function StalePage({ cur, onSave, onClose }: { cur: number; onSave(v: string): string; onClose(): void }) {
   const { t } = usePrefs(), [raw, setRaw] = useState(String(cur)), [err, setErr] = useState('');
   const go = () => { const e = onSave(raw); if (e) setErr(e); else onClose(); };
   return (
-    <FormShell title={t('xs.f.t')} sub={t('xs.f.d')} parents={intParents(t, 'signals')} crumb={t('xs.f.t')} dirty={raw.trim() !== String(cur)} onLeave={onClose} cardTitle={t('fs.c.stale')}
+    <FormShell title={t('xs.f.t')} sub={t('xs.f.d')} parents={intParents(t, 'signals')} crumb={t('xs.f.t')} dirty={raw.trim() !== String(cur)} onLeave={onClose} cardTitle={t('fs.c.stale')} tips={ftTips(t, 'st', 2)} activity={['xsstale']}
       footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xs.f.save')} testid="xs-stale-save" onClick={go} /></>}>
       <Input id="xs-stale-in" label={t('xs.f.l')} req val={raw} err={err ? t(err) : ''} hint={fill(t('xs.f.h'), { a: XS_STALE_MIN, b: XS_STALE_MAX })} onChange={(v) => { setRaw(v); setErr(''); }} inputProps={{ inputMode: 'numeric' }} />
     </FormShell>);

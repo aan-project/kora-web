@@ -147,7 +147,7 @@ for (const [name, role, hash, opp, tbl] of COLS) {
     const n0 = await table.locator('thead th').count(); const btn = page.getByRole('button', { name: 'Show / hide columns' }); await expect(btn).toBeVisible();
     const box = (await btn.boundingBox())!; for (const o of await btn.locator('xpath=ancestor::*[contains(@class,"tb") or contains(@class,"ch")][1]').locator('button').all()) { const b = (await o.boundingBox())!; expect(b.x + b.width).toBeLessThanOrEqual(box.x + box.width + 1); }
     await btn.click(); const dr = page.locator('aside.drawer'); await expect(dr).toBeVisible();
-    await dr.locator('label.chk input:not([disabled])').nth(1).uncheck(); await dr.getByRole('button', { name: 'Apply' }).click();
+    await dr.locator('label.swi:has(input:not([disabled]))').nth(1).click();   // FM-22: the columns are Switches await dr.getByRole('button', { name: 'Apply' }).click();
     await expect(table.locator('thead th')).toHaveCount(n0 - 1);
     await page.reload(); if (opp) await showTable(page);
     await expect(page.locator(tbl).locator('thead th').first()).toBeVisible({ timeout: 20000 }); await expect(page.locator(tbl).locator('thead th')).toHaveCount(n0 - 1);
