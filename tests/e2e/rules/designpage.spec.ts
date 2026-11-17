@@ -80,8 +80,8 @@ test('[DS-18] the version chip of What\'s new shows the whole version (v2.29), a
 
 // DS-28 (owner 2026-11-17): a change of the language keeps the page in view where it is on the screen (the pages are in A to Z order of the language shown, so the order changes).
 test('[DS-28] changing the language does not move the page in view', async ({ page }) => {
-  await open(page, { width: 1440, height: 900 }); await page.goto('/#/design/stats'); await expect(page.locator('#ds-stats')).toBeAttached({ timeout: 25000 }); await page.waitForTimeout(800);
-  const sec = page.locator('#ds-stats'); await sec.scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 500)); await page.waitForTimeout(600);
+  await open(page, { width: 1440, height: 900 }); await page.goto('/#/design/stat'); await expect(page.locator('#ds-stat')).toBeAttached({ timeout: 25000 }); await page.waitForTimeout(800);
+  const sec = page.locator('#ds-stat'); await sec.scrollIntoViewIfNeeded(); await page.evaluate(() => window.scrollBy(0, 500)); await page.waitForTimeout(600);
   const top = async () => (await sec.boundingBox())!.y;
   const before = await top();
   await page.locator('.sb .lgt button[lang="id"]').first().click(); await page.waitForTimeout(800);

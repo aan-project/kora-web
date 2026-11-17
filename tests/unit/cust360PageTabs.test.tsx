@@ -158,12 +158,12 @@ describe('Transactions table', () => {
     const { container } = await mount('mkt');
     await open(container, 'transactions');
     const all = rows(container).length, card = (i: number) => qa<HTMLButtonElement>(body(container), 'button.stat')[i]!;
-    expect(card(0).getAttribute('aria-pressed')).toBe('true');
+    expect(card(0).getAttribute('aria-pressed')).toBe('false');   // WG-13: with no filter the Total card is not shown active
     fireEvent.click(card(4)); await settle(0);   // subscriptions
     expect(card(4).getAttribute('aria-pressed')).toBe('true'); expect(rows(container).length).toBeLessThan(all);
     expect(rows(container).every((r) => r.textContent!.includes(T('txn.subscription')))).toBe(true);
     fireEvent.click(card(4)); await settle(0);
-    expect(card(0).getAttribute('aria-pressed')).toBe('true'); expect(rows(container)).toHaveLength(all);
+    expect(card(0).getAttribute('aria-pressed')).toBe('false'); expect(rows(container)).toHaveLength(all);
   });
 });
 

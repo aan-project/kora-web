@@ -95,7 +95,7 @@ describe('user menu', () => {
   it('My preferences opens the preferences drawer and the menu closes; Activity history goes to the log', () => {
     signIn('rm'); render(<Shell at="/home" />);
     fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('prefs-open'));
-    expect(screen.queryByRole('menu', { name: 'User menu' })).toBeNull(); expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('User Control Panel');
+    expect(screen.queryByRole('menu', { name: 'User menu' })).toBeNull(); expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('My preferences')   // PP-08: the drawer is titled like the button that opens it;
     fireEvent.keyDown(document, { key: 'Escape' });
     fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('mylog'));
     expect(screen.queryByRole('menu', { name: 'User menu' })).toBeNull(); expect(screen.getByTestId('route').textContent).toBe('route=mylog arg=- sub=-');

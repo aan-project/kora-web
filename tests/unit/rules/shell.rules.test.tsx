@@ -83,7 +83,7 @@ describe('avatar menu', () => {
   });
   it('[AV-04] Sign out is the danger item; My preferences opens the preferences drawer and Activity history goes to the log', () => {
     const m = open(); expect(within(m).getByTestId('logout').className).toContain('danger');
-    fireEvent.click(within(m).getByTestId('prefs-open')); expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('User Control Panel');
+    fireEvent.click(within(m).getByTestId('prefs-open')); expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('My preferences')   // PP-08: the drawer is titled like the button that opens it;
   });
 });
 

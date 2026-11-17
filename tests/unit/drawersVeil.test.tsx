@@ -38,7 +38,7 @@ describe('profile stats and preferences drawer', () => {
   it('preferences: opened from profile with Back; the table size and the panel items are stored under kora.react.prefs; reset clears them (the language switch is in the sidebar since DS 2.71, PP-01)', () => {
     signIn('rm', 'Andi Wijaya'); render(<Shell at="/home" />);
     fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('prefs-open')); // from the user menu, so there is no Back button
-    expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('User Control Panel');
+    expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('My preferences')   // PP-08: the drawer is titled like the button that opens it;
     const tbl = () => document.querySelector('#pf-tbl')!, big = () => [...tbl().querySelectorAll('button')].find((b) => b.textContent === 'Large')!;   // DS 2.72: the table size is a segmented choice (SegToggle)
     fireEvent.click(big());
     expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toMatchObject({ table: 'lg' });

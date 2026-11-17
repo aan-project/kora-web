@@ -31,13 +31,14 @@ describe('Revisions of 2026-11-17 (2.118.0)', () => {
     for (const n of ['WIconStat', 'WRingStat', 'WSolid', 'WCompact', 'WTrend']) expect(names, n).not.toContain(n);
     expect(readFileSync('src/features/design/ComponentSections.tsx', 'utf8')).not.toContain('Highlighted and compact cards');
   });
-  it('[WG-04] Stat and KPI cards are a page of the kind Data in Components, the Widgets page keeps the charts and the shares', () => {
-    const st = DS_PAGES.find((p) => p.id === 'stats')!, wg = DS_PAGES.find((p) => p.id === 'widgets')!;
-    expect(st.grp).toBe('comp'); expect(st.sub).toBe('data'); expect(wg.grp).toBe('asm');
+  it('[WG-04] Stat cards and KPI cards are two pages of the kind Data in Components, the Widgets page keeps the charts and the shares', () => {
+    const st = DS_PAGES.find((p) => p.id === 'stat')!, kp = DS_PAGES.find((p) => p.id === 'kpi')!, wg = DS_PAGES.find((p) => p.id === 'widgets')!;
+    expect(st.grp).toBe('comp'); expect(st.sub).toBe('data'); expect(kp.grp).toBe('comp'); expect(kp.sub).toBe('data'); expect(wg.grp).toBe('asm');
     const d = document.createElement('div'); d.innerHTML = rtsm(<PrefsProvider><DesignPage /></PrefsProvider>);
-    const s = d.querySelector('#ds-stats')!.textContent ?? '', w = d.querySelector('#ds-widgets')!.textContent ?? '';
-    for (const x of ['KPI(', 'StatCards(', 'StatIcon(', 'StatSolid(']) { expect(s, x).toContain(x); expect(w, x).not.toContain(x); }
-    for (const x of ['WLine(', 'WBars(', 'WGauge(', 'WDonut(']) { expect(w, x).toContain(x); expect(s, x).not.toContain(x); }
+    const s = d.querySelector('#ds-stat')!.textContent ?? '', k = d.querySelector('#ds-kpi')!.textContent ?? '', w = d.querySelector('#ds-widgets')!.textContent ?? '';
+    for (const x of ['StatCards(', 'StatIcon(', 'StatSolid(']) { expect(s, x).toContain(x); expect(k, x).not.toContain(x); expect(w, x).not.toContain(x); }
+    for (const x of ['KPI(', 'KpiCompact(', 'KpiTrend(']) { expect(k, x).toContain(x); expect(s, x).not.toContain(x); expect(w, x).not.toContain(x); }
+    for (const x of ['WLine(', 'WBars(', 'WGauge(', 'WDonut(']) { expect(w, x).toContain(x); expect(s, x).not.toContain(x); expect(k, x).not.toContain(x); }
   });
   it('[FM-21] RadioGroup draws chips: the selected one is checked with a check icon, there is no round radio input', () => {
     const h = renderToStaticMarkup(<RadioGroup name="x" label="L" opts={[['a', 'A'], ['b', 'B']]} val="b" />);

@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PrefsProvider, prefsKeyOf } from '../../../src/app/providers/PrefsProvider';
 import { KPI, KpiTrend, StatCards } from '../../../src/design-system/components/Widgets';
 import { chartIntentOfDelta, trendCls } from '../../../src/domain/widgets';
-import { CARD_DEFAULTS, CARD_SLOTS, CARD_SLOT_IDS, effPrefs, resolveCards } from '../../../src/app/providers/prefsModel';
+import { CARD_DEFAULTS, CARD_SLOTS, CARD_SLOT_IDS, CARD_VIEWS, effPrefs, resolveCards } from '../../../src/app/providers/prefsModel';
+import { KPI_LOOKS, STAT_LOOKS } from '../../../src/design-system/tokens/cardLooks';
 import { BDEF } from '../../../src/design-system/tokens/palette';
 
 const withPrefs = (cards: object, el: JSX.Element) => { localStorage.setItem('kora.react.prefs', JSON.stringify({ cards })); const h = renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>); localStorage.clear(); return h; };
@@ -26,8 +27,9 @@ describe('Number card looks (2.120.0)', () => {
     expect(CARD_SLOT_IDS).toEqual(['statList', 'statDetail', 'statOther', 'kpiPage', 'kpiCard', 'statGroup', 'kpiGroup']);
     expect(resolveCards({ statList: 'trend', kpiPage: 'trend', nope: 'x' })).toEqual({ ...CARD_DEFAULTS, kpiPage: 'trend' }); expect(resolveCards(null)).toEqual(CARD_DEFAULTS); expect(resolveCards([1])).toEqual(CARD_DEFAULTS);
     expect(effPrefs(BDEF, { cards: { statDetail: 'percent' } }).cards).toEqual({ ...CARD_DEFAULTS, statDetail: 'percent' }); expect(effPrefs(BDEF, {}).cards).toEqual(CARD_DEFAULTS);
-    const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).toContain('CardLooksDrawer'); expect(d).toContain('prefs-cards-open'); expect(d).toContain("setPref('cards'");
-    for (const k of CARD_SLOT_IDS) for (const v of CARD_SLOTS[k]) expect(readFileSync('src/i18n/en.json', 'utf8'), v).toContain('"prefs.cd.v.' + v + '"');
+    const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).toContain('CardViewDrawer'); expect(d).toContain('prefs-stat-open'); expect(d).toContain('prefs-kpi-open'); expect(d).toContain("setPref('cards'");
+    expect(d).not.toContain('GroupTitle');   // the two drawers have no groups inside (owner 2026-11-17)
+    expect(CARD_VIEWS.stat).toEqual(['statGroup', 'statList', 'statDetail', 'statOther']); expect(CARD_VIEWS.kpi).toEqual(['kpiGroup', 'kpiPage', 'kpiCard']);
   });
   it('[WG-08] a number that goes up is green and one that goes down is red wherever it is written (.tnd-up, .tnd-dn)', () => {
     expect(trendCls(5)).toBe('tnd-up'); expect(trendCls('-2.5')).toBe('tnd-dn'); expect(trendCls(0)).toBe(''); expect(trendCls(undefined)).toBe(''); expect(trendCls('x')).toBe('');
@@ -50,7 +52,27 @@ describe('Number card looks (2.120.0)', () => {
     expect(k).not.toContain('wg-sml'); expect(CARD_SLOTS.statList).toContain('soft');
     expect(withPrefs({ statList: 'soft' }, <StatCards items={[{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }]} />)).toContain('wg-soft');
   });
+  it('[WG-13] the Total card of a row is never shown active, in every look; another card is', () => {
+    const row = [{ k: 'c:all', on: true, icon: 'groups', intent: 'brand', n: 9, label: 'Total', pct: 100 }, { k: 'c:active', on: true, icon: 'bolt', intent: 'success', n: 5, label: 'Active', pct: 50 }];
+    for (const look of ['ring', 'icon', 'percent', 'solid', 'soft']) { const h = withPrefs({ statList: look }, <StatCards items={row} onStat={() => undefined} />); expect([...h.matchAll(/aria-pressed="(true|false)"/g)].map((m) => m[1]), look).toEqual(['false', 'true']); }
+    expect(withPrefs({}, <StatCards items={[{ k: 'all', on: true, intent: 'brand', n: 1, label: 'T', pct: 100 }]} onStat={() => undefined} />)).toContain('aria-pressed="false"');
+  });
+  it('[WG-14] a look of the registry is an option of My preferences by itself, is drawn by its component and is shown on the Design page', () => {
+    expect(CARD_SLOTS.statList).toEqual(STAT_LOOKS.map((l) => l.id)); expect(CARD_SLOTS.statOther).toEqual(STAT_LOOKS.map((l) => l.id)); expect(CARD_SLOTS.kpiPage).toEqual(KPI_LOOKS.map((l) => l.id)); expect(CARD_SLOTS.kpiCard).toEqual(KPI_LOOKS.map((l) => l.id));
+    for (const l of [...STAT_LOOKS, ...KPI_LOOKS]) { expect(l.en.length, l.id).toBeGreaterThan(1); expect(l.idn.length, l.id).toBeGreaterThan(1); expect(l.comp.length, l.id).toBeGreaterThan(2); }
+    const it3 = [{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }], ring = withPrefs({}, <StatCards variant="ring" items={it3} />);
+    for (const l of STAT_LOOKS.filter((x) => x.id !== 'ring')) expect(withPrefs({}, <StatCards variant={l.id} items={it3} />), l.id + ' has a branch in StatCards, not the ring').not.toBe(ring);
+    const kc = withPrefs({}, <KPI variant="card" label="x" n={1} note="n" delta={5} spark={[1, 3, 2]} />);
+    for (const l of KPI_LOOKS.filter((x) => x.id !== 'card')) expect(withPrefs({}, <KPI variant={l.id} label="x" n={1} note="n" delta={5} spark={[1, 3, 2]} />), l.id + ' has a branch in KPI, not the card').not.toBe(kc);
+    const cs = readFileSync('src/features/design/ComponentSections.tsx', 'utf8'); for (const l of [...STAT_LOOKS, ...KPI_LOOKS]) expect(cs, l.comp + ' is on the Design page').toContain(l.comp + '(');
+  });
+  it('[PP-08] the drawer of the preferences is titled like the button that opens it', () => {
+    for (const f of ['src/i18n/en.json']) { const g = JSON.parse(readFileSync(f, 'utf8')) as Record<string, string>; expect(g['prefs.title']).toBe(g['hdr.prefs']); expect(g['prefs.title']).toBe('My preferences'); }
+    const id = JSON.parse(readFileSync('src/i18n/id.json', 'utf8')) as Record<string, string>; expect(id['prefs.title']).toBe(id['hdr.prefs']);
+  });
   it('[WG-12] the active border of a number card is soft and follows its colour', () => {
+    const it2 = [{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }, { k: 'b', icon: 'groups', intent: 'success', n: 7, label: 'B', pct: 70 }];
+    for (const look of ['icon', 'percent', 'solid', 'soft']) { const h = withPrefs({ statList: look }, <StatCards items={it2} onStat={() => undefined} />); expect(h, look).toMatch(/<button[^>]*class="[^"]*\bi-brand\b[^"]*wg-act|<button[^>]*class="[^"]*wg-act[^"]*\bi-brand\b/); expect(h, look).toMatch(/\bi-success\b/); }   // every filter card carries its intent, so its colour variables exist
     const c1 = readFileSync('src/design-system/styles/09-profile-drawer.css', 'utf8'), c2 = readFileSync('src/design-system/styles/42-widgets.css', 'utf8');
     expect(c1).toContain('.stat[aria-pressed=true]{border-color:color-mix(in srgb,var(--int-def) 40%,var(--color-border-neutral-default))'); expect(c2).toContain('.wg.wg-act[aria-pressed=true]{border-color:color-mix(in srgb,var(--int-def) 40%,var(--color-border-neutral-default))'); expect(c2).toContain('box-shadow:0 0 0 3px color-mix(in srgb,var(--int-def) 25%,transparent)');
   });

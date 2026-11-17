@@ -32,14 +32,16 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
       if (vp.w > 800) {   // on a phone My Preferences opens from the bottom bar
         await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.locator('aside.drawer').first().waitFor(); await page.waitForTimeout(400);
         await page.locator('aside.drawer').first().screenshot({ path: `${OUT}prefs-drawer-${tag}.png`, animations: 'disabled' });
-        await page.getByTestId('prefs-cards-open').click(); await page.locator('#pf-cards').waitFor(); await page.waitForTimeout(400);
-        await page.locator('#pf-cards').screenshot({ path: `${OUT}cards-drawer-${tag}.png`, animations: 'disabled' });
+        await page.getByTestId('prefs-stat-open').click(); await page.locator('#pf-stat').waitFor(); await page.waitForTimeout(400);
+        await page.locator('#pf-stat').screenshot({ path: `${OUT}stat-view-drawer-${tag}.png`, animations: 'disabled' });
+        await page.getByRole('button', { name: 'Back' }).click(); await page.getByTestId('prefs-kpi-open').click(); await page.locator('#pf-kpi').waitFor(); await page.waitForTimeout(400);
+        await page.locator('#pf-kpi').screenshot({ path: `${OUT}kpi-view-drawer-${tag}.png`, animations: 'disabled' });
       }
     });
     test(`design page areas ${tag}`, async ({ page }) => {
       await page.setViewportSize({ width: vp.w, height: vp.h });
       await start(page, 'adm', '#/design/signal-rules', theme);
-      for (const id of ['signal-rules', 'kanban', 'text-field', 'select', 'checkbox-radio', 'states', 'wizard', 'motion', 'drawer', 'card', 'alert', 'table', 'button', 'stats', 'widgets']) {   // DS 2.75: one page per item
+      for (const id of ['signal-rules', 'kanban', 'text-field', 'select', 'checkbox-radio', 'states', 'wizard', 'motion', 'drawer', 'card', 'alert', 'table', 'button', 'stat', 'kpi', 'widgets']) {   // DS 2.75: one page per item
         await page.goto('/#/design/' + id); await page.waitForTimeout(500);
         const s = sec(page, id); await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
         await s.screenshot({ path: `${OUT}design-${id}-${tag}.png`, animations: 'disabled' });

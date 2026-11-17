@@ -32,9 +32,9 @@ describe('one page per item, grouped in the menu (DS-19)', () => {
     for (const p of DS_PAGES) { expect(p.en.length, p.id).toBeGreaterThan(1); expect(p.idn.length, p.id).toBeGreaterThan(1); }
     const order = DS_PAGES.map((p) => p.grp); expect([...new Set(order)]).toEqual(['guide', 'found', 'comp', 'asm', 'pat', 'qual']);
     expect(DS_PAGES.filter((p) => p.grp === 'comp').every((p) => p.sub)).toBe(true);
-    expect(DS_PAGES.length).toBe(61);   // 2.118: Stat and KPI cards became a page of its own, a component and not a widget (owner decision 2026-11-17, WG-04); 2.103: the group Assembled components, 5 new pages (owner decision 2026-11-15, DG-01)
+    expect(DS_PAGES.length).toBe(62);   // 2.124: Stat cards and KPI cards are two pages (owner decision 2026-11-17, WG-04); 2.118: the number cards became pages of their own, components and not widgets; 2.103: the group Assembled components, 5 new pages (owner decision 2026-11-15, DG-01)
        // 2.102: Highlight text became a page of its own (owner decision 2026-11-15, HT-01)
-     expect(['guide', 'found', 'comp', 'asm', 'pat', 'qual'].map((g) => DS_PAGES.filter((p) => p.grp === g).length)).toEqual([3, 6, 35, 8, 7, 2]);
+     expect(['guide', 'found', 'comp', 'asm', 'pat', 'qual'].map((g) => DS_PAGES.filter((p) => p.grp === g).length)).toEqual([3, 6, 36, 8, 7, 2]);
   });
   it('[DG-01] the group Assembled components sits between Components and Patterns with the eight assembled pages, without kinds, and the Wizard page no longer holds the request card', () => {
     const asm = DS_PAGES.filter((p) => p.grp === 'asm').map((p) => p.id);
