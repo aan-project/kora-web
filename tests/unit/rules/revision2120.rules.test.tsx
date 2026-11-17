@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
+import { PrefsProvider, prefsKeyOf } from '../../../src/app/providers/PrefsProvider';
 import { KPI, KpiTrend, StatCards } from '../../../src/design-system/components/Widgets';
 import { chartIntentOfDelta, trendCls } from '../../../src/domain/widgets';
 import { CARD_DEFAULTS, CARD_SLOTS, CARD_SLOT_IDS, effPrefs, resolveCards } from '../../../src/app/providers/prefsModel';
@@ -19,7 +19,7 @@ describe('Number card looks (2.120.0)', () => {
     const flt = withPrefs({ statList: 'icon' }, <StatCards items={it} onStat={() => undefined} />); expect(flt).toContain('<button'); expect(flt).toContain('aria-pressed'); expect(flt).toContain('i-brand'); expect(flt).toContain('i-info');   // the filter and the colours (WG-06)
     expect(withPrefs({ statDetail: 'solid' }, <StatCards slot="statDetail" items={it} />)).toContain('wg-solid'); expect(withPrefs({ statDetail: 'solid' }, <StatCards items={it} />)).toContain('sring');   // another place is not changed
     expect(withPrefs({}, <KPI label="x" n={1} />)).toContain('class="kpi'); expect(withPrefs({ kpiPage: 'compact' }, <KPI label="x" n={1} note="n" spark={[1, 3, 2]} />)).not.toContain('wg-sml'); expect(withPrefs({ kpiCard: 'trend' }, <KPI slot="kpiCard" label="x" n={1} delta={5} spark={[1, 3, 2]} />)).toContain('wg-trend');
-    expect(withPrefs({ kpiPage: 'trend' }, <KPI label="x" n={1} />)).toContain('wg-trend');   // without a sparkline or a delta a look still shows the number
+    expect(withPrefs({ kpiPage: 'trend' }, <KPI label="x" n={1} />)).toContain('class="kpi');   // a Trend with neither a sparkline nor a change is the Card
     expect(withPrefs({ statList: 'ring' }, <StatCards variant="solid" items={it} />)).toContain('wg-solid');   // the `variant` prop wins over the place
   });
   it('[PP-05] the choice of a place is saved in the preferences, a wrong stored value is the default and My Preferences has the Number cards drawer', () => {
@@ -37,7 +37,7 @@ describe('Number card looks (2.120.0)', () => {
   it('[WG-09] the chart of a number that goes up is brand and the chart of a number that goes down is red', () => {
     expect(chartIntentOfDelta(5)).toBe('brand'); expect(chartIntentOfDelta(-3)).toBe('danger'); expect(chartIntentOfDelta(0)).toBe('neutral'); expect(chartIntentOfDelta(undefined, 'info')).toBe('info');
     expect(withPrefs({}, <KPI label="x" n={1} delta={-6} spark={[3, 2, 1]} />)).toContain('wg-spark i-danger'); expect(withPrefs({}, <KPI label="x" n={1} delta={6} spark={[1, 2, 3]} intent="success" />)).toContain('wg-spark i-brand');
-    expect(withPrefs({}, <KpiTrend title="t" value="1" delta={-6} spark={[3, 2, 1]} />)).toContain('wg-spark i-danger'); expect(withPrefs({}, <KpiTrend title="t" value="1" delta={6} spark={[1, 2, 3]} />)).toContain('wg-spark i-brand');
+    expect(withPrefs({}, <KpiTrend title="t" value="1" delta={-6} spark={[3, 2, 1]} />)).toContain('wg-spark i-danger'); expect(withPrefs({}, <KpiTrend title="t" value="1" delta={6} spark={[1, 2, 3]} />)).toContain('wg-spark i-success');   // KpiTrend follows its band (owner 2026-11-17)
     expect(readFileSync('src/features/products/charts.ts', 'utf8')).toContain("cv('--color-surface-danger-default') : cv('--color-surface-brand-default')");   // the price or NAV line of a product
   });
   it('[WG-10] the cards of a row can be one card: statGroup and kpiGroup in the preferences, data-sg and data-kg on the page, the dividers in the CSS', () => {
@@ -49,6 +49,20 @@ describe('Number card looks (2.120.0)', () => {
     const w = readFileSync('src/design-system/components/Widgets.tsx', 'utf8'), k = w.slice(w.indexOf('export function KpiCompact'), w.indexOf('\n}\n', w.indexOf('export function KpiCompact')));
     expect(k).not.toContain('wg-sml'); expect(CARD_SLOTS.statList).toContain('soft');
     expect(withPrefs({ statList: 'soft' }, <StatCards items={[{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }]} />)).toContain('wg-soft');
+  });
+  it('[WG-12] the active border of a number card is soft and follows its colour', () => {
+    const c1 = readFileSync('src/design-system/styles/09-profile-drawer.css', 'utf8'), c2 = readFileSync('src/design-system/styles/42-widgets.css', 'utf8');
+    expect(c1).toContain('.stat[aria-pressed=true]{border-color:color-mix(in srgb,var(--int-def) 40%,var(--color-border-neutral-default))'); expect(c2).toContain('.wg.wg-act[aria-pressed=true]{border-color:color-mix(in srgb,var(--int-def) 40%,var(--color-border-neutral-default))'); expect(c2).toContain('box-shadow:0 0 0 3px color-mix(in srgb,var(--int-def) 25%,transparent)');
+  });
+  it('[PP-07] the preferences are the signed-in person own: Andi sets one, Yohanes does not see it, and Reset clears only the personal ones', () => {
+    const sess = (email: string) => sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: email, role: 'x', email }));
+    const wf = (el: JSX.Element) => renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>);
+    localStorage.clear(); sess('andi@kora.id'); localStorage.setItem('kora.react.prefs.u.andi_kora_id', JSON.stringify({ cards: { statList: 'soft' } }));
+    expect(wf(<StatCards items={[{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }]} />)).toContain('wg-soft');   // Andi has the Soft look
+    sess('yohanes@kora.id'); expect(wf(<StatCards items={[{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }]} />)).toContain('sring');   // Yohanes keeps the default
+    expect(prefsKeyOf()).toBe('prefs.u.yohanes_kora_id'); sessionStorage.clear(); expect(prefsKeyOf()).toBeNull(); localStorage.clear();
+    const m = readFileSync('src/app/providers/PrefsProvider.tsx', 'utf8'); expect(m).toContain("setMine((o) => { const n = { ...o, [key]: value }; writeJSON(k, n); return n; })"); expect(m).toContain('SESSION_EVENT');
+    expect(readFileSync('src/app/providers/SessionProvider.tsx', 'utf8')).toContain("window.dispatchEvent(new Event('kora-session'))");
   });
   it('[PP-06] the Preferences drawer keeps the fields apart from the links and the link rows have no gap', () => {
     const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).toContain('<div className="prefs-links">'); expect(d.indexOf('pf-fs')).toBeLessThan(d.indexOf('prefs-links'));

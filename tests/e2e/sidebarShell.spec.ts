@@ -92,7 +92,8 @@ for (const role of ['rm', 'sup', 'adm']) {
     await openUserMenu(page);
     const head = page.getByTestId('user-head');
     await expect(head).toContainText(NAME[role]!); await expect(head.locator('.pfs')).toHaveCount(3);
-    await expect(page.getByTestId('user-profile')).toHaveCount(0); await expect(page.getByRole('button', { name: 'Profile' })).toHaveCount(0); await expect(page.getByRole('link', { name: 'Profile' })).toHaveCount(0);
+    const um = page.locator('.upop');   // the rule is about the user menu: the name triggers of the page (UN-01, "Show profile of ...") are not part of it
+    await expect(page.getByTestId('user-profile')).toHaveCount(0); await expect(um.getByRole('button', { name: 'Profile' })).toHaveCount(0); await expect(um.getByRole('link', { name: 'Profile' })).toHaveCount(0);
     await expect(head.locator('button, a, [role="button"], [tabindex], .ic')).toHaveCount(0);
     expect(await head.evaluate((e) => getComputedStyle(e).cursor)).not.toBe('pointer');
     await head.click(); await head.locator('.pfs').first().click();

@@ -1336,3 +1336,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-17): 2.121.0: stat Soft look, chart colours by change, green and red numbers, one card or separate cards, Preferences drawer links apart from fields (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-17): 2.121.0: stat Soft look, chart colours by change, green and red numbers, one card or separate cards, Preferences drawer links apart from fields (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-17): 2.122.0: per-person preferences, Soft circle tile, KpiTrend line follows its band, soft active border, Number cards drawer groups and info icons (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

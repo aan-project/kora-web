@@ -1,5 +1,6 @@
 // DS 1.58: no topbar; the global actions are in the sidebar footer; the user menu holds Profile / My preferences / Activity history, the demo role switcher and Sign out;
 // the edge button collapses the sidebar; separators between groups only when collapsed. Mockup: docs/design-system/sidebar-mockup.html.
+import { prefsKeyOf } from '../../src/app/providers/PrefsProvider';
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
@@ -54,9 +55,9 @@ describe('no topbar; the footer of the sidebar holds the global actions', () => 
   });
   it('language and theme buttons work from the footer; the single language button (collapsed) flips the language', () => {
     signIn('rm'); render(<Shell at="/home" />);
-    fireEvent.click(screen.getByText('ID')); expect(JSON.parse(localStorage.getItem('kora.react.prefs')!)).toMatchObject({ lang: 'id' });
-    fireEvent.click(screen.getByTestId('lang-flip')); expect(JSON.parse(localStorage.getItem('kora.react.prefs')!)).toMatchObject({ lang: 'en' });
-    fireEvent.click(screen.getByTestId('theme')); expect(JSON.parse(localStorage.getItem('kora.react.prefs')!)).toMatchObject({ mode: 'dark' });
+    fireEvent.click(screen.getByText('ID')); expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toMatchObject({ lang: 'id' });
+    fireEvent.click(screen.getByTestId('lang-flip')); expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toMatchObject({ lang: 'en' });
+    fireEvent.click(screen.getByTestId('theme')); expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toMatchObject({ mode: 'dark' });
   });
 });
 

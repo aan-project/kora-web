@@ -41,10 +41,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const s = makeSess(acct, roleName);
     writeJSON('role', acct.role, 'session'); setRoleState(acct.role); setRoleNote(null);
     writeJSON('sess', s, 'session'); setSess(s);
+    window.dispatchEvent(new Event('kora-session'));   // the preferences of this person are read (PP-07)
   }, []);
   const signOut = useCallback(() => {
     removeKey('sess', 'session'); removeKey('role', 'session');
     setSess(null); setRoleState('rm'); setRoleNote(null);
+    window.dispatchEvent(new Event('kora-session'));
   }, []);
   const clearRoleNote = useCallback(() => setRoleNote(null), []);
 
