@@ -16,7 +16,7 @@ import { EXEC_AMOUNT, amountText, candidatesOf, loadRoutes, summaryParts, summar
 import { productLogo } from '../products/issuerLogo';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
-
+import { ProductName } from '../shared/UserName';
 export interface XrRequestsProps {
   st: ExecState; oppId: string; today: string; canAct: boolean;
   A: { onResend(id: string): void; onCancel(id: string, reason: string): void; onPick(id: string, ref: string): void };
@@ -49,7 +49,7 @@ function One({ r, st, today, canAct, A }: { r: ExecutionRequest; st: ExecState; 
           <div className="rw"><Button label={t('xr.cancelDo')} intent="danger" size="sm" onClick={cancel} /><Button label={t('fnd.cancel')} type="transparent" intent="neutral" size="sm" onClick={() => { setAsk(false); setBad(false); }} /></div></div> : null}
       </div> : null}
       <div className="xrh">
-        <div className="xrp"><ProductLogo size="md" name={prod.name} src={prod.issuer ? productLogo(prod.code, prod.issuer) : undefined} /><div><span className="fw6">{prod.name}</span><span className="mut">{prod.code}</span></div></div>
+        <div className="xrp"><ProductLogo size="md" name={prod.name} src={prod.issuer ? productLogo(prod.code, prod.issuer) : undefined} /><div><span className="fw6"><ProductName code={prod.code} name={prod.name} /></span><span className="mut">{prod.code}</span></div></div>
         <div className="xrq">
           {parts.order ? <HighlightText label={parts.order[0]} value={parts.order[1]} align="right" size="sm" /> : null}
           {amount ? <HighlightText label={t('xr.f.amount')} value={amount} align="right" size="sm" /> : null}

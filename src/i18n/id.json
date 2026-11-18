@@ -5559,5 +5559,10 @@
  "prefs.sv.h": "Pilih tampilan kartu stat di setiap tempat. Pilihan disimpan untuk Anda.",
  "prefs.kv.t": "Tampilan KPI",
  "prefs.kv.l": "Tampilan kartu KPI di setiap tempat",
- "prefs.kv.h": "Pilih tampilan kartu KPI di setiap tempat. Pilihan disimpan untuk Anda."
+ "prefs.kv.h": "Pilih tampilan kartu KPI di setiap tempat. Pilihan disimpan untuk Anda.",
+ "pc.pcard": "Produk {n}",
+ "pc.popen": "Tampilkan produk {n}",
+ "pc.pcode": "Kode produk",
+ "pc.issuer": "Penerbit",
+ "pc.pview": "Lihat produk"
 }

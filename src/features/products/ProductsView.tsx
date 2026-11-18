@@ -13,7 +13,6 @@ import { SearchBar, Switch } from '../../design-system/components/Controls';
 import { ProductLogo } from '../../design-system/components/ProductLogo';
 import { EmptyState } from '../../design-system/components/States';
 import { Pagination } from '../../design-system/components/Pagination';
-import { midText } from '../shared/midText';
 import { Tabs, type TabItem } from '../../design-system/components/Tabs';
 import { StatCards, type StatItem } from '../../design-system/components/Widgets';
 import { badgeProps } from '../../domain/badgeIcons';
@@ -27,6 +26,8 @@ import { dfmt } from '../../lib/dateFormat';
 import { fmtVal } from './format';
 import { sortBy, sortTh, type Sort } from './sort';
 import { productLogo } from './issuerLogo';
+import { ProductName } from '../shared/UserName';
+import { midText } from '../shared/midText';
 
 const tableSize = (v: string) => (['sm', 'md', 'lg'].includes(v) ? v : 'md');
 export interface ProductFilters { risk: string; issuer: string; avail: string }
@@ -109,7 +110,7 @@ export function ProductsView(p: ProductsViewProps) {
     return (
       <tr key={x.code}>
         {p.admin ? <td className="ck"><input type="checkbox" data-id={x.code} checked={p.sel.has(x.code)} aria-label={x.code} onChange={(e) => p.onSel(x.code, e.target.checked)} /></td> : null}
-        <td className="fl f2" style={p.admin ? PW : undefined}><span className="tcl"><ProductLogo size="sm" name={ISSUERS[x.issuer] ?? x.issuer} src={productLogo(x.code, x.issuer)} /><span><LinkButton label={midText(lang === 'id' ? x.id : x.en)} title={lang === 'id' ? x.id : x.en} href={'#/catalog/' + x.code} type="link" size={ts} /><div className="mut">{x.code}</div></span></span></td>
+        <td className="fl f2" style={p.admin ? PW : undefined}><span className="tcl"><ProductLogo size="sm" name={ISSUERS[x.issuer] ?? x.issuer} src={productLogo(x.code, x.issuer)} /><span><span className="fw6"><ProductName code={x.code} label={midText(lang === 'id' ? x.id : x.en)} /></span><div className="mut">{x.code}</div></span></span></td>
         {vis('sub') ? <td>{nm ? <Badge label={t('pd.notMapped')} {...badgeProps('fixed', 'pd.notMapped')} /> : <Chip label={subLbl(x)} />}</td> : null}
         {vis('issuer') ? <td style={{ whiteSpace: 'normal', minWidth: '160px', overflowWrap: 'anywhere' }}>{ISSUERS[x.issuer] ?? x.issuer}</td> : null}
         {vis('risk') ? <td>{risk(x)}</td> : null}

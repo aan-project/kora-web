@@ -5559,5 +5559,10 @@
  "prefs.sv.h": "Choose how the stat cards look in each place. The choice is saved for you.",
  "prefs.kv.t": "KPI view",
  "prefs.kv.l": "How the KPI cards look in each place",
- "prefs.kv.h": "Choose how the KPI cards look in each place. The choice is saved for you."
+ "prefs.kv.h": "Choose how the KPI cards look in each place. The choice is saved for you.",
+ "pc.pcard": "Product {n}",
+ "pc.popen": "Show product {n}",
+ "pc.pcode": "Product code",
+ "pc.issuer": "Issuer",
+ "pc.pview": "View product"
 }
