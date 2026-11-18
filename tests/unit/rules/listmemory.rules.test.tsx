@@ -19,7 +19,7 @@ describe('A list page remembers what was set (LS-01)', () => {
   });
   it('[LS-01] without the provider it is a plain state; the pages of the app use it', () => {
     const r = render(<List />); act(() => set!((s) => ({ ...s, cat: 'bond' }))); r.unmount(); const q = render(<List />); expect(q.getByTestId('s').textContent).toBe('mf:1');
-    for (const f of ['products/ProductsPage', 'customers/CustListPage', 'opportunities/OppListPage', 'activities/ActListPage', 'admin/UsersPage', 'rules/RulesListPage', 'marketing/MarketingPage']) expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).toMatch(/useRemembered/);
+    for (const f of ['products/ProductsPage', 'customers/CustListPage', 'opportunities/OppListPage', 'activities/ActListPage', 'admin/UsersPage', 'rules/RulesListPage', 'marketing/MarketingPage', 'analytics/AnalyticsPage', 'issues/IssuesPage', 'log/MyLogPage', 'log/AuditPage', 'integration/ExecRouting']) expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).toMatch(/useRemembered/);
     expect(readFileSync('src/app/App.tsx', 'utf8')).toContain('<ListMemoryProvider>');
   });
 });

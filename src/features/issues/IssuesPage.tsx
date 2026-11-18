@@ -1,5 +1,6 @@
 // Problem reports, the Administrator screen (rules IR-05 to IR-08, IR-10, IR-11): the reports by status, a drawer to read one, hold it or lift the hold, and the export to one CSV.
 // The reports hold no customer data (IR-03) and this screen has none; every hold, release and export is written to the activity log (IR-07).
+import { useRememberedValue } from '../../lib/listMemory';
 import { useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -36,7 +37,7 @@ export function IssuesRoute({ id }: { id?: string }) { return id ? <ReportPage i
 
 function IssuesList() {
   const { t, prefs } = usePrefs(), lang = prefs.lang, { sess } = useSession(), { toast } = useToast(), log = useLogOptional(), by = sess?.name ?? '';
-  const [rev, setRev] = useState(0), [tab, setTab] = useState<IssueStatus>('new'), [exp, setExp] = useState<null | 'new' | 'again'>(null);
+  const [rev, setRev] = useState(0), [tab, setTab] = useRememberedValue<IssueStatus>('issues-tab', 'new'), [exp, setExp] = useState<null | 'new' | 'again'>(null);
   const all = useMemo(() => listIssues(), [rev]);   // eslint-disable-line react-hooks/exhaustive-deps
   const by3 = (s: IssueStatus) => all.filter((r) => statusOf(r) === s);
   const rows = by3(tab).slice().reverse();

@@ -3,6 +3,7 @@ import { type StatItem } from '../../design-system/components/Widgets';
 import { TODAY } from '../../domain/data/dates.ts';
 import { loadCols, saveCols } from '../../lib/colPrefs';
 import { ColumnsDrawer } from '../shared/ColumnsDrawer';
+import { useRemembered, useRememberedValue } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -25,7 +26,7 @@ const DEF_COLS = { user: true, cat: true, obj: true, res: true };
 const init = (): AuditState => ({ q: '', qf: 'all', u: '', cat: '', res: '', per: '7', pg: 1, rpp: AUDIT_RPP });
 export function AuditPage() {
   const { t } = usePrefs(), { role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
-  const [G, setG] = useState<AuditState>(init), [sf, setSf] = useState<'today' | 'fail' | ''>(''), [, bump] = useState(0), [cols, setCols] = useState(() => loadCols('audit', DEF_COLS)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false);
+  const [G, setG] = useRemembered<AuditState>('audit', init), [sf, setSf] = useRememberedValue<'today' | 'fail' | ''>('audit-sf', ''), [, bump] = useState(0), [cols, setCols] = useState(() => loadCols('audit', DEF_COLS)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false);
   useEffect(() => { saveCols('audit', cols); }, [cols]);
   const failed = !!sc?.isOn('audit', 'logerr');
   const all = log?.all ?? [], env = log?.env;
