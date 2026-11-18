@@ -1,4 +1,5 @@
 // The `catalog` route, the list: Products & rates for every role (rule PD-01). Only an Administrator switches the availability (one product, or a whole sub class or category at once, PD-10); nobody edits a rate or a fee (PD-02).
+import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -27,7 +28,8 @@ const COLS0: Record<string, boolean> = Object.fromEntries([...COMMON_COLS, ...ne
 export function ProductsPage() {
   const { prefs, t } = usePrefs(), { role, sess } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional(), ps = useProductState();
   const actdeny = !!sc?.isOn('catalog', 'actdeny'), noteam = !!sc?.isOn('catalog', 'noteam'), admin = canChangeAvail(role);
-  const [ls, setLs] = useState<ProductsListState>(PRODUCTS_LIST0), [cols, setCols] = useState(() => loadCols('products', COLS0)), [drawer, setDrawer] = useState<null | 'cols' | 'filt' | 'subs'>(null), [sel, setSel] = useState<ReadonlySet<string>>(new Set());
+  const [ls, setLs] = useRemembered<ProductsListState>('products', () => PRODUCTS_LIST0),   // LS-01: back from a product returns to the same tab (Stocks), sub class, search and page
+     [cols, setCols] = useState(() => loadCols('products', COLS0)), [drawer, setDrawer] = useState<null | 'cols' | 'filt' | 'subs'>(null), [sel, setSel] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => { saveCols('products', cols); }, [cols]);
   const customers = ps.data.seed.CUS, lang = prefs.lang;
   const holders = useCallback((p: ProductInfo) => holdersFor(p, customers, role, sess?.name ?? null, { noteam }).scoped, [customers, role, sess, noteam]);

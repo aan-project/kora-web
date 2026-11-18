@@ -4,6 +4,7 @@
 import { rxPerf } from '../../domain/home/data.ts';
 import { xrAwaiting } from '../../domain/execution';
 import { loadCols, saveCols } from '../../lib/colPrefs';
+import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -41,7 +42,7 @@ export function OppListPage({ homeData, dtLib, initialView, view: viewProp, onTa
   const HD = homeData ?? app?.data ?? (fallback as HomeData), rev = app?.rev ?? 0, D = HD.seed;
   const [, force] = useState(0), Dref = useRef(D); Dref.current = D; // records are replaced (not mutated) on save
   const mutate = (fn: (d: HomeData) => void) => { if (app) app.mutate(fn); else { fn(HD); force((n) => n + 1); } };
-  const [O, setO] = useState<OppListState>(() => { const i = initialOppList(); return { ...i, cols: loadCols('opp', i.cols), view: initialView ?? loadOppView(sess?.name), ...(peekOppSeed() ?? {}) }; });
+  const [O, setO] = useRemembered<OppListState>('opp', () => { const i = initialOppList(); return { ...i, cols: loadCols('opp', i.cols), view: initialView ?? loadOppView(sess?.name), ...(peekOppSeed() ?? {}) }; }, peekOppSeed);   // LS-01
   useEffect(() => { saveCols('opp', O.cols); }, [O.cols]);
   useEffect(() => { clearOppSeed(); }, []);
   const [list, setList] = useState<{ status: ListStatus; rows: OppRow[]; err: string }>({ status: 'loading', rows: [], err: 'error' });

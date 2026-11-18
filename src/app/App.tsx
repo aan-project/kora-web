@@ -10,6 +10,7 @@ import { OverlayProvider } from './providers/OverlayProvider';
 import { PrefsProvider } from './providers/PrefsProvider';
 import { SessionProvider } from './providers/SessionProvider';
 import { ToastProvider } from './providers/ToastProvider';
+import { ListMemoryProvider } from '../lib/listMemory';
 import { VeilProvider } from './providers/VeilProvider';
 import { AppShell } from './shell/AppShell';
 import { QaPanel } from '../scenarios/QaPanel';
@@ -21,6 +22,7 @@ export function App() {
   return (
     <PrefsProvider>
       <SessionProvider>
+        <ListMemoryProvider>
         <ScenarioProvider>
         <AppDataProvider>
         <ToastProvider>
@@ -45,6 +47,7 @@ export function App() {
         </ToastProvider>
         </AppDataProvider>
         </ScenarioProvider>
+        </ListMemoryProvider>
       </SessionProvider>
     </PrefsProvider>
   );

@@ -5,7 +5,7 @@ roles: [rm, sup, mkt]
 topic: trouble
 order: 20
 related: [help-report]
-checked: 2.133.0
+checked: 2.134.0
 ---
 Kora shows you the records your role is allowed to see (your **scope**):
 

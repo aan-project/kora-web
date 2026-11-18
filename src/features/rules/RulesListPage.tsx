@@ -1,6 +1,7 @@
 // The `rules` list route (prototype srHead() + srListPage() + the kit handlers kitAct / kitDrawer / srRowAct for the library; the review queue is gone, rule RL-02).
 // The rules live in `HD.rules`; every command is the RulesProvider's. List state (tab, search, filters, columns, paging) is per page visit (disclosed).
 import { loadCols, saveCols } from '../../lib/colPrefs';
+import { useRemembered, useRememberedValue } from '../../lib/listMemory';
 import { useCallback, useEffect, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -23,7 +24,7 @@ const DANGER = ['dismiss', 'archive', 'cancelBrief', 'srDiscard', 'srDelete', 's
 export function RulesListPage({ dtLib }: { dtLib?: DtLib | null }) {
   const { prefs } = usePrefs(), lang = prefs.lang, { role } = useSession(), R = useRulesOptional();
   void lang;
-  const [tab, setTab] = useState<RulesTab>('lib'), [S, setS] = useState<Record<SrKitPre, KitState>>(() => { const a = srKitInit('sr'); return { sr: { ...a, cols: loadCols('rules-sr', a.cols) } }; });
+  const [tab, setTab] = useRememberedValue<RulesTab>('rules-tab', 'lib'), [S, setS] = useRemembered<Record<SrKitPre, KitState>>('rules', () => { const a = srKitInit('sr'); return { sr: { ...a, cols: loadCols('rules-sr', a.cols) } }; });   // LS-01
   useEffect(() => { saveCols('rules-sr', S.sr.cols); }, [S.sr.cols]);
   const [dtFail, setDtFail] = useState(false), [rebuild, setRebuild] = useState(0), [drawer, setDrawer] = useState<Dr>(null), [menu, setMenu] = useState<RowMenuPos | null>(null);
   useEffect(() => { const close = () => { setMenu(null); setDrawer(null); }; window.addEventListener('hashchange', close); return () => window.removeEventListener('hashchange', close); }, []);

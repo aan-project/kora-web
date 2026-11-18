@@ -5,7 +5,7 @@ roles: [mkt]
 topic: flow
 order: 30
 related: [mkt-segments]
-checked: 2.133.0
+checked: 2.134.0
 ---
 **Engagement brief** merencanakan sebuah kampanye untuk satu segmen tersimpan: nama, tujuan, channel, dan periode.
 

@@ -2,6 +2,7 @@
 // Loading goes through the scenario API like the prototype (api('activities'), version-guarded). Complete (Activity Outcome drawer) and Reschedule are handled here;
 // export belongs to Reports and arrives as an optional callback. The callbacks stay as observers of the row / bulk actions.
 import { loadCols, saveCols } from '../../lib/colPrefs';
+import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -44,7 +45,7 @@ export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExpor
   const HD = homeData ?? app?.data ?? (fallback as HomeData), rev = app?.rev ?? 0, D = HD.seed;
   const [, force] = useState(0), Dref = useRef(D); Dref.current = D; // records are replaced (not mutated) on save
   const mutate = (fn: (d: HomeData) => void) => { if (app) app.mutate(fn); else { fn(HD); force((n) => n + 1); } };
-  const [A, setA] = useState<ActListState>(() => { const i = initialActList(); return { ...i, cols: loadCols('act', i.cols), ...(peekActSeed() ?? {}) }; });
+  const [A, setA] = useRemembered<ActListState>('act', () => { const i = initialActList(); return { ...i, cols: loadCols('act', i.cols), ...(peekActSeed() ?? {}) }; }, peekActSeed);   // LS-01
   useEffect(() => { saveCols('act', A.cols); }, [A.cols]);
   useEffect(() => { clearActSeed(); }, []);
   const [load1, setLoad] = useState<{ status: ActStatus; err: string }>({ status: 'loading', err: 'error' });

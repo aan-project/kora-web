@@ -2,6 +2,7 @@
 // Loading goes through the scenario API like the prototype (api('customer-list'), version-guarded). Export and Add to audience are optional callbacks
 // (Reports M9 / Marketing M10 own those flows); `cust-opps` hands the customer's name to the Opportunities list.
 import { loadCols, saveCols } from '../../lib/colPrefs';
+import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -34,7 +35,7 @@ export function CustListPage({ homeData, dtLib, onAudience, onExport, onExportAl
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
   const HD = homeData ?? app?.data ?? (fallback as HomeData), rev = app?.rev ?? 0, D = HD.seed;
-  const [O, setO] = useState<CustListState>(() => { const i = initialCustList(); return { ...i, cols: loadCols('cust', i.cols), ...(peekCustSeed() ?? {}) }; });
+  const [O, setO] = useRemembered<CustListState>('cust', () => { const i = initialCustList(); return { ...i, cols: loadCols('cust', i.cols), ...(peekCustSeed() ?? {}) }; }, peekCustSeed);   // LS-01: back from a customer returns to the same tab, filters and page
   useEffect(() => { saveCols('cust', O.cols); }, [O.cols]);
   useEffect(() => { clearCustSeed(); }, []);
   const [list, setList] = useState<{ status: CustListStatus; rows: CustRow[]; err: string }>({ status: 'loading', rows: [], err: 'error' });
