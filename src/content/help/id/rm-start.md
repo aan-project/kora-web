@@ -5,7 +5,7 @@ roles: [rm]
 topic: start
 order: 10
 related: [rm-opportunities, help-glossary-kora]
-checked: 2.129.0
+checked: 2.130.0
 ---
 Kora menunjukkan nasabah mana yang perlu Anda hubungi dan apa yang ditawarkan. Mulailah dari **Home**: di sana tertera apa yang perlu Anda perhatikan hari ini.
 

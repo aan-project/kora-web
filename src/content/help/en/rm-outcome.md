@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.129.0
+checked: 2.130.0
 ---
 After you contact the customer, open **Activities**, choose the activity and **Complete Activity**. Pick the outcome:
 

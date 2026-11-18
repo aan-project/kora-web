@@ -1354,3 +1354,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-18): 2.128.0: the profile card and the names that open a card are a page of their own, Quick view cards, in Assembled components (DS-29); the Activity log section lists its API before them (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-18): 2.129.0: the icon in the round avatar of an entity panel is 32px (DT-16), pages with the Signal rule detail and the Detail layout example (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.130.0: the green and red of the numbers that go up or down are the strong variant (WG-15), the pages with signed numbers (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

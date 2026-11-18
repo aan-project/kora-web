@@ -33,7 +33,7 @@ describe('Number card looks (2.120.0)', () => {
   });
   it('[WG-08] a number that goes up is green and one that goes down is red wherever it is written (.tnd-up, .tnd-dn)', () => {
     expect(trendCls(5)).toBe('tnd-up'); expect(trendCls('-2.5')).toBe('tnd-dn'); expect(trendCls(0)).toBe(''); expect(trendCls(undefined)).toBe(''); expect(trendCls('x')).toBe('');
-    const css = readFileSync('src/design-system/styles/42-widgets.css', 'utf8'); expect(css).toMatch(/\.tnd-up\{color:var\(--color-foreground-success-default\)\}\.tnd-dn\{color:var\(--color-foreground-danger-default\)\}/);
+    const css = readFileSync('src/design-system/styles/42-widgets.css', 'utf8'); expect(css).toMatch(/\.tnd-up\{color:var\(--color-foreground-success-strong\)\}\.tnd-dn\{color:var\(--color-foreground-danger-strong\)\}/);
     for (const f of ['src/features/products/ProductsView.tsx', 'src/features/products/ProductDetailView.tsx', 'src/features/rules/RulesDrawers.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('trendCls(');
   });
   it('[WG-09] the chart of a number that goes up is brand and the chart of a number that goes down is red', () => {
@@ -93,5 +93,12 @@ describe('Number card looks (2.120.0)', () => {
   it('[PP-06] the Preferences drawer keeps the fields apart from the links and the link rows have no gap', () => {
     const d = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(d).toContain('<div className="prefs-links">'); expect(d.indexOf('pf-fs')).toBeLessThan(d.indexOf('prefs-links'));
     expect(readFileSync('src/design-system/styles/09-profile-drawer.css', 'utf8')).toContain('.prefs-links{display:flex;flex-direction:column;gap:0}');
+  });
+  it('[WG-15] the green and the red of a number that goes up or down are the strong variant: .tnd-up, .tnd-dn, .c3chg.up, .c3chg.dn, .pmt.success, .pmt.danger', () => {
+    const w = readFileSync('src/design-system/styles/42-widgets.css', 'utf8'), c = readFileSync('src/design-system/styles/10-customer-360-three-panels.css', 'utf8'), p = readFileSync('src/design-system/styles/50-performance-analysis-reports.css', 'utf8');
+    expect(w).toContain('.tnd-up{color:var(--color-foreground-success-strong)}.tnd-dn{color:var(--color-foreground-danger-strong)}');
+    expect(c).toContain('.c3chg.dn{color:var(--color-foreground-danger-strong)}'); expect(c).toContain('.c3chg.up{color:var(--color-foreground-success-strong)}');
+    expect(p).toContain('.pmt.success{color:var(--color-foreground-success-strong)}.pmt.danger{color:var(--color-foreground-danger-strong)}');
+    for (const css of [w, c, p]) { expect(css).not.toMatch(/\.tnd-(up|dn)\{color:var\(--color-foreground-(success|danger)-default/); expect(css).not.toMatch(/\.c3chg\.(up|dn)\{color:var\(--color-foreground-(success|danger)-default/); }
   });
 });
