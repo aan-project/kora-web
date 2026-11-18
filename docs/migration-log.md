@@ -1350,3 +1350,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-18): 2.126.0: the card of actions of a form page ends with Cancel (DK-29), a step may hold several cards, the Design page texts of the Form page changed on purpose, the drawer slide (MO-10) (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-18): 2.127.0: the product name in the Products list is the trigger of the product quick view (UN-03), the Design page shows the product card (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.128.0: the profile card and the names that open a card are a page of their own, Quick view cards, in Assembled components (DS-29); the Activity log section lists its API before them (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
