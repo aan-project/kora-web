@@ -1,4 +1,5 @@
 // The `mylog` route (prototype pageHead('mylog') + mylogView + the lgf / lgmore / lgsc handlers): the signed-in user's own activity; supervisors also see the team.
+import { useRemembered } from '../../lib/listMemory';
 import { useEffect, useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -13,7 +14,7 @@ export function MyLogHead() { const { t } = usePrefs(); return <PageHeader crumb
 interface Sel { mper: string; mcat: string; mem: string; lim: number }
 export function MyLogPage({ initialTab }: { initialTab?: 'me' | 'team' }) {
   const { role } = useSession(), sc = useScenarioOptional(), log = useLogOptional();
-  const [tab, setTab] = useState<'me' | 'team'>(initialTab ?? log?.getMyTab() ?? 'me'), [G, setG] = useState<Sel>({ mper: '7', mcat: '', mem: '', lim: 30 }), [, bump] = useState(0);
+  const [tab, setTab] = useState<'me' | 'team'>(initialTab ?? log?.getMyTab() ?? 'me'), [G, setG] = useRemembered<Sel>('mylog', () => ({ mper: '7', mcat: '', mem: '', lim: 30 })), [, bump] = useState(0);
   const failed = !!sc?.isOn('mylog', 'logerr'), hasTeam = roleHas(role, 'log.view.team'), team = hasTeam && tab === 'team';
   const v = log?.viewer ?? null;
   const res = useMemo(() => (log && v ? mylogList(log.all, G, team, v) : null), [log, v, G, team]);

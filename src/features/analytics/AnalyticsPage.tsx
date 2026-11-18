@@ -1,6 +1,7 @@
 // The `analytics` route (prototype loadAn + pageHead('analytics') + the Analytics click / change handlers).
 // Loading goes through the scenario API like the prototype (api('analytics'), version-guarded). Export is a hook (Export drawer arrives in M9 9.3).
 import { rxPerf } from '../../domain/home/data.ts';
+import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -42,7 +43,7 @@ export function AnalyticsPage({ homeData, dtLib, chartLib, now, onExport, onExpo
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
   const HD = homeData ?? app?.data ?? (fallback as HomeData), rev = app?.rev ?? 0, D = HD.seed;
-  const [A, setA] = useState<AnState>(() => { const a = initialAn(), ch = peekAnSeed(); return ch ? { ...a, f: { ...a.f, ch } } : a; }), [O, setO] = useState<RmTableState>(initialRmTable);
+  const [A, setA] = useRemembered<AnState>('analytics', () => { const a = initialAn(), ch = peekAnSeed(); return ch ? { ...a, f: { ...a.f, ch } } : a; }, () => { const ch = peekAnSeed(); return ch ? { f: { ...initialAn().f, ch } } as Partial<AnState> : null; }), [O, setO] = useRemembered<RmTableState>('analytics-rm', initialRmTable);   // LS-01
   const [st, setSt] = useState<{ status: AnStatus; err: string; meta: { empty: boolean; partial: boolean } }>({ status: 'loading', err: 'error', meta: { empty: false, partial: false } });
   const [chartFail, setChartFail] = useState<Record<string, boolean>>({}), [resetKey, setResetKey] = useState(0), [crit, setCrit] = useState(false);
   const [dtFail, setDtFail] = useState(false), [rebuild, setRebuild] = useState(0), [drawer, setDrawer] = useState<Drawer>(null), [menu, setMenu] = useState<RowMenuPos | null>(null);

@@ -1,5 +1,6 @@
 // Data & Integration › Execution routing (rules XR-05, XR-06, XR-09): for each product category the group address of the team that executes and the working days it has to confirm, the counts of its
 // requests (no customer name: the Administrator sees only status and numbers), the emails Kora sent, and the controls of the demo (the gateway that refuses, the load of the source systems).
+import { useRememberedValue } from '../../lib/listMemory';
 import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
@@ -118,7 +119,7 @@ export function MailDrawer({ m, onClose }: { m: XMail; onClose: () => void }) {
 /** The page: routing and emails of the execution requests. The commands go through the app data, the changes to the routing are kept in the browser and written to the activity log (rule XR-06). */
 export function ExecRoutingBody({ form }: { form?: IntForm | null }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, { role, sess } = useSession(), { toast } = useToast(), log = useLogOptional(), app = useAppDataOptional();
-  const [routes, setRoutes] = useState<XRoutes>(loadRoutes), [tab, setTab] = useState<ExecTab>('routing'), [prev, setPrev] = useState<string | null>(null);
+  const [routes, setRoutes] = useState<XRoutes>(loadRoutes), [tab, setTab] = useRememberedValue<ExecTab>('exec-tab', 'routing'), [prev, setPrev] = useState<string | null>(null);
   const edit = form?.kind === 'route' && (EXEC_CATS as readonly string[]).includes(form.param) ? (form.param as ProductCat) : null;   // the route form is a page at #/integration/route/<category> (rule DK-01)
   const st = app?.data.exec ?? emptyExec(), canAct = !!app && roleHas(role, INT_PERM);
   const audit = (a: string, cat: ProductCat, ok: boolean, d: [string, string, string][] | null) => log?.write({ cat: 'cfg', a, o: { t: 'sr', id: '' }, m: { c: cat }, d, ok, who: srActor(loadUsers(), role, sess?.name ?? '') });
