@@ -27,7 +27,7 @@ import { BriefRow } from '../home/MktHome';
 import { Table } from '../home/HomeCards';
 import { PrioRow } from '../home/HomeParts';
 import { DsApi, DsDemo, DsH, DsSec, DsTo, sty, useB } from './ds';
-import { TimelineExamples } from './TimelineExamples';
+import { QuickViewExamples, TimelineExamples } from './TimelineExamples';
 import { ALOG_API, ALOG_LEAD, ALOG_RULES, LISTS_API, LISTS_LEAD, SIG_LEAD, SIG_RULES, TBL_LEAD, TBL_RULES, type Tx } from './dsListData';
 import { CustomerName, UserName } from '../shared/UserName';
 
@@ -77,6 +77,8 @@ export function AlogSection() {
       <DsApi rows={apiRows(ALOG_API, f)} />
       <Rules items={ALOG_RULES} />
       <TimelineExamples />
+      <DsTo p="quick-view" />
+      <QuickViewExamples />
     </DsSec>
   );
 }

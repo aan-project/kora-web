@@ -21,8 +21,11 @@ import { SegmentedControl } from '../../design-system/components/SegmentedContro
 import { Wizard, type Step } from '../../design-system/components/Wizard';
 import { useFormLayout, type FormLayout } from '../../lib/formLayout';
 
-/** A group of fields: a card in the content and a step in the Wizard. `err` turns its step red (a field of the group has an error). */
-export interface FormGroup { title: string; body: ReactNode; err?: boolean }
+/** One card of a step: its title says what its fields are (DK-17). */
+export interface FormCard { title: string; body: ReactNode }
+/** A group of fields = a step of the Wizard. It holds one card (`body`, titled like the step) or several (`cards`, DK-28: group the fields first, a step is not forced to be one card). `err` turns its step red (a field of the group has an error). */
+export interface FormGroup { title: string; body?: ReactNode; cards?: readonly FormCard[]; err?: boolean }
+const cardsOf = (g: FormGroup): readonly FormCard[] => g.cards ?? [{ title: g.title, body: g.body }];
 /** `leave` asks for confirmation when the form is dirty, else leaves at once. The footer receives it so that Cancel and the Back arrow behave the same. */
 export interface FormShellProps {
   title: string; sub: string;
@@ -31,9 +34,9 @@ export interface FormShellProps {
   /** the layout the form starts with: 'h' for a flow of steps (the audience builder, the rule editor), 'v' (the default) for a form whose groups are all shown on one page */ defaultLayout?: FormLayout;
   /** a flow whose steps are states of the page: the steps and the current one (the page builds the content of the current step) */ steps?: readonly Step[]; cur?: number;
   dirty: boolean; onLeave(): void;
-  /** the buttons of the form (Cancel then the primary action, the primary last), shown in the card of actions on the right */ footer: (leave: () => void) => ReactNode;
+  /** the buttons of the ACTION of the form (Save, Publish, Generate; Back and Next are added in the horizontal layout), shown in the card of actions on the right; never Cancel: FormShell draws Cancel itself as the last button at the bottom of the card (DK-29) */ footer: (leave: () => void) => ReactNode;
   /** the title of the one card (a form of one group, or a state); it is never the page title (DK-17) */ cardTitle?: string;
-  /** a form of several groups: one card and one step per group */ groups?: readonly FormGroup[];
+  /** a form of several groups: one step per group, each step with one or more cards (DK-28) */ groups?: readonly FormGroup[];
   /** the tips of the form (DK-26): at least one; the button Tips with their count above the card of actions */ tips?: readonly string[];
   /** the actions of the activity log this form writes (rule DK-26; given only when the record exists, an add form has no activity yet and shows no button): the button Recent activity opens the latest entries of those actions */ activity?: readonly string[];
   /** only a form whose data needs an integration (DK-26): the button Data readiness with its state (a dot) opens the drawer with `body` */ readiness?: { dot: 'success' | 'warning' | 'danger'; body: ReactNode };
@@ -51,15 +54,17 @@ export function FormShell({ title, sub, parents, crumb, layoutKey = 'form', defa
   const last = multi ? groups!.length - 1 : 0, at = Math.min(step, last);
   // content: the cards of the groups (vertical: all of them as sections with an id; horizontal of a form of groups: the current one; a flow with its own steps: the groups the page gives for the current step)
   const shown = groups ? (multi && !vert ? [groups[at]!] : groups) : null;
-  const content = shown ? shown.map((g) => <div key={g.title} id={vert ? 'fs-sec-' + groups!.indexOf(g) : undefined}><Card title={g.title} body={g.body} /></div>) : <Card title={cardTitle ?? ''} body={children} />;
+  const content = shown ? <div className="sbstack">{shown.map((g) => <section key={g.title} id={vert ? 'fs-sec-' + groups!.indexOf(g) : undefined}>{cardsOf(g).map((c) => <Card key={c.title} title={c.title} body={c.body} />)}</section>)}</div> : <Card title={cardTitle ?? ''} body={children} />;
   const wz = (variant: 'numbered' | 'vertical') => {
     const own = variant === 'numbered' && explicit;   // the flow with its own steps: the Wizard only shows where it is (a status, not a control)
     return <Wizard id="mf-steps" variant={variant} aria={t('mf.aria')} readOnly={own} steps={own ? steps! : groups!.map((g) => ({ label: g.title, err: g.err }))} cur={own ? cur : variant === 'vertical' ? sec : at}
       onStep={own ? undefined : variant === 'vertical' ? (i) => { setSec(i); document.getElementById('fs-sec-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } : setStep} />;
   };
-  const nav = multi && !vert ? (
-    <>{at > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(at - 1)} /> : null}
-      {at < last ? <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('sn.next')} iconRight="arrow_forward" onClick={() => setStep(at + 1)} /></> : footer(leave)}</>) : footer(leave);
+  // DK-29: the card of actions, top to bottom: Back (only where a step comes before), the primary action, and Cancel LAST, at the bottom (the footer of the page holds the action only)
+  const nav = (
+    <>{multi && !vert && at > 0 ? <Button label={t('sn.back')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(at - 1)} /> : null}
+      {multi && !vert && at < last ? <Button label={t('sn.next')} iconRight="arrow_forward" onClick={() => setStep(at + 1)} /> : footer(leave)}
+      <Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} testid="form-cancel" /></>);
   // DK-26: the tools of the form, above the card of actions: Tips (always), Recent activity (always), Data readiness (only a form whose data needs an integration)
   const tb = (d: 'tips' | 'act' | 'rd', ic: string, lab: string, dot?: string, cnt?: number) => (
     <Tooltip key={d} placement="top" trigger={

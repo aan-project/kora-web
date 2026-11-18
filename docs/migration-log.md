@@ -1344,3 +1344,15 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-17): 2.123.0: soft active border, the Total stat card never active, Stat view and KPI view in My preferences, My preferences title, Stat cards and KPI cards pages (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-17): 2.124.0: no repeated sub-heading on the Stat cards and KPI cards pages, KPI view icon (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.125.0: the Design page texts of Card footer and of the Form page changed on purpose (rule DK-27), sections cards and layouts (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.126.0: the card of actions of a form page ends with Cancel (DK-29), a step may hold several cards, the Design page texts of the Form page changed on purpose, the drawer slide (MO-10) (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.127.0: the product name in the Products list is the trigger of the product quick view (UN-03), the Design page shows the product card (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.128.0: the profile card and the names that open a card are a page of their own, Quick view cards, in Assembled components (DS-29); the Activity log section lists its API before them (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.129.0: the icon in the round avatar of an entity panel is 32px (DT-16), pages with the Signal rule detail and the Detail layout example (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.130.0: the green and red of the numbers that go up or down are the strong variant (WG-15), the pages with signed numbers (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

@@ -82,6 +82,21 @@ describe('decisions: the one surface of each intent', () => {
     for (const { f, tag } of shells) { expect(tag, f).toMatch(/cardTitle=|groups=|\.\.\.cols/); expect(tag, f).not.toMatch(/cardTitle=\{title\}/); }
     const fs = src('src/features/shared/FormShell.tsx'); expect(fs).not.toMatch(/<Card title=\{title\}/); expect(fs).toMatch(/aside/);
   });
+  it('[DK-27] one rule for a form page: no page that goes through FormShell puts GroupTitle captions in a card or the buttons in a card footer, and FormShell keeps the buttons in the card of actions without a header', () => {
+    for (const f of files.filter((x) => /\.tsx$/.test(x) && /<FormShell\b/.test(readFileSync(x, 'utf8')) && !x.endsWith('FormShell.tsx'))) { const s = readFileSync(f, 'utf8'); expect(s, f).not.toMatch(/<GroupTitle\b/); expect(s, f).not.toMatch(/<Card\b[^>]*\bfooter=/); }
+    const fs = src('src/features/shared/FormShell.tsx'); expect(fs).toContain('<Card title="" body={<div className="stpa">{nav}</div>} />'); expect(fs).not.toMatch(/<Card[^>]*footer=/); expect(fs).toContain("kind=\"warning\"");
+  });
+  it('[DK-28] a step of a stepper form holds one or more cards: a group gives `cards` (each with its own title) or a `body` (one card titled like the step), and the steps are sections of one stack', () => {
+    const fs = src('src/features/shared/FormShell.tsx');
+    expect(fs).toContain('cards?: readonly FormCard[]'); expect(fs).toContain('g.cards ?? [{ title: g.title, body: g.body }]');
+    expect(fs).toMatch(/<div className="sbstack">\{shown\.map\(\(g\) => <section key=\{g\.title\} id=\{vert \? 'fs-sec-'/); expect(fs).toContain('cardsOf(g).map((c) => <Card key={c.title}');
+  });
+  it('[DK-29] the card of actions stacks Back, the primary action and Cancel LAST: FormShell draws Cancel itself after the footer of the page, and no page puts its own Cancel in that footer', () => {
+    const fs = src('src/features/shared/FormShell.tsx');
+    const nav = fs.slice(fs.indexOf('const nav = ('), fs.indexOf('// DK-26'));
+    expect(nav.indexOf("t('sn.back')")).toBeLessThan(nav.indexOf("t('sn.next')")); expect(nav.indexOf("t('sn.next')")).toBeLessThan(nav.indexOf('footer(leave)')); expect(nav.indexOf('footer(leave)')).toBeLessThan(nav.indexOf("t('fnd.cancel')"));
+    for (const f of files.filter((x) => /\.tsx$/.test(x) && /<FormShell\b/.test(readFileSync(x, 'utf8')) && !x.endsWith('FormShell.tsx'))) expect(readFileSync(f, 'utf8'), f).not.toMatch(/footer=\{[^}]*label=\{t\('fnd\.cancel'\)\}/);
+  });
   it('[DK-18] the problem report, the engagement request and the read-only brief are detail pages (two columns, the report three panels), not drawers', () => {
     for (const k of ['issuesd', 'mktreq', 'mktbrief'] as const) expect(PAGE_LAYOUT[k], k).toBe('detail');
     for (const f of ['marketing/ReqPage', 'marketing/BriefDetailPage']) { const t = src(`src/features/${f}.tsx`); expect(t, f).toMatch(/<DetailLayout side="right"/); expect(t, f).not.toMatch(/<Drawer\b/); }

@@ -51,14 +51,14 @@ function MapPage({ d0, onSave, onClose }: { d0: MapDraft; onSave(d: MapDraft): X
   ];
   return (
     <FormShell title={d.edit ? fill(t('xs.md.te'), { k: d.source + ' · ' + d.code }) : t('xs.md.t')} sub={t('xs.md.d')} parents={intParents(t, 'signals')} crumb={d.edit ? d.source + ' · ' + d.code : t('xs.md.t')} dirty={dirty} onLeave={onClose} layoutKey="signalmap" tips={ftTips(t, 'xm', 3)} activity={d.edit ? ['xsmap', 'xspause', 'xsprio', 'xsrecv', 'xsretry'] : undefined} groups={groups}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xs.md.save')} testid="xs-map-save" onClick={go} /></>} />);
+      footer={() => <><Button label={t('xs.md.save')} testid="xs-map-save" onClick={go} /></>} />);
 }
 function StalePage({ cur, onSave, onClose }: { cur: number; onSave(v: string): string; onClose(): void }) {
   const { t } = usePrefs(), [raw, setRaw] = useState(String(cur)), [err, setErr] = useState('');
   const go = () => { const e = onSave(raw); if (e) setErr(e); else onClose(); };
   return (
     <FormShell title={t('xs.f.t')} sub={t('xs.f.d')} parents={intParents(t, 'signals')} crumb={t('xs.f.t')} dirty={raw.trim() !== String(cur)} onLeave={onClose} cardTitle={t('fs.c.stale')} tips={ftTips(t, 'st', 2)} activity={['xsstale']}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xs.f.save')} testid="xs-stale-save" onClick={go} /></>}>
+      footer={() => <><Button label={t('xs.f.save')} testid="xs-stale-save" onClick={go} /></>}>
       <Input id="xs-stale-in" label={t('xs.f.l')} req val={raw} err={err ? t(err) : ''} hint={fill(t('xs.f.h'), { a: XS_STALE_MIN, b: XS_STALE_MAX })} onChange={(v) => { setRaw(v); setErr(''); }} inputProps={{ inputMode: 'numeric' }} />
     </FormShell>);
 }

@@ -12,6 +12,9 @@ import { createSeed } from '../../domain/data/seed.ts';
 import type { Customer } from '../../domain/data/types.ts';
 import { idr } from '../../domain/data/format.ts';
 import { customerFields, profileFields } from '../../domain/roles/profile.ts';
+import { DIRECTORY, ISSUERS, type ProductInfo } from '../../domain/products/directory.ts';
+import { riskKeyOf } from '../../domain/risk/scale.ts';
+import { productLogo } from '../products/issuerLogo';
 import { ROLES } from '../../domain/roles/roles.ts';
 import { srActor } from '../../domain/rules/workflow.ts';
 import { translate, type Lang } from '../../i18n';
@@ -66,6 +69,22 @@ export function useCustomerCard(c: { id?: string; name: string } | null): Profil
 export function CustomerName({ name, id, trigger = 'name' }: { name: string; id?: string; trigger?: 'name' | 'avatar' }) {
   const data = useCustomerCard(name ? { name, ...(id ? { id } : {}) } : null);
   return data ? <ProfileCard data={data} trigger={trigger} /> : <>{name}</>;
+}
+
+/** The card data of a product (UN-03): the logo of its issuer, the name, the category and only the most important facts (code, issuer, risk level) and the link to the product detail. Null when the product is not in the catalogue. */
+export function useProductCard(p: { code?: string; name?: string } | null): ProfileCardData | null {
+  const pf = usePrefsOptional(), lang: Lang = pf ? pf.prefs.lang : 'en', t = (k: string) => (pf ? pf.t(k) : translate('en', k));
+  const x: ProductInfo | undefined = p ? DIRECTORY.find((d) => (p.code ? d.code === p.code : d.en === p.name || d.id === p.name)) : undefined;
+  if (!x) return null;
+  const rows: Row[] = [[t('pc.pcode'), x.code], [t('pc.issuer'), ISSUERS[x.issuer] ?? x.issuer]];
+  if (x.risk) rows.push([t('pr.risk'), t('risk.' + riskKeyOf(x.risk))]);
+  return { name: lang === 'id' ? x.id : x.en, subtitle: t('pd.cat.' + x.category), rows, logo: { name: ISSUERS[x.issuer] ?? x.issuer, src: productLogo(x.code, x.issuer) }, action: { label: t('pc.pview'), href: '#/catalog/' + x.code } };
+}
+
+/** A product name or label as the trigger of the product card (UN-03): hover, focus, tap, no text decoration, the font of the text around it. `code` when the screen has it (otherwise the name is looked up). Not a catalogue product: plain text. */
+export function ProductName({ code, name, label, trigger = 'name' }: { code?: string; name?: string; /** what the trigger shows instead of the name (a name cut in the middle in a table cell) */ label?: ReactNode; trigger?: 'name' | 'avatar' }) {
+  const data = useProductCard(code || name ? { ...(code ? { code } : {}), ...(name ? { name } : {}) } : null);
+  return data ? <ProfileCard data={data} trigger={trigger} {...(label ? { label } : {})} /> : <>{label ?? name ?? code ?? ''}</>;
 }
 
 /** A sentence from the dictionary with `{key}` replaced by nodes (unknown keys become empty, like fill()), for texts such as "Needs review by {n}". */
