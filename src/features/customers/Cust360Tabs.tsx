@@ -90,7 +90,8 @@ export function OverviewTab({ x }: { x: TabCtx }) {
   return (
     <>
       {flags.partial ? <Alert intent="warning" text={t('ov.partial')} /> : null}
-      {intent !== 'danger' ? <p className="mut">{txt}</p> : <Alert intent={intent} text={txt + (rel ? ' ' + rel : '')} extra={ch <= -5 && ao ? <LinkButton label={t('ov.viewOpp')} href={'#/opportunities/' + ao.id} type="transparent" intent="neutral" size="sm" /> : undefined} />}
+      {/* AL-03: the insight under the tabs is an Alert, not a plain line: info when the AUM is stable or rises (a note, CD-08), danger when it falls (a real condition) */}
+      <Alert intent={intent === 'danger' ? 'danger' : 'info'} text={txt + (rel ? ' ' + rel : '')} extra={ch <= -5 && ao ? <LinkButton label={t('ov.viewOpp')} href={'#/opportunities/' + ao.id} type="transparent" intent="neutral" size="sm" /> : undefined} />
       <TrendChart x={x} fail={flags.chart} title={t('ov.trend')} />
       <Card title={t('c3.recent')} flush={eg.length > 0} actions={eg.length ? <Button label={t('home.viewAll')} type="link" size="sm" onClick={() => x.onTab('engagement')} /> : undefined}
         body={eg.length ? eg.map((e, i) => (
