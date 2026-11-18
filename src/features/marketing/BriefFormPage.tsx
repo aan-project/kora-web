@@ -49,7 +49,7 @@ export function BriefFormPage({ B, mk, D, on: fx, perms, actions: X, dirty }: Br
     <div className="rw">{sg ? <span className="mut">{fill(t('brf.audN'), { n: audMatch(sg.crit, sg.inc, D, lang).length })} · {critSummary(sg.crit, sg.inc, lang)}</span> : null}
       {perms.segCreate.has ? <Button label={t('aud.build')} type="link" size="sm" disabled={!perms.segCreate.can} onClick={X.onBuildAud} /> : null}</div>);
   return shell(
-    (leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} />
+    () => <>
         <div className="rw"><Button label={t('brf.draft')} type="outlined" intent="neutral" disabled={B.busy || !(ex ? perms.update.can : perms.create.can)} onClick={() => X.onSave(false)} />
           {perms.submit.has ? <Button label={B.busy ? t('brf.saving') : t('brf.submit')} icon="send" disabled={B.busy || !perms.submit.can} onClick={() => X.onSave(true)} /> : null}</div></>,
     null,

@@ -50,7 +50,7 @@ export function AudFormPage({ A, mk, D, on: fx, perms, actions: X, dirty }: AudF
           {rows.length ? null : <Alert intent="warning" text={t('aud.zero')} />}</>;
   if (A.mode === 'save') {
     return shell(1,
-      (leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><div className="rw"><Button label={t('aud.back')} type="outlined" intent="neutral" onClick={X.onBack} /><Button label={A.busy ? t('aud.saving') : t('aud.save')} icon="save" disabled={A.busy || !mkPerm.can} onClick={X.onSave} /></div></>,
+      () => <><div className="rw"><Button label={t('aud.back')} type="outlined" intent="neutral" onClick={X.onBack} /><Button label={A.busy ? t('aud.saving') : t('aud.save')} icon="save" disabled={A.busy || !mkPerm.can} onClick={X.onSave} /></div></>,
       null,
       { aside: <Card title={t('aud.g.sum')} body={<><DetailRow label={t('aud.summary')}>{critSummary(A.crit, A.inc, lang)}</DetailRow><DetailRow label={t('aud.count')}>{fx('nocount') ? '—' : String(rows.length)}</DetailRow><DetailRow label={t('aud.owner')}>{A.owner}</DetailRow><DetailRow label={t('aud.created')}>{dfmt(A.created, lang)}</DetailRow></>} />,
         groups: [{ title: t('fs.c.save'), body: saveBody }] });
@@ -94,12 +94,12 @@ export function AudFormPage({ A, mk, D, on: fx, perms, actions: X, dirty }: AudF
   }
   if (layout === 'v') {   // DK-24, vertical: one page, the Wizard (vertical) is the rail to every section, no Back and Next; the one footer saves
     return shell(0,
-      (leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><div className="rw">{perms.export.has ? <Button label={t('aud.export')} icon="file_download" type="outlined" intent="neutral" disabled={!perms.export.can} onClick={X.onExport} /> : null}<Button label={A.busy ? t('aud.saving') : t('aud.save')} icon="save" disabled={A.busy || !mkPerm.can} onClick={X.onSave} /></div></>,
+      () => <><div className="rw">{perms.export.has ? <Button label={t('aud.export')} icon="file_download" type="outlined" intent="neutral" disabled={!perms.export.can} onClick={X.onExport} /> : null}<Button label={A.busy ? t('aud.saving') : t('aud.save')} icon="save" disabled={A.busy || !mkPerm.can} onClick={X.onSave} /></div></>,
       null,
       { groups: [...critGroups, { title: t('aud.secPrev'), body: <>{al}{pv}</> }, { title: t('fs.c.save'), body: saveBody }] });
   }
   return shell(0,
-    (leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><div className="rw">{perms.export.has ? <Button label={t('aud.export')} icon="file_download" type="outlined" intent="neutral" disabled={!perms.export.can} onClick={X.onExport} /> : null}<Button label={t('aud.next')} icon="arrow_forward" disabled={!mkPerm.can} onClick={X.onNext} /></div></>,
+    () => <><div className="rw">{perms.export.has ? <Button label={t('aud.export')} icon="file_download" type="outlined" intent="neutral" disabled={!perms.export.can} onClick={X.onExport} /> : null}<Button label={t('aud.next')} icon="arrow_forward" disabled={!mkPerm.can} onClick={X.onNext} /></div></>,
     null,
     { groups: [...critGroups, { title: t('aud.secPrev'), body: <>{al}{pv}</> }] });   // the criteria and the preview are the content; the actions are in the card on the right
 }

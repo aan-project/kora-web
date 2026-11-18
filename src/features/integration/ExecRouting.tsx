@@ -100,7 +100,7 @@ export function RoutePage({ cat, route, onSave, onClose }: { cat: ProductCat; ro
   ];
   return (
     <FormShell title={fill(t('xr.rt.ed.t'), { c: t('pd.cat.' + cat) })} sub={t('xr.rt.note')} parents={intParents(t, 'routing')} crumb={t('pd.cat.' + cat)} dirty={dirty} onLeave={onClose} layoutKey="routing" tips={ftTips(t, 'rt', 3)} activity={['xrroute', 'xrtest']} groups={groups}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={t('xr.rt.save')} testid="xr-route-save" onClick={go} /></>} />);
+      footer={() => <><Button label={t('xr.rt.save')} testid="xr-route-save" onClick={go} /></>} />);
 }
 
 /** A sent email as the Administrator may see it: the labels and the group, never the values of a request (the values of a test email are made up and shown). */

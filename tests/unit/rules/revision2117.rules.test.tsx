@@ -48,7 +48,7 @@ describe('Revisions of 2026-11-17', () => {
     const steps = [{ label: 'One' }, { label: 'Two' }, { label: 'Three' }];
     const shell = (key: string) => <PrefsProvider><FormShell title="T" sub="S" parents={[]} crumb="C" steps={steps} layoutKey={key} cur={1} dirty={false} onLeave={() => undefined} footer={() => <span>f</span>}><div>body</div></FormShell></PrefsProvider>;
     let r = render(shell('p1'));
-    expect(r.container.querySelector('.od-r .odstk .card .stpa')?.textContent).toBe('f'); expect(r.container.querySelector('.c3m #mf-steps.wz-numbered')).toBeTruthy();   // horizontal: the actions are in the card on the right, the numbered Wizard is on top of the content on the left
+    expect(r.container.querySelector('.od-r .odstk .card .stpa')?.textContent).toBe('fCancel'); expect(r.container.querySelector('.c3m #mf-steps.wz-numbered')).toBeTruthy();   // horizontal: the actions are in the card on the right, the numbered Wizard is on top of the content on the left
     const opt = (n: string) => Array.from(r.container.querySelectorAll<HTMLButtonElement>('#formlayout button')).find((b) => b.textContent?.includes(n))!;
     expect(r.container.querySelector('.ph > .rw #formlayout')).toBeTruthy();   // in the actions at the right end of the page title, like the Kanban / Table toggle
     expect(r.container.querySelector('#mf-steps.wz-numbered')).toBeTruthy(); expect(opt('Horizontal').getAttribute('aria-checked')).toBe('true');
@@ -69,7 +69,7 @@ describe('Revisions of 2026-11-17', () => {
     localStorage.setItem('kora.react.layout.pv', JSON.stringify('v'));
     const { container } = render(<PrefsProvider><FormShell title="T" sub="S" parents={[]} crumb="C" steps={[{ label: 'One' }, { label: 'Two' }]} layoutKey="pv" cur={0} dirty={false} onLeave={() => undefined} footer={() => <span>f</span>} groups={groups}><div /></FormShell></PrefsProvider>);
     expect(container.querySelector('.stpv #mf-steps.wz-vertical')).toBeTruthy(); expect(container.querySelector('.od-r .odstk .stpv')).toBeTruthy();   // the rail of the sections is in the side column on the right expect(container.querySelectorAll('.stpv .wz-s').length).toBe(3); expect(container.querySelector('.anv')).toBeNull();
-    expect(container.querySelectorAll('[id^="fs-sec-"]').length).toBe(3); expect(container.querySelector('.od-r .odstk .card .stpa')?.textContent).toBe('f');   // the actions of the form are under the rail, on the right, not in the last card expect(Array.from(container.querySelectorAll('button:not(.ph button)')).some((b) => /next|back|previous/i.test(b.textContent ?? ''))).toBe(false);
+    expect(container.querySelectorAll('[id^="fs-sec-"]').length).toBe(3); expect(container.querySelector('.od-r .odstk .card .stpa')?.textContent).toBe('fCancel');   // the actions of the form are under the rail, on the right, not in the last card expect(Array.from(container.querySelectorAll('button:not(.ph button)')).some((b) => /next|back|previous/i.test(b.textContent ?? ''))).toBe(false);
   });
   it('[DK-26] FormShell shows the tools row (tips, recent activity, data readiness only when given) horizontally above the actions card', () => {
     const fs = readFileSync('src/features/shared/FormShell.tsx', 'utf8'), css = readFileSync('src/design-system/styles/52-login.css', 'utf8');
@@ -98,7 +98,7 @@ describe('Revisions of 2026-11-17', () => {
     const groups = [{ title: 'G1', body: <p>one</p> }, { title: 'G2', body: <p>two</p>, err: true }, { title: 'G3', body: <p>three</p> }];
     const shell = (key: string, g: typeof groups | null = groups) => <PrefsProvider><FormShell title="T" sub="S" parents={[]} crumb="C" layoutKey={key} dirty={false} onLeave={() => undefined} footer={() => <button type="button">SAVE</button>} groups={g ?? undefined} cardTitle="Only"><p>solo</p></FormShell></PrefsProvider>;
     let r = render(shell('m1'));
-    expect(r.container.querySelectorAll('[id^="fs-sec-"]').length).toBe(3); expect(r.container.querySelector('.od-r .odstk .stpv #mf-steps.wz-vertical')).toBeTruthy(); expect(r.container.querySelector('.odstk .card .stpa')?.textContent).toBe('SAVE');
+    expect(r.container.querySelectorAll('[id^="fs-sec-"]').length).toBe(3); expect(r.container.querySelector('.od-r .odstk .stpv #mf-steps.wz-vertical')).toBeTruthy(); expect(r.container.querySelector('.odstk .card .stpa')?.textContent).toBe('SAVECancel');   // DK-29: Cancel is the last button of the card of actions
     expect(r.container.querySelectorAll('.stpv .wz-s.err, .stpv .wz-s .wz-n .ic').length).toBeGreaterThanOrEqual(0);
     const opt = (n: string) => Array.from(r.container.querySelectorAll<HTMLButtonElement>('#formlayout button')).find((b) => b.textContent?.includes(n))!;
     fireEvent.click(opt('Horizontal')); expect(r.container.querySelectorAll('[id^="fs-sec-"]').length).toBe(0); expect(r.container.textContent).toContain('one'); expect(r.container.textContent).not.toContain('two');
@@ -107,7 +107,7 @@ describe('Revisions of 2026-11-17', () => {
     expect(acts().join('|')).toContain('Next'); expect(acts().join('|')).not.toContain('SAVE'); expect(acts().join('|')).not.toContain('Back');
     fireEvent.click(Array.from(r.container.querySelectorAll<HTMLButtonElement>('.stpa button')).find((b) => b.textContent?.includes('Next'))!); expect(r.container.textContent).toContain('two'); expect(acts().join('|')).toContain('Back');
     fireEvent.click(Array.from(r.container.querySelectorAll<HTMLButtonElement>('.stpa button')).find((b) => b.textContent?.includes('Next'))!); expect(r.container.textContent).toContain('three'); expect(acts().join('|')).toContain('SAVE'); expect(acts().join('|')).not.toContain('Next');   // the last step shows the buttons of the form
-    cleanup(); r = render(shell('m2', null)); expect(r.container.querySelector('#formlayout')).toBeNull(); expect(r.container.querySelector('#mf-steps')).toBeNull(); expect(r.container.querySelector('.od-r .odstk .stpa')?.textContent).toBe('SAVE');   // a form of one group: no Wizard, no toggle, the actions still on the right
+    cleanup(); r = render(shell('m2', null)); expect(r.container.querySelector('#formlayout')).toBeNull(); expect(r.container.querySelector('#mf-steps')).toBeNull(); expect(r.container.querySelector('.od-r .odstk .stpa')?.textContent).toBe('SAVECancel');   // a form of one group: no Wizard, no toggle, the actions still on the right
   });
   it('[DK-24] every form page of the app goes through FormShell with groups (or one card) and the actions card; no form page uses a jump rail or a footer on a card', () => {
     for (const f of ['src/features/integration/ExecRouting.tsx', 'src/features/integration/ExternalBody.tsx', 'src/features/reports/RepDrawers.tsx', 'src/features/marketing/BriefFormPage.tsx']) { const src = readFileSync(f, 'utf8'); expect(src, f).toContain('groups='); expect(src, f).not.toMatch(/jump[=:]/); }

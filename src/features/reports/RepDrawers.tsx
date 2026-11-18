@@ -72,7 +72,7 @@ export function RepCfgPage({ env, c, touched, busy, err, dirty, actions: A }: Re
   ];
   return (
     <FormShell title={t('rp.cfgT')} sub={t('rp.cfgD')} parents={[['#/reports', t('nav.reports')]]} crumb={t('rp.cfgT')} dirty={dirty && !busy} onLeave={A.onClose} layoutKey="report" groups={groups} tips={ftTips(t, 'rp', 3)} readiness={{ dot: 'success', body: <><p className="mut">{t('rp.rd.d')}</p>{(['Customer Master', 'Transaction System', 'Core Banking', 'CRM'] as const).map((sys) => <DetailRow key={sys} label={sys}>{t('aud.rd.ok')}</DetailRow>)}</> }}
-      footer={(leave) => <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={leave} /><Button label={busy ? t('rp.genBusy') : t('rp.gen')} icon="preview" disabled={busy || !can(role, 'rep.view', env.flags)} onClick={A.onGen} /></>} aside={err ? <Alert intent="danger" text={t('rp.e.gen')} extra={<AlertAction k="state.retry" onClick={A.onGen as never} />} /> : null} />);
+      footer={() => <><Button label={busy ? t('rp.genBusy') : t('rp.gen')} icon="preview" disabled={busy || !can(role, 'rep.view', env.flags)} onClick={A.onGen} /></>} aside={err ? <Alert intent="danger" text={t('rp.e.gen')} extra={<AlertAction k="state.retry" onClick={A.onGen as never} />} /> : null} />);
 }
 
 export interface RepListActions { onUse(id: string): void; onDel(id: string): void; onOpen(): void; onClose(): void }

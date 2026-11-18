@@ -1346,3 +1346,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-17): 2.124.0: no repeated sub-heading on the Stat cards and KPI cards pages, KPI view icon (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-18): 2.125.0: the Design page texts of Card footer and of the Form page changed on purpose (rule DK-27), sections cards and layouts (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.126.0: the card of actions of a form page ends with Cancel (DK-29), a step may hold several cards, the Design page texts of the Form page changed on purpose, the drawer slide (MO-10) (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
