@@ -13,18 +13,19 @@ for (const mode of ['light', 'dark']) for (const vp of [{ width: 1440, height: 9
   test(`[BD-01] every badge of the Design page is an 8px soft rectangle, 20px high, with no animation and no pill: ${mode} ${vp.width}`, async ({ page }) => {
     await open(page, mode, vp);
     const list = await page.locator('#ds-badges .bdg.bdg-u').evaluateAll((els) => els.map((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return { radius: c.borderTopLeftRadius, h: r.height, bg: c.backgroundColor, anim: c.animationName, shadow: c.boxShadow, border: c.borderTopWidth, text: (e.textContent ?? '').trim() }; }));
-    expect(list.length, 'badges on the page').toBeGreaterThan(10);   // 2.132: the demo "Without an icon" is gone with the icon variant (BD-02), 16 badges are left (2.96: 24)
+    expect(list.length, 'badges on the page').toBeGreaterThanOrEqual(8);   // 2.133: the Badge page shows the 8 intents only; 2.132: the demo "Without an icon" is gone with the icon variant (BD-02), 16 badges are left (2.96: 24)
     for (const b of list) { expect(b.radius, b.text).toBe('8px'); expect(b.h, b.text).toBe(20); expect(b.h % 4, b.text).toBe(0); expect(b.bg, b.text).not.toBe('rgba(0, 0, 0, 0)'); expect(b.anim, b.text).toBe('none'); expect(b.shadow, b.text).toBe('none'); expect(b.border, b.text).toBe('0px'); }
     // a badge has no icon (BD-02, owner 2026-11-18): no icon element, no ::before content, and the text sits 4px from the edge
     const n = await page.locator('#ds-badges .bdg.bdg-u .ic').count(); expect(n).toBe(0);
   });
   test(`[BD-05] a text that does not fit is cut with an ellipsis and the title is the full label: ${mode} ${vp.width}`, async ({ page }) => {
     await open(page, mode, vp);
-    const b = page.locator('#ds-badges .rw[style*="max-width"] .bdg').first(); await expect(b).toBeVisible();
-    await expect(b).toHaveAttribute('title', /.{20,}/, { timeout: 5000 });
-    const m = await b.evaluate((e) => { const t = e.querySelector('.bdg-t') as HTMLElement, c = getComputedStyle(t), p = (e.parentElement as HTMLElement).getBoundingClientRect(); return { cut: t.scrollWidth > t.clientWidth, overflow: c.textOverflow, wider: e.getBoundingClientRect().width > p.width + 0.5, title: e.getAttribute('title'), text: t.textContent, icon: e.querySelectorAll('.ic').length }; });
-    expect(m.cut).toBe(true); expect(m.overflow).toBe('ellipsis'); expect(m.wider).toBe(false); expect(m.title).toBe(m.text); expect(m.icon).toBe(0);
-    // a badge that fits has no title
-    const short = await page.locator('#ds-badges .bdg.bdg-u').first().getAttribute('title'); expect(short).toBeNull();
+    // the Badge page shows the intents only (owner 2026-11-18): the first badge is made narrower here, the real component then cuts its text and puts the full label in its title
+    const b = page.locator('#ds-badges .bdg.bdg-u').first(); await expect(b).toBeVisible(); const full = await b.locator('.bdg-t').textContent();
+    await expect(b).not.toHaveAttribute('title', /./);   // a badge that fits has no title
+    await b.evaluate((e) => { (e as HTMLElement).style.maxWidth = '28px'; });
+    await expect(b).toHaveAttribute('title', full!, { timeout: 5000 });
+    const m = await b.evaluate((e) => { const t = e.querySelector('.bdg-t') as HTMLElement, c = getComputedStyle(t); return { cut: t.scrollWidth > t.clientWidth, overflow: c.textOverflow, wider: e.getBoundingClientRect().width > 28.5, icon: e.querySelectorAll('.ic').length }; });
+    expect(m.cut).toBe(true); expect(m.overflow).toBe('ellipsis'); expect(m.wider).toBe(false); expect(m.icon).toBe(0);
   });
 }

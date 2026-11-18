@@ -11,7 +11,6 @@ import { Icon } from '../../design-system/components/Icon';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Chip } from '../../design-system/components/Chip';
-import { AStBadge, BStBadge, CStBadge, OutBadge, PriBadge, SegBadge, StBadge } from '../../design-system/components/DomainBadges';
 import { DsApi, DsDemo, DsDo, DsH, DsSec, DsTo, sty, useB } from './ds';
 
 const SIZES = ['sm', 'md', 'lg'] as const;
@@ -74,19 +73,12 @@ export function BadgesSection() {
   ];
   const rules2 = [
     B('One colour map per concept, in one place: domain/badgeMaps.ts (intents) and domain/badgeIcons.ts (the intent of every value). Use the badge component (StBadge, AStBadge, BStBadge, CStBadge, OutBadge, SegBadge, PriBadge) — never a literal intent or a per-screen variant.', 'Satu peta warna per konsep, di satu tempat: domain/badgeMaps.ts (intent) dan domain/badgeIcons.ts (intent tiap nilai). Pakai komponen badge (StBadge, AStBadge, BStBadge, CStBadge, OutBadge, SegBadge, PriBadge) — jangan intent literal atau varian per layar.'),
-    B('The same label always has the same colour and icon: e.g. "Completed" is green with a checked circle and "Follow-up" is amber with an update arrow everywhere.', 'Label yang sama selalu berwarna dan berikon sama: mis. "Selesai" hijau dengan lingkaran centang dan "Tindak lanjut" kuning dengan panah update di mana pun.'),
+    B('The same label always has the same colour: e.g. "Completed" is green and "Follow-up" is amber everywhere.', 'Label yang sama selalu berwarna sama: mis. "Selesai" hijau dan "Tindak lanjut" kuning di mana pun.'),
     B('Hover (mouse) or tap (touch) on a badge shows a tooltip that says what it is for: "Status is Active", "Risk profile is Moderate". A domain badge builds it from its domain and label; a fixed badge has its own sentence; a badge outside the map passes what or tip. A badge is still never focusable.', 'Arahkan kursor (mouse) atau ketuk (sentuh) sebuah badge untuk melihat tooltip tentang fungsinya: "Status adalah Aktif", "Profil risiko adalah Moderate". Badge domain menyusunnya dari domain dan labelnya; badge tunggal punya kalimat sendiri; badge di luar peta memakai what atau tip. Badge tetap tidak pernah bisa difokus.'),
   ];
   return (
     <DsSec id="badges" title={B('Badge', 'Badge')} lead={B('One soft badge for categories and statuses: a rectangle with text in the colour of the intent, no icon. Never an icon, a dot, a fill or an outline.', 'Satu badge soft untuk kategori dan status: persegi dengan teks berwarna intent, tanpa ikon. Tidak pernah ikon, titik, fill, atau outline.')}>
       <DsDemo label={B('Intents', 'Intent') + ' · Badge'}>{INTENTS.map((i) => <Badge key={i} label={t('intent.' + i)} intent={i} />)}</DsDemo>
-      <DsDemo label={B('Long text · the badge is cut at 120px, the title has the full label', 'Teks panjang · badge dipotong di 120px, title berisi label penuh') + ' · Badge'}>
-        <span className="rw" style={sty('max-width:120px')}><Badge label={B('Waiting for the supervisor to review this request', 'Menunggu supervisor meninjau permintaan ini')} intent="info" /></span>
-      </DsDemo>
-      <DsTo p="badge" />
-      <DsDemo label={B('Domain badge: the value picks the colour (hover for what it is)', 'Badge domain: nilai menentukan warna (hover untuk keterangan)') + ' · PriBadge · StBadge · AStBadge · BStBadge · CStBadge · OutBadge · SegBadge'}>
-        <PriBadge pri="high" /><StBadge st="in_progress" /><AStBadge st="overdue" /><BStBadge st="submitted" /><CStBadge st="active" /><OutBadge k="converted" /><SegBadge seg="Priority" />
-      </DsDemo>
       <DsTo p="badge" />
       <ul className="dsrules">{rules1.map((x) => <li key={x}>{x}</li>)}</ul>
       <ul className="dsrules">{rules2.map((x) => <li key={x}>{x}</li>)}</ul>

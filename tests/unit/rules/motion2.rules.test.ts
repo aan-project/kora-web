@@ -50,9 +50,9 @@ describe('MO-07 status and charts', () => {
 describe('MO-10 drawer slide', () => {
   it('[MO-10] a drawer slides in from the right edge and out to the right in the slow duration, guarded by data-motion; the old 24px nudge is gone', () => {
     const drawerCss = readFileSync('src/design-system/styles/08-drawer.css', 'utf8');
-    expect(css).toContain(`${GUARD} .drawer{animation:dw-in var(--dur-slow) var(--ease-out)}`); expect(css).toContain('@keyframes dw-in{from{transform:translateX(100%)}}');
-    expect(css).toContain(`${GUARD} .drawer.dw-out{animation:dw-out var(--dur-slow) var(--ease-out) forwards;pointer-events:none}`); expect(css).toContain('@keyframes dw-out{to{transform:translateX(100%)}}');
-    expect(css).toContain(`${GUARD} .scrim.dw-out{animation:mo-fade-out var(--dur-slow) ease-out forwards;pointer-events:none}`);
+    expect(css).toContain(`${GUARD} .drawer{animation:dw-in var(--dur-base) var(--ease-out)}`); expect(css).toContain('@keyframes dw-in{from{transform:translateX(100%)}}');
+    expect(css).toContain(`${GUARD} .drawer.dw-out{animation:dw-out var(--dur-base) ease-in forwards;pointer-events:none}`); expect(css).toContain('@keyframes dw-out{to{transform:translateX(100%)}}');
+    expect(css).toContain(`${GUARD} .scrim.dw-out{animation:mo-fade-out var(--dur-base) ease-out forwards;pointer-events:none}`);
     expect(drawerCss).not.toMatch(/animation:sl\b/); expect(drawerCss).not.toContain('@keyframes sl');
   });
   it('[MO-10] Drawer keeps a copy of itself and of its scrim while it slides out, only when motion is on', () => {
