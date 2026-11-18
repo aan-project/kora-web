@@ -47,7 +47,7 @@ export function QaPanelView({ scr, active, still, onClose, onOn, onOff, onAll }:
     const tx = SCT[prefs.lang][id]!, m = SCM[id]!, on = active.has(id);
     return (
       <section className="card" key={id} data-testid={'sc-' + id}>
-        <div className="ch"><h2>{tx[0]}</h2><div className="rw"><Badge label={t('sev.' + m.sv)} intent={SEV_INTENT[m.sv]} noIcon what={t('bdg.w.sev')} />{on ? <Badge label={t('qa.active')} intent="purple" noIcon what={t('bdg.w.qaAct')} /> : null}</div></div>
+        <div className="ch"><h2>{tx[0]}</h2><div className="rw"><Badge label={t('sev.' + m.sv)} intent={SEV_INTENT[m.sv]} what={t('bdg.w.sev')} />{on ? <Badge label={t('qa.active')} intent="purple" what={t('bdg.w.qaAct')} /> : null}</div></div>
         <div className="cb"><p>{tx[1]}</p>
           <DetailRow label={t('qa.component')}>{t(m.cmp)}</DetailRow><DetailRow label={t('qa.trigger')}>{t('trg.' + m.trg)}</DetailRow><DetailRow label={t('qa.expected')}>{tx[2]}</DetailRow><DetailRow label={t('qa.recovery')}>{t('rec.' + m.rec)}</DetailRow>
           <div>{on ? <Button label={t('qa.restore')} type="outlined" intent="neutral" testid={'sc-off-' + id} onClick={() => onOff(id)} /> : <Button label={t('qa.sim')} type="soft" intent="warning" testid={'sc-on-' + id} onClick={() => onOn(id)} />}</div>
@@ -58,7 +58,7 @@ export function QaPanelView({ scr, active, still, onClose, onOn, onOff, onAll }:
   return (
     <Drawer title={t('qa.title')} size="md" cls="qa-h" id="qadrawer" layer={'l2' + (still ? ' still' : '')} closeLabel="Close" onClose={onClose}
       footer={scr ? <><Button label={t('qa.restoreAll')} type="transparent" intent="neutral" disabled={!active.size} testid="sc-all" onClick={onAll} /><Button label={t('take.close')} onClick={onClose} /></> : null}>
-      <div className="rw"><Badge label={t('qa.label')} intent="warning" noIcon what={t('bdg.w.qaLabel')} />{scr ? <span className="mut">{t('scr.' + scr)}</span> : null}{nAct ? <Chip label={fill(t('qa.activeN'), { n: nAct })} selected /> : null}</div>
+      <div className="rw"><Badge label={t('qa.label')} intent="warning" what={t('bdg.w.qaLabel')} />{scr ? <span className="mut">{t('scr.' + scr)}</span> : null}{nAct ? <Chip label={fill(t('qa.activeN'), { n: nAct })} selected /> : null}</div>
       {scr ? (
         <>
           <p className="mut">{t('qa.hint')}</p>

@@ -10,7 +10,7 @@ const designSrc = readdirSync(DSN).filter((f) => /\.tsx?$/.test(f)).map((f) => r
 // Exported helpers that are not standalone components or are shown through a parent component.
 const EXEMPT = new Set(['DashBox', 'Flag', 'CcPop', 'IconTile', 'Av', 'LogoMark', 'Logo', 'ShortcutChips', 'FieldLabel']);
 // Known gaps (no live example yet; described in the API rows or reached through a parent): listed so that a NEW component without an example fails, and shrinking this list is easy.
-const KNOWN_GAPS = new Set(['AnchorNav', 'JumpHead', 'LogoOnBrand', 'DonutSegs', 'MoneyInput']);   // AnchorNav needs a whole page; MoneyInput is the deprecated alias of Input format="money"
+const KNOWN_GAPS = new Set(['AnchorNav', 'JumpHead', 'LogoOnBrand', 'DonutSegs', 'MoneyInput', 'AStBadge', 'BStBadge', 'CStBadge', 'OutBadge', 'SegBadge']);   // AnchorNav needs a whole page; MoneyInput is the deprecated alias of Input format="money"; the domain badges (owner 2026-11-18: the Badge page shows the intents only, a wrapper is the Badge with the colour of its domain, not a variant) are named in the API rows
 
 describe('design system coverage', () => {
   it('every exported component is named on the Design page (example or API row)', () => {

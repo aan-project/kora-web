@@ -3,6 +3,7 @@
 import { type StatItem } from '../../design-system/components/Widgets';
 import { loadCols, saveCols } from '../../lib/colPrefs';
 import { ColumnsDrawer } from '../shared/ColumnsDrawer';
+import { useRemembered, useRememberedValue } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -28,7 +29,7 @@ const COLS0 = { role: true, position: true, manager: true, status: true, login: 
 
 export function UsersPage() {
   const { prefs, t } = usePrefs(), { role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
-  const [rev, setRev] = useState(0), [cols, setCols] = useState(() => loadCols('users', COLS0)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false), [uTab, setUTab] = useState<UsersTab>('users'), [ls, setLs] = useState<UsersListState>(USERS_LIST0);
+  const [rev, setRev] = useState(0), [cols, setCols] = useState(() => loadCols('users', COLS0)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false), [uTab, setUTab] = useRememberedValue<UsersTab>('users-tab', 'users'), [ls, setLs] = useRemembered<UsersListState>('users', () => USERS_LIST0);   // LS-01
   const [openId, setOpenId] = useState<string | null>(null), [tab, setTab] = useState<'prof' | 'log'>('prof'), [F, setF] = useState({ uper: '7', ucat: '', uobj: '' }), [, bump] = useState(0);
   const cfg = !!sc?.isAny('rolecfg'), noTeam = !!sc?.isOn('users', 'noteam'), logFail = !!sc?.isOn('users', 'logerr');
   useEffect(() => { const close = () => setOpenId(null); window.addEventListener('hashchange', close); return () => window.removeEventListener('hashchange', close); }, []);

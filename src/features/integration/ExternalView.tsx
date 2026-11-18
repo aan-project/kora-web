@@ -28,7 +28,7 @@ export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: {
     const b = badgeFor('availability', m.active ? 'on' : 'off');
     return <tr key={m.key} data-xs-map={m.key}>
       <td style={{ whiteSpace: 'normal', minWidth: 192 }}><span className="fw6">{m.code}</span><div className="mut">{m.source} · v{m.ver}</div></td>
-      <td><Badge label={t(m.active ? 'xs.map.on' : 'xs.map.off')} intent={b.intent} icon={b.icon} what={t('bdg.w.mapSt')} /></td>
+      <td><Badge label={t(m.active ? 'xs.map.on' : 'xs.map.off')} intent={b.intent} what={t('bdg.w.mapSt')} /></td>
       <td>{t('type.' + m.sigType)}</td><td>{t('type.' + m.oppType)}</td><td><PriBadge pri={m.sev} /></td>
       {canAct ? <td><span className="rw" style={{ flexWrap: 'nowrap' }}>
         <Button label={t('xs.map.edit')} icon="edit" type="outlined" intent="neutral" size="sm" testid={'xs-edit-' + m.key} onClick={() => A.onEdit(m)} />

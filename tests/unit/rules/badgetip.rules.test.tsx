@@ -28,7 +28,7 @@ describe('the tooltip of a badge [BD-13]', () => {
   });
   it('[BD-13] a fixed badge has its own sentence, `what` names what a badge outside the map shows, `tip` is the whole sentence, and a badge with no information still has one: its own label (owner 2026-11-14)', async () => {
     const u = userEvent.setup();
-    wrap(<><Badge label="Owner missing" {...badgeProps('fixed', 'own.missing')} /><Badge label="Run done" intent="success" noIcon what="Daily run status" /><Badge label="Custom" intent="info" noIcon tip="Written by hand." /><Badge label="Plain" intent="info" noIcon /></>);
+    wrap(<><Badge label="Owner missing" {...badgeProps('fixed', 'own.missing')} /><Badge label="Run done" intent="success" what="Daily run status" /><Badge label="Custom" intent="info" tip="Written by hand." /><Badge label="Plain" intent="info" /></>);
     await u.hover(screen.getByText('Owner missing')); expect(tip()?.textContent).toBe('No owner is assigned yet.'); await u.unhover(screen.getByText('Owner missing'));
     await u.hover(screen.getByText('Run done')); expect(tip()?.textContent).toBe('Daily run status is Run done'); await u.unhover(screen.getByText('Run done'));
     await u.hover(screen.getByText('Custom')); expect(tip()?.textContent).toBe('Written by hand.'); await u.unhover(screen.getByText('Custom'));

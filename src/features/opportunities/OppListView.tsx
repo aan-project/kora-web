@@ -112,7 +112,7 @@ export function OppListView(p: OppListViewProps) {
     const holderKey = useDT ? dtKey({ keys: dtKeys, order: O.order, page: pg.page, rpp: O.rpp, ids }) + '#' + p.rebuild : 'plain#' + p.rebuild;
     body = (
       <>
-        {['noacthi', 'rxdec'].includes(O.sf) ? <p className="mut">{t('pm.sf.' + O.sf)} <Button label={t('tbl.clearF')} type="transparent" intent="neutral" size="sm" onClick={A.onClear} /></p> : null}
+        {['noacthi', 'rxdec'].includes(O.sf) ? <Alert intent="info" text={t('pm.sf.' + O.sf)} extra={<Button label={t('tbl.clearF')} type="transparent" intent="neutral" size="sm" onClick={A.onClear} />} /> : null}
         {no ? <Alert intent="warning" text={fill(t('own.alert'), { n: no })} extra={refresh} /> : null}
         {partial ? <Alert intent="warning" text={t('ost.partial')} extra={refresh} /> : null}
         {nd && p.fx.dup ? <Alert intent="warning" text={fill(t('ost.dup'), { n: nd })} extra={<Button label={t('ost.dupBtn')} type="transparent" intent="neutral" size="sm" onClick={A.onRefresh} />} /> : null}

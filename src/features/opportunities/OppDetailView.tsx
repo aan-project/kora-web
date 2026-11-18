@@ -4,6 +4,8 @@
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
+import { Badge } from '../../design-system/components/Badge';
+import { badgeProps } from '../../domain/badgeIcons';
 import { OutBadge, AStBadge } from '../../design-system/components/DomainBadges';
 import { DetailLayout } from '../../design-system/components/DetailLayout';
 import { Card } from '../../design-system/components/Card';
@@ -61,7 +63,7 @@ export function OppDetailView(p: OppDetailViewProps) {
   const th = (k: string, num?: boolean) => <th className={num ? 'num' : undefined}>{t(k)}</th>;
   const txT = <Table tsz={tsz} head={<>{th('tx.date')}{th('tx.type')}{th('tx.product')}{th('tx.amount', true)}</>}>{tx.slice(0, 5).map((z) => <tr key={z.id}><td>{dfmt(z.date, lang)}</td><td>{t('txn.' + z.type)}</td><td>{z.product}</td><td className="num">{idr(z.amt, lang)}</td></tr>)}</Table>;
   const pfT = <Table tsz={tsz} head={<>{th('tx.product')}{th('pf.value', true)}{th('pf.alloc')}</>}>{hold.map((h) => { const pc = Math.round(h[1] / c.aum * 100); return <tr key={h[0]}><td>{h[0]}</td><td className="num">{idr(h[1], lang)}</td><td><div className="rw" style={{ flexWrap: 'nowrap' }}><Meter v={pc} /><span className="mut">{pc}%</span></div></td></tr>; })}</Table>;
-  const enT = eg.length ? <Table tsz={tsz} head={<>{th('tx.date')}{th('col.ch')}{th('col.act')}{th('out.outcome')}</>}>{eg.map((e, i) => <tr key={i}><td>{dfmt(e.date, lang)}</td><td>{t('ch.' + e.ch)}</td><td style={{ whiteSpace: 'normal' }}>{e.act}</td><td>{e.out ? <OutBadge k={e.out} size="sm" /> : e.sched ? <AStBadge st={e.ast as string} size="sm" /> : '—'}</td></tr>)}</Table> : <EmptyState size="sm" icon="forum" title={t('en.none')} />;
+  const enT = eg.length ? <Table tsz={tsz} head={<>{th('tx.date')}{th('col.ch')}{th('col.act')}{th('out.outcome')}</>}>{eg.map((e, i) => <tr key={i}><td>{dfmt(e.date, lang)}</td><td><Badge label={t('ch.' + e.ch)} {...badgeProps('channel', e.ch)} /></td><td style={{ whiteSpace: 'normal' }}>{e.act}</td><td>{e.out ? <OutBadge k={e.out} size="sm" /> : e.sched ? <AStBadge st={e.ast as string} size="sm" /> : '—'}</td></tr>)}</Table> : <EmptyState size="sm" icon="forum" title={t('en.none')} />;
   const body = tab === 'hist' ? <HistCard entries={p.hist} env={p.logEnv} onOpen={A.onLog} />
     : tab === 'rec' ? p.recBody ?? null
     : tab === 'why' ? <><RunSource o={o} canRule={!!P.ruleView} /><RxExplain o={o} x={x} /><RxSummary o={o} x={x} nosignal={fx.nosignal} riskexpFlag={!!fx.rx.riskexp} source={P.custSource} onRetry={A.onRetry} onHeal={A.onHeal} /></>

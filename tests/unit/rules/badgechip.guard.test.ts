@@ -1,6 +1,6 @@
 // Guards of the Badge / Chip split (BD-10, CH-01, CH-05, PR-05; owner decisions of 2026-10-26), by AST over every TSX file of src/ (TypeScript compiler API, no regex on the source text).
-//  - a Badge (also noIcon) is a status or a category: no handler, no interactive role, no tabindex, not inside a button or a link (written exceptions below), no pure-number label, no name / version / permission label;
-//  - a noIcon Badge exists only in the files that have a written reason;
+//  - a Badge is a status or a category: no handler, no interactive role, no tabindex, not inside a button or a link (written exceptions below), no pure-number label, no name / version / permission label;
+//  - a Badge never has an icon (BD-02, owner 2026-11-18): no `icon` and no `noIcon` attribute anywhere;
 //  - a Chip is the only place of a chip: nobody writes `chp` classes by hand, and `aria-hidden` (`hidden`) is for a static chip only.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -11,8 +11,6 @@ const FILES = walk('src').filter((f) => !f.startsWith('src/demo'));
 const BADGES = new Set(['Badge', 'PriBadge', 'StBadge', 'AStBadge', 'BStBadge', 'OutBadge', 'SegBadge', 'CStBadge', 'SrStBadge', 'SrRdBadge', 'SrScoreBadge', 'SrBadge']);
 // Written exceptions. A badge inside a large button or link that is itself the one action of a row (BD-10): the class of that element.
 const IN_ACTION = /\b(hp-m|si2|c3c)\b/;
-// A noIcon Badge needs a written reason (BD-12 for the recommendation cards): the scenario panel (severity, active and mode are statuses of a tool), the Customer 360 eligibility names (the colour is the state; waits for the owner, docs/badge-vs-chip-audit.md), the Design page demos.
-const NOICON_OK = ['src/scenarios/QaPanel.tsx', 'src/features/customers/Cust360Tabs.tsx', 'src/features/design/ComponentSections.tsx', 'src/features/rx/RxPanel.tsx', 'src/features/rx/RxParts.tsx', 'src/features/opportunities/OppDetailParts.tsx', 'src/features/rules/RunCard.tsx', 'src/features/rules/PerfCard.tsx'];   // the four before the last: the dense recommendation cards (BD-12); RunCard: the status words of the daily run (RN-14); PerfCard: the status words of the performance of a rule (Not enough data, Healthy, Needs review, Flag ignored; PM-03, PM-14)
 // A pure number as a label (no i18n text): the trend percentage of Customer 360 carries a status colour (open decision, docs/badge-vs-chip-audit.md).
 const NUMBER_OK = ['src/features/customers/Cust360Tabs.tsx'];
 
@@ -48,9 +46,9 @@ describe('Badge and Chip guards [BD-10] [CH-01] [CH-05]', () => {
     const bad = sites.filter((s) => s.action && !IN_ACTION.test(s.action)).map((s) => `${s.file}:${s.line} in ${s.action.slice(0, 50)}`);
     expect(bad).toEqual([]);
   });
-  it('[BD-10] the noIcon Badge exists only where a written reason says so (it is a status or a category without an icon, never a name or a version)', () => {
-    const bad = sites.filter((s) => s.attrs.has('noIcon') && !NOICON_OK.includes(s.file)).map((s) => `${s.file}:${s.line}`);
-    expect(bad, 'a noIcon Badge outside the allowlist: is it a name, a number or a version? Then it is a Chip (CH-01)').toEqual([]);
+  it('[BD-02] no Badge has an icon: neither an `icon` nor a `noIcon` attribute on any Badge of the app', () => {
+    const bad = sites.filter((x) => x.attrs.has('noIcon') || x.attrs.has('icon')).map((x) => `${x.file}:${x.line}`);
+    expect(bad, 'a Badge with an icon or noIcon: the variant is gone (BD-02)').toEqual([]);
   });
   it('[BD-10] a Badge label is never a pure number and never a version, a permission or a name key (those are Chips)', () => {
     const NAME = /t\(['"]pl\.|'v' \+|\bversion\b/i;

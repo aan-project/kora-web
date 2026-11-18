@@ -5,6 +5,8 @@ import { Button, LinkButton } from '../../design-system/components/Button';
 import { DetailRow } from '../../design-system/components/Card';
 import { DateField, RichSelect } from '../../design-system/components/Pickers';
 import { joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
+import { Badge } from '../../design-system/components/Badge';
+import { badgeProps } from '../../domain/badgeIcons';
 import { OutBadge, StBadge } from '../../design-system/components/DomainBadges';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Select } from '../../design-system/components/Controls';
@@ -81,7 +83,7 @@ export function OutcomeDrawer({ O, A, o, customer, opps, acts, outs, catalog, on
     <Drawer title={t('out.title')} size="md" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={O.busy ? t('take.saving') : t(O.outcome === 'agreed' ? 'xr.save' : 'out.complete')} disabled={O.busy} onClick={onConfirm} /></>}>
       {msg ? <Alert intent="danger" text={t(msg)} extra={O.err === 'save' ? <AlertAction k="state.retry" onClick={onRetry} /> : ''} /> : null}
       {A.exp ? <RxExpBox exp={A.exp as RxSel['snap']} opps={opps} catalog={catalog} /> : null}
-      <div className="pv box"><DetailRow label={t('out.cust')}><span className="fw6"><CustomerName name={customer.name} id={customer.id} /></span></DetailRow><DetailRow label={t('out.action')}>{aTitle(A, lang)}</DetailRow><DetailRow label={t('out.chan')}>{t('ch.' + A.ch)}</DetailRow></div>
+      <div className="pv box"><DetailRow label={t('out.cust')}><span className="fw6"><CustomerName name={customer.name} id={customer.id} /></span></DetailRow><DetailRow label={t('out.action')}>{aTitle(A, lang)}</DetailRow><DetailRow label={t('out.chan')}><Badge label={t('ch.' + A.ch)} {...badgeProps('channel', A.ch)} /></DetailRow></div>
       <Fld label={t('out.outcome')} err={sh ? E.outcome : undefined}><RichSelect id="ou-outcome" ph={t('out.sel')} opts={OUT_PICK.map((k) => ({ v: k, label: t('out.' + k), desc: t(k === 'agreed' && xrOpen ? 'xr.agreedBlocked' : 'out.d.' + k), disabled: k === 'agreed' && !!xrOpen && O.outcome !== 'agreed', ...OUT_FACE[k] }))} val={O.outcome} size="md" aria={t('out.outcome')} onChange={onPick} /></Fld>
       {O.outcome === 'agreed' && xr ? <XrForm O={O} kit={xr} onChange={onChange} /> : null}
       <Textarea id="ou-rem" opt label={t('out.remarks')} val={O.remarks} err={sh && E.remarks ? 'v.max' : ''} max={500} onChange={(v) => onChange({ remarks: v })} />

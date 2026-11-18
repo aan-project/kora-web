@@ -43,7 +43,7 @@ export function RxSelBtn({ r, sel, size = 'md', perms, onSelect }: RxSelBtnProps
   const on = !!sel && sel.recIds.length === 1 && sel.recIds[0] === r.id && sel.status !== 'unavailable';
   return <Button label={t(on ? 'rx.selected' : 'rx.select')} icon={on ? 'check' : undefined} type={on ? 'outlined' : 'fill'} intent={on ? 'neutral' : 'brand'} size={size} disabled={!perms.canTakeOpp || !perms.canSelect || !r.elig} onClick={() => onSelect?.(r.id)} />;
 }
-const SrBadge = (_p: { size?: string }) => { const { t } = usePrefs(); return <Badge label={t('sr.scoreChanged')} intent={badgeFor('fixed', 'sr.scoreChanged').intent} domain={'fixed'} value={'sr.scoreChanged'} noIcon />; };
+const SrBadge = (_p: { size?: string }) => { const { t } = usePrefs(); return <Badge label={t('sr.scoreChanged')} intent={badgeFor('fixed', 'sr.scoreChanged').intent} domain={'fixed'} value={'sr.scoreChanged'} />; };
 
 export function RxPlan({ r, o, x, lead, data, sel, perms, onSelect, onOpen }: { r: Rec; o: Opportunity; x: RxCtx; lead: boolean; data: RxData; sel?: RxSel; perms: RxPerms; onSelect?: (id: string) => void; onOpen?: (id: string) => void }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, ev = rxEvidence(r, x, lang), warn = r.chk.filter((z) => z.st === 'warn').length, fail = r.chk.filter((z) => z.st === 'fail').length;
@@ -54,7 +54,7 @@ export function RxPlan({ r, o, x, lead, data, sel, perms, onSelect, onOpen }: { 
       {lead ? <span className="rxp-rib">{t('rx.top')}</span> : null}
       <div className="rxp-h"><div className="m"><span className="rxp-sub">#{r.rank} · {r.p ? t('rx.a.' + r.act) : t('rxp.np')}</span><span className="fw6" title={ttl}>{r.p ? pName(r.p, lang) : ttl}</span>{r.p ? <span className="rxp-sub">{t('rx.cat.' + r.p.cat)} · {r.p.code}</span> : null}</div></div>
       <div className="rxp-v">{r.amt == null ? <><span className="fw6">Rp -</span><span className="rxp-na">{t('rx.amtNa')}</span></> : <><span className="fw6">{rpv(r.amt, lang)}</span><span>{t('rxp.amt')}</span></>}</div>
-      <div className="rxp-s">{r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} noIcon /> : <><Stars n={r.stars} sm /><span className="rxp-sc">{r.score}<small>/100</small></span></>}<Badge label={fill(t('rxp.cf'), { c: t('rx.cf.' + r.conf) })} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} noIcon /></div>
+      <div className="rxp-s">{r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} /> : <><Stars n={r.stars} sm /><span className="rxp-sc">{r.score}<small>/100</small></span></>}<Badge label={fill(t('rxp.cf'), { c: t('rx.cf.' + r.conf) })} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} /></div>
       <ul className="rxp-l">
         {li('check', ev[1] || ev[0], '', 'a')}
         {es ? li('check', <span className="fw6">{es}</span>, '', 'b') : null}
@@ -120,11 +120,11 @@ function ScoreTable({ r }: { r: Rec }) {
 }
 function Tags({ r, lead, prov }: { r: Rec; lead: boolean; prov: boolean }) {
   const { t, prefs } = usePrefs();
-  return <div className="rxi-tg">{lead ? <Badge label={t('rx.top')} intent={badgeFor('fixed', 'rx.top').intent} domain={'fixed'} value={'rx.top'} noIcon /> : null}<Badge label={t('rx.a.' + r.act)} intent={badgeFor('rxAction', r.act).intent} domain={'rxAction'} value={r.act} noIcon />{r.p ? <span className="mut">{pName(r.p, prefs.lang)} · {prov ? t('rx.cat.' + r.p.cat) + ' · ' : ''}{r.p.code}</span> : null}</div>;
+  return <div className="rxi-tg">{lead ? <Badge label={t('rx.top')} intent={badgeFor('fixed', 'rx.top').intent} domain={'fixed'} value={'rx.top'} /> : null}<Badge label={t('rx.a.' + r.act)} intent={badgeFor('rxAction', r.act).intent} domain={'rxAction'} value={r.act} />{r.p ? <span className="mut">{pName(r.p, prefs.lang)} · {prov ? t('rx.cat.' + r.p.cat) + ' · ' : ''}{r.p.code}</span> : null}</div>;
 }
 function ScoreRow({ r }: { r: Rec }) {
   const { t } = usePrefs();
-  return <div className="rxi-sc">{r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} noIcon /> : <><Stars n={r.stars} sm /><span className="mut">{fill(t('rx.scoreN'), { n: r.score })}</span></>}<Badge label={fill(t('rx.conf'), { c: t('rx.cf.' + r.conf) })} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} noIcon />{r.needsVer ? <Badge label={t('rx.needsVer')} intent={badgeFor('fixed', 'rx.needsVer').intent} domain={'fixed'} value={'rx.needsVer'} noIcon /> : null}{r.srW ? <SrBadge /> : null}</div>;
+  return <div className="rxi-sc">{r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} /> : <><Stars n={r.stars} sm /><span className="mut">{fill(t('rx.scoreN'), { n: r.score })}</span></>}<Badge label={fill(t('rx.conf'), { c: t('rx.cf.' + r.conf) })} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} />{r.needsVer ? <Badge label={t('rx.needsVer')} intent={badgeFor('fixed', 'rx.needsVer').intent} domain={'fixed'} value={'rx.needsVer'} /> : null}{r.srW ? <SrBadge /> : null}</div>;
 }
 function Facts({ r, extra, data }: { r: Rec; extra?: [string, ReactNode][]; data: RxData }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
@@ -163,9 +163,9 @@ export function RxCompareDrawer({ o, R, sel, ids, data, perms, onToggle, onClose
   const col = (f: (r: Rec) => ReactNode) => L.map((r) => <td key={r.id} style={{ whiteSpace: 'normal', minWidth: '200px', verticalAlign: 'top' }}>{f(r)}</td>);
   let ri = 0;
   const row = (l: string, f: (r: Rec) => ReactNode) => <tr key={ri++}><th style={{ minWidth: '140px', verticalAlign: 'top' }}>{l}</th>{col(f)}</tr>;
-  const ckS = (r: Rec) => { const w = r.chk.filter((z) => z.st === 'warn').length; return w ? <Badge label={fill(t('rx.cmp.warnN'), { n: w })} intent={badgeFor('fixed', 'rx.cmp.warnN').intent} domain={'fixed'} value={'rx.cmp.warnN'} noIcon /> : <Badge label={t('rx.cmp.allPass')} intent={badgeFor('fixed', 'rx.cmp.allPass').intent} domain={'fixed'} value={'rx.cmp.allPass'} noIcon />; };
+  const ckS = (r: Rec) => { const w = r.chk.filter((z) => z.st === 'warn').length; return w ? <Badge label={fill(t('rx.cmp.warnN'), { n: w })} intent={badgeFor('fixed', 'rx.cmp.warnN').intent} domain={'fixed'} value={'rx.cmp.warnN'} /> : <Badge label={t('rx.cmp.allPass')} intent={badgeFor('fixed', 'rx.cmp.allPass').intent} domain={'fixed'} value={'rx.cmp.allPass'} />; };
   const rows: ReactNode[] = [
-    row(t('rx.cmp.rating'), (r) => r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} noIcon /> : <><Stars n={r.stars} sm /> <span className="mut">{fill(t('rx.scoreN'), { n: r.score })}</span></>),
+    row(t('rx.cmp.rating'), (r) => r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} /> : <><Stars n={r.stars} sm /> <span className="mut">{fill(t('rx.scoreN'), { n: r.score })}</span></>),
     row(t('rx.l.action'), (r) => t('rx.a.' + r.act)),
     row(t('rx.l.product'), (r) => r.p ? <>{pName(r.p, lang)}<div className="mut">{r.p.code}</div></> : '—'),
     row(t('rx.l.amount'), (r) => r.amt == null ? t('rx.amtNa') : rpv(r.amt, lang)),
@@ -175,7 +175,7 @@ export function RxCompareDrawer({ o, R, sel, ids, data, perms, onToggle, onClose
     row(t('rx.cmp.suit'), ckS),
     row(t('rx.l.liq'), (r) => rxLiq(r, lang)),
     row(t('rx.cmp.risks'), (r) => rxRisks(r, lang).slice(0, 2).join(' ')),
-    row(t('rx.cmp.conf'), (r) => <Badge label={t('rx.cf.' + r.conf)} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} noIcon />),
+    row(t('rx.cmp.conf'), (r) => <Badge label={t('rx.cf.' + r.conf)} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} />),
     row(t('rx.cmp.why'), (r) => rxWhy(r, lang)),
     row(t('rx.cmp.plan'), (r) => r.amt != null && r.p ? <label className="chk"><input type="checkbox" checked={ids.has(r.id)} onChange={() => onToggle(r.id)} />{t('rx.cmp.include')}</label> : <span className="mut">{t('rx.cmp.noamt')}</span>),
     ...(perms.select ? [row('', (r) => <RxSelBtn r={r} o={o} size="sm" sel={sel} perms={perms} onSelect={onSelect} />)] : []),

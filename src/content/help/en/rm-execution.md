@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 50
 related: [rm-outcome, rm-products]
-checked: 2.130.0
+checked: 2.134.0
 ---
 Choosing **Customer agreed** does not buy anything. The purchase happens in another bank system, done by the operations, dealer or investment team. Kora sends them an **execution request** by email.
 

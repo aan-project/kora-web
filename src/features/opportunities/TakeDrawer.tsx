@@ -8,6 +8,8 @@ import { DetailRow } from '../../design-system/components/Card';
 import { Select } from '../../design-system/components/Controls';
 import { DateField } from '../../design-system/components/Pickers';
 import { joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
+import { Badge } from '../../design-system/components/Badge';
+import { badgeProps } from '../../domain/badgeIcons';
 import { StBadge } from '../../design-system/components/DomainBadges';
 import { Drawer } from '../../design-system/components/Drawer';
 import { FieldLabel, Input, Textarea } from '../../design-system/components/Field';
@@ -47,7 +49,7 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, don
     return (
       <Drawer title={t('take.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('take.view')} icon="arrow_forward" onClick={onView} /></>}>
         <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t('take.doneT')}</h3><p className="mut">{fill(t('take.doneD'), { id: T.done, st: t('os.' + o.status) })}</p></div>
-        <DetailRow label={t('out.cust')}>{customer.name}</DetailRow><DetailRow label={t('take.action')}>{aTitle(a, lang)}</DetailRow><DetailRow label={t('take.chan')}>{t('ch.' + a.ch)}</DetailRow><DetailRow label={t('take.dt')}>{dfmt(a.due, lang) + ' · ' + a.at}</DetailRow><DetailRow label={t('take.rm')}>{a.rm}</DetailRow><DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
+        <DetailRow label={t('out.cust')}>{customer.name}</DetailRow><DetailRow label={t('take.action')}>{aTitle(a, lang)}</DetailRow><DetailRow label={t('take.chan')}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></DetailRow><DetailRow label={t('take.dt')}>{dfmt(a.due, lang) + ' · ' + a.at}</DetailRow><DetailRow label={t('take.rm')}>{a.rm}</DetailRow><DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
       </Drawer>);
   }
   const E = takeErr(T), sh = T.touched, avail = flags.canTakeOpp && !flags.forbidden && flags.canTake;
@@ -59,7 +61,7 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, don
       {msg ? <Alert intent="danger" text={fill(t(msg), { rm: T.rm })} extra={extra} /> : null}
       {!flags.canTakeOpp ? <Alert intent="warning" text={t('det.noAct')} /> : null}
       {T.recIds && sel ? <RxTakeBox sel={sel} opps={opps} catalog={catalog} />
-        : <div className="pv box"><span className="fw6 mut">{t('take.rec')}</span><DetailRow label={t('det.what')}>{oWhat(o, lang)}</DetailRow><DetailRow label={t('det.when')}>{dueLabel(o.due, lang)}</DetailRow><DetailRow label={t('det.channel')}>{t('ch.' + o.ch)}</DetailRow></div>}
+        : <div className="pv box"><span className="fw6 mut">{t('take.rec')}</span><DetailRow label={t('det.what')}>{oWhat(o, lang)}</DetailRow><DetailRow label={t('det.when')}>{dueLabel(o.due, lang)}</DetailRow><DetailRow label={t('det.channel')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailRow></div>}
       <Input id="tk-action" req label={t('take.action')} val={T.action} err={sh && E.action ? fill(t(E.action), { n: 300 }) : ''} onChange={(v) => onChange({ action: v })} />
       <Fld label={t('take.chan')}><div className="seg">{TAKE_CH.map((k) => <Button key={k} label={t('ch.' + k)} icon={CHI[k]} type={T.ch === k ? 'soft' : 'outlined'} intent={T.ch === k ? 'brand' : 'neutral'} pressed={T.ch === k} onClick={() => onChange({ ch: k })} />)}</div></Fld>
       <div className="g2">

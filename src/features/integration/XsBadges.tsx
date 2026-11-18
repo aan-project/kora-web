@@ -8,9 +8,9 @@ import { fill } from '../../i18n/fill.ts';
 /** The category Badge of the source of an external signal (rule XS-03): "WMS alert · <reference>". It is a category, never a status. */
 export function XsSourceBadge({ source, refId }: { source: string; refId: string }) {
   const { t } = usePrefs(), b = badgeFor('signalOrigin', 'external');
-  return <Badge label={fill(t('xs.src.badge'), { s: source, r: refId })} intent={b.intent} icon={b.icon} domain="signalOrigin" />;
+  return <Badge label={fill(t('xs.src.badge'), { s: source, r: refId })} intent={b.intent} domain="signalOrigin" />;
 }
 export function XsOutBadge({ status }: { status: OutMsg['status'] }) {
   const { t } = usePrefs(), b = badgeFor('outbound', status);
-  return <Badge label={t('xs.out.' + status)} intent={b.intent} icon={b.icon} domain="outbound" />;
+  return <Badge label={t('xs.out.' + status)} intent={b.intent} domain="outbound" />;
 }

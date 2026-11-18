@@ -1,5 +1,6 @@
 // The `marketing` route (prototype pageHead('marketing') + marketingView + the kit handlers kitAct / kitDrawer / rowAction for sg, br, rq).
 // Records live in `HD.mkt`; saving, the drawers and the row actions that change records are the MarketingProvider's. List state is per page visit (disclosed).
+import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -33,7 +34,7 @@ export function MarketingPage({ homeData, dtLib }: MarketingPageProps) {
   const HD = homeData ?? app?.data ?? (fallback as HomeData), rev = app?.rev ?? 0, D = HD.seed, mk = HD.mkt;
   const [tab, setTabState] = useState<MwTab>(readTab);
   const setTab = (v: MwTab) => { try { sessionStorage.setItem(TAB_KEY, v); } catch { /* the tab is a convenience */ } setTabState(v); };
-  const [S, setS] = useState<Record<KitPre, KitState>>(() => ({ sg: initialKit('sg'), br: initialKit('br'), rq: initialKit('rq') }));
+  const [S, setS] = useRemembered<Record<KitPre, KitState>>('marketing', () => ({ sg: initialKit('sg'), br: initialKit('br'), rq: initialKit('rq') }));   // LS-01
   const [dtFail, setDtFail] = useState(false), [rebuild, setRebuild] = useState(0), [drawer, setDrawer] = useState<Dr>(null), [menu, setMenu] = useState<RowMenuPos | null>(null);
   void rev; // records mutate in place; `rev` re-renders this page after a save
   const briefDown = !!sc?.isOn('marketing', 'briefdown'), statusDown = !!sc?.isOn('marketing', 'statusdown');

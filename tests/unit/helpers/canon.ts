@@ -144,10 +144,15 @@ function chipTexts(): RegExp[] {
 const inTagsField = (b: Element): boolean => { const l = b.closest('.c3f, .dl-item')?.firstElementChild?.textContent ?? ''; return l !== '' && [dictionaries.en, dictionaries.id].some((d) => (d as Record<string, string>)['sr.f.tags'] === l); };
 const isChipBadge = (b: Element, text: string): boolean => CHIP_CTX.some((q) => b.matches(q)) || inTagsField(b) || chipTexts().some((re) => re.test(text));
 
+// DS 2.132 (BD-16, owner 2026-11-18): the channel (4 options) and the type of an opportunity are Badges where the oracle prints them as plain text. A badge whose text is a channel or a signal type label is brought to its plain text on both sides,
+// so the oracle and the app are still compared by their words and their place (the intent of those two kinds is the central map, tested in badge.rules).
+let TYPE_LABELS: Set<string> | null = null;
+const typeLabels = (): Set<string> => (TYPE_LABELS ??= new Set([dictionaries.en, dictionaries.id].flatMap((d) => Object.entries(d as Record<string, string>).filter(([k]) => /^(ch|sig)\./.test(k)).map(([, v]) => v))));
 function unifyBadges(root: DocumentFragment): void {
   root.querySelectorAll('span.bdg, span.dbg').forEach((b) => {
     const intent = Array.from(b.classList).find((c) => c.startsWith('i-')) ?? '';
     const text = (b.querySelector(':scope > .bdg-t')?.textContent ?? b.textContent ?? '').trim();
+    if (typeLabels().has(text)) { b.replaceWith(document.createTextNode(text)); return; }
     const c = document.createElement('span'); c.className = isChipBadge(b, text) ? 'chp-c' : ('bdg-c ' + intent).trim(); c.textContent = text;
     b.replaceWith(c);
   });

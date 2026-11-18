@@ -20,7 +20,7 @@ export function RunCard() {
   const { state, last, canRun, today, exec } = R.run, lang = prefs.lang, ran = last && last.date === today, held = ran ? last.held : [];
   const rcFind = rcFindings(R.rules, R.ctx().cat ?? []);   // live rules whose candidate product is gone (rule RC-06); none for rules without the block
   const tot = last?.totals, nameOf = (id: string) => last?.rules.find((r) => r.rule === id)?.name ?? id;
-  const status = !ran ? <Badge label={t('rn.st.none')} intent="neutral" noIcon what={t('bdg.w.runSt')} /> : held.length ? <Badge label={t('rn.st.held')} intent="warning" noIcon what={t('bdg.w.runSt')} /> : <Badge label={t('rn.st.done')} intent="success" noIcon what={t('bdg.w.runSt')} />;
+  const status = !ran ? <Badge label={t('rn.st.none')} intent="neutral" what={t('bdg.w.runSt')} /> : held.length ? <Badge label={t('rn.st.held')} intent="warning" what={t('bdg.w.runSt')} /> : <Badge label={t('rn.st.done')} intent="success" what={t('bdg.w.runSt')} />;
   const actions = canRun ? <div className="rw">
     <Button label={t('rn.btn.run')} icon="play_arrow" size="md" testid="rn-run" onClick={() => exec('run')} />
     <Button label={t('rn.btn.adv')} icon="skip_next" type="outlined" intent="neutral" size="md" testid="rn-adv" onClick={() => exec('advance')} />
@@ -34,7 +34,7 @@ export function RunCard() {
   const rows = last ? last.rules.map((r) => <tr key={r.rule}>
     <td style={{ whiteSpace: 'normal', minWidth: 200 }}><a className="srlk" href={'#/rules/' + r.rule}>{r.name}</a><div className="mut">{r.rule}</div></td><td>v{r.ver}</td>
     <td className="num">{r.hits}</td><td className="num">{r.created}</td><td className="num">{r.skippedActive + r.skippedCooldown}</td><td className="num">{r.deferred}</td><td className="num">{r.stale + r.missing + (r.badOp ?? 0)}</td>
-    <td>{r.held ? <Badge label={t('rn.st.held')} intent="warning" noIcon what={t('bdg.w.runSt')} /> : null}</td></tr>) : [];
+    <td>{r.held ? <Badge label={t('rn.st.held')} intent="warning" what={t('bdg.w.runSt')} /> : null}</td></tr>) : [];
   const body = <>
     <p className="mut">{t('rn.desc')}</p>
     <div className="rw"><span className="mut">{t('rn.date')}</span><span className="fw6" data-testid="rn-date">{dfmt(today, lang)}</span>{status}{last && !ran ? <span className="mut">{fill(t('rn.last'), { d: dfmt(last.date, lang) })}</span> : null}</div>

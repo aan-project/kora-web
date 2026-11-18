@@ -90,7 +90,8 @@ export function OverviewTab({ x }: { x: TabCtx }) {
   return (
     <>
       {flags.partial ? <Alert intent="warning" text={t('ov.partial')} /> : null}
-      {intent !== 'danger' ? <p className="mut">{txt}</p> : <Alert intent={intent} text={txt + (rel ? ' ' + rel : '')} extra={ch <= -5 && ao ? <LinkButton label={t('ov.viewOpp')} href={'#/opportunities/' + ao.id} type="transparent" intent="neutral" size="sm" /> : undefined} />}
+      {/* AL-03: the insight under the tabs is an Alert, not a plain line: info when the AUM is stable or rises (a note, CD-08), danger when it falls (a real condition) */}
+      <Alert intent={intent === 'danger' ? 'danger' : 'info'} text={txt + (rel ? ' ' + rel : '')} extra={ch <= -5 && ao ? <LinkButton label={t('ov.viewOpp')} href={'#/opportunities/' + ao.id} type="transparent" intent="neutral" size="sm" /> : undefined} />
       <TrendChart x={x} fail={flags.chart} title={t('ov.trend')} />
       <Card title={t('c3.recent')} flush={eg.length > 0} actions={eg.length ? <Button label={t('home.viewAll')} type="link" size="sm" onClick={() => x.onTab('engagement')} /> : undefined}
         body={eg.length ? eg.map((e, i) => (
@@ -138,8 +139,8 @@ export function RiskTab({ x }: { x: TabCtx }) {
         <DetailRow label={t('rk.score')}>{miss ? dash : <div className="rw" style={{ flexWrap: 'nowrap' }}><span className="fw6">{sc}</span><Meter v={sc} /></div>}</DetailRow>
         <DetailRow label={t('rk.assess')}>{miss ? dash : dfmt(d, lang)}</DetailRow>
         <DetailRow label={t('rk.valid')}>{miss ? dash : dfmt(dAdd(-(60 + i * 11) + 365), lang)}</DetailRow>
-        <DetailRow label={t('rk.elig')}><div className="rw" data-elig="yes">{ok.map((k) => <Badge key={k} label={t(k)} intent="success" noIcon what={t('bdg.w.elig')} />)}</div></DetailRow>
-        <DetailRow label={t('rk.not')}><div className="rw" data-elig="no">{no.length ? no.map((k) => <Badge key={k} label={t(k)} intent="neutral" noIcon what={t('bdg.w.notElig')} />) : dash}</div></DetailRow>
+        <DetailRow label={t('rk.elig')}><div className="rw" data-elig="yes">{ok.map((k) => <Badge key={k} label={t(k)} intent="success" what={t('bdg.w.elig')} />)}</div></DetailRow>
+        <DetailRow label={t('rk.not')}><div className="rw" data-elig="no">{no.length ? no.map((k) => <Badge key={k} label={t(k)} intent="neutral" what={t('bdg.w.notElig')} />) : dash}</div></DetailRow>
         <p className="mut">{t('rk.note')}</p>
       </>} />
     </>);
