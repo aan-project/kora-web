@@ -32,9 +32,9 @@ describe('panel items and font weight', () => {
     expect(s).toMatch(/vis = sbUtil\.slice\(0, 3\), more = sbUtil\.slice\(3\)/); expect(s).toContain('<UtilMore>'); expect(s).toMatch(/!inTb\(k\) && n/);
     expect(readFileSync('src/app/shell/UtilMore.tsx', 'utf8')).toMatch(/icon="more_horiz"/);
   });
-  it('[PP-03] the toolbar is the topbar without the frozen position, only on a desktop, with the search, bell and profile opening at the top', () => {
-    const css = allCss(); expect(css).toMatch(/\.topbar\.tool\{position:static/);
-    const s = readFileSync('src/app/shell/AppShell.tsx', 'utf8'); expect(s).toContain('className="topbar tool"'); expect(s).toMatch(/const inTb = \(k: PanelItem\) => !below &&/);
+  it('[PP-03] the toolbar is the topbar of a desktop that goes away with the page and comes back on a small scroll up (PP-09), only on a desktop, with the search, bell and profile opening at the top', () => {
+    const css = allCss(); expect(css).toMatch(/\.topbar\.tool\{position:sticky;top:0;z-index:45\}/);
+    const s = readFileSync('src/app/shell/AppShell.tsx', 'utf8'); expect(s).toContain('ref={toolRef} className="topbar tool"'); expect(s).toMatch(/const inTb = \(k: PanelItem\) => !below &&/);
     expect(readFileSync('src/features/notifications/NotificationHost.tsx', 'utf8')).toContain('top={top}'); expect(readFileSync('src/design-system/components/GlobalSearch.tsx', 'utf8')).toContain("placement === 'below'");
   });
   it('[FW-01] the default weight is written only when it is not 400, applies to the text of the body, and the option shows the soft name', () => {

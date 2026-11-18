@@ -1,7 +1,7 @@
 // Signed-in shell (prototype shellView/SideNav/mobileNav/restrictedView/roleNoteView/tipCard). Since DS 1.58 there is no topbar: the sidebar footer holds quick access, language, theme
 // and the user menu (profile, preferences, activity history, demo role switcher, sign out); brand logos come from Branding (Logo components).
 // Prototype demonstration only: NOT production access control.
-import { Fragment, useEffect, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PrefsDrawer } from '../../features/profile/ProfileDrawers';
 import { QaButton } from '../../scenarios/QaPanel';
@@ -151,6 +151,20 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const pageTitle = t('nav.' + page.route) !== 'nav.' + page.route ? t('nav.' + page.route) : brandName;
   // The items of the panel (rule PP-01): each one is in the sidebar or, on a desktop, in the toolbar at the top of the page (My Preferences); on a tablet or a phone they stay where they are (SB-33).
   const inTb = (k: PanelItem) => !below && prefs.items[k] === 'toolbar';
+  // PP-09: the toolbar goes away with the page when the person scrolls down and comes back at once when they scroll up a little (headroom), wherever they are on the page. `data-pin` is `hide` or `show`; at the top of the page it is empty.
+  const toolRef = useRef<HTMLElement>(null), hasTool = (['search', 'lang', 'theme', 'notif', 'qa', 'profile'] as const).some(inTb);
+  useEffect(() => {
+    const el = toolRef.current; if (!el) return undefined;
+    let last = window.scrollY, acc = 0;
+    const on = () => {
+      const y = window.scrollY, dy = y - last; last = y;
+      if (y <= el.offsetHeight) { acc = 0; delete el.dataset.pin; return; }   // at the top, the toolbar is where it always is
+      acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;   // the distance scrolled in the current direction
+      if (acc > 8 && el.dataset.pin !== 'hide') el.dataset.pin = 'hide'; else if (acc < -12 && el.dataset.pin !== 'show') el.dataset.pin = 'show';
+    };
+    window.addEventListener('scroll', on, { passive: true }); on();
+    return () => { window.removeEventListener('scroll', on); delete el.dataset.pin; };
+  }, [hasTool, page.route]);
   const langNode = <>
     <div className="lgt" role="group" aria-label={t('hdr.lang')}>
       {([['en', 'EN', 'English'], ['id', 'ID', 'Bahasa Indonesia']] as const).map(([v, a, l]) => <button key={v} type="button" aria-pressed={prefs.lang === v} title={l} lang={v} onClick={() => setPref('lang', v)}>{a}</button>)}
@@ -188,7 +202,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
             user={userMenu('top')} />
         ) : null}
         {(['search', 'lang', 'theme', 'notif', 'qa', 'profile'] as const).some(inTb) ? (
-          <header className="topbar tool" data-testid="toolbar" aria-label={t('tb.label')}>
+          <header ref={toolRef} className="topbar tool" data-testid="toolbar" aria-label={t('tb.label')}>
             {inTb('search') ? <div className="tool-s"><SidebarSearch placement="below" /></div> : null}
             <span className="grow" />
             {inTb('lang') ? langNode : null}{inTb('theme') ? themeNode : null}{inTb('notif') ? notifNode : null}{inTb('qa') ? qaNode : null}{inTb('profile') ? userMenu('top') : null}
