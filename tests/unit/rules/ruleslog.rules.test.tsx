@@ -57,7 +57,7 @@ describe('Rules log (RLG)', () => {
     wrap(<RulesLogCard />); fireEvent.click(screen.getByTestId('rules-log-open'));
     const d = document.querySelector('.drawer')!;
     expect(d.querySelector('tbody .bdg.i-success')).toBeTruthy(); expect(d.querySelector('tbody .bdg.i-brand')).toBeTruthy(); expect(d.querySelector('tbody .bdg.i-warning')).toBeTruthy();
-    expect(d.querySelector('tbody .rlg-for .bdg.i-brand .ic')).toBeTruthy();   // with its icon (BD-02)
+    expect(d.querySelector('tbody .rlg-for .bdg.i-brand')).toBeTruthy(); expect(d.querySelector('tbody .rlg-for .bdg .ic')).toBeNull();   // without an icon (BD-02)
   });
   it('[RLG-04] Export writes the CSV of the rows the person sees to rules-log-YYYY-MM-DD.csv with a toast; the card exports every rule', async () => {
     expect(rulesLogCsv(['a', 'b'], [['x,y', 'q"r'], ['1', '2']])).toBe('﻿a,b\n"x,y","q""r"\n1,2');

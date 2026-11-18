@@ -157,7 +157,7 @@ describe('Kanban and opportunities', () => {
 });
 
 describe('Kanban: sticky headers and toolbar (KB-13, KB-14)', () => {
-  const board = (fit: boolean) => wrap(<KanbanBoard columns={[{ key: 'a', label: 'A', intent: 'brand', icon: 'label' }]} items={[{ id: '1' }]} columnOf={() => 'a'} keyOf={(x) => x.id} renderCard={(x) => <i>{x.id}</i>} emptyText="-" fit={fit} />);
+  const board = (fit: boolean) => wrap(<KanbanBoard columns={[{ key: 'a', label: 'A', intent: 'brand' }]} items={[{ id: '1' }]} columnOf={() => 'a'} keyOf={(x) => x.id} renderCard={(x) => <i>{x.id}</i>} emptyText="-" fit={fit} />);
   it('[KB-13] the board scrolls inside itself and the lane header is sticky at its top; with fit the board takes the room under it (--kb-top), --kb-h gives a fixed limit, the board is never shorter than 420px and a lane is as tall as its tallest lane', () => {
     const b = rules(css, '.kb').join(';'); expect(b).toMatch(/overflow:auto/); expect(b).toMatch(/max-height:max\(420px,var\(--kb-h,calc\(100dvh - var\(--kb-top\) - var\(--kb-bot\)\)\)\)/); expect(b).toMatch(/grid-auto-rows:max-content/); expect(b).toMatch(/grid-auto-columns:minmax\(288px,1fr\)/);
     const h = rules(css, '.kbh').join(';'); expect(h).toMatch(/position:sticky/); expect(h).toMatch(/top:0/); expect(h).toMatch(/background:var\(--color-surface-neutral-secondary\)/); expect(rules(css, '.kbl').join(';')).toMatch(/gap:0/);   // no gap under the header: a card scrolling by never shows in it

@@ -25,7 +25,7 @@ import { DetailItem } from '../../design-system/components/DetailList';
 import { Prov } from '../rx/RxParts';
 import { XsSourceBadge } from '../integration/XsBadges';
 import { UserName } from '../shared/UserName';
-import { badgeFor } from '../../domain/badgeIcons';
+import { badgeFor, badgeProps } from '../../domain/badgeIcons';
 import { EntEvidence, entWhyF } from '../rules/EntEvidence';
 
 type Click = () => void;
@@ -62,7 +62,7 @@ export function OdOpp({ o, st, owner, acts, opps, side, noact, actView, take, on
       badges={<><PriBadge pri={o.pri} size="sm" /><StBadge st={st} size="sm" /><span className={`odue${d < 0 ? ' over' : ''}`}><Icon name="event" />{t('c3.due')} {dueLabel(o.due, lang)}</span></>} cta={take}
       facts={<>
         <DetailItem label={t('det.score')}><span className="rw" style={{ flexWrap: 'nowrap' }}>{o.score} <Meter v={o.score} /></span></DetailItem>
-        <DetailItem label={t('od.signal')}>{t('sig.' + o.type)}</DetailItem><DetailItem label={t('od.product')}>{o.product || '—'}</DetailItem><DetailItem label={t('od.chan')}>{t('ch.' + o.ch)}</DetailItem>
+        <DetailItem label={t('od.signal')}><Badge label={t('sig.' + o.type)} {...badgeProps('signalType', o.type)} /></DetailItem><DetailItem label={t('od.product')}>{o.product || '—'}</DetailItem><DetailItem label={t('od.chan')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailItem>
         <DetailItem label={t('det.created')}>{dfmt(o.created, lang)}</DetailItem><DetailItem label={t('det.expiry')}>{dfmt(o.expiry, lang)}</DetailItem><DetailItem label={t('det.rm')}><UserName name={owner} /></DetailItem>
       </>}
       next={side ? <div className="odnx"><Alert intent="danger" text={t('od.sideErr') + ' · ' + t('od.sideErrD')} extra={<AlertAction k="state.retry" onClick={onSideRetry} />} /></div>
@@ -77,7 +77,7 @@ export interface DecisionBarProps {
 export function DecisionBar({ o, sel, acts, outs, opps, catalog, open, canTakeIt, canAct, canSelect, actView, canRxSelect, onToggle, onClear, onContinue }: DecisionBarProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, a = sel.actId ? acts.find((z) => z.id === sel.actId) : undefined, out = a && outs.find((z) => z.aid === a.id);
   const ttl = (r: (typeof sel.snap)[number]) => rxTitle(r, opps, catalog, lang);
-  const stb = sel.status === 'confirmed' ? <Badge label={t('rx.st.confirmed')} intent={badgeFor('rxSelection', 'confirmed').intent} domain={'rxSelection'} value={'confirmed'} noIcon /> : sel.status === 'unavailable' ? <Badge label={t('rx.st.unavail')} intent={badgeFor('rxSelection', 'unavail').intent} domain={'rxSelection'} value={'unavail'} noIcon /> : <Badge label={t('rx.st.pending')} intent={badgeFor('rxSelection', 'pending').intent} domain={'rxSelection'} value={'pending'} noIcon />;
+  const stb = sel.status === 'confirmed' ? <Badge label={t('rx.st.confirmed')} intent={badgeFor('rxSelection', 'confirmed').intent} domain={'rxSelection'} value={'confirmed'} /> : sel.status === 'unavailable' ? <Badge label={t('rx.st.unavail')} intent={badgeFor('rxSelection', 'unavail').intent} domain={'rxSelection'} value={'unavail'} /> : <Badge label={t('rx.st.pending')} intent={badgeFor('rxSelection', 'pending').intent} domain={'rxSelection'} value={'pending'} />;
   const first = sel.snap[0]!, amt = sel.snap.reduce((n, s) => n + (s.amt || 0), 0), ok = canTakeIt && canAct;
   const exp = sel.snap.map((s) => { const e = s.est || ({} as NonNullable<typeof s.est>); return e.ok ? estText(e, s, lang) : estShort(s, lang) || t('rx.e.' + (e.kind || 'eng')); }).join(' ');
   const icon = sel.status === 'confirmed' ? 'task_alt' : sel.status === 'unavailable' ? 'error_outline' : 'pending_actions';
@@ -165,7 +165,7 @@ export function RxSummary({ o, x, nosignal, source, onRetry, onHeal }: RxSummary
       {(m[o.type] || []).map((z, i) => <DetailRow key={i} label={z[0]}>{z[1]}{tag(z[2])}</DetailRow>)}
       {x.over ? <DetailRow label={t('rx.s.avail')}>{idr(x.avail, lang)}{tag('ver')}</DetailRow> : null}
       <DetailRow label={t('rx.s.src')}>{src}</DetailRow>
-      <DetailRow label={t('rx.s.sig')}><Badge label={t('sig.' + o.type)} intent={badgeFor('signalType', o.type).intent} domain={'signalType'} value={o.type} noIcon /> <span className="mut">{fill(t('rx.s.det'), { d: dfmt(o.created, lang) })}</span></DetailRow>
+      <DetailRow label={t('rx.s.sig')}><Badge label={t('sig.' + o.type)} intent={badgeFor('signalType', o.type).intent} domain={'signalType'} value={o.type} /> <span className="mut">{fill(t('rx.s.det'), { d: dfmt(o.created, lang) })}</span></DetailRow>
       <div className="sec"><GroupTitle text={t('det.evid')} />{ev}</div>
       {x.missing.length ? <div className="pv box"><span className="fw6">{t('rx.s.verify')}</span><ul className="cl">{x.missing.map((z) => <li key={z} className="w"><Icon name="warning_amber" /><span>{t('rx.ms.' + z)}</span></li>)}</ul></div> : null}
       <p className="mut">{t('rx.pv.legend')} <Prov k="ver" /> <Prov k="der" /> <Prov k="miss" /></p>

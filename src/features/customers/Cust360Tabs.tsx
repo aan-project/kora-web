@@ -139,8 +139,8 @@ export function RiskTab({ x }: { x: TabCtx }) {
         <DetailRow label={t('rk.score')}>{miss ? dash : <div className="rw" style={{ flexWrap: 'nowrap' }}><span className="fw6">{sc}</span><Meter v={sc} /></div>}</DetailRow>
         <DetailRow label={t('rk.assess')}>{miss ? dash : dfmt(d, lang)}</DetailRow>
         <DetailRow label={t('rk.valid')}>{miss ? dash : dfmt(dAdd(-(60 + i * 11) + 365), lang)}</DetailRow>
-        <DetailRow label={t('rk.elig')}><div className="rw" data-elig="yes">{ok.map((k) => <Badge key={k} label={t(k)} intent="success" noIcon what={t('bdg.w.elig')} />)}</div></DetailRow>
-        <DetailRow label={t('rk.not')}><div className="rw" data-elig="no">{no.length ? no.map((k) => <Badge key={k} label={t(k)} intent="neutral" noIcon what={t('bdg.w.notElig')} />) : dash}</div></DetailRow>
+        <DetailRow label={t('rk.elig')}><div className="rw" data-elig="yes">{ok.map((k) => <Badge key={k} label={t(k)} intent="success" what={t('bdg.w.elig')} />)}</div></DetailRow>
+        <DetailRow label={t('rk.not')}><div className="rw" data-elig="no">{no.length ? no.map((k) => <Badge key={k} label={t(k)} intent="neutral" what={t('bdg.w.notElig')} />) : dash}</div></DetailRow>
         <p className="mut">{t('rk.note')}</p>
       </>} />
     </>);

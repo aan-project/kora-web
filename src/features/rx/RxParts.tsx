@@ -13,4 +13,4 @@ export function Stars({ n, sm }: { n: number | null | undefined; sm?: boolean })
 }
 export const PROV: Record<string, string> = { ver: 'success', der: 'info', demo: 'purple', miss: 'warning', est: 'cyan' };
 /** Provenance badge of a recommendation input (prototype Prov). */
-export function Prov({ k }: { k: string }) { const { t } = usePrefs(); return <Badge label={t('rx.pv.' + k)} intent={badgeFor('provenance', k).intent} domain={'provenance'} value={k} noIcon />; }
+export function Prov({ k }: { k: string }) { const { t } = usePrefs(); return <Badge label={t('rx.pv.' + k)} intent={badgeFor('provenance', k).intent} domain={'provenance'} value={k} />; }

@@ -103,7 +103,7 @@ export function ActListView(p: ActListViewProps) {
                 const cell: Record<string, ReactNode> = {
                   cust: <td data-order={c.name.toLowerCase()}><CustomerName name={c.name} id={c.id} />{team ? <div className="mut"><UserName name={a.rm} /></div> : null}</td>,
                   opp: <td data-order={oTitle(o, lang)}><LinkButton label={oTitle(o, lang)} href={'#/opportunities/' + o.id} type="link" size={tsz} /><div className="mut">{o.id}</div></td>,
-                  ch: <td data-order={a.ch}>{t('ch.' + a.ch)}</td>,
+                  ch: <td data-order={a.ch}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></td>,
                   due: <td data-order={a.due + 'T' + (a.at || '00:00')}>{dueLabel(a.due, lang)}<div className="mut">{dfmt(a.due, lang)}{a.at ? ' · ' + a.at : ''}</div></td>,
                   status: <td data-order={AORD[x]}><AStBadge st={x} size={tsz} /></td>,
                 };

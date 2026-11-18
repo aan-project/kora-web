@@ -22,8 +22,8 @@ const RENDER: Record<string, (a: unknown[]) => ReactElement> = {
   Ic: ([name, solid]) => <Icon name={name as string} solid={solid as boolean | undefined} />,
   Button: ([p]) => <Button {...(strip(p as P) as object)} />,
   LinkBtn: ([p]) => <LinkButton {...(p as { href: string })} />,
-  Badge: ([p]) => <Badge {...(p as { label: string; intent?: string })} icon="label" />,   // the prototype's soft pill is the one badge now (an icon is part of it)
-  DotBadge: ([p]) => <Badge intent="neutral" {...(p as { label: string; intent?: string })} icon="circle" />,   // the prototype's status dot is the one badge now; canon.ts reduces both to label, intent and place
+  Badge: ([p]) => <Badge {...(p as { label: string; intent?: string })} />,   // the prototype's soft pill is the one badge now (without an icon, BD-02)
+  DotBadge: ([p]) => <Badge intent="neutral" {...(p as { label: string; intent?: string })} />,   // the prototype's status dot is the one badge now; canon.ts reduces both to label, intent and place
   Count: ([n]) => <Chip label={String(n)} />,   // the prototype's count `.cnt` is the static Chip now; canon.ts reduces both to the label
   Alert: ([p]) => <Alert {...(htmlProps(p as P, ['extra']) as { text: string })} />,
   Card: ([p]) => <Card {...(htmlProps(p as P, ['body', 'actions', 'footer']) as { title: string; body: never })} />,

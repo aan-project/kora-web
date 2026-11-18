@@ -1358,3 +1358,5 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-18): 2.130.0: the green and red of the numbers that go up or down are the strong variant (WG-15), the pages with signed numbers (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-18): 2.131.0: the AUM insight of Customer 360 and the quick filter note of Opportunities are Alerts (CD-29), the Design page Page layouts has a row for the product detail (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+- Visual baselines updated (2026-11-18): 2.132.0: the badge has no icon any more (BD-02), the type data of up to five options is a badge (BD-16), the Design page Badge section, the channel in the Opportunity detail, Take action and activities (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.

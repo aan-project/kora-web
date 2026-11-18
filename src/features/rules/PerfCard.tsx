@@ -23,7 +23,7 @@ const INTENT: Record<string, string> = { insufficient: 'neutral', ok: 'success',
 /** The state of one rule version as a status Badge (PM-03): Not enough data, Healthy, Needs review, Flag ignored. */
 export function PerfBadge({ state }: { state: PerfView['state'] }) {
   const { t } = usePrefs();
-  return <Badge label={t('pf.st.' + state)} intent={INTENT[state]} noIcon what={t('bdg.w.pf')} />;
+  return <Badge label={t('pf.st.' + state)} intent={INTENT[state]} what={t('bdg.w.pf')} />;
 }
 /** The failing criteria of a view in words, with the values. */
 function crits(v: PerfView, t: (k: string) => string): string[] {

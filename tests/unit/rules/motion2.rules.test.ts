@@ -57,6 +57,6 @@ describe('MO-10 drawer slide', () => {
   });
   it('[MO-10] Drawer keeps a copy of itself and of its scrim while it slides out, only when motion is on', () => {
     const d = readFileSync('src/design-system/components/Drawer.tsx', 'utf8');
-    expect(d).toContain("document.documentElement.dataset.motion !== 'on'"); expect(d).toContain("c.classList.add('dw-out')"); expect(d).toContain('useLayoutEffect(() => () => slideOut(ref.current), [])');
+    expect(d).toContain("document.documentElement.dataset.motion !== 'on'"); expect(d).toContain("c.classList.add('dw-out')"); expect(d).toContain('slideOut(ref.current)'); expect(d).toContain('mounts === before'); expect(d).toContain("n.style.animation = 'none'");   // a swap of two drawers does not slide
   });
 });

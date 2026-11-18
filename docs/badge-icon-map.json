@@ -1,9 +1,5 @@
 {
- "note": "Icon and intent of every badge value. Source of the central map src/domain/badgeIcons.ts (a unit test keeps the two equal). Decisions of the owner 2026-10-26 are applied: Approver purple, Auditor cyan, risk profile neutral with shield / balance / trending_up, the first option of every value that had options, one badge size.",
- "icon_scale": {
-  "badge": 14,
-  "unit": "px"
- },
+ "note": "Intent (colour) of every badge value. Source of the central map src/domain/badgeIcons.ts (a unit test keeps the two equal). The badge has NO icon (owner decision 2026-11-18, BD-02); the icons that this file held until DS 2.131.0 are gone. Decisions of the owner 2026-10-26 are applied: Approver purple, Auditor cyan, risk profile one colour per level, one badge size.",
  "domains": [
   {
    "id": "opp-status",
@@ -15,7 +11,6 @@
      "value": "new",
      "label": "New",
      "intent": "info",
-     "icon": "local_fire_department",
      "why": "owner 2026-10-26: new = flame",
      "noIcon": "tidak",
      "decision": null
@@ -24,7 +19,6 @@
      "value": "assigned",
      "label": "Assigned",
      "intent": "cyan",
-     "icon": "assignment_ind",
      "why": "STI_IC (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -33,7 +27,6 @@
      "value": "in_progress",
      "label": "In Progress",
      "intent": "purple",
-     "icon": "autorenew",
      "why": "STI_IC (Home): work going on",
      "noIcon": "tidak",
      "decision": null
@@ -42,7 +35,6 @@
      "value": "completed",
      "label": "Completed",
      "intent": "success",
-     "icon": "task_alt",
      "why": "STI_IC (Home): done = checked circle",
      "noIcon": "tidak",
      "decision": null
@@ -51,7 +43,6 @@
      "value": "dismissed",
      "label": "Dismissed",
      "intent": "neutral",
-     "icon": "block",
      "why": "STI_IC (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -60,7 +51,6 @@
      "value": "expired",
      "label": "Expired",
      "intent": "danger",
-     "icon": "event_busy",
      "why": "STI_IC (Home): the date passed",
      "noIcon": "tidak",
      "decision": null
@@ -77,7 +67,6 @@
      "value": "open",
      "label": "Open",
      "intent": "info",
-     "icon": "radio_button_unchecked",
      "why": "empty circle = still to do; pairs with the checked circle of Completed",
      "noIcon": "tidak",
      "decision": null,
@@ -87,7 +76,6 @@
      "value": "followup",
      "label": "Follow-up",
      "intent": "warning",
-     "icon": "update",
      "why": "clock with arrow = come back to it; same icon for the outcome \"Follow-up Required\"",
      "noIcon": "tidak",
      "decision": null
@@ -96,7 +84,6 @@
      "value": "done",
      "label": "Completed",
      "intent": "success",
-     "icon": "task_alt",
      "why": "same value as Opportunity \"Completed\": same icon",
      "noIcon": "tidak",
      "decision": null
@@ -105,7 +92,6 @@
      "value": "overdue",
      "label": "Overdue",
      "intent": "danger",
-     "icon": "alarm",
      "why": "time has run out; differs from Expired (event_busy) because the two can sit in one row",
      "noIcon": "tidak",
      "decision": null,
@@ -123,7 +109,6 @@
      "value": "draft",
      "label": "Draft",
      "intent": "neutral",
-     "icon": "edit_note",
      "why": "same icon for Draft of a Signal rule",
      "noIcon": "tidak",
      "decision": null
@@ -132,7 +117,6 @@
      "value": "submitted",
      "label": "Submitted",
      "intent": "info",
-     "icon": "send",
      "why": "sent to review",
      "noIcon": "tidak",
      "decision": null
@@ -141,7 +125,6 @@
      "value": "accepted",
      "label": "Accepted",
      "intent": "success",
-     "icon": "thumb_up_off_alt",
      "why": "not the checked circle, so that Accepted and Completed differ when they sit in one list",
      "noIcon": "tidak",
      "decision": null
@@ -150,7 +133,6 @@
      "value": "rejected",
      "label": "Rejected",
      "intent": "danger",
-     "icon": "highlight_off",
      "why": "same icon for Rejected of a Signal rule (already used in the excluded list of the recommendations)",
      "noIcon": "tidak",
      "decision": null
@@ -159,7 +141,6 @@
      "value": "completed",
      "label": "Completed",
      "intent": "success",
-     "icon": "task_alt",
      "why": "same value, same icon",
      "noIcon": "tidak",
      "decision": null
@@ -168,7 +149,6 @@
      "value": "cancelled",
      "label": "Cancelled",
      "intent": "neutral",
-     "icon": "block",
      "why": "same icon as Dismissed (both: stopped, neutral)",
      "noIcon": "tidak",
      "decision": null
@@ -185,7 +165,6 @@
      "value": "active",
      "label": "Active",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "\"active / on / available\": the success icon of the Alert; one icon for every \"Active\"",
      "noIcon": "tidak",
      "decision": null
@@ -194,7 +173,6 @@
      "value": "inactive",
      "label": "Inactive",
      "intent": "neutral",
-     "icon": "remove_circle_outline",
      "why": "minus in a circle = off",
      "noIcon": "tidak",
      "decision": null
@@ -203,7 +181,6 @@
      "value": "archived",
      "label": "Archived",
      "intent": "neutral",
-     "icon": "inventory_2",
      "why": "same icon as Archived of a Signal rule",
      "noIcon": "tidak",
      "decision": null
@@ -220,7 +197,6 @@
      "value": "on",
      "label": "Available (catalog)",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "same as Active",
      "noIcon": "tidak",
      "decision": null
@@ -229,7 +205,6 @@
      "value": "off",
      "label": "Unavailable (catalog)",
      "intent": "neutral",
-     "icon": "block",
      "why": "not offered",
      "noIcon": "tidak",
      "decision": null
@@ -246,7 +221,6 @@
      "value": "settled",
      "label": "Settled",
      "intent": "success",
-     "icon": "task_alt",
      "why": "completed money movement",
      "noIcon": "tidak",
      "decision": null
@@ -255,7 +229,6 @@
      "value": "pending",
      "label": "Pending",
      "intent": "warning",
-     "icon": "schedule",
      "why": "waiting",
      "noIcon": "tidak",
      "decision": null
@@ -264,7 +237,6 @@
      "value": "failed",
      "label": "Failed",
      "intent": "danger",
-     "icon": "error_outline",
      "why": "the danger icon of the Alert",
      "noIcon": "tidak",
      "decision": null
@@ -281,7 +253,6 @@
      "value": "draft",
      "label": "Draft",
      "intent": "neutral",
-     "icon": "edit_note",
      "why": "same as Draft of a brief",
      "noIcon": "tidak",
      "decision": null
@@ -290,7 +261,6 @@
      "value": "proposed",
      "label": "In review",
      "intent": "info",
-     "icon": "rate_review",
      "why": "review",
      "noIcon": "tidak",
      "decision": null
@@ -299,7 +269,6 @@
      "value": "rejected",
      "label": "Rejected",
      "intent": "danger",
-     "icon": "highlight_off",
      "why": "same as a rejected brief",
      "noIcon": "tidak",
      "decision": null
@@ -308,7 +277,6 @@
      "value": "scheduled",
      "label": "Scheduled",
      "intent": "purple",
-     "icon": "event",
      "why": "starts on a date",
      "noIcon": "tidak",
      "decision": null
@@ -317,7 +285,6 @@
      "value": "active",
      "label": "Active",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "one icon for every Active",
      "noIcon": "tidak",
      "decision": null
@@ -326,7 +293,6 @@
      "value": "paused",
      "label": "Paused",
      "intent": "warning",
-     "icon": "pause_circle_outline",
      "why": "paused",
      "noIcon": "tidak",
      "decision": null
@@ -335,7 +301,6 @@
      "value": "archived",
      "label": "Archived",
      "intent": "neutral",
-     "icon": "inventory_2",
      "why": "stored away",
      "noIcon": "tidak",
      "decision": null
@@ -352,7 +317,6 @@
      "value": "ready",
      "label": "Ready",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "ok",
      "noIcon": "tidak",
      "decision": null
@@ -361,7 +325,6 @@
      "value": "warn",
      "label": "Warning",
      "intent": "warning",
-     "icon": "warning_amber",
      "why": "the warning icon of the Alert",
      "noIcon": "tidak",
      "decision": null
@@ -370,7 +333,6 @@
      "value": "blocked",
      "label": "Blocked",
      "intent": "danger",
-     "icon": "block",
      "why": "cannot run; same glyph as Dismissed, a different list",
      "noIcon": "tidak",
      "decision": null,
@@ -388,7 +350,6 @@
      "value": "ok",
      "label": "Last run succeeded",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "ok",
      "noIcon": "tidak",
      "decision": null
@@ -397,7 +358,6 @@
      "value": "fail",
      "label": "Last run failed",
      "intent": "danger",
-     "icon": "error_outline",
      "why": "failed",
      "noIcon": "tidak",
      "decision": null
@@ -406,7 +366,6 @@
      "value": "none",
      "label": "Not running",
      "intent": "neutral",
-     "icon": "remove_circle_outline",
      "why": "off",
      "noIcon": "tidak",
      "decision": null
@@ -423,7 +382,6 @@
      "value": "ok",
      "label": "Connected",
      "intent": "success",
-     "icon": "link",
      "why": "linked",
      "noIcon": "tidak",
      "decision": null
@@ -432,7 +390,6 @@
      "value": "warn",
      "label": "Delayed",
      "intent": "warning",
-     "icon": "sync_problem",
      "why": "sync problem",
      "noIcon": "tidak",
      "decision": null
@@ -441,7 +398,6 @@
      "value": "err",
      "label": "Not connected",
      "intent": "danger",
-     "icon": "link_off",
      "why": "unlinked",
      "noIcon": "tidak",
      "decision": null
@@ -458,7 +414,6 @@
      "value": "nc",
      "label": "Not connected (neutral, integration list)",
      "intent": "neutral",
-     "icon": "link_off",
      "why": "same value, same icon; the neutral intent stays (it is not an error there)",
      "noIcon": "tidak",
      "decision": null
@@ -475,7 +430,6 @@
      "value": "confirmed",
      "label": "Activity created",
      "intent": "success",
-     "icon": "task_alt",
      "why": "done",
      "noIcon": "tidak",
      "decision": null
@@ -484,7 +438,6 @@
      "value": "pending",
      "label": "Pending confirmation",
      "intent": "warning",
-     "icon": "schedule",
      "why": "waiting",
      "noIcon": "tidak",
      "decision": null
@@ -493,7 +446,6 @@
      "value": "unavail",
      "label": "No longer available",
      "intent": "danger",
-     "icon": "block",
      "why": "not available",
      "noIcon": "tidak",
      "decision": null
@@ -502,7 +454,6 @@
      "value": "none",
      "label": "No recommendation",
      "intent": "neutral",
-     "icon": "remove_circle_outline",
      "why": "nothing",
      "noIcon": "tidak",
      "decision": null
@@ -519,7 +470,6 @@
      "value": "high",
      "label": "High",
      "intent": "danger",
-     "icon": "keyboard_double_arrow_up",
      "why": "double arrow up; the same icon for every \"High\" (sev High keeps its warning intent)",
      "noIcon": "ya",
      "decision": null
@@ -528,7 +478,6 @@
      "value": "medium",
      "label": "Medium",
      "intent": "warning",
-     "icon": "drag_handle",
      "why": "level bar",
      "noIcon": "ya",
      "decision": null
@@ -537,7 +486,6 @@
      "value": "low",
      "label": "Low",
      "intent": "neutral",
-     "icon": "keyboard_arrow_down",
      "why": "arrow down",
      "noIcon": "ya",
      "decision": null
@@ -546,7 +494,6 @@
      "value": "crit",
      "label": "Critical (scenario severity)",
      "intent": "danger",
-     "icon": "error",
      "why": "only in the scenario panel",
      "noIcon": "ya",
      "decision": null
@@ -563,7 +510,6 @@
      "value": "agreed",
      "label": "Customer agreed",
      "intent": "brand",
-     "icon": "handshake",
      "why": "owner 2026-11-10: the RM saved that the customer agreed; the purchase is not confirmed yet (rule XR-02)",
      "noIcon": "tidak",
      "decision": null
@@ -572,7 +518,6 @@
      "value": "converted",
      "label": "Converted",
      "intent": "success",
-     "icon": "paid",
      "why": "money",
      "noIcon": "tidak",
      "decision": null
@@ -581,7 +526,6 @@
      "value": "interested",
      "label": "Interested",
      "intent": "info",
-     "icon": "favorite_border",
      "why": "interest",
      "noIcon": "tidak",
      "decision": null
@@ -590,7 +534,6 @@
      "value": "need_info",
      "label": "Need More Information",
      "intent": "info",
-     "icon": "help_outline",
      "why": "question",
      "noIcon": "tidak",
      "decision": null
@@ -599,7 +542,6 @@
      "value": "follow_up",
      "label": "Follow-up Required",
      "intent": "warning",
-     "icon": "update",
      "why": "same as the activity status Follow-up",
      "noIcon": "tidak",
      "decision": null
@@ -608,7 +550,6 @@
      "value": "no_response",
      "label": "No Response",
      "intent": "neutral",
-     "icon": "phone_missed",
      "why": "nobody answered",
      "noIcon": "tidak",
      "decision": null
@@ -617,7 +558,6 @@
      "value": "not_interested",
      "label": "Not Interested",
      "intent": "neutral",
-     "icon": "thumb_down_off_alt",
      "why": "declined",
      "noIcon": "tidak",
      "decision": null
@@ -634,7 +574,6 @@
      "value": "Priority",
      "label": "Priority",
      "intent": "brand",
-     "icon": "workspace_premium",
      "why": "premium tier",
      "noIcon": "tidak",
      "decision": null
@@ -643,7 +582,6 @@
      "value": "Affluent",
      "label": "Affluent",
      "intent": "cyan",
-     "icon": "diamond",
      "why": "upper tier",
      "noIcon": "tidak",
      "decision": null
@@ -652,7 +590,6 @@
      "value": "Mass",
      "label": "Mass",
      "intent": "neutral",
-     "icon": "people_outline",
      "why": "many customers (not `groups`, which is the Meeting channel)",
      "noIcon": "tidak",
      "decision": null
@@ -669,7 +606,6 @@
      "value": "rm",
      "label": "Relationship Manager",
      "intent": "brand",
-     "icon": "person_outline",
      "why": "one person",
      "noIcon": "tidak",
      "decision": null
@@ -678,7 +614,6 @@
      "value": "sup",
      "label": "RM Supervisor",
      "intent": "info",
-     "icon": "supervisor_account",
      "why": "supervises",
      "noIcon": "tidak",
      "decision": null
@@ -687,7 +622,6 @@
      "value": "mkt",
      "label": "Marketing",
      "intent": "cyan",
-     "icon": "campaign",
      "why": "campaign (also the campaign signal type)",
      "noIcon": "tidak",
      "decision": null
@@ -696,7 +630,6 @@
      "value": "adm",
      "label": "Admin",
      "intent": "purple",
-     "icon": "admin_panel_settings",
      "why": "admin",
      "noIcon": "tidak",
      "decision": null
@@ -705,7 +638,6 @@
      "value": "mgt",
      "label": "Management",
      "intent": "neutral",
-     "icon": "account_balance",
      "why": "institution",
      "noIcon": "tidak",
      "decision": null
@@ -722,7 +654,6 @@
      "value": "high",
      "label": "High",
      "intent": "success",
-     "icon": "check_circle",
      "why": "owner 2026-10-26: readable at 14px",
      "noIcon": "tidak",
      "decision": null,
@@ -732,7 +663,6 @@
      "value": "medium",
      "label": "Medium",
      "intent": "warning",
-     "icon": "error_outline",
      "why": "owner 2026-10-26: readable at 14px",
      "noIcon": "tidak",
      "decision": null,
@@ -742,7 +672,6 @@
      "value": "low",
      "label": "Low",
      "intent": "danger",
-     "icon": "help_outline",
      "why": "owner 2026-10-26: readable at 14px",
      "noIcon": "tidak",
      "decision": null,
@@ -752,7 +681,6 @@
      "value": "hyp",
      "label": "Possible contributor (hypothesis)",
      "intent": "purple",
-     "icon": "psychology",
      "why": "a hypothesis",
      "noIcon": "tidak",
      "decision": null
@@ -761,7 +689,6 @@
      "value": "data",
      "label": "Data limitation",
      "intent": "neutral",
-     "icon": "info",
      "why": "information",
      "noIcon": "tidak",
      "decision": null
@@ -778,7 +705,6 @@
      "value": "rule",
      "label": "Kora rule",
      "intent": "brand",
-     "icon": "rule",
      "why": "owner 2026-10-28: the rule engine of Kora",
      "noIcon": "tidak",
      "decision": null
@@ -787,7 +713,6 @@
      "value": "external",
      "label": "External system",
      "intent": "cyan",
-     "icon": "hub",
      "why": "owner 2026-10-28: a system outside Kora (WMS, CRM, ...); cyan is an accent for categories (BG-04)",
      "noIcon": "tidak",
      "decision": null
@@ -804,7 +729,6 @@
      "value": "sent",
      "label": "Sent",
      "intent": "success",
-     "icon": "send",
      "why": "owner 2026-10-28: delivered",
      "noIcon": "tidak",
      "decision": null
@@ -813,7 +737,6 @@
      "value": "failed",
      "label": "Failed",
      "intent": "danger",
-     "icon": "error_outline",
      "why": "owner 2026-10-28: not delivered; Retry is possible",
      "noIcon": "tidak",
      "decision": null
@@ -822,7 +745,6 @@
      "value": "retried",
      "label": "Retried",
      "intent": "info",
-     "icon": "replay",
      "why": "owner 2026-10-28: delivered after a Retry",
      "noIcon": "tidak",
      "decision": null
@@ -839,7 +761,6 @@
      "value": "waiting",
      "label": "Waiting for confirmation",
      "intent": "warning",
-     "icon": "hourglass_empty",
      "why": "owner 2026-11-10: sent, the source system has not shown the purchase yet",
      "noIcon": "tidak",
      "decision": null
@@ -848,7 +769,6 @@
      "value": "overdue",
      "label": "Overdue",
      "intent": "danger",
-     "icon": "alarm",
      "why": "owner 2026-11-10: waiting past the due date",
      "noIcon": "tidak",
      "decision": null
@@ -857,7 +777,6 @@
      "value": "failed",
      "label": "Email failed",
      "intent": "danger",
-     "icon": "error_outline",
      "why": "owner 2026-11-10: the email did not go; the RM can resend",
      "noIcon": "tidak",
      "decision": null
@@ -866,7 +785,6 @@
      "value": "confirmed",
      "label": "Confirmed",
      "intent": "success",
-     "icon": "verified",
      "why": "owner 2026-11-10: the source system showed the purchase",
      "noIcon": "tidak",
      "decision": null
@@ -875,7 +793,6 @@
      "value": "cancelled",
      "label": "Cancelled",
      "intent": "neutral",
-     "icon": "cancel",
      "why": "owner 2026-11-10: the RM cancelled the request",
      "noIcon": "tidak",
      "decision": null
@@ -892,7 +809,6 @@
      "value": "cash",
      "label": "Cash",
      "intent": "info",
-     "icon": "payments",
      "why": "owner 2026-10-29: the kind of data of the feature (cash)",
      "noIcon": "tidak",
      "decision": null
@@ -901,7 +817,6 @@
      "value": "transactions",
      "label": "Transactions",
      "intent": "brand",
-     "icon": "receipt_long",
      "why": "owner 2026-10-29: the kind of data of the feature (transactions)",
      "noIcon": "tidak",
      "decision": null
@@ -910,7 +825,6 @@
      "value": "transfers",
      "label": "Transfers",
      "intent": "cyan",
-     "icon": "swap_horiz",
      "why": "owner 2026-10-29: the kind of data of the feature (transfers)",
      "noIcon": "tidak",
      "decision": null
@@ -919,7 +833,6 @@
      "value": "investing",
      "label": "Investing",
      "intent": "purple",
-     "icon": "trending_up",
      "why": "owner 2026-10-29: the kind of data of the feature (investing)",
      "noIcon": "tidak",
      "decision": null
@@ -928,7 +841,6 @@
      "value": "obligations",
      "label": "Obligations",
      "intent": "neutral",
-     "icon": "event_repeat",
      "why": "owner 2026-10-29: the kind of data of the feature (obligations)",
      "noIcon": "tidak",
      "decision": null
@@ -937,7 +849,6 @@
      "value": "portfolio",
      "label": "Portfolio",
      "intent": "info",
-     "icon": "pie_chart",
      "why": "owner 2026-10-29: the kind of data of the feature (portfolio)",
      "noIcon": "tidak",
      "decision": null
@@ -946,7 +857,6 @@
      "value": "failures",
      "label": "Failures",
      "intent": "neutral",
-     "icon": "report_problem",
      "why": "owner 2026-10-29: the kind of data of the feature (failures)",
      "noIcon": "tidak",
      "decision": null
@@ -955,7 +865,6 @@
      "value": "service",
      "label": "Service",
      "intent": "cyan",
-     "icon": "support_agent",
      "why": "owner 2026-10-29: the kind of data of the feature (service)",
      "noIcon": "tidak",
      "decision": null
@@ -964,7 +873,6 @@
      "value": "warnings",
      "label": "Warnings",
      "intent": "neutral",
-     "icon": "flag",
      "why": "owner 2026-10-29: the kind of data of the feature (warnings)",
      "noIcon": "tidak",
      "decision": null
@@ -973,7 +881,6 @@
      "value": "goals",
      "label": "Goals",
      "intent": "purple",
-     "icon": "emoji_events",
      "why": "owner 2026-10-29: the kind of data of the feature (goals), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
      "noIcon": "tidak",
      "decision": null
@@ -982,7 +889,6 @@
      "value": "holdings",
      "label": "Product holdings",
      "intent": "info",
-     "icon": "account_balance",
      "why": "owner 2026-10-29: the kind of data of the feature (holdings), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
      "noIcon": "tidak",
      "decision": null
@@ -991,7 +897,6 @@
      "value": "instructions",
      "label": "Recurring instructions",
      "intent": "cyan",
-     "icon": "autorenew",
      "why": "owner 2026-10-29: the kind of data of the feature (instructions), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
      "noIcon": "tidak",
      "decision": null
@@ -1000,7 +905,6 @@
      "value": "insurance",
      "label": "Insurance",
      "intent": "brand",
-     "icon": "shield",
      "why": "owner 2026-10-29: the kind of data of the feature (insurance), also in the field list of the conditions on an entity (rule UI-05, P6c stage 3)",
      "noIcon": "tidak",
      "decision": null
@@ -1017,7 +921,6 @@
      "value": "improving",
      "label": "Improving",
      "intent": "success",
-     "icon": "trending_up",
      "why": "up",
      "noIcon": "tidak",
      "decision": null
@@ -1026,7 +929,6 @@
      "value": "stable",
      "label": "Stable",
      "intent": "info",
-     "icon": "trending_flat",
      "why": "flat",
      "noIcon": "tidak",
      "decision": null
@@ -1035,7 +937,6 @@
      "value": "declining",
      "label": "Declining",
      "intent": "danger",
-     "icon": "trending_down",
      "why": "down",
      "noIcon": "tidak",
      "decision": null
@@ -1044,7 +945,6 @@
      "value": "inconclusive",
      "label": "Inconclusive",
      "intent": "warning",
-     "icon": "help_outline",
      "why": "unknown",
      "noIcon": "tidak",
      "decision": null
@@ -1053,7 +953,6 @@
      "value": "insufficient",
      "label": "Insufficient data",
      "intent": "neutral",
-     "icon": "hourglass_empty",
      "why": "not enough yet; same glyph as the signal type \"No transaction detected\" (another list)",
      "noIcon": "tidak",
      "decision": null,
@@ -1071,7 +970,6 @@
      "value": "investment",
      "label": "Idle cash > 30 days",
      "intent": "info",
-     "icon": "savings",
      "why": "TYI (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -1080,7 +978,6 @@
      "value": "inactivity",
      "label": "No transaction detected",
      "intent": "info",
-     "icon": "hourglass_empty",
      "why": "TYI (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -1089,7 +986,6 @@
      "value": "maturity",
      "label": "Product near maturity",
      "intent": "info",
-     "icon": "event_repeat",
      "why": "TYI (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -1098,7 +994,6 @@
      "value": "retention",
      "label": "AUM decrease",
      "intent": "info",
-     "icon": "trending_down",
      "why": "TYI (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -1107,7 +1002,6 @@
      "value": "campaign",
      "label": "Campaign eligibility",
      "intent": "info",
-     "icon": "campaign",
      "why": "TYI (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -1116,7 +1010,6 @@
      "value": "digital",
      "label": "Digital activity increase",
      "intent": "info",
-     "icon": "devices",
      "why": "no icon exists yet (not in TYI)",
      "noIcon": "tidak",
      "decision": null,
@@ -1134,7 +1027,6 @@
      "value": "phone",
      "label": "Call",
      "intent": "brand",
-     "icon": "call",
      "why": "CHI (Home)",
      "noIcon": "tidak",
      "decision": null
@@ -1143,7 +1035,6 @@
      "value": "whatsapp",
      "label": "WhatsApp",
      "intent": "brand",
-     "icon": "chat",
      "why": "CHI",
      "noIcon": "tidak",
      "decision": null
@@ -1152,7 +1043,6 @@
      "value": "email",
      "label": "Email",
      "intent": "brand",
-     "icon": "mail_outline",
      "why": "CHI",
      "noIcon": "tidak",
      "decision": null
@@ -1161,7 +1051,6 @@
      "value": "meeting",
      "label": "Meeting",
      "intent": "brand",
-     "icon": "groups",
      "why": "CHI",
      "noIcon": "tidak",
      "decision": null,
@@ -1179,7 +1068,6 @@
      "value": "email",
      "label": "Email",
      "intent": "neutral",
-     "icon": "mail_outline",
      "why": "BCHI",
      "noIcon": "tidak",
      "decision": null
@@ -1188,7 +1076,6 @@
      "value": "whatsapp",
      "label": "WhatsApp",
      "intent": "neutral",
-     "icon": "chat",
      "why": "BCHI",
      "noIcon": "tidak",
      "decision": null
@@ -1197,7 +1084,6 @@
      "value": "callcenter",
      "label": "Call center",
      "intent": "neutral",
-     "icon": "support_agent",
      "why": "BCHI",
      "noIcon": "tidak",
      "decision": null
@@ -1206,7 +1092,6 @@
      "value": "branch",
      "label": "Branch",
      "intent": "neutral",
-     "icon": "storefront",
      "why": "BCHI",
      "noIcon": "tidak",
      "decision": null
@@ -1215,7 +1100,6 @@
      "value": "other",
      "label": "Other",
      "intent": "neutral",
-     "icon": "hub",
      "why": "BCHI",
      "noIcon": "tidak",
      "decision": null
@@ -1232,7 +1116,6 @@
      "value": "buy",
      "label": "Buy",
      "intent": "brand",
-     "icon": "shopping_cart",
      "why": "buy",
      "noIcon": "tidak",
      "decision": null
@@ -1241,7 +1124,6 @@
      "value": "offer",
      "label": "Offer",
      "intent": "brand",
-     "icon": "local_offer",
      "why": "offer",
      "noIcon": "tidak",
      "decision": null
@@ -1250,7 +1132,6 @@
      "value": "renew",
      "label": "Renew",
      "intent": "brand",
-     "icon": "event_repeat",
      "why": "same as Product near maturity",
      "noIcon": "tidak",
      "decision": null
@@ -1259,7 +1140,6 @@
      "value": "subscribe",
      "label": "Subscribe",
      "intent": "brand",
-     "icon": "add_circle_outline",
      "why": "add",
      "noIcon": "tidak",
      "decision": null
@@ -1268,7 +1148,6 @@
      "value": "switch",
      "label": "Switch (redeem and subscribe)",
      "intent": "brand",
-     "icon": "swap_horiz",
      "why": "swap",
      "noIcon": "tidak",
      "decision": null
@@ -1277,7 +1156,6 @@
      "value": "reengage",
      "label": "Follow-up",
      "intent": "brand",
-     "icon": "update",
      "why": "same as Follow-up",
      "noIcon": "tidak",
      "decision": null
@@ -1286,7 +1164,6 @@
      "value": "verify",
      "label": "Verify customer needs",
      "intent": "brand",
-     "icon": "fact_check",
      "why": "check",
      "noIcon": "tidak",
      "decision": null
@@ -1295,7 +1172,6 @@
      "value": "offer0",
      "label": "Offer",
      "intent": "brand",
-     "icon": "local_offer",
      "why": "same label as offer (i18n variant), same icon",
      "noIcon": "tidak",
      "decision": null,
@@ -1305,7 +1181,6 @@
      "value": "review",
      "label": "Follow-up",
      "intent": "brand",
-     "icon": "update",
      "why": "same label as reengage (i18n variant), same icon",
      "noIcon": "tidak",
      "decision": null,
@@ -1315,7 +1190,6 @@
      "value": "verifyrp",
      "label": "Verify customer needs",
      "intent": "brand",
-     "icon": "fact_check",
      "why": "same label as verify (i18n variant), same icon",
      "noIcon": "tidak",
      "decision": null,
@@ -1333,7 +1207,6 @@
      "value": "ver",
      "label": "Verified",
      "intent": "success",
-     "icon": "verified",
      "why": "seal",
      "noIcon": "tidak",
      "decision": null
@@ -1342,7 +1215,6 @@
      "value": "der",
      "label": "Derived",
      "intent": "info",
-     "icon": "calculate",
      "why": "calculated",
      "noIcon": "tidak",
      "decision": null
@@ -1351,7 +1223,6 @@
      "value": "demo",
      "label": "Demo data",
      "intent": "purple",
-     "icon": "science",
      "why": "demonstration",
      "noIcon": "tidak",
      "decision": null
@@ -1360,7 +1231,6 @@
      "value": "miss",
      "label": "Needs check",
      "intent": "warning",
-     "icon": "fact_check",
      "why": "same as Verify",
      "noIcon": "tidak",
      "decision": null
@@ -1369,7 +1239,6 @@
      "value": "est",
      "label": "Estimate",
      "intent": "cyan",
-     "icon": "query_stats",
      "why": "estimate",
      "noIcon": "tidak",
      "decision": null
@@ -1386,7 +1255,6 @@
      "value": "err",
      "label": "blocking",
      "intent": "danger",
-     "icon": "error_outline",
      "why": "Alert icon",
      "noIcon": "tidak",
      "decision": null
@@ -1395,7 +1263,6 @@
      "value": "warn",
      "label": "warning",
      "intent": "warning",
-     "icon": "warning_amber",
      "why": "Alert icon",
      "noIcon": "tidak",
      "decision": null
@@ -1404,7 +1271,6 @@
      "value": "info",
      "label": "info",
      "intent": "info",
-     "icon": "info",
      "why": "Alert icon",
      "noIcon": "tidak",
      "decision": null
@@ -1421,7 +1287,6 @@
      "value": "Conservative",
      "label": "Conservative",
      "intent": "info",
-     "icon": "shield",
      "why": "protected",
      "noIcon": "tidak",
      "decision": null,
@@ -1431,7 +1296,6 @@
      "value": "Moderate",
      "label": "Moderate",
      "intent": "success",
-     "icon": "balance",
      "why": "balanced",
      "noIcon": "tidak",
      "decision": null,
@@ -1441,7 +1305,6 @@
      "value": "Growth",
      "label": "Growth",
      "intent": "warning",
-     "icon": "show_chart",
      "why": "grows",
      "noIcon": "tidak",
      "decision": null,
@@ -1451,7 +1314,6 @@
      "value": "Aggressive",
      "label": "Aggressive",
      "intent": "danger",
-     "icon": "trending_up",
      "why": "bold",
      "noIcon": "tidak",
      "decision": null,
@@ -1469,7 +1331,6 @@
      "value": "active",
      "label": "Active",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "same outlined check circle as every active status",
      "noIcon": "tidak",
      "decision": null
@@ -1478,7 +1339,6 @@
      "value": "replaced",
      "label": "Replaced",
      "intent": "neutral",
-     "icon": "swap_horiz",
      "why": "a rule swapped for another",
      "noIcon": "tidak",
      "decision": null
@@ -1487,7 +1347,6 @@
      "value": "pending",
      "label": "Pending owner",
      "intent": "warning",
-     "icon": "hourglass_empty",
      "why": "waits for the owner",
      "noIcon": "tidak",
      "decision": null
@@ -1504,7 +1363,6 @@
      "value": "ds",
      "label": "DS",
      "intent": "brand",
-     "icon": "design_services",
      "why": "the Design System",
      "noIcon": "tidak",
      "decision": null
@@ -1513,7 +1371,6 @@
      "value": "skill",
      "label": "Skill",
      "intent": "warning",
-     "icon": "psychology",
      "why": "the Praisindo skill",
      "noIcon": "tidak",
      "decision": null
@@ -1530,7 +1387,6 @@
      "value": "own.missing",
      "label": "Owner missing",
      "intent": "warning",
-     "icon": "person_off",
      "why": "no owner",
      "noIcon": "tidak",
      "decision": null
@@ -1539,7 +1395,6 @@
      "value": "rx.scoreNa",
      "label": "Score N/A",
      "intent": "warning",
-     "icon": "question_mark",
      "why": "unknown score",
      "noIcon": "tidak",
      "decision": null,
@@ -1549,7 +1404,6 @@
      "value": "rx.needsVer",
      "label": "Needs verification",
      "intent": "warning",
-     "icon": "fact_check",
      "why": "same as Verify",
      "noIcon": "tidak",
      "decision": null
@@ -1558,7 +1412,6 @@
      "value": "sr.scoreChanged",
      "label": "Score changed",
      "intent": "purple",
-     "icon": "tune",
      "why": "weights; not `change_circle`, which is \"Changes requested\" in the same cell",
      "noIcon": "tidak",
      "decision": null
@@ -1567,7 +1420,6 @@
      "value": "act.conflictB",
      "label": "Conflict",
      "intent": "warning",
-     "icon": "warning_amber",
      "why": "conflict",
      "noIcon": "tidak",
      "decision": null
@@ -1576,7 +1428,6 @@
      "value": "users.current",
      "label": "Current",
      "intent": "brand",
-     "icon": "radio_button_checked",
      "why": "the current one",
      "noIcon": "tidak",
      "decision": null
@@ -1585,7 +1436,6 @@
      "value": "sr.vr.cur",
      "label": "Current (version)",
      "intent": "success",
-     "icon": "radio_button_checked",
      "why": "same value, same icon",
      "noIcon": "tidak",
      "decision": null
@@ -1594,7 +1444,6 @@
      "value": "cal.now",
      "label": "Now",
      "intent": "brand",
-     "icon": "radio_button_checked",
      "why": "the current one",
      "noIcon": "tidak",
      "decision": null
@@ -1603,7 +1452,6 @@
      "value": "cal.done",
      "label": "Completed",
      "intent": "success",
-     "icon": "task_alt",
      "why": "same value",
      "noIcon": "tidak",
      "decision": null
@@ -1612,7 +1460,6 @@
      "value": "team.none",
      "label": "No team",
      "intent": "warning",
-     "icon": "group_off",
      "why": "no team",
      "noIcon": "tidak",
      "decision": null
@@ -1621,7 +1468,6 @@
      "value": "aud.manual",
      "label": "Manual",
      "intent": "purple",
-     "icon": "edit",
      "why": "typed by hand",
      "noIcon": "tidak",
      "decision": null
@@ -1630,7 +1476,6 @@
      "value": "ph.badge",
      "label": "Placeholder",
      "intent": "warning",
-     "icon": "construction",
      "why": "not built",
      "noIcon": "tidak",
      "decision": null
@@ -1639,7 +1484,6 @@
      "value": "rq.pending",
      "label": "n waiting",
      "intent": "info",
-     "icon": "hourglass_top",
      "why": "waiting",
      "noIcon": "tidak",
      "decision": null
@@ -1648,7 +1492,6 @@
      "value": "hr.wl.over",
      "label": "n overdue",
      "intent": "danger",
-     "icon": "alarm",
      "why": "same as Overdue",
      "noIcon": "tidak",
      "decision": null
@@ -1657,7 +1500,6 @@
      "value": "hr.wl.ok",
      "label": "On track",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "ok",
      "noIcon": "tidak",
      "decision": null
@@ -1666,7 +1508,6 @@
      "value": "c3.chk",
      "label": "To check",
      "intent": "warning",
-     "icon": "fact_check",
      "why": "check",
      "noIcon": "tidak",
      "decision": null
@@ -1675,7 +1516,6 @@
      "value": "c3.exp",
      "label": "Expired",
      "intent": "danger",
-     "icon": "event_busy",
      "why": "same as Expired",
      "noIcon": "tidak",
      "decision": null
@@ -1684,7 +1524,6 @@
      "value": "sr.family",
      "label": "Family",
      "intent": "brand",
-     "icon": "account_tree",
      "why": "a family of rules",
      "noIcon": "tidak",
      "decision": null
@@ -1693,7 +1532,6 @@
      "value": "sr.rd.evs",
      "label": "Event",
      "intent": "info",
-     "icon": "bolt",
      "why": "event",
      "noIcon": "tidak",
      "decision": null
@@ -1702,7 +1540,6 @@
      "value": "sr.rd.unmapped",
      "label": "Not mapped",
      "intent": "danger",
-     "icon": "link_off",
      "why": "unlinked",
      "noIcon": "tidak",
      "decision": null
@@ -1711,7 +1548,6 @@
      "value": "sr.cs.attn",
      "label": "Needs attention",
      "intent": "danger",
-     "icon": "error_outline",
      "why": "attention",
      "noIcon": "tidak",
      "decision": null
@@ -1720,7 +1556,6 @@
      "value": "sr.w.same",
      "label": "Same as master",
      "intent": "neutral",
-     "icon": "link",
      "why": "follows the master",
      "noIcon": "tidak",
      "decision": null
@@ -1729,7 +1564,6 @@
      "value": "sr.r.new",
      "label": "New (rule run)",
      "intent": "success",
-     "icon": "local_fire_department",
      "why": "owner 2026-10-26: new = flame",
      "noIcon": "tidak",
      "decision": null
@@ -1738,7 +1572,6 @@
      "value": "sr.r.def",
      "label": "Deferred",
      "intent": "warning",
-     "icon": "schedule",
      "why": "postponed",
      "noIcon": "tidak",
      "decision": null
@@ -1747,7 +1580,6 @@
      "value": "sr.r.cool",
      "label": "In pause",
      "intent": "neutral",
-     "icon": "pause_circle_outline",
      "why": "pause",
      "noIcon": "tidak",
      "decision": null
@@ -1756,7 +1588,6 @@
      "value": "sr.r.ex",
      "label": "Already open",
      "intent": "info",
-     "icon": "link",
      "why": "linked to an open one",
      "noIcon": "tidak",
      "decision": null
@@ -1765,7 +1596,6 @@
      "value": "sr.rn.stale",
      "label": "Stale data",
      "intent": "warning",
-     "icon": "update",
      "why": "old",
      "noIcon": "tidak",
      "decision": null
@@ -1774,7 +1604,6 @@
      "value": "sr.rn.miss",
      "label": "Missing data",
      "intent": "warning",
-     "icon": "help_outline",
      "why": "unknown",
      "noIcon": "tidak",
      "decision": null
@@ -1783,7 +1612,6 @@
      "value": "rx.cmp.allPass",
      "label": "All checks pass",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "ok",
      "noIcon": "tidak",
      "decision": null
@@ -1792,7 +1620,6 @@
      "value": "rx.cmp.warnN",
      "label": "n warnings",
      "intent": "warning",
-     "icon": "warning_amber",
      "why": "warning",
      "noIcon": "tidak",
      "decision": null
@@ -1801,7 +1628,6 @@
      "value": "rp.st.generated",
      "label": "File generated",
      "intent": "success",
-     "icon": "task_alt",
      "why": "done",
      "noIcon": "tidak",
      "decision": null
@@ -1810,7 +1636,6 @@
      "value": "um.kAct",
      "label": "Action (permission kind)",
      "intent": "info",
-     "icon": "edit",
      "why": "acts",
      "noIcon": "tidak",
      "decision": null
@@ -1819,7 +1644,6 @@
      "value": "um.kView",
      "label": "View (permission kind)",
      "intent": "neutral",
-     "icon": "visibility",
      "why": "looks",
      "noIcon": "tidak",
      "decision": null
@@ -1828,7 +1652,6 @@
      "value": "hr.adm.av",
      "label": "Available (Home product table)",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "same as Active",
      "noIcon": "tidak",
      "decision": null,
@@ -1838,7 +1661,6 @@
      "value": "hr.adm.na",
      "label": "Not available (Home product table)",
      "intent": "danger",
-     "icon": "block",
      "why": "not offered; danger as the page shows it today",
      "noIcon": "tidak",
      "decision": null,
@@ -1848,7 +1670,6 @@
      "value": "lg.p.req",
      "label": "Required (activity log policy)",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "recorded for sure",
      "noIcon": "tidak",
      "decision": null,
@@ -1858,7 +1679,6 @@
      "value": "lg.p.rec",
      "label": "Recommended (activity log policy)",
      "intent": "info",
-     "icon": "recommend",
      "why": "recommended",
      "noIcon": "tidak",
      "decision": null,
@@ -1868,7 +1688,6 @@
      "value": "lg.p.no",
      "label": "Not recorded (activity log policy)",
      "intent": "neutral",
-     "icon": "remove_circle_outline",
      "why": "nothing recorded",
      "noIcon": "tidak",
      "decision": null,
@@ -1878,7 +1697,6 @@
      "value": "int.nc",
      "label": "Not connected (integration)",
      "intent": "neutral",
-     "icon": "link_off",
      "why": "same value, same icon as the data source",
      "noIcon": "tidak",
      "decision": null,
@@ -1888,7 +1706,6 @@
      "value": "rp.cfgOk",
      "label": "Report configuration ready",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "ok",
      "noIcon": "tidak",
      "decision": null,
@@ -1898,7 +1715,6 @@
      "value": "rp.cfgBad",
      "label": "References unavailable data",
      "intent": "warning",
-     "icon": "warning_amber",
      "why": "warning",
      "noIcon": "tidak",
      "decision": null,
@@ -1908,7 +1724,6 @@
      "value": "rp.cfgScope",
      "label": "Scope not permitted",
      "intent": "danger",
-     "icon": "block",
      "why": "not allowed",
      "noIcon": "tidak",
      "decision": null,
@@ -1918,7 +1733,6 @@
      "value": "sr.res.tN",
      "label": "Not matched (rule result)",
      "intent": "neutral",
-     "icon": "remove_circle_outline",
      "why": "no match",
      "noIcon": "tidak",
      "decision": null,
@@ -1928,7 +1742,6 @@
      "value": "rx.top",
      "label": "Top pick (detail header tag)",
      "intent": "success",
-     "icon": "emoji_events",
      "why": "the best option",
      "noIcon": "tidak",
      "decision": null,
@@ -1938,7 +1751,6 @@
      "value": "pm.cnt.better",
      "label": "n improved",
      "intent": "success",
-     "icon": "trending_up",
      "why": "up",
      "noIcon": "tidak",
      "decision": null,
@@ -1948,7 +1760,6 @@
      "value": "pm.cnt.worse",
      "label": "n declined",
      "intent": "danger",
-     "icon": "trending_down",
      "why": "down",
      "noIcon": "tidak",
      "decision": null,
@@ -1958,7 +1769,6 @@
      "value": "pm.cnt.stable",
      "label": "n stable",
      "intent": "neutral",
-     "icon": "trending_flat",
      "why": "flat",
      "noIcon": "tidak",
      "decision": null,
@@ -1968,7 +1778,6 @@
      "value": "sr.rt.r.pass",
      "label": "Passed",
      "intent": "success",
-     "icon": "check_circle_outline",
      "why": "a condition of the result of a rule that holds",
      "noIcon": "tidak",
      "decision": null
@@ -1977,7 +1786,6 @@
      "value": "sr.rt.r.fail",
      "label": "Failed",
      "intent": "danger",
-     "icon": "highlight_off",
      "why": "a condition that does not hold",
      "noIcon": "tidak",
      "decision": null
@@ -1986,7 +1794,6 @@
      "value": "sr.rt.r.na",
      "label": "Not evaluated",
      "intent": "warning",
-     "icon": "help_outline",
      "why": "a condition without data",
      "noIcon": "tidak",
      "decision": null
@@ -1995,7 +1802,6 @@
      "value": "ir.s.new",
      "label": "New report",
      "intent": "info",
-     "icon": "mark_email_unread",
      "why": "owner 2026-11-11: a problem report not yet exported",
      "noIcon": "tidak",
      "decision": null
@@ -2004,7 +1810,6 @@
      "value": "ir.s.held",
      "label": "Held report",
      "intent": "warning",
-     "icon": "pause_circle_outline",
      "why": "owner 2026-11-11: held by the Administrator, not exported",
      "noIcon": "tidak",
      "decision": null
@@ -2013,44 +1818,8 @@
      "value": "ir.s.exported",
      "label": "Exported report",
      "intent": "success",
-     "icon": "outbox",
      "why": "owner 2026-11-11: exported for the team that fixes Kora",
      "noIcon": "tidak",
-     "decision": null
-    }
-   ]
-  },
-  {
-   "id": "no-icon",
-   "title": "Status or category labels without a meaningful icon: the noIcon Badge (still a Badge). Names, numbers, versions and tags moved to the static Chip (CH-01)",
-   "source": "Badge with a dynamic text",
-   "note": "",
-   "values": [
-    {
-     "value": "rk.elig",
-     "label": "Eligible product names (Customer 360)",
-     "intent": "success",
-     "icon": "-",
-     "why": "product names from the catalog; an icon per product would be arbitrary",
-     "noIcon": "ya",
-     "decision": null
-    },
-    {
-     "value": "rk.not",
-     "label": "Not eligible product names",
-     "intent": "neutral",
-     "icon": "-",
-     "why": "same",
-     "noIcon": "ya",
-     "decision": null
-    },
-    {
-     "value": "qa.*",
-     "label": "Scenario panel severity, active and mode labels",
-     "intent": "purple",
-     "icon": "-",
-     "why": "tool UI statuses",
-     "noIcon": "ya",
      "decision": null
     }
    ]

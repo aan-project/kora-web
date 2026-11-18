@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.131.0
+checked: 2.132.0
 ---
 **Take Action** turns an opportunity into a planned contact.
 
