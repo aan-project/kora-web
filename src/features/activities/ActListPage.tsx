@@ -12,6 +12,7 @@ import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { clearActSeed, peekActSeed } from '../../domain/listSeeds.ts';
 import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscClash, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
 import { createHomeData, type HomeData } from '../../domain/home/data.ts';
+import { heldIn, portfolioOf } from '../../domain/products/portfolio.ts';
 import { availableProducts, loadRoutes, riskCheck, xInit, xrCreate, xrDeliver, recSnapsOf, xrAwaiting, xrFromRec } from '../../domain/execution';
 import { infoOf } from '../../domain/products/directory.ts';
 import type { ProductCat } from '../../domain/products/taxonomy.ts';
@@ -174,7 +175,7 @@ export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExpor
   };
   const outA = out ? D.ACTS.find((x) => x.id === out.aid) : undefined, outO = outA ? D.OPPS[outA.oi] : undefined;
   const outCu = outO ? D.CUS.find((c) => c.id === outO.cid) : undefined, outIx = outCu ? D.CUS.indexOf(outCu) : -1;
-  const xr: XrKit | undefined = outCu ? { products: (cat) => availableProducts(cat, HD.catalog, lang), route: (cat) => loadRoutes()[cat], account: kyc(outIx).acct, profile: { level: outCu.risk, valid: kyc(outIx).valid }, risk: (_c, code) => riskCheck(outCu.risk, kyc(outIx).valid, infoOf(code)?.risk ?? 0, TODAY), rec: xrFromRec(recSnapsOf(outA, outO ? HD.rxsel[outO.id] : undefined)) } : undefined;
+  const xr: XrKit | undefined = outCu ? { held: (cat) => heldIn(portfolioOf(outCu, { opps: D.OPPS, reqs: HD.exec.reqs }), cat), products: (cat) => availableProducts(cat, HD.catalog, lang), route: (cat) => loadRoutes()[cat], account: kyc(outIx).acct, profile: { level: outCu.risk, valid: kyc(outIx).valid }, risk: (_c, code) => riskCheck(outCu.risk, kyc(outIx).valid, infoOf(code)?.risk ?? 0, TODAY), rec: xrFromRec(recSnapsOf(outA, outO ? HD.rxsel[outO.id] : undefined)) } : undefined;
   return (
     <>
       <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />

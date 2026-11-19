@@ -101,39 +101,40 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   });
   // RC-xx (DS 1.99): the Recommendation candidates of a rule: the editor section (empty, filled, with an error), the example recommendations in the result drawer, and the origin of a candidate in the opportunity of a run
   const rcEditor = async (page: Page, bar = false) => { await page.locator('#srstp button').nth(2).click(); await expect(page.locator('#srd-why')).toBeVisible(); await page.addStyleTag({ content: '.toast{display:none} nav.bn{display:none} .topbar{display:none}' + (bar ? '' : ' .odbar{display:none}') }); };
-  const rcShot = async (page: Page, name: string) => { const c = page.locator('#rcsec'); await page.mouse.move(vp.width - 2, vp.height - 2); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); await c.scrollIntoViewIfNeeded(); await stable(page); await expect(c).toHaveScreenshot(name + '.png', { animations: 'disabled', caret: 'hide', ...tol }); };
+  const rcSave = async (page: Page) => { await page.locator('#rc-drawer').getByRole('button', { name: 'Save candidate' }).click(); await expect(page.locator('#rc-drawer')).toHaveCount(0); };   // DK-31: the drawer of a candidate
+  const rcShot = async (page: Page, name: string, sel = '#rcsec') => { const c = page.locator(sel); await page.mouse.move(vp.width - 2, vp.height - 2); await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur()); await c.scrollIntoViewIfNeeded(); await stable(page); await expect(c).toHaveScreenshot(name + '.png', { animations: 'disabled', caret: 'hide', ...tol(name) }); };
   test(`rule editor candidates empty ${tag}`, async ({ page }) => { await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await rcShot(page, `rc-editor-empty-${tag}`); });
   test(`rule editor candidates filled ${tag}`, async ({ page }) => {
-    await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click();
-    await page.getByRole('button', { name: 'Add candidate' }).click(); const i1 = page.locator('[data-rc-item="1"]');
-    await i1.getByRole('combobox', { name: /Product or category 2/, includeHidden: true }).and(page.locator('select')).selectOption('p:RDPU-D01'); await i1.getByRole('combobox', { name: /Amount 2/, includeHidden: true }).and(page.locator('select')).selectOption('fixed'); await i1.locator('#rc-fixed-1').fill('0.5');
-    await page.locator('[data-rc-item="0"]').getByRole('button', { name: 'WhatsApp' }).click(); await rcShot(page, `rc-editor-filled-${tag}`);
+    await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await rcSave(page);
+    await page.getByRole('button', { name: 'Add candidate' }).click(); const dw = page.locator('#rc-drawer');
+    await dw.getByRole('combobox', { name: /^Asset class$/, includeHidden: true }).and(dw.locator('select')).selectOption('mf'); await dw.getByRole('combobox', { name: /^Product$/, includeHidden: true }).and(dw.locator('select')).selectOption('RDPU-D01'); await dw.getByRole('combobox', { name: /Amount/, includeHidden: true }).and(dw.locator('select')).selectOption('fixed'); await dw.locator('#rc-fixed').fill('500000000'); await dw.getByRole('button', { name: 'WhatsApp' }).click(); await rcSave(page);
+    await rcShot(page, `rc-editor-filled-${tag}`);
   });
-  test(`rule editor candidates error ${tag}`, async ({ page }) => {
+  test(`rule editor candidates error ${tag}`, async ({ page }) => {   // DK-31: the drawer checks a candidate before it goes in the table
     await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click();
-    await page.locator('[data-rc-item="0"]').locator('#rc-pct-0').fill('0'); await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
-    await expect(page.getByText(/percent above 0/).first()).toBeVisible(); await rcShot(page, `rc-editor-error-${tag}`);
+    await page.locator('#rc-drawer #rc-pct').fill('0'); await page.locator('#rc-drawer').getByRole('button', { name: 'Save candidate' }).click();
+    await expect(page.getByText(/percent above 0/).first()).toBeVisible(); await rcShot(page, `rc-editor-error-${tag}`, '#rc-drawer');
   });
   test(`rule result drawer with examples ${tag}`, async ({ page }) => {
-    await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page, true); await page.getByRole('button', { name: 'Add recommendation candidates' }).click();
-    await page.getByRole('button', { name: 'Add candidate' }).click(); await page.locator('[data-rc-item="1"]').getByRole('combobox', { name: /Product or category 2/, includeHidden: true }).and(page.locator('select')).selectOption('p:RDS-D04');
+    await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page, true); await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await rcSave(page);
+    await page.getByRole('button', { name: 'Add candidate' }).click(); await page.locator('#rc-drawer').getByRole('combobox', { name: /^Product$/, includeHidden: true }).and(page.locator('#rc-drawer select')).selectOption('RDS-D04'); await rcSave(page);
     await page.getByRole('button', { name: 'View result' }).click(); const d = page.locator('#srresdrawer'); await expect(d).toBeVisible({ timeout: 15000 });
     await d.locator('tr[data-srx]').first().getByRole('button', { name: 'More information' }).click(); const inf = page.locator('#srresinfo'); await expect(inf.getByText('Example recommendations').first().or(inf.getByText('Recommended').first())).toBeVisible();   // DT-14: the drawer of the customer
-    await page.addStyleTag({ content: '.toast{display:none}' }); const row = inf.locator('.db'); await stable(page); await expect(row).toHaveScreenshot(`rc-result-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol });
+    await page.addStyleTag({ content: '.toast{display:none}' }); const row = inf.locator('.db'); await stable(page); await expect(row).toHaveScreenshot(`rc-result-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`rc-result-${tag}`) });
   });
   test(`rule result card no match ${tag}`, async ({ page }) => {   // DT-14: the drawer of a customer of the tab Not matched (facts, reason, the check of the conditions)
     await open(page, 'adm', '#/rules', vp, theme); await page.locator('tr', { hasText: 'SRL-001' }).first().getByRole('button', { name: 'View result' }).click(); const d = page.locator('#srresdrawer'); await expect(d).toBeVisible({ timeout: 15000 });   // the cards are the drawer's (DT-12)
     await d.getByRole('tab', { name: /Not matched/ }).click(); await d.locator('tr[data-srx]').first().getByRole('button', { name: 'More information' }).click(); const inf = page.locator('#srresinfo'); await expect(inf.locator('table')).toBeVisible();
-    await page.addStyleTag({ content: '.toast{display:none}' }); const row = inf.locator('.db'); await stable(page); await expect(row).toHaveScreenshot(`sr-result-nomatch-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol });
+    await page.addStyleTag({ content: '.toast{display:none}' }); const row = inf.locator('.db'); await stable(page); await expect(row).toHaveScreenshot(`sr-result-nomatch-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`sr-result-nomatch-${tag}`) });
   });
   test(`rule result table ${tag}`, async ({ page }) => {   // DT-12: the Overview tab, the customers as a table with a button More information
     await open(page, 'adm', '#/rules/SRL-001', vp, theme); const d = page.locator('#srresinline'); await expect(d).toBeVisible({ timeout: 15000 });
-    await page.addStyleTag({ content: '.toast{display:none}' }); const tbl = d.locator('.tw'); await tbl.scrollIntoViewIfNeeded(); await stable(page); await expect(tbl).toHaveScreenshot(`sr-result-table-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol });
+    await page.addStyleTag({ content: '.toast{display:none}' }); const tbl = d.locator('.tw'); await tbl.scrollIntoViewIfNeeded(); await stable(page); await expect(tbl).toHaveScreenshot(`sr-result-table-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`sr-result-table-${tag}`) });
   });
   test(`rule result more information ${tag}`, async ({ page }) => {   // DT-12: the drawer More information
     await open(page, 'adm', '#/rules/SRL-001', vp, theme); const d = page.locator('#srresinline'); await expect(d).toBeVisible({ timeout: 15000 });
     await d.locator('tbody tr[data-srx]').first().getByRole('button', { name: 'More information' }).click(); const dr = page.locator('#srresinfo'); await expect(dr).toBeVisible(); await page.waitForTimeout(600);
-    await page.addStyleTag({ content: '.toast{display:none}' }); await stable(page); await expect(dr).toHaveScreenshot(`sr-result-info-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol });
+    await page.addStyleTag({ content: '.toast{display:none}' }); await stable(page); await expect(dr).toHaveScreenshot(`sr-result-info-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`sr-result-info-${tag}`) });
   });
   test(`opportunity detail from rule candidates ${tag}`, async ({ page }) => {
     await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click();
@@ -145,7 +146,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
     await page.goto('/#/opportunities/OPP-0091'); await page.reload(); await page.locator('aside.sb, nav.bn').first().waitFor({ timeout: 25000 }); await expect(page.locator('#pgVeil')).not.toHaveClass(/\bon\b/, { timeout: 10000 });
     await page.locator('.rxp-more').nth(1).click(); const d = page.getByRole('dialog', { name: 'Recommendation detail' });   // #1 is the verify step; #2 is the candidate of the rule
     await expect(d.getByText(/From rule SRL-002/)).toBeVisible(); await d.getByText(/From rule SRL-002/).scrollIntoViewIfNeeded(); await page.addStyleTag({ content: '.toast{display:none}' }); await stable(page);
-    await expect(d).toHaveScreenshot(`rc-opp-origin-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol });
+    await expect(d).toHaveScreenshot(`rc-opp-origin-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`rc-opp-origin-${tag}`) });
   });
   // PM-14 (DS 1.97): the Performance card in its three states, the flag in the Library, the Ignore drawer with its error, and the score of a run opportunity with the history of its rule. The stored state is built by `perfState`.
   // P4 (DS 2.01): the stored run state is dated 2026-10-20; the sources must be loaded on that day, or they are stale there (rule DI-04) and the Hits column of the Library shows 0, which shifts the columns by a sub-pixel (these snapshots are about performance, not about the sources)

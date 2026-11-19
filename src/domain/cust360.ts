@@ -1,7 +1,8 @@
 // Customer 360 model (prototype CTABS, TABFX, trend, sigsOf, tabCount, c3Top, loadCust / loadTab flags). Pure: records and scenario flags are passed in.
 import { dAdd } from './data/dates.ts';
 import { RANK, isActive } from './data/derive.ts';
-import { holdings, txOf } from './data/seed.ts';
+import { txOf } from './data/seed.ts';
+import { portfolioOf, type PortfolioCtx } from './products/portfolio.ts';
 import type { Customer, Opportunity, SeedData } from './data/types.ts';
 import { engOf } from './marketing/audience.ts';
 import type { Lang } from '../i18n';
@@ -12,12 +13,12 @@ export const LAZY_TABS: readonly string[] = ['portfolio', 'products', 'transacti
 export const TABFX: Readonly<Record<string, string>> = { portfolio: 'pfdown', products: 'pfdown', transactions: 'txerr', engagement: 'enerr' };
 
 /** The scenario flags the Customer 360 screens read. `isOn(screen, effect)` is the scenario engine's check. */
-export interface C360Flags { partial: boolean; pfdown: boolean; txerr: boolean; enerr: boolean; side: boolean; c3noopp: boolean; c3noact: boolean; chart: boolean; stale: boolean; pfEmpty: boolean; txEmpty: boolean; enEmpty: boolean; sgEmpty: boolean; ovNoopp: boolean }
+export interface C360Flags { partial: boolean; pfdown: boolean; txerr: boolean; enerr: boolean; side: boolean; c3noopp: boolean; c3noact: boolean; chart: boolean; stale: boolean; pfEmpty: boolean; txEmpty: boolean; enEmpty: boolean; sgEmpty: boolean; ovNoopp: boolean; multi: boolean }
 export function c360Flags(on: (screen: string, effect: string) => boolean): C360Flags {
   const f = (e: string) => on('customer-360', e);
   return {
     partial: f('partial'), pfdown: f('pfdown'), txerr: f('txerr'), enerr: f('enerr'), side: f('side'), c3noopp: f('c3noopp'), c3noact: f('c3noact'), chart: f('chart'), stale: f('stale'),
-    pfEmpty: on('customer-portfolio', 'empty'), txEmpty: on('customer-transactions', 'empty'), enEmpty: on('customer-engagement', 'empty'), sgEmpty: on('customer-signals', 'empty'), ovNoopp: on('customer-overview', 'noopp'),
+    pfEmpty: on('customer-portfolio', 'empty'), txEmpty: on('customer-transactions', 'empty'), enEmpty: on('customer-engagement', 'empty'), sgEmpty: on('customer-signals', 'empty'), ovNoopp: on('customer-overview', 'noopp'), multi: f('multiopp'),
   };
 }
 
@@ -46,8 +47,8 @@ const byRank = (x: Opportunity, y: Opportunity) => RANK[y.pri]! - RANK[x.pri]! |
 export const c3Top = (c: Customer, opps: readonly Opportunity[], f: C360Flags): Opportunity | null => (f.c3noopp ? null : cActiveOf(c, opps).slice().sort(byRank)[0] ?? null);
 export const c3Opps = (c: Customer, opps: readonly Opportunity[], f: C360Flags): Opportunity[] => (f.c3noopp ? [] : cActiveOf(c, opps).slice().sort(byRank));
 /** Count shown on a tab (prototype tabCount); undefined = no count. */
-export function tabCount(c: Customer, k: string, D: SeedData, f: C360Flags, lang: Lang): number | undefined {
-  if (k === 'products') return f.pfEmpty ? 0 : holdings(c, D.OPPS).filter((h) => h[0] !== 'Cash').length;
+export function tabCount(c: Customer, k: string, D: SeedData, f: C360Flags, lang: Lang, reqs: PortfolioCtx['reqs'] = []): number | undefined {
+  if (k === 'products') return f.pfEmpty ? 0 : portfolioOf(c, { opps: D.OPPS, reqs }).length;   // DA-02: the products the customer holds
   if (k === 'transactions') return f.txEmpty ? 0 : txOf(D.TXN, c.id).length;
   if (k === 'engagement') return f.enEmpty ? 0 : engOf(c.id, D, lang).length;
   if (k === 'signals') return f.sgEmpty ? 0 : sigsOf(c, D.CUS, D.OPPS).length;

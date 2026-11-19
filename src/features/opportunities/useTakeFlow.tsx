@@ -18,6 +18,7 @@ import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { rxTitle } from '../../domain/rx';
 import { useLogOptional } from '../log/LogProvider';
 import { TakeDrawer } from './TakeDrawer';
+import { respHistory, respSuggest } from '../../domain/response/history';
 import { CustomerName } from '../shared/UserName';
 
 export interface TakeFlowCtx {
@@ -51,7 +52,9 @@ export function useTakeFlow(c: TakeFlowCtx) {
       if (b) { b.focus(); return; } if (++tries < 20) tm = window.setTimeout(find, 100);
     }; let tm = window.setTimeout(find, 0); return () => window.clearTimeout(tm);
   }, [pick, take]);
-  const openTakeDirect = (o: Opportunity, ch?: string) => { const T = initTake(o, lang); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; setBack(null); setTake(T); };
+  /** RS-09: the form opens with the channel and the time that worked for this customer, when his history has a pattern. */
+  const suggest = (T: TakeForm, o: Opportunity): TakeForm => { const cid = o.cid; return respSuggest(T, respHistory(cid, Dref.current.OUTS, Dref.current.ACTS, Dref.current.OPPS)); };
+  const openTakeDirect = (o: Opportunity, ch?: string) => { let T = initTake(o, lang); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; else T = suggest(T, o); setBack(null); setTake(T); };
   const rxEnv = (): RxEnv => c.rxEnv ?? { lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped: new Set<string>(), perf: rxPerf(HD) };
   const hasSel = (oid: string) => { const sl = HD.rxsel[oid]; return !!sl && sl.status !== 'unavailable'; };
   /** Take Action: with a selected recommendation (or when a recommendation cannot be selected by this role / for this opportunity) the Take drawer opens at once; otherwise the pick drawer comes first. */
@@ -60,7 +63,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
     if (hasSel(o.id) || !roleHas(c.role, 'rx.select') || !c.canTake || !c.canTakeOpp(o)) { openTakeDirect(o, ch); return; }
     setBack(null); setPick({ oid: o.id, ch, ids: [], err: '' });
   };
-  const openTakeSel = (o: Opportunity, R: RxResult, sel: RxSel) => { setTake(takeFromSel(o, sel, R, D.OPPS, HD.catalog, lang, t)); };
+  const openTakeSel = (o: Opportunity, R: RxResult, sel: RxSel) => { setTake(suggest(takeFromSel(o, sel, R, D.OPPS, HD.catalog, lang, t), o)); };
   const confirmTake = () => {
     const T0 = take; if (!T0 || T0.busy || !c.canTake) return;
     const T = { ...T0, touched: true, err: '' };

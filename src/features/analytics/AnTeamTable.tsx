@@ -16,6 +16,7 @@ import { navOk, roleHas } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles.ts';
 import { fill } from '../../i18n/fill.ts';
 import { UserName } from '../shared/UserName';
+import { keepScrollX } from '../shared/keepScrollX';
 
 export interface TeamActions {
   onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'export' | 'clear'): void;
@@ -57,7 +58,7 @@ export function TeamTable(p: TeamTableProps) {
   return (
     <>
       {tb}
-      <div className={`tw t-${tsz}`} key={holderKey}>
+      <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('team')}>
         <table id="ktbl-r" className="dtbl" ref={tableRef}>
           <thead><tr>
             <th className="ck"><input ref={allRef} type="checkbox" id="kselall-r" checked={allOn} aria-label="Select all" onChange={(e) => A.onSelAll(e.target.checked)} /></th>

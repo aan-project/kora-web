@@ -23,6 +23,8 @@ export const SR_DERIVED: readonly SrField[] = FT_CUSTOMER.map(ftField);
 export const SR_ENUM: Readonly<Record<string, readonly string[]>> = { risk: RISK_KEYS, segment: ['Priority', 'Affluent', 'Mass'], kyc_expired: ['true', 'false'], ...Object.fromEntries(SR_DERIVED.filter((f) => f[1] === 'bool').map((f) => [f[0], ['true', 'false']])) };
 export const SR_OPS: Readonly<Record<SrTy, readonly string[]>> = { num: ['gt', 'gte', 'lt', 'lte', 'eq', 'btw'], enum: ['is', 'isnot', 'in'], bool: ['is'], date: ['lt', 'lte', 'gt', 'gte', 'btw'] };
 export const SR_CAND: Readonly<Record<string, readonly string[]>> = { investment: ['DEP', 'FIF', 'BND', 'EQF', 'VFY'], maturity: ['RNW', 'RNB', 'FIF', 'MMF', 'VFY'], inactivity: ['VFY', 'MMF', 'CCD', 'PLN'], retention: ['VFY', 'SWT', 'DEP'], campaign: ['INS', 'CMP', 'VFY', 'CCD', 'PLN'] };
+/** The asset class of the catalogue each automatic recommendation (a key of `SR_CAND`) belongs to (rule RC-14, owner 2026-11-19): the switches of a rule list EVERY class of the catalogue and, under each, the recommendations the engine makes for it; a class with no key (Stocks, ETF Gold, CASA, FX) says it has none yet and points to the Recommendation candidates. A key that is in no class is under "Other". */
+export const SR_CAND_CLASS: Readonly<Record<string, readonly string[]>> = { td: ['DEP', 'RNW'], mf: ['FIF', 'MMF', 'EQF', 'CMP', 'SWT'], bond: ['BND', 'RNB'], casa: [], fx: [], stock: [], gold: [], bancas: ['INS'], credit: ['CCD', 'PLN'] };
 export const SR_FLOOD = { pct: 10, min: 5 }, SR_MAXC = 12, SR_DEPTH = 3;
 export const SR_STS = ['draft', 'proposed', 'rejected', 'scheduled', 'active', 'paused', 'archived'] as const;
 export const SR_WF: readonly string[] = ['draft', 'proposed', 'rejected'], SR_LV: readonly string[] = ['scheduled', 'active', 'paused', 'archived'];
@@ -321,7 +323,7 @@ export function srContentDiff(a: Differ, b: Differ, lang: Lang): [string, string
   if (blocksSig(a) !== blocksSig(b)) add('sr.f.relations', srBlocksText(a.scope, a.relationBlocks, lang).join(' · ') || '—', srBlocksText(b.scope, b.relationBlocks, lang).join(' · ') || '—');
   add('sr.f.miss', T(lang, 'sr.miss.' + (a.miss || 'ne')), T(lang, 'sr.miss.' + (b.miss || 'ne')));
   add('sr.f.obj', a.obj || '—', b.obj || '—'); add('sr.f.sev', T(lang, 'pri.' + a.sev), T(lang, 'pri.' + b.sev)); add('sr.f.why', a.why || '—', b.why || '—'); add('sr.f.valid', (a.from || '…') + ' – ' + (a.to || '…'), (b.from || '…') + ' – ' + (b.to || '…'));
-  if (!rcEqual(a.rc, b.rc)) { const nm = (x: RcRef): string => (x.kind === 'product' ? x.code : T(lang, 'rc.cat.' + x.cat)); add('sr.f.rc', rcSummary(a.rc, nm) || '—', rcSummary(b.rc, nm) || '—'); }
+  if (!rcEqual(a.rc, b.rc)) { const nm = (x: RcRef): string => (x.kind === 'product' ? x.code : x.kind === 'class' ? T(lang, 'pd.cat.' + x.cls) : T(lang, 'rc.cat.' + x.cat)); add('sr.f.rc', rcSummary(a.rc, nm) || '—', rcSummary(b.rc, nm) || '—'); }
   add('sr.f.cool', a.g.cool, b.g.cool); add('sr.f.stale', a.g.stale, b.g.stale); add('sr.f.cap', a.g.cap, b.g.cap);
   const wt = (w: RxWeights | null): string => (w ? RX_F.map((k) => w[k]).join('/') : T(lang, 'sr.w.master')); add('sr.f.w', wt(a.w), wt(b.w));
   const rt = (r: string[] | null): string => (r ? r.map((k) => T(lang, 'sr.cand.' + k)).join(', ') : T(lang, 'sr.rec.all')); add('sr.f.recs', rt(a.recs), rt(b.recs));

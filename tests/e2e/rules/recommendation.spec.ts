@@ -32,18 +32,24 @@ async function qa(page: Page, id: string) {
 }
 /** add a block, keep the defaults (Time Deposit 1 month, phone, 10% of idle cash) and save the draft */
 async function addBlock(page: Page) {
-  await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await expect(page.locator('[data-rc-item="0"]')).toBeVisible();
+  await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await saveDrawer(page); await expect(page.locator('[data-rc-item="0"]')).toBeVisible();
 }
+/** DK-31: the drawer of a candidate, saved (the table then shows the item) */
+const drawer = (page: Page) => page.locator('#rc-drawer');
+async function saveDrawer(page: Page) { await expect(drawer(page)).toBeVisible(); await drawer(page).getByRole('button', { name: 'Save candidate' }).click(); await expect(drawer(page)).toHaveCount(0); }
+/** open a row of the table for edit and give the drawer to `fn`, then save it */
+async function editItem(page: Page, i: number, fn: (d: ReturnType<typeof drawer>) => Promise<void>) { await page.locator(`[data-rc-item="${i}"]`).getByRole('button', { name: `Edit candidate ${i + 1}` }).click(); await expect(drawer(page)).toBeVisible(); await fn(drawer(page)); await saveDrawer(page); }
+const amountSelect = (d: ReturnType<typeof drawer>) => d.getByRole('combobox', { name: /Amount/, includeHidden: true }).and(d.locator('select'));
 
 for (const vp of VPS) for (const theme of THEMES) {
   test(`[RC-11] adm ${vp.width} ${theme}: the editor offers the block, an item is added, edited and removed; the page fits and has no error`, async ({ context }) => {
     const page = await newPage(context, 'adm', vp, theme); await editor(page);
     await expect(page.getByText('Recommendation candidates').first()).toBeVisible();
     await addBlock(page);
-    const item = page.locator('[data-rc-item="0"]');
-    await expect(item.getByRole('combobox', { name: /Product or category 1/, includeHidden: true }).and(page.locator('select'))).toHaveValue('p:TD-01M');
-    await item.getByRole('combobox', { name: /Amount 1/, includeHidden: true }).and(page.locator('select')).selectOption('fixed'); await item.locator('#rc-fixed-0').fill('2'); await item.locator('#rc-min-0').fill('1');
-    await page.getByRole('button', { name: 'Add candidate' }).click(); await expect(page.locator('[data-rc-item="1"]')).toBeVisible();
+    await expect(page.locator('[data-rc-item="0"]')).toContainText('Time Deposit, 1 month');
+    await editItem(page, 0, async (d) => { await expect(d.getByRole('combobox', { name: /^Asset class$/, includeHidden: true }).and(d.locator('select'))).toHaveValue('td'); await expect(d.getByRole('combobox', { name: /^Product$/, includeHidden: true }).and(d.locator('select'))).toHaveValue('TD-01M'); await amountSelect(d).selectOption('fixed'); await d.locator('#rc-fixed').fill('2000000000'); await d.locator('#rc-min').fill('1000000000'); });
+    await expect(page.locator('[data-rc-item="0"]')).toContainText('Rp 2.00 B');   // the table shows the latest data
+    await page.getByRole('button', { name: 'Add candidate' }).click(); await saveDrawer(page); await expect(page.locator('[data-rc-item="1"]')).toBeVisible();
     await page.locator('[data-rc-item="1"]').getByRole('button', { name: 'Remove candidate 2' }).click(); await expect(page.locator('[data-rc-item="1"]')).toHaveCount(0);
     await noOverflow(page); expect(errors.get(page)).toEqual([]);
   });
@@ -125,7 +131,7 @@ test('[RC-10] adm: the six scenarios are listed on the rule editor', async ({ co
 
 /** adm: a block with talking points on SRL-002, published, then the run of the day confirmed; the session is then switched to the RM */
 async function publishRunAsRm(page: Page, tp: string) {
-  await editor(page); await addBlock(page); await page.locator('#rc-tp-0').fill(tp);
+  await editor(page); await addBlock(page); await editItem(page, 0, async (d) => { await d.locator('#rc-tp').fill(tp); });
   await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
   const any = page.getByRole('button', { name: 'Publish anyway' }); if (await any.isVisible().catch(() => false)) await any.click();
   await expect.poll(async () => (await stored(page)).find((r) => r.id === 'SRL-002')?.ver, { timeout: 10000 }).toBeGreaterThan(1);
@@ -154,7 +160,7 @@ test('[RC-12] rm: a candidate without talking points leaves the notes as the sta
 for (const vp of VPS) for (const theme of THEMES) {
   test(`[RC-13] adm ${vp.width} ${theme}: a preset with no fund warns in the findings and in the result drawer, and does not block saving or publishing`, async ({ context }) => {
     const page = await newPage(context, 'adm', vp, theme); await editor(page); await addBlock(page);
-    await page.locator('[data-rc-item="0"]').getByRole('combobox', { name: /Amount 1/, includeHidden: true }).and(page.locator('select')).selectOption('maturity');
+    await editItem(page, 0, async (d) => { await amountSelect(d).selectOption('maturity'); });
     await page.locator('#srstp button').nth(1).click(); await expect(page.getByText(/gives no amount for 12 of 12 matching customers \(100%\)/).first()).toBeVisible({ timeout: 10000 });
     await page.getByRole('button', { name: 'View result' }).click(); const d = page.locator('#srresdrawer'); await expect(d).toBeVisible({ timeout: 15000 });
     await expect(d.getByText(/gives no amount for 12 of 12 matching customers/).first()).toBeVisible(); await expect(d.getByText(/Try "Percent of idle cash"/).first()).toBeVisible(); await noOverflow(page);

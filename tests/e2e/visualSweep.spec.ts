@@ -104,5 +104,24 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
       await page.getByRole('button', { name: 'Export', exact: true }).click(); await page.waitForTimeout(500);
       await page.screenshot({ path: `${OUT}issues-export-${tag}.png` });
     });
+    // 2.137.0 (RS-01..RS-03): the reason of the customer and the call-back time in the Outcome form
+    test(`outcome response ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'rm', '#/activities', theme);
+      await page.locator('#atbl tbody').getByRole('button', { name: 'Complete', exact: true }).first().click();
+      const dw = page.locator('aside.drawer'); await dw.waitFor();
+      await dw.locator('[role="combobox"][aria-label="Outcome"]').click(); await page.locator('.fpop-fix [role="option"][data-v="not_interested"]').click(); await page.waitForTimeout(400);
+      await dw.screenshot({ path: `${OUT}outcome-reason-${tag}.png`, animations: 'disabled' });
+      await dw.locator('[role="combobox"][aria-label="Outcome"]').click(); await page.locator('.fpop-fix [role="option"][data-v="follow_up"]').click(); await page.waitForTimeout(400);
+      await dw.locator('#ou-why').click(); await page.locator('[role="listbox"] [role="option"]').nth(1).click(); await page.waitForTimeout(300);
+      await dw.screenshot({ path: `${OUT}outcome-followup-${tag}.png`, animations: 'disabled' });
+    });
+    // 2.138.0 (RS-06..RS-08): the card Response history on the Overview of Customer 360 (the seed has no customer with three interactions, so it shows the waiting line)
+    test(`customer response history ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'rm', '#/customers/CUS-0005', theme);
+      const card = page.locator('.card', { hasText: 'Response history' }).first(); await card.waitFor(); await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+      await card.screenshot({ path: `${OUT}customer-response-history-${tag}.png`, animations: 'disabled' });
+    });
   }
 }

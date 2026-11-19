@@ -11,6 +11,7 @@ import { srWhy } from '../rules/eval.ts';
 
 export interface TakeForm {
   oid: string; action: string; ch: string; dt: string; rm: string; notes: string; touched: boolean; busy: boolean; err: string; done: string | null; recIds?: string[];
+  /** the channel and the time suggested from the response history of the customer (rule RS-09); only set when there is a pattern */ sug?: { ch: string; at: string };
 }
 export const TAKE_CH = ['phone', 'whatsapp', 'email'] as const;
 export const initTake = (o: Opportunity, lang: Lang): TakeForm => ({ oid: o.id, action: oWhat(o, lang), ch: o.ch === 'meeting' ? 'phone' : o.ch, dt: (diff(o.due) < 0 ? TODAY : o.due) + 'T13:00', rm: o.rm, notes: '', touched: false, busy: false, err: '', done: null });

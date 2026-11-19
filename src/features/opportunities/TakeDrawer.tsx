@@ -64,6 +64,7 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, don
         : <div className="pv box"><span className="fw6 mut">{t('take.rec')}</span><DetailRow label={t('det.what')}>{oWhat(o, lang)}</DetailRow><DetailRow label={t('det.when')}>{dueLabel(o.due, lang)}</DetailRow><DetailRow label={t('det.channel')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailRow></div>}
       <Input id="tk-action" req label={t('take.action')} val={T.action} err={sh && E.action ? fill(t(E.action), { n: 300 }) : ''} onChange={(v) => onChange({ action: v })} />
       <Fld label={t('take.chan')}><div className="seg">{TAKE_CH.map((k) => <Button key={k} label={t('ch.' + k)} icon={CHI[k]} type={T.ch === k ? 'soft' : 'outlined'} intent={T.ch === k ? 'brand' : 'neutral'} pressed={T.ch === k} onClick={() => onChange({ ch: k })} />)}</div></Fld>
+      {T.sug ? <p className="mut">{fill(t('take.sug'), { ch: T.sug.ch ? t('ch.' + T.sug.ch) : t('ch.' + T.ch), at: T.sug.at || dt.tm })}</p> : null}
       <div className="g2">
         <DateField id="tk-dt" req hint={t('hint.dt')} label={t('take.dt')} from={dt.d} min={TODAY} err={sh && E.dt ? t(E.dt) : ''} onChange={(f) => onChange({ dt: joinDt(f, dt.tm) })} />
         <Select id="tk-tm" label={t('ff.time')} req opts={TIME_OPTS} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />

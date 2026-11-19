@@ -226,6 +226,22 @@ function trendColours(root: DocumentFragment): void {
   root.querySelectorAll('.wg-sml').forEach((e) => { e.classList.remove('wg-sml'); });   // WG-11: the KPI and stat cards do not use wg-sml (KpiCompact); the widgets that keep it keep it on both sides
 }
 
+// DS 2.139 (DA-02, DA-03, owner 2026-11-19): what a customer holds is read from the catalogue, product by product, so the oracle's six classes are masked on both sides: the count on the tabs Products (Customer 360) and Portfolio (Opportunity detail), the bar and the legend of the side panel
+// of Customer 360, and the rows of the portfolio table of the Opportunity detail. The tabs themselves and their place are still compared; the holdings are guarded in tests/unit/rules/portfolio.rules.test.tsx.
+let HOLD_TABS: Set<string> | null = null;
+const holdTabs = (): Set<string> => (HOLD_TABS ??= new Set([dictionaries.en, dictionaries.id].flatMap((d) => ['ct.products', 'det.pf'].map((k) => (d as Record<string, string>)[k]!).filter(Boolean))));
+function maskHoldings(root: ParentNode): void {
+  root.querySelectorAll('button[role="tab"]').forEach((b) => { const l = b.querySelector(':scope > span:first-child')?.textContent ?? ''; if (holdTabs().has(l)) b.querySelectorAll('.chp-c').forEach((c) => c.remove()); });
+  root.querySelectorAll('.c3bar, .c3leg').forEach((e) => { e.replaceChildren(); e.removeAttribute('aria-label'); });
+  root.querySelectorAll('.odbody table').forEach((tb) => { if (tb.querySelector('th.num') && /alloc|alokasi/i.test(tb.querySelector('thead')?.textContent ?? '')) tb.querySelector('tbody')?.replaceChildren(); });
+}
+
+// DS 2.141 (RC-14, owner 2026-11-19): the switches of the recommendations of a rule are a block for each asset class of the catalogue; the oracle has one flat list of the keys of the type. The list is left out on both sides (the switches are guarded in tests/unit/rules/candidates.rules.test.tsx).
+function maskRecSwitches(root: ParentNode): void {
+  root.querySelectorAll('.sbstack').forEach((e) => { if (e.querySelector('[data-rec-class]')) e.remove(); });
+  root.querySelectorAll('.srl').forEach((e) => { if (e.querySelector('[id^="srd-rec-"], x-opt')) e.remove(); });
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
@@ -241,5 +257,7 @@ export function canon(html: string): string {
   unifyBadges(t.content);
   unifyChips(t.content);
   foldButtonCounts(t.content);
+  maskHoldings(t.content);
+  maskRecSwitches(t.content);
   return Array.from(t.content.childNodes).map(walk).join('');
 }

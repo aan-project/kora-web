@@ -25,7 +25,7 @@ export function tabSetup(c: TabCase) {
   localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: c.lang, table: c.table ?? 'md' }));
   const HD = createHomeData(), D = HD.seed, role = c.role as RoleKey, cust = D.CUS.find((x) => x.id === c.id) ?? null, lang = c.lang as 'en' | 'id';
   const flags = c360Flags((s, e) => s === 'customer-360' && c.fx.includes(e));
-  const x: TabCtx = { c: cust!, data: D, flags, lang, onTab: noop, onChartRetry: noop };
+  const x: TabCtx = { c: cust!, data: D, reqs: HD.exec.reqs, flags, lang, onTab: noop, onChartRetry: noop };
   const rxEnv = { lang, flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS };
   return { HD, D, role, cust, x, flags, lang, rxEnv, shown: !!cust && inScope(role, cust.rm, NAMES[c.role]!) };
 }
@@ -51,5 +51,12 @@ export function renderTab(c: TabCase): string {
         : <TabState tab="transactions" st={st} onRetry={noop} />;
     }
   }
-  return renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>);
+  return withoutResponseCard(renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>));
+}
+/** Rules RS-06 to RS-08 (owner decision 2026-11-19): the Overview has a card the prototype never had, "Response history". It is taken out of the markup so the rest of the tab is still compared with the oracle. */
+function withoutResponseCard(html: string): string {
+  const t = document.createElement('template'); t.innerHTML = html;
+  const titles = ['Response history', 'Riwayat respons'];
+  t.content.querySelectorAll('.card').forEach((c) => { const h = c.querySelector('h2, h3, .cht, .ct'); if (h && titles.includes((h.textContent ?? '').trim())) c.remove(); });
+  return t.innerHTML;
 }

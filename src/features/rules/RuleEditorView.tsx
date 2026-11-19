@@ -22,7 +22,7 @@ import { can, roleHas } from '../../domain/roles/access.ts';
 import { TYPES } from '../../domain/home/rmHome.ts';
 import { RX_F, type RxWeights } from '../../domain/rx/weights.ts';
 import {
-  SR_CAND, SR_DEPTH, SR_ENUM, SR_FIELDS, SR_FLOOD, SR_MAXC, SR_OPS, SR_RI, srCanEdit, srCatalog, srDirty, srDV, srErr, srExpr, srExprText, srFindings, srFld, srForm, srFmtCur, srGroupLvl, srKind, srLeaves,
+  SR_CAND, SR_CAND_CLASS, SR_DEPTH, SR_ENUM, SR_FIELDS, SR_FLOOD, SR_MAXC, SR_OPS, SR_RI, srCanEdit, srCatalog, srDirty, srDV, srErr, srExpr, srExprText, srFindings, srFld, srForm, srFmtCur, srGroupLvl, srKind, srLeaves,
   srIsDerived, srLoc, srMapBad, srMoveTargets, srNums, srOpL, srStepErr, srTips, srTipsVis, srTy, srUnitCode, srVisible, srWordDiff, srWork,
   type RcError, type SrEditorState, type SrFindings, type SrGroup, type SrLeaf, type SrListCtx,
 } from '../../domain/rules';
@@ -31,6 +31,7 @@ import { fill } from '../../i18n/fill.ts';
 import { useIntegration } from '../integration/useIntegration';
 import { Table } from '../home/HomeCards';
 import { Fld } from '../shared/Fld';
+import { PRODUCT_CATS } from '../../domain/products/taxonomy.ts';
 import { RcSection, type RcActions } from './RcSection';
 import { ScopeSection, type ScopeActions } from './ScopeSection';
 import { SrFindPanel, SrSumItem } from './RulesLogic';
@@ -247,12 +248,17 @@ export function RuleEditorView(p: RuleEditorProps) {
     {A.sc ? <ScopeSection S={S} E={E as never} sh={sh} A={A.sc} /> : null}
     <Card title={t('sr.sum.t')} body={<LogicSummary S={S} E={E} A={A} />} />
     <Card title={t('sr.fd.t')} body={<SrFindPanel touched={sh} hasTree={srLeaves(S.tree).length > 0} F={F} onGoto={A.onGoto} />} /></>;
-  const c3 = <Card title={t('sr.s3')} body={<>
+  const c3 = <><Card title={t('sr.s3')} body={<>
     <Textarea id="srd-why" opt label={t('sr.f.why') + ' (' + S.why.length + '/200)'} val={S.why} max={200} err={ek('why')} hint={fill(t('sr.f.whyH'), { v: used.map((k) => '{' + k + '}').join(' ') || '—' })} onChange={(v) => A.onForm('why', v)} />
     <div className="sec"><span className="fw6">{t('sr.s4')}</span> <span className="mut">{t('sr.s4d')}</span>
       <Switch id="srd-recall" label={t('sr.rec.all')} checked={S.recAll} onChange={() => A.onRecAll()} />
-      {S.recAll ? null : <><div className="srl">{(SR_CAND[S.type] as readonly string[]).map((k) => <Switch key={k} id={'srd-rec-' + k} label={t('sr.cand.' + k)} checked={S.recSel.includes(k)} onChange={() => A.onRec(k)} />)}</div>{ek('recs') ? <span className="hlp">{t(E.recs as string)}</span> : null}</>}</div>
-    {A.rc && typeof A.rc === 'object' ? <RcSection rc={S.rc} E={E.rc as RcError[] | undefined} sh={sh} R={A.rc} /> : null}</>} />;
+      {S.recAll ? null : <><div className="sbstack">{[...PRODUCT_CATS, 'other' as const].map((k) => {
+        const keys = (SR_CAND[S.type] as readonly string[]).filter((x) => (k === 'other' ? !PRODUCT_CATS.some((c) => (SR_CAND_CLASS[c] ?? []).includes(x)) : (SR_CAND_CLASS[k] ?? []).includes(x)));
+        if (k === 'other' && !keys.length) return null;
+        return <div className="sec" key={k} data-rec-class={k}><span className="fw6">{k === 'other' ? t('sr.rec.other') : t('pd.cat.' + k)}</span>{keys.length ? <div className="srl">{keys.map((x) => <Switch key={x} id={'srd-rec-' + x} label={t('sr.cand.' + x)} checked={S.recSel.includes(x)} onChange={() => A.onRec(x)} />)}</div> : <p className="mut">{t('sr.rec.noauto')}</p>}</div>;
+      })}</div>{ek('recs') ? <span className="hlp">{t(E.recs as string)}</span> : null}</>}</div>
+  </>} />
+    {A.rc && typeof A.rc === 'object' ? <RcSection rc={S.rc} E={E.rc as RcError[] | undefined} sh={sh} R={A.rc} /> : null}</>;
   const wRows = RX_F.map((k) => <tr key={k}><td><span className="fw6">{t('rx.f.' + k)}</span></td><td className="num" style={{ width: 112 }}><div className={`inp s-sm${E.w && sh ? ' err' : ''}`}>
     <input type="number" min={0} max={100} step={1} value={String(S.wv[k])} aria-label={t('rx.f.' + k)} onChange={(e) => A.onW(k, e.target.value)} /></div></td><td className="num">{(p.weights as any)[k]}%</td></tr>);
   const c5 = <Card title={t('sr.s5')} body={<><p className="mut">{t('sr.s5d')}</p>

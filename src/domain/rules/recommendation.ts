@@ -1,6 +1,7 @@
 // Recommendation candidates of a Signal rule (rules RC-01..RC-11). Pure: no React, no storage. The block says WHAT is offered; eligibility (rxEval) and score (rxScore) stay separate layers.
 import { RANK } from '../data/derive.ts';
 import type { Opportunity, Priority } from '../data/types.ts';
+import { infoOf } from '../products/directory.ts';
 import type { Product } from '../rx/catalog.ts';
 import { fl10, rxCtx, rxRun, type Cand, type Rec, type RxCtx, type RxEnv } from '../rx/engine.ts';
 
@@ -11,7 +12,9 @@ export const RC_MAX = 5;
 export const RC_TP_MAX = 200;
 
 export interface RcAmount { basis: RcBasis; pct?: number; fixed?: number; min?: number; max?: number }
-export type RcRef = { kind: 'product'; code: string } | { kind: 'cat'; cat: string };
+/** What a candidate offers: one product, every product of an asset class of the catalogue (`class`, DK-31) or, in rules stored before, every product of an engine category (`cat`). */
+export type RcRef = { kind: 'product'; code: string } | { kind: 'class'; cls: string } | { kind: 'cat'; cat: string };
+export const rcRefCode = (r: RcRef): string => (r.kind === 'product' ? r.code : r.kind === 'class' ? r.cls : r.cat);
 /** One candidate: what (product or category), how to reach (ordered channels), how much (preset, never a free formula) and what to say. */
 export interface RcItem { id: string; ref: RcRef; ch: string[]; amt: RcAmount | null; tp: string }
 export interface RcBlock { items: RcItem[] }
@@ -25,8 +28,13 @@ const ACT: Record<string, string> = { dep: 'offer', bond: 'buy', mm: 'subscribe'
 const num = (v: unknown): v is number => typeof v === 'number' && isFinite(v);
 
 /** Products an item refers to that exist in the catalogue (a category expands to every product of it). */
-export const rcProducts = (it: RcItem, cat: readonly Product[]): Product[] => it.ref.kind === 'product' ? cat.filter((p) => p.code === (it.ref as { code: string }).code) : cat.filter((p) => p.cat === (it.ref as { cat: string }).cat);
-const refKey = (r: RcRef): string => r.kind === 'product' ? 'p:' + r.code : 'c:' + r.cat;
+export const rcProducts = (it: RcItem, cat: readonly Product[]): Product[] => {
+  const r = it.ref;
+  return r.kind === 'product' ? cat.filter((p) => p.code === r.code) : r.kind === 'class' ? cat.filter((p) => infoOf(p.code)?.category === r.cls) : cat.filter((p) => p.cat === r.cat);
+};
+const refKey = (r: RcRef): string => (r.kind === 'product' ? 'p:' : r.kind === 'class' ? 'k:' : 'c:') + rcRefCode(r);
+/** The asset class of the catalogue a candidate is about (a legacy category gives the class of its products). */
+export const rcClassOf = (r: RcRef, cat: readonly Product[] = []): string => r.kind === 'class' ? r.cls : r.kind === 'product' ? infoOf(r.code)?.category ?? '' : infoOf(cat.find((p) => p.cat === r.cat)?.code ?? '')?.category ?? '';
 
 /** Validation of a block against the catalogue. Blocking on submit and publish (rule RC-05). `strict:false` skips availability (used for stored rules at load). */
 export function rcErrors(b: RcBlock | null | undefined, cat: readonly Product[] | null, avail = true): RcError[] {
@@ -40,7 +48,7 @@ export function rcErrors(b: RcBlock | null | undefined, cat: readonly Product[] 
     if (seen.has(k)) E.push({ item: i, code: 'dup' }); seen.add(k);
     if (cat) {
       const ps = rcProducts(it, cat);
-      if (!ps.length) E.push({ item: i, code: it.ref.kind === 'product' ? 'prodmissing' : 'catmissing', v: it.ref.kind === 'product' ? it.ref.code : it.ref.cat });
+      if (!ps.length) E.push({ item: i, code: it.ref.kind === 'product' ? 'prodmissing' : 'catmissing', v: rcRefCode(it.ref) });
       else if (avail && !ps.some((p) => p.avail)) E.push({ item: i, code: 'produnavail', v: ps.map((p) => p.code).join(', ') });
     }
     if (!it.ch.length) E.push({ item: i, code: 'chnone' });
@@ -65,7 +73,8 @@ export function rcClean(v: unknown): RcBlock | null {
   for (const raw of (v as RcBlock).items as unknown[]) {
     const it = raw as Partial<RcItem> | null;
     if (!it || typeof it !== 'object' || !it.ref || typeof it.ref !== 'object') return null;
-    const ref: RcRef | null = it.ref.kind === 'product' && typeof it.ref.code === 'string' ? { kind: 'product', code: it.ref.code } : it.ref.kind === 'cat' && typeof (it.ref as { cat?: unknown }).cat === 'string' ? { kind: 'cat', cat: (it.ref as { cat: string }).cat } : null;
+    const rr = it.ref as { kind?: unknown; code?: unknown; cls?: unknown; cat?: unknown };
+    const ref: RcRef | null = rr.kind === 'product' && typeof rr.code === 'string' ? { kind: 'product', code: rr.code } : rr.kind === 'class' && typeof rr.cls === 'string' ? { kind: 'class', cls: rr.cls } : rr.kind === 'cat' && typeof rr.cat === 'string' ? { kind: 'cat', cat: rr.cat } : null;
     if (!ref || !Array.isArray(it.ch) || it.ch.some((c) => typeof c !== 'string')) return null;
     let amt: RcAmount | null = null;
     if (it.amt) {
@@ -107,10 +116,10 @@ export function rcBuild(items: readonly RcItem[], rule: RcOrigin, x: Pick<RxCtx,
   const B = rcBases(x), cands: Cand[] = [], skipped: { id: string; code: string }[] = [];
   items.forEach((it, i) => {
     const all = rcProducts(it, cat), ok = all.filter((p) => p.avail);
-    if (!ok.length) { skipped.push({ id: it.id, code: it.ref.kind === 'product' ? it.ref.code : it.ref.cat }); return; }
+    if (!ok.length) { skipped.push({ id: it.id, code: rcRefCode(it.ref) }); return; }
     ok.forEach((p) => {
       const amt = it.amt && !p.credit && p.cat !== 'ins' ? rcAmount(it.amt, B, p) : null;
-      cands.push({ key: 'RC' + (i + 1) + (it.ref.kind === 'cat' ? '.' + p.code : ''), p, act: ACT[p.cat] ?? 'offer', amt, basis: amt != null && it.amt ? 'rc' + it.amt.basis : '', ch: it.ch[0], rc: rule, pct: it.amt?.pct, tp: it.tp || undefined });
+      cands.push({ key: 'RC' + (i + 1) + (it.ref.kind !== 'product' ? '.' + p.code : ''), p, act: ACT[p.cat] ?? 'offer', amt, basis: amt != null && it.amt ? 'rc' + it.amt.basis : '', ch: it.ch[0], rc: rule, pct: it.amt?.pct, tp: it.tp || undefined });
     });
   });
   return { cands, skipped };
@@ -119,7 +128,7 @@ export function rcBuild(items: readonly RcItem[], rule: RcOrigin, x: Pick<RxCtx,
 /** The items of a block that can be offered now (a product exists and is available); the others are reported, never an error (rule RC-06). */
 export function rcLive(items: readonly RcItem[], cat: readonly Product[]): { keep: RcItem[]; skipped: { id: string; code: string }[] } {
   const keep: RcItem[] = [], skipped: { id: string; code: string }[] = [];
-  items.forEach((it) => { if (rcProducts(it, cat).some((p) => p.avail)) keep.push(it); else skipped.push({ id: it.id, code: it.ref.kind === 'product' ? it.ref.code : it.ref.cat }); });
+  items.forEach((it) => { if (rcProducts(it, cat).some((p) => p.avail)) keep.push(it); else skipped.push({ id: it.id, code: rcRefCode(it.ref) }); });
   return { keep, skipped };
 }
 
@@ -172,7 +181,7 @@ export function rcAmountWarn(items: readonly RcItem[], bases: readonly RcBases[]
     if (!(n / bases.length > RC_WARN_SHARE)) return;
     const others = (['idle', 'inflow', 'maturity'] as RcBasis[]).filter((b) => b !== a.basis).map((b) => [b, no(b)] as [RcBasis, number]).sort((x, y) => x[1] - y[1]);
     const best = others[0];
-    W.push({ item: it.id, index, code: it.ref.kind === 'product' ? it.ref.code : it.ref.cat, n, of: bases.length, pct: Math.round((n / bases.length) * 100), basis: a.basis, alt: best && best[1] < n ? best[0] : 'fixed' });
+    W.push({ item: it.id, index, code: rcRefCode(it.ref), n, of: bases.length, pct: Math.round((n / bases.length) * 100), basis: a.basis, alt: best && best[1] < n ? best[0] : 'fixed' });
   });
   return W;
 }
@@ -188,7 +197,7 @@ export interface RcFinding { rule: string; ver: number; item: string; code: stri
 export function rcFindings(rules: readonly { id: string; status: string; ver: number; rc?: RcBlock }[], cat: readonly Product[]): RcFinding[] {
   const F: RcFinding[] = [];
   rules.filter((r) => r.status === 'active' && r.rc).forEach((r) => (r.rc as RcBlock).items.forEach((it) => {
-    const ps = rcProducts(it, cat), code = it.ref.kind === 'product' ? it.ref.code : it.ref.cat;
+    const ps = rcProducts(it, cat), code = rcRefCode(it.ref);
     if (!ps.length) F.push({ rule: r.id, ver: r.ver, item: it.id, code, kind: 'missing' });
     else if (!ps.some((p) => p.avail)) F.push({ rule: r.id, ver: r.ver, item: it.id, code, kind: 'unavail' });
   }));

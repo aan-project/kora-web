@@ -3,6 +3,7 @@
 import { goBack } from '../../app/routing/navHistory';
 import { rxPerf } from '../../domain/home/data.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { withMulti, withoutMulti } from '../../domain/multiOpp.ts';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -138,9 +139,12 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
     },
   };
   const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('c360', { id }); } }} onAudience={() => { if (guard('segment.update')) { if (onAudience) onAudience(id); else mkt?.openToAud([id]); } }} />;
+  // DA-04: the scenario of several opportunities adds two real ones for this customer (and takes them away when it is off); the list, the side panel and the counts then agree
+  const multiOn = flags.multi, appMutate = app?.mutate;
+  useEffect(() => { if (!appMutate) return; const sd = app!.data.seed; if ((multiOn ? withMulti(sd, id) : withoutMulti(sd)) !== sd) appMutate((d) => { d.seed = multiOn ? withMulti(d.seed, id) : withoutMulti(d.seed); }); }, [multiOn, id, appMutate, app]);
   const view = c && shown ? (() => {
     const tabName = CTABS.includes(tab as never) ? tab : 'overview';
-    const x: TabCtx = { c, data: D, flags, lang, chartLib, onTab: switchTab, onChartRetry: retry };
+    const x: TabCtx = { c, data: D, reqs: HD.exec.reqs, flags, lang, chartLib, onTab: switchTab, onChartRetry: retry };
     const base = flags.txEmpty ? [] : txOf(D.TXN, c.id), fx = { noresult: !!isOn?.('customer-transactions', 'noresult'), empty: flags.txEmpty };
     const rows = txList(base, X, lang, fx), st = tabSt[tabName];
     const pages = pageOf(rows, X.page, X.rpp).pages;
@@ -166,7 +170,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
       signals: <SignalsTab x={x} st={st} onTabRetry={tabRetry} rxEnv={rxEnv} perms={{ rxView: roleHas(role, 'rx.view'), take: roleHas(role, 'opp.take'), canTake, rules: navOk(role, 'rules') }} onTake={(oid) => { if (!guard('opp.take')) return; const o = D.OPPS.find((y) => y.id === oid); if (o) tf.openTake(o); }} />,
     };
     const body = tab === 'history' ? <HistCard entries={hist} env={logEnv} onOpen={(lid) => log?.openDetail(lid)} /> : tabBody ? tabBody({ c, tab: tabName, flags, retry }) : tabs[tabName];
-    return <Cust360View c={c} data={D} flags={flags} perms={{ quick: roleHas(role, 'opp.take'), canTake, source: roleHas(role, 'cust.source'), actView: roleHas(role, 'act.view') }} tab={tab} lt={lt} histN={hist.length} body={body} actions={actions} />;
+    return <Cust360View c={c} data={D} reqs={HD.exec.reqs} flags={flags} perms={{ quick: roleHas(role, 'opp.take'), canTake, source: roleHas(role, 'cust.source'), actView: roleHas(role, 'act.view') }} tab={tab} lt={lt} histN={hist.length} body={body} actions={actions} />;
   })() : null;
   const main = <C360Branch id={id} role={role} status={L.status} err={L.err} found={!!c} shown={shown} onRetry={retry} view={view} />;
   const drawers = (<>

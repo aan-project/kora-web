@@ -75,6 +75,15 @@ describe('Activity Outcome drawer', () => {
     const { container } = await mountActs('rm'); openComplete(container); pick(T('out.outcome'), 'agreed'); expect(q(drawer(), 'select[aria-label="' + T('xr.cat') + '"]')).toBeTruthy();
     pick(T('out.outcome'), 'interested'); expect(q(drawer(), 'select[aria-label="' + T('xr.cat') + '"]')).toBeNull();
   });
+  it('[RS-02] [RS-03] the Outcome form asks the reason only for an outcome it applies to, and the call-back time only for a follow-up; both are optional', async () => {
+    const { container } = await mountActs('rm'); openComplete(container);
+    expect(q(drawer(), '#ou-why')).toBeNull(); expect(q(drawer(), '#ou-fut')).toBeNull();
+    pick(T('out.outcome'), 'interested'); expect(q(drawer(), '#ou-why')).toBeNull();
+    pick(T('out.outcome'), 'not_interested'); expect(q(drawer(), '#ou-why')).toBeTruthy(); expect(q(drawer(), '#ou-fut')).toBeNull();
+    pick(T('out.outcome'), 'follow_up'); expect(q(drawer(), '#ou-why')).toBeTruthy(); expect(q(drawer(), '#ou-fut')).toBeTruthy();
+    expect(drawer().textContent).toContain(T('out.why')); expect(drawer().textContent).toContain(T('out.fuTime'));
+    setDt(drawer(), 'ou-fu', '2026-11-10'); fireEvent.click(btn(drawer(), T('out.complete'))); await settle(); expect(drawer().querySelector('.state.ok')).toBeTruthy();
+  });
   it('Follow-up Required needs a date and creates a follow-up activity', async () => {
     const { container } = await mountActs('rm'); const fu0 = count(container, T('act.tab.fu'));
     openComplete(container); pick(T('out.outcome'), 'follow_up'); fireEvent.click(btn(drawer(), T('out.complete'))); await settle();

@@ -26,6 +26,7 @@ import { OppKanbanView } from './OppKanbanView';
 import { Stars } from '../rx/RxParts';
 import { CustomerName, UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
+import { keepScrollX } from '../shared/keepScrollX';
 
 export type ListStatus = 'idle' | 'loading' | 'ok' | 'error';
 export interface OppListPerms { take: boolean; canTake: boolean; assign: boolean; canAssign: boolean; dismiss: boolean; canDismiss: boolean; export: boolean; canExport: boolean }
@@ -119,7 +120,7 @@ export function OppListView(p: OppListViewProps) {
         {p.pgErr ? <Alert intent="danger" text={t('ost.pagefail')} extra={<AlertAction k="state.retry" onClick={A.onRetryPage as never} />} /> : null}
         {p.sortErr ? <Alert intent="danger" text={t('ost.sortfail')} extra={<AlertAction k="state.retry" onClick={A.onRetrySort as never} />} /> : null}
         {kanban ? <OppKanbanView rows={all} env={env} perms={perms} actions={A} /> : <>
-        <div className={`tw t-${tsz}`} key={holderKey}>
+        <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('opp')}>
           <table id="otbl" className="dtbl" ref={tableRef}>
             <thead><tr>
               <th className="ck"><input ref={allRef} type="checkbox" id="oselall" checked={allOn} aria-label="Select all" onChange={(e) => A.onSelAll(e.target.checked)} /></th>

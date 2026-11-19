@@ -5,6 +5,11 @@ import { RELAXED_FLAKY, RELAXED_WHY, STRICT_TOL, VISUAL_TOL, tol as tolOf } from
 
 describe('visual tolerance and review [VR-01]', () => {
   const tol = readFileSync('tests/e2e/visual/tolerance.ts', 'utf8'), spec = readFileSync('tests/e2e/visual/visual.spec.ts', 'utf8');
+  it('[VR-01] the tolerance is always called: `...tol` without `(name)` spreads the function and leaves the screenshot with no tolerance at all (VR-05r)', () => {
+    expect(spec).not.toMatch(/\.\.\.tol\b(?!\()/);
+    const shots = spec.split('\n').filter((l) => /toHaveScreenshot\(/.test(l)); expect(shots.length).toBeGreaterThan(8);
+    for (const l of shots) expect(l, l.slice(0, 90)).toMatch(/\.\.\.tol\(/);
+  });
   it('[VR-01] the shared tolerance is at most 0.002 of the pixels (0.001 chosen) and every screenshot of the visual spec uses it', () => {
     const ratio = Number(/maxDiffPixelRatio: ([\d.]+)/.exec(tol)![1]); expect(ratio).toBeLessThanOrEqual(0.002); expect(ratio).toBeGreaterThan(0);
     expect(spec).not.toMatch(/maxDiffPixelRatio/);                                       // no literal tolerance in the spec: it all comes from tolerance.ts

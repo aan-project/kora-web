@@ -5,7 +5,8 @@ import { translate, type Lang } from '../i18n';
 import { trend } from './cust360.ts';
 import { dAdd } from './data/dates.ts';
 import { dfmt, idr } from './data/format.ts';
-import { holdings } from './data/seed.ts';
+import { CAT_INT, heldIn, worth, type Holding } from './products/portfolio.ts';
+import { PRODUCT_CATS, type ProductCat } from './products/taxonomy.ts';
 import type { Customer, Opportunity, Transaction } from './data/types.ts';
 import { pctOf } from './marketing';
 
@@ -72,11 +73,12 @@ export function txStatItems(rows: readonly Transaction[], O: TxState): TxStat[] 
 // ---- Charts (prototype custChart) ----
 type Base = ReturnType<typeof chartBase>;
 type Cv = (name: string) => string;
-/** Donut of the customer's holdings by category. */
-export function callocOptions(base: Base, cv: Cv, c: Customer, opps: readonly Opportunity[], lang: Lang): ChartOptions {
-  const h = holdings(c, opps), col: Record<string, string> = { 'Fixed Income': cv('--color-surface-brand-default'), 'Mutual Fund': cv('--color-surface-secondary-default'), 'Time Deposit': cv('--color-surface-success-default'), 'Equity Fund': cv('--color-surface-warning-default') };
+/** Donut of the customer's holdings by category of the catalogue (rule DA-02: the same portfolio as the Products tab). `rows` are the holdings of the customer. */
+export function callocOptions(base: Base, cv: Cv, rows: readonly Holding[], lang: Lang): ChartOptions {
+  const col = (k: ProductCat): string => cv(CAT_INT[k] === 'neutral' ? '--color-surface-neutral-tertiary' : `--color-surface-${CAT_INT[k]}-default`);   // the same intent as the bar and the legend of the side panel
+  const g = PRODUCT_CATS.map((k) => [k, worth(heldIn(rows, k))] as const).filter((x) => x[1] > 0);
   return withChart(base, { type: 'donut' }, {
-    series: h.map((x) => x[1]), labels: h.map((x) => (x[0] === 'Cash' ? translate(lang, 'cat.cash') : x[0])), colors: h.map((x) => col[x[0]] || cv('--color-surface-neutral-tertiary')),
+    series: g.map((x) => x[1] / 1e9), labels: g.map((x) => translate(lang, 'pd.cat.' + x[0])), colors: g.map((x) => col(x[0])),
     legend: { position: 'bottom', fontSize: cv('--fs-sm') }, plotOptions: { pie: { donut: { size: '68%' } } }, stroke: { width: 2, colors: [cv('--color-surface-neutral-primary')] },
     tooltip: { y: { formatter: (v: number) => idr(v, lang) } },
   });

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
-import { GroupTitle } from '../../design-system/components/Card';
+import { DetailRow, GroupTitle } from '../../design-system/components/Card';
 import { Select, Switch } from '../../design-system/components/Controls';
 import { DateField } from '../../design-system/components/Pickers';
 import { Input } from '../../design-system/components/Field';
@@ -12,6 +12,10 @@ import type { Risk } from '../../domain/data/types.ts';
 import { currencyOf, fieldShown, formFields, xInit, type XField, type XRec, type XRoute } from '../../domain/execution';
 import { fmtNum } from '../../domain/forms/formatters.ts';
 import { EXEC_CATS, type ProductCat } from '../../domain/products/taxonomy.ts';
+import { infoOf } from '../../domain/products/directory.ts';
+import { isReduce, showsSince, type Holding } from '../../domain/products/portfolio.ts';
+import { trendCls } from '../../domain/widgets.ts';
+import { moneyCompact } from '../products/format';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { Fld } from '../shared/Fld';
@@ -23,18 +27,32 @@ export interface XrKit {
   /** the masked account of the customer, e.g. ••••4417 */ account: string;
   profile: { level: Risk; valid: string };
   /** the result of the check of the risk profile for the chosen product (rule XR-04) */ risk(cat: ProductCat, code: string): '' | 'exp' | 'high';
+  /** what the customer holds in a category now (rule DC-01): the products an order that sells can be about */ held(cat: ProductCat): readonly Holding[];
   /** what the recommendation the RM selected on the opportunity fills in (rule XR-13); null when none was selected */ rec: XRec | null;
 }
 export interface XrFormProps { O: OutForm; kit: XrKit; onChange: (p: Partial<OutForm>) => void }
 export function XrForm({ O, kit, onChange }: XrFormProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, sh = O.touched, E = outErr(O), cat = O.xc as ProductCat | '', xe = E.xf ?? {};
-  const set = (k: string, v: string | boolean) => onChange({ xf: { ...O.xf, [k]: v }, err: '' });
+  const set = (k: string, v: string | boolean) => {
+    const xf = { ...O.xf, [k]: v };
+    if (k === 'order' && cat && isReduce(cat, String(v)) && !kit.held(cat).some((h) => h.code === String(xf.product ?? ''))) xf.product = '';   // a product the customer does not hold cannot be sold
+    onChange({ xf, err: '' });
+  };
+  const heldOpts: readonly (readonly [string, string])[] = cat ? kit.held(cat).map((h) => { const p = infoOf(h.code); return [h.code, (p ? (lang === 'id' ? p.id : p.en) : h.code) + ' · ' + moneyCompact(h.value, lang)] as const; }) : [];
+  const heldNow = cat ? kit.held(cat).find((h) => h.code === String(O.xf.product ?? '')) : undefined;
   const label = (f: XField) => t(f.k === 'product' ? 'xr.f.product.' + cat : 'xr.f.' + f.k);
   const err = (k: string) => (sh && xe[k] ? xe[k] : undefined);
   const field = (f: XField): ReactNode => {
     const v = O.xf[f.k], need = !!f.req || (!!f.reqIf && O.xf[f.reqIf[0]] === f.reqIf[1]);
     const id = 'xr-' + f.k;
-    if (f.type === 'product') return <Fld key={f.k} label={label(f)} err={err(f.k)}><Select opts={[['', t('xr.sel')], ...kit.products(cat as ProductCat)]} val={String(v ?? '')} size="md" aria={label(f)} onChange={(x) => set(f.k, x)} /></Fld>;
+    if (f.type === 'product') {
+      // rule XR-19 (owner 2026-11-19): an order that sells (a sale, a redemption, a withdrawal, a surrender) is about a product the customer holds, with what the customer holds of it
+      const sell = !!cat && isReduce(cat, String(O.xf.order ?? '')), opts = sell ? heldOpts : kit.products(cat as ProductCat), cur = sell ? heldNow : undefined;
+      return <Fld key={f.k} label={label(f)} err={err(f.k)}><Select opts={[['', t('xr.sel')], ...opts]} val={String(v ?? '')} size="md" aria={label(f)} onChange={(x) => set(f.k, x)} />
+        {sell && !opts.length ? <p className="mut">{t('xr.heldNone')}</p> : null}
+        {cur ? <div className="pv box"><span className="fw6">{t('xr.held')}</span>{cur.units != null ? <DetailRow label={t('pd.h.units')}>{cur.units.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</DetailRow> : null}<DetailRow label={t('xr.mv')}>{moneyCompact(cur.value, lang)}</DetailRow>{cur.cost != null ? <DetailRow label={t('pr.unreal')}><span className={trendCls(cur.value - cur.cost)}>{(cur.value - cur.cost > 0 ? '+' : cur.value - cur.cost < 0 ? '−' : '') + moneyCompact(Math.abs(cur.value - cur.cost), lang)}</span></DetailRow> : null}{showsSince(cur.cat) ? <DetailRow label={t('pd.h.since')}>{dfmt(cur.since, lang)}</DetailRow> : null}</div> : null}
+      </Fld>;
+    }
     if (f.type === 'select') return <Fld key={f.k} label={label(f)} err={err(f.k)}><Select opts={f.opts!.map((o) => [o, t('xr.o.' + f.k + '.' + o)] as const)} val={String(v ?? '')} size="md" aria={label(f)} onChange={(x) => set(f.k, x)} /></Fld>;
     if (f.type === 'account') {
       const last4 = kit.account.slice(-4);
@@ -53,7 +71,7 @@ export function XrForm({ O, kit, onChange }: XrFormProps) {
       <Fld label={t('xr.cat')} err={sh ? E.xc : undefined}><Select opts={[['', t('xr.sel')], ...EXEC_CATS.map((c) => [c, t('pd.cat.' + c)] as const)]} val={O.xc} size="md" aria={t('xr.cat')} onChange={(v) => onChange({ xc: v, xf: v ? xInit(v as ProductCat) : {}, err: '' })} /></Fld>
       {cat ? <>
         <GroupTitle text={t('xr.det') + ' · ' + t('pd.cat.' + cat)} />
-        {formFields(cat).filter((f) => fieldShown(f, O.xf)).map(field)}
+        {[...formFields(cat)].sort((a, b) => Number(b.k === 'order') - Number(a.k === 'order')).filter((f) => fieldShown(f, O.xf)).map(field)}   {/* rule XR-18: the order type comes first, the product depends on it */}
         {code ? <p className="mut">{rk === 'exp' ? fill(t('xr.risk.exp'), { p: t('risk.' + kit.profile.level), d: dfmt(kit.profile.valid, lang) }) : fill(t('xr.risk.ok'), { p: t('risk.' + kit.profile.level), d: dfmt(kit.profile.valid, lang), m: t(rk === 'high' ? 'xr.risk.no' : 'xr.risk.yes') })}</p> : null}
         {sh && rk ? <Alert intent="warning" text={fill(t(rk === 'exp' ? 'xr.err.rpExp' : 'xr.err.rpHigh'), { d: dfmt(kit.profile.valid, lang) })} /> : null}
         <GroupTitle text={t('xr.exec')} />

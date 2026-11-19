@@ -5,12 +5,12 @@ roles: [rm]
 topic: flow
 order: 50
 related: [rm-outcome, rm-products]
-checked: 2.136.0
+checked: 2.141.0
 ---
 Memilih **Customer agreed** belum membeli apa pun. Pembelian terjadi di sistem bank lain, dikerjakan tim operasional, dealer, atau spesialis investasi. Kora mengirim **permintaan eksekusi** lewat email kepada mereka.
 
 ## Yang Anda isi
-Produk berasal dari **Products & rates** dan hanya produk yang tersedia yang ditawarkan. Kora mengisinya dari rekomendasi yang Anda pilih; Anda dapat mengubahnya atau menekan **Reset to recommendation**. Lalu jenis order, nominal, dan kolom sesuai kategori (misalnya prospektus dan fund fact sheet untuk reksa dana).
+Pilih kategori, lalu **jenis order** (pembelian, penjualan, penjualan kembali, dan seterusnya). Produk menyusul. Untuk pembelian, produk berasal dari **Products & rates** dan hanya produk yang tersedia yang ditawarkan; untuk order yang menjual (penjualan, penjualan kembali, pencairan, pencairan polis) daftarnya hanya yang dimiliki nasabah, lengkap dengan nilai pasarnya, dan menampilkan jumlah unit, nilai pasar, serta tanggal dimiliki sejak. Kora mengisinya dari rekomendasi yang Anda pilih; Anda dapat mengubahnya atau menekan **Reset to recommendation**. Lalu nominal dan kolom sesuai kategori (misalnya prospektus dan fund fact sheet untuk reksa dana).
 
 Kora juga memeriksa **profil risiko**. Bila profil sudah kedaluwarsa, atau produk lebih berisiko dari profilnya, permintaan tidak dapat disimpan sampai Anda memperbaikinya.
 

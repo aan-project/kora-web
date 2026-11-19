@@ -80,7 +80,7 @@ describe('lazy tabs', () => {
     await open(container, 'products'); expect(body(container).textContent).toContain(T('err.error.t'));
     fireEvent.click(btn(body(container), T('state.retry'))); await settle(0);
     expect(q(body(container), '.state')).toBeTruthy(); await settle();
-    expect(body(container).textContent).toContain(T('pr.title')); expect(body(container).textContent).not.toContain(T('err.error.t'));
+    expect(qa(body(container), 'section.card').length).toBeGreaterThan(0); expect(body(container).textContent).not.toContain(T('err.error.t'));   // DA-03: one card for each category the customer holds
   });
   it('Transaction unavailable and Engagement unavailable scenarios', async () => {
     const { container } = await mount('mkt', { active: ['ct-error', 'ce-error'] });
@@ -98,7 +98,7 @@ describe('lazy tabs', () => {
   it('Products and Risk show the holdings table with badges and the eligibility lists', async () => {
     const { container } = await mount('mkt');
     await open(container, 'products');
-    expect(qa(body(container), 'thead th').map((h) => h.textContent)).toEqual([T('tx.product'), T('pr.cat'), T('pr.risk'), T('pf.value'), T('pf.alloc')]);
+    expect(qa(body(container), 'thead th').slice(0, 8).map((h) => h.textContent)).toEqual([T('tx.product'), T('pd.col.sub'), T('pr.risk'), T('pd.h.units'), T('pf.value'), T('pr.unreal'), T('pr.real'), T('pf.alloc')]);   // DA-03, DA-05: the table of the first category (mutual funds, no date since); each card has the columns of its class
     expect(body(container).textContent).not.toContain(T('cat.cash'));
     await open(container, 'risk', 0);
     expect(qa(body(container), '[data-elig="yes"] .bdg').length).toBeGreaterThan(0);

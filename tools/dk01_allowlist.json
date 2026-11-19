@@ -22,5 +22,11 @@
     "title": "pd.subs.manage",
     "reason": "Owner decision 2026-11-11 (Aan: Manage sub classes stays a drawer): adding a sub class is a short management action of the list, a drawer md, not a form page",
     "stage": "keep"
+  },
+  {
+    "file": "rules/RcSection.tsx",
+    "title": "drawerTitle",
+    "reason": "Owner decision 2026-11-19 (DK-31, replaces DK-30): a candidate of a rule is an ITEM of a list inside the form page of the rule, not the record of the page; the list is a table, Add candidate and Edit open a drawer md with the fields of one item and Save puts it in the table. Told to the owner as a clash with DK-01 in the same reply (RG-02)",
+    "stage": "keep"
   }
 ]

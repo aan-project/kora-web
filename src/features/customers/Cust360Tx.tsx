@@ -19,6 +19,7 @@ import type { PgTarget } from '../../domain/nav';
 import { pageOf } from '../../domain/opportunities';
 import { fill } from '../../i18n/fill.ts';
 import { badgeProps } from '../../domain/badgeIcons';
+import { keepScrollX } from '../shared/keepScrollX';
 
 export interface TxPerms { export: boolean; canExport: boolean }
 export interface TxActions {
@@ -65,7 +66,7 @@ export function TxTab(p: TxTabProps) {
     kit = (
       <>
         {tb}
-        <div className={`tw t-${tsz}`} key={holderKey}>
+        <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('tx')}>
           <table id="ktbl-x" className="dtbl" ref={tableRef}>
             <thead><tr>
               <th className="ck"><input ref={allRef} type="checkbox" id="kselall-x" checked={allOn} aria-label="Select all" onChange={(e) => A.onSelAll(e.target.checked)} /></th>
