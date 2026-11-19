@@ -1370,3 +1370,5 @@ Alasan nasabah (daftar baku, opsional) dan jam tindak lanjut di formulir Outcome
 
 ## 2.138.0 (2026-11-19): respons nasabah, tahap 2
 Kartu Riwayat respons di Overview Customer 360 dan saran kanal dan jam di Take Action (rules RS-06 sampai RS-10). Tanpa komponen baru dan tanpa perubahan CSS. Golden cust360tabs: kartu baru dikeluarkan dari markup yang dibandingkan. Snapshot visual: lihat bagian verifikasi.
+
+- Visual baselines updated (2026-11-19, 2.138.0, targeted, not the whole set): `design-principles-phone-light` and `design-principles-phone-dark` only, because the Rules log card of the Design principles page shows the newest rules and the count, which changed with the new rules RS-01 to RS-10 (both passed on 2.136.0). Both new images were opened: the page head, the text and the Export button are as before, the changing list is masked. The other 478 snapshots were not re-recorded; two of them (`rule editor candidates error desktop-dark`, `rule result drawer with examples desktop-dark`) fail also on 2.136.0 and are listed under Regresi (VR-05r).
