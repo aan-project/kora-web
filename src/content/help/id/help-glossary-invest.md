@@ -5,7 +5,7 @@ roles: [rm, sup, mkt, adm]
 topic: glossary
 order: 10
 related: [help-glossary-kora]
-checked: 2.140.0
+checked: 2.141.0
 ---
 Arti tiap istilah, dan cara Kora memakainya. Kora tidak mengajarkan investasi; untuk sebuah produk, pakai materi resmi bank.
 

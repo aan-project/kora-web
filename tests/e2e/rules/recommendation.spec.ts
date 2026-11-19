@@ -47,8 +47,8 @@ for (const vp of VPS) for (const theme of THEMES) {
     await expect(page.getByText('Recommendation candidates').first()).toBeVisible();
     await addBlock(page);
     await expect(page.locator('[data-rc-item="0"]')).toContainText('Time Deposit, 1 month');
-    await editItem(page, 0, async (d) => { await expect(d.getByRole('combobox', { name: /Product or category/, includeHidden: true }).and(d.locator('select'))).toHaveValue('p:TD-01M'); await amountSelect(d).selectOption('fixed'); await d.locator('#rc-fixed').fill('2'); await d.locator('#rc-min').fill('1'); });
-    await expect(page.locator('[data-rc-item="0"]')).toContainText('Fixed amount 2');   // the table shows the latest data
+    await editItem(page, 0, async (d) => { await expect(d.getByRole('combobox', { name: /^Asset class$/, includeHidden: true }).and(d.locator('select'))).toHaveValue('td'); await expect(d.getByRole('combobox', { name: /^Product$/, includeHidden: true }).and(d.locator('select'))).toHaveValue('TD-01M'); await amountSelect(d).selectOption('fixed'); await d.locator('#rc-fixed').fill('2000000000'); await d.locator('#rc-min').fill('1000000000'); });
+    await expect(page.locator('[data-rc-item="0"]')).toContainText('Rp 2.00 B');   // the table shows the latest data
     await page.getByRole('button', { name: 'Add candidate' }).click(); await saveDrawer(page); await expect(page.locator('[data-rc-item="1"]')).toBeVisible();
     await page.locator('[data-rc-item="1"]').getByRole('button', { name: 'Remove candidate 2' }).click(); await expect(page.locator('[data-rc-item="1"]')).toHaveCount(0);
     await noOverflow(page); expect(errors.get(page)).toEqual([]);

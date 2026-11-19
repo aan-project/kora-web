@@ -7,7 +7,7 @@ import { dfmt } from '../data/format.ts';
 import { intView } from '../integration/status.ts';
 import type { Product } from '../rx/catalog.ts';
 import { RX_F, type RxWeights } from '../rx/weights.ts';
-import { rcAmountWarn, rcClone, rcErrors, type RcBlock, type RcError } from './recommendation.ts';
+import { rcAmountWarn, rcClone, rcErrors, rcRefCode, type RcBlock, type RcError } from './recommendation.ts';
 import { isEntityFieldId } from '../features/scope.ts';
 import { SR_FLOOD, SR_CAND, SR_DEPTH, SR_ENUM, SR_MAPF, SR_MAXC, SR_OPS, SR_SRC, srClone, srDepth, srFld, srAllowsNeg, srGroups, srScopeErr, srIsDerived, srKind, srLeaves, srNums, srTreeOf, type SrField, type SrGroup, type SrBranch, type SrLeaf, type SrRelBlock, type SrRule, type SrScope, type SrEvent } from './model.ts';
 import { srDerivedFacts, srEval, srFacts, srRcBases, type SrData, type SrEval, type SrFx, SR_NOFX } from './eval.ts';
@@ -53,7 +53,7 @@ export function srErr(S: SrFormLike, full: boolean, exId: string | undefined, ru
   if (S.rc) { const er: RcError[] = cat === null || fx('rcnocat') ? [{ item: -1, code: 'nocat' }] : rcErrors(S.rc, cat ?? null);
     if (S.rc.items.length && er.every((x) => x.code !== 'nocat')) {   // the editor scenarios (rule RC-10)
       const c0 = S.rc.items[0] as RcBlock['items'][number], at = Math.min(1, S.rc.items.length - 1);
-      if (fx('rcnoprod')) er.push({ item: 0, code: 'produnavail', v: c0.ref.kind === 'product' ? c0.ref.code : c0.ref.cat });
+      if (fx('rcnoprod')) er.push({ item: 0, code: 'produnavail', v: rcRefCode(c0.ref) });
       if (fx('rcnochan')) er.push({ item: 0, code: 'chbad' });
       if (fx('rcdup')) er.push({ item: at, code: 'dup' });
       if (fx('rcamt')) er.push({ item: 0, code: 'amtpct' });

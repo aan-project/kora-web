@@ -5,7 +5,7 @@ roles: [adm]
 topic: flow
 order: 20
 related: [adm-start, help-report]
-checked: 2.140.0
+checked: 2.141.0
 ---
 Pengguna mengirim masalah dari Pusat Bantuan. Anda menyimpannya sebagai catatan: laporan tidak dapat diubah atau dihapus.
 

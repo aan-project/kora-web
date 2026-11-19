@@ -7,7 +7,7 @@ import { translate } from '../../../src/i18n';
 import type { Opportunity } from '../../../src/domain/data/types.ts';
 import { createHomeData } from '../../../src/domain/home/data.ts';
 import {
-  RC_MAX, rcAmountWarn, clearRunState, emptyRunState, rcAmount, rcBases, rcBuild, rcClean, rcErrors, rcExamples, rcFindings, rcFromSource, rcLive, rcMerge, rcSummary, runDaily, runToday, srApply, srContent, srContentDiff, srErr, srForm,
+  RC_MAX, rcRefCode, rcAmountWarn, clearRunState, emptyRunState, rcAmount, rcBases, rcBuild, rcClean, rcErrors, rcExamples, rcFindings, rcFromSource, rcLive, rcMerge, rcSummary, runDaily, runToday, srApply, srContent, srContentDiff, srErr, srForm,
   srMig, srSeed, type RcBlock, type RcItem, type SrRule,
 } from '../../../src/domain/rules';
 import { createCatalog } from '../../../src/domain/rx/catalog.ts';
@@ -164,7 +164,7 @@ describe('recommendation candidates: part of the rule version', () => {
     expect(srContentDiff(a, a, 'en').map((z) => z[0])).not.toContain('sr.f.rc');
     const tgt: Record<string, unknown> = { ...r0(), rc: block(item()) }; srApply(tgt, a); expect('rc' in tgt).toBe(false);
     srApply(tgt, withRc); expect(tgt.rc).toEqual(block(item()));
-    expect(rcSummary(block(item({ ch: ['phone', 'email'], amt: { basis: 'idle', pct: 30, min: 1, max: 2 } })), (rf) => (rf.kind === 'product' ? rf.code : rf.cat))).toBe('TD-01M [phone>email; 30% idle min 1 max 2]');
+    expect(rcSummary(block(item({ ch: ['phone', 'email'], amt: { basis: 'idle', pct: 30, min: 1, max: 2 } })), (rf) => rcRefCode(rf))).toBe('TD-01M [phone>email; 30% idle min 1 max 2]');
   });
   it('[RC-07] stored rules migrate: an old rule stays valid without the block; a valid block is kept; an invalid block is dropped on load', () => {
     const old = JSON.parse(JSON.stringify(r0())) as Record<string, unknown>;

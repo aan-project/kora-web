@@ -142,12 +142,13 @@ describe('Columns of the tab Products and the colours of the portfolio (DA-05, D
     const t = (k: string) => translate('en', k), cats = PRODUCT_CATS.filter((k) => heldIn(portfolioOf(c, ctxOf()), k).length);
     for (const k of cats) {
       const h = headOf(k); expect(h[0], k).toBe(t('tx.product')); expect(h, k).toContain(t('pf.alloc'));
-      if (GL_CATS.includes(k)) { expect(h, k).toContain(t('pr.unreal')); expect(h, k).toContain(t('pr.real')); expect(h, k).toContain(t('pd.h.since')); expect(h, k).toContain(t('pd.h.units')); }
-      else { expect(h, k).not.toContain(t('pr.unreal')); expect(h, k).not.toContain(t('pd.h.since')); }
+      if (GL_CATS.includes(k)) { expect(h, k).toContain(t('pr.unreal')); expect(h, k).toContain(t('pr.real')); expect(h, k).toContain(t('pd.h.units')); }
+      else expect(h, k).not.toContain(t('pr.unreal'));
+      if (showsSince(k)) expect(h, k).toContain(t('pd.h.since')); else expect(h, k).not.toContain(t('pd.h.since'));
     }
     expect(new Set(cats.map((k) => headOf(k).join('|'))).size, 'the columns differ between the classes').toBeGreaterThan(1);
-    expect(headOf('casa')).toContain(t('pd.th.balance'));
-    for (const k of PRODUCT_CATS) expect(showsSince(k), k).toBe(GL_CATS.includes(k));
+    expect(headOf('casa')).toContain(t('pd.th.balance')); expect(readFileSync('src/features/products/ProductDetailView.tsx', 'utf8')).toContain('showsSince(cat)');
+    for (const k of PRODUCT_CATS) expect(showsSince(k), k).toBe(k === 'stock' || k === 'gold');   // DA-05 (changed 2026-11-19): only stocks and ETF Gold
     const mf = heldIn(portfolioOf(c, ctxOf()), 'mf'); if (mf.length) { for (const h of mf) { expect(h.cost).not.toBeNull(); expect(h.realized).not.toBeNull(); } }
     expect(heldIn(portfolioOf(c, ctxOf()), 'casa').every((h) => h.cost === null && h.realized === null)).toBe(true);
   });

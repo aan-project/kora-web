@@ -107,7 +107,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   test(`rule editor candidates filled ${tag}`, async ({ page }) => {
     await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await rcSave(page);
     await page.getByRole('button', { name: 'Add candidate' }).click(); const dw = page.locator('#rc-drawer');
-    await dw.getByRole('combobox', { name: /Product or category/, includeHidden: true }).and(dw.locator('select')).selectOption('p:RDPU-D01'); await dw.getByRole('combobox', { name: /Amount/, includeHidden: true }).and(dw.locator('select')).selectOption('fixed'); await dw.locator('#rc-fixed').fill('0.5'); await dw.getByRole('button', { name: 'WhatsApp' }).click(); await rcSave(page);
+    await dw.getByRole('combobox', { name: /^Asset class$/, includeHidden: true }).and(dw.locator('select')).selectOption('mf'); await dw.getByRole('combobox', { name: /^Product$/, includeHidden: true }).and(dw.locator('select')).selectOption('RDPU-D01'); await dw.getByRole('combobox', { name: /Amount/, includeHidden: true }).and(dw.locator('select')).selectOption('fixed'); await dw.locator('#rc-fixed').fill('500000000'); await dw.getByRole('button', { name: 'WhatsApp' }).click(); await rcSave(page);
     await rcShot(page, `rc-editor-filled-${tag}`);
   });
   test(`rule editor candidates error ${tag}`, async ({ page }) => {   // DK-31: the drawer checks a candidate before it goes in the table
@@ -117,7 +117,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   });
   test(`rule result drawer with examples ${tag}`, async ({ page }) => {
     await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page, true); await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await rcSave(page);
-    await page.getByRole('button', { name: 'Add candidate' }).click(); await page.locator('#rc-drawer').getByRole('combobox', { name: /Product or category/, includeHidden: true }).and(page.locator('#rc-drawer select')).selectOption('p:RDS-D04'); await rcSave(page);
+    await page.getByRole('button', { name: 'Add candidate' }).click(); await page.locator('#rc-drawer').getByRole('combobox', { name: /^Product$/, includeHidden: true }).and(page.locator('#rc-drawer select')).selectOption('RDS-D04'); await rcSave(page);
     await page.getByRole('button', { name: 'View result' }).click(); const d = page.locator('#srresdrawer'); await expect(d).toBeVisible({ timeout: 15000 });
     await d.locator('tr[data-srx]').first().getByRole('button', { name: 'More information' }).click(); const inf = page.locator('#srresinfo'); await expect(inf.getByText('Example recommendations').first().or(inf.getByText('Recommended').first())).toBeVisible();   // DT-14: the drawer of the customer
     await page.addStyleTag({ content: '.toast{display:none}' }); const row = inf.locator('.db'); await stable(page); await expect(row).toHaveScreenshot(`rc-result-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`rc-result-${tag}`) });

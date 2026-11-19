@@ -1,5 +1,6 @@
 // Products & rates, the detail (rules PD-05, PD-06, PD-08): a full page, two columns: the charts and tables on the left; Key information and Documents on the right (wider than the 288px of DT-01: 360px, `od-w`).
 // Presentational. Rates and fees are read-only (PD-02); every role may download a document (the page writes the activity log); the holders follow the scope of the role (an Administrator sees only the numbers).
+import { showsSince } from '../../domain/products/portfolio.ts';
 import { trendCls } from '../../domain/widgets';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { useMemo, useRef, useState } from 'react';
@@ -134,8 +135,8 @@ export function ProductDetailView(a: ProductDetailProps) {
     <p className="mut">{H.names ? fill(t('pd.h.scope'), { n: H.scoped, v: moneyCompact(H.scopedTotal, lang) }) : fill(t('pd.h.adm'), { n: H.count, v: moneyCompact(H.total, lang) })}</p>
     {H.names ? (H.rows.length ? <>
       <SearchBar fields={[['name', t('pd.h.cust')]]} size="md" fv="name" q={a.hl.q} id="pdhq" onField={() => undefined} onQuery={a.onHQuery} onClear={() => a.onHQuery('')} />
-      <Table minW={720} head={<>{H_('h', t('pd.h.cust'), 'name')}{H_('h', t('pd.h.seg'), 'seg')}{H_('h', t('pd.h.rm'), 'rm')}{H_('h', t('pd.h.units'), 'units', 'num')}{H_('h', t('pd.h.value'), 'value', 'num')}{H_('h', t('pd.h.since'), 'since')}<th></th></>}
-        rows={hp.rows.map((h) => <tr key={h.cid}><td><CustomerName name={h.name} id={h.cid} /></td><td><SegBadge seg={h.seg} /></td><td><UserName name={h.rm} role="rm" /></td><td className="num">{h.units == null ? '—' : num(h.units, 0, lang)}</td><td className="num">{moneyCompact(h.value, lang)}</td><td>{dfmt(h.since, lang)}</td><td><LinkButton label={t('tbl.view')} href={'#/customers/' + h.cid} type="transparent" size="sm" /></td></tr>)} />
+      <Table minW={720} head={<>{H_('h', t('pd.h.cust'), 'name')}{H_('h', t('pd.h.seg'), 'seg')}{H_('h', t('pd.h.rm'), 'rm')}{H_('h', t('pd.h.units'), 'units', 'num')}{H_('h', t('pd.h.value'), 'value', 'num')}{showsSince(cat) ? H_('h', t('pd.h.since'), 'since') : null}<th></th></>}
+        rows={hp.rows.map((h) => <tr key={h.cid}><td><CustomerName name={h.name} id={h.cid} /></td><td><SegBadge seg={h.seg} /></td><td><UserName name={h.rm} role="rm" /></td><td className="num">{h.units == null ? '—' : num(h.units, 0, lang)}</td><td className="num">{moneyCompact(h.value, lang)}</td>{showsSince(cat) ? <td>{dfmt(h.since, lang)}</td> : null}<td><LinkButton label={t('tbl.view')} href={'#/customers/' + h.cid} type="transparent" size="sm" /></td></tr>)} />
       <Pagination total={hrows.length} start={hp.start} shown={hp.rows.length} pages={hp.pages} page={hp.page} rpp={a.hl.rpp} size="md" onPage={a.onHPage} onRpp={a.onHRpp} />
     </> : <EmptyState size="md" icon="groups" title={t('pd.h.none')} desc={t('pd.h.noneD')} />) : null}
   </>} />);

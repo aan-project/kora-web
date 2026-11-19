@@ -19,9 +19,9 @@ export interface Holding {
 export const GL_CATS: readonly ProductCat[] = ['mf', 'bond', 'stock', 'gold', 'fx'];
 /** The columns of the table of each category in Customer 360 (rule DA-05): the name of the product comes first and the allocation last (the date held since, when the class has it), the rest depends on what the class is. */
 export type HoldCol = 'sub' | 'risk' | 'units' | 'rate' | 'value' | 'unreal' | 'real' | 'alloc' | 'since';
-const MKT: readonly HoldCol[] = ['sub', 'risk', 'units', 'value', 'unreal', 'real', 'alloc', 'since'];
-export const HOLD_COLS: Readonly<Record<ProductCat, readonly HoldCol[]>> = { mf: MKT, bond: MKT, stock: MKT, gold: MKT, fx: MKT, casa: ['sub', 'value', 'alloc'], td: ['sub', 'rate', 'value', 'alloc'], bancas: ['sub', 'value', 'alloc'], credit: ['sub', 'value', 'alloc'] };
-/** Whether the date a customer has held a product since is shown (not for cash, deposits or policies, where it says nothing). */
+const MKT: readonly HoldCol[] = ['sub', 'risk', 'units', 'value', 'unreal', 'real', 'alloc'], TRADE: readonly HoldCol[] = [...MKT, 'since'];
+export const HOLD_COLS: Readonly<Record<ProductCat, readonly HoldCol[]>> = { mf: MKT, bond: MKT, stock: TRADE, gold: TRADE, fx: MKT, casa: ['sub', 'value', 'alloc'], td: ['sub', 'rate', 'value', 'alloc'], bancas: ['sub', 'value', 'alloc'], credit: ['sub', 'value', 'alloc'] };
+/** Whether the date a customer has held a product since is shown: only for stocks and ETF Gold, where how long a position has been held matters; it is left out of every other class, in the tables, the product page and the Outcome (rule DA-05). */
 export const showsSince = (cat: ProductCat): boolean => HOLD_COLS[cat].includes('since');
 /** One colour for each category, by intent: the donut, the bar and the legend of Customer 360 all read it. */
 export const CAT_INT: Readonly<Record<ProductCat, string>> = { mf: 'purple', bond: 'brand', casa: 'cyan', td: 'success', stock: 'warning', gold: 'secondary', fx: 'info', bancas: 'neutral', credit: 'danger' };
