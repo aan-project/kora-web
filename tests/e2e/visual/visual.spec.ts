@@ -137,7 +137,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
     await page.addStyleTag({ content: '.toast{display:none}' }); await stable(page); await expect(dr).toHaveScreenshot(`sr-result-info-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`sr-result-info-${tag}`) });
   });
   test(`opportunity detail from rule candidates ${tag}`, async ({ page }) => {
-    await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click();
+    await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await rcSave(page);
     await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
     const any = page.getByRole('button', { name: 'Publish anyway' }); if (await any.isVisible().catch(() => false)) await any.click();
     await expect.poll(async () => (await page.evaluate(() => JSON.parse(localStorage.getItem('kora.react.srules') || '[]') as { id: string; ver: number }[])).find((r) => r.id === 'SRL-002')?.ver, { timeout: 10000 }).toBeGreaterThan(1);
