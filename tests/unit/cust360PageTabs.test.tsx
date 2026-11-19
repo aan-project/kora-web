@@ -98,7 +98,7 @@ describe('lazy tabs', () => {
   it('Products and Risk show the holdings table with badges and the eligibility lists', async () => {
     const { container } = await mount('mkt');
     await open(container, 'products');
-    expect(qa(body(container), 'thead th').slice(0, 7).map((h) => h.textContent)).toEqual([T('tx.product'), T('pd.col.sub'), T('pr.risk'), T('pd.h.units'), T('pf.value'), T('pf.alloc'), T('pd.h.since')]);   // DA-03: the table of a category; each card repeats the head
+    expect(qa(body(container), 'thead th').slice(0, 9).map((h) => h.textContent)).toEqual([T('tx.product'), T('pd.col.sub'), T('pr.risk'), T('pd.h.units'), T('pf.value'), T('pr.unreal'), T('pr.real'), T('pf.alloc'), T('pd.h.since')]);   // DA-03, DA-05: the table of the first category (mutual funds); each card has the columns of its class
     expect(body(container).textContent).not.toContain(T('cat.cash'));
     await open(container, 'risk', 0);
     expect(qa(body(container), '[data-elig="yes"] .bdg').length).toBeGreaterThan(0);

@@ -5,7 +5,7 @@ import { translate, type Lang } from '../i18n';
 import { trend } from './cust360.ts';
 import { dAdd } from './data/dates.ts';
 import { dfmt, idr } from './data/format.ts';
-import { heldIn, worth, type Holding } from './products/portfolio.ts';
+import { CAT_INT, heldIn, worth, type Holding } from './products/portfolio.ts';
 import { PRODUCT_CATS, type ProductCat } from './products/taxonomy.ts';
 import type { Customer, Opportunity, Transaction } from './data/types.ts';
 import { pctOf } from './marketing';
@@ -75,10 +75,10 @@ type Base = ReturnType<typeof chartBase>;
 type Cv = (name: string) => string;
 /** Donut of the customer's holdings by category of the catalogue (rule DA-02: the same portfolio as the Products tab). `rows` are the holdings of the customer. */
 export function callocOptions(base: Base, cv: Cv, rows: readonly Holding[], lang: Lang): ChartOptions {
-  const col: Record<ProductCat, string> = { mf: cv('--color-surface-secondary-default'), bond: cv('--color-surface-brand-default'), td: cv('--color-surface-success-default'), stock: cv('--color-surface-warning-default'), gold: cv('--color-surface-warning-strong'), casa: cv('--color-surface-neutral-tertiary'), fx: cv('--color-surface-cyan-default'), bancas: cv('--color-surface-purple-default'), credit: cv('--color-surface-neutral-secondary') };
+  const col = (k: ProductCat): string => cv(CAT_INT[k] === 'neutral' ? '--color-surface-neutral-tertiary' : `--color-surface-${CAT_INT[k]}-default`);   // the same intent as the bar and the legend of the side panel
   const g = PRODUCT_CATS.map((k) => [k, worth(heldIn(rows, k))] as const).filter((x) => x[1] > 0);
   return withChart(base, { type: 'donut' }, {
-    series: g.map((x) => x[1] / 1e9), labels: g.map((x) => translate(lang, 'pd.cat.' + x[0])), colors: g.map((x) => col[x[0]]),
+    series: g.map((x) => x[1] / 1e9), labels: g.map((x) => translate(lang, 'pd.cat.' + x[0])), colors: g.map((x) => col(x[0])),
     legend: { position: 'bottom', fontSize: cv('--fs-sm') }, plotOptions: { pie: { donut: { size: '68%' } } }, stroke: { width: 2, colors: [cv('--color-surface-neutral-primary')] },
     tooltip: { y: { formatter: (v: number) => idr(v, lang) } },
   });

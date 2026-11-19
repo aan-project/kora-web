@@ -10,7 +10,23 @@ import { hash, rng } from './rng.ts';
 import { PRODUCT_CATS, type ProductCat } from './taxonomy.ts';
 
 /** One product a customer holds; `value` is the market value in rupiah, `units` the number of units, lots or grams when the catalogue has a price or a NAV. */
-export interface Holding { code: string; cat: ProductCat; sub: string; units: number | null; value: number; since: string }
+export interface Holding {
+  code: string; cat: ProductCat; sub: string; units: number | null; value: number; since: string;
+  /** what the customer paid for what is held now, in rupiah; null for a class with no market price (cash, deposits, bancassurance, credit): unrealized gain or loss = value - cost */ cost: number | null;
+  /** the gain or loss the customer already made by selling part of it, in rupiah; null as `cost` */ realized: number | null;
+}
+/** The categories that have a market price: their holdings have a cost, an unrealized and a realized gain or loss (rule DA-05). */
+export const GL_CATS: readonly ProductCat[] = ['mf', 'bond', 'stock', 'gold', 'fx'];
+/** The columns of the table of each category in Customer 360 (rule DA-05): the name of the product comes first and the allocation last (the date held since, when the class has it), the rest depends on what the class is. */
+export type HoldCol = 'sub' | 'risk' | 'units' | 'rate' | 'value' | 'unreal' | 'real' | 'alloc' | 'since';
+const MKT: readonly HoldCol[] = ['sub', 'risk', 'units', 'value', 'unreal', 'real', 'alloc', 'since'];
+export const HOLD_COLS: Readonly<Record<ProductCat, readonly HoldCol[]>> = { mf: MKT, bond: MKT, stock: MKT, gold: MKT, fx: MKT, casa: ['sub', 'value', 'alloc'], td: ['sub', 'rate', 'value', 'alloc'], bancas: ['sub', 'value', 'alloc'], credit: ['sub', 'value', 'alloc'] };
+/** Whether the date a customer has held a product since is shown (not for cash, deposits or policies, where it says nothing). */
+export const showsSince = (cat: ProductCat): boolean => HOLD_COLS[cat].includes('since');
+/** One colour for each category, by intent: the donut, the bar and the legend of Customer 360 all read it. */
+export const CAT_INT: Readonly<Record<ProductCat, string>> = { mf: 'purple', bond: 'brand', casa: 'cyan', td: 'success', stock: 'warning', gold: 'secondary', fx: 'info', bancas: 'neutral', credit: 'danger' };
+/** The range of the return since purchase of each market class (demo values). */
+const RET: Readonly<Partial<Record<ProductCat, readonly [number, number]>>> = { mf: [-0.04, 0.14], bond: [-0.02, 0.06], stock: [-0.15, 0.3], gold: [0, 0.25], fx: [-0.06, 0.08] };
 /** What the portfolio needs from the app besides the customer: the opportunities (the engine keeps idle cash for them) and the execution requests (a confirmed one has moved money). */
 export interface PortfolioCtx { opps: readonly Opportunity[]; reqs: readonly ExecutionRequest[] }
 export const NO_CTX: PortfolioCtx = { opps: [], reqs: [] };
@@ -52,7 +68,9 @@ function base(c: Customer, opps: readonly Opportunity[]): Holding[] {
     const w = picked.map((p) => 0.3 + rng('h:' + p.code + ':' + c.id)()), sum = w.reduce((a, b) => a + b, 0);
     picked.forEach((p, i) => {
       const r = rng('s:' + p.code + ':' + c.id), span = Math.max(30, Math.round((Date.parse(dAdd(0)) - Date.parse(p.launch)) / 864e5)), value = Math.round((amt * w[i]! / sum) * 1e9);
-      out.push({ code: p.code, cat, sub: p.sub, units: unitsOf(p.code, value), value, since: dAdd(-Math.round(r() * span)) });
+      const since = dAdd(-Math.round(r() * span)), band = RET[cat];
+      const ret = band ? band[0] + (band[1] - band[0]) * r() : 0, cost = band ? Math.round(value / (1 + ret)) : null, realized = band ? Math.round(value * (-0.03 + 0.11 * r())) : null;
+      out.push({ code: p.code, cat, sub: p.sub, units: unitsOf(p.code, value), value, since, cost, realized });
     });
   });
   return out;
@@ -61,18 +79,20 @@ function base(c: Customer, opps: readonly Opportunity[]): Holding[] {
 /** A confirmed request moves its amount: a purchase out of the cash of the customer into the product, a sale (or a withdrawal, a surrender) back into the cash. Casa and credit requests are not holdings. */
 function settle(rows: Holding[], reqs: readonly ExecutionRequest[], cid: string): Holding[] {
   const out = rows.map((h) => ({ ...h }));
-  const cash = (): Holding => { let h = out.find((x) => x.cat === 'casa'); if (!h) { const p = DIRECTORY.find((x) => x.category === 'casa'); if (!p) return { code: '', cat: 'casa', sub: '', units: null, value: 0, since: TODAY }; h = { code: p.code, cat: 'casa', sub: p.sub, units: null, value: 0, since: TODAY }; out.push(h); } return h; };
+  const cash = (): Holding => { let h = out.find((x) => x.cat === 'casa'); if (!h) { const p = DIRECTORY.find((x) => x.category === 'casa'); if (!p) return { code: '', cat: 'casa', sub: '', units: null, value: 0, since: TODAY, cost: null, realized: null }; h = { code: p.code, cat: 'casa', sub: p.sub, units: null, value: 0, since: TODAY, cost: null, realized: null }; out.push(h); } return h; };
   reqs.filter((r) => r.cid === cid && r.status === 'confirmed' && r.rupiah > 0 && r.cat !== 'casa' && r.cat !== 'credit').sort((a, b) => (a.confirmedAt ?? '').localeCompare(b.confirmedAt ?? '') || a.id.localeCompare(b.id)).forEach((r) => {
     const order = String(r.fields.order ?? ''), sell = isReduce(r.cat, order), buy = BUYS[r.cat].includes(order); if (!sell && !buy) return;
     let h = out.find((x) => x.code === r.code);
     if (sell) {
       if (!h) return;
-      const cut = Math.min(h.value, r.rupiah); h.value -= cut; h.units = unitsOf(h.code, h.value); cash().value += cut;
+      const cut = Math.min(h.value, r.rupiah), part = cut / h.value;
+      if (h.cost != null) { const paid = Math.round(h.cost * part); h.realized = (h.realized ?? 0) + (cut - paid); h.cost -= paid; }   // what is sold becomes realized: the proceeds less what was paid for that part
+      h.value -= cut; h.units = unitsOf(h.code, h.value); cash().value += cut;
     } else {
       const pool = out.filter((x) => x.cat === 'casa').sort((a, b) => b.value - a.value), put = Math.min(pool.reduce((n, x) => n + x.value, 0), r.rupiah); if (put <= 0) return;
       let left = put; for (const x of pool) { const t = Math.min(x.value, left); x.value -= t; left -= t; if (left <= 0) break; }   // the cash is taken from the accounts, the largest first
-      if (!h) { const p = infoOf(r.code); if (!p) { cash().value += put; return; } h = { code: p.code, cat: p.category, sub: p.sub, units: null, value: 0, since: r.confirmedAt ?? TODAY }; out.push(h); }
-      h.value += put; h.units = unitsOf(h.code, h.value);
+      if (!h) { const p = infoOf(r.code); if (!p) { cash().value += put; return; } h = { code: p.code, cat: p.category, sub: p.sub, units: null, value: 0, since: r.confirmedAt ?? TODAY, cost: GL_CATS.includes(p.category) ? 0 : null, realized: GL_CATS.includes(p.category) ? 0 : null }; out.push(h); }
+      h.value += put; if (h.cost != null) h.cost += put; h.units = unitsOf(h.code, h.value);
     }
   });
   return out.filter((h) => h.value > 0 && h.code !== '');

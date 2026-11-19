@@ -6,7 +6,7 @@ import { useToast } from '../../app/providers/ToastProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import {
   RC_MAX, SR_CAND, SR_ENUM, SR_STEP_OF, loadTips, srAddGroup, srAddLeaf, srBillion, srDelNode, srDupNode, srFindings, srForm, srKind, srLeaves, srLoc, srCanDrop, srMoveNode, srMoveStep, srMut, srPush, srRedo, srSetField, srSetOp, srSetRef, srSetRefMode, srToggleNot,
-  rcNewItem, srAnyAdd, srAnyDel, srAnyLv, srBlockAdd, srBlockDel, srBlockRel, srEntAddLeaf, srEntDelLeaf, srEntSetField, srEntSetGroupOp, srEntSetOp, srEntSetRef, srEntSetVal, srSetScopeKind, srTy, srUndo, type EdCtx, type EdOut, type SrEditorState, type SrListCtx,
+  srAnyAdd, srAnyDel, srAnyLv, srBlockAdd, srBlockDel, srBlockRel, srEntAddLeaf, srEntDelLeaf, srEntSetField, srEntSetGroupOp, srEntSetOp, srEntSetRef, srEntSetVal, srSetScopeKind, srTy, srUndo, type EdCtx, type EdOut, type SrEditorState, type SrListCtx,
 } from '../../domain/rules';
 import { ftPackOn } from '../../domain/features/index.ts';
 import { fill } from '../../i18n/fill.ts';
@@ -104,10 +104,9 @@ export function RuleEditorPage({ id }: { id: string }) {
     onWReset: () => plain((s) => { s.wv = { ...(R.weights as unknown as Record<string, number>) }; }), onW: (k, v) => plain((s) => { s.wv[k] = v; }),
     rc: {
       cat: c.fx('rcnocat') ? null : c.cat ?? null,
-      onAdd: () => plain((s) => { s.rc = { items: [rcNewItem(1)] }; }), onDrop: () => plain((s) => { delete s.rc; }),
-      onItemAdd: () => plain((s) => { if (s.rc && s.rc.items.length < RC_MAX) s.rc.items.push(rcNewItem(s.rc.items.length + 1, s.rc.items)); }),
+      onDrop: () => plain((s) => { delete s.rc; }),
+      onItemSave: (i, item) => plain((s) => { if (!s.rc) s.rc = { items: [] }; if (i == null) { if (s.rc.items.length < RC_MAX) s.rc.items.push(item); } else if (s.rc.items[i]) s.rc.items[i] = item; }),
       onItemRemove: (i) => plain((s) => { if (s.rc) s.rc.items.splice(i, 1); }),
-      onItem: (i, patch) => plain((s) => { const it = s.rc?.items[i]; if (it) Object.assign(it, patch); }),
     },
     sc: {   // rules UI-02 to UI-04: the evaluation per entity; they change the draft only (saved with it, like the rest of the content)
       onKind: (k) => plain((s) => { srSetScopeKind(s, k); }), onAdd: (tg) => plain((s) => { srEntAddLeaf(s, tg); }), onDel: (tg, id) => plain((s) => { srEntDelLeaf(s, tg, id); }),

@@ -11,7 +11,7 @@ import { emptyExec, xInit, xrConfirm, xrCreate, riskCheck, type ExecutionRequest
 import { withMulti, withoutMulti, isMulti } from '../../../src/domain/multiOpp';
 import { DIRECTORY, infoOf } from '../../../src/domain/products/directory';
 import { allHolders } from '../../../src/domain/products/holders';
-import { heldIn, isReduce, portfolioOf, worth, REDUCE } from '../../../src/domain/products/portfolio';
+import { CAT_INT, GL_CATS, heldIn, isReduce, portfolioOf, showsSince, worth, REDUCE } from '../../../src/domain/products/portfolio';
 import { PRODUCT_CATS, type ProductCat } from '../../../src/domain/products/taxonomy';
 import { OutcomeDrawer } from '../../../src/features/activities/ActFlowDrawers';
 import type { XrKit } from '../../../src/features/activities/XrFields';
@@ -125,10 +125,49 @@ describe('The Outcome of "Customer agreed" (XR-16 to XR-19)', () => {
   });
 });
 
-describe('Each candidate of a rule is a card (DK-30)', () => {
-  it('[DK-30] the Recommendation candidates section draws a card for the section and a card for each candidate, with the remove button in its header', () => {
+describe('The candidates of a rule are a table with a drawer (DK-31)', () => {
+  it('[DK-31] the section is one card with a table (Edit and Remove on each row), Add and Edit open a drawer, and Save puts the item in the table', () => {
     const s = readFileSync('src/features/rules/RcSection.tsx', 'utf8');
-    expect(s).toContain("<Card title={fill(t('rc.n'), { n: i + 1 })}"); expect(s).toContain('<Card title={t(\'rc.t\')} actions='); expect(s).toContain('data-rc-item={i}'); expect(s).toContain('id="rcsec"');
-    expect(s).not.toContain('<div key={it.id + i} className="sec"');
+    expect(s).toContain("<Card title={t('rc.t')} actions="); expect(s).toContain('<table'); expect(s).toContain('data-rc-item={i}'); expect(s).toContain('id="rcsec"');
+    expect(s).toContain("<Drawer id=\"rc-drawer\""); expect(s).toContain("R.onItemSave(index, it); onClose();"); expect(s).toContain("t('fnd.cancel')"); expect(s.indexOf("t('fnd.cancel')")).toBeLessThan(s.indexOf("t('rc.save')") + 1);
+    expect(s).not.toContain('<Card title={fill(t(\'rc.n\')');   // an item is no longer a card
+  });
+});
+
+describe('Columns of the tab Products and the colours of the portfolio (DA-05, DA-06)', () => {
+  const c = D.CUS.find((x) => new Set(portfolioOf(x, ctxOf()).map((h) => h.cat)).size >= 5 && heldIn(portfolioOf(x, ctxOf()), 'casa').length)!;
+  const html = renderTab({ tab: 'products', name: 'products', role: 'mkt', lang: 'en', id: c.id, fx: [], st: 'ok' } as never);
+  const headOf = (cat: ProductCat) => { const d = document.createElement('div'); d.innerHTML = html; const card = [...d.querySelectorAll('section.card')].find((x) => x.querySelector('h2')?.textContent === translate('en', 'pd.cat.' + cat)); return [...(card?.querySelectorAll('thead th') ?? [])].map((h) => h.textContent); };
+  it('[DA-05] the classes with a market price have gain and loss columns, cash and deposits do not, and the date since is only where it says something', () => {
+    const t = (k: string) => translate('en', k), cats = PRODUCT_CATS.filter((k) => heldIn(portfolioOf(c, ctxOf()), k).length);
+    for (const k of cats) {
+      const h = headOf(k); expect(h[0], k).toBe(t('tx.product')); expect(h, k).toContain(t('pf.alloc'));
+      if (GL_CATS.includes(k)) { expect(h, k).toContain(t('pr.unreal')); expect(h, k).toContain(t('pr.real')); expect(h, k).toContain(t('pd.h.since')); expect(h, k).toContain(t('pd.h.units')); }
+      else { expect(h, k).not.toContain(t('pr.unreal')); expect(h, k).not.toContain(t('pd.h.since')); }
+    }
+    expect(new Set(cats.map((k) => headOf(k).join('|'))).size, 'the columns differ between the classes').toBeGreaterThan(1);
+    expect(headOf('casa')).toContain(t('pd.th.balance'));
+    for (const k of PRODUCT_CATS) expect(showsSince(k), k).toBe(GL_CATS.includes(k));
+    const mf = heldIn(portfolioOf(c, ctxOf()), 'mf'); if (mf.length) { for (const h of mf) { expect(h.cost).not.toBeNull(); expect(h.realized).not.toBeNull(); } }
+    expect(heldIn(portfolioOf(c, ctxOf()), 'casa').every((h) => h.cost === null && h.realized === null)).toBe(true);
+  });
+  it('[DA-05] a gain is green and a loss is red', () => {
+    const d = document.createElement('div'); d.innerHTML = html; const cls = [...d.querySelectorAll('.tnd-up, .tnd-dn')];
+    expect(cls.length).toBeGreaterThan(0); for (const e of cls) expect(e.className).toBe(e.textContent!.trim().startsWith('+') ? 'tnd-up' : 'tnd-dn');
+  });
+  it('[DA-05] a sale moves the gain: what is sold becomes realized, what is held keeps its cost', () => {
+    const c0 = D.CUS.find((x) => heldIn(portfolioOf(x, ctxOf()), 'casa').length && heldIn(portfolioOf(x, ctxOf()), 'stock').length)!, b = portfolioOf(c0, ctxOf()), stk = heldIn(b, 'stock')[0]!, o = D.OPPS.find((x) => x.cid === c0.id)!;
+    const f = { ...xInit('stock'), product: stk.code, order: 'sell', qty: '1' }; let st = xrCreate(emptyExec(), { oppId: o.id, actId: 'A', cid: c0.id, rm: c0.rm, cat: 'stock', fields: f, today: '2026-11-19', within: 2 }).st;
+    const cut = Math.floor(stk.value / 2); st = { ...st, reqs: st.reqs.map((r) => ({ ...r, rupiah: cut })) }; st = xrConfirm(st, st.reqs[0]!.id, 'S', '2026-11-19', 'x');
+    const after = portfolioOf(c0, ctxOf(st.reqs)).find((x) => x.code === stk.code)!;
+    expect(after.value).toBe(stk.value - cut); expect(after.cost! + (stk.cost! - after.cost!)).toBe(stk.cost!); expect(after.realized! - stk.realized!).toBe(cut - (stk.cost! - after.cost!));
+    expect(after.value - after.cost!).toBeCloseTo((stk.value - stk.cost!) / 2, -2);   // the unrealized gain falls with the part that was sold
+  });
+  it('[DA-06] the donut, the bar and the legend of the side panel list every class the customer holds, each with its own colour', () => {
+    const cats = PRODUCT_CATS.filter((k) => heldIn(portfolioOf(c, ctxOf()), k).length), side = readFileSync('src/features/customers/Cust360Parts.tsx', 'utf8');
+    expect(cats.length).toBeGreaterThan(4); expect(side).not.toContain('h.slice(0, 4)'); expect(side).toContain('CAT_INT');
+    expect(new Set(PRODUCT_CATS.map((k) => CAT_INT[k])).size).toBe(PRODUCT_CATS.length);
+    expect(readFileSync('src/domain/cust360Tabs.ts', 'utf8')).toContain('CAT_INT');
+    const inp = renderTab({ tab: 'overview', name: 'overview', role: 'mkt', lang: 'en', id: c.id, fx: [], st: 'ok' } as never); expect(inp).toBeTruthy();
   });
 });

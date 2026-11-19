@@ -20,9 +20,11 @@ import { CHI } from '../../domain/badgeMaps.ts';
 import { dAdd, TODAY } from '../../domain/data/dates.ts';
 import { isActive } from '../../domain/data/derive.ts';
 import { agoLabel, dfmt, dueLabel, idr, oReason, oTitle, oWhat } from '../../domain/data/format.ts';
-import { heldIn, portfolioOf, worth, type Holding, type PortfolioCtx } from '../../domain/products/portfolio.ts';
+import { heldIn, HOLD_COLS, portfolioOf, worth, type Holding, type HoldCol, type PortfolioCtx } from '../../domain/products/portfolio.ts';
 import { infoOf } from '../../domain/products/directory.ts';
-import { PRODUCT_CATS } from '../../domain/products/taxonomy.ts';
+import { PRODUCT_CATS, type ProductCat } from '../../domain/products/taxonomy.ts';
+import { trendCls } from '../../domain/widgets.ts';
+import { moneyCompact, num } from '../products/format';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { ProductName } from '../shared/UserName';
 import type { Customer, SeedData } from '../../domain/data/types.ts';
@@ -68,21 +70,37 @@ function TrendChart({ x, fail, title }: { x: TabCtx; fail: boolean; title: strin
 
 /** One line of a holdings table: a category of the catalogue (Portfolio tab) or a product the customer holds (Products tab). */
 export type HoldRow = { k: string; /** the name of a category (Portfolio tab); a product shows its own name */ label?: string; /** rupiah */ value: number; h?: Holding };
-/** Holdings with an allocation meter (prototype holdTable, rule DA-02); `full` is the list of the products of one category: sub class, risk, units and the date the customer has held it since. */
-export function HoldTable({ c, rows, full, lang }: { c: Customer; rows: readonly HoldRow[]; full: boolean; lang: 'en' | 'id' }) {
-  const { t, prefs } = usePrefs(), ts = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md';
+const COLH: Readonly<Record<HoldCol, string>> = { sub: 'pd.col.sub', risk: 'pr.risk', units: 'pd.h.units', rate: 'pd.ch.rate', value: 'pf.value', unreal: 'pr.unreal', real: 'pr.real', alloc: 'pf.alloc', since: 'pd.h.since' };
+/** A signed amount of rupiah that is green when it is a gain and red when it is a loss (WG-08), with the share of the cost when there is one. */
+function GainLoss({ v, base, lang }: { v: number | null; base?: number; lang: 'en' | 'id' }) {
+  if (v == null) return <>—</>;
+  const pct = base && base > 0 ? ' (' + (v > 0 ? '+' : '') + num(v / base * 100, 1, lang) + '%)' : '';
+  return <span className={trendCls(v)}>{(v > 0 ? '+' : v < 0 ? '−' : '') + moneyCompact(Math.abs(v), lang)}{pct}</span>;
+}
+/** Holdings with an allocation meter (prototype holdTable, rule DA-05). Without `cat` it is the summary of the categories (name, value, allocation); with `cat` it is the table of one category and its columns depend on the class: the product name first, then what that class has (sub class, risk, units, rate, value, unrealized and realized gain or loss), the allocation, and the date held since for the classes where it says something. */
+export function HoldTable({ c, rows, cat, lang }: { c: Customer; rows: readonly HoldRow[]; cat?: ProductCat; lang: 'en' | 'id' }) {
+  const { t, prefs } = usePrefs(), ts = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md', cols: readonly HoldCol[] = cat ? HOLD_COLS[cat] : ['value', 'alloc'];
+  const head = (k: HoldCol) => <th key={k} className={['units', 'rate', 'value', 'unreal', 'real'].includes(k) ? 'num' : undefined}>{t(cat === 'casa' && k === 'value' ? 'pd.th.balance' : COLH[k])}</th>;
+  const cell = (k: HoldCol, x: HoldRow, pc: number) => {
+    const h = x.h, p = h ? infoOf(h.code) : undefined;
+    switch (k) {
+      case 'sub': return <td key={k}>{p ? t('pd.sub.' + p.category + '.' + p.sub) : ''}</td>;
+      case 'risk': return <td key={k}>{p && p.risk ? <Badge label={t('risk.' + riskKeyOf(p.risk))} {...badgeProps('risk', riskKeyOf(p.risk))} /> : '—'}</td>;
+      case 'units': return <td key={k} className="num">{h?.units != null ? num(h.units, 0, lang) : '—'}</td>;
+      case 'rate': return <td key={k} className="num">{p?.m.rate != null ? num(Number(p.m.rate), 2, lang) + '%' : '—'}</td>;
+      case 'value': return <td key={k} className="num">{moneyCompact(x.value, lang)}</td>;
+      case 'unreal': return <td key={k} className="num"><GainLoss v={h && h.cost != null ? h.value - h.cost : null} base={h?.cost ?? undefined} lang={lang} /></td>;
+      case 'real': return <td key={k} className="num"><GainLoss v={h?.realized ?? null} lang={lang} /></td>;
+      case 'alloc': return <td key={k}><div className="rw" style={{ flexWrap: 'nowrap' }}><Meter v={pc} /><span className="mut">{pc}%</span></div></td>;
+      default: return <td key={k}>{h ? dfmt(h.since, lang) : ''}</td>;
+    }
+  };
   return (
     <div className={`tw t-${ts}`}>
       <table style={{ minWidth: 0 }}>
-        <thead><tr><th>{t('tx.product')}</th>{full ? <><th>{t('pd.col.sub')}</th><th>{t('pr.risk')}</th><th className="num">{t('pd.h.units')}</th></> : null}<th className="num">{t('pf.value')}</th><th>{t('pf.alloc')}</th>{full ? <th>{t('pd.h.since')}</th> : null}</tr></thead>
-        <tbody>{rows.map((x) => { const v = x.value, pc = Math.round(v / (c.aum * 1e9) * 100), p = x.h ? infoOf(x.h.code) : undefined; return (
-          <tr key={x.k}>
-            <td>{p ? <ProductName code={p.code} name={lang === 'id' ? p.id : p.en} /> : x.label}</td>
-            {full ? <><td>{p ? t('pd.sub.' + p.category + '.' + p.sub) : ''}</td><td>{p && p.risk ? <Badge label={t('risk.' + riskKeyOf(p.risk))} {...badgeProps('risk', riskKeyOf(p.risk))} /> : '—'}</td><td className="num">{x.h?.units != null ? x.h.units.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US') : '—'}</td></> : null}
-            <td className="num">{idr(v / 1e9, lang)}</td>
-            <td><div className="rw" style={{ flexWrap: 'nowrap' }}><Meter v={pc} /><span className="mut">{pc}%</span></div></td>
-            {full && x.h ? <td>{dfmt(x.h.since, lang)}</td> : null}
-          </tr>); })}
+        <thead><tr><th>{t('tx.product')}</th>{cols.map(head)}</tr></thead>
+        <tbody>{rows.map((x) => { const p = x.h ? infoOf(x.h.code) : undefined, pc = Math.round(x.value / (c.aum * 1e9) * 100); return (
+          <tr key={x.k}><td>{p ? <ProductName code={p.code} name={lang === 'id' ? p.id : p.en} /> : x.label}</td>{cols.map((k) => cell(k, x, pc))}</tr>); })}
         </tbody>
       </table>
     </div>);
@@ -137,7 +155,7 @@ export function PortfolioTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; on
         <CChart id="calloc" title={t('pf.allocT')} q={t('pf.allocQ')} fail={fail} lib={x.chartLib} onRetry={x.onChartRetry} dataKey={'a|' + lang + '|' + c.id + '|' + c.aum + '|' + held.map((h) => h.code + h.value).join(',')} build={(b) => callocOptions(b, cv, held, lang)} />
         <TrendChart x={x} fail={fail} title={t('ov.trend')} />
       </div>
-      <Card title={t('pf.hold')} body={<HoldTable c={c} rows={rows} full={false} lang={lang} />} />
+      <Card title={t('pf.hold')} body={<HoldTable c={c} rows={rows} lang={lang} />} />
     </>);
 }
 
@@ -151,7 +169,7 @@ export function ProductsTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; onT
     <>
       {PRODUCT_CATS.filter((k) => heldIn(held, k).length).map((k) => {
         const l = heldIn(held, k), sum = worth(l);
-        return <Card key={k} title={t('pd.cat.' + k)} actions={<span className="mut">{fill(t('pr.catSum'), { n: l.length, v: idr(sum / 1e9, lang), p: Math.round(sum / (c.aum * 1e9) * 100) })}</span>} body={<HoldTable c={c} rows={l.map((h) => ({ k: h.code, value: h.value, h }))} full lang={lang} />} />;
+        return <Card key={k} title={t('pd.cat.' + k)} actions={<span className="mut">{fill(t('pr.catSum'), { n: l.length, v: moneyCompact(sum, lang), p: Math.round(sum / (c.aum * 1e9) * 100) })}</span>} body={<HoldTable c={c} rows={l.map((h) => ({ k: h.code, value: h.value, h }))} cat={k} lang={lang} />} />;
       })}
     </>);
 }

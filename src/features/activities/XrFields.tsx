@@ -13,8 +13,9 @@ import { currencyOf, fieldShown, formFields, xInit, type XField, type XRec, type
 import { fmtNum } from '../../domain/forms/formatters.ts';
 import { EXEC_CATS, type ProductCat } from '../../domain/products/taxonomy.ts';
 import { infoOf } from '../../domain/products/directory.ts';
-import { isReduce, type Holding } from '../../domain/products/portfolio.ts';
-import { idr } from '../../domain/data/format.ts';
+import { isReduce, showsSince, type Holding } from '../../domain/products/portfolio.ts';
+import { trendCls } from '../../domain/widgets.ts';
+import { moneyCompact } from '../products/format';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { Fld } from '../shared/Fld';
@@ -37,7 +38,7 @@ export function XrForm({ O, kit, onChange }: XrFormProps) {
     if (k === 'order' && cat && isReduce(cat, String(v)) && !kit.held(cat).some((h) => h.code === String(xf.product ?? ''))) xf.product = '';   // a product the customer does not hold cannot be sold
     onChange({ xf, err: '' });
   };
-  const heldOpts: readonly (readonly [string, string])[] = cat ? kit.held(cat).map((h) => { const p = infoOf(h.code); return [h.code, (p ? (lang === 'id' ? p.id : p.en) : h.code) + ' · ' + idr(h.value / 1e9, lang)] as const; }) : [];
+  const heldOpts: readonly (readonly [string, string])[] = cat ? kit.held(cat).map((h) => { const p = infoOf(h.code); return [h.code, (p ? (lang === 'id' ? p.id : p.en) : h.code) + ' · ' + moneyCompact(h.value, lang)] as const; }) : [];
   const heldNow = cat ? kit.held(cat).find((h) => h.code === String(O.xf.product ?? '')) : undefined;
   const label = (f: XField) => t(f.k === 'product' ? 'xr.f.product.' + cat : 'xr.f.' + f.k);
   const err = (k: string) => (sh && xe[k] ? xe[k] : undefined);
@@ -49,7 +50,7 @@ export function XrForm({ O, kit, onChange }: XrFormProps) {
       const sell = !!cat && isReduce(cat, String(O.xf.order ?? '')), opts = sell ? heldOpts : kit.products(cat as ProductCat), cur = sell ? heldNow : undefined;
       return <Fld key={f.k} label={label(f)} err={err(f.k)}><Select opts={[['', t('xr.sel')], ...opts]} val={String(v ?? '')} size="md" aria={label(f)} onChange={(x) => set(f.k, x)} />
         {sell && !opts.length ? <p className="mut">{t('xr.heldNone')}</p> : null}
-        {cur ? <div className="pv box"><span className="fw6">{t('xr.held')}</span><DetailRow label={cur.units != null ? t('pd.h.units') : t('pd.h.since')}>{cur.units != null ? cur.units.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US') : dfmt(cur.since, lang)}</DetailRow><DetailRow label={t('xr.mv')}>{idr(cur.value / 1e9, lang)}</DetailRow>{cur.units != null ? <DetailRow label={t('pd.h.since')}>{dfmt(cur.since, lang)}</DetailRow> : null}</div> : null}
+        {cur ? <div className="pv box"><span className="fw6">{t('xr.held')}</span>{cur.units != null ? <DetailRow label={t('pd.h.units')}>{cur.units.toLocaleString(lang === 'id' ? 'id-ID' : 'en-US')}</DetailRow> : null}<DetailRow label={t('xr.mv')}>{moneyCompact(cur.value, lang)}</DetailRow>{cur.cost != null ? <DetailRow label={t('pr.unreal')}><span className={trendCls(cur.value - cur.cost)}>{(cur.value - cur.cost > 0 ? '+' : cur.value - cur.cost < 0 ? '−' : '') + moneyCompact(Math.abs(cur.value - cur.cost), lang)}</span></DetailRow> : null}{showsSince(cur.cat) ? <DetailRow label={t('pd.h.since')}>{dfmt(cur.since, lang)}</DetailRow> : null}</div> : null}
       </Fld>;
     }
     if (f.type === 'select') return <Fld key={f.k} label={label(f)} err={err(f.k)}><Select opts={f.opts!.map((o) => [o, t('xr.o.' + f.k + '.' + o)] as const)} val={String(v ?? '')} size="md" aria={label(f)} onChange={(x) => set(f.k, x)} /></Fld>;
