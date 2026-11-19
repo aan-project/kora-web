@@ -116,5 +116,12 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
       await dw.locator('#ou-why').click(); await page.locator('[role="listbox"] [role="option"]').nth(1).click(); await page.waitForTimeout(300);
       await dw.screenshot({ path: `${OUT}outcome-followup-${tag}.png`, animations: 'disabled' });
     });
+    // 2.138.0 (RS-06..RS-08): the card Response history on the Overview of Customer 360 (the seed has no customer with three interactions, so it shows the waiting line)
+    test(`customer response history ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'rm', '#/customers/CUS-0005', theme);
+      const card = page.locator('.card', { hasText: 'Response history' }).first(); await card.waitFor(); await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+      await card.screenshot({ path: `${OUT}customer-response-history-${tag}.png`, animations: 'disabled' });
+    });
   }
 }

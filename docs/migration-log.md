@@ -1367,3 +1367,6 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 
 ## 2.137.0 (2026-11-19): respons nasabah, tahap 1
 Alasan nasabah (daftar baku, opsional) dan jam tindak lanjut di formulir Outcome (rules RS-01 sampai RS-05). Tanpa komponen baru dan tanpa perubahan CSS. Golden dan snapshot: diperiksa di bagian verifikasi.
+
+## 2.138.0 (2026-11-19): respons nasabah, tahap 2
+Kartu Riwayat respons di Overview Customer 360 dan saran kanal dan jam di Take Action (rules RS-06 sampai RS-10). Tanpa komponen baru dan tanpa perubahan CSS. Golden cust360tabs: kartu baru dikeluarkan dari markup yang dibandingkan. Snapshot visual: lihat bagian verifikasi.

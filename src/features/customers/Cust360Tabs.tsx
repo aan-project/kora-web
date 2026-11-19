@@ -24,6 +24,7 @@ import { holdings } from '../../domain/data/seed.ts';
 import type { Customer, SeedData } from '../../domain/data/types.ts';
 import { riskScore } from '../../domain/customers.ts';
 import { engOf } from '../../domain/marketing/audience.ts';
+import { respHistory } from '../../domain/response/history.ts';
 import { rxFor, type RxEnv } from '../../domain/rx/engine.ts';
 import { rxTitle } from '../../domain/rx/title.ts';
 import { fill } from '../../i18n/fill.ts';
@@ -87,6 +88,7 @@ export function OverviewTab({ x }: { x: TabCtx }) {
   const txt = ch <= -5 ? fill(t('ov.insight.down'), { n: Math.abs(ch) }) : ch >= 5 ? fill(t('ov.insight.up'), { n: ch }) : fill(t('ov.insight.flat'), { n: ch });
   const rel = ch <= -5 ? (ao ? fill(t('ov.insight.rel'), { t: oTitle(ao, lang) }) : t('ov.insight.none')) : '';
   const eg = (flags.enEmpty ? [] : engOf(c.id, D, lang)).filter((e) => !e.sched).slice(0, 3);
+  const rs = respHistory(c.id, D.OUTS, D.ACTS, D.OPPS);   // rules RS-06 to RS-08
   return (
     <>
       {flags.partial ? <Alert intent="warning" text={t('ov.partial')} /> : null}
@@ -97,6 +99,16 @@ export function OverviewTab({ x }: { x: TabCtx }) {
         body={eg.length ? eg.map((e, i) => (
           <div className="c3e" key={i}><span className="ci"><Icon name={CHI[e.ch]!} /></span><span className="m"><span className="fw6">{e.act}</span><span className="mut">{t('ch.' + e.ch)} · {agoLabel(e.date, lang)}</span></span>{e.out ? <OutBadge k={e.out} size="sm" /> : null}</div>))
           : <EmptyState size="sm" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />
+      {/* RS-06 to RS-08: what the recorded outcomes say about how and when to contact him; structured fields only, a suggestion and not a rating */}
+      <Card title={t('rs.title')} body={<>
+        <DetailRow label={t('rs.n')}>{rs.n}</DetailRow>
+        {rs.enough && (rs.why || rs.channel || rs.time) ? <>
+          {rs.why ? <DetailRow label={t('rs.why')}>{t('out.why.' + rs.why)}</DetailRow> : null}
+          {rs.channel ? <DetailRow label={t('rs.ch')}><Badge label={t('ch.' + rs.channel)} {...badgeProps('channel', rs.channel)} /></DetailRow> : null}
+          {rs.time ? <DetailRow label={t('rs.time')}>{rs.time}</DetailRow> : null}
+        </> : <p className="mut">{rs.enough ? t('rs.none') : fill(t('rs.wait'), { n: rs.n })}</p>}
+        <p className="mut">{t('rs.note')}</p>
+      </>} />
     </>);
 }
 

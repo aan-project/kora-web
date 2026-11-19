@@ -5576,5 +5576,14 @@
  "out.why.other": "Alasan lain",
  "hint.why": "Opsional. Pilih alasan terdekat yang disampaikan nasabah; membantu merencanakan kontak berikutnya dan menunjukkan mengapa suatu aturan ditolak. Jangan mencatat keadaan pribadi.",
  "out.fuTime": "Jam dihubungi kembali",
- "hint.fuTime": "Jam yang diminta nasabah untuk dihubungi. Aktivitas tindak lanjut diatur pada jam ini; tanpa ini jamnya 09:00."
+ "hint.fuTime": "Jam yang diminta nasabah untuk dihubungi. Aktivitas tindak lanjut diatur pada jam ini; tanpa ini jamnya 09:00.",
+ "rs.title": "Riwayat respons",
+ "rs.n": "Interaksi",
+ "rs.why": "Alasan paling sering",
+ "rs.ch": "Paling merespons lewat",
+ "rs.time": "Jam yang biasa",
+ "rs.wait": "Pola muncul setelah 3 interaksi dalam 12 bulan terakhir. Sejauh ini: {n}.",
+ "rs.none": "Belum ada pola yang jelas.",
+ "rs.note": "Dibuat hanya dari hasil yang dicatat. Ini saran untuk kontak berikutnya, bukan penilaian nasabah.",
+ "take.sug": "Disarankan dari respons sebelumnya: {ch}, sekitar {at}. Anda bisa mengubahnya."
 }

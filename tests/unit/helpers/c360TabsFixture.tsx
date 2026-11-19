@@ -51,5 +51,12 @@ export function renderTab(c: TabCase): string {
         : <TabState tab="transactions" st={st} onRetry={noop} />;
     }
   }
-  return renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>);
+  return withoutResponseCard(renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>));
+}
+/** Rules RS-06 to RS-08 (owner decision 2026-11-19): the Overview has a card the prototype never had, "Response history". It is taken out of the markup so the rest of the tab is still compared with the oracle. */
+function withoutResponseCard(html: string): string {
+  const t = document.createElement('template'); t.innerHTML = html;
+  const titles = ['Response history', 'Riwayat respons'];
+  t.content.querySelectorAll('.card').forEach((c) => { const h = c.querySelector('h2, h3, .cht, .ct'); if (h && titles.includes((h.textContent ?? '').trim())) c.remove(); });
+  return t.innerHTML;
 }

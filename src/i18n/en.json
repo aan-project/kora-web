@@ -5576,5 +5576,14 @@
  "out.why.other": "Other reason",
  "hint.why": "Optional. Pick the closest reason the customer gave; it helps plan the next contact and shows why a rule is declined. Do not record personal circumstances.",
  "out.fuTime": "Call-back time",
- "hint.fuTime": "The time the customer asked to be contacted. The follow-up activity is set to this time; without it the time is 09:00."
+ "hint.fuTime": "The time the customer asked to be contacted. The follow-up activity is set to this time; without it the time is 09:00.",
+ "rs.title": "Response history",
+ "rs.n": "Interactions",
+ "rs.why": "Most common reason",
+ "rs.ch": "Answers best by",
+ "rs.time": "Usual time",
+ "rs.wait": "A pattern shows after 3 interactions in the last 12 months. So far: {n}.",
+ "rs.none": "No clear pattern yet.",
+ "rs.note": "Built only from recorded outcomes. It is a suggestion for the next contact, not a rating of the customer.",
+ "take.sug": "Suggested from past responses: {ch}, around {at}. You can change it."
 }
