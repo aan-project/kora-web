@@ -5564,5 +5564,17 @@
  "pc.popen": "Show product {n}",
  "pc.pcode": "Product code",
  "pc.issuer": "Issuer",
- "pc.pview": "View product"
+ "pc.pview": "View product",
+ "out.why": "Reason",
+ "out.why.none": "Not stated",
+ "out.why.busy": "Not a good time (busy)",
+ "out.why.no_need": "No need yet",
+ "out.why.other_provider": "Already has it elsewhere",
+ "out.why.risk_concern": "Concerned about the risk",
+ "out.why.low_return": "The return is not attractive",
+ "out.why.need_info": "Needs more information",
+ "out.why.other": "Other reason",
+ "hint.why": "Optional. Pick the closest reason the customer gave; it helps plan the next contact and shows why a rule is declined. Do not record personal circumstances.",
+ "out.fuTime": "Call-back time",
+ "hint.fuTime": "The time the customer asked to be contacted. The follow-up activity is set to this time; without it the time is 09:00."
 }

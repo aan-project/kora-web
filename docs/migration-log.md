@@ -1364,3 +1364,6 @@ Keputusan owner 2026-11-01, pembersihan setelah tahap 3 (changelog 2.11): KPI Ho
 - Visual baselines updated (2026-11-18): 2.133.0: the Badge page shows the intents only, the drawer animation is a plain slide again (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
 
 - Visual baselines updated (2026-11-18): 2.133.0: the Badge page shows the intents only (the rule text without an icon), the drawer animation is a plain slide again (480 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+
+## 2.137.0 (2026-11-19): respons nasabah, tahap 1
+Alasan nasabah (daftar baku, opsional) dan jam tindak lanjut di formulir Outcome (rules RS-01 sampai RS-05). Tanpa komponen baru dan tanpa perubahan CSS. Golden dan snapshot: diperiksa di bagian verifikasi.

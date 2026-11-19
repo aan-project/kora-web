@@ -5564,5 +5564,17 @@
  "pc.popen": "Tampilkan produk {n}",
  "pc.pcode": "Kode produk",
  "pc.issuer": "Penerbit",
- "pc.pview": "Lihat produk"
+ "pc.pview": "Lihat produk",
+ "out.why": "Alasan",
+ "out.why.none": "Tidak disebutkan",
+ "out.why.busy": "Waktu kurang tepat (sibuk)",
+ "out.why.no_need": "Belum butuh",
+ "out.why.other_provider": "Sudah punya di tempat lain",
+ "out.why.risk_concern": "Khawatir soal risiko",
+ "out.why.low_return": "Imbal hasil kurang menarik",
+ "out.why.need_info": "Perlu informasi lebih",
+ "out.why.other": "Alasan lain",
+ "hint.why": "Opsional. Pilih alasan terdekat yang disampaikan nasabah; membantu merencanakan kontak berikutnya dan menunjukkan mengapa suatu aturan ditolak. Jangan mencatat keadaan pribadi.",
+ "out.fuTime": "Jam dihubungi kembali",
+ "hint.fuTime": "Jam yang diminta nasabah untuk dihubungi. Aktivitas tindak lanjut diatur pada jam ini; tanpa ini jamnya 09:00."
 }

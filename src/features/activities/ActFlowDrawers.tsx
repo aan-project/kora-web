@@ -4,7 +4,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { DetailRow } from '../../design-system/components/Card';
 import { DateField, RichSelect } from '../../design-system/components/Pickers';
-import { joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
+import { DEFAULT_TIME, joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
 import { Badge } from '../../design-system/components/Badge';
 import { badgeProps } from '../../domain/badgeIcons';
 import { OutBadge, StBadge } from '../../design-system/components/DomainBadges';
@@ -15,7 +15,7 @@ import { IconTile } from '../../design-system/components/Hints';
 import { Icon } from '../../design-system/components/Icon';
 import { AlertAction } from '../../design-system/components/States';
 import { CHI } from '../../domain/badgeMaps';
-import { OUT_FACE, OUT_PICK, analytics, outErr, rscErr, type OutForm, type RscForm } from '../../domain/activities';
+import { OUT_FACE, OUT_PICK, OUT_WHY, analytics, outErr, rscErr, whyApplies, type OutForm, type RscForm } from '../../domain/activities';
 import { TODAY } from '../../domain/data/dates.ts';
 import { rpv } from '../../domain/data/format.ts';
 import type { Activity, Customer, Opportunity, Outcome } from '../../domain/data/types.ts';
@@ -86,7 +86,9 @@ export function OutcomeDrawer({ O, A, o, customer, opps, acts, outs, catalog, on
       <div className="pv box"><DetailRow label={t('out.cust')}><span className="fw6"><CustomerName name={customer.name} id={customer.id} /></span></DetailRow><DetailRow label={t('out.action')}>{aTitle(A, lang)}</DetailRow><DetailRow label={t('out.chan')}><Badge label={t('ch.' + A.ch)} {...badgeProps('channel', A.ch)} /></DetailRow></div>
       <Fld label={t('out.outcome')} err={sh ? E.outcome : undefined}><RichSelect id="ou-outcome" ph={t('out.sel')} opts={OUT_PICK.map((k) => ({ v: k, label: t('out.' + k), desc: t(k === 'agreed' && xrOpen ? 'xr.agreedBlocked' : 'out.d.' + k), disabled: k === 'agreed' && !!xrOpen && O.outcome !== 'agreed', ...OUT_FACE[k] }))} val={O.outcome} size="md" aria={t('out.outcome')} onChange={onPick} /></Fld>
       {O.outcome === 'agreed' && xr ? <XrForm O={O} kit={xr} onChange={onChange} /> : null}
+      {whyApplies(O.outcome) ? <Select id="ou-why" opt label={t('out.why')} hint={t('hint.why')} opts={[['', t('out.why.none')], ...OUT_WHY.map((k) => [k, t('out.why.' + k)] as const)]} val={O.why} size="md" onChange={(v) => onChange({ why: v })} /> : null}
       <Textarea id="ou-rem" opt label={t('out.remarks')} val={O.remarks} err={sh && E.remarks ? 'v.max' : ''} max={500} onChange={(v) => onChange({ remarks: v })} />
       <DateField id="ou-fu" req={O.outcome === 'follow_up'} opt={O.outcome !== 'follow_up'} hint={t('hint.fu')} label={t('out.fu')} from={O.nextFu} min={TODAY} err={sh && E.nextFu ? t(E.nextFu) : ''} onChange={(f) => onChange({ nextFu: f })} />
+      {O.outcome === 'follow_up' ? <Select id="ou-fut" opt label={t('out.fuTime')} hint={t('hint.fuTime')} opts={[['', DEFAULT_TIME + ' (' + t('out.why.none') + ')'], ...TIME_OPTS]} val={O.fuTime} size="md" onChange={(v) => onChange({ fuTime: v })} /> : null}
     </Drawer>);
 }

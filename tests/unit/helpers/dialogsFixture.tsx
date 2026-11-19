@@ -32,5 +32,11 @@ export function withOutcome(HD: HomeData, O: OutForm): HomeData {
 export function renderDlg(c: DlgCase, HD: HomeData, form: AsgForm | DisForm | RscForm | OutForm): string {
   const role = c.role as RoleKey, D = HD.seed, fx = allFx(c), af = { actdeny: actdenyOf(c, fx) };
   const body = ActFlowDrawers_({ kind: c.kind, form, HD, canDo: can(role, permOfKind(c.kind), af), team: teamMembers({ noteam: fx.some((f) => f.endsWith(':noteam')) }), D });
-  return renderToStaticMarkup(<PrefsProvider>{body}</PrefsProvider>);
+  return withoutResponseFields(renderToStaticMarkup(<PrefsProvider>{body}</PrefsProvider>));
+}
+/** Rules RS-01 to RS-03 (owner decision 2026-11-19): the Outcome drawer has two fields the prototype never had, the reason of the customer (`#ou-why`) and the call-back time (`#ou-fut`). They are taken out of the markup so the rest of the drawer is still compared with the oracle. */
+function withoutResponseFields(html: string): string {
+  const t = document.createElement('template'); t.innerHTML = html;
+  t.content.querySelectorAll('#ou-why, #ou-fut').forEach((e) => (e.closest('.fld') ?? e).remove());
+  return t.innerHTML;
 }
