@@ -1,5 +1,5 @@
 // Visual sweep (principles.md "Design system changes"): screenshots of every changed area at 1440 and 390, light and dark, into test-results/shots/. Run: SHOTS=1 npx playwright test tests/e2e/visualSweep.spec.ts
-import { test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test.skip(!process.env.SHOTS, 'set SHOTS=1 to take the screenshots');
 const NAME: Record<string, string> = { rm: 'Andi Wijaya', adm: 'Fikri Ramadhan' };
@@ -122,6 +122,14 @@ for (const vp of [{ w: 1440, h: 900 }, { w: 390, h: 844 }]) {
       await start(page, 'rm', '#/customers/CUS-0005', theme);
       const card = page.locator('.card', { hasText: 'Response history' }).first(); await card.waitFor(); await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
       await card.screenshot({ path: `${OUT}customer-response-history-${tag}.png`, animations: 'disabled' });
+    });
+    // 2.142.0 (RS-11): the RM turned the pattern off for this customer
+    test(`customer response history off ${tag}`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.w, height: vp.h });
+      await start(page, 'rm', '#/customers/CUS-0005', theme);
+      await page.evaluate(() => localStorage.setItem('kora.react.respoff', JSON.stringify(['CUS-0005']))); await page.reload();
+      const card = page.locator('.card', { hasText: 'Response history' }).first(); await card.waitFor(); await expect(card.getByText('Turned off by the RM')).toBeVisible(); await card.scrollIntoViewIfNeeded(); await page.waitForTimeout(400);
+      await card.screenshot({ path: `${OUT}customer-response-history-off-${tag}.png`, animations: 'disabled' });
     });
   }
 }

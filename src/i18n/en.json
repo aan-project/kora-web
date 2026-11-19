@@ -5601,5 +5601,8 @@
  "rs.wait": "A pattern shows after 3 interactions in the last 12 months. So far: {n}.",
  "rs.none": "No clear pattern yet.",
  "rs.note": "Built only from recorded outcomes. It is a suggestion for the next contact, not a rating of the customer.",
- "take.sug": "Suggested from past responses: {ch}, around {at}. You can change it."
+ "take.sug": "Suggested from past responses: {ch}, around {at}. You can change it.",
+ "rs.turnOff": "Turn off for this customer",
+ "rs.turnOn": "Turn on again",
+ "rs.off": "Turned off by the RM for this customer. Take Action does not suggest a channel or time."
 }
