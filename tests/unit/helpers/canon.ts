@@ -6,6 +6,7 @@
 // design-system page's data-act=dsgo / dslogclear (handled with that page). Whitespace-only text nodes are ignored too.
 // <x-raw> is a transparent wrapper used by tests to inject HTML-string props. An element with data-user (the profile-card trigger of a user name, rule UN-01) is transparent too.
 import { dictionaries } from '../../../src/i18n';
+import { legacyApproval } from './approvalLegacy';
 import { legacyVars } from './legacy';
 const KEEP_DATA = new Set(['data-tip', 'data-l']);
 const ignored = (name: string) => name.startsWith('data-') && !KEEP_DATA.has(name);
@@ -242,9 +243,22 @@ function maskRecSwitches(root: ParentNode): void {
   root.querySelectorAll('.srl').forEach((e) => { if (e.querySelector('[id^="srd-rec-"], x-opt')) e.remove(); });
 }
 
+/** Rule RL-02 (owner decision 2026-11-19): a Branch Manager approves and an Administrator publishes, so what the oracle (the prototype) shows for the Administrator's decision is not there any more. Removed from both sides:
+ *  the status "Approved" in a filter, and the Home reminder of the decision (the Administrator's proposals in the oracle, the approved rules to publish now). The rest of the page is still compared. */
+function foldApproval(root: ParentNode) {
+  root.querySelectorAll('option[value="approved"]').forEach((o) => o.remove());
+  root.querySelectorAll('.srps').forEach((x) => x.remove());   // the flow of the proposal has a fourth step, Approved
+  const BTN = ['Reject', 'Publish', 'Approve', 'Propose', 'Resubmit', 'Tolak', 'Terbitkan', 'Setujui', 'Usulkan', 'Ajukan ulang'];   // who may reject, approve or publish moved from the Administrator to the Branch Manager and the Administrator
+  root.querySelectorAll('button[aria-label]').forEach((x) => { if (BTN.includes(x.getAttribute('aria-label') ?? '')) x.remove(); });
+  root.querySelectorAll('.card').forEach((c) => { const h = c.querySelector(':scope > .ch h2, :scope > .ch h3, :scope > h2, :scope > h3, :scope > .ch .t')?.textContent?.trim() ?? ''; if (['Decision', 'Keputusan'].includes(h) || (['Publish', 'Terbitkan'].includes(h) && c.querySelector('#srv-reason, .rw') !== null && !c.querySelector('table'))) c.remove(); });
+  const T = ['Proposals waiting for your decision', 'Approved rules waiting to be published', 'Usulan menunggu keputusan Anda', 'Rule yang disetujui, menunggu diterbitkan'];
+  root.querySelectorAll('.rem').forEach((r) => { const ti = r.querySelector('.rt, .t, b, strong')?.textContent ?? r.textContent ?? ''; if (T.some((x) => ti.includes(x))) r.remove(); });
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
-  t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  t.innerHTML = legacyApproval(legacyVars(html));   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  foldApproval(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
   unifyDates(t.content);
@@ -255,6 +269,7 @@ export function canon(html: string): string {
   unifyChoices(t.content);
   trendColours(t.content);
   unifyBadges(t.content);
+  t.content.querySelectorAll('.dsv > .bdg-c').forEach((b) => { if (['Approved', 'Disetujui'].includes(b.textContent?.trim() ?? '')) b.remove(); });   // the Design page lists every rule status; Approved is new (RL-02, 2026-11-19)
   unifyChips(t.content);
   foldButtonCounts(t.content);
   maskHoldings(t.content);

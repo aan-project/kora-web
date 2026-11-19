@@ -49,7 +49,7 @@ export interface RuleEditorActions {
   /** the Recommendation candidates commands; only the provider-backed editor has them (rule RC-11) */ rc?: RcActions;
   /** rules FT-04, FT-05: the negation of a group and the reference of a condition to a field; the provider-backed editor has them */ onNot?(gid: string): void; onRefMode?(id: string, on: boolean): void; onRefPick?(id: string, f: string): void; onRefK?(id: string, raw: string): void;
   /** rules UI-02 to UI-04: the evaluation per entity (the scope, the relation blocks, the group "Any of"); the provider-backed editor has them */ sc?: ScopeActions;
-  onViewResult(): void; onSave(): void; onSubmit(): void; onPublish(): void; onRetry(): void; onReload(): void;
+  onViewResult(): void; onSave(): void; onSubmit(): void; onRetry(): void; onReload(): void;
 }
 export interface RuleEditorProps { ctx: SrListCtx; S: SrEditorState; weights: RxWeights; hidden: ReadonlySet<string>; stDir?: string | null; deny: boolean; menuId?: string; A: RuleEditorActions }
 
@@ -212,7 +212,7 @@ export function RuleEditorView(p: RuleEditorProps) {
   if (S.id && (!ex || !srVisible(ex, role, actor))) return gone();
   if (!S.id && !roleHas(role, 'sig.propose')) return gone(t('sr.noEditD'));
   if (ex && !srCanEdit(ex, role, actor) && !S.done) {
-    const w = srWork(ex), why = w && w.status === 'proposed' ? 'sr.noEditRev' : w && w.owner !== actor ? 'sr.noEditOwn' : 'sr.noEditD';
+    const w = srWork(ex), why = w && ['proposed', 'approved'].includes(w.status) ? 'sr.noEditRev' : w && w.owner !== actor ? 'sr.noEditOwn' : 'sr.noEditD';
     return <Card body={<ErrorState size="lg" icon="lock" title={t('sr.noEditT')} desc={fill(t(why), { n: w ? w.owner : ex.owner })} cta={<LinkButton label={t('tbl.view')} href={'#/rules/' + ex.id} type="outlined" intent="neutral" />} />} />;
   }
   if (S.done) {
@@ -273,11 +273,10 @@ export function RuleEditorView(p: RuleEditorProps) {
       <Input id="srd-stale" req label={t('sr.f.stale')} val={S.stale} err={et('stale')} suf={t('sr.u.d')} onChange={(v) => A.onForm('stale', v)} inputProps={{ inputMode: 'numeric' }} />
       <Input id="srd-cap" req label={t('sr.f.cap')} val={S.cap} err={et('cap')} onChange={(v) => A.onForm('cap', v)} inputProps={{ inputMode: 'numeric' }} /></div>
     <Fld label={t('sr.f.miss')} err="" req><Select opts={[['ne', t('sr.miss.ne')], ['nm', t('sr.miss.nm')]]} val={S.miss} size="md" aria={t('sr.f.miss')} onChange={(v) => A.onForm('miss', v)} /></Fld><p className="mut">{t('sr.miss.d')}</p></>} />;
-  const resub = !!w && w.status === 'rejected', direct = roleHas(role, 'sig.publish');
+  const resub = !!w && w.status === 'rejected';
   const noPerm = !canP('sig.propose'), why0 = S.busy ? t('sr.dis.busy') : noPerm ? t('sr.dis.perm') : '', blk = sh && F.nErr ? t(F.nErr === 1 ? 'sr.bar.blk1' : 'sr.bar.blk').replace('{n}', String(F.nErr)) : '';
   const barMsg = why0 || blk || (dirty ? t('sr.unsaved') : (isNew ? t('sr.bar.new') : t('sr.saved')));
-  const subBtn = direct ? <Button label={S.busy ? t('sr.saving') : t(S.flood ? 'sr.pubAny' : 'sr.pub')} iconRight="publish" disabled={S.busy || !canP('sig.publish')} title={S.busy ? t('sr.dis.busy') : !canP('sig.publish') ? t('sr.dis.perm') : ''} onClick={A.onPublish} />
-    : <Button label={S.busy ? t('sr.saving') : t(resub ? 'sr.resubmit' : 'sr.submit')} iconRight="send" disabled={S.busy || !canP('sig.propose')} title={why0} onClick={A.onSubmit} />;   // an Administrator publishes directly; the other roles propose (rule RL-02)
+  const subBtn = <Button label={S.busy ? t('sr.saving') : t(resub ? 'sr.resubmit' : 'sr.submit')} iconRight="send" disabled={S.busy || !canP('sig.propose')} title={why0} onClick={A.onSubmit} />;   // every role sends a rule for approval; a Branch Manager approves and an Administrator publishes (rule RL-02)
   const bar = <div className="odbar st" role="region" aria-label={t('sr.bar.t')}><div className="odbar-r"><span className="odbar-ic"><Icon name={dirty ? 'edit_note' : 'task_alt'} /></span>
     <div className="m"><div className="odbar-l"><span className="fw6">{S.name.trim() || t('sr.titleN')}</span>{ex ? <span className="mut">{ex.id}</span> : null}</div><div className="odbar-t mut" role="status">{barMsg}</div></div></div>
     <div className="odbar-a"><Button label={t('sr.viewRes')} icon="play_arrow" type="outlined" intent="neutral" disabled={S.busy} title={S.busy ? t('sr.dis.busy') : ''} onClick={A.onViewResult} />

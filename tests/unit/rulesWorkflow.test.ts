@@ -1,6 +1,7 @@
 // M12 slice 12.2: Signal-rules validation, findings, readiness, permissions and every workflow command equal the prototype's
 // (baseline/golden/rules-workflow.json, tools/m12_capture_workflow.py): resulting rules, toasts, activity-log entries, error keys, hand-over (navigation / confirm).
 import { describe, expect, it } from 'vitest';
+import { itOracle } from './helpers/rl02';
 import golden from '../../baseline/golden/rules-workflow.json';
 import { createSeed } from '../../src/domain/data/seed.ts';
 import { translate } from '../../src/i18n';
@@ -60,7 +61,7 @@ function runCase(c: any): { rules: SrRule[]; outs: SrOut[]; S?: any; chk?: any; 
 }
 
 describe('workflow commands equal the oracle', () => {
-  g.cmd.forEach((c: any, i: number) => it(`${i} ${c.kind} ${c.call} ${c.s.role} ${JSON.stringify(c.s.fx || [])}`, () => {
+  g.cmd.forEach((c: any, i: number) => itOracle('rulesWorkflow', `${i} ${c.kind} ${c.call} ${c.s.role} ${JSON.stringify(c.s.fx || [])}`, () => {
     const r = runCase(c), outs = r.outs;
     expect(json(r.rules)).toEqual(c.sr);
     expect(srUidGet()).toBe(c.uid);
@@ -112,7 +113,7 @@ describe('validation, findings and readiness equal the oracle', () => {
 });
 
 describe('visibility, edit rights, row menu, primary action, queue', () => {
-  g.vis.forEach((v: any) => it(`${v.role}`, () => {
+  g.vis.forEach((v: any) => itOracle('rulesWorkflow', `${v.role}`, () => {
     const rules = srSeed(), actor = v.sess;
     expect(actor).toBe(v.actor);
     expect(rules.map((r) => W.srVisible(r, v.role, actor))).toEqual(v.vis);

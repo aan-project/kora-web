@@ -1,0 +1,137 @@
+// The Branch Manager approves and the Administrator publishes a rule (rule RL-02, owner decision 2026-11-19), so some texts of the rule pages changed. The oracle goldens (the prototype's markup) keep the old words:
+// a text that is compared with an oracle is read back with the old wording first. Generated from the changed keys of src/i18n; the new wording itself is guarded by tests/unit/rules/approval.rules.test.tsx.
+const PAIRS: readonly (readonly [string, string])[] = [
+ [
+  "Approve or reject rule proposals",
+  "Approve, reject or request changes"
+ ],
+ [
+  "Your proposals, waiting for approval or publishing",
+  "Your proposals, with an Administrator"
+ ],
+ [
+  "A Branch Manager will approve it or reject it with a reason; then an Administrator publishes it. You can follow the status on the rule page.",
+  "An Administrator will publish it or reject it with a reason. You can follow the status on the rule page."
+ ],
+ [
+  "Build rules and send them for approval. A Branch Manager approves or rejects each proposal and you publish what was approved. A published version is never overwritten; editing it creates a new draft version.",
+  "Build rules and publish them. Proposals from the other roles wait for you: publish them or reject them with a reason. A published version is never overwritten; editing it creates a new draft version."
+ ],
+ [
+  "Create a rule when you see a pattern in the field. A Branch Manager approves it or rejects it with a reason, and an Administrator publishes it. A Branch Manager also decides on the proposals of others. You can test the result before you send it.",
+  "Create a rule when you see a pattern in the field. An Administrator publishes it or rejects it with a reason. You can test the result before you send it."
+ ],
+ [
+  "This proposal is waiting for a Branch Manager or an Administrator. Editing is locked until it is decided.",
+  "This proposal is waiting for an Administrator. Editing is locked until it is decided."
+ ],
+ [
+  "Build the rule, check View result, then save a draft or send it for approval. After a Branch Manager approves it, you publish it; publishing takes effect at the next daily run.",
+  "Build the rule, check View result, then save a draft or publish it. Publishing takes effect at the next daily run."
+ ],
+ [
+  "Save a draft and check its result. A Branch Manager decides and an Administrator publishes; nothing changes for other users until the rule is published.",
+  "Save a draft and check its result. An Administrator decides; nothing changes for other users until the rule is published."
+ ],
+ [
+  "The Branch Manager and the Administrator see the same validation and readiness as the author.",
+  "An Administrator sees the same validation and readiness as the author."
+ ],
+ [
+  "An Administrator publishes a rule once a Branch Manager has approved it.",
+  "An Administrator publishes a rule directly."
+ ],
+ [
+  "Waiting for a Branch Manager",
+  "Waiting for an Administrator"
+ ],
+ [
+  "A Branch Manager approves it or rejects it with a reason.",
+  "An Administrator publishes it or rejects it with a reason."
+ ],
+ [
+  "Draft, not live yet. Finish the rule, then send it for approval.",
+  "Draft, not live yet. Finish the rule, then propose it to an Administrator."
+ ],
+ [
+  "Waiting for a Branch Manager, who approves it or rejects it with a reason.",
+  "Waiting for an Administrator, who publishes it or rejects it with a reason."
+ ],
+ [
+  "Rejected by a Branch Manager. Read the reason, change the rule and send it again.",
+  "Rejected by an Administrator. Read the reason, change the rule and send it again."
+ ],
+ [
+  "Your proposal · waiting for a Branch Manager",
+  "Your proposal · waiting for an Administrator"
+ ],
+ [
+  "Menyetujui atau menolak usulan rule",
+  "Setujui, tolak, atau minta revisi"
+ ],
+ [
+  "Usulan Anda, menunggu persetujuan atau penerbitan",
+  "Usulan Anda, di tangan Administrator"
+ ],
+ [
+  "Branch Manager akan menyetujuinya atau menolaknya dengan alasan; setelah itu Admin menerbitkannya. Anda dapat mengikuti statusnya di halaman rule.",
+  "Admin akan menerbitkannya atau menolaknya dengan alasan. Anda dapat mengikuti statusnya di halaman rule."
+ ],
+ [
+  "Buat rule dan kirim untuk disetujui. Branch Manager menyetujui atau menolak tiap usulan dan Anda menerbitkan yang sudah disetujui. Versi terbit tidak pernah ditimpa; mengeditnya membuat versi draft baru.",
+  "Buat rule dan terbitkan. Usulan dari peran lain menunggu Anda: terbitkan atau tolak dengan alasan. Versi yang sudah terbit tidak pernah ditimpa; mengubahnya membuat versi draft baru."
+ ],
+ [
+  "Buat rule saat Anda melihat pola di lapangan. Branch Manager menyetujuinya atau menolaknya dengan alasan, lalu Admin menerbitkannya. Branch Manager juga memutuskan usulan orang lain. Anda dapat menguji hasilnya sebelum mengirim.",
+  "Buat rule saat Anda melihat pola di lapangan. Admin menerbitkannya atau menolaknya dengan alasan. Anda dapat menguji hasilnya sebelum mengirim."
+ ],
+ [
+  "Usulan ini menunggu Branch Manager atau Admin. Pengeditan dikunci sampai ada keputusan.",
+  "Usulan ini menunggu Admin. Pengeditan dikunci sampai ada keputusan."
+ ],
+ [
+  "Buat rule, cek View result, lalu simpan draft atau kirim untuk disetujui. Setelah Branch Manager menyetujuinya, Anda menerbitkannya; penerbitan berlaku pada run harian berikutnya.",
+  "Susun rule, cek Lihat hasil, lalu simpan draft atau terbitkan. Penerbitan berlaku pada run harian berikutnya."
+ ],
+ [
+  "Simpan draft dan cek hasilnya. Branch Manager memutuskan dan Admin menerbitkan; tidak ada yang berubah bagi pengguna lain sampai rule diterbitkan.",
+  "Simpan draft dan cek hasilnya. Admin memutuskan; tidak ada yang berubah bagi pengguna lain sampai rule diterbitkan."
+ ],
+ [
+  "Branch Manager dan Admin melihat validasi dan kesiapan yang sama dengan penulis.",
+  "Admin melihat validasi dan kesiapan yang sama dengan penulis."
+ ],
+ [
+  "Admin menerbitkan rule setelah Branch Manager menyetujuinya.",
+  "Admin menerbitkan rule secara langsung."
+ ],
+ [
+  "Menunggu Branch Manager",
+  "Menunggu Admin"
+ ],
+ [
+  "Branch Manager menyetujuinya atau menolaknya dengan alasan.",
+  "Admin menerbitkannya atau menolaknya dengan alasan."
+ ],
+ [
+  "Draft, belum aktif. Selesaikan rule, lalu kirim untuk disetujui.",
+  "Draft, belum aktif. Selesaikan rule, lalu usulkan ke Admin."
+ ],
+ [
+  "Menunggu Branch Manager, yang menyetujuinya atau menolaknya dengan alasan.",
+  "Menunggu Admin, yang menerbitkannya atau menolaknya dengan alasan."
+ ],
+ [
+  "Ditolak Branch Manager. Baca alasannya, ubah rule, lalu kirim lagi.",
+  "Ditolak Admin. Baca alasannya, ubah rule, lalu kirim lagi."
+ ],
+ [
+  "Usulan Anda · menunggu Branch Manager",
+  "Usulan Anda · menunggu Administrator"
+ ]
+];
+/** The Branch Manager has two permissions more (`sig.approve`, `log.view.branch`): the role line of the Administrator Home counts 20 in the oracle. */
+const PERMS: readonly (readonly [string, string])[] = [['9 menus · 22 permissions', '9 menus · 20 permissions'], ['9 menu · 22 izin', '9 menu · 20 izin']];
+const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** The text with the new wording of the approval flow written as the old one (plain and HTML-escaped), the longest text first. */
+export const legacyApproval = (s: string): string => [...PAIRS, ...PERMS].slice().sort((x, y) => y[0].length - x[0].length).reduce((a, [n, o]) => a.split(n).join(o).split(esc(n)).join(esc(o)), s);

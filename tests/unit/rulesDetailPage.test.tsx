@@ -8,6 +8,8 @@ import { PrefsProvider } from '../../src/app/providers/PrefsProvider';
 import { SessionProvider } from '../../src/app/providers/SessionProvider';
 import { ToastProvider } from '../../src/app/providers/ToastProvider';
 import { translate } from '../../src/i18n';
+import { saveRules } from '../../src/domain/rules/store';
+import { srSeed } from '../../src/domain/rules/seed';
 import { LogProvider, useLogOptional } from '../../src/features/log/LogProvider';
 import { RuleDetailPage } from '../../src/features/rules/RuleDetailPage';
 import { RulesProvider, useRulesOptional } from '../../src/features/rules/RulesProvider';
@@ -24,6 +26,8 @@ function Host({ active = [], children }: { active?: string[]; children: ReactNod
 }
 const signIn = (role: string) => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: NAME[role], role: 'x', email: 'x@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify(role)); };
 beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); sessionStorage.clear(); });
+const approved = (id: string) => { const R = srSeed(); (R.find((r) => r.id === id) as { status: string }).status = 'approved'; saveRules(R); };   // rule RL-02: an Administrator publishes only what a Branch Manager approved
+
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 const settle = async (ms = 0) => { await act(async () => { vi.advanceTimersByTime(ms); }); };
 const q = (s: string) => document.querySelector(s) as HTMLElement;
@@ -65,7 +69,7 @@ describe('header actions', () => {
     await click(btn(T('sr.resume'))); expect(st('SRL-001')).toBe('SRL-001:active:2'); expect(tid('log').textContent).toBe('srpause,srresume');
   });
   it('Publish of an approved rule publishes version 1', async () => {
-    await mount('adm', 'SRL-009'); await click(btn(T('sr.pub')), 700); expect(st('SRL-009')).toMatch(/SRL-009:(active|scheduled):1/); expect(tid('log').textContent).toBe('srpublish');
+    approved('SRL-009'); await mount('adm', 'SRL-009'); await click(btn(T('sr.pub')), 700); expect(st('SRL-009')).toMatch(/SRL-009:(active|scheduled):1/); expect(tid('log').textContent).toBe('srpublish');
   });
   it('the owner of a draft edits it: the primary action opens the editor', async () => { await mount('rm', 'SRL-007'); await click(btn(T('sr.edit'))); expect(location.hash).toBe('#/rules/SRL-007/edit'); });
   it('a Relationship Manager has no Pause button on a live rule', async () => { await mount('rm', 'SRL-001'); expect(has(btn(T('sr.pause')))).toBe(false); });

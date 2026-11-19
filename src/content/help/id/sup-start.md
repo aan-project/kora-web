@@ -1,11 +1,11 @@
 ---
 id: sup-start
-title: Hari pertama Anda sebagai Supervisor
+title: Hari pertama Anda sebagai Branch Manager
 roles: [sup]
 topic: start
 order: 10
 related: [help-trouble-missing, help-glossary-kora]
-checked: 2.142.0
+checked: 2.143.0
 ---
 Anda bekerja dengan **tim** Anda (scope: team): para RM di bawah Anda, pada kedalaman organisasi berapa pun.
 
@@ -13,6 +13,8 @@ Anda bekerja dengan **tim** Anda (scope: team): para RM di bawah Anda, pada keda
 - **Activities**: lihat apa yang direncanakan dan dikerjakan tim Anda.
 - **Analytics** dan **Reports**: kinerja tim.
 - **Engagement requests**: tinjau permintaan yang diajukan Marketing.
+- **Signal rules**: setujui atau tolak rule yang diusulkan orang lain, dengan alasan saat menolak. Anda tidak pernah memutuskan usulan Anda sendiri. Setelah Anda menyetujui sebuah rule, Administrator yang menerbitkannya.
+- **My activity**: tab Team menampilkan semua yang dikerjakan orang di cabang Anda, di setiap kategori, dan Anda dapat mengekspornya.
 - **Pengingat**: Anda diberi tahu bila permintaan eksekusi tim Anda terlambat.
 
 Bila catatan yang Anda harapkan tidak ada, lihat [Kenapa saya tidak melihat seorang nasabah atau catatan?](help:help-trouble-missing).

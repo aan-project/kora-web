@@ -118,7 +118,7 @@ export function RuleEditorPage({ id }: { id: string }) {
     onNot: (gid) => ed((s, e) => { srToggleNot(s, gid, e); }),
     onRefMode: (nid, on) => ed((s, e) => { srSetRefMode(s, nid, on, e, ftPackOn()); }), onRefPick: (nid, f) => ed((s, e) => { srSetRef(s, nid, f, e); }),
     onRefK: (nid, raw) => plain((s) => { const l = srLoc(s.tree, nid); if (l && l.n.t === 'c' && l.n.ref) { l.n.ref.k = raw.replace(/[^\d.]/g, '').slice(0, 12); s.focus = nid; } }),
-    onViewResult: () => { setMenu(null); R.openResultForm(); }, onSave: () => R.saveForm('save'), onSubmit: () => R.saveForm('submit'), onPublish: () => R.saveForm('publish'),
+    onViewResult: () => { setMenu(null); R.openResultForm(); }, onSave: () => R.saveForm('save'), onSubmit: () => R.saveForm('submit'), 
     onRetry: () => { plain((s) => { s.err = ''; }); R.retryScreen('signal-rule'); }, onReload: () => R.reloadDraft(),
   };
   const menuAct = (act: string, nid: string, to?: string) => {

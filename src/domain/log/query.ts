@@ -15,6 +15,7 @@ export function lgCanSee(e: LogEntry | null, v: LogViewer | null): boolean {
   if (!v || !e) return false;
   if (v.has('log.view.all')) return true;
   if (e.u === v.name && v.has('log.view.own') && LG_OWN.includes(e.cat)) return true;
+  if (v.has('log.view.branch') && v.team.includes(e.u)) return true;   // rule RL-09: the Branch Manager reads every category of the people of the branch (the old Auditor right, handed over 2026-11-19)
   if (v.has('log.view.team') && v.team.includes(e.u) && LG_TEAM.includes(e.cat)) return true;
   return LG_OBJ.includes(e.cat) && v.objIn(e.o);
 }
@@ -39,11 +40,11 @@ export function auditList(all: readonly LogEntry[], G: AuditFilter, env: LogLabe
 export interface MyLogFilter { mper?: string; mcat?: string; mem?: string }
 /** My activity history: `team` = the supervisor's team tab. Returns the list and the categories offered in the filter. */
 export function mylogList(all: readonly LogEntry[], G: MyLogFilter, team: boolean, v: LogViewer): { L: readonly LogEntry[]; cats: readonly string[] } {
-  let L: readonly LogEntry[] = all.filter((e) => (team ? v.team.includes(e.u) && LG_TEAM.includes(e.cat) : e.u === v.name && (v.has('log.view.all') || LG_OWN.includes(e.cat))));
+  let L: readonly LogEntry[] = all.filter((e) => (team ? v.team.includes(e.u) && (v.has('log.view.branch') || LG_TEAM.includes(e.cat)) : e.u === v.name && (v.has('log.view.all') || LG_OWN.includes(e.cat))));
   L = lgPer(L, G.mper || '7');
   if (G.mcat) L = L.filter((e) => e.cat === G.mcat);
   if (team && G.mem) L = L.filter((e) => e.u === G.mem);
-  return { L, cats: team ? LG_TEAM : v.has('log.view.all') ? LG_CATS : LG_OWN };
+  return { L, cats: team ? (v.has('log.view.branch') ? LG_CATS : LG_TEAM) : v.has('log.view.all') ? LG_CATS : LG_OWN };
 }
 /** Activity history of one user (the Log tab of the user drawer). */
 export function userLogList(all: readonly LogEntry[], name: string, G: { uper?: string; ucat?: string; uobj?: string }): readonly LogEntry[] {

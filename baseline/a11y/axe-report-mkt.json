@@ -336,7 +336,7 @@
     ".odf > .dl-item:nth-child(6) > span:nth-child(1) [<span>Expiry</span>]",
     ".odf > .dl-item:nth-child(7) > span:nth-child(1) [<span>Assigned to</span>]",
     ".rxp-rib [<span class=\"rxp-rib\">Top pick</span>]",
-    ".lead > .rxp-s > .i-warning.bdg-ni.bdg > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]",
+    ".lead > .rxp-s > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]",
     "div[role=\"listitem\"]:nth-child(2) > article > .rxp-h > .m > .rxp-sub [<span class=\"rxp-sub\">#2 · First step</span>]",
     ".rxp-na [<span class=\"rxp-na\">No amount</span>]",
     "div[role=\"listitem\"]:nth-child(2) > article > .rxp-s > .rxp-sc > small [<small>/100</small>]",
@@ -344,12 +344,12 @@
     "div[role=\"listitem\"]:nth-child(3) > article > .rxp-h > .m > .rxp-sub:nth-child(3) [<span class=\"rxp-sub\">Fixed income fund · RDPT-D02</span>]",
     "div[role=\"listitem\"]:nth-child(3) > article > .rxp-v > span:nth-child(2) [<span>suggested amount</span>]",
     "div[role=\"listitem\"]:nth-child(3) > article > .rxp-s > .rxp-sc > small [<small>/100</small>]",
-    "div[role=\"listitem\"]:nth-child(3) > article > .rxp-s > .i-warning.bdg-ni.bdg > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]",
+    "div[role=\"listitem\"]:nth-child(3) > article > .rxp-s > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]",
     "div[role=\"listitem\"]:nth-child(4) > article > .rxp-h > .m > .rxp-sub:nth-child(1) [<span class=\"rxp-sub\">#4 · Buy</span>]",
     "div[role=\"listitem\"]:nth-child(4) > article > .rxp-h > .m > .rxp-sub:nth-child(3) [<span class=\"rxp-sub\">Government bond · SBR-D25</span>]",
     "div[role=\"listitem\"]:nth-child(4) > article > .rxp-v > span:nth-child(2) [<span>suggested amount</span>]",
     "div[role=\"listitem\"]:nth-child(4) > article > .rxp-s > .rxp-sc > small [<small>/100</small>]",
-    "div[role=\"listitem\"]:nth-child(4) > article > .rxp-s > .i-warning.bdg-ni.bdg > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]"
+    "div[role=\"listitem\"]:nth-child(4) > article > .rxp-s > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]"
    ]
   },
   {
@@ -394,11 +394,11 @@
    "impact": "serious",
    "nodes": 4,
    "help": "Elements must meet minimum color contrast ratio thresholds",
-   "sample": "div[aria-label=\"Work\"] > .ngt",
+   "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
-    "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
+    "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
     "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
-    "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
+    "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Marketing</span>]"
    ]
   },
@@ -417,7 +417,7 @@
    "route": "customers/CUS-0001",
    "rule": "color-contrast",
    "impact": "serious",
-   "nodes": 12,
+   "nodes": 13,
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .on.chp.chp-s",
    "all": [
@@ -431,6 +431,7 @@
     ".dl-item:nth-child(7) > span:nth-child(1) [<span>RM</span>]",
     ".c3l > .c3src [<p class=\"mut c3src\">Customer data as of 02 Oct 2026</p>]",
     ".i-warning > .bdg-t [<span class=\"bdg-t\">Follow-up Required</span>]",
+    ".dr > .mut [<span class=\"mut\">Interactions</span>]",
     ".c3c > .mut [<span class=\"mut\">Due Today · WhatsApp</span>]",
     ".c3r > .c3src [<p class=\"mut c3src\">Customer data as of 02 Oct 2026</p>]"
    ]
@@ -499,7 +500,7 @@
    "route": "analytics",
    "rule": "color-contrast",
    "impact": "serious",
-   "nodes": 23,
+   "nodes": 21,
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
@@ -510,8 +511,6 @@
     ".cb > .sec > h3 [<h3 class=\"grpt\">Main changes</h3>]",
     ".sec:nth-child(1) > h3 [<h3 class=\"grpt\">Key findings</h3>]",
     ".sec:nth-child(2) > h3 [<h3 class=\"grpt\">Suggested next steps</h3>]",
-    "tr:nth-child(8) > td:nth-child(5) > .danger.pmt > span:nth-child(2) [<span>Declined</span>]",
-    "tr:nth-child(9) > td:nth-child(5) > .danger.pmt > span:nth-child(2) [<span>Declined</span>]",
     ".dr:nth-child(3) > .mut [<span class=\"mut\">Overall cohort conversion</span>]",
     ".dr:nth-child(4) > .mut [<span class=\"mut\">Conversions recorded in the period (any cohort)</span>]",
     ".dr:nth-child(5) > .mut [<span class=\"mut\">Realized business value</span>]",

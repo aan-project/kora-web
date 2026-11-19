@@ -2,7 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { dictionaries } from '../../../src/i18n';
 import { supProposals } from '../../../src/domain/home/supHome';
-import { srSeed, srRejectCheck, srPublishCheck, type SrRule, type SrCtx } from '../../../src/domain/rules';
+import { srSeed, srRejectCheck, srApproveCheck, srApproveApply, srPublishCheck, type SrRule, type SrCtx } from '../../../src/domain/rules';
 import { createSeed } from '../../../src/domain/data/seed';
 import { renderSup } from '../helpers/supFixture';
 
@@ -29,11 +29,14 @@ describe('the Supervisor Home counts the own proposals [RL-05]', () => {
 });
 
 describe('no self-approval [RL-06]', () => {
-  it('[RL-06] the message is gone and an Administrator can reject or publish a proposal of their own', () => {
-    expect(dictionaries.en['sr.e.self']).toBeUndefined(); expect(dictionaries.id['sr.e.self']).toBeUndefined();
-    const S = createSeed(), rules = srSeed(), own = rules.find((r) => r.id === 'SRL-006') as SrRule; own.owner = 'Fikri Ramadhan';
-    const c = { rules, role: 'adm', actor: 'Fikri Ramadhan', fx: () => false, d: { CUS: S.CUS, OPPS: S.OPPS, TXN: S.TXN }, lang: 'en' } as unknown as SrCtx;
-    expect(srRejectCheck('SRL-006', 'x', c)).toBeNull();
-    const p = srPublishCheck('SRL-006', true, c); expect(JSON.stringify(p)).not.toContain('self');
+  it('[RL-06] nobody approves or rejects a proposal they made themselves; another Branch Manager can; an Administrator publishes an approved rule of their own', () => {
+    expect(dictionaries.en['sr.e.self']).toBeTruthy(); expect(dictionaries.id['sr.e.self']).toBeTruthy();
+    const S = createSeed(), rules = srSeed(), own = rules.find((r) => r.id === 'SRL-006') as SrRule;
+    const mk = (role: string, actor: string) => ({ rules, role, actor, fx: () => false, d: { CUS: S.CUS, OPPS: S.OPPS, TXN: S.TXN }, lang: 'en' }) as unknown as SrCtx;
+    expect(srRejectCheck('SRL-006', 'x', mk('sup', own.owner))?.err).toBe('self'); expect(srApproveCheck('SRL-006', mk('sup', own.owner))?.err).toBe('self');
+    expect(srRejectCheck('SRL-006', 'x', mk('sup', 'Another Branch Manager'))).toBeNull(); expect(srApproveCheck('SRL-006', mk('sup', 'Another Branch Manager'))).toBeNull();
+    own.owner = 'Fikri Ramadhan'; (own as { submitted?: unknown }).submitted = { by: 'Fikri Ramadhan', at: '2026-11-19' };
+    expect(srApproveCheck('SRL-006', mk('adm', 'Fikri Ramadhan'))?.denied).toBe('sig.approve'); expect(srApproveCheck('SRL-006', mk('sup', 'Yohanes Setiawan'))).toBeNull();
+    srApproveApply('SRL-006', mk('sup', 'Yohanes Setiawan')); expect(srPublishCheck('SRL-006', true, mk('adm', 'Fikri Ramadhan'))).toBeNull();   // an Administrator publishes their own proposal once it is approved
   });
 });

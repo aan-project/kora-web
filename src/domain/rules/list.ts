@@ -9,9 +9,9 @@ import { srEval, SR_NOFX, type SrData, type SrFx } from './eval.ts';
 import { srSeed } from './seed.ts';
 import { srUidGet, srUidSet } from './model.ts';
 import { srReady } from './validate.ts';
-import { srExec, srVisible, srWork, type SrExec } from './workflow.ts';
+import { srExec, srProposer, srVisible, srWork, type SrExec } from './workflow.ts';
 
-export const SR_SI: Readonly<Record<string, string>> = { draft: 'neutral', proposed: 'info', rejected: 'danger', scheduled: 'purple', active: 'success', paused: 'warning', archived: 'neutral' };
+export const SR_SI: Readonly<Record<string, string>> = { draft: 'neutral', proposed: 'info', approved: 'purple', rejected: 'danger', scheduled: 'purple', active: 'success', paused: 'warning', archived: 'neutral' };
 export type SrKitPre = 'sr';
 export const SR_TYPE_ORDER = ['investment', 'inactivity', 'maturity', 'retention', 'campaign'] as const;
 
@@ -30,10 +30,10 @@ export function srSeedView(rules: readonly SrRule[], fx: SrFx): readonly SrRule[
 }
 export const srVisibleList = (c: SrListCtx): SrRule[] => srSeedView(c.rules, c.fx).filter((r) => srVisible(r, c.role, c.actor));
 
-/** srNeedsMe: waiting for this user's action: a proposal for an Administrator, a draft or a rejected proposal for its owner (rule RL-03). */
+/** srNeedsMe: waiting for this user's action: a proposal for a Branch Manager (not their own), an approved rule for an Administrator to publish, a draft or a rejected proposal for its owner (rules RL-02, RL-03). */
 export function srNeedsMe(r: SrRule, role: RoleKey, actor: string): boolean {
   const w = srWork(r); if (!w) return false;
-  return (roleHas(role, 'sig.publish') && w.status === 'proposed') || (w.owner === actor && ['rejected', 'draft'].includes(w.status) && roleHas(role, 'sig.propose'));
+  return (roleHas(role, 'sig.approve') && w.status === 'proposed' && srProposer(w) !== actor) || (roleHas(role, 'sig.publish') && w.status === 'approved') || (w.owner === actor && ['rejected', 'draft'].includes(w.status) && roleHas(role, 'sig.propose'));
 }
 
 export interface SrKitCol { k: string; h: string; num?: boolean }

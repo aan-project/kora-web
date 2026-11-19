@@ -5,7 +5,7 @@ roles: [mkt]
 topic: start
 order: 10
 related: [mkt-segments, help-glossary-kora]
-checked: 2.142.0
+checked: 2.143.0
 ---
 Your work is in the **Marketing Workspace**. You see all customers (scope: all), but you do not carry out sales work.
 

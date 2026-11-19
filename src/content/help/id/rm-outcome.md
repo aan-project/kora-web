@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.142.0
+checked: 2.143.0
 ---
 Setelah menghubungi nasabah, buka **Activities**, pilih aktivitasnya, lalu **Complete Activity**. Pilih hasilnya:
 

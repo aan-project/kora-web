@@ -26,8 +26,8 @@ export const SR_CAND: Readonly<Record<string, readonly string[]>> = { investment
 /** The asset class of the catalogue each automatic recommendation (a key of `SR_CAND`) belongs to (rule RC-14, owner 2026-11-19): the switches of a rule list EVERY class of the catalogue and, under each, the recommendations the engine makes for it; a class with no key (Stocks, ETF Gold, CASA, FX) says it has none yet and points to the Recommendation candidates. A key that is in no class is under "Other". */
 export const SR_CAND_CLASS: Readonly<Record<string, readonly string[]>> = { td: ['DEP', 'RNW'], mf: ['FIF', 'MMF', 'EQF', 'CMP', 'SWT'], bond: ['BND', 'RNB'], casa: [], fx: [], stock: [], gold: [], bancas: ['INS'], credit: ['CCD', 'PLN'] };
 export const SR_FLOOD = { pct: 10, min: 5 }, SR_MAXC = 12, SR_DEPTH = 3;
-export const SR_STS = ['draft', 'proposed', 'rejected', 'scheduled', 'active', 'paused', 'archived'] as const;
-export const SR_WF: readonly string[] = ['draft', 'proposed', 'rejected'], SR_LV: readonly string[] = ['scheduled', 'active', 'paused', 'archived'];
+export const SR_STS = ['draft', 'proposed', 'approved', 'rejected', 'scheduled', 'active', 'paused', 'archived'] as const;
+export const SR_WF: readonly string[] = ['draft', 'proposed', 'approved', 'rejected'], SR_LV: readonly string[] = ['scheduled', 'active', 'paused', 'archived'];
 export const SR_OPSYM: Readonly<Record<string, string>> = { gt: '>', gte: '≥', lt: '<', lte: '≤', eq: '=', is: '=', isnot: '≠', btw: '↔', in: '∈' };
 export const SR_SRC: Readonly<Record<string, { kind: string; age: number }>> = { 'Core Banking': { kind: 'core', age: 1 }, 'Transaction System': { kind: 'txn', age: 1 }, CRM: { kind: 'crm', age: 1 }, WMS: { kind: 'wms', age: 2 }, 'Customer Master': { kind: 'cm', age: 1 } };
 export const SR_MAPF: Readonly<Record<string, string>> = { cash_balance: 'CBS.CASH_BAL', idle_days: 'CBS.IDLE_DAYS', last_cashin: 'CBS.LAST_CASHIN', days_since_txn: 'TXN.LAST_TXN_DT', days_since_contact: 'CRM.LAST_CONTACT', aum: 'WMS.AUM_TOTAL', maturity_days: 'WMS.MATURITY_IN', aum_drop_pct: 'WMS.AUM_DROP_PCT', tenure_years: 'CM.TENURE_Y', risk: 'CM.RISK_PROFILE', segment: 'CM.SEGMENT', kyc_expired: 'CM.KYC_EXPIRED', kyc_valid_until: 'CM.KYC_VALID_TO' };
@@ -284,14 +284,14 @@ function srMigScope(x: any): void {
   if (x.anyOf !== undefined) { const br = (b: any): boolean => !!b && typeof b === 'object' && typeof b.lv === 'string' && tr(b.tree) && (b.rel === undefined || typeof b.rel === 'string'); if (Array.isArray(x.anyOf) && x.anyOf.length && x.anyOf.every(br)) x.anyOf.forEach((b: any) => { if (!b.id) b.id = srUid('a'); srMigTree(b.tree); }); else delete x.anyOf; }
   if (x.relationBlocks !== undefined) { if (Array.isArray(x.relationBlocks) && x.relationBlocks.every(blk) && x.relationBlocks.length) x.relationBlocks.forEach(fix); else delete x.relationBlocks; }
 }
-/** Rule RL-04: the maker-checker is gone. A stored `changes` (changes requested) is a rejection with a reason (the reason is the decision, or the last event of that kind); a stored `approved` waits for an Administrator like a proposal; the fields of the review are dropped. */
+/** Rule RL-04: the maker-checker is gone. A stored `changes` (changes requested) is a rejection with a reason (the reason is the decision, or the last event of that kind); a stored `approved` stays approved (RL-02: since 2026-11-19 the Branch Manager approves and the Administrator publishes); the fields of the review are dropped. */
 function srMigWork(x: any, events: any[]): void {
   if (x.status === 'changes') {
     x.status = 'rejected';
     const e = [...(events || [])].reverse().find((z: any) => z && z.act === 'changes');
     if (!x.dec || typeof x.dec !== 'object') x.dec = { kind: 'rejected', by: e ? e.by : '', at: e ? e.at : x.updated || '', reason: (e && e.note) || x.rej || '' };
     if (!x.rej) x.rej = x.dec.reason || '';
-  } else if (x.status === 'approved') { x.status = 'proposed'; if (!x.submitted) x.submitted = { by: x.owner || '', at: x.updated || '' }; }
+  }
   if (x.dec && typeof x.dec === 'object' && x.dec.kind === 'changes') x.dec.kind = 'rejected';
   delete x.appr; delete x.reviewer;
 }

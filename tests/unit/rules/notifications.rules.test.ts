@@ -18,10 +18,12 @@ const kinds = (role: R, o: Partial<NtCtx> = {}) => ntBuild(ctx(role, o)).map((n)
 const run = (held: string[]) => ({ ...D.run, runs: [{ id: 'RUN-9', date: TODAY, by: 'x', rules: [], held, deferred: [], notEvaluable: [], totals: { rules: 10, evaluated: 100, hits: 9, created: 4, opportunities: 4, skippedActive: 0, skippedCooldown: 0, deferred: 0, notEvaluable: 0, held: held.length } }] as never[] });
 
 describe('which notifications an account gets', () => {
-  it('[NT-05] the Administrator: proposals waiting (one per proposal, also an open revision of a live rule), held rules and the summary of the last run, a source that is not connected or not fresh, a rule that went into review', () => {
-    expect(kinds('adm')).toEqual(['proposal', 'proposal', 'proposal']);   // the seed: SRL-004 (revision), SRL-006, SRL-009
-    const st = intFail(intDefault(), 'WMS', true).state, k = kinds('adm', { run: run(['SRL-001']), int: st });
-    expect(k).toContain('held'); expect(k).toContain('run'); expect(k).toContain('source'); expect(k.filter((x) => x === 'proposal').length).toBe(3);
+  it('[NT-05] the Administrator: approved rules waiting to be published (one per rule, also an open revision of a live rule), held rules and the summary of the last run, a source that is not connected or not fresh, a rule that went into review', () => {
+    expect(kinds('adm')).toEqual([]);   // nothing is approved in the seed: a proposal waits for a Branch Manager, not for the Administrator
+    const appr = D.rules.map((r) => (r.id === 'SRL-006' ? { ...r, status: 'approved', dec: { kind: 'approved', by: 'Yohanes Setiawan', at: TODAY, reason: '' } } : r.id === 'SRL-004' ? { ...r, rev: { ...r.rev, status: 'approved', dec: { kind: 'approved', by: 'Yohanes Setiawan', at: TODAY, reason: '' } } } : r)) as never;
+    expect(kinds('adm', { rules: appr })).toEqual(['approved', 'approved']);   // SRL-004 (revision) and SRL-006
+    const st = intFail(intDefault(), 'WMS', true).state, k = kinds('adm', { rules: appr, run: run(['SRL-001']), int: st });
+    expect(k).toContain('held'); expect(k).toContain('run'); expect(k).toContain('source'); expect(k.filter((x) => x === 'approved').length).toBe(2); expect(k).not.toContain('proposal');
     const rev = D.rules.map((r) => (r.id === 'SRL-002' ? { ...r, ev: [{ at: TODAY, by: '', role: 'sys', act: 'flagged', v: r.ver, note: '', k: 'audit' }] } : r)) as never;
     expect(kinds('adm', { rules: rev, run: { ...D.run, seen: { ['SRL-002|' + D.rules.find((r) => r.id === 'SRL-002')!.ver]: 'review' } } })).toContain('review');
     expect(kinds('adm', { rules: rev })).not.toContain('review');   // flagged once but not in review now
@@ -42,13 +44,14 @@ describe('which notifications an account gets', () => {
     for (const n of ntBuild(ctx('rm'))) if (n.kind === 'assigned') expect(D.seed.OPPS.find((o) => o.id === String(n.a.id))!.rm).toBe(NAME.rm);
     expect(kinds('mkt')).not.toEqual(expect.arrayContaining(['assigned'])); expect(kinds('adm')).not.toEqual(expect.arrayContaining(['overdue', 'assigned']));
   });
-  it('[NT-05] the Supervisor: one line for the activities of the team that are overdue; nothing of the RM or the Administrator', () => {
-    const n = ntBuild(ctx('sup')); expect(n.map((x) => x.kind)).toEqual(['teamLate']); expect(Number(n[0]!.a.n)).toBeGreaterThan(0);
-    expect(kinds('sup')).not.toEqual(expect.arrayContaining(['proposal', 'assigned', 'overdue']));
+  it('[NT-05] the Branch Manager: a proposal of someone else waiting for a decision (not their own) and one line for the activities of the team that are overdue; nothing of the RM or the Administrator', () => {
+    const n = ntBuild(ctx('sup')); expect(n.map((x) => x.kind).sort()).toEqual(['proposal', 'teamLate']); expect(Number(n.find((x) => x.kind === 'teamLate')!.a.n)).toBeGreaterThan(0);   // the seed: the revision of SRL-004 proposed by Maya Putri; SRL-006 and SRL-009 are their own
+    expect(n.find((x) => x.kind === 'proposal')!.dest).toBe('#/rules/SRL-004'); expect(kinds('sup')).not.toEqual(expect.arrayContaining(['assigned', 'overdue']));
   });
   it('[NT-05] a role that is not concerned gets nothing: the Marketing account has no work item in the seed except its rejected proposal', () => {
     expect(kinds('mkt')).toEqual(['rejected']);
-    for (const r of ['rm', 'sup', 'mkt'] as R[]) for (const x of ntBuild(ctx(r))) expect(['proposal', 'held', 'source', 'run', 'review']).not.toContain(x.kind);
+    for (const r of ['rm', 'mkt'] as R[]) for (const x of ntBuild(ctx(r))) expect(['proposal', 'approved', 'held', 'source', 'run', 'review']).not.toContain(x.kind);
+    for (const x of ntBuild(ctx('sup'))) expect(['approved', 'held', 'source', 'run', 'review']).not.toContain(x.kind);
   });
   it('[NT-05] the list is newest first, ties by id, and the same input gives the same list; an id is stable (the read state depends on it)', () => {
     const a = ntBuild(ctx('adm', { run: run(['SRL-001']) })), b = ntBuild(ctx('adm', { run: run(['SRL-001']) }));

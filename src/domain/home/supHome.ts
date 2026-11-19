@@ -16,14 +16,14 @@ export interface SupFlags extends RmHomeFlags { noteam?: boolean }
 export const noActHi = (o: Opportunity, opps: readonly Opportunity[], acts: readonly Activity[]): boolean => isActive(o) && o.pri === 'high' && !acts.some((a) => a.oi === opps.indexOf(o));
 export const teamOf = (members: readonly string[], f: { noteam?: boolean }): readonly string[] => (f.noteam ? members.filter((m) => m !== 'Maya Putri' && m !== 'Dewi Lestari') : members);
 
-/** Rule RL-02 (owner decision 2026-11-01): the Supervisor Home counts the proposals of the person who is signed in. `waiting` and `rejected` are open proposals (a new rule or a revision of a published one) that the person owns,
+/** Rule RL-02 (owner decision 2026-11-01): the Supervisor Home counts the proposals of the person who is signed in. `waiting` (proposed, or approved and waiting for an Administrator to publish) and `rejected` are open proposals (a new rule or a revision of a published one) that the person owns,
  *  `draft` the drafts not yet proposed, `published` the rules the person owns that went live (active, scheduled or paused). Only data that exists: the rule store; nothing here changes a rule or its evaluation. */
 export interface SupProposals { waiting: number; rejected: number; draft: number; published: number }
 export function supProposals(rules: readonly SrRule[], me: string): SupProposals {
   const n: SupProposals = { waiting: 0, rejected: 0, draft: 0, published: 0 };
   for (const r of rules) {
     const w = srWork(r);
-    if (w && w.owner === me) { if (w.status === 'proposed') n.waiting++; else if (w.status === 'rejected') n.rejected++; else if (w.status === 'draft') n.draft++; }
+    if (w && w.owner === me) { if (w.status === 'proposed' || w.status === 'approved') n.waiting++; else if (w.status === 'rejected') n.rejected++; else if (w.status === 'draft') n.draft++; }
     if (r.owner === me && (r.status === 'active' || r.status === 'scheduled' || r.status === 'paused')) n.published++;
   }
   return n;

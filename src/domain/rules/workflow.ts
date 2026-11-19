@@ -28,7 +28,11 @@ export const srActor = (users: readonly DemoUser[], role: RoleKey, sessName: str
 export const srWork = (r: SrRule): SrRule | NonNullable<SrRule['rev']> | null => r.rev || (SR_WF.includes(r.status) ? r : null);
 export const srIsAdm = (role: RoleKey): boolean => roleHas(role, 'adm.signals');
 export const srSeeAll = (role: RoleKey): boolean => roleHas(role, 'adm.signals');
-export const srVisible = (r: SrRule, role: RoleKey, actor: string): boolean => srSeeAll(role) || ['active', 'paused', 'scheduled'].includes(r.status) || r.owner === actor || !!(r.rev && r.rev.owner === actor);
+/** Rule RL-02: a role that approves (`sig.approve`, the Branch Manager) also sees every proposal, approved and rejected rule (never the drafts of others). */
+const srSeenByApprover = (r: SrRule, role: RoleKey): boolean => { const w = srWork(r); return roleHas(role, 'sig.approve') && !!w && ['proposed', 'approved', 'rejected'].includes(w.status); };
+export const srVisible = (r: SrRule, role: RoleKey, actor: string): boolean => srSeeAll(role) || ['active', 'paused', 'scheduled'].includes(r.status) || r.owner === actor || !!(r.rev && r.rev.owner === actor) || srSeenByApprover(r, role);
+/** Rule RL-02: the person who proposed the work item (the one who sent it for approval; the owner when that is not stored). Nobody approves or rejects what they proposed themselves. */
+export const srProposer = (w: { owner?: string; submitted?: { by?: string } | null; [k: string]: unknown } | null): string => (w && ((w.submitted && w.submitted.by) || w.owner)) || '';
 export function srCanEdit(r: SrRule | null, role: RoleKey, actor: string): boolean {
   if (!roleHas(role, 'sig.propose')) return false;
   if (!r) return true;
@@ -42,7 +46,7 @@ export const srQLabel = (r: SrRule): string => { const w = srWork(r); return w ?
 /** Rule RL-08: who may delete a rule. Only a draft, a proposal or a rejected rule (never one that is published, scheduled, paused or archived), never a rule of the demo seed or of the pack R01-R20 (the pack has its own command), by the person who made it or by an Administrator. */
 let seedIds: ReadonlySet<string> | null = null;
 const isSeedRule = (id: string): boolean => (seedIds ??= new Set(srSeed().map((x) => x.id))).has(id);
-export const SR_DELETABLE: readonly string[] = ['draft', 'proposed', 'rejected'];
+export const SR_DELETABLE: readonly string[] = ['draft', 'proposed', 'approved', 'rejected'];
 export function srCanDelete(r: SrRule, role: RoleKey, actor: string): boolean {
   if (!roleHas(role, 'sig.propose') || !SR_DELETABLE.includes(r.status) || isSeedRule(r.id) || (r as { pack?: unknown }).pack) return false;
   return roleHas(role, 'sig.publish') || r.owner === actor;
@@ -53,8 +57,8 @@ export function srMenuItems(r: SrRule | undefined, role: RoleKey, actor: string)
   if (!r) return [];
   const L: [string, string][] = [], w = srWork(r), st = w ? w.status : '';
   if (srCanEdit(r, role, actor)) L.push([w ? 'srEdit' : (['active', 'paused'].includes(r.status) ? 'srPropose' : 'srEdit'), 'edit']);
-  if (roleHas(role, 'sig.publish') && st === 'proposed') L.push(['srReject', 'block']);   // rule RL-03
-  if (roleHas(role, 'sig.publish') && ['draft', 'proposed'].includes(st)) L.push(['srPublish', 'publish']);
+  if (roleHas(role, 'sig.approve') && st === 'proposed' && srProposer(w) !== actor) { L.push(['srApprove', 'check_circle']); L.push(['srReject', 'block']); }   // rules RL-02, RL-03: the Branch Manager decides, never on their own proposal
+  if (roleHas(role, 'sig.publish') && st === 'approved') L.push(['srPublish', 'publish']);   // rule RL-02: the Administrator publishes what was approved
   if (w && w.owner === actor && st === 'proposed' && roleHas(role, 'sig.propose')) L.push(['srWithdraw', 'undo']);
   if (r.rev && (r.rev.owner === actor || roleHas(role, 'sig.publish')) && ['draft', 'rejected'].includes(r.rev.status)) L.push(['srDiscard', 'delete_outline']);
   if (srCanDelete(r, role, actor)) L.push(['srDelete', 'delete']);   // rule RL-08
@@ -67,7 +71,8 @@ export function srMenuItems(r: SrRule | undefined, role: RoleKey, actor: string)
 /** The primary action of the detail header: [label key, icon, action] or null (prototype srPrimary). */
 export function srPrimary(x: SrRule, role: RoleKey, actor: string): { label: string; icon: string; act: string; perm: string } | null {
   const w = srWork(x), st = w ? w.status : '';
-  if (roleHas(role, 'sig.publish') && ['draft', 'proposed'].includes(st)) return { label: 'sr.pub', icon: 'publish', act: 'srpublish', perm: 'sig.publish' };
+  if (roleHas(role, 'sig.approve') && st === 'proposed' && srProposer(w) !== actor) return { label: 'sr.approve', icon: 'check_circle', act: 'srapprove', perm: 'sig.approve' };
+  if (roleHas(role, 'sig.publish') && st === 'approved') return { label: 'sr.pub', icon: 'publish', act: 'srpublish', perm: 'sig.publish' };
   if (srCanEdit(x, role, actor)) return { label: w ? (st === 'draft' ? 'sr.edit' : 'sr.revise') : 'sr.propChange', icon: 'edit', act: 'sredit', perm: srEditPerm() };
   return null;
 }
@@ -103,7 +108,7 @@ export function srPublishCheck(id: string, confirmed: boolean, c: SrCtx): SrOut 
   if (!r || !srVisible(r, c.role, c.actor)) return { ok: false, toast: { key: 'sr.goneT', danger: true }, logs: [] };
   const w = srWork(r);
   if (!w) return { ok: false, err: 'nothing', toast: { key: 'sr.e.nothing', danger: true }, logs: [], render: true };
-  if (!['draft', 'proposed'].includes(w.status)) return { ok: false, err: 'preapp', toast: { key: 'sr.e.preapp', danger: true }, logs: [log(c, 'deny', 'srpublish', id, { why: 'not publishable' }, null, false)], render: true };   // a rejected proposal is revised by its owner first (rule RL-03)
+  if (w.status !== 'approved') return { ok: false, err: 'preapp', toast: { key: 'sr.e.preapp', danger: true }, logs: [log(c, 'deny', 'srpublish', id, { why: 'not publishable' }, null, false)], render: true };   // a rejected proposal is revised by its owner first (rule RL-03)
   const content = (w === r ? r : Object.assign({}, w, { id: r.id })) as any, E = srErr(content, true, r.id, c.rules, c.fx, c.cat);
   if (E.cond || E.grp || E.conds || E.src || E.map || srReady(content, c.d, c.fx, c.lang).st === 'blocked') return { ok: false, err: 'pubblock', toast: { key: 'sr.rv.pubBlocked', danger: true }, logs: [], render: true };
   if (!confirmed) { const e = srEval(content, c.d, {}, c.fx); if (e.flood) return { ok: false, ask: { k: 'publishflood', id }, logs: [] }; }
@@ -115,13 +120,31 @@ export function srPublishApply(id: string, c: SrCtx): SrOut {
   return { ok: true, logs: [l], toast: { key: 'sr.toast.publish', vars: { n: r.name } } };
 }
 
-/* ---------------- rejection of a proposal (rule RL-03) ---------------- */
-/** An Administrator rejects a proposal with a reason (required). The proposer sees the reason, revises the rule and sends it again. Nobody reviews or approves (rule RL-02). */
-export function srRejectCheck(id: string, reason: string, c: SrCtx): SrOut | null {
-  const d = perm(c, 'sig.publish'); if (d) return d;
+/* ---------------- approval of a proposal (rule RL-02) ---------------- */
+/** A Branch Manager approves a proposal; the Administrator publishes it afterwards. Nobody approves their own proposal (rule RL-06). Synchronous checks; null when the page may go on to the fake API call. */
+export function srApproveCheck(id: string, c: SrCtx): SrOut | null {
+  const d = perm(c, 'sig.approve'); if (d) return d;
   const r = byId(c, id), w = r && srWork(r);
   if (!r || !srVisible(r, c.role, c.actor)) return { ok: false, toast: { key: 'sr.goneT', danger: true }, logs: [] };
   if (!w || w.status !== 'proposed') return { ok: false, err: 'trans', logs: [], render: true };
+  if (srProposer(w) === c.actor) return { ok: false, err: 'self', toast: { key: 'sr.e.self', danger: true }, logs: [log(c, 'deny', 'srapprove', id, { why: 'own proposal' }, null, false)], render: true };
+  return null;
+}
+export function srApproveApply(id: string, c: SrCtx): SrOut {
+  const r = byId(c, id) as SrRule, w = srWork(r) as any, vn = w.n || 0;
+  w.status = 'approved'; w.dec = { kind: 'approved', by: c.actor, at: TODAY, reason: '' }; w.rej = ''; r.updated = TODAY;
+  ev(c, r, 'approved', { v: vn });
+  return { ok: true, logs: [log(c, 'biz', 'srapprove', r.id, null, null, true)], toast: { key: 'sr.toast.approve', vars: { n: r.name } }, render: true };
+}
+
+/* ---------------- rejection of a proposal (rule RL-03) ---------------- */
+/** A Branch Manager rejects a proposal with a reason (required; rule RL-03). The proposer sees the reason, revises the rule and sends it again. Nobody rejects their own proposal (rule RL-06). */
+export function srRejectCheck(id: string, reason: string, c: SrCtx): SrOut | null {
+  const d = perm(c, 'sig.approve'); if (d) return d;
+  const r = byId(c, id), w = r && srWork(r);
+  if (!r || !srVisible(r, c.role, c.actor)) return { ok: false, toast: { key: 'sr.goneT', danger: true }, logs: [] };
+  if (!w || w.status !== 'proposed') return { ok: false, err: 'trans', logs: [], render: true };
+  if (srProposer(w) === c.actor) return { ok: false, err: 'self', toast: { key: 'sr.e.self', danger: true }, logs: [log(c, 'deny', 'srreject', id, { why: 'own proposal' }, null, false)], render: true };
   if (!String(reason || '').trim()) return { ok: false, touched: true, logs: [], render: true };
   return null;
 }
@@ -203,20 +226,20 @@ export function srDup(id: string, c: SrCtx): SrOut {
 }
 
 /* ---------------- save / submit / publish from the editor ---------------- */
-export type SrSaveKind = 'save' | 'submit' | 'publish';
+/** Rule RL-02: nobody publishes from the editor any more; a rule is saved or sent for approval, and the Administrator publishes it once it is approved. */
+export type SrSaveKind = 'save' | 'submit';
 export interface SrSaveCheck { stop: boolean; out?: SrOut; touched: true; full: boolean; err: string; jump: number | null; flood: boolean }
 /** Synchronous part of the editor's Save / Propose / Publish. `stop` means the page must not call the fake API. */
-export function srSaveCheck(kind: SrSaveKind, S: SrFormState, confirmed: boolean, c: SrCtx): SrSaveCheck {
+export function srSaveCheck(kind: SrSaveKind, S: SrFormState, _confirmed: boolean, c: SrCtx): SrSaveCheck {
   const base = { touched: true as const, full: kind !== 'save', err: '', jump: null as number | null, flood: false };
   const ex = S.id ? byId(c, S.id) ?? null : null;
-  const d = perm(c, kind === 'publish' ? 'sig.publish' : 'sig.propose'); if (d) return { ...base, stop: true, out: d, touched: true };
+  const d = perm(c, 'sig.propose'); if (d) return { ...base, stop: true, out: d, touched: true };
   if (ex && !srCanEdit(ex, c.role, c.actor)) return { ...base, stop: true, out: { ok: false, toast: { key: 'perm.action' }, logs: [] } };
   const R = srForm(S), E = srErr(R, base.full, S.id || undefined, c.rules, c.fx, c.cat), w: any = ex ? srWork(ex) : null;
   if (kind === 'save') ['cond', 'conds', 'src', 'map', 'recs', 'rc', 'w', 'grp', 'obj'].forEach((k) => { delete E[k]; });
   if (kind !== 'save' && w && w.status === 'rejected' && w.dec && (c.fx('srresub') || JSON.stringify([srContent(R as any), R.note]) === w.dec.csig)) return { ...base, stop: true, err: 'resub' };
   if (Object.keys(E).length) return { ...base, stop: true, err: E.src && Object.keys(E).length === 1 ? 'src' : '', jump: srJumpErr(E) };
   if (kind !== 'save') { const F = srFindings(R, S.id || undefined, null, { rules: c.rules, d: c.d, fx: c.fx, lang: c.lang, cat: c.cat }); if (F.nErr) return { ...base, stop: true, jump: srJumpErr(E) }; }
-  if (kind === 'publish' && !confirmed) { const e = srEval(R as any, c.d, {}, c.fx); if (e.flood) return { ...base, stop: true, flood: true }; }
   return { ...base, stop: false };
 }
 export interface SrSaveApply { out: SrOut; id: string; status: string; ver: number; hist: SrRule['hist']; fresh: boolean; kind: SrSaveKind }
@@ -241,11 +264,9 @@ export function srSaveApply(kind: SrSaveKind, S: SrFormState & { dupOf?: string 
   } else if (kind === 'submit') {
     const e: SrEval = srEval(R, c.d, {}, c.fx); wk.status = 'proposed'; wk.rej = ''; wk.submitted = { by: c.actor, at: TODAY }; wk.sim = { at: TODAY, m: e.matched, e: e.evald, ne: e.ne };
     ev(c, r, was === 'rejected' ? 'resubmitted' : 'submitted', { v: vn }); logs.push(log(c, 'biz', 'srpropose', r.id, null, null, true));
-  } else {
-    logs.push(srPublishInto(r, c));
   }
   const cur = srWork(r) || r;
-  return { out: { ok: true, logs, toast: { key: kind === 'save' ? 'sr.toast.save' : 'sr.toast.' + kind, ...(kind === 'publish' ? { vars: { n: r.name } } : {}) }, nav: kind === 'save' && fresh ? '#/rules/' + r.id + '/edit' : undefined }, id: r.id, status: cur.status, ver: r.ver, hist: r.hist, fresh, kind };
+  return { out: { ok: true, logs, toast: { key: kind === 'save' ? 'sr.toast.save' : 'sr.toast.' + kind }, nav: kind === 'save' && fresh ? '#/rules/' + r.id + '/edit' : undefined }, id: r.id, status: cur.status, ver: r.ver, hist: r.hist, fresh, kind };
 }
 
 /* ---------------- reset (Admin) ---------------- */

@@ -19,7 +19,7 @@ import { FT_PACK_PERM, ftApplyPack, ftData, ftPackOn, ftRepo } from '../../domai
 import { writeRunRaw } from '../../domain/rules/runStore.ts';
 import type { RxWeights } from '../../domain/rx/weights.ts';
 import {
-  srPackDelete, srPackLoad, srPackRules, srScopedRules, clearRules, clearRunState, emptyRunState, PERF_DEFAULTS, PERF_TH_KEYS, perfCfgOf, perfImpact, runThSig, runThresholdsApply, runAdvance, runConfirm, runExternal, runDefaultScore, runEvents, runIgnore, runApplySim, runOverlayOf, runPerf, runPerfStep, runSimulate, runToday, loadRunState, saveRunState, dropOldCfg, saveRules, saveTips, srGone, srActivate, srArchive, srRejectApply, srRejectCheck, srDiscard, srDelete, srDup, srPublishApply, srPublishCheck, srResetCheck, srResetLog, srRestore, srSeed, srSeedMemoReset,
+  srPackDelete, srPackLoad, srPackRules, srScopedRules, clearRules, clearRunState, emptyRunState, PERF_DEFAULTS, PERF_TH_KEYS, perfCfgOf, perfImpact, runThSig, runThresholdsApply, runAdvance, runConfirm, runExternal, runDefaultScore, runEvents, runIgnore, runApplySim, runOverlayOf, runPerf, runPerfStep, runSimulate, runToday, loadRunState, saveRunState, dropOldCfg, saveRules, saveTips, srGone, srActivate, srArchive, srRejectApply, srApproveCheck, srApproveApply, srRejectCheck, srDiscard, srDelete, srDup, srPublishApply, srPublishCheck, srResetCheck, srResetLog, srRestore, srSeed, srSeedMemoReset,
   srToggle, srWithdraw, srActor, srCanEdit, srVisible, srInit, srSaveCheck, srSaveApply, srErr, srForm, srDirty, srJumpErr, srDelNode, SR_LV,
   type EdCtx, type PerfCfg, type PerfImpact, type PerfThresholds, type PerfView, type RunCmd, type RunCtx, type RunRecord, type RunState, type SrCtx, type SrEditorState, type SrOut, type SrRule, type SrSaveKind,
 } from '../../domain/rules';
@@ -80,7 +80,9 @@ export interface RulesApi {
   go(id: string, tab?: string): void;
   rowAct(a: string, id: string): void;
   publish(id: string, confirmed?: boolean): void;
-  /** rule RL-03: an Administrator rejects a proposal; the reason of the view state is required */
+  /** rule RL-02: a Branch Manager approves a proposal (never their own); an Administrator then publishes it */
+  approve(id: string): void;
+  /** rule RL-03: a Branch Manager rejects a proposal; the reason of the view state is required */
   reject(id: string): void;
   toggle(id: string): void; activate(id: string): void; archive(id: string): void; discard(id: string): void; withdraw(id: string): void;
   restore(id: string, v: number): void; dup(id: string): void; reset(): void;
@@ -150,6 +152,11 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     setSrv({ busy: true, err: '' });
     go('signal-rule-detail').then(() => { setSrv({ busy: false }); handle(srPublishApply(id, ctx())); }, fail);
   }, [ctx, handle, setSrv, go, fail]);
+  const approve = useCallback((id: string) => {
+    const chk = srApproveCheck(id, ctx()); if (chk) { handle(chk); return; }
+    setSrv({ busy: true, err: '' });
+    go('signal-rule-detail').then(() => { setSrv({ busy: false }); handle(srApproveApply(id, ctx())); }, fail);
+  }, [ctx, handle, setSrv, go, fail]);
   const reject = useCallback((id: string) => {
     if (srvRef.current.busy) return;
     const reason = srvRef.current.reason, chk = srRejectCheck(id, reason, ctx()); if (chk) { handle(chk); return; }
@@ -182,6 +189,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     if (!r || !srVisible(r, c.role, c.actor)) { handle(srGone()); return; }
     if (a === 'srEdit' || a === 'srPropose') { if (!srCanEdit(r, c.role, c.actor)) { toast(t('perm.action')); return; } window.location.hash = '#/rules/' + id + '/edit'; return; }
     if (a === 'srReject') goTab(id, 'rv');
+    else if (a === 'srApprove') approve(id);
     else if (a === 'srPublish') publish(id);
     else if (a === 'srPause' || a === 'srResume') toggle(id);
     else if (a === 'srDup') dup(id);
@@ -190,7 +198,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     else if (a === 'srDelete') ask('delrule', id);
     else if (a === 'srArchive') ask('archive', id);
     else if (a === 'srActivate') activate(id);
-  }, [ctx, rules, handle, toast, t, goTab, publish, toggle, dup, withdraw, ask, activate]);
+  }, [ctx, rules, handle, toast, t, goTab, publish, approve, toggle, dup, withdraw, ask, activate]);
 
   // a route change clears the confirmation and the detail view state (prototype srRoute, keyed like ui.lastKey); a route that is not the open editor is held back while the draft has unsaved changes (srLeaveGuard)
   const lastKey = useRef(routeKey()), ctxRef = useRef(ctx); ctxRef.current = ctx;
@@ -225,7 +233,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
   }, [leaveEditor]);
   const saveForm = useCallback((kind: SrSaveKind) => {   // srSaveForm: a synchronous check, the fake API, then the write
     const S = draftRef.current; if (!S || S.busy) return;
-    const chk = srSaveCheck(kind, S as never, kind === 'publish' && !!S.flood, ctx());
+    const chk = srSaveCheck(kind, S as never, false, ctx());
     if (chk.out) { handle(chk.out); return; }
     S.touched = true; S.full = chk.full; S.err = chk.err;
     if (chk.jump !== null) S.step = chk.jump;
@@ -435,7 +443,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     pauseMapping,
     perf: { unavailable: fxMon('perfnodata'), views: perfNow?.views ?? [], ext: perfNow?.ext ?? [], p0: perfNow?.p0 ?? perfCfgOf(HD.run.th).prior, cfg: perfCfg, any: HD.run.opps.length > 0, canIgnore: runCanRole(role), demo: HD.run.sim.length, simulate, ignore, th: HD.run.th ?? PERF_DEFAULTS, thSig: runThSig(HD.run), preview, applyTh },
     run: { state: HD.run, last: HD.run.runs.find((x) => x.date === HD.run.today) ?? HD.run.runs[HD.run.runs.length - 1] ?? null, canRun: runCanRole(role), today: HD.run.today, exec: runExec },
-    rules, rev: app?.rev ?? 0, recovered: HD.rulesRecovered === 'bad' && !recDone, srv, cf, ctx, dismissRecovered: () => setRecDone(true), setSrv, save, handle, ask, closeAsk, newRule, go: goTab, rowAct, publish, reject,
+    rules, rev: app?.rev ?? 0, recovered: HD.rulesRecovered === 'bad' && !recDone, srv, cf, ctx, dismissRecovered: () => setRecDone(true), setSrv, save, handle, ask, closeAsk, newRule, go: goTab, rowAct, publish, approve, reject,
     toggle, activate, archive, discard, withdraw, restore, dup, reset, entSet, packLoad, packDelete, setCfHandler: (h) => { cfHandler.current = h; },
     openResult, inlineResult, detail, setDetailTab: (v, hl) => setDetail((d) => ({ ...d, tab: v, hl: hl ?? null })), setDetailShow: (v) => setDetail((d) => ({ ...d, show: v })), cmp, setCmp: (k, v) => setCmpState((c) => ({ ...c, [k]: v })), resetN,
     draft: draftRef.current, ensureDraft, reloadDraft, mutate, ec, saveForm, openResultForm, leaveEditor, backEditor,

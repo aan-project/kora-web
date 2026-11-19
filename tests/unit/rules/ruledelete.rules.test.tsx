@@ -33,10 +33,10 @@ describe('no template [RL-07]', () => {
 
 describe('delete a rule [RL-08]', () => {
   const dupOf = (rules: SrRule[], role: string, actor: string): SrRule => { const out = srDup('SRL-001', ctx(rules, role, actor)); expect(out.ok).toBe(true); return rules[rules.length - 1] as SrRule; };
-  it('[RL-08] only a draft, a proposal or a rejected rule can be deleted', () => {
-    expect(SR_DELETABLE).toEqual(['draft', 'proposed', 'rejected']);
+  it('[RL-08] only a draft, a proposal, an approved rule or a rejected rule can be deleted', () => {
+    expect(SR_DELETABLE).toEqual(['draft', 'proposed', 'approved', 'rejected']);
     const rules = srSeed(), mine = dupOf(rules, 'rm', 'Andi Wijaya');
-    for (const st of ['draft', 'proposed', 'rejected']) { mine.status = st as SrRule['status']; expect(srCanDelete(mine, 'rm', 'Andi Wijaya'), st).toBe(true); }
+    for (const st of ['draft', 'proposed', 'approved', 'rejected']) { mine.status = st as SrRule['status']; expect(srCanDelete(mine, 'rm', 'Andi Wijaya'), st).toBe(true); }
     for (const st of ['active', 'paused', 'scheduled', 'archived']) { mine.status = st as SrRule['status']; expect(srCanDelete(mine, 'rm', 'Andi Wijaya'), st).toBe(false); expect(srCanDelete(mine, 'adm', 'Fikri Ramadhan'), st).toBe(false); }
   });
   it('[RL-08] only the maker or an Administrator; a Supervisor, a Marketing user or another RM who is not the maker cannot', () => {

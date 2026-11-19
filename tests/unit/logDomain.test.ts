@@ -23,7 +23,8 @@ function envOf(lang: 'en' | 'id') {
 function viewer(role: string): LogViewer {
   const r = role as RoleKey, name = NAMES[role]!;
   return {
-    name, has: (p) => roleHas(r, p), team: teamMembers({}),
+    name, has: (p) => p !== 'log.view.branch' && roleHas(r, p),   // the oracle has no branch log (rule RL-09, 2026-11-19): it is guarded by tests/unit/rules/approval.rules.test.tsx
+    team: teamMembers({}),
     objIn: (o) => { if (!o) return false; if (o.t === 'opp') { const x = D.OPPS.find((z) => z.id === o.id); return !!x && inScope(r, x.rm, name); } if (o.t === 'cus') { const c = D.CUS.find((z) => z.id === o.id); return !!c && inScope(r, c.rm, name); } if (o.t === 'act') { const a = D.ACTS.find((z) => z.id === o.id); return !!a && inScope(r, a.rm, name); } return false; },
   };
 }

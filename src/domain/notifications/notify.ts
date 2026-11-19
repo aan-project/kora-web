@@ -10,11 +10,11 @@ import type { RunState } from '../rules/runStore.ts';
 import { inScope } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 
-export const NT_KINDS = ['proposal', 'held', 'source', 'run', 'review', 'published', 'rejected', 'paused', 'deleted', 'assigned', 'overdue', 'dueToday', 'expiring', 'teamLate', 'execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed'] as const;
+export const NT_KINDS = ['proposal', 'approved', 'held', 'source', 'run', 'review', 'published', 'rejected', 'paused', 'deleted', 'assigned', 'overdue', 'dueToday', 'expiring', 'teamLate', 'execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed'] as const;
 export type NtKind = (typeof NT_KINDS)[number];
 /** The icon (Material Icons outlined) and the intent of the tile for each kind. */
 export const NT_ICON: Readonly<Record<NtKind, readonly [string, string]>> = {
-  proposal: ['rule', 'brand'], held: ['pause_circle', 'warning'], source: ['link_off', 'warning'], run: ['sync', 'brand'], review: ['flag', 'warning'], published: ['check_circle', 'success'],
+  proposal: ['rule', 'brand'], approved: ['task_alt', 'success'], held: ['pause_circle', 'warning'], source: ['link_off', 'warning'], run: ['sync', 'brand'], review: ['flag', 'warning'], published: ['check_circle', 'success'],
   rejected: ['cancel', 'danger'], paused: ['pause_circle', 'warning'], deleted: ['delete', 'neutral'], assigned: ['lightbulb', 'brand'], overdue: ['alarm', 'danger'], dueToday: ['today', 'warning'],
   expiring: ['hourglass_bottom', 'warning'], teamLate: ['groups', 'danger'],
   execOverdue: ['alarm', 'danger'], execFailed: ['forward_to_inbox', 'danger'], execFailedAdm: ['forward_to_inbox', 'danger'], execConfirmed: ['verified', 'success'],   // rules XR-08
@@ -23,7 +23,7 @@ export const NT_ICON: Readonly<Record<NtKind, readonly [string, string]>> = {
 export const NT_CATS = ['rules', 'data', 'work'] as const;
 export type NtCat = (typeof NT_CATS)[number];
 export const NT_CAT: Readonly<Record<NtKind, NtCat>> = {
-  proposal: 'rules', held: 'rules', review: 'rules', published: 'rules', rejected: 'rules', paused: 'rules', deleted: 'rules', source: 'data', run: 'data',
+  proposal: 'rules', approved: 'rules', held: 'rules', review: 'rules', published: 'rules', rejected: 'rules', paused: 'rules', deleted: 'rules', source: 'data', run: 'data',
   assigned: 'work', overdue: 'work', dueToday: 'work', expiring: 'work', teamLate: 'work', execOverdue: 'work', execFailed: 'work', execConfirmed: 'work', execFailedAdm: 'data',
 };
 /** The popover of the bell shows at most this many notifications: the newest that are unread. */
@@ -47,8 +47,8 @@ export function ntBuild(c: NtCtx): Notif[] {
   const adm = c.role === 'adm', recent = (d: string) => days(c.today, d) >= 0 && days(c.today, d) <= 14;
   if (adm) {
     for (const r of c.rules) {
-      const p = r.status === 'proposed' ? r : r.rev && r.rev.status === 'proposed' ? r.rev : null;
-      if (p) { const by = String((p as { submitted?: { by?: string } }).submitted?.by ?? p.owner ?? ''), at = String((p as { submitted?: { at?: string } }).submitted?.at ?? p.updated ?? c.today); add({ id: `proposal:${r.id}:${at}`, kind: 'proposal', at, dest: '#/rules/' + r.id, a: { name: r.name, by } }); }
+      const p = r.status === 'approved' ? r : r.rev && r.rev.status === 'approved' ? r.rev : null;   // rule RL-02: the Administrator publishes what a Branch Manager approved
+      if (p) { const by = String((p as { dec?: { by?: string } }).dec?.by ?? ''), at = String((p as { dec?: { at?: string } }).dec?.at ?? p.updated ?? c.today); add({ id: `approved:${r.id}:${at}`, kind: 'approved', at, dest: '#/rules/' + r.id, a: { name: r.name, by } }); }
     }
     const last = c.run.runs[c.run.runs.length - 1];
     if (last) {
@@ -89,6 +89,12 @@ export function ntBuild(c: NtCtx): Notif[] {
     if (now.length) add({ id: `dueToday:${c.today}:${now.length}`, kind: 'dueToday', at: c.today, dest: '#/activities', a: { n: now.length } });
   }
   if (c.role === 'sup') {
+    for (const r of c.rules) {   // rule RL-02: a proposal waits for the Branch Manager, never the one they made themselves
+      const p = r.status === 'proposed' ? r : r.rev && r.rev.status === 'proposed' ? r.rev : null;
+      if (!p) continue;
+      const by = String((p as { submitted?: { by?: string } }).submitted?.by ?? p.owner ?? ''), at = String((p as { submitted?: { at?: string } }).submitted?.at ?? p.updated ?? c.today);
+      if (by !== c.actor) add({ id: `proposal:${r.id}:${at}`, kind: 'proposal', at, dest: '#/rules/' + r.id, a: { name: r.name, by } });
+    }
     const team = c.acts.filter((a) => a.state !== 'done' && days(a.due, c.today) < 0 && inScope(c.role, a.rm, c.name));
     if (team.length) add({ id: `teamLate:${c.today}:${team.length}`, kind: 'teamLate', at: c.today, dest: '#/activities', a: { n: team.length, rms: new Set(team.map((a) => a.rm)).size } });
   }

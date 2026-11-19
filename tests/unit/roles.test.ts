@@ -5,17 +5,19 @@ import { ACTION_PERMS, ROLES, ROLE_KEYS, isRoleKey } from '../../src/domain/role
 import { can, inScope, pageAllowed, permOf, teamMembers } from '../../src/domain/roles/access';
 import { resolveRoute } from '../../src/app/routing/routes';
 
+/** The permissions the owner added to the Branch Manager on 2026-11-19 (the Approver and the Auditor right): the prototype golden does not have them. */
+const HANDED_OVER = ['sig.approve', 'log.view.branch'];
 describe('roles equal the golden permission map', () => {
   it('nav, perms (as set), scope and analytics scope per role', () => {
     for (const k of ROLE_KEYS) {
       const g = (golden.ROLES as Record<string, { nav: string[]; perms: string[]; scope: string; an: string }>)[k]!;
       expect(ROLES[k].nav.filter((n) => n !== 'help' && n !== 'issues' && (k === 'adm' || n !== 'catalog'))).toEqual(g.nav);   // 'help' (HC-01) is not in the prototype   // rule PD-01 (owner decision 2026-11-09): the other roles have Products & rates too
-      expect([...ROLES[k].perms].sort()).toEqual([...g.perms].sort());
+      expect([...ROLES[k].perms].filter((p) => !HANDED_OVER.includes(p)).sort()).toEqual([...g.perms].sort());   // the oracle has no Approver or Auditor right on the Branch Manager (2026-11-19)
       expect(ROLES[k].scope).toBe(g.scope);
       expect(ROLES[k].an).toBe(g.an);
     }
-    expect(ACTION_PERMS).toEqual(golden.ACTION_PERMS);
-    expect(new Set(ROLE_KEYS.flatMap((k) => ROLES[k].perms)).size).toBe(37);   // 40 until 2026-10-30: sig.approve and sig.audit belonged to the removed roles (RL-01); sig.review went with the maker-checker (RL-02)
+    expect(ACTION_PERMS.filter((p) => !HANDED_OVER.includes(p))).toEqual(golden.ACTION_PERMS);
+    expect(new Set(ROLE_KEYS.flatMap((k) => ROLES[k].perms)).size).toBe(39);   // 37 + sig.approve and log.view.branch, handed to the Branch Manager on 2026-11-19 (RL-01, RL-02, RL-09);   // 40 until 2026-10-30: sig.approve and sig.audit belonged to the removed roles (RL-01); sig.review went with the maker-checker (RL-02)
   });
 });
 

@@ -22,8 +22,8 @@ export function RuleDetailPage({ id }: { id: string }) {
   };
   const actions: RuleDetailActions = {
     onTab: R.setDetailTab, onShow: R.setDetailShow, onResult: (rid, rev) => R.openResult(rid, rev), onToggle: R.toggle,
-    onPrimary: (act, rid) => { if (act === 'srpublish') R.publish(rid); else edit(rid); },
-    onReason: (v) => R.setSrv({ reason: v }), onReject: () => R.reject(id), onPublish: (rid) => R.publish(rid), onEdit: edit, onWithdraw: R.withdraw, onDelete: (rid) => R.ask('delrule', rid),
+    onPrimary: (act, rid) => { if (act === 'srpublish') R.publish(rid); else if (act === 'srapprove') R.approve(rid); else edit(rid); },
+    onReason: (v) => R.setSrv({ reason: v }), onReject: () => R.reject(id), onPublish: (rid) => R.publish(rid), onApprove: (rid) => R.approve(rid), onEdit: edit, onWithdraw: R.withdraw, onDelete: (rid) => R.ask('delrule', rid),
     onRestore: (rid, v) => R.ask('rollback', rid, { v: String(v) }), onCmp: R.setCmp, onRetry: () => R.retryScreen('signal-rule-detail'), onBack: back,
   };
   return (

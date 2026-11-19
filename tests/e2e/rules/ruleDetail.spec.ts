@@ -12,7 +12,7 @@ async function start(page: Page, role: string, id: string, vp: { width: number; 
 const CASES: [string, string, string, string[]][] = [
   ['rm', 'SRL-007', 'Draft', ['Edit']], ['rm', 'SRL-001', 'Active', ['Propose a change']], ['sup', 'SRL-006', 'Proposed', []],
   ['adm', 'SRL-001', 'Active', ['Pause', 'Propose a change']], ['adm', 'SRL-005', 'Paused', ['Resume', 'Propose a change']],
-  ['mkt', 'SRL-008', 'Rejected', ['Revise']], ['adm', 'SRL-006', 'Proposed', ['Reject', 'Publish']], ['adm', 'SRL-007', 'Draft', ['Publish']],
+  ['mkt', 'SRL-008', 'Rejected', ['Revise']], ['adm', 'SRL-006', 'Proposed', []], ['adm', 'SRL-007', 'Draft', []], ['sup', 'SRL-004', 'Active', ['Reject', 'Approve']],   // RL-02 (2026-11-19): the Administrator has no decision on a draft or a proposal; the Branch Manager decides on the proposal of someone else
 ];
 const clean = (x: string[]) => x.map((v) => v.replace(/^[a-z_]+(?=[A-Z])/, '').trim());
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) for (const [role, id, status, btns] of CASES) {

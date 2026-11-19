@@ -122,9 +122,9 @@ describe('saving', () => {
   it('Propose with a blocking error jumps to the step that has it', async () => {
     await mount('rm', ''); await step(4); await click(btn(T('sr.submit')), 700); expect(st('SRL-011') === undefined).toBe(true); expect(has(q('#srd-name'))).toBe(true);
   });
-  it('the administrator publishes directly (rule RL-02: there is no approval to switch off)', async () => {
-    await mount('adm', ''); await fillNew(); await type('input[id^="sbv-"]', '999'); await step(4); await click(btn(T('sr.pub')), 700);
-    expect(st('SRL-011')).toMatch(/SRL-011:(active|scheduled):1/); expect(text()).toContain(T('sr.done.publish'));
+  it('the administrator proposes like everybody else; nobody publishes from the editor (rule RL-02)', async () => {
+    await mount('adm', ''); await fillNew(); await type('input[id^="sbv-"]', '999'); await step(4); expect(has(btn(T('sr.pub')))).toBe(false); await click(btn(T('sr.submit')), 700);
+    expect(st('SRL-011')).toBe('SRL-011:proposed:0'); expect(text()).toContain(T('sr.done.submit'));
   });
   it('a failed save keeps the form and offers Retry', async () => {
     await mount('adm', '', ['ed-save']); await type('#srd-name', 'Test rule'); await click(btn(T('sr.saveD')), 700); expect(text()).toContain(T('sr.e.save')); expect(st('SRL-011') === undefined).toBe(true);

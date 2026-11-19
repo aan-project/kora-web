@@ -15,7 +15,7 @@ import { UsersView, USERS_LIST0 } from '../../../src/features/admin/UsersView';
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
 const noop = () => undefined;
-const A: RuleDetailActions = { onTab: noop, onShow: noop, onResult: noop, onToggle: noop, onPrimary: noop, onReason: noop, onReject: noop, onPublish: noop, onEdit: noop, onWithdraw: noop, onDelete: noop, onRestore: noop, onCmp: noop, onRetry: noop, onBack: noop };
+const A: RuleDetailActions = { onTab: noop, onShow: noop, onResult: noop, onToggle: noop, onPrimary: noop, onReason: noop, onReject: noop, onPublish: noop, onApprove: noop, onEdit: noop, onWithdraw: noop, onDelete: noop, onRestore: noop, onCmp: noop, onRetry: noop, onBack: noop };
 beforeEach(() => { srSeedMemoReset(); localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: 'en' })); });
 afterEach(cleanup);
 
@@ -49,11 +49,11 @@ describe('signal rule detail [DT]', () => {
   });
   it('[DT-03] an Alert only for real conditions (paused, rejected, last run failed); draft, proposed, live, archived: status headline, badges and one next-step line, no Alert', () => {
     const al = (c: HTMLElement) => c.querySelectorAll('.c3m > .al').length;
-    for (const [id, role] of [['SRL-007', 'rm'], ['SRL-006', 'adm'], ['SRL-009', 'adm'], ['SRL-001', 'adm'], ['SRL-010', 'adm']] as const) { const c = view(role, id); expect(al(c), id).toBe(0); expect(c.querySelector('[data-testid="sr-summary-next"]'), id).not.toBeNull(); cleanup(); }
+    for (const [id, role] of [['SRL-007', 'rm'], ['SRL-006', 'sup'], ['SRL-009', 'sup'], ['SRL-001', 'adm'], ['SRL-010', 'adm']] as const) { const c = view(role, id); expect(al(c), id).toBe(0); expect(c.querySelector('[data-testid="sr-summary-next"]'), id).not.toBeNull(); cleanup(); }
     expect(al(view('adm', 'SRL-005'))).toBe(1); cleanup(); expect(al(view('mkt', 'SRL-008', { tab: 'ov' }))).toBe(1); cleanup(); expect(al(view('mkt', 'SRL-008', { tab: 'rv' }))).toBe(0);   // the Proposal tab has its own alert
     cleanup(); expect(al(view('adm', 'SRL-001', { fx: ['srrun'] }))).toBe(1);
-    cleanup(); expect(view('rm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/propose it/); cleanup();
-    expect(view('adm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/publish it/);
+    cleanup(); expect(view('rm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/send it for approval/); cleanup();
+    expect(view('adm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/send it for approval/);   // nobody publishes a draft (RL-02)
   });
   it('[DT-06] the conditions are one card in the Logic tab and in the Proposal tab: lead sentence, numbered conditions, a foot with the effective logic and (Logic tab) the sources as soft Chips; side="right" does not change the default layout', () => {
     const l = view('adm', 'SRL-001', { tab: 'lg' }), cond = [...l.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Conditions')!;
@@ -67,7 +67,7 @@ describe('signal rule detail [DT]', () => {
   });
   it('[DT-07] the Proposal card: a read-only Wizard (status variant, no buttons) and the rows under a divider; no .sbstep list', () => {
     const r = view('adm', 'SRL-004', { tab: 'rv' }), card = [...r.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Proposal')!;
-    expect(card.querySelector('.srps nav.wz.wz-status')).not.toBeNull(); expect(card.querySelectorAll('.srps .wz-s').length).toBe(3); expect(card.querySelectorAll('.srps button').length).toBe(0); expect(card.querySelectorAll('.srps .wz-s[class*="cur"], .srps .wz-s.cur').length).toBe(1);
+    expect(card.querySelector('.srps nav.wz.wz-status')).not.toBeNull(); expect(card.querySelectorAll('.srps .wz-s').length).toBe(4);   // Draft, Proposed, Approved, Published (RL-02) expect(card.querySelectorAll('.srps button').length).toBe(0); expect(card.querySelectorAll('.srps .wz-s[class*="cur"], .srps .wz-s.cur').length).toBe(1);
     expect(card.querySelector('.srpb .dr')).not.toBeNull(); expect(card.querySelector('.sbstep')).toBeNull();
   });
   it('[DT-08] the contents of the two frames are swapped: the rule identity in the wide card (.card.odp, sr-identity), the lifecycle in the panel (.c3l.card.cpanel, sr-summary)', () => {
@@ -102,11 +102,13 @@ describe('signal rule detail [DT]', () => {
     expect([...head.querySelectorAll('button')].map((b) => b.getAttribute('aria-label') ?? b.textContent)).toEqual(['Back']);   // only the Back icon: no View result
     cleanup(); const p = view('adm', 'SRL-006', { tab: 'rv' }); expect([...p.querySelectorAll('.odbody button')].some((b) => /View result/.test(b.textContent ?? ''))).toBe(true);
   });
-  it('[DT-11] the Administrator can reject a proposal from the lifecycle panel (it opens the Proposal tab, where the reason is asked); nobody else gets it', () => {
-    const tabs: string[] = [], c = view('adm', 'SRL-006', { act: { onTab: (v: string) => { tabs.push(v); } } }), btn = () => [...c.querySelectorAll('[data-testid="sr-summary"] .odmk button')].map((b) => (b.textContent ?? '').replace(/^[a-z_]+(?=[A-Z])/, ''));
-    expect(btn()).toEqual(['Reject', 'Publish']); fireEvent.click([...c.querySelectorAll('[data-testid="sr-summary"] .odmk button')].find((b) => /Reject/.test(b.textContent ?? ''))!); expect(tabs).toEqual(['rv']);
+  it('[DT-11] the Branch Manager can reject a proposal of someone else from the lifecycle panel (it opens the Proposal tab, where the reason is asked); nobody else gets it', () => {
+    const tabs: string[] = [], c = view('sup', 'SRL-004', { act: { onTab: (v: string) => { tabs.push(v); } } }), btn = () => [...c.querySelectorAll('[data-testid="sr-summary"] .odmk button')].map((b) => (b.textContent ?? '').replace(/^[a-z_]+(?=[A-Z])/, ''));
+    expect(btn()).toEqual(['Reject', 'Approve']); fireEvent.click([...c.querySelectorAll('[data-testid="sr-summary"] .odmk button')].find((b) => /Reject/.test(b.textContent ?? ''))!); expect(tabs).toEqual(['rv']);
     cleanup(); const own = view('rm', 'SRL-007'); expect([...own.querySelectorAll('[data-testid="sr-summary"] .odmk button')].some((b) => /Reject/.test(b.textContent ?? ''))).toBe(false);
     cleanup(); expect([...view('adm', 'SRL-001').querySelectorAll('[data-testid="sr-summary"] .odmk button')].some((b) => /Reject/.test(b.textContent ?? ''))).toBe(false);   // a live rule has nothing to reject
+    cleanup(); expect([...view('adm', 'SRL-004').querySelectorAll('[data-testid="sr-summary"] .odmk button')].some((b) => /Reject|Approve/.test(b.textContent ?? ''))).toBe(false);   // the Administrator does not decide
+    cleanup(); expect([...view('sup', 'SRL-006').querySelectorAll('[data-testid="sr-summary"] .odmk button')].some((b) => /Reject|Approve/.test(b.textContent ?? ''))).toBe(false);   // nor does the proposer (RL-06)
   });
   it('[DT-12] the customers of the result on the Overview tab are a table with a button More information per row, which opens a drawer with why, the best recommendation and the rules met', () => {
     const o = view('adm', 'SRL-001'), tb = o.querySelector('#srresinline .tw table')!;

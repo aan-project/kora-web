@@ -120,6 +120,7 @@ export function AuditFilterDrawer({ state: G, users, onField, onReset, onClose }
 export interface MyLogViewProps {
   team: boolean; hasTeam: boolean; L: readonly LogEntry[]; lim: number; cats: readonly string[]; members: readonly string[]; mem: string; mcat: string; mper: string; env: LogLabelEnv; failed: boolean;
   onTab(v: 'me' | 'team'): void; onField(k: 'mem' | 'mcat' | 'mper', v: string): void; onMore(): void; onOpen(id: string): void; onRetry(): void;
+  /** rule RL-09: the Branch Manager exports the log of the branch (the team tab); absent for every other viewer */ onExport?(): void;
 }
 export function MyLogView(p: MyLogViewProps) {
   const { t } = usePrefs(), o = useLgOpts(), team = p.team, L = p.L, lim = p.lim;
@@ -136,7 +137,8 @@ export function MyLogView(p: MyLogViewProps) {
       ? <><LogList entries={L.slice(0, lim)} who={team} env={p.env} onOpen={p.onOpen} />{L.length > lim ? <div style={{ padding: '0 16px 16px' }}><Button label={fill(t('lg.more'), { n: L.length - lim })} type="outlined" intent="neutral" size="sm" onClick={p.onMore} /></div> : null}</>
       : <EmptyState size="lg" icon="history" title={t('lg.noneT')} desc={t(team ? 'lg.noneTeam' : 'lg.noneMe')} />}
   </>;
-  return <>{tabs}<Card title={t(team ? 'lg.teamT' : 'lg.myT')} flush actions={<div className="alog-fs">{sel}</div>} body={body} /></>;
+  const exp = team && p.onExport ? <Button label={t('lg.export')} icon="file_download" type="outlined" intent="neutral" size="sm" onClick={p.onExport} /> : null;
+  return <>{tabs}<Card title={t(team ? 'lg.teamT' : 'lg.myT')} flush actions={<div className="alog-fs">{sel}{exp}</div>} body={body} /></>;
 }
 
 export interface UserLogTabProps {

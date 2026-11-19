@@ -20,9 +20,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) fo
 // HM-03 (owner decision 2026-11-03): every Home has the card Signal rules & data with what the rules, the daily run and the sources mean for the person today.
 const WANT: Record<string, RegExp[]> = {
   rm: [/of your customers match today/, /Newer customers, no contact for 14 days/, /Your draft/],
-  sup: [/customers of your team match today/],
+  sup: [/customers of your team match today/, /Proposals waiting for your decision/, /1 waiting: SRL-004/],   // RL-02: the Branch Manager decides; SRL-006 and SRL-009 are their own proposals
   mkt: [/customers match today/, /Dormant high-value customers/, /was rejected/],
-  adm: [/customers match today/, /Proposals waiting for your decision/, /3 waiting: SRL-004, SRL-006, SRL-009/, /Daily run/, /Data sources/, /5 of 5 connected/],
+  adm: [/customers match today/, /Approved rules waiting to be published/, /Nothing is waiting/, /Daily run/, /Data sources/, /5 of 5 connected/],
 };
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) for (const role of Object.keys(NAME)) {
   test(`[HM-03] ${role}: the Home has the card Signal rules & data with the rows of the role; every row with a chevron is a link: ${vp.width}`, async ({ page }) => {
@@ -30,7 +30,9 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) fo
     const c = page.getByTestId('home-rules'); await expect(c).toBeVisible(); const card = page.locator('section.card').filter({ has: c });
     await expect(card.locator('h2').first()).toHaveText('Signal rules & data'); await expect(card.getByRole('link', { name: /Open signal rules/ })).toHaveAttribute('href', '#/rules');
     for (const w of WANT[role]!) await expect(c, String(w)).toContainText(w);
-    if (role !== 'adm') { await expect(c).not.toContainText('Proposals waiting for your decision'); await expect(c).not.toContainText('Data sources'); }
+    if (role !== 'adm') await expect(c).not.toContainText('Data sources');
+    if (role !== 'sup') await expect(c).not.toContainText('Proposals waiting for your decision');
+    if (role !== 'adm') await expect(c).not.toContainText('Approved rules waiting to be published');
     const hrefs = await c.locator('a.rem').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThan(0); for (const h of hrefs) expect(h).toMatch(/^#\/(rules(\/SRL-\d{3})?|integration\/sources)$/);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
