@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.141.0
+checked: 2.142.0
 ---
 **Take Action** turns an opportunity into a planned contact.
 
@@ -19,4 +19,4 @@ Kora creates an **activity** and the opportunity becomes **In Progress**. You wi
 
 If the opportunity already has an execution request that is waiting, Take Action is closed until you resend or cancel the request. See [Execution requests](help:rm-execution).
 
-When a customer has answered you at least three times in the last 12 months, Kora suggests the channel and the time that worked best, with a line saying so. It is only a suggestion: change anything you like. The same history is on the customer's **Overview** tab, in the card **Response history**.
+When a customer has answered you at least three times in the last 12 months, Kora suggests the channel and the time that worked best, with a line saying so. It is only a suggestion: change anything you like. The same history is on the customer's **Overview** tab, in the card **Response history**. If the pattern does not fit this customer, use **Turn off for this customer** on that card: Take Action stops suggesting, and **Turn on again** brings it back.

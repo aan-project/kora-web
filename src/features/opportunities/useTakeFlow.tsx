@@ -19,6 +19,7 @@ import { rxTitle } from '../../domain/rx';
 import { useLogOptional } from '../log/LogProvider';
 import { TakeDrawer } from './TakeDrawer';
 import { respHistory, respSuggest } from '../../domain/response/history';
+import { respIsOff } from '../../domain/response/off';
 import { CustomerName } from '../shared/UserName';
 
 export interface TakeFlowCtx {
@@ -53,7 +54,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
     }; let tm = window.setTimeout(find, 0); return () => window.clearTimeout(tm);
   }, [pick, take]);
   /** RS-09: the form opens with the channel and the time that worked for this customer, when his history has a pattern. */
-  const suggest = (T: TakeForm, o: Opportunity): TakeForm => { const cid = o.cid; return respSuggest(T, respHistory(cid, Dref.current.OUTS, Dref.current.ACTS, Dref.current.OPPS)); };
+  const suggest = (T: TakeForm, o: Opportunity): TakeForm => { const cid = o.cid; if (respIsOff(cid)) return T; return respSuggest(T, respHistory(cid, Dref.current.OUTS, Dref.current.ACTS, Dref.current.OPPS)); };
   const openTakeDirect = (o: Opportunity, ch?: string) => { let T = initTake(o, lang); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; else T = suggest(T, o); setBack(null); setTake(T); };
   const rxEnv = (): RxEnv => c.rxEnv ?? { lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped: new Set<string>(), perf: rxPerf(HD) };
   const hasSel = (oid: string) => { const sl = HD.rxsel[oid]; return !!sl && sl.status !== 'unavailable'; };

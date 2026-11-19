@@ -5601,5 +5601,8 @@
  "rs.wait": "Pola muncul setelah 3 interaksi dalam 12 bulan terakhir. Sejauh ini: {n}.",
  "rs.none": "Belum ada pola yang jelas.",
  "rs.note": "Dibuat hanya dari hasil yang dicatat. Ini saran untuk kontak berikutnya, bukan penilaian nasabah.",
- "take.sug": "Disarankan dari respons sebelumnya: {ch}, sekitar {at}. Anda bisa mengubahnya."
+ "take.sug": "Disarankan dari respons sebelumnya: {ch}, sekitar {at}. Anda bisa mengubahnya.",
+ "rs.turnOff": "Matikan untuk nasabah ini",
+ "rs.turnOn": "Nyalakan lagi",
+ "rs.off": "Dimatikan RM untuk nasabah ini. Take Action tidak menyarankan kanal atau jam."
 }

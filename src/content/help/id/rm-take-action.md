@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.141.0
+checked: 2.142.0
 ---
 **Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
 
@@ -19,4 +19,4 @@ Kora membuat sebuah **aktivitas** dan opportunity menjadi **In Progress**. Aktiv
 
 Bila opportunity sudah punya permintaan eksekusi yang menunggu, Take Action ditutup sampai Anda mengirim ulang atau membatalkan permintaan itu. Lihat [Permintaan eksekusi](help:rm-execution).
 
-Bila nasabah sudah menanggapi Anda minimal tiga kali dalam 12 bulan terakhir, Kora menyarankan kanal dan jam yang paling berhasil, dengan satu baris keterangan. Itu hanya saran: ubah sesuka Anda. Riwayat yang sama ada di tab **Overview** nasabah, pada kartu **Riwayat respons**.
+Bila nasabah sudah menanggapi Anda minimal tiga kali dalam 12 bulan terakhir, Kora menyarankan kanal dan jam yang paling berhasil, dengan satu baris keterangan. Itu hanya saran: ubah sesuka Anda. Riwayat yang sama ada di tab **Overview** nasabah, pada kartu **Riwayat respons**. Bila polanya tidak cocok untuk nasabah ini, pakai **Matikan untuk nasabah ini** pada kartu itu: Take Action berhenti menyarankan, dan **Nyalakan lagi** mengembalikannya.

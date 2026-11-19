@@ -8,6 +8,7 @@ import { OverviewTab } from '../../../src/features/customers/Cust360Tabs';
 import { tabSetup, type TabCase } from '../helpers/c360TabsFixture';
 import { RESP_MIN, RESP_MONTHS, respHistory, respSuggest } from '../../../src/domain/response/history';
 import { initTake } from '../../../src/domain/opportunities';
+import { respIsOff, respOffLoad, respOffSet } from '../../../src/domain/response/off';
 import { createSeed } from '../../../src/domain/data/seed';
 import { dAdd } from '../../../src/domain/data/dates';
 import type { Activity, Opportunity, Outcome } from '../../../src/domain/data/types';
@@ -62,6 +63,12 @@ describe('Response history (RS)', () => {
     const none = world([{ key: 'interested', at: '16:00' }, { key: 'need_info', at: '11:00' }, { key: 'no_response', at: '09:00' }]); expect(respHistory('CUS-A', none.outs, none.acts, none.opps).time).toBe('');
   });
 
+  it('[RS-10] the numbers are confirmed by the owner: three interactions in twelve months, and with fewer the pattern stays empty', () => {
+    expect(RESP_MIN).toBe(3); expect(RESP_MONTHS).toBe(12);
+    const two = world([{ key: 'interested', at: '16:00' }, { key: 'interested', at: '16:00' }]); const h = respHistory('CUS-A', two.outs, two.acts, two.opps);
+    expect(h.n).toBe(2); expect(h.enough).toBe(false); expect(h.channel).toBe(''); expect(h.time).toBe('');
+  });
+
   it('[RS-09] Take Action gets a suggestion only when there is a pattern; a meeting is never suggested; nothing is overwritten', () => {
     const D = createSeed(), o = D.OPPS[0]!, T0 = initTake(o, 'en');
     expect(respSuggest(T0, { n: 2, enough: false, why: '', channel: 'whatsapp', time: '14:30' })).toEqual(T0);
@@ -83,6 +90,20 @@ describe('Response history (RS)', () => {
     const few = html([], []); expect(few).toContain('Response history'); expect(few).toContain('A pattern shows after 3 interactions'); expect(few).toContain('Built only from recorded outcomes'); expect(few).not.toContain('Most common reason');
     const w = world([{ key: 'follow_up', why: 'busy', ch: 'whatsapp', fuAt: '14:30' }, { key: 'not_interested', why: 'busy', ch: 'whatsapp' }, { key: 'interested', ch: 'whatsapp' }]);
     const rows = w.outs.map((o) => ({ ...o, oi })), acts = w.acts.map((a) => ({ ...a, oi }));
-    const many = html(rows, acts); expect(many).toContain('Most common reason'); expect(many).toContain('Not a good time (busy)'); expect(many).toContain('Answers best by'); expect(many).toContain('Usual time'); expect(many).toContain('14:30'); expect(many).toMatch(/class="bdg[^"]*"[^>]*>[^<]*WhatsApp/);
+    const many = html(rows, acts); expect(many).toContain('Most common reason'); expect(many).toContain('Not a good time (busy)'); expect(many).toContain('Answers best by'); expect(many).toContain('Usual time'); expect(many).toContain('14:30'); expect(many).toMatch(/class="bdg[^"]*"[^>]*>[^<]*WhatsApp/); expect(many).toContain('Turn off for this customer');   // RS-11
+  });
+
+  it('[RS-11] the RM can turn the pattern off for one customer: only his id is kept, the card says so, and Take Action stops suggesting; turning it on again restores it', () => {
+    localStorage.clear(); expect(respOffLoad()).toEqual([]); expect(respIsOff('CUS-0005')).toBe(false);
+    expect(respOffSet('CUS-0005', true)).toBe(true); expect(respOffSet('CUS-0005', true)).toBe(true); expect(respOffLoad()).toEqual(['CUS-0005']); expect(respIsOff('CUS-0005')).toBe(true); expect(respIsOff('CUS-0006')).toBe(false);
+    localStorage.setItem('kora.react.respoff', JSON.stringify({ a: 1 })); expect(respOffLoad()).toEqual([]);   // a value that is not a list is ignored
+    localStorage.setItem('kora.react.respoff', JSON.stringify(['CUS-0005', 7, 'CUS-0005'])); expect(respOffLoad()).toEqual(['CUS-0005']);
+    const base = { name: 't', tab: 'overview', role: 'rm', lang: 'en', id: 'CUS-0005', fx: [], st: 'ok', table: null, x: {}, ok: true } as TabCase, s = tabSetup(base), D = s.D;
+    const html = () => renderToStaticMarkup(<PrefsProvider><OverviewTab x={{ ...s.x, data: { ...D, OUTS: [], ACTS: [] } }} /></PrefsProvider>);
+    const off = html(); expect(off).toContain('Turned off by the RM for this customer'); expect(off).toContain('Turn on again'); expect(off).not.toContain('A pattern shows after 3 interactions');
+    expect(respOffSet('CUS-0005', false)).toBe(true); expect(respOffLoad()).toEqual([]);
+    const on = html(); expect(on).not.toContain('Turned off by the RM'); expect(on).not.toContain('Turn off for this customer');   // no pattern: nothing to turn off
+    for (const k of ['rs.turnOff', 'rs.turnOn', 'rs.off']) { expect(en[k], k).toBeTruthy(); expect(id[k], k).toBeTruthy(); }
+    localStorage.clear();
   });
 });
