@@ -5,7 +5,7 @@ roles: [mkt]
 topic: start
 order: 10
 related: [mkt-segments, help-glossary-kora]
-checked: 2.138.0
+checked: 2.139.0
 ---
 Pekerjaan Anda ada di **Marketing Workspace**. Anda melihat semua nasabah (scope: all), tetapi Anda tidak mengerjakan penjualan.
 

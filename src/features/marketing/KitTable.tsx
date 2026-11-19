@@ -22,6 +22,7 @@ import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
+import { keepScrollX } from '../shared/keepScrollX';
 
 export interface KitActions {
   onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'export' | 'clear'): void;
@@ -123,7 +124,7 @@ export function KitTable(p: KitTableProps) {
   return (
     <>
       {tb}
-      <div className={`tw t-${tsz}`} key={holderKey}>
+      <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('kit')}>
         <table id={'ktbl-' + pre} className="dtbl" ref={tableRef}>
           <thead><tr>
             <th className="ck"><input ref={allRef} type="checkbox" id={'kselall-' + pre} checked={allOn} aria-label="Select all" onChange={(e) => A.onSelAll(e.target.checked)} /></th>

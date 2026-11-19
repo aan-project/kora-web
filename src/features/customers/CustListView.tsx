@@ -23,6 +23,7 @@ import { fill } from '../../i18n/fill.ts';
 import { StateErr } from '../home/HomeParts';
 import { CustomerName, UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
+import { keepScrollX } from '../shared/keepScrollX';
 
 export type CustListStatus = 'idle' | 'loading' | 'ok' | 'error';
 export interface CustListPerms { export: boolean; canExport: boolean; audience: boolean; canAudience: boolean }
@@ -94,7 +95,7 @@ export function CustListView(p: CustListViewProps) {
       <>
         {tb}
         {nd && p.fx.dup ? <Alert intent="warning" text={fill(t('cl.dup'), { n: nd })} extra={<Button label={t('ost.dupBtn')} type="transparent" intent="neutral" size="sm" onClick={A.onRefresh} />} /> : null}
-        <div className={`tw t-${tsz}`} key={holderKey}>
+        <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('cust')}>
           <table id="ktbl-c" className="dtbl" ref={tableRef}>
             <thead><tr>
               <th className="ck"><input ref={allRef} type="checkbox" id="kselall-c" checked={allOn} aria-label="Select all" onChange={(e) => A.onSelAll(e.target.checked)} /></th>

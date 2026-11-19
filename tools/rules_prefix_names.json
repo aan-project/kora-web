@@ -4,7 +4,7 @@
     "AL": ["Activity log of a rule", "Log aktivitas rule"], "AU": ["Audience preview", "Preview audiens"], "AV": ["User menu", "Menu user"], "AX": ["Accessibility", "Aksesibilitas"],
     "BD": ["Badge", "Badge"], "BG": ["Badge type", "Jenis badge"], "BK": ["Back button", "Tombol kembali"], "BN": ["Button names", "Nama tombol"], "BR": ["Branding", "Branding"], "BT": ["Button", "Tombol"],
     "CD": ["Card", "Card"], "CT": ["Chart", "Grafik"], "CH": ["Chip", "Chip"], "CL": ["Color", "Warna"], "CODE": ["Code style", "Gaya kode"], "CP": ["Component revision", "Revisi komponen"], "CU": ["Customer 360", "Customer 360"],
-    "DC": ["Disclaimers", "Disclaimers"], "DI": ["Data sources", "Sumber data"], "DK": ["Add and edit pages", "Halaman tambah dan ubah"], "DL": ["Detail list", "Daftar detail"], "DQ": ["Data quality", "Kualitas data"],
+    "DA": ["Data consistency", "Konsistensi data"], "DC": ["Disclaimers", "Disclaimers"], "DI": ["Data sources", "Sumber data"], "DK": ["Add and edit pages", "Halaman tambah dan ubah"], "DL": ["Detail list", "Daftar detail"], "DQ": ["Data quality", "Kualitas data"],
     "DR": ["Drawer and dialog", "Drawer dan dialog"], "DS": ["Design page", "Halaman Design"], "DT": ["Rule detail", "Detail rule"], "EN": ["Entities", "Entitas"], "ES": ["Empty and error state", "Status kosong dan error"],
     "EX": ["Export", "Export"], "FM": ["Form", "Form"], "FP": ["Field popover", "Popover field"], "FT": ["Derived features", "Fitur turunan"], "FW": ["Font weight", "Bobot font"],
     "GN": ["Auto-generated features", "Fitur otomatis"], "HC": ["Help Center", "Help Center"], "HM": ["Home", "Home"], "IC": ["Icon", "Ikon"], "ID": ["Sign-in and accounts", "Masuk dan akun"],

@@ -7,7 +7,8 @@ import { filtText, perText, type Model, type PerfEnv } from '../analytics/perf.t
 import { aStatus } from '../data/derive.ts';
 import { dAdd } from '../data/dates.ts';
 import { idr, nk, oReason, oTitle, pp } from '../data/format.ts';
-import { holdings, txOf } from '../data/seed.ts';
+import { txOf } from '../data/seed.ts';
+import { classesOf, portfolioOf } from '../products/portfolio.ts';
 import { aTitle } from '../home/util.ts';
 import { engOf } from '../marketing/audience.ts';
 import { sigsOf } from '../cust360.ts';
@@ -80,7 +81,7 @@ export function buildC360(E: ExpReq, ctx: ExpCtx): ExpOut {
     if (roleHas(env.role, 'cust.source')) rows.push([t('ex.f.acct'), k.acct]);
     add('prof', [t('ex.a.k'), t('ex.a.v')], rows, true);
   }
-  if (secOn(E, 'pf')) add('pf', [t('tx.product'), t('ex.f.aum'), t('pf.alloc')], holdings(c, OPPS).map((h) => [h[0], h[1], Math.round(h[1] / c.aum * 100) + '%']));
+  if (secOn(E, 'pf')) add('pf', [t('tx.product'), t('ex.f.aum'), t('pf.alloc')], classesOf(portfolioOf(c, { opps: OPPS, reqs: env.reqs ?? [] })).map((h) => [t('pd.cat.' + h.cat), Math.round(h.value / 1e7) / 100, Math.round(h.value / (c.aum * 1e9) * 100) + '%']));
   if (secOn(E, 'tx')) add('tx', ['ID', t('tx.date'), t('tx.type'), t('tx.product'), t('ex.u.amt'), t('tbl.status')], txOf(TXN, c.id).map((x) => [x.id, x.date, t('txn.' + x.type), x.product, x.amt, x.st]));
   if (secOn(E, 'sig')) {
     const rx = roleHas(env.role, 'rx.view'), head = [t('rx.s.sig'), t('ex.f.detected'), t('ex.f.oid'), t('ex.o.title'), t('ex.f.status')].concat(rx ? [t('ex.f.toprec')] : []);

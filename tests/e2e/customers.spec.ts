@@ -84,7 +84,7 @@ test('customer 360: the trend chart is drawn, Portfolio draws both charts and th
   await expect(page.locator('[data-chart="ctrend"] .apexcharts-canvas')).toBeVisible();
   await expect(page.locator('.c3m table tbody tr').first()).toBeVisible();
   await page.getByRole('tab', { name: /^Products/ }).click();
-  await expect(page.locator('.c3m table thead')).toContainText('Risk', { timeout: 8000 });
+  await expect(page.locator('.c3m table thead').first()).toContainText('Risk', { timeout: 8000 });   // DA-03: one table for each category
   await page.getByRole('tab', { name: /^Risk/ }).click();
   await expect(page.locator('.c3m [data-elig="yes"] .bdg').first()).toBeVisible();
 });

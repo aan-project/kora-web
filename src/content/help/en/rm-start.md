@@ -5,7 +5,7 @@ roles: [rm]
 topic: start
 order: 10
 related: [rm-opportunities, help-glossary-kora]
-checked: 2.138.0
+checked: 2.139.0
 ---
 Kora shows you which customers to talk to and what to offer. Start on **Home**: it shows what needs your attention today.
 

@@ -26,7 +26,8 @@ export function ProductDetailPage({ id }: { id: string }) {
   const { prefs, t } = usePrefs(), lang = prefs.lang, { role, sess } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional(), ps = useProductState();
   const [period, setPeriod] = useState<Period>('1Y'), [hl, setHl] = useState<HolderListState>({ q: '', page: 1, rpp: 5 });
   const p = ps.byCode(id), noteam = !!sc?.isOn('catalog', 'noteam'), actdeny = !!sc?.isOn('catalog', 'actdeny');
-  const holders = useMemo(() => (p ? holdersFor(p, ps.data.seed.CUS, role, sess?.name ?? null, { noteam }) : null), [p, ps.data.seed.CUS, role, sess, noteam]);
+  const opps = ps.data.seed.OPPS, reqs = ps.data.exec.reqs;
+  const holders = useMemo(() => (p ? holdersFor(p, ps.data.seed.CUS, role, sess?.name ?? null, { noteam }, { opps, reqs }) : null), [p, ps.data.seed.CUS, role, sess, noteam, opps, reqs]);
   const back = () => { window.location.hash = '#/catalog'; };
   if (!p || !holders) {
     return <><PageHeader crumbs={[['#/home', t('nav.home')], ['#/catalog', t('nav.catalog')]]} title={t('pd.det.nfT')} sub="" onBack={back} backLabel={t('hdr.back')} /><EmptyState size="lg" icon="inventory_2" title={t('pd.det.nfT')} desc={t('pd.det.nfD')} /></>;

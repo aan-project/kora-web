@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.138.0
+checked: 2.139.0
 ---
 After you contact the customer, open **Activities**, choose the activity and **Complete Activity**. Pick the outcome:
 
@@ -15,7 +15,7 @@ After you contact the customer, open **Activities**, choose the activity and **C
 | Not Interested | The customer declines this offer. |
 | Need More Information | The customer asks for details before deciding. |
 | No Response | The customer could not be reached. |
-| Customer agreed | The customer agreed to buy. An execution request follows. |
+| Customer agreed | The customer agreed to an order (a purchase, a sale or another request). An execution request follows. |
 | Follow-up Required | A next step is needed on a set date. |
 
 For **Follow-up Required** you must give the date; you can also pick the time the customer asked for, and Kora creates the follow-up activity for that day and time (09:00 when you give no time).

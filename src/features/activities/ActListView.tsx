@@ -24,6 +24,7 @@ import { fill } from '../../i18n/fill.ts';
 import { StateErr } from '../home/HomeParts';
 import { CustomerName, UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
+import { keepScrollX } from '../shared/keepScrollX';
 
 export type ActStatus = 'idle' | 'loading' | 'ok' | 'error';
 export interface ActListPerms { complete: boolean; canComplete: boolean; manage: boolean; canManage: boolean; export: boolean; canExport: boolean }
@@ -90,7 +91,7 @@ export function ActListView(p: ActListViewProps) {
     const holderKey = (useDT ? dtKey({ keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids }) : 'plain') + '#' + p.rebuild;
     body = (
       <>
-        <div className={`tw t-${tsz}`} key={holderKey}>
+        <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('act')}>
           <table id="atbl" className="dtbl" ref={tableRef}>
             <thead><tr>
               <th className="ck"><input ref={allRef} type="checkbox" id="aselall" checked={allOn} aria-label="Select all" onChange={(e) => X.onSelAll(e.target.checked)} /></th>

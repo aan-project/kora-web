@@ -247,12 +247,13 @@ export function RuleEditorView(p: RuleEditorProps) {
     {A.sc ? <ScopeSection S={S} E={E as never} sh={sh} A={A.sc} /> : null}
     <Card title={t('sr.sum.t')} body={<LogicSummary S={S} E={E} A={A} />} />
     <Card title={t('sr.fd.t')} body={<SrFindPanel touched={sh} hasTree={srLeaves(S.tree).length > 0} F={F} onGoto={A.onGoto} />} /></>;
-  const c3 = <Card title={t('sr.s3')} body={<>
+  const c3 = <><Card title={t('sr.s3')} body={<>
     <Textarea id="srd-why" opt label={t('sr.f.why') + ' (' + S.why.length + '/200)'} val={S.why} max={200} err={ek('why')} hint={fill(t('sr.f.whyH'), { v: used.map((k) => '{' + k + '}').join(' ') || '—' })} onChange={(v) => A.onForm('why', v)} />
     <div className="sec"><span className="fw6">{t('sr.s4')}</span> <span className="mut">{t('sr.s4d')}</span>
       <Switch id="srd-recall" label={t('sr.rec.all')} checked={S.recAll} onChange={() => A.onRecAll()} />
       {S.recAll ? null : <><div className="srl">{(SR_CAND[S.type] as readonly string[]).map((k) => <Switch key={k} id={'srd-rec-' + k} label={t('sr.cand.' + k)} checked={S.recSel.includes(k)} onChange={() => A.onRec(k)} />)}</div>{ek('recs') ? <span className="hlp">{t(E.recs as string)}</span> : null}</>}</div>
-    {A.rc && typeof A.rc === 'object' ? <RcSection rc={S.rc} E={E.rc as RcError[] | undefined} sh={sh} R={A.rc} /> : null}</>} />;
+  </>} />
+    {A.rc && typeof A.rc === 'object' ? <RcSection rc={S.rc} E={E.rc as RcError[] | undefined} sh={sh} R={A.rc} /> : null}</>;
   const wRows = RX_F.map((k) => <tr key={k}><td><span className="fw6">{t('rx.f.' + k)}</span></td><td className="num" style={{ width: 112 }}><div className={`inp s-sm${E.w && sh ? ' err' : ''}`}>
     <input type="number" min={0} max={100} step={1} value={String(S.wv[k])} aria-label={t('rx.f.' + k)} onChange={(e) => A.onW(k, e.target.value)} /></div></td><td className="num">{(p.weights as any)[k]}%</td></tr>);
   const c5 = <Card title={t('sr.s5')} body={<><p className="mut">{t('sr.s5d')}</p>

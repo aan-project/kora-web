@@ -5,7 +5,7 @@ roles: [rm, sup, mkt, adm]
 topic: glossary
 order: 10
 related: [help-glossary-kora]
-checked: 2.138.0
+checked: 2.139.0
 ---
 What each term means, and how Kora uses it. Kora does not teach investing; for a product, use the official bank materials.
 

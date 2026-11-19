@@ -88,7 +88,7 @@ export function OutcomeDrawer({ O, A, o, customer, opps, acts, outs, catalog, on
       {O.outcome === 'agreed' && xr ? <XrForm O={O} kit={xr} onChange={onChange} /> : null}
       {whyApplies(O.outcome) ? <Select id="ou-why" opt label={t('out.why')} hint={t('hint.why')} opts={[['', t('out.why.none')], ...OUT_WHY.map((k) => [k, t('out.why.' + k)] as const)]} val={O.why} size="md" onChange={(v) => onChange({ why: v })} /> : null}
       <Textarea id="ou-rem" opt label={t('out.remarks')} val={O.remarks} err={sh && E.remarks ? 'v.max' : ''} max={500} onChange={(v) => onChange({ remarks: v })} />
-      <DateField id="ou-fu" req={O.outcome === 'follow_up'} opt={O.outcome !== 'follow_up'} hint={t('hint.fu')} label={t('out.fu')} from={O.nextFu} min={TODAY} err={sh && E.nextFu ? t(E.nextFu) : ''} onChange={(f) => onChange({ nextFu: f })} />
+      {O.outcome === 'agreed' ? null : <DateField id="ou-fu" req={O.outcome === 'follow_up'} opt={O.outcome !== 'follow_up'} hint={t('hint.fu')} label={t('out.fu')} from={O.nextFu} min={TODAY} err={sh && E.nextFu ? t(E.nextFu) : ''} onChange={(f) => onChange({ nextFu: f })} />}
       {O.outcome === 'follow_up' ? <Select id="ou-fut" opt label={t('out.fuTime')} hint={t('hint.fuTime')} opts={[['', DEFAULT_TIME + ' (' + t('out.why.none') + ')'], ...TIME_OPTS]} val={O.fuTime} size="md" onChange={(v) => onChange({ fuTime: v })} /> : null}
     </Drawer>);
 }

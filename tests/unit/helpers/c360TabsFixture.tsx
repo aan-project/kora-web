@@ -25,7 +25,7 @@ export function tabSetup(c: TabCase) {
   localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: c.lang, table: c.table ?? 'md' }));
   const HD = createHomeData(), D = HD.seed, role = c.role as RoleKey, cust = D.CUS.find((x) => x.id === c.id) ?? null, lang = c.lang as 'en' | 'id';
   const flags = c360Flags((s, e) => s === 'customer-360' && c.fx.includes(e));
-  const x: TabCtx = { c: cust!, data: D, flags, lang, onTab: noop, onChartRetry: noop };
+  const x: TabCtx = { c: cust!, data: D, reqs: HD.exec.reqs, flags, lang, onTab: noop, onChartRetry: noop };
   const rxEnv = { lang, flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS };
   return { HD, D, role, cust, x, flags, lang, rxEnv, shown: !!cust && inScope(role, cust.rm, NAMES[c.role]!) };
 }

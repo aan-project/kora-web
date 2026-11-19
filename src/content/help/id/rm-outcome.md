@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.138.0
+checked: 2.139.0
 ---
 Setelah menghubungi nasabah, buka **Activities**, pilih aktivitasnya, lalu **Complete Activity**. Pilih hasilnya:
 
@@ -15,7 +15,7 @@ Setelah menghubungi nasabah, buka **Activities**, pilih aktivitasnya, lalu **Com
 | Not Interested | Nasabah menolak penawaran ini. |
 | Need More Information | Nasabah meminta rincian sebelum memutuskan. |
 | No Response | Nasabah tidak dapat dihubungi. |
-| Customer agreed | Nasabah setuju membeli. Permintaan eksekusi menyusul. |
+| Customer agreed | Nasabah setuju dengan order (pembelian, penjualan, atau permintaan lain). Permintaan eksekusi menyusul. |
 | Follow-up Required | Perlu langkah berikutnya pada tanggal tertentu. |
 
 Untuk **Follow-up Required** Anda harus mengisi tanggalnya; Anda juga bisa memilih jam yang diminta nasabah, dan Kora membuat aktivitas tindak lanjut pada hari dan jam itu (pukul 09:00 bila Anda tidak mengisi jam).

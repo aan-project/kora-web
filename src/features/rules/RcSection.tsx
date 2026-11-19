@@ -1,5 +1,6 @@
 // The "Recommendation candidates" section of the rule editor (rules RC-01, RC-05, RC-11): what the rule offers. Built only from design-system components; shown only where the editor has the commands (the provider).
 import { Button } from '../../design-system/components/Button';
+import { Card } from '../../design-system/components/Card';
 import { Chip } from '../../design-system/components/Chip';
 import { Select } from '../../design-system/components/Controls';
 import { Input, Textarea } from '../../design-system/components/Field';
@@ -21,8 +22,8 @@ const num = (v: string): number | undefined => (v.trim() === '' || !Number.isFin
 export function RcSection({ rc, E, sh, R }: { rc: RcBlock | null | undefined; E: RcError[] | undefined; sh: boolean; R: RcActions }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
   const errs = (i: number, ...codes: string[]): string => (sh && E ? E.filter((e) => e.item === i && codes.includes(e.code)).map((e) => fill(t('rc.err.' + e.code), { v: e.v ?? '' })).join(' ') : '');
-  const head = <div className="rw"><span className="fw6">{t('rc.t')}</span></div>;
-  if (!rc) return <div className="sec" id="rcsec">{head}<p className="mut">{t('rc.d')}</p><div className="rw"><Button label={t('rc.add')} icon="add" type="outlined" intent="neutral" size="sm" onClick={R.onAdd} /></div></div>;
+  // rule DK-30 (owner 2026-11-19): a step is not forced to be one card, so each candidate is a card of its own (title "Candidate n", the remove button in its header); the first card explains the section and adds or drops the candidates
+  if (!rc) return <div className="sbstack" id="rcsec"><Card title={t('rc.t')} body={<><p className="mut">{t('rc.d')}</p><div className="rw"><Button label={t('rc.add')} icon="add" type="outlined" intent="neutral" size="sm" onClick={R.onAdd} /></div></>} /></div>;
   const pop: [string, string][] = [
     ...(R.cat ?? []).map((p) => ['p:' + p.code, pName(p, lang) + (p.avail ? '' : ' (' + t('rc.unavail') + ')')] as [string, string]),
     ...RC_CATS.map((c) => ['c:' + c, t('rc.catopt') + ': ' + t('rc.cat.' + c)] as [string, string]),
@@ -32,13 +33,13 @@ export function RcSection({ rc, E, sh, R }: { rc: RcBlock | null | undefined; E:
   const move = (i: number, it: RcItem, j: number, d: number) => { const ch = it.ch.slice(); const [c] = ch.splice(j, 1); ch.splice(j + d, 0, c as string); set(i, { ch }); };
   const whole = sh && E ? E.filter((e) => e.item < 0).map((e) => fill(t('rc.err.' + e.code), { v: e.v ?? '' })).join(' ') : '';
   return (
-    <div className="sec" id="rcsec">{head}<p className="mut">{t('rc.d')}</p>
+    <div className="sbstack" id="rcsec">
+      <Card title={t('rc.t')} actions={<><Button label={t('rc.addItem')} icon="add" type="outlined" intent="neutral" size="sm" disabled={rc.items.length >= RC_MAX} title={rc.items.length >= RC_MAX ? fill(t('rc.maxT'), { n: RC_MAX }) : ''} onClick={R.onItemAdd} />
+        <Button label={t('rc.drop')} type="transparent" intent="neutral" size="sm" onClick={R.onDrop} /></>} body={<><p className="mut">{t('rc.d')}</p>{whole ? <span className="hlp">{whole}</span> : null}</>} />
       {rc.items.map((it, i) => {
         const a = it.amt, e1 = errs(i, 'prodmissing', 'catmissing', 'produnavail', 'dup'), e2 = errs(i, 'chnone', 'chbad', 'chdup'), e3 = errs(i, 'amtbasis', 'amtpct', 'amtfixed', 'amtrange'), e4 = errs(i, 'tplong');
         return (
-          <div key={it.id + i} className="sec" data-rc-item={i}>
-            <div className="rw"><span className="fw6">{fill(t('rc.n'), { n: i + 1 })}</span>
-              <Button icon="delete" type="transparent" intent="neutral" size="sm" aria={fill(t('rc.rm'), { n: i + 1 })} title={fill(t('rc.rm'), { n: i + 1 })} onClick={() => R.onItemRemove(i)} /></div>
+          <div key={it.id + i} data-rc-item={i}><Card title={fill(t('rc.n'), { n: i + 1 })} actions={<Button icon="delete" type="transparent" intent="neutral" size="sm" aria={fill(t('rc.rm'), { n: i + 1 })} title={fill(t('rc.rm'), { n: i + 1 })} onClick={() => R.onItemRemove(i)} />} body={<>
             <Fld label={t('rc.ref')} req><Select opts={pop} val={refVal(it)} size="md" aria={t('rc.ref') + ' ' + (i + 1)} onChange={(v) => set(i, { ref: v.startsWith('p:') ? { kind: 'product', code: v.slice(2) } : { kind: 'cat', cat: v.slice(2) } })} />{e1 ? <span className="hlp">{e1}</span> : null}</Fld>
             <Fld label={t('rc.ch')} req>
               <div className="rw">{it.ch.map((c, j) => <span key={c} className="rw">
@@ -59,10 +60,7 @@ export function RcSection({ rc, E, sh, R }: { rc: RcBlock | null | undefined; E:
               {e3 ? <span className="hlp">{e3}</span> : null}
             </Fld>
             <Textarea id={`rc-tp-${i}`} opt label={t('rc.tp') + ' (' + it.tp.length + '/' + RC_TP_MAX + ')'} val={it.tp} max={RC_TP_MAX} err={e4} hint={t('rc.tpH')} onChange={(v) => set(i, { tp: v })} />
-          </div>);
+          </>} /></div>);
       })}
-      {whole ? <span className="hlp">{whole}</span> : null}
-      <div className="rw"><Button label={t('rc.addItem')} icon="add" type="outlined" intent="neutral" size="sm" disabled={rc.items.length >= RC_MAX} title={rc.items.length >= RC_MAX ? fill(t('rc.maxT'), { n: RC_MAX }) : ''} onClick={R.onItemAdd} />
-        <Button label={t('rc.drop')} type="transparent" intent="neutral" size="sm" onClick={R.onDrop} /></div>
     </div>);
 }

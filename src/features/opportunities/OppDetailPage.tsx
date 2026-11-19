@@ -173,7 +173,7 @@ export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown
     onPick: (rid, ref) => { mutate((d) => { d.exec = xrConfirm(d.exec, rid, ref, TODAY, xrBy); xrSettle(d, [rid], TODAY); }); if (o) log?.write({ cat: 'biz', a: 'xrconfirmed', o: { t: 'opp', id: o.id }, m: { id: rid, ref } }); toast(t('xr.t.confirmed')); },
   };
   const xr: XrRequestsProps | undefined = o && HD.exec.reqs.some((x) => x.oppId === o.id) ? { st: HD.exec, oppId: o.id, today: TODAY, canAct: perms.canTake, A: xrA } : undefined;
-  const view = o && shown ? <OppDetailView o={o} data={D} catalog={HD.catalog} rxsel={HD.rxsel} R={R!} fx={fx} perms={perms} tab={tab} lt={lt} barOpen={bar} hist={hist} logEnv={logEnv} actions={actions} recBody={recBody?.({ rev }) ?? recCard} xr={xr} /> : null;
+  const view = o && shown ? <OppDetailView o={o} data={D} reqs={HD.exec.reqs} catalog={HD.catalog} rxsel={HD.rxsel} R={R!} fx={fx} perms={perms} tab={tab} lt={lt} barOpen={bar} hist={hist} logEnv={logEnv} actions={actions} recBody={recBody?.({ rev }) ?? recCard} xr={xr} /> : null;
   const main = <DetailBranch id={id} role={role} status={L.status} err={L.err} found={!!o} shown={shown} onRetry={retry} view={view} />;
   return <>{head}{fx.actdeny ? <Alert intent="warning" text={t('perm.denied')} /> : null}{main}{drawers}{takeDrawer}</>;
 }

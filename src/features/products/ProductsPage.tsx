@@ -32,7 +32,8 @@ export function ProductsPage() {
      [cols, setCols] = useState(() => loadCols('products', COLS0)), [drawer, setDrawer] = useState<null | 'cols' | 'filt' | 'subs'>(null), [sel, setSel] = useState<ReadonlySet<string>>(new Set());
   useEffect(() => { saveCols('products', cols); }, [cols]);
   const customers = ps.data.seed.CUS, lang = prefs.lang;
-  const holders = useCallback((p: ProductInfo) => holdersFor(p, customers, role, sess?.name ?? null, { noteam }).scoped, [customers, role, sess, noteam]);
+  const opps = ps.data.seed.OPPS, reqs = ps.data.exec.reqs, ctx = useMemo(() => ({ opps, reqs }), [opps, reqs]);   // DA-02: the holders are the portfolios of the customers
+  const holders = useCallback((p: ProductInfo) => holdersFor(p, customers, role, sess?.name ?? null, { noteam }, ctx).scoped, [customers, role, sess, noteam, ctx]);
   const guard = useCallback(() => { if (!can(role, 'adm.rules', { actdeny })) { log?.denied('adm.rules'); toast(t('perm.action')); return false; } return true; }, [role, actdeny, log, toast, t]);
   const nameOf = (p: ProductInfo) => (lang === 'id' ? p.id : p.en);
 

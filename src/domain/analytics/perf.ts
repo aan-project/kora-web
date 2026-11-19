@@ -28,6 +28,8 @@ export interface PerfEnv {
   seed: SeedData; rxsel: Readonly<Record<string, RxSel>>; rxdec: Readonly<Record<string, RxDec>>; rxEnv: RxEnv;
   /** Marketing records (segments, briefs, requests); only the Marketing kit exports read them. */
   mkt?: MktStore;
+  /** The execution requests (a confirmed one has moved money): the portfolio of a customer export reads them (rule DA-02). */
+  reqs?: readonly import('../execution/request.ts').ExecutionRequest[];
   /** Wall clock for the "generated" stamp (local time of the browser). */
   now: Date;
 }

@@ -20,6 +20,7 @@ import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
+import { keepScrollX } from '../shared/keepScrollX';
 
 /** Minimum widths (px) of the columns of the library, so the status, the data readiness and the counts are not squeezed (the table scrolls sideways on a narrow screen). */
 const COL_MIN: Record<string, number> = { type: 220, status: 200, ver: 80, ready: 144, hit: 96, upd: 136 };
@@ -75,7 +76,7 @@ export function RulesKitTable(p: RulesKitProps) {
   return (
     <>
       {tb}
-      <div className={`tw t-${tsz}`} key={holderKey}>
+      <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('rules')}>
         <table id={'ktbl-' + pre} className="dtbl nosel" ref={tableRef} style={{ minWidth: 1280 }}>
           <thead><tr>
             <th className="fl f2">{t(spec.first.h)}</th>{vis.map((x) => <th key={x.k} className={x.num ? 'num' : ''} style={COL_MIN[x.k] ? { minWidth: COL_MIN[x.k] } : undefined}>{t(x.h)}</th>)}
