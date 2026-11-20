@@ -32,11 +32,11 @@ function ctxOf(c: Case): SrListCtx {
   const rules: SrRule[] = srSeed(), on = new Set(c.sc.map((x) => FL[x]));
   return { rules, role: c.role, actor: c.name, fx: (k) => on.has(k), d: D, lang: c.lang };
 }
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 g.cases.forEach((c) => { c.name = NAMES[c.role] as string; });
 const nodeAt = (S: any, p: number[]): any => { let n = S.tree; for (const i of p) n = n.kids[i]; return n; };
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(615); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(603); }); });
 describe('rule editor equals the oracle', () => {
   g.cases.forEach((c, i) => {
     const label = `${i} ${c.role} ${c.lang} ${c.id || 'new'} ${c.sc.join('+')} ${c.appr ? '' : 'no-appr '}${c.mut.join(' ; ').slice(0, 110)}`;

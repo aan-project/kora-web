@@ -150,8 +150,8 @@ describe('the daily run: what it evaluates and what it makes', () => {
 
   it('[RN-11] only the Administrator (sig.publish) can run, advance, confirm or reset; every other role is refused and nothing changes; a scenario can revoke the permission', () => {
     const { D } = data(), rules = srSeed(), s = emptyRunState();
-    expect((['rm', 'sup', 'mkt', 'adm'] as const).filter((r) => runCan(r))).toEqual(['adm']);
-    for (const role of ['rm', 'sup', 'mkt'] as const) {
+    expect((['rm', 'sup', 'adm'] as const).filter((r) => runCan(r))).toEqual(['adm']);
+    for (const role of ['rm', 'sup'] as const) {
       for (const r of [runToday(s, ctx(D, rules, role)), runAdvance(s, ctx(D, rules, role)), runConfirm(s, ctx(D, rules, role), ['SRL-002'])]) { expect(r.kind, role).toBe('denied'); expect(r.denied).toBe('sig.publish'); expect(r.state).toBe(s); expect(r.created).toEqual([]); }
     }
     expect(runToday(s, ctx(D, rules, 'adm', (k) => k === 'runnoperm')).kind).toBe('denied');

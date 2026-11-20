@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openUserMenu, switchRole } from './helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const ROLES = Object.keys(NAME);
 
 async function start(page: Page, role: string, hash = '#/home') {
@@ -56,7 +56,7 @@ test('expanded sidebar is 232px wide and collapsing makes it 68px; the edge butt
 test('every role can switch to every role from the user menu', async ({ page }) => {
   test.setTimeout(180_000);
   await start(page, 'rm');
-  for (const k of ['sup', 'mkt', 'adm', 'rm']) {
+  for (const k of ['sup', 'adm', 'rm']) {
     await switchRole(page, k);
     await openUserMenu(page);
     await expect(page.getByTestId('role-' + k)).toHaveAttribute('aria-checked', 'true');

@@ -11,7 +11,7 @@ import type { RoleKey } from '../../src/domain/roles/roles';
 import { RXW_DEF, type RxEnv } from '../../src/domain/rx';
 
 const HD = createHomeData();
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { kind: string; role: string; lang: string; sc: string[]; n: number; mode: 'summary' | 'detailed'; secs: string[] | null; per: string; f: Record<string, string>; res: any }
 const cases = golden.cases as unknown as Case[];
 const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
@@ -31,7 +31,7 @@ const noPf = (x: any, lang: 'en' | 'id'): any => {
   return y;
 };
 describe('detail export equals the prototype', () => {
-  it('golden has the expected shape', () => { expect(cases.length).toBe(804); expect(golden.meta.pageErrors).toEqual([]); });
+  it('golden has the expected shape', () => { expect(cases.length).toBe(582); expect(golden.meta.pageErrors).toEqual([]); });
   for (const kind of ['opp', 'c360', 'an']) {
     const list = cases.filter((c) => c.kind === kind);
     it(`${kind}: defaults, sections, issues and built dataset (${list.length} cases)`, () => {

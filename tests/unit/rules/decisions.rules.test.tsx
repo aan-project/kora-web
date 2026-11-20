@@ -63,7 +63,7 @@ describe('decisions: the one surface of each intent', () => {
   it('[DK-06] export is a drawer: the Export drawer is a Drawer', () => { expect(src('src/features/export/ExportDrawer.tsx')).toMatch(/<Drawer\b/); });
   it('[DK-07] settings are a page of cards: the Branding page is made of Cards with a footer', () => { expect(src('src/features/admin/BrandingView.tsx')).toMatch(/<Card\b[^>]*footer=|footer=\{/); });
   it('[DK-08] a list of records is the List pattern: every main list has the search combo and the standard Pagination', () => {
-    for (const f of ['customers/CustListView', 'opportunities/OppListView', 'activities/ActListView', 'rules/RulesKitTable', 'marketing/KitTable']) { const t = src(`src/features/${f}.tsx`); expect(t, f).toMatch(/<SearchBar\b/); expect(t, f).toMatch(/<Pagination\b/); }
+    for (const f of ['customers/CustListView', 'opportunities/OppListView', 'activities/ActListView', 'rules/RulesKitTable']) { const t = src(`src/features/${f}.tsx`); expect(t, f).toMatch(/<SearchBar\b/); expect(t, f).toMatch(/<Pagination\b/); }
   });
   it('[DK-09] one record in full is a detail page: the detail and editor pages declare the layout detail', () => { for (const k of ['oppd', 'custd', 'ruled', 'rulee', 'catalogd'] as const) expect(PAGE_LAYOUT[k], k).toBe('detail'); });
   it('[DK-10] a quick look is a read-only drawer: the read-only drawers of Users hold no form field', () => {
@@ -78,7 +78,7 @@ describe('decisions: the one surface of each intent', () => {
   it('[DK-15] every page declares ONE layout of the catalogue (the page layout table is exhaustive and holds only list or detail)', () => { const v = Object.values(PAGE_LAYOUT); expect(v.length).toBeGreaterThan(10); for (const x of v) expect(['list', 'detail']).toContain(x); });
   it('[DK-17] on a form page the card title is never the page title: every FormShell names its card (`cardTitle`) or its groups (`groups`), and none passes the page title', () => {
     const shells = files.flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/<FormShell\b[\s\S]*?>/g)].map((m) => ({ f, tag: m[0] })));
-    expect(shells.length).toBeGreaterThanOrEqual(7);
+    expect(shells.length).toBeGreaterThanOrEqual(5);   // 7 until 2026-11-20: the audience and brief forms of Marketing are gone
     for (const { f, tag } of shells) { expect(tag, f).toMatch(/cardTitle=|groups=|\.\.\.cols/); expect(tag, f).not.toMatch(/cardTitle=\{title\}/); }
     const fs = src('src/features/shared/FormShell.tsx'); expect(fs).not.toMatch(/<Card title=\{title\}/); expect(fs).toMatch(/aside/);
   });
@@ -98,8 +98,7 @@ describe('decisions: the one surface of each intent', () => {
     for (const f of files.filter((x) => /\.tsx$/.test(x) && /<FormShell\b/.test(readFileSync(x, 'utf8')) && !x.endsWith('FormShell.tsx'))) expect(readFileSync(f, 'utf8'), f).not.toMatch(/footer=\{[^}]*label=\{t\('fnd\.cancel'\)\}/);
   });
   it('[DK-18] the problem report, the engagement request and the read-only brief are detail pages (two columns, the report three panels), not drawers', () => {
-    for (const k of ['issuesd', 'mktreq', 'mktbrief'] as const) expect(PAGE_LAYOUT[k], k).toBe('detail');
-    for (const f of ['marketing/ReqPage', 'marketing/BriefDetailPage']) { const t = src(`src/features/${f}.tsx`); expect(t, f).toMatch(/<DetailLayout side="right"/); expect(t, f).not.toMatch(/<Drawer\b/); }
+    for (const k of ['issuesd'] as const) expect(PAGE_LAYOUT[k], k).toBe('detail');
     const i = src('src/features/issues/IssuesPage.tsx'); expect(i).toMatch(/<DetailLayout panel=\{info\} third=\{hold\}>/); expect(i).not.toMatch(/function ReportDrawer/);   // 2.68: three panels as Customer 360 (the rule was amended, DK-18)
   });
   it('[DK-19] the toast is fixed at the bottom right', () => { expect(allCss()).toMatch(/\.toast\{position:fixed;right:24px;bottom:24px;/); });

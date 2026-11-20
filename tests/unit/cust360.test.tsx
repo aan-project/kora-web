@@ -9,7 +9,7 @@ beforeEach(() => { localStorage.clear(); });
 const cases = golden.cases as unknown as C360Case[];
 const label = (c: C360Case) => `${c.name} [${c.role} ${c.lang} ${c.id} ${c.fx.join('+')}${c.lt === 'kyc' ? ' kyc' : ''}]`;
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases).toHaveLength(65); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases).toHaveLength(24); }); });   // 65 until 2026-11-20: the 41 cases of the role Marketing are left out (vite.config.ts)
 
 /** DS 2.148 (SH-01): the button Summary sheet is new, the prototype has none. */
 const SHEET_BTN = /<button(?:(?!<\/button>)[\s\S])*?(?:Summary sheet|Lembar ringkasan)(?:(?!<\/button>)[\s\S])*?<\/button>/g;

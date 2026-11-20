@@ -13,7 +13,7 @@ import { RXW_DEF } from '../../../src/domain/rx/weights';
 import { translate } from '../../../src/i18n';
 
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
-const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 const ctx = (rules: SrRule[], role: RoleKey): W.SrCtx => ({ rules, role, actor: WHO[role]!, lang: 'en', d: D, fx: () => false });
 const find = (rules: SrRule[], id: string): SrRule => rules.find((r) => r.id === id)!;
 beforeEach(() => { localStorage.clear(); });
@@ -31,11 +31,11 @@ describe('approval flow [RL-02]', () => {
     const names = (r: SrRule, role: RoleKey) => W.srMenuItems(r, role, WHO[role]!).map((x) => x[0]);
     expect(names(prop, 'sup')).toEqual(expect.arrayContaining(['srApprove', 'srReject'])); expect(W.srPrimary(prop, 'sup', WHO.sup!)?.act).toBe('srapprove');
     expect(names(own, 'sup')).not.toEqual(expect.arrayContaining(['srApprove'])); expect(names(own, 'sup')).not.toContain('srReject');   // not on their own proposal (RL-06)
-    for (const r of ['adm', 'rm', 'mkt'] as const) { expect(names(prop, r), r).not.toEqual(expect.arrayContaining(['srApprove'])); expect(names(prop, r), r).not.toContain('srReject'); }
-    for (const r of ['adm', 'rm', 'sup', 'mkt'] as const) { expect(names(draft, r), r).not.toContain('srPublish'); expect(names(prop, r), r).not.toContain('srPublish'); }
+    for (const r of ['adm', 'rm'] as const) { expect(names(prop, r), r).not.toEqual(expect.arrayContaining(['srApprove'])); expect(names(prop, r), r).not.toContain('srReject'); }
+    for (const r of ['adm', 'rm', 'sup'] as const) { expect(names(draft, r), r).not.toContain('srPublish'); expect(names(prop, r), r).not.toContain('srPublish'); }
     expect(W.srPublishCheck('SRL-007', false, ctx(rules, 'adm'))?.err).toBe('preapp'); expect(W.srPublishCheck('SRL-004', false, ctx(rules, 'adm'))?.err).toBe('preapp'); expect(W.srPublishCheck('SRL-008', false, ctx(rules, 'adm'))?.err).toBe('preapp'); expect(rej.status).toBe('rejected');
-    for (const r of ['rm', 'sup', 'mkt'] as const) expect(W.srPublishCheck('SRL-004', false, ctx(rules, r))?.denied, r).toBe('sig.publish');
-    for (const r of ['adm', 'rm', 'mkt'] as const) expect(W.srApproveCheck('SRL-004', ctx(rules, r))?.denied, r).toBe('sig.approve');
+    for (const r of ['rm', 'sup'] as const) expect(W.srPublishCheck('SRL-004', false, ctx(rules, r))?.denied, r).toBe('sig.publish');
+    for (const r of ['adm', 'rm'] as const) expect(W.srApproveCheck('SRL-004', ctx(rules, r))?.denied, r).toBe('sig.approve');
     // the Branch Manager approves; the Administrator publishes what was approved
     const b = ctx(rules, 'sup'); expect(W.srApproveCheck('SRL-004', b)).toBeNull(); const ok = W.srApproveApply('SRL-004', b);
     expect(ok.ok).toBe(true); expect(ok.toast?.key).toBe('sr.toast.approve'); expect(ok.logs.map((l) => [l.cat, l.a])).toEqual([['biz', 'srapprove']]);

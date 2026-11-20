@@ -58,7 +58,7 @@ describe('Loading and deleting (PK-02, PK-03)', () => {
   it('[PK-02] the pack is made in the language of the Administrator; a role that is not the Administrator is refused (nothing changes); with the entity pack off the command asks first', () => {
     const en = [] as SrRule[], id = [] as SrRule[]; srPackLoad(ctx(en, 'adm', 'en'), true); srPackLoad(ctx(id, 'adm', 'id'), true);
     expect(en[0]!.name).toBe('R01 · Idle funds for 90 days'); expect(id[0]!.name).toBe('R01 · Dana menganggur 90 hari'); expect(en[0]!.obj).not.toBe(id[0]!.obj);
-    for (const role of ['rm', 'sup', 'mkt']) { const rules = [] as SrRule[], o = srPackLoad(ctx(rules, role), true), d = srPackDelete(ctx(rules, role)); expect([o.ok, o.denied, rules.length], role).toEqual([false, 'adm.signals', 0]); expect([d.ok, d.denied], role).toEqual([false, 'adm.signals']); }
+    for (const role of ['rm', 'sup']) { const rules = [] as SrRule[], o = srPackLoad(ctx(rules, role), true), d = srPackDelete(ctx(rules, role)); expect([o.ok, o.denied, rules.length], role).toEqual([false, 'adm.signals', 0]); expect([d.ok, d.denied], role).toEqual([false, 'adm.signals']); }
     const rules = [] as SrRule[], off = srPackLoad(ctx(rules), false); expect(off).toMatchObject({ ok: false, ask: { k: 'packload' }, logs: [] }); expect(rules.length).toBe(0);
   });
   it('[PK-03] Delete removes the rules that carry the mark and nothing else; a copy the user made and the other rules stay; one entry of the event log; a second delete says there is nothing', () => {

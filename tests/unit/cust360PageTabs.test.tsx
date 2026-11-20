@@ -12,7 +12,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const made: [HTMLElement, Record<string, unknown>][] = [];
 class FakeChart { constructor(public el: HTMLElement, public o: Record<string, unknown>) { made.push([el, o]); } render() { return null; } updateOptions() { return null; } destroy() { /* none */ } }
 function Page({ active = [], ...p }: { active?: string[] } & Cust360PageProps) {
@@ -36,29 +36,29 @@ const rows = (c: HTMLElement) => qa(c, '#ktbl-x tbody tr');
 
 describe('Overview', () => {
   it('shows the insight, the trend chart and the recent engagement; the chart is created by the adapter', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     expect(qa(body(container), '.al, p.mut').length).toBeGreaterThan(0); // the insight: helper text, or an alert when AUM falls by 5% or more
     expect(q(container, '[data-chart="ctrend"]')).toBeTruthy(); expect(made.map((m) => m[0].getAttribute('data-chart'))).toEqual(['ctrend']);
     expect(qa(body(container), 'h2').map((h) => h.textContent)).toContain(T('c3.recent'));
   });
   it('View all in the recent engagement card opens the Engagement tab', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     fireEvent.click(qa(body(container), 'button').find((b) => b.textContent === T('home.viewAll'))!); await settle(0);
     expect(tabNamed(container, T('ct.engagement')).getAttribute('aria-selected')).toBe('true');
     expect(q(body(container), '.state')).toBeTruthy();
   });
   it('profile incomplete scenario shows the partial alert', async () => {
-    const { container } = await mount('mkt', { active: ['cv-partial'] });
+    const { container } = await mount('sup', { active: ['cv-partial'] });
     expect(body(container).textContent).toContain(T('ov.partial'));
   });
   it('chart scenario: the chart card shows the failure state and Retry restores the chart', async () => {
-    const { container } = await mount('mkt', { active: ['cv-chart'] });
+    const { container } = await mount('sup', { active: ['cv-chart'] });
     expect(body(container).textContent).toContain(T('chart.fail')); expect(q(container, '[data-chart="ctrend"]')).toBeNull();
     fireEvent.click(btn(body(container), T('state.retry'))); await settle();
     expect(body(container).textContent).not.toContain(T('chart.fail')); expect(q(container, '[data-chart="ctrend"]')).toBeTruthy();
   });
   it('without a chart library the card says the chart is not available', async () => {
-    signIn('mkt'); const { container } = render(<Page id="CUS-0001" chartLib={undefined} />); await settle();
+    signIn('sup'); const { container } = render(<Page id="CUS-0001" chartLib={undefined} />); await settle();
     // the adapter falls back to the CDN loader, which fails in the test environment
     await settle(50); expect(q(container, '.c3m')).toBeTruthy();
   });
@@ -66,7 +66,7 @@ describe('Overview', () => {
 
 describe('lazy tabs', () => {
   it('Portfolio shows the loading state, then the summary, both charts and the holdings', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'portfolio', 0);
     expect(q(body(container), '.state')).toBeTruthy(); expect(body(container).textContent).not.toContain(T('pf.total'));
     await settle();
@@ -74,7 +74,7 @@ describe('lazy tabs', () => {
     expect(q(container, '[data-chart="calloc"]')).toBeTruthy(); expect(q(container, '[data-chart="ctrend"]')).toBeTruthy();
   });
   it('Portfolio unavailable scenario: error on Portfolio and Products; Retry restores', async () => {
-    const { container } = await mount('mkt', { active: ['cp-unavail'] });
+    const { container } = await mount('sup', { active: ['cp-unavail'] });
     await open(container, 'portfolio');
     expect(body(container).textContent).toContain(T('err.error.t'));
     await open(container, 'products'); expect(body(container).textContent).toContain(T('err.error.t'));
@@ -83,20 +83,20 @@ describe('lazy tabs', () => {
     expect(qa(body(container), 'section.card').length).toBeGreaterThan(0); expect(body(container).textContent).not.toContain(T('err.error.t'));   // DA-03: one card for each category the customer holds
   });
   it('Transaction unavailable and Engagement unavailable scenarios', async () => {
-    const { container } = await mount('mkt', { active: ['ct-error', 'ce-error'] });
+    const { container } = await mount('sup', { active: ['ct-error', 'ce-error'] });
     await open(container, 'transactions'); expect(body(container).textContent).toContain(T('err.error.t'));
     await open(container, 'engagement'); expect(body(container).textContent).toContain(T('err.error.t'));
     await open(container, 'signals'); expect(body(container).textContent).toContain(T('sg.list'));   // 1.80: the flow card title became "Signals and what came of them"
   });
   it('every visit of a lazy tab loads it again', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'engagement'); expect(body(container).textContent).toContain(T('en.title'));
     await open(container, 'risk'); expect(body(container).textContent).toContain(T('rk.title'));
     fireEvent.click(tabNamed(container, T('ct.engagement'))); await settle(0);
     expect(q(body(container), '.state')).toBeTruthy();
   });
   it('Products and Risk show the holdings table with badges and the eligibility lists', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'products');
     expect(qa(body(container), 'thead th').slice(0, 8).map((h) => h.textContent)).toEqual([T('tx.product'), T('pd.col.sub'), T('pr.risk'), T('pd.h.units'), T('pf.value'), T('pr.unreal'), T('pr.real'), T('pf.alloc')]);   // DA-03, DA-05: the table of the first category (mutual funds, no date since); each card has the columns of its class
     expect(body(container).textContent).not.toContain(T('cat.cash'));
@@ -107,13 +107,13 @@ describe('lazy tabs', () => {
 
 describe('Transactions table', () => {
   it('lists the customer\'s transactions with the stat cards, newest first', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'transactions');
     expect(rows(container)).toHaveLength(4); expect(qa(body(container), '.stat, .scard').length).toBeGreaterThan(0);
     const dates = rows(container).map((r) => q(r, 'td.fl')!.getAttribute('data-order')!); expect([...dates].sort().reverse()).toEqual(dates);
   });
   it('search narrows the rows; a search without a match shows the no-result state and Clear filters restores', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'transactions');
     const all = rows(container).length;
     fireEvent.change(q<HTMLInputElement>(container, '#kq-x'), { target: { value: 'zzz' } }); await settle(0);
@@ -122,14 +122,14 @@ describe('Transactions table', () => {
     expect(rows(container)).toHaveLength(all);
   });
   it('the filter drawer narrows by status and the toolbar button counts the active filters', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'transactions');
     fireEvent.click(qa(body(container), 'button').find((b) => b.textContent!.includes(T('tbl.adv')))!); await settle(0);
     const dr = document.querySelector('aside.drawer') as HTMLElement; expect(dr).toBeTruthy();
     expect(qa(dr, '.sec')).toHaveLength(3);
   });
   it('the columns drawer hides a column', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'transactions');
     const heads = () => qa(container, '#ktbl-x thead th').length;
     const n = heads();
@@ -140,7 +140,7 @@ describe('Transactions table', () => {
   });
   it('selection shows the bulk bar; Export sends the selected ids to the export hook', async () => {
     const onTxExport = vi.fn();
-    const { container } = await mount('mkt', { onTxExport });
+    const { container } = await mount('sup', { onTxExport });
     await open(container, 'transactions');
     fireEvent.click(q(container, '#kselall-x')); await settle(0);
     expect(q(container, '.bulk')).toBeTruthy();
@@ -149,13 +149,13 @@ describe('Transactions table', () => {
   });
   it('the toolbar Export asks for every filtered row', async () => {
     const onTxExport = vi.fn();
-    const { container } = await mount('mkt', { onTxExport });
+    const { container } = await mount('sup', { onTxExport });
     await open(container, 'transactions');
     fireEvent.click(qa(q(container, '.tb'), 'button').find((b) => b.textContent!.includes(T('tbl.export')))!); await settle(0);
     expect(onTxExport).toHaveBeenCalledWith(null);
   });
   it('a stat card applies its filter; clicking it again clears it', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     await open(container, 'transactions');
     const all = rows(container).length, card = (i: number) => qa<HTMLButtonElement>(body(container), 'button.stat')[i]!;
     expect(card(0).getAttribute('aria-pressed')).toBe('false');   // WG-13: with no filter the Total card is not shown active
@@ -177,9 +177,5 @@ describe('Signals', () => {
     if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .rdc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
     expect((document.querySelector('aside.drawer') as HTMLElement).textContent).toContain(T('take.title'));
   });
-  it('a role without the take permission has no Take button', async () => {
-    const { container } = await mount('mkt');
-    await open(container, 'signals');
-    expect(qa(body(container), '.sgr .x button')).toHaveLength(0);
-  });
+  // The only role that saw a customer without the take permission was Marketing (removed on 2026-11-20).
 });

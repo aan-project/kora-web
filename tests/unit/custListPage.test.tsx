@@ -15,7 +15,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider, useScenarioOptional } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 /** Turns a scenario on the way the QA panel does (activate runs the screen hooks). */
 function Trigger({ id }: { id: string }) { const sc = useScenarioOptional(); return <button data-testid="trig" onClick={() => { void sc?.activate(id); }}>go</button>; }
 function Page({ active = [], trigger, ...p }: { active?: string[]; trigger?: string } & CustListPageProps) {
@@ -42,7 +42,7 @@ describe('loading', () => {
     expect(q(container, '.state')).toBeTruthy(); expect(q(container, '#ktbl-c')).toBeNull();
     await settle();
     expect(rows(container)).toHaveLength(Math.min(10, rmRows)); expect(qa(container, '.stats .stat')).toHaveLength(5);
-    cleanup(); const m = await mount('mkt');
+    cleanup(); const m = await mount('sup');
     expect(q(m.container, '.pgn .ctr')!.textContent).toBe(`Showing 1–10 of ${N}`);
   });
   it('a role without customers sees the empty state and no table', async () => {
@@ -50,33 +50,33 @@ describe('loading', () => {
     expect(q(container, '#ktbl-c')).toBeNull(); expect(container.textContent).toContain(T('cu.none'));
   });
   it('error scenario: error state, Retry heals and loads', async () => {
-    signIn('mkt'); const { container } = render(<Page active={['cl-error']} />);
+    signIn('sup'); const { container } = render(<Page active={['cl-error']} />);
     await settle(700); expect(q(container, '#ktbl-c')).toBeNull(); expect(container.textContent).toContain(T('err.error.t'));
     fireEvent.click(btn(container, T('state.retry'))); await settle();
     expect(rows(container).length).toBeGreaterThan(0);
   });
   it('forbidden scenario: the error links back to Home and has no Retry', async () => {
-    signIn('mkt'); const { container } = render(<Page active={['cl-forbidden']} />); await settle();
+    signIn('sup'); const { container } = render(<Page active={['cl-forbidden']} />); await settle();
     expect(container.textContent).toContain(T('err.forbidden.t')); expect(q<HTMLAnchorElement>(container, 'a[href="#/home"]')).toBeTruthy();
   });
 });
 
 describe('search, stat cards and the filter drawer', () => {
   it('search narrows the list; no match gives the no-result state; Clear filters restores', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     fireEvent.change(q(container, '#kq-c'), { target: { value: 'zzzz' } }); await settle(0);
     expect(q(container, '#ktbl-c')).toBeNull(); expect(container.textContent).toContain('No results for "zzzz"');
     fireEvent.click(btn(container, T('tbl.clearF'))); await settle(0);
     expect(q(container, '.pgn .ctr')!.textContent).toBe(`Showing 1–10 of ${N}`);
   });
   it('the search field switches what is searched', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     fireEvent.change(q(container, 'select[aria-label="Search by"]'), { target: { value: 'id' } }); await settle(0);
     fireEvent.change(q(container, '#kq-c'), { target: { value: 'CUS-0001' } }); await settle(0);
     expect(rows(container)).toHaveLength(1); expect(rows(container)[0]!.textContent).toContain('CUS-0001');
   });
   it('a stat card filters, is pressed while on, and toggles off again', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     const card = () => qa(container, '.stats .stat')[3]!; // Priority segment
     fireEvent.click(card()); await settle(0);
     expect(card().getAttribute('aria-pressed')).toBe('true'); expect(btn(container, T('tbl.adv') + ' (1)')).toBeTruthy();
@@ -85,7 +85,7 @@ describe('search, stat cards and the filter drawer', () => {
     expect(card().getAttribute('aria-pressed')).toBe('false'); expect(q(container, '.pgn .ctr')!.textContent).toBe(`Showing 1–10 of ${N}`);
   });
   it('the With-opportunity card is a quick filter and the filter drawer filters by status, then Reset clears', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     fireEvent.click(qa(container, '.stats .stat')[4]!); await settle(0);
     expect(qa(container, '.stats .stat')[4]!.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(qa(container, '.stats .stat')[0]!); await settle(0);
@@ -97,7 +97,7 @@ describe('search, stat cards and the filter drawer', () => {
     expect(q(container, '.pgn .ctr')!.textContent).toBe(`Showing 1–10 of ${N}`);
   });
   it('conflict scenario: Re-engagement with Status = Inactive gives the conflict state; Reset restores the list', async () => {
-    signIn('mkt'); const { container } = render(<Page trigger="cl-conflict" />); await settle();
+    signIn('sup'); const { container } = render(<Page trigger="cl-conflict" />); await settle();
     expect(rows(container).length).toBeGreaterThan(0);
     fireEvent.click(q(container, '[data-testid="trig"]')); await settle();
     expect(q(container, '#ktbl-c')).toBeNull(); expect(container.textContent).toContain(T('cl.cfT'));
@@ -108,7 +108,7 @@ describe('search, stat cards and the filter drawer', () => {
 
 describe('columns, selection, paging', () => {
   it('the columns drawer hides and restores a column', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     const heads = () => qa(container, '#ktbl-c thead th').map((h) => h.textContent);
     expect(heads()).toContain(T('det.aum'));
     fireEvent.click(btn(container, T('tbl.colsT'))); await settle(0);
@@ -118,7 +118,7 @@ describe('columns, selection, paging', () => {
     fireEvent.click(qa(dlg, 'button').find((b) => b.getAttribute('aria-label') === T('tbl.reset'))!); await settle(0); expect(heads()).toContain(T('det.aum'));
   });
   it('selecting rows shows the bulk bar with the count; select all marks every filtered row; clear removes the bar', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     expect(q(container, '.bulk')).toBeNull();
     fireEvent.click(q(rows(container)[0]!, 'input[type="checkbox"]')); await settle(0);
     expect(q(container, '.bulk')!.textContent).toContain('1 selected'); expect((q(container, '#kselall-c') as HTMLInputElement).indeterminate).toBe(true);
@@ -127,7 +127,7 @@ describe('columns, selection, paging', () => {
     fireEvent.click(btn(container, T('tbl.clear'))); await settle(0); expect(q(container, '.bulk')).toBeNull();
   });
   it('page size and page buttons move through the list', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     fireEvent.change(q(container, '.pgn select'), { target: { value: '5' } }); await settle(0);
     expect(rows(container)).toHaveLength(5);
     fireEvent.click(btn(container, 'next')); await settle(0);
@@ -136,49 +136,45 @@ describe('columns, selection, paging', () => {
 });
 
 describe('actions', () => {
-  it('bulk Add to audience and Export call the hooks with the selected ids; a role without segment access has no audience action', async () => {
-    const onAudience = vi.fn(), onExport = vi.fn(); const { container } = await mount('mkt', { onAudience, onExport });
+  it('bulk Export calls the hook with the selected ids; there is no audience action (Marketing was removed, 2026-11-20)', async () => {
+    const onExport = vi.fn(); const { container } = await mount('rm', { onExport });
     fireEvent.click(q(rows(container)[0]!, 'input[type="checkbox"]')); fireEvent.click(q(rows(container)[1]!, 'input[type="checkbox"]')); await settle(0);
     const bulk = q(container, '.bulk');
-    fireEvent.click(qa(bulk, 'button').find((b) => b.getAttribute('aria-label') === T('tbl.audience'))!);
-    expect(onAudience).toHaveBeenCalledWith(['CUS-0001', 'CUS-0002']);
+    expect(qa(bulk, 'button').find((b) => b.getAttribute('aria-label') === T('tbl.audience'))).toBe(undefined);
     fireEvent.click(qa(bulk, 'button').find((b) => b.getAttribute('aria-label') === T('tbl.export'))!);
     expect(onExport).toHaveBeenCalledWith(['CUS-0001', 'CUS-0002']);
-    cleanup(); const rm = await mount('rm');
-    fireEvent.click(q(rows(rm.container)[0]!, 'input[type="checkbox"]')); await settle(0);
-    expect(qa(q(rm.container, '.bulk'), 'button').find((b) => b.getAttribute('aria-label') === T('tbl.audience'))).toBe(undefined);
   });
   it('the toolbar Export calls onExportAll', async () => {
-    const onExportAll = vi.fn(); const { container } = await mount('mkt', { onExportAll });
+    const onExportAll = vi.fn(); const { container } = await mount('rm', { onExportAll });
     fireEvent.click(qa(q(container, '.tb'), 'button').find((b) => b.getAttribute('aria-label') === T('tbl.export'))!);
     expect(onExportAll).toHaveBeenCalledTimes(1);
   });
-  it('row menu: Add to audience calls onAudience with the row id; Escape closes it', async () => {
-    const onAudience = vi.fn(), onExport = vi.fn(); const { container } = await mount('mkt', { onAudience, onExport });
+  it('row menu: Export is the only action; Escape closes it', async () => {
+    const onExport = vi.fn(); const { container } = await mount('rm', { onExport });
     const first = rows(container)[0]!;
     fireEvent.click(btn(first, T('tbl.more'))); await settle(0);
     const menu = document.querySelector('[role="menu"]') as HTMLElement;
-    expect(qa(menu, 'button').map((b) => b.getAttribute('aria-label'))).toEqual([T('tbl.audience'), T('tbl.export')]);
+    expect(qa(menu, 'button').map((b) => b.getAttribute('aria-label'))).toEqual([T('tbl.export')]);
     fireEvent.click(qa(menu, 'button')[0]!); await settle(0);
-    expect(onAudience).toHaveBeenCalledWith(['CUS-0001']); expect(document.querySelector('[role="menu"]')).toBeNull();
+    expect(onExport).toHaveBeenCalledWith(['CUS-0001']); expect(document.querySelector('[role="menu"]')).toBeNull();
     fireEvent.click(btn(first, T('tbl.more'))); await settle(0); fireEvent.keyDown(document, { key: 'Escape' }); await settle(0);
     expect(document.querySelector('[role="menu"]')).toBeNull();
   });
   it('the row Opportunities button hands the customer name to the Opportunities list and navigates there', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     const first = rows(container)[0]!, name = q(first, 'td.f2 div')!.textContent!;
     fireEvent.click(qa(first, 'button').find((b) => b.textContent === T('nav.opportunities'))!);
     expect(location.hash).toBe('#/opportunities'); expect(peekOppSeed()).toEqual({ q: name, field: 'cust', page: 1 });
   });
   it('the View link points at the Customer 360 route', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     expect(q<HTMLAnchorElement>(rows(container)[0]!, 'a')!.getAttribute('href')).toBe('#/customers/CUS-0001');
   });
 });
 
 describe('data scenarios', () => {
   it('missing owner / duplicate scenarios show their alerts and the Refresh button reloads', async () => {
-    signIn('mkt'); const { container } = render(<Page active={['r-cl-owner', 'cl-dup']} />); await settle();
+    signIn('sup'); const { container } = render(<Page active={['r-cl-owner', 'cl-dup']} />); await settle();
     const al = qa(container, '.al').map((a) => a.textContent!);
     expect(al.some((x) => x.includes('have no assigned RM'))).toBe(true); expect(al.some((x) => x.includes('duplicate customers'))).toBe(true);
     expect(qa(container, '#ktbl-c tbody tr.dup').length).toBeGreaterThan(0);
@@ -186,7 +182,7 @@ describe('data scenarios', () => {
     expect(rows(container).length).toBeGreaterThan(0);
   });
   it('no-result scenario shows the empty search state', async () => {
-    signIn('mkt'); const { container } = render(<Page active={['cl-noresult']} />); await settle();
+    signIn('sup'); const { container } = render(<Page active={['cl-noresult']} />); await settle();
     expect(q(container, '#ktbl-c')).toBeNull(); expect(container.textContent).toContain('No results');
   });
 });
@@ -199,12 +195,12 @@ function fakeLib() {
 }
 describe('with the table library', () => {
   it('renders every filtered row and starts the library on the default sort (name, ascending)', async () => {
-    const f = fakeLib(); const { container } = await mount('mkt', { dtLib: f.lib });
+    const f = fakeLib(); const { container } = await mount('sup', { dtLib: f.lib });
     expect(rows(container)).toHaveLength(N);
     expect(f.calls.at(-1)).toEqual({ orderIdx: 1, orderDir: 'asc', pageLength: 10, displayStart: 0, unsortable: [0, 8] });
   });
   it('a header click becomes the list order and restarts the library on it', async () => {
-    const f = fakeLib(); await mount('mkt', { dtLib: f.lib });
+    const f = fakeLib(); await mount('sup', { dtLib: f.lib });
     await f.header(3, 'desc'); await settle(0);
     expect(f.calls.at(-1)).toMatchObject({ orderIdx: 3, orderDir: 'desc', displayStart: 0 });
   });

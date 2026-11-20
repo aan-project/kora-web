@@ -14,7 +14,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider, useScenarioOptional } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const HD = createHomeData();
 function Open({ kind, id, pre }: { kind: 'opp' | 'c360' | 'kit'; id?: string; pre?: string }) { const ex = useExportOptional(); return <button data-testid="open" onClick={() => ex?.open(kind, { id, pre })}>open</button>; }
 function Qa({ id }: { id: string }) { const sc = useScenarioOptional(); return <><button data-testid="on" onClick={() => sc?.activate(id)}>on</button><button data-testid="off" onClick={() => sc?.restore(id)}>off</button></>; }

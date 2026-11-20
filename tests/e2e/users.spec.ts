@@ -14,10 +14,10 @@ test('users: the list is read only; a person opens in a drawer without a field t
   await row(page, 'Rizky Pratama').getByRole('button', { name: 'View' }).click();
   const dr = page.locator('.drawer'); await expect(dr).toContainText('Yohanes Setiawan'); await expect(dr.locator('select, input')).toHaveCount(0); await dr.getByRole('button', { name: 'Close' }).last().click(); await expect(page.locator('.drawer')).toHaveCount(0);
   await page.getByRole('tab', { name: 'Role mapping' }).click();
-  const sel = page.locator('select[aria-label="Kora role: DEMO_MARKETING"]'); await expect(sel).toHaveValue('mkt'); await sel.selectOption('');
-  await page.reload(); await page.getByRole('tab', { name: 'Role mapping' }).click(); await expect(page.locator('select[aria-label="Kora role: DEMO_MARKETING"]')).toHaveValue('', { timeout: 15000 });
+  const sel = page.locator('select[aria-label="Kora role: DEMO_RM"]'); await expect(sel).toHaveValue('rm'); await sel.selectOption('');
+  await page.reload(); await page.getByRole('tab', { name: 'Role mapping' }).click(); await expect(page.locator('select[aria-label="Kora role: DEMO_RM"]')).toHaveValue('', { timeout: 15000 });
   await expect(page.getByText(/people are not in any team/)).toBeVisible();   // OG-04: a real condition, shown with its cause, not a silent "no team"
-  await page.locator('select[aria-label="Kora role: DEMO_MARKETING"]').selectOption('mkt');
+  await page.locator('select[aria-label="Kora role: DEMO_RM"]').selectOption('rm');
   await page.evaluate(() => { location.hash = '#/audit'; });
   await page.locator('#lgq').fill('role mapping'); await expect(page.locator('table tbody tr', { hasText: 'Changed the role mapping' }).first()).toBeVisible({ timeout: 15000 });
 });

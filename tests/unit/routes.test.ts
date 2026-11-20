@@ -6,10 +6,12 @@ const perm = JSON.parse(readFileSync('baseline/golden/permissions.json', 'utf8')
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, { final_hash: string }>>;
 
 describe('route resolver equals the prototype (golden route x role matrix)', () => {
-  it('has the 18 prototype route keys in order', () => { expect([...ROUTES].filter((r) => r !== 'help' && r !== 'issues')).toEqual(perm.ROUTES); });   // Help Center (HC-01) is a route of Kora that the prototype did not have
+  it('has the 18 prototype route keys in order', () => { expect([...ROUTES].filter((r) => r !== 'help' && r !== 'issues')).toEqual(perm.ROUTES.filter((r: string) => r !== 'marketing')); });   // Marketing was removed on 2026-11-20; Help Center (HC-01) is a route of Kora that the prototype did not have
   for (const [role, rows] of Object.entries(gold)) {
+    if (role === 'mkt') continue;   // the role was removed (2026-11-20)
     it(`signed in, role ${role}: every golden final hash`, () => {
       for (const [key, cell] of Object.entries(rows)) {
+        if (key.startsWith('marketing')) continue;   // the page was removed (2026-11-20)
         const r = resolveRoute('#/' + key, true);
         expect(r.kind === 'redirect' ? r.to : '#/' + key).toBe(cell.final_hash);
       }

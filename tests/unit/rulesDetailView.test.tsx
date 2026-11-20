@@ -20,7 +20,7 @@ interface Case { role: RoleKey; lang: 'en' | 'id'; table: string; sc: string[]; 
 const g = golden as unknown as { meta: { pageErrors: string[] }; cases: Case[] };
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const FL: Record<string, string> = { 'rd-gone': 'srgone', 'rd-resfail': 'srresfail', 'rd-deny': 'actdeny', 'rd-rb': 'srrbfail', 'rd-run': 'srrun' };
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 g.cases.forEach((c) => { c.name = NAMES[c.role] as string; });
 const noop = () => undefined;
 beforeEach(() => { srSeedMemoReset(); });
@@ -42,7 +42,7 @@ const props = (c: Case) => {
     inScope: (rm: string) => inScope(c.role, rm, c.name), actions: A };
 };
 
-describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(485); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
+describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(419); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
 describe('rule detail equals the oracle', () => {
   g.cases.forEach((c, i) => {
     const label = `${i} ${c.role} ${c.lang} ${c.table} ${c.id} ${c.tab || 'default'} ${c.sc.join('+')} ${c.show}${c.srv && Object.keys(c.srv).length ? ' srv ' + JSON.stringify(c.srv) : ''}${c.cmp && Object.keys(c.cmp).length ? ' cmp ' + JSON.stringify(c.cmp) : ''}`;

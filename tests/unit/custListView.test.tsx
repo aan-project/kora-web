@@ -11,7 +11,7 @@ import { renderCustCase, type CustCase } from './helpers/custFixture';
 
 beforeEach(() => { localStorage.clear(); });
 
-describe('golden provenance', () => { it('oracle, no page errors, plain table', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases).toHaveLength(58); }); });   // was 61 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
+describe('golden provenance', () => { it('oracle, no page errors, plain table', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases).toHaveLength(29); }); });   // was 61 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
 
 describe('markup equals custListView()', () => {
   for (const c of golden.cases as unknown as (CustCase & { html: string })[]) {

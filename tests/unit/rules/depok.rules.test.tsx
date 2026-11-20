@@ -13,18 +13,18 @@ beforeEach(() => { localStorage.clear(); syncDepokIdentities(false); });
 afterEach(() => { localStorage.clear(); syncDepokIdentities(false); });
 
 describe('the switch of the pack [AR-07]', () => {
-  it('[AR-07] the pack is off by default and in the base data: seven people, four accounts, ninety customers with one opportunity each; the browser keeps the switch and a bad value reads off', () => {
-    expect(getDepokPack()).toBe(false); expect(DEMO_IDENTITIES.length).toBe(7); expect(LG_ACCTS.length).toBe(4);
+  it('[AR-07] the pack is off by default and in the base data: six people, four accounts, ninety customers with one opportunity each; the browser keeps the switch and a bad value reads off', () => {
+    expect(getDepokPack()).toBe(false); expect(DEMO_IDENTITIES.length).toBe(6); expect(LG_ACCTS.length).toBe(4);
     const S = createSeed(); expect(S.CUS.length).toBe(90); expect(S.OPPS.length).toBe(90); expect(createHomeData().seed.CUS.length).toBe(90);
     expect(setDepokPack(true)).toBe(true); expect(getDepokPack()).toBe(true); localStorage.setItem('kora.react.integration.depok', '{"v":9,"on":true}'); expect(getDepokPack()).toBe(false); localStorage.setItem('kora.react.integration.depok', 'x'); expect(getDepokPack()).toBe(false);
     setDepokPack(true); setDepokPack(false); expect(getDepokPack()).toBe(false);
   });
   it('[AR-07] turned on: a Branch Manager and three RMs of Depok are in the identity source and can sign in; turned off: nobody of Depok is left; repeating changes nothing', () => {
     syncDepokIdentities(true); syncDepokIdentities(true);
-    expect(DEMO_IDENTITIES.length).toBe(11); expect(LG_ACCTS.length).toBe(6); expect(LG_ACCTS.map((a) => a[0])).toEqual(expect.arrayContaining(['teguh.wibisono', 'dina.marlina']));
+    expect(DEMO_IDENTITIES.length).toBe(10); expect(LG_ACCTS.length).toBe(6); expect(LG_ACCTS.map((a) => a[0])).toEqual(expect.arrayContaining(['teguh.wibisono', 'dina.marlina']));
     expect(userArea('Teguh Wibisono')).toBe('depok'); for (const rm of DEPOK_RMS) expect(userArea(rm)).toBe('depok'); expect(userArea('Andi Wijaya')).toBe('jakarta'); expect(userArea('Fikri Ramadhan')).toBeNull();
     expect([...teamMembers({}, 'Teguh Wibisono')].sort()).toEqual([...DEPOK_RMS].sort()); expect(teamMembers({}, 'Yohanes Setiawan').length).toBe(4);   // the team of the Jakarta Branch Manager is as before
-    syncDepokIdentities(false); expect(DEMO_IDENTITIES.length).toBe(7); expect(LG_ACCTS.length).toBe(4); expect(userArea('Teguh Wibisono')).toBe('jakarta');   // a name nobody knows is read as Jakarta
+    syncDepokIdentities(false); expect(DEMO_IDENTITIES.length).toBe(6); expect(LG_ACCTS.length).toBe(4); expect(userArea('Teguh Wibisono')).toBe('jakarta');   // a name nobody knows is read as Jakarta
   });
 });
 

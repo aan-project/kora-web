@@ -7,7 +7,7 @@ import { renderRxCase, type RxCase } from './helpers/rxPanelFixture';
 
 beforeEach(() => { localStorage.clear(); });
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.cases.length).toBe(255); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.cases.length).toBe(252); }); });
 
 describe('markup equals the prototype', () => {
   for (const c of golden.cases as unknown as RxCase[]) {

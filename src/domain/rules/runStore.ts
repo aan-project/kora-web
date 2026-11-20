@@ -4,7 +4,7 @@ import { readRaw, removeKey, writeJSON } from '../../lib/reactStorage.ts';
 import { isActive } from '../data/derive.ts';
 import { pad } from '../data/dates.ts';
 import type { Activity, Customer, OppStatus, Opportunity, Outcome, SeedData } from '../data/types.ts';
-import { nextActId } from '../marketing/seed.ts';
+import { nextActId } from '../ids.ts';
 import { roleHas } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 import { isXsKey, xsMergeSum, xsRunIn, type ExtState, type XsRunSum } from '../integration/external.ts';

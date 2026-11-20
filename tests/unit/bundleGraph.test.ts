@@ -29,7 +29,7 @@ describe('first-download graph (static imports from main.tsx)', () => {
     expect(E.has('src/design-system/adapters/dtLib.ts')).toBe(false); expect(E.has('src/design-system/adapters/useDataTable.ts')).toBe(false);
   });
   it('does not include any routed page body', () => {
-    const pages = ['features/home/HomePage', 'features/opportunities/OppListRoute', 'features/customers/CustListRoute', 'features/analytics/AnalyticsPage', 'features/marketing/MarketingPage', 'features/rules/RuleEditorPage', 'features/rules/RuleDetailPage', 'features/rules/RulesListPage', 'features/reports/ReportsPage', 'features/design/DesignPage', 'features/admin/UsersPage'];
+    const pages = ['features/home/HomePage', 'features/opportunities/OppListRoute', 'features/customers/CustListRoute', 'features/analytics/AnalyticsPage', 'features/rules/RuleEditorPage', 'features/rules/RuleDetailPage', 'features/rules/RulesListPage', 'features/reports/ReportsPage', 'features/design/DesignPage', 'features/admin/UsersPage'];
     expect(pages.filter((p) => E.has(`src/${p}.tsx`))).toEqual([]);
   });
   it('is not empty (the walk found the app)', () => { expect(E.size).toBeGreaterThan(80); expect(E.has('src/app/RoutedPage.tsx')).toBe(true); });

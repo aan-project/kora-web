@@ -30,9 +30,9 @@ describe('sign-in', () => {
 });
 
 describe('Signal rules', () => {
-  it('[SG-04] the Signal rules page is open to RM, Supervisor and Marketing (view and propose), and to Admin; there is no other role', () => {
+  it('[SG-04] the Signal rules page is open to RM, Branch Manager and Admin (view and propose), and to Admin; there is no other role', () => {
     for (const r of ['rm', 'sup', 'adm']) { expect(roleHas(r as never, 'sig.view'), r).toBe(true); expect(roleHas(r as never, 'sig.propose'), r).toBe(true); }
-    expect(roleHas('mkt' as never, 'sig.view')).toBe(true); expect(roleHas('mkt' as never, 'sig.propose')).toBe(true);   // the Approver and Auditor lines were removed with the roles (2026-10-30, RL-01)
+    // the Approver and Auditor lines were removed with the roles (2026-10-30, RL-01), Marketing on 2026-11-20
   });
   it('[SG-05] rules are evaluated in a daily run, not in real time: the texts say "daily run" and nothing promises real-time evaluation', () => {
     expect(en['sr.k.run']).toBe('Daily run'); expect(en['sr.noteA']).toMatch(/next daily run/); expect(Object.values(en).filter((v) => /real[- ]?time/i.test(v) && /rule|signal/i.test(v))).toEqual([]);

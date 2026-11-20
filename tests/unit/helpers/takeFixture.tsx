@@ -12,7 +12,7 @@ import { TODAY } from '../../../src/domain/data/dates';
 import { detailFlags } from '../../../src/features/opportunities/OppDetailView';
 import { TakeDrawer } from '../../../src/features/opportunities/TakeDrawer';
 
-export const TK_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+export const TK_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 export interface TakeCase { oid: string; role: string; lang: string; fx: string[]; set: Partial<TakeForm>; sel: { idx: number[]; status: string } | null; done: string | null; actId?: string; recIds?: string[]; html: string; take: TakeForm }
 const noop = () => undefined;
 export function renderTakeCase(c: TakeCase): string {

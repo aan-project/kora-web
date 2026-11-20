@@ -10,7 +10,7 @@ import { profStats } from './profStats';
 export function useProfStats(noteam?: boolean): [string, number | null][] {
   const { sess, role } = useSession();
   const app = useAppDataOptional(), rules = useRulesOptional(), lg = useLogOptional();
-  return profStats({ role, sessName: sess?.name ?? null, noteam, opps: app?.data.seed.OPPS, custs: app?.data.seed.CUS, acts: app?.data.seed.ACTS, mkt: app?.data.mkt, rules: rules?.ctx(), log: lg?.all });
+  return profStats({ role, sessName: sess?.name ?? null, noteam, opps: app?.data.seed.OPPS, custs: app?.data.seed.CUS, acts: app?.data.seed.ACTS, rules: rules?.ctx(), log: lg?.all });
 }
 
 /** `inline`: spans instead of divs and no group role, for use inside a button (the user menu header, where the button already has the name). */

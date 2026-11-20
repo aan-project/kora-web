@@ -12,7 +12,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider, useScenarioOptional } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Qa() { const sc = useScenarioOptional(); return <button data-testid="qa" onClick={() => sc?.activate((window as any).__sc)}>on</button>; }
 function Host({ active = [], children }: { active?: string[]; children: ReactNode }) {
   return <PrefsProvider><SessionProvider><ScenarioProvider initialActive={active}><AppDataProvider><ToastProvider><ExportProvider>{children}</ExportProvider></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>;

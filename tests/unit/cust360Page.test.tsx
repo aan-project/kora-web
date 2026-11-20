@@ -13,7 +13,7 @@ import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 // jsdom has no ResizeObserver or SVG layout: the real chart library would reject asynchronously, so charts are a no-op class here (chart options are covered in cust360Tabs.test.tsx).
 class NoChart { constructor(_el: unknown, _o: unknown) {} render() { return Promise.resolve(); } destroy() {} updateOptions() { return Promise.resolve(); } }
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Page({ active = [], ...p }: { active?: string[] } & Cust360PageProps) {
   return <PrefsProvider><SessionProvider><ScenarioProvider initialActive={active}><AppDataProvider><ToastProvider><Cust360Page chartLib={NoChart as unknown as NonNullable<Cust360PageProps['chartLib']>} {...p} /></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>;
 }
@@ -33,14 +33,14 @@ const tabNamed = (c: HTMLElement, name: string) => tabs(c).find((b) => b.textCon
 
 describe('loading and branches', () => {
   it('shows the loading state, then the three panels of the customer', async () => {
-    signIn('mkt'); const { container } = render(<Page id="CUS-0001" />);
+    signIn('sup'); const { container } = render(<Page id="CUS-0001" />);
     expect(q(container, '.state')).toBeTruthy(); expect(q(container, '.c3')).toBeNull();
     await settle();
     expect(q(container, '.c3l')).toBeTruthy(); expect(q(container, '.c3m')).toBeTruthy(); expect(q(container, '.c3r')).toBeTruthy();
     expect(q(container, '.c3id h2')!.textContent).toBe('Budi Santoso'); expect(container.querySelector('h1')!.textContent).toBe(T('c3.title'));
   });
   it('an unknown customer gives the unavailable error with a link back to Customers', async () => {
-    const { container } = await mount('mkt', { id: 'CUS-9999' });
+    const { container } = await mount('sup', { id: 'CUS-9999' });
     expect(container.textContent).toContain(T('err.unavailable.t')); expect(q(container, '.c3')).toBeNull();
     expect(q<HTMLAnchorElement>(container, 'a[href="#/customers"]')).toBeTruthy(); expect(container.querySelector('h1')!.textContent).toBe('CUS-9999');
   });
@@ -52,37 +52,37 @@ describe('loading and branches', () => {
 
 describe('tabs and panel tabs', () => {
   it('the tab bar lists the seven tabs and History, counts on the data tabs; clicking selects', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     expect(tabs(container).map((b) => b.querySelector('span')!.textContent)).toEqual(['overview', 'portfolio', 'products', 'transactions', 'risk', 'engagement', 'signals', 'history'].map((k) => (k === 'history' ? T('lg.hist') : T('ct.' + k))));
     expect(tabNamed(container, T('ct.overview')).getAttribute('aria-selected')).toBe('true');
     fireEvent.click(tabNamed(container, T('ct.transactions'))); await settle(0);
     expect(tabNamed(container, T('ct.transactions')).getAttribute('aria-selected')).toBe('true');
   });
   it('History shows the record history card', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     fireEvent.click(tabNamed(container, T('lg.hist'))); await settle(0);
     expect(qa(q(container, '.c3m'), 'h2').some((h) => h.textContent === T('lg.hist'))).toBe(true);
   });
   it('the customer panel switches between Profile and KYC & risk', async () => {
-    const { container } = await mount('mkt');
+    const { container } = await mount('sup');
     expect(q(container, '.dl-grid')!.textContent).toContain(T('c360.age'));
     fireEvent.click(qa(q(container, '.c3lt'), '[role="tab"]')[1]!); await settle(0);
     expect(q(container, '.dl-grid')!.textContent).toContain(T('rk.score')); expect(q(container, '.dl-grid')!.textContent).not.toContain(T('c360.age'));
   });
   it('the side panel links open the Portfolio and Signals tabs', async () => {
-    const { container } = await mount('mkt', { id: 'CUS-0002' });
+    const { container } = await mount('sup', { id: 'CUS-0002' });
     const right = q(container, '.c3r');
     fireEvent.click(qa(right, 'button').find((b) => b.textContent!.includes(T('tbl.view')))!); await settle(0);
     expect(tabNamed(container, T('ct.portfolio')).getAttribute('aria-selected')).toBe('true');
   });
   it('the selected tab is reset when another customer opens', async () => {
-    signIn('mkt'); const { container, rerender } = render(<Page id="CUS-0001" />); await settle();
+    signIn('sup'); const { container, rerender } = render(<Page id="CUS-0001" />); await settle();
     fireEvent.click(tabNamed(container, T('ct.risk'))); await settle(0);
     rerender(<Page id="CUS-0002" />); await settle();
     expect(tabNamed(container, T('ct.overview')).getAttribute('aria-selected')).toBe('true');
   });
   it('a tab body from the tab slot is rendered under the tab bar', async () => {
-    const { container } = await mount('mkt', { tabBody: ({ tab }) => <p data-testid="body">{tab}</p> });
+    const { container } = await mount('sup', { tabBody: ({ tab }) => <p data-testid="body">{tab}</p> });
     expect(q(container, '[data-testid="body"]')!.textContent).toBe('overview');
     fireEvent.click(tabNamed(container, T('ct.risk'))); await settle(0);
     expect(q(container, '[data-testid="body"]')!.textContent).toBe('risk');
@@ -103,44 +103,40 @@ describe('quick actions and Take Action', () => {
     expect(qa<HTMLButtonElement>(q(container, '.c3qa'), 'button').every((b) => b.disabled)).toBe(true);
     expect(q(container, '.c3r')!.textContent).toContain(T('ov.noOppD'));
   });
-  it('a role without the take permission has no quick actions', async () => {
-    const { container } = await mount('mkt');
-    expect(q(container, '.c3qa')).toBeNull();
-  });
+  // The only role that saw a customer without the take permission was Marketing (removed on 2026-11-20): every role of the customer pages can take action now.
 });
 
 describe('scenarios', () => {
   it('side panel error: error state with Retry that restores the panel', async () => {
-    signIn('mkt'); const { container } = render(<Page id="CUS-0001" active={['c3-side']} />); await settle();
+    signIn('sup'); const { container } = render(<Page id="CUS-0001" active={['c3-side']} />); await settle();
     expect(q(container, '.c3r')!.textContent).toContain(T('c3.sideErr'));
     fireEvent.click(btn(q(container, '.c3r'), T('state.retry'))); await settle(0);
     expect(q(container, '.c3r')!.textContent).not.toContain(T('c3.sideErr')); expect(q(container, '.c3aum')).toBeTruthy();
   });
   it('no activity scenario shows the empty activity line', async () => {
-    const { container } = await mount('mkt', { active: ['c3-noact'], id: 'CUS-0002' });
+    const { container } = await mount('sup', { active: ['c3-noact'], id: 'CUS-0002' });
     expect(q(container, '.c3r')!.textContent).toContain(T('c3.noActs'));
   });
   it('stale scenario: the alert offers Refresh and the as-of date moves back two days', async () => {
-    const { container } = await mount('mkt', { active: ['cp-stale'] });
+    const { container } = await mount('sup', { active: ['cp-stale'] });
     expect(container.textContent).toContain(T('c360.stale'));
     fireEvent.click(qa(q(container, '.c3m'), '.al button').find((b) => b.getAttribute('aria-label') === T('det.refresh'))!); await settle();
     expect(q(container, '.c3')).toBeTruthy();
   });
   it('partial scenario shows dashes for the unavailable profile values', async () => {
-    const { container } = await mount('mkt', { active: ['cv-partial'] });
+    const { container } = await mount('sup', { active: ['cv-partial'] });
     expect(q(container, '.c3sub')!.textContent).toContain('—');
   });
 });
 
 describe('head hooks', () => {
-  it('Export and Add to audience call their hooks with the customer id for a role that has them', async () => {
-    const onExport = vi.fn(), onAudience = vi.fn(); const { container } = await mount('mkt', { onExport, onAudience });
+  it('Export calls its hook with the customer id for a role that has it', async () => {
+    const onExport = vi.fn(); const { container } = await mount('rm', { onExport });
     const head = q(container, '.ph .rw');
     fireEvent.click(qa(head, 'button').find((b) => b.textContent!.includes(T('tbl.export')))!);
-    fireEvent.click(qa(head, 'button').find((b) => b.textContent!.includes(T('aud.add')))!);
-    expect(onExport).toHaveBeenCalledWith('CUS-0001'); expect(onAudience).toHaveBeenCalledWith('CUS-0001');
+    expect(onExport).toHaveBeenCalledWith('CUS-0001');
   });
-  it('the head has no Add to audience for a role without segment access', async () => {
+  it('the head has no Add to audience (Marketing and its audiences were removed, 2026-11-20)', async () => {
     const { container } = await mount('rm');
     expect(qa(q(container, '.ph'), 'button').some((b) => b.textContent!.includes(T('aud.add')))).toBe(false);
   });

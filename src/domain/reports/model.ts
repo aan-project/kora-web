@@ -13,7 +13,7 @@ import { roleHas, teamMembers } from '../roles/access.ts';
 
 export const REP_SECS = ['exec', 'kpi', 'cmp', 'opp', 'eng', 'conv', 'rec', 'team', 'find', 'act', 'app'] as const;
 export const repSecOk = (env: Pick<PerfEnv, 'role'>, k: string): boolean => k !== 'rec' || roleHas(env.role, 'rx.view');
-export const REP_SCOPES: Readonly<Record<string, readonly string[]>> = { rm: ['personal'], sup: ['team', 'rm', 'seg', 'type', 'ch'], mkt: ['org', 'seg', 'type', 'ch'], adm: ['org'] };
+export const REP_SCOPES: Readonly<Record<string, readonly string[]>> = { rm: ['personal'], sup: ['team', 'rm', 'seg', 'type', 'ch'], adm: ['org'] };
 export const repScopes = (env: Pick<PerfEnv, 'role'>): readonly string[] => REP_SCOPES[env.role] ?? [];
 export { CHS4, SEGS3 };
 
@@ -44,7 +44,7 @@ export function scopeLbl(env: Pick<PerfEnv, 'lang'>, c: RepCfg): string {
 export interface RepIssues { scope?: string; sv?: 1; ref?: string[]; per?: string; secs?: 1; file?: 1; name?: 1; block: boolean }
 export function repIssues(env: PerfEnv, c: RepCfg): RepIssues {
   const t = (k: string) => translate(env.lang, k), I: RepIssues = { block: false }, role = env.role;
-  if (!repScopes(env).includes(c.scope) || scOn(env.active, 'reports', 'rpscope')) I.scope = fill(t('rp.e.scope'), { s: t('rp.sc.' + (repScopes(env).includes(c.scope) ? (role === 'mkt' || role === 'adm' ? 'team' : 'org') : c.scope)) });
+  if (!repScopes(env).includes(c.scope) || scOn(env.active, 'reports', 'rpscope')) I.scope = fill(t('rp.e.scope'), { s: t('rp.sc.' + (repScopes(env).includes(c.scope) ? (role === 'adm' ? 'team' : 'org') : c.scope)) });
   if (['rm', 'seg', 'type', 'ch'].includes(c.scope) && !c.sv) I.sv = 1;
   const ref: string[] = [];
   if (c.scope === 'rm' && c.sv && !teamMembers(env.flags, env.sessName).includes(c.sv)) ref.push(fill(t('rp.ref.rm'), { v: c.sv }));
@@ -68,7 +68,7 @@ export const repRuns = (st: RepStore, role: string): RepRun[] => st.runs.filter(
 
 /** prototype `rp-saved` activation: one simulated saved configuration that references data that no longer exists. */
 export function simCfg(env: PerfEnv, sessName: string): RepCfg {
-  const sup = env.role === 'sup', mk = env.role === 'mkt', t = (k: string) => translate(env.lang, k);
-  return { ...repNew(env), id: 'RCF-SIM', sim: true, name: t('rp.simName'), preset: 'prevmonth', scope: sup ? 'rm' : mk ? 'seg' : (repScopes(env)[0] as string), sv: sup ? 'Taufik Hidayat' : mk ? 'Platinum' : '', seg: sup || mk ? '' : 'Platinum', role: env.role, created: dAdd(-20), by: sessName };
+  const sup = env.role === 'sup', t = (k: string) => translate(env.lang, k);
+  return { ...repNew(env), id: 'RCF-SIM', sim: true, name: t('rp.simName'), preset: 'prevmonth', scope: sup ? 'rm' : (repScopes(env)[0] as string), sv: sup ? 'Taufik Hidayat' : '', seg: sup ? '' : 'Platinum', role: env.role, created: dAdd(-20), by: sessName };
 }
 export { perText };

@@ -12,7 +12,7 @@ import { scOn } from '../../../src/scenarios/model';
 import { AnFilterDrawer } from '../../../src/features/analytics/AnFilterDrawer';
 import { AnHead, AnalyticsView, type AnViewProps } from '../../../src/features/analytics/AnalyticsView';
 
-export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 export interface AnCase {
   name: string; role: string; lang: string; per: string; f: Record<string, string>; st: string; err: string; meta: { empty: boolean; partial: boolean }; sc: string[]; crit: boolean; cfail: string[];
   r: { q?: string; rpp?: number; page?: number; cols?: Record<string, number>; sel?: number }; table: string | null; view: string; head: string; drawer: string;

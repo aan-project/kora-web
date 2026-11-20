@@ -12,7 +12,7 @@ import { AreaLabels } from '../../../src/features/rules/AreaLabels';
 import { translate } from '../../../src/i18n';
 
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
-const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 const find = (R: SrRule[], id: string) => R.find((r) => r.id === id) as SrRule;
 const withAreas = (id: string, areas: string[], o: Partial<SrRule> = {}): SrRule[] => { const R = srSeed(); Object.assign(find(R, id), { areas }, o); return R; };
 const lctx = (rules: SrRule[], role: RoleKey, actor = WHO[role]!): SrListCtx => ({ rules, role, actor, fx: () => false, d: D, lang: 'en' });
@@ -52,11 +52,11 @@ describe('the evaluation [AR-03]', () => {
 });
 
 describe('who sees a rule [AR-04]', () => {
-  it('[AR-04] a rule of another area is not seen by an RM, a Branch Manager or Marketing, a rule of their area or of every area is; the Administrator sees all', () => {
+  it('[AR-04] a rule of another area is not seen by an RM or a Branch Manager, a rule of their area or of every area is; the Administrator sees all', () => {
     const R = withAreas('SRL-001', ['depok'], {}), r = find(R, 'SRL-001');
-    for (const role of ['rm', 'sup', 'mkt'] as RoleKey[]) expect(srVisible(r, role, WHO[role]!), role).toBe(false);
+    for (const role of ['rm', 'sup'] as RoleKey[]) expect(srVisible(r, role, WHO[role]!), role).toBe(false);
     expect(srVisible(r, 'adm', WHO.adm!)).toBe(true);
-    const mine = find(withAreas('SRL-001', ['jakarta', 'depok']), 'SRL-001'); for (const role of ['rm', 'sup', 'mkt'] as RoleKey[]) expect(srVisible(mine, role, WHO[role]!), role).toBe(true);
+    const mine = find(withAreas('SRL-001', ['jakarta', 'depok']), 'SRL-001'); for (const role of ['rm', 'sup'] as RoleKey[]) expect(srVisible(mine, role, WHO[role]!), role).toBe(true);
     expect(srKitList('sr', srKitInit('sr'), lctx(R, 'rm')).map((x) => x.id)).not.toContain('SRL-001'); expect(srKitList('sr', srKitInit('sr'), lctx(R, 'adm')).map((x) => x.id)).toContain('SRL-001');
     const O = srKitInit('sr'); O.f.area = 'depok'; const ids = srKitList('sr', O, lctx(R, 'adm')).map((x) => x.id); expect(ids).toContain('SRL-001'); expect(ids).toContain('SRL-002');   // the filter keeps the rules that list the area and the rules of every area
     O.f.area = 'all'; expect(srKitList('sr', O, lctx(R, 'adm')).map((x) => x.id)).not.toContain('SRL-001');

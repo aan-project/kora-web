@@ -7,7 +7,6 @@ import { STS } from '../badgeMaps.ts';
 import { diff } from '../data/dates.ts';
 import { RANK, SORD, aStatus, isActive } from '../data/derive.ts';
 import type { Activity, Opportunity, Outcome } from '../data/types.ts';
-import type { MktStore, Request } from '../marketing';
 import type { RmHomeFlags } from './rmHome.ts';
 import { srWork, type SrRule } from '../rules/index.ts';
 
@@ -30,16 +29,16 @@ export function supProposals(rules: readonly SrRule[], me: string): SupProposals
 }
 
 export interface SupSets {
-  mem: readonly string[]; allT: Opportunity[]; A: Opportunity[]; H: Opportunity[]; acts: Activity[]; due: number; over: Activity[]; conv: number; hpNo: Opportunity[]; pend: Request[]; top: Opportunity[];
+  mem: readonly string[]; allT: Opportunity[]; A: Opportunity[]; H: Opportunity[]; acts: Activity[]; due: number; over: Activity[]; conv: number; hpNo: Opportunity[]; top: Opportunity[];
   load: { rm: string; o: Opportunity[]; a: Activity[] }[]; maxLoad: number; signals: Opportunity[];
 }
-export function supSets(members: readonly string[], team: string, opps: readonly Opportunity[], acts: readonly Activity[], outs: readonly Outcome[], mkt: MktStore, f: SupFlags): SupSets {
+export function supSets(members: readonly string[], opps: readonly Opportunity[], acts: readonly Activity[], outs: readonly Outcome[], f: SupFlags): SupSets {
   const mem = teamOf(members, f), allT = f.noopp ? [] : opps.filter((o) => mem.includes(o.rm)), A = allT.filter(isActive), H = A.filter((o) => o.pri === 'high');
   const openActs = f.noact ? [] : acts.filter((a) => mem.includes(a.rm) && a.state !== 'done'), over = openActs.filter((a) => aStatus(a) === 'overdue');
   const load = mem.map((rm) => ({ rm, o: A.filter((x) => x.rm === rm), a: openActs.filter((x) => x.rm === rm) }));
   return {
     mem, allT, A, H, acts: openActs, due: openActs.filter((a) => diff(a.due) <= 0).length, over, conv: outs.filter((x) => x.key === 'converted' && mem.includes(opps[x.oi].rm)).length,
-    hpNo: A.filter((o) => noActHi(o, opps, acts)).sort((x, y) => y.score - x.score), pend: mkt.reqs.filter((r) => r.team === team && r.status === 'submitted'),
+    hpNo: A.filter((o) => noActHi(o, opps, acts)).sort((x, y) => y.score - x.score),
     top: A.slice().sort((x, y) => RANK[y.pri] - RANK[x.pri] || y.score - x.score), load, maxLoad: Math.max(1, ...load.map((r) => r.o.length)),
     signals: allT.slice().sort((x, y) => y.created.localeCompare(x.created)).slice(0, 5),
   };

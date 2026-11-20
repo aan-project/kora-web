@@ -47,6 +47,7 @@ describe('QA panel equals the prototype (golden)', () => {
   }
   it('screenId() equals the prototype for every captured situation', () => {
     for (const c of golden.sid) {
+      if ((c.hash as string).startsWith('marketing') || ['aud', 'brief', 'req'].includes(c.drawer as string)) continue;   // the screens of Marketing were removed (2026-11-20)
       const seg = (c.hash as string).split('/');
       const got = screenIdOf({ signedIn: (c as { signedOut?: boolean }).signedOut !== true, route: seg[0] === 'login' ? 'login' : seg[0]!, arg: seg[1] ?? '', sub: seg[2] ?? '', drawerId: c.drawer });
       expect([c.hash, c.drawer, got]).toEqual([c.hash, c.drawer, c.screen]);

@@ -10,7 +10,7 @@ import {
 import { can, inScope, roleHas, teamMembers } from '../../src/domain/roles/access.ts';
 import type { RoleKey } from '../../src/domain/roles/roles.ts';
 
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono', mkt: 'Ratih Anggraeni' };   // the legacy roles still write entries of the oracle (Marketing: removed on 2026-11-20)
 interface W { args: [string, string, string, string, string, Record<string, unknown> | null, [string, string, string][] | null, boolean | null, string | null]; scr: string; e: LogEntry }
 interface C { role: string; lang: 'en' | 'id'; all: string[]; see: string[]; priv: string[]; audit: { f: Record<string, string>; ids: string[] }[]; my: { team: boolean; f: Record<string, string>; ids: string[]; on: boolean }[]; user: { f: Record<string, string>; ids: string[] }[]; csv: string[][] | null; find: (string | null)[] }
 const g = golden as unknown as { meta: { pageErrors: string[]; dev: string }; writes: W[]; alog: LogEntry[]; cases: C[]; caps: { before: number; after: number; first: string; last: string } };
@@ -18,7 +18,7 @@ const HD = createHomeData(), D = HD.seed;
 
 function envOf(lang: 'en' | 'id') {
   const rx: RxEnv = { lang, flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS };
-  return { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx, briefId: HD.mkt.briefs[0]?.id };
+  return { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx };
 }
 function viewer(role: string): LogViewer {
   const r = role as RoleKey, name = NAMES[role]!;
@@ -32,7 +32,7 @@ const written = g.alog.map((e) => Object.freeze({ ...e }));
 void can;
 beforeEach(() => { localStorage.clear(); });
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(8); expect(g.writes.length).toBe(20); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(6); expect(g.writes.length).toBe(20); }); });
 
 describe('makeEntry equals logA', () => {
   g.writes.forEach((w, i) => {

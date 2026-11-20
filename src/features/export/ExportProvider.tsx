@@ -57,7 +57,7 @@ export function ExportProvider({ children, now }: { children: ReactNode; now?: D
   const noteam = !!sc?.isOn('analytics', 'noteam');
   const env = useMemo<PerfEnv>(() => {
     const rxEnv: RxEnv = { lang: prefs.lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, perf: rxPerf(HD) };
-    return { lang: prefs.lang, role, sessName: sess?.name ?? '', flags: { noteam }, active: act, seed: D, mkt: HD.mkt, reqs: HD.exec.reqs, rxsel: HD.rxsel, rxdec: HD.rxdec, rxEnv, now: now ?? new Date() };
+    return { lang: prefs.lang, role, sessName: sess?.name ?? '', flags: { noteam }, active: act, seed: D, reqs: HD.exec.reqs, rxsel: HD.rxsel, rxdec: HD.rxdec, rxEnv, now: now ?? new Date() };
   }, [prefs.lang, role, sess?.name, noteam, act, HD, D, rev, now]);
 
   const view = useMemo(() => {

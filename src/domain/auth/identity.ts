@@ -22,7 +22,7 @@ export function fromClaims(raw: Record<string, unknown>, n: CashdoorClaimNames):
 }
 
 const day = '2026-10-03T';
-const S = { adm: 'DEMO_ADMIN', bm: 'DEMO_BRANCH_MANAGER', rm: 'DEMO_RM', mkt: 'DEMO_MARKETING' } as const;
+const S = { adm: 'DEMO_ADMIN', bm: 'DEMO_BRANCH_MANAGER', rm: 'DEMO_RM' } as const;
 /** The invented directory of the demo identity source (the stand-in for Cashdoor). Its source roles are demo values, not Cashdoor's. */
 export const DEMO_IDENTITIES: readonly Identity[] = [
   { id: 'U-0005', name: 'Yohanes Setiawan', email: 'yohanes.setiawan@kora-demo.id', sourceRole: S.bm, unit: 'Jakarta Selatan', position: 'Branch Manager', status: 'active', lastLogin: day + '08:55:00' },
@@ -30,8 +30,7 @@ export const DEMO_IDENTITIES: readonly Identity[] = [
   { id: 'U-0002', name: 'Rizky Pratama', email: 'rizky.pratama@kora-demo.id', sourceRole: S.rm, managerId: 'U-0005', unit: 'Jakarta Selatan', position: 'Relationship Manager', status: 'active', lastLogin: day + '08:12:00' },
   { id: 'U-0003', name: 'Maya Putri', email: 'maya.putri@kora-demo.id', sourceRole: S.rm, managerId: 'U-0005', unit: 'Jakarta Selatan', position: 'Relationship Manager', status: 'active', lastLogin: day + '09:03:00' },
   { id: 'U-0004', name: 'Dewi Lestari', email: 'dewi.lestari@kora-demo.id', sourceRole: S.rm, managerId: 'U-0005', unit: 'Jakarta Selatan', position: 'Junior Relationship Manager', status: 'active', lastLogin: day + '07:58:00' },
-  { id: 'U-0006', name: 'Ratih Anggraeni', email: 'ratih.anggraeni@kora-demo.id', sourceRole: S.mkt, managerId: 'U-0005', unit: 'Jakarta Selatan', position: 'Marketing', status: 'active', lastLogin: day + '09:10:00' },
   { id: 'U-0007', name: 'Fikri Ramadhan', email: 'fikri.ramadhan@kora-demo.id', sourceRole: S.adm, unit: 'Head office', position: 'Administrator', status: 'active', lastLogin: day + '09:15:00' },
 ];
 /** The mapping the demo starts with; the Administrator changes it on Users & Roles. */
-export const DEFAULT_ROLE_MAP: RoleMap = { [S.adm]: 'adm', [S.bm]: 'sup', [S.rm]: 'rm', [S.mkt]: 'mkt' };
+export const DEFAULT_ROLE_MAP: RoleMap = { [S.adm]: 'adm', [S.bm]: 'sup', [S.rm]: 'rm' };

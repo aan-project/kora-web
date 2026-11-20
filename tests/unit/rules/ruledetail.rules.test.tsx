@@ -13,7 +13,7 @@ import { RuleDetailHead, RuleDetailView, type RuleDetailActions } from '../../..
 import { UsersView, USERS_LIST0 } from '../../../src/features/admin/UsersView';
 
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 const noop = () => undefined;
 const A: RuleDetailActions = { onTab: noop, onShow: noop, onResult: noop, onToggle: noop, onPrimary: noop, onReason: noop, onReject: noop, onPublish: noop, onApprove: noop, onEdit: noop, onWithdraw: noop, onDelete: noop, onRestore: noop, onCmp: noop, onRetry: noop, onBack: noop };
 beforeEach(() => { srSeedMemoReset(); localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: 'en' })); });
@@ -50,7 +50,7 @@ describe('signal rule detail [DT]', () => {
   it('[DT-03] an Alert only for real conditions (paused, rejected, last run failed); draft, proposed, live, archived: status headline, badges and one next-step line, no Alert', () => {
     const al = (c: HTMLElement) => c.querySelectorAll('.c3m > .al').length;
     for (const [id, role] of [['SRL-007', 'rm'], ['SRL-006', 'sup'], ['SRL-009', 'sup'], ['SRL-001', 'adm'], ['SRL-010', 'adm']] as const) { const c = view(role, id); expect(al(c), id).toBe(0); expect(c.querySelector('[data-testid="sr-summary-next"]'), id).not.toBeNull(); cleanup(); }
-    expect(al(view('adm', 'SRL-005'))).toBe(1); cleanup(); expect(al(view('mkt', 'SRL-008', { tab: 'ov' }))).toBe(1); cleanup(); expect(al(view('mkt', 'SRL-008', { tab: 'rv' }))).toBe(0);   // the Proposal tab has its own alert
+    expect(al(view('adm', 'SRL-005'))).toBe(1); cleanup(); expect(al(view('adm', 'SRL-008', { tab: 'ov' }))).toBe(1); cleanup(); expect(al(view('adm', 'SRL-008', { tab: 'rv' }))).toBe(0);   // the Proposal tab has its own alert
     cleanup(); expect(al(view('adm', 'SRL-001', { fx: ['srrun'] }))).toBe(1);
     cleanup(); expect(view('rm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/send it for approval/); cleanup();
     expect(view('adm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/send it for approval/);   // nobody publishes a draft (RL-02)

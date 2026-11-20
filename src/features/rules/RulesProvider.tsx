@@ -30,7 +30,7 @@ import { resetInt, setInt, writeIntRaw, getInt, intRecovered } from '../../domai
 import { intDefault, intFail } from '../../domain/integration/status.ts';
 import { useIntegration } from '../integration/useIntegration';
 import { useExternal } from '../integration/useExternal';
-import { isXsKey, xsOutbound, xsPause, xsScenarioEvent, XS_PERM } from '../../domain/integration/external.ts';
+import { isXsKey, xsPause, xsScenarioEvent, XS_PERM } from '../../domain/integration/external.ts';
 import { getXs, resetXs, setXs, writeXsRaw, xsRecovered } from '../../domain/integration/externalStore.ts';
 import { xsDefault } from '../../domain/integration/external.ts';
 import { fill } from '../../i18n/fill.ts';
@@ -353,12 +353,6 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     st.flagged.forEach((m) => { const x = rules.find((z) => z.id === m.rule); if (x) x.ev.push({ at: HD.run.today, by: '', role: 'sys', act: 'flagged', v: m.ver, note: '', k: 'audit' }); });
     if (st.flagged.length) saveRules(rules);
     saveRunState(HD.run);
-  });   // eslint-disable-line react-hooks/exhaustive-deps
-  // rule XS-10: every Action created and Outcome saved on an opportunity that has an external signal produces a message back to its source; a failure never touches the Action or the Outcome
-  const xsFail = !!sc?.isOn('integration', 'xsoutfail');
-  useEffect(() => {
-    const next = xsOutbound(XS, { opps: D.OPPS, acts: D.ACTS, outs: D.OUTS }, HD.run.today, xsFail);
-    if (next !== XS) setXs(next);
   });   // eslint-disable-line react-hooks/exhaustive-deps
   const pauseMapping = useCallback((key: string, active: boolean) => {
     const m = XS.maps.find((z) => z.key === key), c = xsPause(XS, key, active, roleHas(role, XS_PERM));

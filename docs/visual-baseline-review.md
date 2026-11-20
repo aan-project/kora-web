@@ -28,10 +28,10 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 ## Snapshots
 | snapshot | review | note |
 |---|---|---|
-| activity-card-desktop-dark.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
-| activity-card-desktop-light.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
-| activity-card-phone-dark.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
-| activity-card-phone-light.png | rapi | New in 1.84 (PC-01): opened one by one; tidy. |
+| activity-card-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| activity-card-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| activity-card-phone-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| activity-card-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | activity-log-active-desktop-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
 | activity-log-active-desktop-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
 | activity-log-active-phone-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
@@ -48,8 +48,8 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | activity-log-review-desktop-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
 | activity-log-review-phone-dark.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. |
 | activity-log-review-phone-light.png | rapi | New in 1.84 (AL-01/AL-02): opened one by one; tidy. 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
-| avatar-menu-desktop-dark.png | rapi |  |
-| avatar-menu-desktop-light.png | rapi |  |
+| avatar-menu-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| avatar-menu-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | branding-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | branding-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | branding-phone-dark.png | rapi |  |
@@ -126,14 +126,14 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | design-layouts-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
 | design-layouts-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
 | design-layouts-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
-| design-lists-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
-| design-lists-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
-| design-lists-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
-| design-lists-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-lists-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| design-lists-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| design-lists-phone-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| design-lists-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | design-mobile-desktop-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
 | design-mobile-desktop-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. |
 | design-mobile-phone-dark.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
-| design-mobile-phone-light.png | rapi | New in 1.79 (F6): opened one by one; tidy. Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
+| design-mobile-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | design-motion-desktop-dark.png | rapi |  |
 | design-motion-desktop-light.png | rapi |  |
 | design-motion-phone-dark.png | rapi | Phone: the fixed bottom navigation and the scroll-to-top button are drawn in the middle of the element screenshot (an artifact of an element screenshot over fixed layers, not a defect of the section). Phone: the fixed bottom navigation is drawn in the middle of the element screenshot (an artifact of an element screenshot, not a defect). |
@@ -202,28 +202,24 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | exec-outcome-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | exec-outcome-phone-dark.png | rapi | 2.50, dibuka 2026-11-10: tampilan sesuai (kartu dua kolom, field Hasil dengan tile ikon, tabel routing utuh) |
 | exec-outcome-phone-light.png | rapi | 2.45 XR-03, dibuka dan diperiksa (2026-11-10) |
-| exec-routing-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| exec-routing-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
+| exec-routing-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| exec-routing-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | exec-routing-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | exec-routing-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| home-adm-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| home-adm-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
+| home-adm-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| home-adm-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | home-adm-phone-dark.png | rapi |  |
 | home-adm-phone-light.png | rapi |  |
-| home-mkt-desktop-dark.png | rapi |  |
-| home-mkt-desktop-light.png | rapi |  |
-| home-mkt-phone-dark.png | rapi |  |
-| home-mkt-phone-light.png | rapi |  |
 | home-rm-desktop-dark.png | rapi |  |
 | home-rm-desktop-light.png | rapi |  |
 | home-rm-phone-dark.png | rapi |  |
 | home-rm-phone-light.png | rapi |  |
-| home-sup-desktop-dark.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): empat KPI usulan sendiri (Awaiting decision, Rejected, Published, Drafts), satu baris label, angka sejajar. |
-| home-sup-desktop-light.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): empat KPI usulan sendiri (Awaiting decision, Rejected, Published, Drafts), satu baris label, angka sejajar. |
-| home-sup-phone-dark.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): KPI berada di bawah lipatan viewport phone, hanya dua kartu pertama yang terlihat di bingkai; kartu lain tidak terlihat di snapshot. |
-| home-sup-phone-light.png | rapi | 2.11, dibuka dan diperiksa (2026-11-01): KPI berada di bawah lipatan viewport phone, hanya dua kartu pertama yang terlihat di bingkai; kartu lain tidak terlihat di snapshot. |
-| login-desktop-dark.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
-| login-desktop-light.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
+| home-sup-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| home-sup-desktop-light.png | rapi | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); opened and checked |
+| home-sup-phone-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| home-sup-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| login-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| login-desktop-light.png | rapi | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); opened and checked |
 | login-phone-dark.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
 | login-phone-light.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
 | opp-detail-desktop-dark.png | rapi | 1.82: reopened; the ribbon text is dark (opp-detail) |
@@ -265,7 +261,7 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | perf-score-history-desktop-dark.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
 | perf-score-history-desktop-light.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
 | perf-score-history-phone-dark.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
-| perf-score-history-phone-light.png | rapi | 1.97: new; the Score tab of a recommendation with "Based on the history of the rule: 0 of 9 converted"; opened one by one |
+| perf-score-history-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | perf-th-drawer-desktop-dark.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
 | perf-th-drawer-desktop-light.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
 | perf-th-drawer-phone-dark.png | rapi | 1.98: new; thresholds drawer with the defaults (Apply off); opened one by one |
@@ -374,10 +370,6 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | xs-opp-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | xs-opp-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | xs-opp-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| xs-outbound-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| xs-outbound-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| xs-outbound-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| xs-outbound-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | xs-perf-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | xs-perf-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | xs-perf-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
@@ -474,24 +466,20 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | rule-delete-confirm-phone-dark.png | rapi | Modal konfirmasi hapus di tengah dengan nama rule (2.12, RL-08); dibuka dan diperiksa (2026-11-02). |
 
 - 2.12 (2026-11-01): new snapshots rowmenu-rules, rowmenu-opp, builder-menu, rule-delete-draft, rule-delete-proposal, rule-delete-confirm (x4 each) opened and tidy: the menus are compact (176 to 320px) and inside the viewport at 390; the Delete button sits above Edit / in the summary card; the confirmation is centred with the rule name. design-overlays x4: the new Action menu example; design-hero-phone x2: v2.12. In the delete-proposal desktop shots the Delete rule button is next to the Withdraw card; on the phone it is in the summary card (the Withdraw card is below the fold).
-| int-menu-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-menu-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-menu-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-menu-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-page-entities-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-entities-desktop-light.png | rapi | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; dibuka dan diperiksa |
+| int-menu-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-menu-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-menu-phone-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-menu-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-page-entities-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-page-entities-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | int-page-entities-phone-dark.png | rapi | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; dibuka dan diperiksa |
 | int-page-entities-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-outbox-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-outbox-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-outbox-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-outbox-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-signals-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-signals-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
+| int-page-signals-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-page-signals-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | int-page-signals-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | int-page-signals-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-sources-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
-| int-page-sources-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
+| int-page-sources-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
+| int-page-sources-desktop-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | int-page-sources-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
 | int-page-sources-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
 | nt-bell-collapsed-desktop-dark.png | rapi | 2.14 NT-01, NT-02, dibuka dan diperiksa (2026-11-02) |
@@ -528,3 +516,4 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | help-front-desktop-dark.png | meragukan | 2.61, belum dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |
 | help-front-phone-light.png | meragukan | 2.61, belum dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |
 | help-front-phone-dark.png | rapi | 2.61, dibuka 2026-11-11: hero Design System, jalur belajar, kategori dan bar laporan masalah |
+

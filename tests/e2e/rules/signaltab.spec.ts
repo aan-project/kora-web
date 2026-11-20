@@ -1,8 +1,8 @@
 // Rule guards (browser): Customer 360 Signals & Opportunities per role at 1440 and 390 (CD-16..CD-18; owner decision 2026-10-24). A failing test is a broken rule: do not weaken it.
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
-const TAKE: Record<string, boolean> = { rm: true, sup: true, mkt: false };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
+const TAKE: Record<string, boolean> = { rm: true, sup: true };
 async function open(page: Page, role: string, vp: { width: number; height: number }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: n, role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify(r)); }, [role, NAME[role]!]);

@@ -31,7 +31,7 @@ const FORMS: Record<string, [string | null, Record<string, unknown>]> = {
   'edit draft': ['SRL-007', { obj: 'A purpose' }], 'edit active revision': ['SRL-001', { obj: 'Changed purpose', why: 'Changed {idle_days}' }], 'edit unchanged resubmit': ['SRL-008', {}], 'edit others': ['SRL-007', { obj: 'A purpose' }],
 };
 
-describe('golden provenance', () => { it('oracle, no page errors, expected sizes', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cmd.length).toBe(316); expect(g.val.length).toBe(278); expect(g.vis.length).toBe(4); }); });   // 614 and 8 until 2026-10-30: the approver commands (decide, assign), publishing with approval required and the vis entries with approval required were removed with the maker-checker (RL-02), docs/removed-checks-2026-10-30.md
+describe('golden provenance', () => { it('oracle, no page errors, expected sizes', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cmd.length).toBe(288); expect(g.val.length).toBe(278); expect(g.vis.length).toBe(3); }); });   // 614 and 8 until 2026-10-30: the approver commands (decide, assign), publishing with approval required and the vis entries with approval required were removed with the maker-checker (RL-02), docs/removed-checks-2026-10-30.md
 
 /** Runs the golden case's command and returns its outcome (the editor part is returned too). */
 function runCase(c: any): { rules: SrRule[]; outs: SrOut[]; S?: any; chk?: any; ap?: any } {

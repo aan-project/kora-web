@@ -102,30 +102,6 @@ describe('supervisor role (slice 6.6a)', () => {
   });
 });
 
-describe('marketing role (slice 6.6c)', () => {
-  beforeEach(() => { seedSession('mkt', 'Ratih Anggraeni'); });
-  it('shows the Marketing Home after loading: four KPIs, campaign pipeline, marketing rail', async () => {
-    const { container } = render(tree()); await settle(700);
-    expect(container.querySelector('h1')?.textContent).toBe('Good morning, Ratih Anggraeni');
-    expect(container.querySelectorAll('.kpi')).toHaveLength(4);
-    expect(container.querySelectorAll('.hp .hp-sc.pct').length).toBe(3);
-    expect(container.querySelector('.rail')).not.toBeNull();
-  });
-  it('creates the four home charts and renders the funnel container', async () => {
-    const { container } = render(tree()); await settle(700); await act(async () => { await Promise.resolve(); });
-    for (const id of ['dist', 'h-eng', 'h-seg', 'h-segperf']) expect(FakeChart.made.map((m) => m.id)).toContain(id);
-    expect(container.querySelector('[data-chart="an-funnel"]')).not.toBeNull();
-  });
-  it('opening a campaign and building an audience call the handlers', async () => {
-    const onBriefOpen = vi.fn(), onAudOpen = vi.fn();
-    const { container } = render(tree([], { onBriefOpen, onAudOpen })); await settle(700);
-    await act(async () => { fireEvent.click(container.querySelector('.hp button.hp-m')!); });
-    expect(onBriefOpen).toHaveBeenCalledWith({ id: 'BRF-002' });
-    const build = Array.from(container.querySelectorAll('button')).find((b) => b.textContent?.includes('Build audience'))!;
-    await act(async () => { fireEvent.click(build); }); expect(onAudOpen).toHaveBeenCalled();
-  });
-});
-
 describe('admin role (slice 6.6d)', () => {
   beforeEach(() => { seedSession('adm', 'Fikri Ramadhan'); });
   it('shows the Admin Home after loading: four KPIs and the setup checklist in the rail', async () => {

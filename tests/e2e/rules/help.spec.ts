@@ -1,7 +1,7 @@
 // Rule guards (browser): the Help Center and the problem reports (ids HC-*, IR-*: docs/design-system/rules-register.md). A failing test here means a rule is broken: do not weaken it.
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', adm: 'Fikri Ramadhan' };
 async function start(page: Page, role: string, hash: string, vp = { width: 1440, height: 900 }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => {

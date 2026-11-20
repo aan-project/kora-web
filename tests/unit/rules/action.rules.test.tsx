@@ -14,9 +14,10 @@ import { RulesKitTable, type RulesKitActions } from '../../../src/features/rules
 import { translate } from '../../../src/i18n';
 
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
-const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 const ctx = (rules: SrRule[], role: RoleKey, actor = WHO[role]!): SrListCtx => ({ rules, role, actor, fx: () => false, d: D, lang: 'en' });
 const noop = () => undefined;
+const find = (R: SrRule[], id: string) => R.find((r) => r.id === id) as SrRule;
 const AC: RulesKitActions = { onField: noop, onQuery: noop, onClearQuery: noop, onFilters: noop, onCols: noop, onPage: noop, onRpp: noop, onOrder: noop, onClear: noop, onMenu: noop, onDtFail: noop, onResult: noop, onGo: noop };
 const approved = (): SrRule[] => { const R = srSeed(); (R.find((r) => r.id === 'SRL-006') as { status: string }).status = 'approved'; return R; };
 const dom = (html: string) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
@@ -29,7 +30,8 @@ describe('what waits for the person [AC-01]', () => {
     expect(act('SRL-006', 'sup')).toBeNull(); expect(act('SRL-009', 'sup')).toBeNull();   // their own proposals
     expect(act('SRL-006', 'sup', 'Another Branch Manager')).toBe('approve');
     expect(act('SRL-004', 'adm')).toBeNull(); expect(act('SRL-004', 'rm')).toBeNull();
-    expect(act('SRL-008', 'mkt')).toBe('revise'); expect(act('SRL-008', 'adm')).toBeNull();   // rejected: only its owner
+    expect(act('SRL-008', 'adm')).toBeNull(); expect(act('SRL-008', 'rm')).toBeNull(); expect(act('SRL-008', 'sup')).toBeNull();   // rejected: only its owner, and its owner (Ratih Anggraeni, Marketing) is gone since 2026-11-20
+    const own = srSeed(); Object.assign(find(own, 'SRL-008'), { owner: 'Andi Wijaya', ownerRole: 'rm' }); expect(srAction(find(own, 'SRL-008'), 'rm', 'Andi Wijaya')).toBe('revise');   // a rejected proposal of an RM waits for its owner
     expect(act('SRL-007', 'rm')).toBeNull();   // a draft of the owner
     const A = approved(), pub = (role: RoleKey) => srAction(A.find((r) => r.id === 'SRL-006') as SrRule, role, WHO[role]!);
     expect(pub('adm')).toBe('publish'); expect(pub('sup')).toBeNull(); expect(pub('rm')).toBeNull();
@@ -39,7 +41,7 @@ describe('what waits for the person [AC-01]', () => {
     expect(tabs(ctx(srSeed(), 'sup'))).toEqual(['Library 8', 'Needs my action 1', 'Monitoring']);
     expect(tabs(ctx(srSeed(), 'adm'))).toEqual(['Library 10', 'Monitoring']);   // nothing waits for the Administrator in the seed
     expect(tabs(ctx(approved(), 'adm'))).toEqual(['Library 10', 'Needs my action 1', 'Monitoring']);
-    expect(tabs(ctx(srSeed(), 'mkt'))).toContain('Needs my action 1');   // the rejected proposal SRL-008 of Marketing
+    const mine = srSeed(); Object.assign(find(mine, 'SRL-008'), { owner: 'Andi Wijaya', ownerRole: 'rm' }); expect(tabs(ctx(mine, 'rm'))).toContain('Needs my action 1');   // a rejected proposal waits for its owner
     const ids = (c: SrListCtx, tab: 'lib' | 'act') => [...list(c, tab).querySelectorAll('tbody tr')].map((r) => (r.textContent ?? '').match(/SRL-\d{3}/)![0]);
     expect(ids(ctx(srSeed(), 'sup'), 'act')).toEqual(['SRL-004']); expect(ids(ctx(srSeed(), 'sup'), 'lib').length).toBe(8);
     expect(srActionRows(ctx(srSeed(), 'rm')).length).toBe(0); expect(tabs(ctx(srSeed(), 'rm'))).toEqual(['Library 6', 'Monitoring']);
@@ -66,7 +68,7 @@ describe('the soft row [AC-02]', () => {
 describe('the count on the menu [AC-02]', () => {
   it('[AC-02] the menu item Signal rules counts what waits for the person and shows nothing with none; the tip exists in English and Indonesian', () => {
     expect(navCount('rules', 'sup', WHO.sup!, S0.OPPS, S0.ACTS, srSeed())).toBe(1); expect(navCount('rules', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, srSeed())).toBe(0);
-    expect(navCount('rules', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, approved())).toBe(1); expect(navCount('rules', 'mkt', WHO.mkt!, S0.OPPS, S0.ACTS, srSeed())).toBe(1);
+    expect(navCount('rules', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, approved())).toBe(1);
     expect(srActionCount(srSeed(), 'rm', WHO.rm!)).toBe(0); expect(navCount('opportunities', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, srSeed())).toBe(0);   // the other items are as before
     for (const l of ['en', 'id'] as const) expect(translate(l, 'nav.cntRules')).toContain('{n}');
   });

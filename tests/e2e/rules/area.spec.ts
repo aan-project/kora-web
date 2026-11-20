@@ -1,7 +1,7 @@
 // Rule guards (browser): the areas of a Signal rule (AR-02, AR-04, AR-05, AR-06; owner decision 2026-11-20). 1440 and 390. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 type Vp = { width: number; height: number };
 const D: Vp = { width: 1440, height: 900 }, M: Vp = { width: 390, height: 844 };
 const errors = new WeakMap<Page, string[]>();

@@ -13,7 +13,7 @@ beforeEach(() => { localStorage.clear(); });
 const cases = (golden.cases as unknown as TabCase[]).filter((c) => c.ok);
 const label = (c: TabCase) => `${c.tab} · ${c.name} [${c.role} ${c.lang} ${c.id} ${c.fx.join('+')} ${c.st}${c.table ? ' ' + c.table : ''}]`;
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect((golden.cases as unknown[]).length).toBe(271); expect(cases.length).toBe(257); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect((golden.cases as unknown[]).length).toBe(70); expect(cases.length).toBe(56); }); });
 // DA-02 (owner 2026-11-19, 2.139.0): the Portfolio and Products tabs show the holdings of the catalogue (product by product, one card per category), no longer the six classes of the prototype; every other tab still equals the oracle.
 const NEW_TABS = ['portfolio', 'products'];
 describe('tab body equals the prototype', () => { for (const c of cases.filter((x) => !NEW_TABS.includes(x.tab))) it(label(c), () => { expect(canon(renderTab(c))).toBe(canon(c.body!)); }); });

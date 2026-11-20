@@ -142,7 +142,7 @@ describe('Data & Integration: the daily run', () => {
 describe('Data & Integration: the controls', () => {
   it('[DI-06] only a role with the permission of the run can change a source', () => {
     expect(INT_PERM).toBe('sig.publish');
-    expect(roleHas('adm', INT_PERM)).toBe(true); for (const r of ['rm', 'sup', 'mkt'] as const) expect(roleHas(r, INT_PERM), r).toBe(false);
+    expect(roleHas('adm', INT_PERM)).toBe(true); for (const r of ['rm', 'sup'] as const) expect(roleHas(r, INT_PERM), r).toBe(false);
     const st = intDefault();
     for (const c of [intLoad(st, 'CRM', BASE_TODAY, false), intFail(st, 'CRM', false), intRestore(st, 'CRM', false), intSetThr(st, 'CRM', 5, false)]) { expect(c.kind).toBe('denied'); expect(c.state).toBe(st); }
   });

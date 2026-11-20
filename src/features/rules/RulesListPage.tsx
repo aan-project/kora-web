@@ -9,7 +9,7 @@ import type { DtLib } from '../../design-system/adapters/dtTypes';
 import type { PgTarget } from '../../domain/nav';
 import { pgTarget } from '../../domain/nav';
 import { pageOf } from '../../domain/opportunities';
-import type { KitState } from '../../domain/marketing/workspace.ts';
+import type { KitState } from '../../domain/kitState.ts';
 import { can, permOf, roleHas } from '../../domain/roles/access.ts';
 import { srKitInit, srKitList, srMenuItems, srVisible, type SrKitPre } from '../../domain/rules';
 import { menuTop, ActionMenu, type RowMenuPos } from '../opportunities/OppDrawers';

@@ -23,7 +23,6 @@ import type { LogEntry } from '../../domain/log';
 import { SR_STS } from '../../domain/rules';
 import { LogList } from '../log/LogList';
 import { SrRdBadge, SrScoreBadge, SrStBadge } from '../rules/RulesKitTable';
-import { BriefRow } from '../home/MktHome';
 import { Table } from '../home/HomeCards';
 import { PrioRow } from '../home/HomeParts';
 import { DsApi, DsDemo, DsH, DsSec, DsTo, sty, useB } from './ds';
@@ -41,12 +40,10 @@ const Rules = ({ items }: { items: readonly (readonly [string, string])[] }) => 
 const apiRows = (rows: readonly (readonly Tx[])[], f: (x: Tx) => string) => rows.map((r) => [f(r[0]!), f(r[1]!), f(r[2]!), f(r[3]!)] as const);
 
 export function ListsSection() {
-  const B = useB(), f = useTx(), { t, prefs } = usePrefs(), HD = useDemoData(), D = HD.seed, o1 = D.OPPS[0]!, cus = D.CUS.find((c) => c.id === o1.cid)!, b0 = HD.mkt.briefs[0];
-  const perms = { segCreate: false, canSegCreate: false, briefCreate: false, canBriefCreate: false, briefUpdate: false, canBriefUpdate: false, rxView: true };
+  const B = useB(), f = useTx(), { t, prefs } = usePrefs(), HD = useDemoData(), D = HD.seed, o1 = D.OPPS[0]!, cus = D.CUS.find((c) => c.id === o1.cid)!;
   return (
     <DsSec id="lists" title={B('List rows', 'Baris daftar')} lead={B(LISTS_LEAD[0], LISTS_LEAD[1])}>
       <DsDemo label={B('Opportunity row', 'Baris peluang') + ' · PrioRow'}><div className="dsframe" style={sty('flex:1 1 100%')}><PrioRow o={o1} lang={prefs.lang} customer={cus.name} roleTake canTake roleAssign={false} canAssign={false} /></div></DsDemo>
-      {b0 ? <DsDemo label={B('Engagement brief row', 'Baris engagement brief') + ' · BriefRow'}><div className="dsframe" style={sty('flex:1 1 100%')}><BriefRow b={b0} data={HD} perms={perms} /></div></DsDemo> : null}
       <DsDemo label={B('Schedule item (rail)', 'Item jadwal (rail)') + ' · .si2'}>
         <div className="sch" style={{ width: 320 }}><button type="button" className="si2 i-info"><span className="tm"><span className="fw6">09:30</span></span><span className="bd"><span className="fw6">{B('Call customer', 'Telepon customer')}</span><span>Lina Wijaya · {t('ch.phone')}</span></span><span className="st" /></button></div>
       </DsDemo>

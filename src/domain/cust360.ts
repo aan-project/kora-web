@@ -4,7 +4,7 @@ import { RANK, isActive } from './data/derive.ts';
 import { txOf } from './data/seed.ts';
 import { portfolioOf, type PortfolioCtx } from './products/portfolio.ts';
 import type { Customer, Opportunity, SeedData } from './data/types.ts';
-import { engOf } from './marketing/audience.ts';
+import { engOf } from './engagement.ts';
 import type { Lang } from '../i18n';
 
 export const CTABS = ['overview', 'portfolio', 'products', 'transactions', 'risk', 'engagement', 'signals'] as const;

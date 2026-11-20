@@ -1,11 +1,9 @@
 // Rule guards (browser): external signals, events from the systems the client already runs, merged with the Kora rules (XS-03, XS-14, XS-15; the domain rules XS-01 to XS-13 are in tests/unit/rules/external.rules.test.ts;
-// owner decision 2026-10-28, P5). Administrator, RM, Supervisor and Marketing, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
-import { setDt } from '../helpers/dt';
+// owner decision 2026-10-28, P5). Administrator, RM and Branch Manager, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { pickIfAsked } from '../helpers/take';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 const KEY = 'kora.react.external', RUN = 'kora.react.rundaily';
@@ -27,8 +25,6 @@ const toast = (page: Page, re: RegExp) => expect(page.locator('.toast').filter({
 const stored = (page: Page, k = KEY) => page.evaluate((x) => window.localStorage.getItem(x), k);
 const state = async (page: Page, k = KEY) => JSON.parse((await stored(page, k)) ?? 'null');
 const noOverflow = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-const hashTo = async (page: Page, h: string) => { await page.evaluate((x) => { window.location.hash = x; }, h); };
-async function outbox(page: Page) { await page.goto('/#/integration/outbox'); await expect(page.getByRole('heading', { name: 'Outbound log' })).toBeVisible({ timeout: 20000 }); }
 async function integration(page: Page) { await page.goto('/#/integration/signals'); await expect(page.getByRole('heading', { name: 'External signals', level: 2 }).first()).toBeVisible({ timeout: 20000 }); await expect(page.getByTestId('xs-sum')).toBeVisible(); }
 async function monitoring(page: Page) {
   await page.goto('/#/rules'); await expect(page.locator('.ph').first()).toBeVisible({ timeout: 20000 });
@@ -59,7 +55,7 @@ for (const vp of VPS) for (const theme of THEMES) {
     await expect(page.locator('[data-xs-map]')).toHaveCount(2); await expect(map(page, 'EXT:WMS:WMS_MATURITY')).toContainText('High'); await expect(map(page, 'EXT:CRM:CRM_CAMPAIGN_RESP')).toContainText('Customer Inactivity');
     await expect(page.getByRole('heading', { name: 'Unmapped queue' })).toBeVisible(); await expect(page.getByText('Nothing is waiting')).toBeVisible();
     await expect(page.locator('[data-xs-prio]')).toHaveCount(2); await expect(page.getByTestId('xs-stale')).toHaveText('3 days'); await expect(page.getByTestId('xs-proc')).toBeDisabled();
-    await page.evaluate(() => { location.hash = '#/integration/outbox'; }); await expect(page.getByText('No message yet')).toBeVisible(); await page.evaluate(() => { location.hash = '#/integration/signals'; }); await expect(page.getByTestId('xs-sum')).toBeVisible();
+    await expect(page.getByTestId('xs-sum')).toBeVisible();
     expect(await stored(page)).toBeNull(); await noOverflow(page);
     await monitoring(page); await expect(page.getByTestId('xs-run-sum')).toHaveCount(0); await expect(page.getByText('External events')).toHaveCount(0);
     await page.getByTestId('rn-run').click(); await toast(page, /on hold/); expect(JSON.parse((await stored(page, RUN))!).runs[0]).not.toHaveProperty('ext'); await expect(page.getByTestId('xs-run-sum')).toHaveCount(0); expect(await stored(page)).toBeNull();
@@ -76,7 +72,7 @@ const extOpp = (n: number) => ({ id: 'OPP-' + (200 + n), cid: 'CUS-0013', type: 
   src: { run: 'RUN-2026-09-12', date: '2026-09-12', F: {}, signals: [{ id: 'SIG-' + n, rule: 'EXT:CRM:CRM_CAMPAIGN_RESP', ver: 1, sev: 'medium', name: 'CRM · CRM_CAMPAIGN_RESP', why: 'No reply', origin: 'external', source: 'CRM', ref: 'R-' + n, code: 'CRM_CAMPAIGN_RESP', sigType: 'inactivity' }] } });
 const extRun = { v: 3, today: '2026-10-03', runs: [], signals: [], opps: [1, 2, 3, 4, 5, 6].map(extOpp), exp: [], ov: {}, flags: [], seen: {}, sim: [], th: null };
 
-for (const role of ['rm', 'sup', 'mkt'] as const) for (const [vp, theme] of [[VPS[0]!, 'light'], [VPS[1]!, 'dark']] as const) {
+for (const role of ['rm', 'sup'] as const) for (const [vp, theme] of [[VPS[0]!, 'light'], [VPS[1]!, 'dark']] as const) {
   test(`[XS-14] ${role} ${vp.width} ${theme}: a role without the permission does not get the page of the sources and sees no control anywhere; the performance per mapping is there to read, with no Pause`, async ({ context }) => {
     const st = { v: 1, events: [{ id: 'XEV-010', source: 'WMS', ref: 'R-2', cid: 'CUS-0004', code: 'WMS_AUM_DROP', at: '2026-10-02', recv: '2026-10-03', summary: 'AUM fell' }], maps: [{ key: 'EXT:CRM:CRM_CAMPAIGN_RESP', source: 'CRM', code: 'CRM_CAMPAIGN_RESP', sigType: 'inactivity', oppType: 'inactivity', sev: 'medium', active: true, ver: 1 }],
       prio: ['rule', 'external'], stale: 3, out: [{ id: 'MSG-001', source: 'CRM', ref: 'R-1', opp: 'OPP-0091', kind: 'action', rec: 'ACT-1', at: '2026-10-03', status: 'failed', tries: 1 }] };
@@ -141,20 +137,6 @@ test('[XS-15] adm 1440: Process now takes the events that were mapped after the 
   await page.getByTestId('xs-proc').click(); await toast(page, /Processed the external events: 7 opportunities created/);
   await expect(page.getByTestId('xs-sum')).toHaveText(/12 events received, 2 waiting, 10 processed\./); expect((await state(page, RUN)).opps).toHaveLength(7);
   await expect(page.getByTestId('xs-proc')).toBeDisabled(); await monitoring(page); await expect(page.getByTestId('xs-run-sum')).toContainText('2 waiting'); expect(errors.get(page)).toEqual([]);
-});
-
-test('[XS-15] adm + rm 1440: an Action on an opportunity with an external signal sends a message to its source; when it fails the Action is still there, Retry fails again while the cause stays and delivers after it is gone', async ({ context }) => {
-  const adm = await newPage(context, 'adm'); await prepare(adm); await confirm(adm); const id = await oppOf(adm, 'CUS-0005');
-  const rm = await newPage(context, 'rm'); await rm.goto('/#/integration'); await expect(rm.getByText('This page is not available for the current role.')).toBeVisible({ timeout: 20000 }); await qa(rm, 'xs-outfail');   // the panel lists the scenarios of the route; the scenario stays on while the RM moves to the opportunity
-  await hashTo(rm, '#/opportunities/' + id); await expect(rm.getByText('Assigned to')).toBeVisible({ timeout: 20000 });
-  await rm.locator('.odcta').getByRole('button', { name: 'Take Action' }).click(); await pickIfAsked(rm); await setDt(rm, 'tk-dt', '2099-01-01T08:00'); await rm.getByRole('button', { name: 'Confirm Action' }).click();
-  await expect(rm.locator('aside.drawer')).toContainText('Action confirmed', { timeout: 10000 });   // the Action exists although its message failed
-  await expect.poll(async () => ((await state(rm)) ?? { out: [] }).out.map((m: { status: string; ref: string; kind: string }) => [m.kind, m.ref, m.status]), { timeout: 10000 }).toEqual([['action', 'CRM-CMP-2102', 'failed']]);
-  await outbox(adm); const row = adm.locator('[data-xs-out="MSG-001"]'); await expect(row).toContainText('CRM-CMP-2102'); await expect(row).toContainText('Action created'); await expect(row).toContainText('Failed'); await expect(row.locator('td').nth(5)).toHaveText('1');
-  await qa(adm, 'xs-outfail'); await adm.getByTestId('xs-retry-MSG-001').click(); await toast(adm, /Message MSG-001 failed again/); await expect(row).toContainText('Failed'); await expect(row.locator('td').nth(5)).toHaveText('2');
-  await qa(adm, 'xs-outfail', false); await adm.getByTestId('xs-retry-MSG-001').click(); await toast(adm, /Message MSG-001 delivered after a retry/); await expect(row).toContainText('Retried'); await expect(row.locator('td').nth(5)).toHaveText('3'); await expect(adm.getByTestId('xs-retry-MSG-001')).toHaveCount(0);
-  await adm.goto('/#/audit'); await adm.getByRole('textbox', { name: 'Search user, action, object or ID' }).fill('outbound'); await expect(adm.getByText('Retried an outbound message').first()).toBeVisible({ timeout: 20000 });
-  await noOverflow(adm); for (const p of [adm, rm]) expect(errors.get(p)).toEqual([]);
 });
 
 test('[XS-15] adm 1440: an event without a mapping, a duplicate, an old event and an unknown customer: each scenario adds its event; the queue and the run summary say what happened', async ({ context }) => {

@@ -7,7 +7,7 @@ import { TODAY, dAdd } from '../data/dates.ts';
 import { fill } from '../../i18n/fill.ts';
 import type { DemoUser } from '../admin/users.ts';
 import { statusOf } from '../admin/usersState.ts';
-import { nextId } from '../marketing/seed.ts';
+import { nextId } from '../ids.ts';
 import { areaName, inAreas, ruleAreas, userArea } from '../areas/areas.ts';
 import { roleHas } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';

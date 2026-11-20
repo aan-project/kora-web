@@ -1,7 +1,5 @@
 // Export model (prototype section 12: XF, expFields / expSecs / expScopes / expRecords / expFmts / expIssues / expDefaults / openExport / expBuild for the list kinds).
 // Pure: every oracle global comes in through `PerfEnv` (language, role, session, scenarios, seed, clock) and `ExpCtx` (the list the page shows). The detail, Analytics and Reports builders are in build.ts.
-import { createMkt } from '../marketing/seed.ts';
-import { kitSpec } from '../marketing/workspace.ts';
 import { translate } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { scOn } from '../../scenarios/model';
@@ -86,10 +84,6 @@ export function kitCols(env: PerfEnv, pre: string): { k: string; h: string; o: (
   const t = tr(env);
   if (pre === 'x') return [{ k: 'date', h: 'tx.date', o: (r) => r.date }, { k: 'product', h: 'tx.product', o: (r) => r.product }, { k: 'cat', h: 'tx.cat', o: (r) => t(r.cat) }, { k: 'type', h: 'tx.type', o: (r) => r.type }, { k: 'amt', h: 'tx.amount', o: (r) => r.amt }, { k: 'cur', h: 'tx.cur', o: (r) => r.cur }, { k: 'st', h: 'tbl.status', o: (r) => r.st }];
   if (pre === 'r') return [{ k: 'rm', h: 'f.rm', o: (r) => r.rm }, ...(['opps', 'high', 'acts', 'done', 'over', 'eng', 'conv', 'rate'] as const).map((k) => ({ k, h: 'an.t.' + k, o: (r: any) => r[k] }))];
-  if (pre === 'sg' || pre === 'br' || pre === 'rq') {
-    const sp = kitSpec(pre, { lang: env.lang, seed: env.seed, mkt: env.mkt ?? createMkt() });
-    return [{ k: sp.first.k, h: sp.first.h, o: (sp.first.x ?? sp.first.o) as (r: any) => unknown }, ...sp.cols.map((c) => ({ k: c.k, h: c.h, o: c.o as (r: any) => unknown }))];
-  }
   return [];
 }
 export const kitId = (pre: string) => (pre === 'r' ? (r: any) => r.rm : (r: any) => r.id);

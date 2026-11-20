@@ -5,7 +5,7 @@ import type { RoleKey } from '../roles/roles.ts';
 import { getArticle } from './articles.ts';
 
 export interface TipLink { article: string; roles: readonly RoleKey[] }
-const ALL: readonly RoleKey[] = ['rm', 'sup', 'mkt', 'adm'], FIELD: readonly RoleKey[] = ['rm', 'sup', 'mkt'];
+const ALL: readonly RoleKey[] = ['rm', 'sup', 'adm'], FIELD: readonly RoleKey[] = ['rm', 'sup'];
 
 /** term key -> article. The keys name the term, not a screen: the screens that show the term pass the key to `tipAction`. */
 export const TIP_LINKS: Readonly<Record<string, TipLink>> = {

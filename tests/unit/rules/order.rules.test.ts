@@ -9,7 +9,7 @@ import { srSeed, srSeedMemoReset } from '../../../src/domain/rules';
 import { srLogEntries, srSortEvents } from '../../../src/domain/rules/activityLog';
 import { TODAY } from '../../../src/domain/time';
 
-const NAME = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' } as const;
+const NAME = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' } as const;
 let D: ReturnType<typeof loadHomeData>;
 beforeEach(() => { localStorage.clear(); srSeedMemoReset(); D = loadHomeData(); });
 
@@ -25,6 +25,6 @@ describe('newest first [OR-01]', () => {
   });
   it('[OR-01] the notifications of every role are newest first (the date, then a stable order inside a day)', () => {
     const base = (role: keyof typeof NAME): NtCtx => ({ role, name: NAME[role], actor: NAME[role], today: TODAY, rules: D.rules, run: D.run, int: intFail(intDefault(), 'WMS', true).state, opps: D.seed.OPPS, acts: D.seed.ACTS, log: [], pack: false } as NtCtx);
-    for (const role of ['adm', 'rm', 'sup', 'mkt'] as const) { const L = ntBuild(base(role)); for (let i = 1; i < L.length; i++) expect(L[i - 1]!.at >= L[i]!.at, `${role} ${i}`).toBe(true); }
+    for (const role of ['adm', 'rm', 'sup'] as const) { const L = ntBuild(base(role)); for (let i = 1; i < L.length; i++) expect(L[i - 1]!.at >= L[i]!.at, `${role} ${i}`).toBe(true); }
   });
 });

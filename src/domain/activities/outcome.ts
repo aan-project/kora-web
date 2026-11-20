@@ -2,7 +2,7 @@
 // Pure: the caller applies the effects to the shared records (immutably) and shows the toast.
 import { diff, pad, TODAY } from '../data/dates.ts';
 import type { Activity, Channel, Opportunity, Outcome } from '../data/types.ts';
-import { nextActId } from '../marketing/seed.ts';
+import { nextActId } from '../ids.ts';
 import { inScope, type AccessFlags } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 import type { ProductCat } from '../products/taxonomy.ts';

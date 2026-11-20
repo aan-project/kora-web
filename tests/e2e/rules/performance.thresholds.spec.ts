@@ -1,9 +1,9 @@
 // Rule guards (browser): the thresholds of the performance of the rules (PM-15, PM-16, PM-18, PM-20, PM-22; the domain rules are in tests/unit/rules/performance.thresholds.test.ts; owner decision 2026-10-27, P2b).
-// Administrator, RM, Supervisor and Marketing, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
+// Administrator, RM and Branch Manager, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 
@@ -60,7 +60,7 @@ for (const vp of VPS) for (const theme of THEMES) {
   });
 }
 
-for (const role of ['rm', 'sup', 'mkt'] as const) {
+for (const role of ['rm', 'sup'] as const) {
   test(`[PM-16] ${role}: no button, the thresholds in force as a small note that follows a change`, async ({ context }) => {
     const adm = await newPage(context, 'adm'); await monitoring(adm); await open(adm); await field(adm, 'minSample').fill('6'); await field(adm, 'dismissedPct').fill('40'); await apply(adm).click(); await toast(adm, /Performance thresholds applied/);
     const page = await newPage(context, role); await monitoring(page);

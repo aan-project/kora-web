@@ -10,7 +10,7 @@ import { rxFor, rxSnap, RXW_DEF, type RxEnv, type RxSel } from '../../../src/dom
 import { detailFlags } from '../../../src/features/opportunities/OppDetailView';
 import { RxCompareDrawer, RxDetailDrawer, RxListCard, RxNoDrawer, type RxPerms } from '../../../src/features/rx/RxPanel';
 
-export const RX_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+export const RX_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 export interface RxCase {
   kind: 'list' | 'detail' | 'compare' | 'no'; oid: string; role: string; lang: string; fx: string[]; showX: boolean; rxErr: string; cap: boolean; ranked: string[]; rid?: string; tab: string; planIds?: string[];
   sel: { idx: number[]; status: string } | null; dec: { reason: string; note: string; fu: string } | null; no: { reason: string; note: string; fu: string; touched: boolean } | null; html: string;

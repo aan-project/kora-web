@@ -6,9 +6,9 @@
 import { expect, test } from '@playwright/test';
 
 const CUSTS = ['Budi Santoso', 'Siti Rahma', 'Rina Pratama', 'Agus Hartono', 'Dewi Anggraini', 'Hendra Kusuma', 'Maya Safitri', 'Fajar Nugroho', 'Lina Wijaya', 'Rudi Hermawan', 'Sari Indah', 'Bambang Susilo', 'Nadia Putri', 'Yoga Prakoso', 'Citra Ayu', 'Dimas Aditya', 'Ratna Sari', 'Eko Prasetyo', 'Wulan Dewi'];
-const USERS = ['Andi Wijaya', 'Rizky Pratama', 'Maya Putri', 'Dewi Lestari', 'Yohanes Setiawan', 'Ratih Anggraeni', 'Fikri Ramadhan'];
-const SESS: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
-const ROUTES = ['home', 'opportunities', 'opportunities/OPP-0002', 'customers', 'customers/CUS-0001', 'activities', 'analytics', 'reports', 'marketing', 'users', 'audit', 'mylog', 'rules', 'rules/SRL-001', 'rules/SRL-004', 'rules/SRL-006', 'rules/SRL-008', 'scoring', 'catalog', 'detection', 'logpolicy', 'integration', 'branding', 'design'];
+const USERS = ['Andi Wijaya', 'Rizky Pratama', 'Maya Putri', 'Dewi Lestari', 'Yohanes Setiawan', 'Fikri Ramadhan'];
+const SESS: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
+const ROUTES = ['home', 'opportunities', 'opportunities/OPP-0002', 'customers', 'customers/CUS-0001', 'activities', 'analytics', 'reports', 'users', 'audit', 'mylog', 'rules', 'rules/SRL-001', 'rules/SRL-004', 'rules/SRL-006', 'rules/SRL-008', 'scoring', 'catalog', 'detection', 'logpolicy', 'integration', 'branding', 'design'];
 // drawers that show user names: [role, route, button name or css]
 const DRAWERS: [string, string, string][] = [['adm', 'users', 'Edit'], ['adm', 'audit', '.alog-lk'], ['rm', 'opportunities/OPP-0002', 'Take action'], ['rm', 'activities', 'Complete'], ['sup', 'opportunities', 'Assign']];
 const TABS: Record<string, string[]> = { 'rules/': ['Overview', 'Logic', 'Proposal', 'Versions', 'Activity log'], 'opportunities/': ['Why', 'History'], 'customers/': ['History'] };
@@ -56,5 +56,5 @@ for (const [kind, NAMES, skip] of [['UN-01', USERS, ''], ['UN-02', CUSTS, '.c3id
     await page.keyboard.press('Escape');
   }
   expect([...new Set(bad)]).toEqual([]);
-  if (kind === 'UN-01' || ['rm', 'sup', 'mkt'].includes(role)) expect(triggers, 'some names are triggers').toBeGreaterThan(kind === 'UN-01' ? 20 : 3);   // adm, apr and aud have no customer screens
+  if (kind === 'UN-01' || ['rm', 'sup'].includes(role)) expect(triggers, 'some names are triggers').toBeGreaterThan(kind === 'UN-01' ? 20 : 3);   // adm, apr and aud have no customer screens
 });

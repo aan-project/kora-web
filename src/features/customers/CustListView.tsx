@@ -26,10 +26,10 @@ import { badgeProps } from '../../domain/badgeIcons';
 import { keepScrollX } from '../shared/keepScrollX';
 
 export type CustListStatus = 'idle' | 'loading' | 'ok' | 'error';
-export interface CustListPerms { export: boolean; canExport: boolean; audience: boolean; canAudience: boolean }
+export interface CustListPerms { export: boolean; canExport: boolean }
 export interface CustListActions {
   onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onStat(k: string): void;
-  onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'audience' | 'export' | 'clear'): void;
+  onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'export' | 'clear'): void;
   onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onOpps(id: string): void; onMenu(id: string, el: HTMLElement): void;
   onPage(v: PgTarget): void; onRpp(n: number): void; onOrder(k: string, d: 'asc' | 'desc'): void;
   onClear(): void; onReset(): void; onRefresh(): void; onRetryLoad(): void; onDtFail(e: unknown): void;
@@ -67,7 +67,6 @@ export function CustListView(p: CustListViewProps) {
 
   const bulk = ns ? (
     <div className="bulk" role="region"><span>{fill(t('ost.selected'), { n: ns })}</span><span className="sp"></span>
-      {perms.audience ? <Button label={t('tbl.audience')} icon="group_add" type="transparent" size={size} disabled={!perms.canAudience} onClick={() => A.onBulk('audience')} /> : null}
       {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="transparent" size={size} disabled={!perms.canExport} onClick={() => A.onBulk('export')} /> : null}
       <Button icon="close" type="transparent" intent="neutral" size={size} aria={t('tbl.clear')} onClick={() => A.onBulk('clear')} />
     </div>) : null;

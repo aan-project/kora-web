@@ -20,7 +20,7 @@ import { type OppDetailFlags } from '../../domain/opportunities';
 import { canTakeOpp } from '../../domain/opportunities';
 import { can, inScope, roleHas } from '../../domain/roles/access.ts';
 import { emptyNoRec, noRecEffect, noRecValid, rxFor, rxSelectPlan, type NoRecForm, type RxEnv, type RxSel } from '../../domain/rx';
-import { nextActId } from '../../domain/marketing/seed.ts';
+import { nextActId } from '../../domain/ids.ts';
 import { TODAY } from '../../domain/data/dates.ts';
 import type { RxDecision } from '../../domain/home/data.ts';
 import { useTakeFlow } from './useTakeFlow';
@@ -29,7 +29,6 @@ import type { RoleKey } from '../../domain/roles/roles';
 import { fill } from '../../i18n/fill.ts';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useExportOptional } from '../export/ExportProvider';
-import { useMarketingOptional } from '../marketing/MarketingProvider';
 import { StateErr } from '../home/HomeParts';
 import { loadRoutes, xrAwaiting, xrCancel, xrConfirm, xrDeliver, xrSettle } from '../../domain/execution';
 import type { XrRequestsProps } from './XrRequestCard';
@@ -55,7 +54,7 @@ export interface OppDetailPageProps {
 type Load = { status: 'loading' | 'ok' | 'error'; found: boolean; err: string };
 
 export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown }: OppDetailPageProps) {
-  const ex = useExportOptional(), mkt = useMarketingOptional();
+  const ex = useExportOptional();
   const { t, prefs } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
@@ -87,7 +86,7 @@ export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown
 
   const rxEnv = useMemo<RxEnv>(() => ({ lang, flags: fx.rx, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped, perf: rxPerf(HD) }), [lang, fx.rx, HD, D, rev, capped]);
   const R = useMemo(() => (o ? rxFor(o, rxEnv) : null), [o, rxEnv]);
-  const logEnv = useMemo<Omit<LogEnv, 'rx'> & { rx: RxEnv }>(() => ({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: { ...rxEnv, flags: {} }, briefId: HD.mkt.briefs[0]?.id }), [lang, D, rxEnv, HD, rev]);
+  const logEnv = useMemo<Omit<LogEnv, 'rx'> & { rx: RxEnv }>(() => ({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: { ...rxEnv, flags: {} } }), [lang, D, rxEnv, HD, rev]);
   const seed = useMemo(() => lgSeed(logEnv), [logEnv]);
   const hist = useMemo(() => (o ? (log ? log.hist('opp', o.id) : lgHistFor('opp', o.id, seed, D.OPPS, D.ACTS)) : []), [o, seed, D, rev, log]);
   useEffect(() => { if (o && shown && roleHas(role, 'rx.view') && R && R.ranked.length) log?.rxShow(o.id, R.ranked.length, R.ranked[0]!.score); }, [o, shown, role, R, log]);
@@ -146,8 +145,6 @@ export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown
     onTake: () => { if (o && guard('opp.take')) { openTake(); onTake?.(o.id, false); } }, onQuick: (ch) => quickTake(ch),
     onBarClear: () => { if (!o) return; mutate((d) => { const n = { ...d.rxsel }; delete n[o.id]; d.rxsel = n; }); setRxErr(''); },
     onLog: (lid) => log?.openDetail(lid),
-    onAudience: () => { if (o && guard('segment.create')) mkt?.openAud({ otype: o.type }); },
-    onBrief: () => { if (o && guard('engagementBrief.create')) mkt?.openBrief(null, { otype: o.type, product: o.product }); },
     onBarContinue: () => { const sl = o ? HD.rxsel[o.id] : undefined; if (o && sl && guard('rx.select')) { openTakeSel(sl); onTake?.(o.id, true); } },
   };
   const head = <OppDetailHead id={id} shown={shown} role={role} actdeny={fx.actdeny} onBack={back} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('opp', { id }); } }} />;

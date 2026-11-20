@@ -23,7 +23,7 @@ import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { Icon } from '../../design-system/components/Icon';
 import { mobileSplit, navCount, navCur, navGroups, navHas, type NavItem } from '../../domain/roles/nav';
-import { pageAllowed, roleHas } from '../../domain/roles/access';
+import { pageAllowed } from '../../domain/roles/access';
 import type { RoleKey } from '../../domain/roles/roles';
 import { useAppDataOptional } from '../providers/AppDataProvider';
 import { usePrefs } from '../providers/PrefsProvider';
@@ -212,7 +212,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
           {roleNote !== null && (
             <Alert intent="warning" text={fill(t('role.invalid'), { v: roleNote })} onClose={clearRoleNote} />
           )}
-          {(pageAllowed(role, page.route) || (page.route === 'marketing' && page.arg === 'request' && roleHas(role, 'engagementRequest.review'))) && !scenarioDeny ? children :   /* the Branch Manager reviews a request from Home: its page opens although Marketing is not in the menu (DS 2.67) */ <Restricted route={page.route} />}
+          {pageAllowed(role, page.route) && !scenarioDeny ? children : <Restricted route={page.route} />}
         </main>
       </div>
       <QaButton where="fl" />

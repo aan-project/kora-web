@@ -18,7 +18,6 @@ import type { HomeData } from '../../domain/home/data.ts';
 import { CHINT } from '../../domain/home/schedule.ts';
 import { noActHi, statusOptions, supProposals, supSets, type SupFlags } from '../../domain/home/supHome.ts';
 import { aTitle, cusName } from '../../domain/home/util.ts';
-import { segName } from '../../domain/marketing';
 import { TEAM } from '../../domain/roles/roles';
 import { teamMembers } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles';
@@ -26,7 +25,7 @@ import { cv } from '../../lib/cssVar';
 import { fill } from '../../i18n/fill.ts';
 import type { Lang } from '../../i18n';
 import { Avatar, HAct, HLink, HPartial, HStale, HomeShell, MiniBtn, MiniC, MiniErr, MiniLink, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
-import { RxMonitorCard, SupReqCard } from './HomeCards';
+import { RxMonitorCard } from './HomeCards';
 import { ChartBox, fillNodes } from './RmHome';
 import { CustomerName, UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
@@ -41,19 +40,15 @@ export interface SupHomeProps {
   anRmBuild?: (base: ReturnType<typeof chartBase>) => ChartOptions;
   onRetry?: Click; onRemGo?: (tab: string) => void; onTake?: (oppId: string) => void; onAssign?: (oppId: string) => void; onReqOpen?: (id: string) => void; onRmOpps?: (rm: string) => void;
 }
-export function SupHome({ name, hour, lang, data, flags, perms, role, rail, logCard, rulesCard, chartLib, anRmBuild, onRetry, onRemGo, onTake, onAssign, onReqOpen, onRmOpps }: SupHomeProps) {
-  const { t } = usePrefs(), S = data.seed, X = supSets(teamMembers({}, name), TEAM.id, S.OPPS, S.ACTS, S.OUTS, data.mkt, flags), eo = !!flags.opp, ek = !!flags.kpi, part = !!flags.partial;
-  const PR = supProposals(data.rules, name), o1 = X.hpNo[0], b1 = X.pend[0] && data.mkt.briefs.find((b) => b.id === X.pend[0].briefId);
+export function SupHome({ name, hour, lang, data, flags, perms, role, rail, logCard, rulesCard, chartLib, anRmBuild, onRetry, onRemGo, onTake, onAssign, onRmOpps }: SupHomeProps) {
+  const { t } = usePrefs(), S = data.seed, X = supSets(teamMembers({}, name), S.OPPS, S.ACTS, S.OUTS, flags), eo = !!flags.opp, ek = !!flags.kpi, part = !!flags.partial;
+  const PR = supProposals(data.rules, name), o1 = X.hpNo[0];
   const sum = eo ? t('hm.oppErr') : fillNodes(t('hr.sup.sum'), { a: <HLink label={fill(t('hr.sup.a'), { n: X.A.length })} href="#/opportunities" />, h: X.H.length, d: X.due, o: <HAct label={fill(t('hr.sup.o'), { n: X.over.length })} onClick={() => onRemGo?.('over')} /> });
   const m1 = <MiniC icon="person_add" title={t('hr.sup.m1')}>{eo ? <MiniErr onRetry={onRetry} /> : o1
     ? <><span className="mut">{fill(t('hr.sup.m1n'), { n: X.hpNo.length })}</span><span className="mut"><span className="fw6"><CustomerName name={cusName(S.CUS, o1.cid)} id={o1.cid} /></span> · {oTitle(o1, lang)} · <UserName name={o1.rm} /></span>
       {perms.roleAssign ? <MiniBtn label={t('hr.assign')} disabled={!perms.canAssign} onClick={() => onAssign?.(o1.id)} /> : <MiniLink label={t('tbl.view')} href={'#/opportunities/' + o1.id} />}</>
     : <span className="mut">{t('hr.sup.m1none')}</span>}</MiniC>;
-  const p0 = X.pend[0];
-  const m2 = <MiniC icon="outbox" title={t('hr.sup.m2')}>{X.pend.length
-    ? <><span className="mut">{fill(t('hr.reqN'), { n: X.pend.length })}</span><span className="mut"><span className="fw6">{b1 ? b1.name : p0.briefId}</span> · {segName(data.mkt.segs, p0.seg)} · {t('pri.' + p0.pri)}</span><MiniBtn label={t('rq.review')} disabled={!perms.canReview} onClick={() => onReqOpen?.(p0.id)} /></>
-    : <span className="mut">{t('hr.reqNone')}</span>}</MiniC>;
-  const hero = <RoleHeroRich name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} side={<>{m1}{m2}</>} />;
+  const hero = <RoleHeroRich name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} side={<>{m1}</>} />;
   const kp = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('sh.k1')} n={PR.waiting} note={t('sh.k1n')} /><KPI label={t('sh.k2')} n={PR.rejected} note={t('sh.k2n')} />
@@ -85,7 +80,6 @@ export function SupHome({ name, hour, lang, data, flags, perms, role, rail, logC
   const main = <>
     {hero}<HPartial on={part} onRetry={onRetry} /><HStale on={!!flags.stale} lang={lang} onRetry={onRetry} />{kp}{prio}{rulesCard}
     <div className="grid2">{wl}{ovc}</div>
-    <SupReqCard data={data} team={TEAM.id} lang={lang} reviewer={perms.roleReview} onOpen={onReqOpen} />
     <RxMonitorCard data={data} role={role} sessName={name} lang={lang} rxView={perms.rxView} noteam={flags.noteam} />
     <div className="grid2">
       <ChartBox id="h-status" title={t('sh.st')} q={t('sh.stQ')} failed={flags.chart} onRetry={onRetry} lib={chartLib} dataKey={S.OPPS.map((o) => o.status).join()} build={(base) => statusOptions(base, cv, X.mem, S.OPPS, lang)} />

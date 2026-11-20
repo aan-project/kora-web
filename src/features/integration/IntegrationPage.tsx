@@ -101,7 +101,7 @@ export function IntegrationBody({ sub, form }: { sub: IntPage; form?: IntForm | 
         if (!setDepokPack(want)) { toast(t('di.t.save'), 'danger'); return; }
         syncDepokIdentities(want); app?.reset(); audit('srdepokpack', 'Depok', true, [[t('dpk.t'), want ? 'off' : 'on', want ? 'on' : 'off']]); toast(t(want ? 'dpk.t.on' : 'dpk.t.off'));
       } }} /> : null}
-      {sub === 'signals' || sub === 'outbox' ? <ExternalBody part={sub} form={form} /> : null}
+      {sub === 'signals' ? <ExternalBody part={sub} form={form} /> : null}
       {sub === 'routing' ? <ExecRoutingBody form={form} /> : null}
     </>);
 }

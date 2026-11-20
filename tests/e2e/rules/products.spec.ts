@@ -1,7 +1,7 @@
 // Rule guards (browser): the product catalogue, the list without a card (PD-04) and the detail in two columns with documents (PD-05). Ids: docs/design-system/rules-register.md. Do not weaken a test to make it pass.
 import { expect, test, type Page } from '@playwright/test';
 
-const WHO = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' } as const;
+const WHO = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' } as const;
 async function open(page: Page, role: keyof typeof WHO, hash: string, vp = { width: 1440, height: 900 }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([n, r]) => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: n, role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify(r)); }, [WHO[role], role]);
@@ -41,8 +41,8 @@ test('[PD-05] the detail is a full page with two columns (the right one 360px), 
   const dl = page.waitForEvent('download'); await menu.getByRole('button').first().click(); expect((await dl).suggestedFilename()).toMatch(/\.pdf$/);
   await page.goto('/#/mylog'); await expect(page.getByText('Downloaded a product document').first()).toBeVisible({ timeout: 15000 });
 });
-test('[PD-05] every role can download a document; an Administrator sees the holders as numbers only, Marketing sees the names', async ({ browser }) => {
-  for (const role of ['mkt', 'adm', 'sup'] as const) {
+test('[PD-05] every role can download a document; an Administrator sees the holders as numbers only', async ({ browser }) => {
+  for (const role of ['adm', 'sup'] as const) {
     const ctx = await browser.newContext(), page = await ctx.newPage(); await open(page, role, 'catalog/RDPT-D02');
     const docs = page.locator('.odside .card', { hasText: 'Documents' }); await expect(docs).toBeVisible({ timeout: 15000 });
     await docs.getByRole('button', { name: /Download Prospectus/ }).click(); const dl = page.waitForEvent('download'); await page.getByRole('menu').getByRole('button').first().click(); await dl;

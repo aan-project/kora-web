@@ -7,6 +7,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, unknown>>;
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
 const STRICT = process.env.AXE_STRICT === '1';
 const budget = (JSON.parse(readFileSync('baseline/a11y/axe-budget.json', 'utf8')) as { budget: Record<string, Record<string, number>> }).budget;
 

@@ -6,7 +6,6 @@ import { readFileSync } from 'node:fs';
 const CASES: [file: string, user: string, name: string, charts: string[]][] = [
   ['home-rm', 'andi.wijaya', 'Andi Wijaya', ['dist', 'trend']],
   ['home-sup', 'yohanes.setiawan', 'Yohanes Setiawan', ['h-status', 'an-rm']],
-  ['home-mkt', 'ratih.anggraeni', 'Ratih Anggraeni', ['h-segperf', 'h-eng', 'h-seg', 'dist', 'an-funnel']],
   ['home-adm', 'fikri.ramadhan', 'Fikri Ramadhan', []],
 ];
 const kpisOf = (html: string): string[][] => {
@@ -23,7 +22,7 @@ for (const [file, user, name, charts] of CASES) {
     await expect(page.locator('.kpis .kpi')).toHaveCount(4);
     const seen = await page.$$eval('.kpis .kpi', (els) => els.map((e) => [e.querySelector('.l')?.textContent ?? '', e.querySelector('.n')?.textContent ?? '']));
     // the Admin Home reads the source systems from Data & Integration since 2.29 (rule HM-03): 5 / 5 connected instead of the prototype's placeholder 0 / 6
-    const want = kpisOf(golden).map(([l, n]) => (file === 'home-adm' && n === '0 / 6' ? [l, '5 / 5'] : [l, n]));
+    const want = kpisOf(golden).map(([l, n]) => (file === 'home-adm' && n === '0 / 6' ? [l, '5 / 5'] : file === 'home-adm' && l === 'Roles configured' ? [l, '3'] : file === 'home-adm' && l === 'Users' ? [l, '6'] : [l, n]));   // Marketing and its user were removed (2026-11-20): 3 roles, 6 people
     expect(seen).toEqual(want);
     for (const id of charts) await expect(page.locator(`[data-chart="${id}"]`)).toHaveCount(1);
     expect(await page.locator('[data-chart]').count()).toBe(charts.length);

@@ -109,7 +109,7 @@ describe('performance: the flag, Ignore and its limits', () => {
   it('[PM-05] only an Administrator (sig.publish) ignores; a scenario can revoke it or force the conflict; the flag state step writes one "flagged" when a version goes into review', () => {
     const D = createSeed(), rules = srSeed(), m = bad(), ctx = (role: RunCtx['role'], fx: (k: string) => boolean = () => false): RunCtx => ({ rules, d: { CUS: D.CUS, OPPS: D.OPPS, TXN: D.TXN }, role, actor: 'Fikri Ramadhan', fx });
     const s = emptyRunState();
-    for (const role of ['rm', 'sup', 'mkt'] as const) { const r = runIgnore(s, ctx(role), [m], 'SRL-A', 1, m.sig, 'n'); expect(r.kind, role).toBe('denied'); expect(r.state).toBe(s); }
+    for (const role of ['rm', 'sup'] as const) { const r = runIgnore(s, ctx(role), [m], 'SRL-A', 1, m.sig, 'n'); expect(r.kind, role).toBe('denied'); expect(r.state).toBe(s); }
     expect(runIgnore(s, ctx('adm', (k) => k === 'perfnoperm'), [m], 'SRL-A', 1, m.sig, 'n').kind).toBe('denied');
     expect(runIgnore(s, ctx('adm', (k) => k === 'perfconflict'), [m], 'SRL-A', 1, m.sig, 'n').kind).toBe('conflict');
     expect(runIgnore(s, ctx('adm'), [m], 'SRL-A', 1, m.sig, '').kind).toBe('note');
@@ -185,7 +185,7 @@ describe('performance: the overlay, the demo outcomes and the store', () => {
     const young = afterRun(13); expect(runSimulate(young.s, ctx(young.D)).kind).toBe('nothing'); expect(runSimPlan(young.D.OPPS, [], young.s.today)).toEqual([]);
     const { D, s } = afterRun(14), plan = runSimPlan(D.OPPS, s.sim, s.today); expect(plan.length).toBeGreaterThan(0);
     expect(JSON.stringify(runSimPlan(D.OPPS, s.sim, s.today))).toBe(JSON.stringify(plan));                                                                                       // deterministic
-    for (const role of ['rm', 'sup', 'mkt'] as const) expect(runSimulate(s, ctx(D, role)).kind, role).toBe('denied');
+    for (const role of ['rm', 'sup'] as const) expect(runSimulate(s, ctx(D, role)).kind, role).toBe('denied');
     const r = runSimulate(s, ctx(D))!; expect(r.kind).toBe('simulated'); expect(r.state.sim.length).toBe(plan.length); runApplySim(D, r.sim ?? []);
     expect(D.ACTS.filter((a) => a.notes === SIM_NOTE).length).toBeGreaterThan(0); expect(D.OUTS.every((o) => o.remarks === SIM_NOTE || o.id.length > 0)).toBe(true);
     D.OUTS.filter((o) => o.remarks === SIM_NOTE).forEach((o) => expect(D.ACTS.find((a) => a.id === o.aid)!.notes).toBe(SIM_NOTE));

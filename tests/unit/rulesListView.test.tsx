@@ -10,7 +10,7 @@ import { createSeed } from '../../src/domain/data/seed.ts';
 import { srSeed, srKitInit, srMenuItems, srSeedMemoReset, srVisible, type SrListCtx, type SrRule } from '../../src/domain/rules';
 import { can, permOf, roleHas } from '../../src/domain/roles/access.ts';
 import type { RoleKey } from '../../src/domain/roles/roles.ts';
-import type { KitState } from '../../src/domain/marketing/workspace.ts';
+import type { KitState } from '../../src/domain/kitState.ts';
 import { ActionMenu } from '../../src/features/opportunities/OppDrawers';
 import { RulesColsDrawer, RulesFilterDrawer, type RulesKitActions } from '../../src/features/rules/RulesKitTable';
 import { RulesConfirm, RulesListHead, RulesListView, type SrConfirm } from '../../src/features/rules/RulesListView';
@@ -21,7 +21,7 @@ interface Case { role: RoleKey; lang: 'en' | 'id'; table: string; sc: string[]; 
 const g = golden as unknown as { meta: { pageErrors: string[] }; cases: Case[] };
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const SC: Record<string, string> = { 'sr-empty': 'srempty', 'sr-run': 'srrun', 'sr-src': 'srsrc', 'sr-store': 'srstore' };
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 g.cases.forEach((c) => { c.name = NAMES[c.role] as string; });
 const noop = () => undefined;
 /** The seven statuses of the oracle (the prototype has no "approved" until rule RL-02 of 2026-11-19): the generated rules of the case "many" keep their distribution. */
@@ -67,7 +67,7 @@ function body(c: Case): ReactElement | null {
   return <RulesListView ctx={ctx} tab={c.tab} kit={kit} actions={{ sr: AC }} recovered={c.rec && !c.recDone} dtFail={false} rebuild={0} dtLib={null} onTab={noop} onRecOk={noop} onNew={noop} />;
 }
 
-describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(380); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
+describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(295); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
 describe('rules list equals the oracle', () => {
   g.cases.forEach((c, i) => {
     const label = `${i} ${c.role} ${c.lang} ${c.table} ${c.tab} ${c.sc.join('+')} ${c.data}${c.menu ? ' menu ' + c.menu : ''}${c.drawer ? ' ' + c.drawer : ''}${c.cf ? ' cf ' + c.cf.k : ''}${c.rec ? ' recovered' : ''}`;

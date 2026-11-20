@@ -29,7 +29,7 @@ describe('chart options equal mkChart()', () => {
 
 describe('sets', () => {
   const d = supData(), S = d.seed;
-  const run = (fx: string[]) => supSets(TEAM.members, TEAM.id, S.OPPS, S.ACTS, S.OUTS, d.mkt, supFlagsOf(fx));
+  const run = (fx: string[]) => supSets(TEAM.members, S.OPPS, S.ACTS, S.OUTS, supFlagsOf(fx));
   it('team of four; every member listed in the workload', () => { const x = run([]); expect(x.mem).toHaveLength(4); expect(x.load.map((r) => r.rm)).toEqual([...TEAM.members]); });
   it('noteam drops two members and their opportunities', () => { const x = run(['noteam']); expect(x.mem).toEqual(['Andi Wijaya', 'Rizky Pratama']); expect(x.allT.every((o) => x.mem.includes(o.rm))).toBe(true); });
   it('noopp / noact empty their sets', () => { const x = run(['noopp', 'noact']); expect([x.allT.length, x.A.length, x.acts.length, x.due, x.over.length, x.hpNo.length]).toEqual([0, 0, 0, 0, 0, 0]); });

@@ -1,9 +1,9 @@
 // Rule guards (browser): the recommendation candidates of a Signal rule (RC-09 to RC-11; the domain rules RC-01 to RC-08 are in tests/unit/rules/recommendation.rules.test.ts; owner decision 2026-10-27, P3).
-// Administrator, RM, Supervisor and Marketing, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
+// Administrator, RM and Branch Manager, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 
@@ -92,7 +92,7 @@ test('[RC-09] a rule without the block behaves as before: the seed rules store n
   expect(errors.get(page)).toEqual([]);
 });
 
-for (const role of ['rm', 'sup', 'mkt'] as const) {
+for (const role of ['rm', 'sup'] as const) {
   test(`[RC-11] ${role}: sees no block in the rule detail of a rule without candidates, and no edit commands`, async ({ context }) => {
     const page = await newPage(context, role); await page.goto('/#/rules/SRL-001'); await expect(page.getByText('SRL-001').first()).toBeVisible({ timeout: 20000 });
     await page.getByRole('tab', { name: /Logic/ }).click(); await expect(page.getByRole('heading', { name: 'Recommendation candidates' })).toHaveCount(0);

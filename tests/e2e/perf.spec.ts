@@ -6,7 +6,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 interface Cell { final_hash: string; pageAllowed: boolean | null; result: string }
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, Cell>>;
-const ROUTES = ['opportunities', 'opportunities/OPP-0001', 'customers', 'customers/CUS-0001', 'activities', 'analytics', 'marketing', 'reports', 'rules', 'rules/SRL-001', 'rules/SRL-001/edit', 'users', 'branding', 'scoring', 'audit', 'mylog', 'design'];
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
+const ROUTES = ['opportunities', 'opportunities/OPP-0001', 'customers', 'customers/CUS-0001', 'activities', 'analytics', 'reports', 'rules', 'rules/SRL-001', 'rules/SRL-001/edit', 'users', 'branding', 'scoring', 'audit', 'mylog', 'design'];
 const allowed = (role: string, r: string) => { const c = gold[role]?.[r]; return !!c && !(c.result.startsWith('DENIED') || (c.result.startsWith('redirect') && c.pageAllowed === false)); };
 const roleFor = (r: string) => Object.keys(gold).find((k) => allowed(k, r));
 

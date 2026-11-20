@@ -2,7 +2,7 @@
 // Pure: data, role and flags are passed in. Sorting and paging of the visible rows belong to the DataTable adapter (or, without it, to the plain page slice).
 import { isActive } from './data/derive.ts';
 import type { Customer, Opportunity } from './data/types.ts';
-import { pctOf } from './marketing';
+import { pctOf } from './ids.ts';
 import { inScope, type AccessFlags } from './roles/access.ts';
 import type { RoleKey } from './roles/roles.ts';
 

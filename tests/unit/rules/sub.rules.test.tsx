@@ -6,7 +6,7 @@ import type { RoleKey } from '../../../src/domain/roles/roles';
 import { translate } from '../../../src/i18n';
 
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
-const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const WHO: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 const sctx = (rules: SrRule[], role: RoleKey, actor = WHO[role]!): SrCtx => ({ rules, role, actor, lang: 'en', d: D, fx: () => false });
 const find = (R: SrRule[], id: string) => R.find((r) => r.id === id) as SrRule;
 const make = (): { R: SrRule[]; sub: SrRule } => { const R = srSeed(); const o = srSub('SRL-004', sctx(R, 'sup')); expect(o.ok, JSON.stringify(o)).toBe(true); return { R, sub: R[R.length - 1]! }; };

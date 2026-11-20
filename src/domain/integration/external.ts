@@ -1,6 +1,6 @@
 // External signals (rules XS-01 to XS-15, owner decision 2026-10-28, P5): events that arrive from the systems the client already runs (WMS, CRM, ...) are mapped to Kora signal and opportunity types,
-// labelled with their source, merged with the signals of the Kora rules into the same opportunity, judged like a rule and answered with an outbound message. Kora never edits the rule or the alert in the
-// source system. Pure: no React, no DOM, no storage, no clock (the demo date is an argument), the input is never mutated; commands return the new state and what happened.
+// labelled with their source, merged with the signals of the Kora rules into the same opportunity, judged like a rule. Kora never edits the rule or the alert in the
+// source system and sends nothing back to it (the outbound log was removed on 2026-11-20, owner decision). Pure: no React, no DOM, no storage, no clock (the demo date is an argument), the input is never mutated; commands return the new state and what happened.
 import type { OppType, Priority } from '../data/types.ts';
 import { INT_SOURCES } from './status.ts';
 
@@ -17,11 +17,7 @@ export interface ExtEvent { id: string; source: string; ref: string; cid: string
 export const xsFactKey = (type: OppType): string | null => ({ maturity: 'maturity_days', retention: 'aum_drop_pct', inactivity: 'days_since_txn', investment: 'idle_days' } as Record<string, string>)[type] ?? null;
 /** XS-02: how an event code of a source becomes a Kora signal. `ver` rises with every change (performance is kept per version, like a rule). */
 export interface ExtMapping { key: string; source: string; code: string; sigType: OppType; oppType: OppType; sev: Priority; active: boolean; ver: number }
-export type OutKind = 'action' | 'outcome';
-export type OutStatus = 'sent' | 'failed' | 'retried';
-/** XS-10: one message back to a source: the Action or the Outcome (`rec` is its id) of an opportunity that carries the signal `ref` of that source. */
-export interface OutMsg { id: string; source: string; ref: string; opp: string; kind: OutKind; rec: string; at: string; status: OutStatus; tries: number }
-export interface ExtState { v: number; events: ExtEvent[]; maps: ExtMapping[]; prio: XsOrigin[]; stale: number; out: OutMsg[] }
+export interface ExtState { v: number; events: ExtEvent[]; maps: ExtMapping[]; prio: XsOrigin[]; stale: number }
 
 /** What a run needs from the state: the events, the mappings, the priority, the freshness, and what earlier runs already consumed. */
 export interface XsRunIn { events: readonly ExtEvent[]; maps: readonly ExtMapping[]; prio: readonly XsOrigin[]; stale: number; done: readonly string[]; keys: readonly string[] }
@@ -51,7 +47,7 @@ export const XS_DEFAULT_MAPS: readonly ExtMapping[] = [
   { key: xsKey('WMS', 'WMS_MATURITY'), source: 'WMS', code: 'WMS_MATURITY', sigType: 'maturity', oppType: 'maturity', sev: 'high', active: true, ver: 1 },
   { key: xsKey('CRM', 'CRM_CAMPAIGN_RESP'), source: 'CRM', code: 'CRM_CAMPAIGN_RESP', sigType: 'inactivity', oppType: 'inactivity', sev: 'medium', active: true, ver: 1 },
 ];
-export const xsDefault = (): ExtState => ({ v: XS_SCHEMA, events: [], maps: XS_DEFAULT_MAPS.map((m) => ({ ...m })), prio: [...XS_ORIGINS], stale: XS_STALE0, out: [] });
+export const xsDefault = (): ExtState => ({ v: XS_SCHEMA, events: [], maps: XS_DEFAULT_MAPS.map((m) => ({ ...m })), prio: [...XS_ORIGINS], stale: XS_STALE0 });
 
 /** XS-01: the 12 demo events, relative to the demo day they are received on: 5 CRM campaign responses, 4 WMS maturities, 3 WMS AUM drops. Among them one repeated delivery (same reference), one old event, one unknown
  * customer and one for a customer that already has an active opportunity of that type. Deterministic: the same day gives the same events. */
@@ -180,43 +176,17 @@ export function xsSetStale(st: ExtState, value: unknown, allowed: boolean): XsCm
   return st.stale === n ? done('nothing', st) : done('ok', { ...st, stale: n });
 }
 
-/* ---------------- outbound (XS-10) ---------------- */
-interface OutSrc { opps: readonly { id: string; src?: { signals: readonly { origin?: string; source?: string; ref?: string }[] } }[]; acts: readonly { id: string; oi: number }[]; outs: readonly { id: string; oi: number }[] }
-const outKey = (m: Pick<OutMsg, 'kind' | 'rec' | 'source' | 'ref'>): string => m.kind + '|' + m.rec + '|' + m.source + '|' + m.ref;
-/** The messages an Action or Outcome now needs: one per Action or Outcome and per external signal (source and reference) of its opportunity, in order. Pure; `fail` makes the new messages fail (the scenario). Same state back when nothing is missing. */
-export function xsOutbound(st: ExtState, d: OutSrc, today: string, fail = false): ExtState {
-  const have = new Set(st.out.map(outKey)), add: OutMsg[] = [];
-  const mk = (kind: OutKind, rec: string, oi: number): void => {
-    const o = d.opps[oi]; if (!o?.src) return;
-    o.src.signals.forEach((g) => {
-      if (g.origin !== 'external' || !g.source || !g.ref) return;
-      const m = { kind, rec, source: g.source, ref: g.ref }, k = outKey(m); if (have.has(k)) return; have.add(k);
-      add.push({ id: 'MSG-' + String(st.out.length + add.length + 1).padStart(3, '0'), source: g.source, ref: g.ref, opp: o.id, kind, rec, at: today, status: fail ? 'failed' : 'sent', tries: 1 });
-    });
-  };
-  d.acts.forEach((a) => mk('action', a.id, a.oi)); d.outs.forEach((u) => mk('outcome', u.id, u.oi));
-  return add.length ? { ...st, out: [...st.out, ...add] } : st;
-}
-/** XS-10: an Administrator retries a failed message. It becomes `retried`; with `fail` (the scenario) it fails again and the attempts count up. Only a failed message can be retried. */
-export function xsRetry(st: ExtState, id: string, allowed: boolean, fail = false): XsCmd {
-  if (!allowed) return done('denied', st);
-  const m = st.out.find((x) => x.id === id); if (!m) return done('invalid', st, { err: 'id' });
-  if (m.status !== 'failed') return done('nothing', st);
-  return done(fail ? 'conflict' : 'ok', { ...st, out: st.out.map((x) => (x.id === id ? { ...x, tries: x.tries + 1, status: fail ? 'failed' : 'retried' } : x)) });
-}
-
 /* ---------------- storage (XS-13) ---------------- */
 const okEv = (x: unknown): boolean => { if (!x || typeof x !== 'object') return false; const r = xsNormalize(x as Partial<Record<keyof ExtEvent, unknown>>); return r.ok && r.ev.code === (x as ExtEvent).code && r.ev.n === (x as ExtEvent).n; };
 const okMap = (x: unknown): boolean => { const m = x as Partial<ExtMapping>; return !!m && typeof m === 'object' && !xsMapErr(m) && m.key === xsKey(m.source as string, m.code as string) && typeof m.active === 'boolean' && Number.isInteger(m.ver) && (m.ver as number) >= 1; };
-const okOut = (x: unknown): boolean => { const m = x as Partial<OutMsg>; return !!m && typeof m === 'object' && typeof m.id === 'string' && typeof m.source === 'string' && typeof m.ref === 'string' && typeof m.opp === 'string' && typeof m.rec === 'string' && (m.kind === 'action' || m.kind === 'outcome') && isDate(m.at) && (m.status === 'sent' || m.status === 'failed' || m.status === 'retried') && Number.isInteger(m.tries) && (m.tries as number) >= 1; };
 /** XS-13: any stored value becomes a valid state. A value that is not a valid state of schema 1 (damaged, a newer version, one bad piece) is thrown away as a whole, the defaults apply and `recovered` says so. */
 export function xsMigrate(raw: unknown): { state: ExtState; recovered: boolean } {
   if (raw == null) return { state: xsDefault(), recovered: false };
   const bad = (): { state: ExtState; recovered: boolean } => ({ state: xsDefault(), recovered: true });
   const o = raw as Partial<ExtState>;
-  if (typeof raw !== 'object' || Array.isArray(raw) || o.v !== XS_SCHEMA || !Array.isArray(o.events) || !Array.isArray(o.maps) || !Array.isArray(o.out) || !Array.isArray(o.prio) || !xsStaleOk(o.stale)) return bad();
-  if (!o.events.every(okEv) || !o.maps.every(okMap) || !o.out.every(okOut)) return bad();
+  if (typeof raw !== 'object' || Array.isArray(raw) || o.v !== XS_SCHEMA || !Array.isArray(o.events) || !Array.isArray(o.maps) || !Array.isArray(o.prio) || !xsStaleOk(o.stale)) return bad();
+  if (!o.events.every(okEv) || !o.maps.every(okMap)) return bad();
   if (new Set(o.events.map((e) => e.id)).size !== o.events.length || new Set(o.maps.map((m) => m.key)).size !== o.maps.length) return bad();
   if (o.prio.length !== XS_ORIGINS.length || !XS_ORIGINS.every((x) => (o.prio as string[]).includes(x))) return bad();
-  return { state: { v: XS_SCHEMA, events: o.events.map((e) => ({ ...e })), maps: o.maps.map((m) => ({ ...m })), prio: [...o.prio], stale: o.stale, out: o.out.map((m) => ({ ...m })) }, recovered: false };
+  return { state: { v: XS_SCHEMA, events: o.events.map((e) => ({ ...e })), maps: o.maps.map((m) => ({ ...m })), prio: [...o.prio], stale: o.stale }, recovered: false };
 }

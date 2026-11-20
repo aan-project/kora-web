@@ -10,7 +10,7 @@ import { idr, nk, oReason, oTitle, pp } from '../data/format.ts';
 import { txOf } from '../data/seed.ts';
 import { classesOf, portfolioOf } from '../products/portfolio.ts';
 import { aTitle } from '../home/util.ts';
-import { engOf } from '../marketing/audience.ts';
+import { engOf } from '../engagement.ts';
 import { sigsOf } from '../cust360.ts';
 import { inScope, roleHas } from '../roles/access.ts';
 import { kyc, rxFor } from '../rx/engine.ts';

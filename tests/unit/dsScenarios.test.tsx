@@ -1,6 +1,7 @@
 // Design System page under the design-screen scenarios (tokens / dssearch / copyfail) and the "Negative scenarios" section,
 // against the frozen prototype (golden: baseline/golden/ds-scenarios.json and ds-page.json), plus behaviour (source-derived).
 import { renderToStaticMarkup } from 'react-dom/server';
+import { itOracle } from './helpers/rl02';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -40,7 +41,7 @@ describe('design page equals the prototype under the design scenarios (golden)',
   });
   for (const [key, g] of Object.entries(scen.variants)) {
     const [lang, name] = key.split('.') as ['en' | 'id', string];
-    it(`${key}: colors and scenarios sections`, () => {
+    itOracle('dsScenarios', `${key}: colors and scenarios sections`, () => {
       localStorage.setItem('kora.react.prefs', JSON.stringify({ lang }));
       const d = document.createElement('div');
       d.innerHTML = renderToStaticMarkup(<PrefsProvider><SessionProvider><ScenarioProvider initialActive={IDS[name]!}><DesignSections /></ScenarioProvider></SessionProvider></PrefsProvider>);
@@ -94,7 +95,7 @@ describe('design scenarios: behaviour', () => {
   it('the scenarios section prints live counts from the registry', () => {
     render(<Page page="scenarios" />);
     const facts = [...document.querySelectorAll('#ds-scenarios .dsfacts > div')].map((e) => e.textContent);
-    expect(facts).toEqual(['Scenarios defined197', 'Screens covered25', 'This page4']);   // 200 until 2026-10-30 (RL-02)
+    expect(facts).toEqual(['Scenarios defined169', 'Screens covered21', 'This page4']);   // 200 until 2026-10-30 (RL-02); 197 and 25 until 2026-11-20 (the 28 scenarios of Marketing and its screens were removed)
   });
 });
 

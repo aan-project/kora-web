@@ -5,7 +5,7 @@ roles: [rm, sup, mkt, adm]
 topic: glossary
 order: 20
 related: [help-glossary-invest]
-checked: 2.151.0
+checked: 2.154.0
 ---
 | Term | Meaning |
 |---|---|

@@ -29,7 +29,7 @@ import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { ProductName } from '../shared/UserName';
 import type { Customer, SeedData } from '../../domain/data/types.ts';
 import { riskScore } from '../../domain/customers.ts';
-import { engOf } from '../../domain/marketing/audience.ts';
+import { engOf } from '../../domain/engagement.ts';
 import { respHistory } from '../../domain/response/history.ts';
 import { respIsOff, respOffSet } from '../../domain/response/off.ts';
 import { rxFor, type RxEnv } from '../../domain/rx/engine.ts';

@@ -2,7 +2,7 @@
 // Pure: no React, no DOM, no storage. Role/permission checks (pageAllowed) are NOT here; they belong to M2.
 
 /** The 18 route keys of the prototype (ROUTES = Object.keys(NAVDEF)), in the golden order. */
-export const ROUTES = ['home', 'opportunities', 'customers', 'activities', 'analytics', 'users', 'branding', 'integration', 'rules', 'marketing', 'reports', 'design', 'audit', 'mylog', 'scoring', 'catalog', 'detection', 'logpolicy', 'help', 'issues'] as const;
+export const ROUTES = ['home', 'opportunities', 'customers', 'activities', 'analytics', 'users', 'branding', 'integration', 'rules', 'reports', 'design', 'audit', 'mylog', 'scoring', 'catalog', 'detection', 'logpolicy', 'help', 'issues'] as const;
 export type RouteKey = (typeof ROUTES)[number];
 
 export type Resolution =

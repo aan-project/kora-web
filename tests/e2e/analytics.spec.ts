@@ -7,7 +7,7 @@ import { openQa } from './helpers/shell';
 
 type Plan = { kind: 'load' | 'skip'; role: string; hash: string; tab?: string; signature: string[] };
 const plan = JSON.parse(readFileSync('baseline/golden/scenarios-m9.json', 'utf8')) as Record<string, Plan>;
-const USER: Record<string, string> = { rm: 'andi.wijaya', sup: 'yohanes.setiawan', mkt: 'ratih.anggraeni' };
+const USER: Record<string, string> = { rm: 'andi.wijaya', sup: 'yohanes.setiawan' };
 
 async function signIn(page: Page, user: string) {
   await page.goto('/#/home');

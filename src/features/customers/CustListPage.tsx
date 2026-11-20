@@ -17,7 +17,6 @@ import { pageOf, queueOppSeed } from '../../domain/opportunities';
 import { can, permOf, roleHas } from '../../domain/roles/access.ts';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useExportOptional } from '../export/ExportProvider';
-import { useMarketingOptional } from '../marketing/MarketingProvider';
 import { menuTop, ActionMenu, type RowMenuPos } from '../opportunities/OppDrawers';
 import { CustColsDrawer, CustFilterDrawer } from './CustDrawers';
 import { CustListView, type CustListActions, type CustListStatus } from './CustListView';
@@ -25,12 +24,12 @@ import { useLogOptional } from '../log/LogProvider';
 
 export interface CustListPageProps {
   homeData?: HomeData; dtLib?: DtLib | null;
-  onAudience?: (ids: string[]) => void; onExport?: (ids: string[]) => void; onExportAll?: () => void;
+  onExport?: (ids: string[]) => void; onExportAll?: () => void;
 }
 type Drawer = null | 'filter' | 'cols';
-const MENU: readonly (readonly [string, string])[] = [['audience', 'group_add'], ['export', 'file_download']];
+const MENU: readonly (readonly [string, string])[] = [['export', 'file_download']];
 
-export function CustListPage({ homeData, dtLib, onAudience, onExport, onExportAll }: CustListPageProps) {
+export function CustListPage({ homeData, dtLib, onExport, onExportAll }: CustListPageProps) {
   const { prefs, t } = usePrefs(), { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
@@ -60,21 +59,20 @@ export function CustListPage({ homeData, dtLib, onAudience, onExport, onExportAl
 
   const fx = { noresult: fxFlag('noresult'), conflict: fxFlag('conflict'), dup: fxFlag('dup') };
   const all = useMemo(() => (list.status === 'ok' ? clist(list.rows, O, D.OPPS, fx) : []), [list, O, D.OPPS, fx.noresult, fx.conflict, fx.dup]);
-  const ex = useExportOptional(), mkt = useMarketingOptional();
+  const ex = useExportOptional();
   const exSrc = () => ({ all, sel: O.sel, filtState: { q: O.q, f: O.f as unknown as Record<string, string>, sf: O.sf }, tbl: 'ktbl-c' });
   const exportIds = (ids: string[]) => { if (onExport) onExport(ids); else ex?.open('cust', { ids, sel: true }, exSrc()); };
   const exportAll = () => { if (onExportAll) onExportAll(); else ex?.open('cust', {}, exSrc()); };
-  const addAud = (ids: string[]) => { if (onAudience) onAudience(ids); else mkt?.openToAud(ids, () => setO((s) => ({ ...s, sel: new Set() }))); };
   const pages = pageOf(all, O.page, O.rpp).pages;
   useEffect(() => { if (O.page > pages) setO((s) => ({ ...s, page: pages })); }, [O.page, pages]);
 
   const set = (p: Partial<CustListState>) => setO((s) => ({ ...s, ...p }));
-  const perms = { export: roleHas(role, 'export'), canExport: can(role, 'export'), audience: roleHas(role, permOf('audience')), canAudience: can(role, permOf('audience')) };
+  const perms = { export: roleHas(role, 'export'), canExport: can(role, 'export') };
   const guard = (perm: string) => { if (!can(role, perm)) { log?.denied(perm); toast(t('perm.action')); return false; } return true; };
   const doRow = (a: string, id: string) => {
     setMenu(null);
     if (!guard(permOf(a))) return;
-    if (a === 'audience') addAud([id]); else if (a === 'export') exportIds([id]);
+    if (a === 'export') exportIds([id]);
   };
   const actions: CustListActions = {
     onField: (v) => set({ field: v as CustListState['field'], page: 1 }), onQuery: (v) => set({ q: v, page: 1 }), onClearQuery: () => { set({ q: '', page: 1 }); document.getElementById('kq-c')?.focus(); },
@@ -84,7 +82,7 @@ export function CustListPage({ homeData, dtLib, onAudience, onExport, onExportAl
       if (a === 'clear') { set({ sel: new Set() }); return; }
       if (!guard(permOf(a))) return;
       const ids = [...O.sel];
-      if (a === 'export') exportIds(ids); else addAud(ids);
+      if (a === 'export') exportIds(ids);
     },
     onSel: (id, on) => setO((s) => { const x = new Set(s.sel); if (on) x.add(id); else x.delete(id); return { ...s, sel: x }; }),
     onSelAll: (on) => setO((s) => { const x = new Set(s.sel); all.forEach((c) => (on ? x.add(c.id) : x.delete(c.id))); return { ...s, sel: x }; }),

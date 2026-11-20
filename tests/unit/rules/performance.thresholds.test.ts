@@ -53,7 +53,7 @@ describe('thresholds: the defaults and what they change', () => {
   });
   it('[PM-15] only an Administrator (sig.publish) applies; a value equal to the defaults is stored as "no change"', () => {
     const s = emptyRunState(), c = ctx();
-    for (const role of ['rm', 'sup', 'mkt'] as const) { const r = runThresholdsApply(s, ctx(role), th({ minSample: 8 }), runThSig(s), []); expect(r.kind, role).toBe('denied'); expect(r.state).toBe(s); }
+    for (const role of ['rm', 'sup'] as const) { const r = runThresholdsApply(s, ctx(role), th({ minSample: 8 }), runThSig(s), []); expect(r.kind, role).toBe('denied'); expect(r.state).toBe(s); }
     expect(runThresholdsApply(s, c, PERF_DEFAULTS, runThSig(s), []).kind).toBe('nothing');                                    // the same as now
     const a = runThresholdsApply(s, c, th({ minSample: 8 }), runThSig(s), []); expect(a.kind).toBe('thapplied'); expect(a.state.th).toEqual(th({ minSample: 8 }));
     const back = runThresholdsApply(a.state, c, null, runThSig(a.state), []); expect(back.kind).toBe('thapplied'); expect(back.state.th).toBeNull();

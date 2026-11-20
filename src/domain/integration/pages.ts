@@ -1,9 +1,9 @@
 // The pages of Data & Integration (rule DI-10, owner decision 2026-11-02): each is a submenu of the sidebar group and has its own route `#/integration/<page>`.
 // The page "entities" holds the switch of the entity pack, so it is reachable whatever the pack state (the pack gate of option A stays on the sixth source row, rule UI-09).
-export const INT_PAGES = ['sources', 'signals', 'outbox', 'entities', 'routing'] as const;
+export const INT_PAGES = ['sources', 'signals', 'entities', 'routing'] as const;
 export type IntPage = (typeof INT_PAGES)[number];
 /** Permission a page asks for besides the route itself ('' = none). */
-export const INT_PAGE_PERM: Readonly<Record<IntPage, string>> = { sources: '', signals: '', outbox: '', entities: 'adm.signals', routing: '' };
+export const INT_PAGE_PERM: Readonly<Record<IntPage, string>> = { sources: '', signals: '', entities: 'adm.signals', routing: '' };
 export const isIntPage = (s: string | undefined): s is IntPage => (INT_PAGES as readonly string[]).includes(s ?? '');
 
 /** The add / edit form PAGES of Data & Integration (rule DK-01): `#/integration/<kind>/<param>`; each belongs to one of the pages above (it is where the person comes from and goes back to). */

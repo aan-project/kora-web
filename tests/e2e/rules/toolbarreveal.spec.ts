@@ -9,7 +9,7 @@ test('[PP-09] the toolbar goes away on a scroll down and comes back on a small s
   });
   await page.goto('/#/design/all');
   const tb = page.getByTestId('toolbar'); await expect(tb).toBeVisible({ timeout: 30000 });
-  const edge = await page.getByRole('button', { name: 'Toggle sidebar' }).boundingBox();
+  const edge = await page.getByRole('button', { name: 'Toggle sidebar' }).first().boundingBox();
   expect(await page.evaluate(([x, y]) => (document.elementFromPoint(x, y) as HTMLElement | null)?.closest('button')?.getAttribute('aria-label'), [edge!.x + edge!.width / 2, edge!.y + edge!.height / 2])).toBe('Toggle sidebar');
   await page.evaluate(() => { const d = document.createElement('div'); d.style.height = '4000px'; document.querySelector('main.ct')!.appendChild(d); });
   await page.evaluate(() => window.scrollTo(0, 1500)); await page.mouse.wheel(0, 60);

@@ -3,7 +3,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { switchRole } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 async function start(page: Page, role: string, hash: string, vp: { width: number; height: number }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => {

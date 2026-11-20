@@ -1,7 +1,7 @@
 // Rule guards (browser): the roles and the proposal flow without maker-checker (RL-01, RL-02, RL-03, RL-06; owner decisions 2026-10-30 and 2026-11-19: a Branch Manager approves, an Administrator publishes). 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 type Vp = { width: number; height: number };
 const D: Vp = { width: 1440, height: 900 }, M: Vp = { width: 390, height: 844 };
 const errors = new WeakMap<Page, string[]>();
@@ -64,11 +64,11 @@ test('[AR-05] adm 1440 light: the Administrator publishes a rule of their own fr
 });
 
 for (const [vp, theme] of [[D, 'light'], [M, 'dark']] as const) {
-  test(`[RL-01] ${vp.width} ${theme}: the Approver and Auditor are not roles: a stored role apr or aud is RM, the role switcher has four options`, async ({ context }) => {
+  test(`[RL-01] ${vp.width} ${theme}: the Approver and Auditor are not roles: a stored role apr or aud is RM, the role switcher has three options`, async ({ context }) => {
     for (const raw of ['"apr"', '"aud"']) {
       const page = await newPage(context, 'rm', vp, theme, raw); await page.goto('/#/home'); await expect(page.getByTestId('route')).toBeVisible({ timeout: 20000 });
       if (vp.width <= 640) await page.locator('nav.bn').getByRole('button', { name: 'More' }).click();
-      await page.getByTestId('user').click(); await expect(page.getByRole('menuitemradio')).toHaveCount(4); await expect(page.getByTestId('role-rm')).toHaveAttribute('aria-checked', 'true');
+      await page.getByTestId('user').click(); await expect(page.getByRole('menuitemradio')).toHaveCount(3); await expect(page.getByTestId('role-rm')).toHaveAttribute('aria-checked', 'true');
       for (const k of ['apr', 'aud']) await expect(page.getByTestId('role-' + k)).toHaveCount(0);
       expect(JSON.parse((await page.evaluate(() => sessionStorage.getItem('kora.react.role')))!)).toBe('rm');   // an unknown stored role is read as RM and written back as rm
       await noOverflow(page); expect(errors.get(page)).toEqual([]);

@@ -1,11 +1,11 @@
-// Rule guards (browser): the notifications of the signed-in account (NT-01, NT-02, NT-08; owner decision 2026-11-02). Administrator, RM, Supervisor and Marketing at 1440 and 390, light and dark.
+// Rule guards (browser): the notifications of the signed-in account (NT-01, NT-02, NT-08; owner decision 2026-11-02). Administrator, RM and Branch Manager at 1440 and 390, light and dark.
 // Ids: docs/design-system/rules-register.md. A failing test here means a rule is broken: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 type Vp = { id: string; width: number; height: number };
 const VPS: Vp[] = [{ id: '1440', width: 1440, height: 900 }, { id: '390', width: 390, height: 844 }];
-const ROLES = ['adm', 'rm', 'sup', 'mkt'];
+const ROLES = ['adm', 'rm', 'sup'];
 const errs = new WeakMap<Page, string[]>();
 async function newPage(ctx: BrowserContext, role: string, vp: Vp, theme: string, seed: Record<string, unknown> = {}): Promise<Page> {
   const page = await ctx.newPage(), e: string[] = []; errs.set(page, e);
@@ -114,13 +114,12 @@ for (const v of VPS) test.describe(`[NT-02] ${v.id}`, () => {
     await expect(rows(page)).toHaveCount(4); await pop(page).getByRole('tab', { name: 'Work' }).click(); await expect(rows(page)).toHaveCount(4);
     await pop(page).getByRole('tab', { name: 'Rules' }).click(); await expect(rows(page)).toHaveCount(0); await expect(pop(page)).toContainText('You are all caught up'); await pop(page).getByRole('tab', { name: 'Data' }).click(); await expect(rows(page)).toHaveCount(0);
   });
-  test('an account sees only what concerns it: the RM gets work items and no proposal of the Administrator, the Supervisor the team line, Marketing its rejected proposal; each destination opens', async ({ context }) => {
+  test('an account sees only what concerns it: the RM gets work items and no proposal of the Administrator, the Supervisor the team line, each destination opens', async ({ context }) => {
     const want: Record<string, { has: RegExp; not: RegExp; dest: RegExp }> = {
       rm: { has: /Overdue activities/, not: /Rule proposal waiting|Team activities|ready to publish/, dest: /^#\/activities$/ },
       sup: { has: /Team activities overdue/, not: /Overdue activities$/, dest: /^#\/activities$/ },   // the Branch Manager also gets the proposal of someone else (RL-02)
-      mkt: { has: /Your proposal was rejected/, not: /Rule proposal waiting|Overdue activities/, dest: /^#\/rules\/SRL-008$/ },
     };
-    for (const role of ['rm', 'sup', 'mkt']) {
+    for (const role of ['rm', 'sup']) {
       const page = await newPage(context, role, v, 'light'); await page.goto('/#/home'); await menu(page, v); await bell(page).click(); const text = (await pop(page).innerText());
       expect(text).toMatch(want[role]!.has); expect(text).not.toMatch(want[role]!.not);
       await pop(page).locator('[data-testid^="notif-"][data-unread]', { hasText: want[role]!.has }).first().click(); await expect.poll(() => hash(page)).toMatch(want[role]!.dest);

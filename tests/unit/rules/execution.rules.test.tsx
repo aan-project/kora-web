@@ -132,8 +132,8 @@ describe('[XR-06] execution routing: a group address and the working days to con
   it('[XR-06] Reset demo data clears the requests and gives the first routing back', () => {
     const src = readFileSync('src/features/rules/RulesProvider.tsx', 'utf8'); expect(src).toContain('x.exec = emptyExec()'); expect(src).toContain('clearRoutes()');
   });
-  it('[XR-06] Data & Integration has five submenus and the last one is Execution routing', () => {
-    const src = readFileSync('src/domain/integration/pages.ts', 'utf8'); expect(src).toContain("'sources', 'signals', 'outbox', 'entities', 'routing'"); expect(translate('en', 'nav.int.routing')).toBe('Execution routing');
+  it('[XR-06] Data & Integration has four submenus (the Outbox was removed on 2026-11-20) and the last one is Execution routing', () => {
+    const src = readFileSync('src/domain/integration/pages.ts', 'utf8'); expect(src).toContain("'sources', 'signals', 'entities', 'routing'"); expect(translate('en', 'nav.int.routing')).toBe('Execution routing');
   });
 });
 
@@ -165,12 +165,12 @@ describe('[XR-08] overdue and the reminders', () => {
     expect(s.dueAt).toBe('2026-10-07'); expect(xShown(s, '2026-10-07')).toBe('waiting'); expect(xShown(s, '2026-10-08')).toBe('overdue'); expect(xShown({ ...s, status: 'failed' }, '2026-10-30')).toBe('failed'); expect(xShown({ ...s, status: 'confirmed' }, '2026-10-30')).toBe('confirmed');
   });
   it('[XR-08] who is reminded: overdue to the RM and the supervisor, email failed to the RM and (as a count) to the Administrator, confirmed to the RM', () => {
-    const D = loadHomeData(), NAME = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' } as const;
+    const D = loadHomeData(), NAME = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' } as const;
     const mkq = (id: string, status: 'sent' | 'failed' | 'confirmed', due: string, conf: string | null = null) => ({ ...mk().req, id, status, dueAt: due, confirmedAt: conf, events: [{ at: TODAY, k: 'agreed' as const, by: 'x' }] });
     const reqs = [mkq('REQ-1', 'sent', '2000-01-01'), mkq('REQ-2', 'failed', TODAY), mkq('REQ-3', 'confirmed', TODAY, TODAY)];
     const ctx = (role: keyof typeof NAME): NtCtx => ({ role, name: NAME[role], actor: NAME[role], today: TODAY, rules: D.rules, run: D.run, int: intDefault(), opps: D.seed.OPPS, acts: D.seed.ACTS, log: [], pack: false, exec: reqs });
     const k = (r: keyof typeof NAME) => ntBuild(ctx(r)).map((n) => n.kind);
-    expect(k('rm')).toEqual(expect.arrayContaining(['execOverdue', 'execFailed', 'execConfirmed'])); expect(k('sup')).toContain('execOverdue'); expect(k('sup')).not.toContain('execFailed'); expect(k('adm')).toContain('execFailedAdm'); expect(k('adm')).not.toContain('execOverdue'); expect(k('mkt')).not.toContain('execOverdue');
+    expect(k('rm')).toEqual(expect.arrayContaining(['execOverdue', 'execFailed', 'execConfirmed'])); expect(k('sup')).toContain('execOverdue'); expect(k('sup')).not.toContain('execFailed'); expect(k('adm')).toContain('execFailedAdm'); expect(k('adm')).not.toContain('execOverdue');
     expect(ntBuild(ctx('adm')).find((n) => n.kind === 'execFailedAdm')!.a).toEqual({ n: 1 });
     for (const kind of ['execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed']) for (const l of ['en', 'id'] as const) for (const s of ['t', 'd']) expect(translate(l, `nt.${kind}.${s}`)).not.toBe(`nt.${kind}.${s}`);
   });

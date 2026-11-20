@@ -10,12 +10,12 @@ import { SR_NOFX } from '../../src/domain/rules/eval';
 import type { RoleKey } from '../../src/domain/roles/roles';
 import { srSeed } from '../../src/domain/rules/seed';
 
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const HD = createHomeData(), S = HD.seed;
 const rules = srSeed();
 const rulesCtx = (role: RoleKey) => ({ rules, role, actor: NAMES[role]!, fx: SR_NOFX, d: undefined as never, lang: 'en' as const });
 const LOG = [{ cat: 'deny' }, { cat: 'biz' }, { cat: 'deny' }, { cat: 'auth' }];
-const ctx = (role: RoleKey): ProfCtx => ({ role, sessName: NAMES[role]!, opps: S.OPPS, custs: S.CUS, acts: S.ACTS, mkt: HD.mkt, rules: rulesCtx(role), log: LOG });
+const ctx = (role: RoleKey): ProfCtx => ({ role, sessName: NAMES[role]!, opps: S.OPPS, custs: S.CUS, acts: S.ACTS, rules: rulesCtx(role), log: LOG });
 const val = (role: RoleKey) => Object.fromEntries(profStats(ctx(role)));
 
 describe('profStats with data', () => {
@@ -40,16 +40,12 @@ describe('profStats with data', () => {
     expect(v.over).toBe(S.ACTS.filter((a) => team.includes(a.rm) && aStatus(a) === 'overdue').length);
     expect(profStats({ ...ctx('sup'), noteam: true })[0]![1]).toBe(teamMembers({ noteam: true }).length); // scenario "no team"
   });
-  it('mkt: segments, briefs, submitted requests', () => {
-    const v = val('mkt');
-    expect(v).toEqual({ seg: HD.mkt.segs.length, brief: HD.mkt.briefs.length, req: HD.mkt.reqs.filter((r) => r.status === 'submitted').length });
-  });
   it('adm: users, roles, active rules', () => {   // the apr (review queue, all rules) and aud (log entries, denials) variants were removed with the roles on 2026-10-30 (RL-01)
     expect(val('adm').rules).toBe(rules.filter((r) => r.status === 'active').length);
-    expect(val('adm').users).toBe(7); expect(val('adm').roles).toBe(4);
+    expect(val('adm').users).toBe(6); expect(val('adm').roles).toBe(3);
   });
   it('a stat whose source is missing is null, the others still compute', () => {
     const r = Object.fromEntries(profStats({ role: 'adm', sessName: null }));
-    expect(r).toEqual({ users: 7, roles: 4, rules: null });
+    expect(r).toEqual({ users: 6, roles: 3, rules: null });
   });
 });

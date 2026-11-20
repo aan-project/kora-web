@@ -16,7 +16,7 @@ import { ReportsHead, ReportsView } from '../../src/features/reports/ReportsView
 import { canon } from './helpers/canon';
 
 const HD = createHomeData();
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { role: string; lang: string; table: string; sc: string[]; runs: RepRun[]; cfg: unknown; touched: boolean; busy: boolean; err: string; res: any }
 const cases = golden.cases as unknown as Case[];
 const noop = () => undefined;
@@ -35,7 +35,7 @@ const A = { onNav: noop, onHeal: noop, onCrit: noop, onOpen: noop, onEdit: noop,
 const L = { onUse: noop, onDel: noop, onOpen: noop, onClose: noop };
 const wrap = (n: ReactElement) => renderToStaticMarkup(<PrefsProvider>{n}</PrefsProvider>);
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases.length).toBe(584); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases.length).toBe(432); }); });
 describe('Reports equals the prototype', () => {
   cases.forEach((c, i) => {
     const r = c.res, tag = `${i} ${c.role} ${c.lang} ${c.sc.join('+')}`;

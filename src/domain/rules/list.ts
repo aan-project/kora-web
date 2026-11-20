@@ -3,7 +3,7 @@
 import type { Lang } from '../../i18n';
 import type { RoleKey } from '../roles/roles.ts';
 import { roleHas } from '../roles/access.ts';
-import type { KitState } from '../marketing/workspace.ts';
+import type { KitState } from '../kitState.ts';
 import { SR_STS, srMig, type SrRule } from './model.ts';
 import { srEval, SR_NOFX, type SrData, type SrFx } from './eval.ts';
 import { srSeed } from './seed.ts';

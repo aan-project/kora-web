@@ -272,6 +272,16 @@ function foldApproval(root: ParentNode) {
 /** Rules RV-01 (2026-11-20): the five columns of the team table of Analytics (AUM, the two revenues, through Kora, without Kora) and their switches in the drawer of columns; the oracle has none of them. */
 const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
 function foldRmMoney(root: ParentNode) {
+  /** Marketing was removed (2026-11-20): the Home of a Branch Manager has no engagement request (the second item of the hero, the card, the reminder); the oracle has them. */
+  /** Ratih Anggraeni (Marketing) left the directory on 2026-11-20: her old entries show the name without an avatar. */
+  root.querySelectorAll('.dsx').forEach((x) => { if (/BriefRow|Engagement brief row|Baris engagement brief/.test(x.textContent ?? '') && (x.textContent ?? '').length < 2000) x.remove(); });   // the Design page example of the brief row (Marketing was removed on 2026-11-20)
+  root.querySelectorAll('.alog-i .pcx-ta[data-user="Ratih Anggraeni"]').forEach((x) => x.remove());   // the avatar with the card trigger of the oracle
+  root.querySelectorAll('.alog-i').forEach((r) => { [...r.childNodes].forEach((n) => { if (n.nodeType === 3 && (n.textContent ?? '').trim() === 'Ratih Anggraeni') n.remove(); else if (n.nodeType === 1 && (n as Element).classList.contains('hav') && (n.textContent ?? '').trim() === 'RA') n.remove(); }); });
+  root.querySelectorAll('[data-testid="role-mkt"]').forEach((x) => x.remove());   // the role switcher has no Marketing
+  root.querySelectorAll('.mini').forEach((x) => { if ((x.querySelector('.mh .ic')?.textContent ?? '') === 'outbox') x.remove(); });
+  root.querySelectorAll('.card').forEach((c) => { const h = c.querySelector(':scope > .ch h2, :scope > .ch h3, :scope > h2, :scope > h3, :scope > .ch .t')?.textContent?.trim() ?? ''; if (['Engagement requests', 'Request engagement'].includes(h)) c.remove(); });
+  root.querySelectorAll('.li').forEach((r) => { if (r.querySelector('.m > .t')?.textContent?.trim() === 'Marketing' && /menus? · \d+ (permissions|izin)/.test(r.textContent ?? '')) r.remove(); });   // the row of the role Marketing in the role list of the Administrator Home
+  root.querySelectorAll('.rem').forEach((r) => { const ti = r.querySelector('.rt, .t, b, strong')?.textContent ?? r.textContent ?? ''; if (['Requests to review', 'Permintaan untuk ditinjau'].some((x) => ti.includes(x))) r.remove(); });
   /** Rule VC-01 (2026-11-20): the warning of Take Action when the RM does not hold the certification of the product, and the row Certifications of the card of an RM; the oracle has none. */
   root.querySelectorAll('.al.i-warning').forEach((x) => { if (/certification for this product|sertifikasi untuk produk ini/.test(x.textContent ?? '')) x.remove(); });
   root.querySelectorAll('table#ktbl-r').forEach((tb) => {

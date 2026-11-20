@@ -133,14 +133,13 @@ export function RoleHero({ name, hour, roleKey, extra }: { name: string; hour: n
   return <div className="ph hero" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{t('role.' + roleKey + '.q')}</p><p>{t('hh.' + roleKey)}</p>{extra}</div></section></div>;
 }
 
-export interface SupRemProps { reminders: { overN: number; overRms: number; pend: { id: string }[]; hpNo: number }; onGo?: (tab: string) => void; onReq?: (id: string) => void; onAn?: () => void }
+export interface SupRemProps { reminders: { overN: number; overRms: number; hpNo: number }; onGo?: (tab: string) => void; onAn?: () => void }
 /** Branch Manager reminders of the rail (prototype supRem). */
-export function SupRem({ reminders: R, onGo, onReq, onAn }: SupRemProps) {
+export function SupRem({ reminders: R, onGo, onAn }: SupRemProps) {
   const { t } = usePrefs();
   return (
     <div className="rs"><div className="rs-h"><h2>{t('hr.sup.remT')}</h2></div><div>
       <RemB cls="i-warning" ic="assignment_late" ti={t('rem.over')} sub={R.overN ? fill(t('hr.overTeam'), { n: R.overN, r: R.overRms }) : t('rem.overOk')} onClick={() => onGo?.('over')} />
-      {R.pend.length ? <RemB cls="i-info" ic="outbox" ti={t('hr.reqT')} sub={fill(t('hr.reqN'), { n: R.pend.length })} onClick={() => onReq?.(R.pend[0].id)} /> : <RemD cls="i-info" ic="outbox" ti={t('hr.reqT')} sub={t('hr.reqNone')} />}
       <RemB cls="i-danger" ic="priority_high" ti={t('hr.hpT')} sub={R.hpNo ? fill(t('hr.hpN'), { n: R.hpNo }) : t('hr.hpNone')} onClick={() => onAn?.()} />
     </div><LinkButton label={t('sh.cta')} href="#/activities" type="link" size="sm" iconRight="arrow_forward" /></div>
   );

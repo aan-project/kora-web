@@ -1,11 +1,11 @@
 ---
 id: help-report
 title: Reporting a problem
-roles: [rm, sup, mkt, adm]
+roles: [rm, sup, adm]
 topic: trouble
 order: 30
 related: [help-glossary-kora]
-checked: 2.151.0
+checked: 2.154.0
 ---
 Something wrong, or an idea? Use [Report a problem](#/help/report).
 

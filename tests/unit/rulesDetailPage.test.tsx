@@ -16,7 +16,7 @@ import { RulesProvider, useRulesOptional } from '../../src/features/rules/RulesP
 import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Probe() {
   const app = useAppData(), lg = useLogOptional(), R = useRulesOptional();
   return <><span data-testid="st">{app.data.rules.map((r) => r.id + ':' + r.status + ':' + r.ver + (r.rev ? '+' + r.rev.status : '')).join(',')}</span><span data-testid="log">{(lg?.written ?? []).map((e) => e.a).join(',')}</span><span data-testid="rv">{R ? R.detail.tab + '|' + R.detail.show : ''}</span></>;

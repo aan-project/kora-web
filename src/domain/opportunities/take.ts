@@ -6,7 +6,7 @@ import type { Lang } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { rxTitle, type Product, type RxSel } from '../rx';
 import type { RxResult } from '../rx';
-import { nextActId } from '../marketing/seed.ts';
+import { nextActId } from '../ids.ts';
 import { srWhy } from '../rules/eval.ts';
 
 export interface TakeForm {

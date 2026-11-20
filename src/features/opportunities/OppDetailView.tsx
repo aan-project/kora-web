@@ -18,7 +18,7 @@ import { idr } from '../../domain/data/format.ts';
 import { txOf } from '../../domain/data/seed.ts';
 import { classesOf, portfolioOf } from '../../domain/products/portfolio.ts';
 import type { Opportunity, SeedData } from '../../domain/data/types.ts';
-import { engOf } from '../../domain/marketing/audience.ts';
+import { engOf } from '../../domain/engagement.ts';
 import type { LogEntry, LogLabelEnv } from '../../domain/log';
 import type { RxResult, Product, RxSel } from '../../domain/rx';
 import { fill } from '../../i18n/fill.ts';
@@ -26,10 +26,10 @@ import { dfmt } from '../../lib/dateFormat';
 import { CustPanel } from '../customers/CustPanel';
 import { HistCard } from '../log/LogList';
 import { XrRequests, type XrRequestsProps } from './XrRequestCard';
-import { DecisionBar, OdOpp, RunSource, RxExplain, RxSummary, Table, TakeBlock, type MktPerms } from './OppDetailParts';
+import { DecisionBar, OdOpp, RunSource, RxExplain, RxSummary, Table, TakeBlock } from './OppDetailParts';
 
 export interface OppDetailPerms {
-  take: boolean; canTake: boolean; rxView: boolean; actView: boolean; custSource: boolean; navCustomers: boolean; rxSelect: boolean; canRxSelect: boolean; mkt: MktPerms;
+  take: boolean; canTake: boolean; rxView: boolean; actView: boolean; custSource: boolean; navCustomers: boolean; rxSelect: boolean; canRxSelect: boolean; roleName: string;
   /** may open the rule that made the opportunity (rule RN-14) */ ruleView?: boolean;
 }
 /** Permissions the detail needs (prototype roleHas / can / navOk checks). `roleName` = display name of the role. */
@@ -37,7 +37,7 @@ export function detailPerms(role: RoleKey, actdeny: boolean, roleName: string): 
   const af = { actdeny };
   return { ruleView: roleHas(role, 'sig.view'), take: roleHas(role, 'opp.take'), canTake: can(role, 'opp.take', af), rxView: roleHas(role, 'rx.view'), actView: roleHas(role, 'act.view'), custSource: roleHas(role, 'cust.source'), navCustomers: navOk(role, 'customers'),
     rxSelect: roleHas(role, 'rx.select'), canRxSelect: can(role, 'rx.select', af),
-    mkt: { segCreate: roleHas(role, 'segment.create'), canSegCreate: can(role, 'segment.create', af), briefCreate: roleHas(role, 'engagementBrief.create'), canBriefCreate: can(role, 'engagementBrief.create', af), roleName } };
+    roleName };
 }
 /** Scenario flags of the detail screen from an `isOn(flag)` reader. */
 export function detailFlags(f: (name: string) => boolean): OppDetailFlags {
@@ -46,7 +46,7 @@ export function detailFlags(f: (name: string) => boolean): OppDetailFlags {
 }
 export interface OppDetailActions {
   onTab?: (v: string) => void; onLt?: (v: string) => void; onQuick?: (ch: string, id?: string) => void; onTake?: () => void; onRetry?: () => void; onSideRetry?: () => void;
-  onBar?: () => void; onBarClear?: () => void; onBarContinue?: () => void; onHeal?: (flag: string) => void; onAudience?: () => void; onBrief?: () => void; onLog?: (id: string) => void;
+  onBar?: () => void; onBarClear?: () => void; onBarContinue?: () => void; onHeal?: (flag: string) => void; onLog?: (id: string) => void;
 }
 export interface OppDetailViewProps {
   o: Opportunity; data: SeedData; /** the execution requests, for the holdings (DA-02) */ reqs?: readonly import('../../domain/execution/request.ts').ExecutionRequest[]; catalog: readonly Product[]; rxsel: Readonly<Record<string, RxSel>>; R: RxResult; fx: OppDetailFlags; perms: OppDetailPerms;
@@ -76,7 +76,7 @@ export function OppDetailView(p: OppDetailViewProps) {
         {st === 'expired' ? <Alert intent="danger" text={t('det.expired')} /> : null}
         {fx.assigned ? <Alert intent="info" text={fill(t('det.assignedO'), { rm: owner })} /> : null}
         <OdOpp o={o} st={st} owner={owner} acts={D.ACTS} opps={D.OPPS} side={fx.odside} noact={fx.odnoact} actView={P.actView} onSideRetry={A.onSideRetry}
-          take={<TakeBlock o={o} sel={sel} roleTake={P.take} canAct={P.canTake} canTakeIt={canTakeIt} awaiting={fx.awaiting} mkt={P.mkt} onTake={A.onTake} onAudience={A.onAudience} onBrief={A.onBrief} />} />
+          take={<TakeBlock o={o} sel={sel} roleTake={P.take} canAct={P.canTake} canTakeIt={canTakeIt} awaiting={fx.awaiting} roleName={P.roleName} onTake={A.onTake} />} />
         {p.xr ? <XrRequests {...p.xr} /> : null}
         <div className="c3tabs"><Tabs items={items} active={tab} size="md" variant="seg" onChange={A.onTab} /></div>
         <div className="odbody">{body}</div>

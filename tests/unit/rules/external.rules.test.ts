@@ -2,9 +2,10 @@
 // A failing test is a broken rule: do not weaken it.
 import { afterEach, describe, expect, it } from 'vitest';
 import { createSeed } from '../../../src/domain/data';
-import type { Activity, Opportunity, Outcome } from '../../../src/domain/data/types.ts';
+import { INT_PAGES } from '../../../src/domain/integration/pages.ts';
+import type { Opportunity } from '../../../src/domain/data/types.ts';
 import {
-  XS_DEFAULT_MAPS, XS_PERM, isXsKey, xsAge, xsDefault, xsDemoEvents, xsEvKey, xsMap, xsMapErr, xsMigrate, xsNormalize, xsOutbound, xsPast, xsPause, xsQueue, xsReceiveDemo, xsRetry, xsRunIn, xsScenarioEvent, xsSetPrio, xsSetStale,
+  XS_DEFAULT_MAPS, XS_PERM, isXsKey, xsAge, xsDefault, xsDemoEvents, xsEvKey, xsMap, xsMapErr, xsMigrate, xsNormalize, xsPast, xsPause, xsQueue, xsReceiveDemo, xsRunIn, xsScenarioEvent, xsSetPrio, xsSetStale,
   type ExtEvent, type ExtState, type XsRunIn,
 } from '../../../src/domain/integration/external.ts';
 import { getXs, resetXs, setXs, writeXsRaw, xsRecovered } from '../../../src/domain/integration/externalStore.ts';
@@ -186,24 +187,9 @@ describe('external signals: suitability, performance, outbound, the source syste
     expect(p.views.some((v) => isXsKey(v.rule))).toBe(false); expect(p.metrics.some((v) => isXsKey(v.rule))).toBe(false); expect(p.ext.map((v) => [v.rule, v.state])).toEqual([['EXT:CRM:CRM_CAMPAIGN_RESP', 'review']]);
     expect(runPerf(D, emptyRunState()).ext).toEqual([]);
   });
-  it('[XS-10] every Action and Outcome of an opportunity with an external signal produces one message to its source; a repeat produces none; a failure never touches the Action or the Outcome', () => {
-    const out = run(xin([ev(1, { cid: 'CUS-0013' })])), o = out.opportunities[0]!;
-    const opps = [o], acts: Activity[] = [{ id: 'ACT-1', oi: 0 } as Activity], outs: Outcome[] = [{ id: 'OUT-1', oi: 0 } as Outcome];
-    deepFreeze(acts); deepFreeze(outs);
-    const st0 = xsDefault(), st1 = xsOutbound(st0, { opps, acts, outs }, DATE);
-    expect(st1.out.map((m) => [m.kind, m.rec, m.source, m.ref, m.status, m.tries])).toEqual([['action', 'ACT-1', 'CRM', 'REF-1', 'sent', 1], ['outcome', 'OUT-1', 'CRM', 'REF-1', 'sent', 1]]);
-    expect(xsOutbound(st1, { opps, acts, outs }, DATE)).toBe(st1);   // nothing new: the same state back
-    expect(xsOutbound(st0, { opps: [{ ...o, src: { ...o.src!, signals: o.src!.signals.map((g) => ({ ...g, origin: undefined })) } }], acts, outs }, DATE)).toBe(st0);   // a rule-only opportunity sends nothing
-    const failed = xsOutbound(st0, { opps, acts, outs }, DATE, true); expect(failed.out.map((m) => m.status)).toEqual(['failed', 'failed']);
-    expect(acts[0]!.id).toBe('ACT-1'); expect(outs[0]!.id).toBe('OUT-1');   // the records are frozen: a write would have thrown
-  });
-  it('[XS-10] Retry: only a failed message, only an Administrator; it becomes retried, or fails again and counts the attempt', () => {
-    const o = run(xin([ev(1, { cid: 'CUS-0013' })])).opportunities[0]!, f = xsOutbound(xsDefault(), { opps: [o], acts: [{ id: 'ACT-1', oi: 0 }], outs: [] }, DATE, true);
-    const id = f.out[0]!.id;
-    expect(xsRetry(f, id, false).kind).toBe('denied'); expect(xsRetry(f, 'MSG-999', true).kind).toBe('invalid');
-    const again = xsRetry(f, id, true, true); expect(again.state.out[0]).toMatchObject({ status: 'failed', tries: 2 });
-    const ok = xsRetry(again.state, id, true); expect(ok.ok).toBe(true); expect(ok.state.out[0]).toMatchObject({ status: 'retried', tries: 3 });
-    expect(xsRetry(ok.state, id, true).kind).toBe('nothing'); expect(f.out[0]!.tries).toBe(1);
+  it('[XS-10] nothing is sent back to the source systems: no outbound state, no Outbox page; an old stored `out` is ignored', () => {
+    expect('out' in xsDefault()).toBe(false); expect(INT_PAGES).not.toContain('outbox');
+    const st = xsMigrate({ ...xsDefault(), out: [{ id: 'MSG-001' }] }); expect(st.recovered).toBe(false); expect('out' in st.state).toBe(false);
   });
   it('[XS-11] Kora never changes the events or the data of the source: a run and every command leave the received events as they were', () => {
     const E = deepFreeze(xsDemoEvents(DATE)), before = JSON.stringify(E), st = deepFreeze({ ...xsDefault(), events: E });
@@ -247,7 +233,7 @@ describe('external signals: the store', () => {
     expect(xsMigrate(null)).toEqual({ state: xsDefault(), recovered: false }); expect(xsMigrate(JSON.parse(JSON.stringify(good)))).toEqual({ state: good, recovered: false });
     const bad: unknown[] = ['text', 7, [], { v: 2 }, { ...good, v: 99 }, { ...good, events: 'x' }, { ...good, stale: 99 }, { ...good, prio: ['rule'] }, { ...good, prio: ['rule', 'rule'] },
       { ...good, events: [...good.events, good.events[0]] }, { ...good, events: [{ ...good.events[0], source: 'Oracle' }] }, { ...good, maps: [{ ...good.maps[0], sev: 'urgent' }] }, { ...good, maps: [{ ...good.maps[0], key: 'wrong' }] },
-      { ...good, out: [{ id: 'M' }] }, { ...good, out: [{ id: 'M', source: 'CRM', ref: 'R', opp: 'OPP-1', kind: 'action', rec: 'A', at: '2026-10-03', status: 'lost', tries: 1 }] }];
+      ];   // an old `out` is no longer a reason to throw the value away (XS-10, 2026-11-20): it is ignored
     for (const b of bad) { const m = xsMigrate(b); expect(m.recovered, JSON.stringify(b)).toBe(true); expect(m.state).toEqual(xsDefault()); }
     writeXsRaw({ v: 99, events: 'broken' }); expect(xsRecovered()).toBe(true); expect(getXs()).toEqual(xsDefault());
     localStorage.setItem('kora.react.external', '{not json'); expect(xsRecovered()).toBe(true); expect(getXs()).toEqual(xsDefault());

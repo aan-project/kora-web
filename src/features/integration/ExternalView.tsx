@@ -12,13 +12,12 @@ import type { ExtEvent, ExtMapping, ExtState, XsQueueRow } from '../../domain/in
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { Table } from '../home/HomeCards';
-import { XsOutBadge } from './XsBadges';
 
 export interface XsActions {
   onDemo(): void; onProcess(): void; onAdd(): void; onEdit(m: ExtMapping): void; onPause(m: ExtMapping): void; onMapQueue(ev: ExtEvent): void;
-  onPrio(i: number, d: -1 | 1): void; onStale(): void; onRetry(id: string): void;
+  onPrio(i: number, d: -1 | 1): void; onStale(): void;
 }
-export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: { /** the page of Data & Integration (rule DI-10) */ part: 'signals' | 'outbox'; st: ExtState; queue: readonly XsQueueRow[]; /** the events earlier runs consumed */ done: ReadonlySet<string>; canAct: boolean; canProcess: boolean; A: XsActions }) {
+export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: { /** the page of Data & Integration (rule DI-10) */ part: 'signals'; st: ExtState; queue: readonly XsQueueRow[]; /** the events earlier runs consumed */ done: ReadonlySet<string>; canAct: boolean; canProcess: boolean; A: XsActions }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
   const n = st.events.length, c = st.events.filter((e) => done.has(e.id)).length, w = n - c;
   const actions = canAct ? <>
@@ -41,11 +40,6 @@ export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: {
     {canAct ? <td>{q.why === 'down' ? null : <Button label={t('xs.q.map')} icon="account_tree" type="outlined" intent="neutral" size="sm" testid={'xs-qmap-' + q.ev.id} onClick={() => A.onMapQueue(q.ev)} />}</td> : null}
   </tr>);
   const side = [t('xs.p.rule'), t('xs.p.ext')], label = (o: string) => (o === 'rule' ? side[0] : side[1]) as string;
-  const orows = st.out.map((m) => <tr key={m.id} data-xs-out={m.id}>
-    <td style={{ whiteSpace: 'normal', minWidth: 160 }}><span className="fw6">{m.id}</span><div className="mut">{m.source} · {m.ref}</div></td><td><XsOutBadge status={m.status} /></td>
-    <td><a className="srlk" href={'#/opportunities/' + m.opp}>{m.opp}</a></td><td>{t('xs.o.kind.' + m.kind)}</td><td>{dfmt(m.at, lang)}</td><td className="num">{m.tries}</td>
-    {canAct ? <td>{m.status === 'failed' ? <Button label={t('xs.o.retry')} icon="replay" type="outlined" intent="neutral" size="sm" testid={'xs-retry-' + m.id} onClick={() => A.onRetry(m.id)} /> : null}</td> : null}
-  </tr>);
   return (
     <>
       {part === 'signals' ? <AnchorNav k="xs" groups={[
@@ -73,10 +67,5 @@ export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: {
         <DetailRow label={t('xs.p.stale')}><span className="rw"><span className="fw6" data-testid="xs-stale">{fill(t('xs.p.staleV'), { n: st.stale })}</span>
           {canAct ? <Button label={t('xs.p.staleB')} icon="tune" type="outlined" intent="neutral" size="sm" testid="xs-stale-btn" onClick={A.onStale} /> : null}</span></DetailRow></>} />],
       ]} /> : null}
-      {part === 'outbox' ? <Card title={t('xs.o.t')} body={<>
-        <p className="mut">{t('xs.o.d')}</p>
-        {st.out.length
-          ? <Table minW={canAct ? 800 : 700} head={<><th>{t('xs.o.msg')}</th><th>{t('xs.o.st')}</th><th>{t('xs.o.opp')}</th><th>{t('xs.o.kind')}</th><th>{t('xs.o.at')}</th><th className="num">{t('xs.o.tries')}</th>{canAct ? <th><span className="sr-only">{t('xs.map.act')}</span></th> : null}</>} rows={<>{orows}</>} />
-          : <EmptyState size="sm" icon="outbox" title={t('xs.o.none.t')} desc={t('xs.o.none.d')} />}</>} /> : null}
     </>);
 }

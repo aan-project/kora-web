@@ -39,10 +39,10 @@ describe('delete a rule [RL-08]', () => {
     for (const st of ['draft', 'proposed', 'approved', 'rejected']) { mine.status = st as SrRule['status']; expect(srCanDelete(mine, 'rm', 'Andi Wijaya'), st).toBe(true); }
     for (const st of ['active', 'paused', 'scheduled', 'archived']) { mine.status = st as SrRule['status']; expect(srCanDelete(mine, 'rm', 'Andi Wijaya'), st).toBe(false); expect(srCanDelete(mine, 'adm', 'Fikri Ramadhan'), st).toBe(false); }
   });
-  it('[RL-08] only the maker or an Administrator; a Supervisor, a Marketing user or another RM who is not the maker cannot', () => {
+  it('[RL-08] only the maker or an Administrator; a Branch Manager or another RM who is not the maker cannot', () => {
     const rules = srSeed(), mine = dupOf(rules, 'rm', 'Andi Wijaya');
     expect(srCanDelete(mine, 'rm', 'Andi Wijaya')).toBe(true); expect(srCanDelete(mine, 'adm', 'Fikri Ramadhan')).toBe(true);
-    expect(srCanDelete(mine, 'sup', 'Yohanes Setiawan')).toBe(false); expect(srCanDelete(mine, 'mkt', 'Ratih Anggraeni')).toBe(false); expect(srCanDelete(mine, 'rm', 'Rizky Pratama')).toBe(false);
+    expect(srCanDelete(mine, 'sup', 'Yohanes Setiawan')).toBe(false); expect(srCanDelete(mine, 'rm', 'Rizky Pratama')).toBe(false);
     const out = srDelete(mine.id, ctx(rules, 'sup', 'Yohanes Setiawan')); expect(out.ok).toBe(false); expect(rules.includes(mine)).toBe(true);
   });
   it('[RL-08] the demo seed and the pack R01-R20 are never deleted by this command', () => {
@@ -97,7 +97,7 @@ describe('action menus [MN-01] [MN-02]', () => {
     expect(css).toMatch(/\.pop:not\(\.upop\):not\(\.srpop\)\{min-width:176px;max-width:min\(320px,calc\(100vw - 16px\)\);max-height:calc\(100vh - 16px\);overflow-y:auto\}/);
   });
   it('[MN-01] the row menu of every table is the one shared ActionMenu (no table draws its own menu)', () => {
-    for (const f of ['src/features/rules/RulesListPage.tsx', 'src/features/opportunities/OppListPage.tsx', 'src/features/customers/CustListPage.tsx', 'src/features/activities/ActListPage.tsx', 'src/features/marketing/MarketingPage.tsx', 'src/features/analytics/AnalyticsPage.tsx']) expect(src(f), f).toMatch(/ActionMenu/);
+    for (const f of ['src/features/rules/RulesListPage.tsx', 'src/features/opportunities/OppListPage.tsx', 'src/features/customers/CustListPage.tsx', 'src/features/activities/ActListPage.tsx', 'src/features/analytics/AnalyticsPage.tsx']) expect(src(f), f).toMatch(/ActionMenu/);
   });
   it('[MN-02] the ⋮ menu of the builder closes only through the shared menu behaviour (press outside, Escape, Tab) and not through a document click that also sees the opening click', () => {
     const page = src('src/features/rules/RuleEditorPage.tsx'), view = src('src/features/rules/RuleEditorView.tsx'), host = src('src/design-system/components/popoverHost.ts');

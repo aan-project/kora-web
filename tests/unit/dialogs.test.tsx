@@ -19,7 +19,7 @@ const conv = (c: DlgCase): boolean => /"outcome":"converted"|"cs":"converted"/.t
 const formOf = (c: DlgCase) => (c.kind === 'asg' ? c.asg0! : c.kind === 'dis' ? c.dis0! : c.kind === 'rsc' ? c.rsc0! : c.out0!);
 beforeEach(() => { localStorage.clear(); });
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases.length).toBe(273); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases.length).toBe(249); }); });
 
 describe('markup equals the prototype', () => {
   for (const c of cases.filter((x) => x.html && !conv(x))) {
@@ -41,7 +41,7 @@ describe('markup after the save equals the prototype', () => {
 describe('opening', () => {
   for (const c of cases.filter((x) => x.kind !== 'out')) {
     it(name(c), () => {
-      const HD = dlgData(c), D = HD.seed, role = c.role as RoleKey, sess = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' }[c.role]!, af = { actdeny: actdenyOf(c, c.fx), noteam: c.fx.some((f) => f.endsWith(':noteam')) };
+      const HD = dlgData(c), D = HD.seed, role = c.role as RoleKey, sess = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' }[c.role]!, af = { actdeny: actdenyOf(c, c.fx), noteam: c.fx.some((f) => f.endsWith(':noteam')) };
       const allowed = can(role, permOfKind(c.kind), af);
       const open = c.kind === 'asg' ? asgOpen(c.ids!, D.OPPS) : c.kind === 'dis' ? disOpen(c.ids!, D.OPPS, role, sess, af) : rscOpen(c.ids!, D.ACTS, role, sess, af);
       expect(c.opened).toBe(allowed && !!open);

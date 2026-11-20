@@ -3,8 +3,8 @@
 // useDataTable assumed one (hasA default true), so it made column 8 unsortable. A failing test is a broken rule: do not weaken it.
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
-const CUSTOMER_ROLES = ['rm', 'sup', 'mkt'];   // the roles that may open Customer 360 (the others are sent away)
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
+const CUSTOMER_ROLES = ['rm', 'sup'];   // the roles that may open Customer 360 (the others are sent away)
 async function open(page: Page, role: string, hash: string, vp: { width: number; height: number }) {
   const bad: string[] = [];
   page.on('dialog', async (d) => { bad.push('dialog: ' + d.message()); await d.dismiss(); });
@@ -31,7 +31,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) fo
     expect(bad).toEqual([]);
   });
 }
-for (const [role, hash] of [['rm', '#/customers'], ['sup', '#/analytics'], ['mkt', '#/marketing'], ['adm', '#/rules'], ['rm', '#/opportunities'], ['rm', '#/activities']] as const) {
+for (const [role, hash] of [['rm', '#/customers'], ['sup', '#/analytics'], ['adm', '#/rules'], ['rm', '#/opportunities'], ['rm', '#/activities']] as const) {
   test(`[TB-14] ${role} ${hash}: every list table matches its data and shows no dialog (1440)`, async ({ page }) => {
     const bad = await open(page, role, hash, { width: 1440, height: 900 }); await page.waitForTimeout(1800);
     for (const c of await columns(page)) expect(c.bad, `${c.id}: ${c.bad} of ${c.rows} rows differ from ${c.th} header cells`).toBe(0);
@@ -56,12 +56,8 @@ for (const mode of ['light', 'dark']) for (const vp of [{ width: 1440, height: 9
     expect(bad).toEqual([]);
   });
 }
-test('[TB-15] the same on another kit table (Customers list) and on every kit table of the Marketing screens', async ({ page }) => {
+test('[TB-15] the same on another kit table (Customers list)', async ({ page }) => {
   const bad = await open(page, 'rm', '#/customers', { width: 1440, height: 900 }); await expect(page.locator('#ktbl-c thead th').first()).toBeVisible();
   for (const h of await headers(page, '#ktbl-c')) { expect(Math.abs(h.mid), h.name).toBeLessThanOrEqual(1.5); expect(h.orderInTitle, h.name).toBe(true); }
-  const p2 = await page.context().newPage(); await p2.setViewportSize({ width: 1440, height: 900 });
-  await p2.addInitScript(() => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: 'Ratih Anggraeni', role: 'x', email: 'e@x.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('mkt')); });
-  await p2.goto('/#/marketing'); await expect(p2.locator('table[id^="ktbl-"] thead th').first()).toBeVisible({ timeout: 20000 });
-  for (const h of await headers(p2, 'table[id^="ktbl-"]')) { expect(Math.abs(h.mid), h.name).toBeLessThanOrEqual(1.5); expect(h.orderInTitle, h.name).toBe(true); }
   expect(bad).toEqual([]);
 });

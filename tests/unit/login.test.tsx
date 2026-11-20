@@ -55,11 +55,11 @@ describe('login view', () => {
     expect(Number(JSON.parse(sessionStorage.getItem('kora.react.lglock')!))).toBeGreaterThan(Date.now());
   });
   it('demo account link fills the form; remember me keeps the username under kora.react.rem', () => {
-    render(<App />); fireEvent.click(screen.getByTestId('acct-mkt'));
-    expect((document.getElementById('u') as HTMLInputElement).value).toBe('ratih.anggraeni@kora-demo.id');
+    render(<App />); fireEvent.click(screen.getByTestId('acct-sup'));
+    expect((document.getElementById('u') as HTMLInputElement).value).toBe('yohanes.setiawan@kora-demo.id');
     expect((document.getElementById('pw') as HTMLInputElement).value).toBe('demo1234');
     fireEvent.click(document.getElementById('rem')!); send(); wait(601);
-    expect(JSON.parse(localStorage.getItem('kora.react.rem')!)).toBe('ratih.anggraeni@kora-demo.id');
+    expect(JSON.parse(localStorage.getItem('kora.react.rem')!)).toBe('yohanes.setiawan@kora-demo.id');
     expect(localStorage.getItem('kora.rem')).toBeNull();
   });
   it('sign out clears sess and role; invalid stored role resets to rm', () => {

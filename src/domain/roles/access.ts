@@ -27,7 +27,7 @@ function under(f: AccessFlags, manager: string | null | undefined, roles: readon
 /** The RMs of a manager: whose records (opportunities, customers, activities) the team scope covers, and who an opportunity can be assigned to. */
 export const teamMembers = (f: AccessFlags = {}, manager?: string | null): readonly string[] => under(f, manager, ['rm'], TEAM.members);
 /** Everyone under a manager (the RMs and Marketing): whose activity the manager sees in the activity log. */
-export const teamPeople = (f: AccessFlags = {}, manager?: string | null): readonly string[] => under(f, manager, ['rm', 'mkt'], [...TEAM.members, 'Ratih Anggraeni']);
+export const teamPeople = (f: AccessFlags = {}, manager?: string | null): readonly string[] => under(f, manager, ['rm'], [...TEAM.members]);
 
 /** `sessName` is the signed-in user's name (prototype: sess.name); null when signed out. */
 export function inScope(role: RoleKey, rm: string, sessName: string | null, f: AccessFlags = {}, scope: RecordScope = ROLES[role].scope): boolean {

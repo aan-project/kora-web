@@ -25,7 +25,7 @@ describe('the log of the branch [RL-09]', () => {
   it('[RL-09] only the Branch Manager has log.view.branch; the Administrator keeps log.view.all and log.export; the others have neither', () => {
     expect(ROLE_KEYS.filter((k) => ROLES[k].perms.includes('log.view.branch'))).toEqual(['sup']);
     expect(ROLES.adm.perms).toEqual(expect.arrayContaining(['log.view.all', 'log.export'])); expect(ROLES.sup.perms).not.toContain('log.view.all'); expect(ROLES.sup.perms).not.toContain('log.export');
-    for (const k of ['rm', 'mkt'] as const) { expect(ROLES[k].perms).not.toContain('log.view.branch'); expect(ROLES[k].perms).not.toContain('log.view.all'); }
+    for (const k of ['rm'] as const) { expect(ROLES[k].perms).not.toContain('log.view.branch'); expect(ROLES[k].perms).not.toContain('log.view.all'); }
   });
   it('[RL-09] the Team tab has Export log only when the viewer can export it (the Branch Manager); the text exists in English and Indonesian', () => {
     const env = { lang: 'en', users: [] } as never, base = { team: true, hasTeam: true, L: ALL.slice(0, 2), lim: 30, cats: [...LG_CATS], members: TEAM, mem: '', mcat: '', mper: 'all', env, failed: false, onTab: () => undefined, onField: () => undefined, onMore: () => undefined, onOpen: () => undefined, onRetry: () => undefined };

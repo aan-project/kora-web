@@ -65,7 +65,7 @@ describe('One source for what a customer holds (DA-01, DA-02)', () => {
 
 describe('The tabs of Customer 360 (DA-02, DA-03)', () => {
   const c = D.CUS.find((x) => new Set(portfolioOf(x, ctxOf()).map((h) => h.cat)).size >= 4)!;
-  const tab = (t: string) => renderTab({ tab: t, name: t, role: 'mkt', lang: 'en', id: c.id, fx: [], st: 'ok' } as never);
+  const tab = (t: string) => renderTab({ tab: t, name: t, role: 'sup', lang: 'en', id: c.id, fx: [], st: 'ok' } as never);
   it('[DA-03] the tab Products has one card for each category the customer holds, with its products and what they are worth', () => {
     const html = tab('products'), cats = PRODUCT_CATS.filter((k) => heldIn(portfolioOf(c, ctxOf()), k).length);
     expect((html.match(/<section class="card"/g) ?? []).length).toBe(cats.length);
@@ -136,7 +136,7 @@ describe('The candidates of a rule are a table with a drawer (DK-31)', () => {
 
 describe('Columns of the tab Products and the colours of the portfolio (DA-05, DA-06)', () => {
   const c = D.CUS.find((x) => new Set(portfolioOf(x, ctxOf()).map((h) => h.cat)).size >= 5 && heldIn(portfolioOf(x, ctxOf()), 'casa').length)!;
-  const html = renderTab({ tab: 'products', name: 'products', role: 'mkt', lang: 'en', id: c.id, fx: [], st: 'ok' } as never);
+  const html = renderTab({ tab: 'products', name: 'products', role: 'sup', lang: 'en', id: c.id, fx: [], st: 'ok' } as never);
   const headOf = (cat: ProductCat) => { const d = document.createElement('div'); d.innerHTML = html; const card = [...d.querySelectorAll('section.card')].find((x) => x.querySelector('h2')?.textContent === translate('en', 'pd.cat.' + cat)); return [...(card?.querySelectorAll('thead th') ?? [])].map((h) => h.textContent); };
   it('[DA-05] the classes with a market price have gain and loss columns, cash and deposits do not, and the date since is only where it says something', () => {
     const t = (k: string) => translate('en', k), cats = PRODUCT_CATS.filter((k) => heldIn(portfolioOf(c, ctxOf()), k).length);
@@ -169,6 +169,6 @@ describe('Columns of the tab Products and the colours of the portfolio (DA-05, D
     expect(cats.length).toBeGreaterThan(4); expect(side).not.toContain('h.slice(0, 4)'); expect(side).toContain('CAT_INT');
     expect(new Set(PRODUCT_CATS.map((k) => CAT_INT[k])).size).toBe(PRODUCT_CATS.length);
     expect(readFileSync('src/domain/cust360Tabs.ts', 'utf8')).toContain('CAT_INT');
-    const inp = renderTab({ tab: 'overview', name: 'overview', role: 'mkt', lang: 'en', id: c.id, fx: [], st: 'ok' } as never); expect(inp).toBeTruthy();
+    const inp = renderTab({ tab: 'overview', name: 'overview', role: 'sup', lang: 'en', id: c.id, fx: [], st: 'ok' } as never); expect(inp).toBeTruthy();
   });
 });

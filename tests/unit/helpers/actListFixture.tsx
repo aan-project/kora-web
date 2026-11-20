@@ -7,7 +7,7 @@ import { can, roleHas } from '../../../src/domain/roles/access';
 import type { RoleKey } from '../../../src/domain/roles/roles';
 import { ActListView, type ActStatus } from '../../../src/features/activities/ActListView';
 
-export const ACT_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+export const ACT_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface ActCase { name: string; role: string; lang: string; fx: string[]; a: Partial<ActListState> & { sel?: unknown; pgErr?: string }; selIds: string[]; actStatus: ActStatus; err: string; html: string }
 const noop = () => undefined;
 export function renderActCase(c: ActCase): string {

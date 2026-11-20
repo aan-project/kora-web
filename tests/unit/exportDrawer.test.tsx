@@ -14,7 +14,7 @@ import { ExportDrawer } from '../../src/features/export/ExportDrawer';
 import { canon } from './helpers/canon';
 
 const HD = createHomeData();
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { kind: string; role: string; lang: string; sc: string[]; n: number; selN: number; per: string; f: Record<string, string>; table: string; res: any }
 const cases = golden.cases as unknown as Case[];
 const noop = () => undefined;
@@ -42,7 +42,7 @@ function setup(c: Case) {
 const actions = { onName: noop, onFile: noop, onScope: noop, onFmt: noop, onFmts: noop, onVia: noop, onTo: noop, onSubject: noop, onBody: noop, onCol: noop, onColsSet: noop, onEdit: noop, onSec: noop, onSecs: noop, onMode: noop, onRel: noop, onRmPerm: noop, onFmtFix: noop, onHeal: noop, onRun: noop, onAgain: noop, onClose: noop };
 const render = (c: Case) => { const { ctx, E } = setup(c); return renderToStaticMarkup(<PrefsProvider><ExportDrawer E={E} ctx={ctx} actions={actions} /></PrefsProvider>); };
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases.length).toBe(848); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases.length).toBe(528); }); });
 describe('drawer equals expDrawer()', () => {
   cases.forEach((c, i) => {
     if (!c.res.can || c.res.none) return;

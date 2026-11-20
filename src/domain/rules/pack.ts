@@ -2,7 +2,7 @@
 // the context; nothing publishes a rule or runs anything. A rule of the pack is made like a rule the editor saves for the first time, so it is stored in the shape of the model (schema 5) and goes through versions, diff and maker-checker as any rule.
 import { translate } from '../../i18n';
 import { TODAY } from '../data/dates.ts';
-import { nextId } from '../marketing/seed.ts';
+import { nextId } from '../ids.ts';
 import { roleHas } from '../roles/access.ts';
 import { PACK_ID, PACK_R, PACK_TAG, type PItem, type PL, type PackDef } from './pack/defs.ts';
 import { srDerive, srGroupNew, srUid, type SrBranch, type SrGroup, type SrLeaf, type SrRelBlock, type SrRule, type SrScope } from './model.ts';
