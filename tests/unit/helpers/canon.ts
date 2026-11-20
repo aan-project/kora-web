@@ -269,10 +269,21 @@ function foldApproval(root: ParentNode) {
   root.querySelectorAll('.rem').forEach((r) => { const ti = r.querySelector('.rt, .t, b, strong')?.textContent ?? r.textContent ?? ''; if (T.some((x) => ti.includes(x))) r.remove(); });
 }
 
+/** Rules RV-01 (2026-11-20): the five columns of the team table of Analytics (AUM, the two revenues, through Kora, without Kora) and their switches in the drawer of columns; the oracle has none of them. */
+const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
+function foldRmMoney(root: ParentNode) {
+  root.querySelectorAll('table#ktbl-r').forEach((tb) => {
+    const ths = [...tb.querySelectorAll('thead th')], ks = ths.map((h, i) => (RM_MONEY.includes((h.textContent ?? '').trim()) ? i : -1)).filter((i) => i >= 0).reverse();
+    ks.forEach((k) => { ths[k]!.remove(); tb.querySelectorAll('tbody tr').forEach((r) => { r.children[k]?.remove(); }); });
+  });
+  root.querySelectorAll('.drawer .db label').forEach((x) => { if (RM_MONEY.includes((x.textContent ?? '').trim()) && x.querySelector('input[id^="col-"]')) (x.closest('.sw, .fld') ?? x).remove(); });
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
+  foldRmMoney(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
   unifyDates(t.content);

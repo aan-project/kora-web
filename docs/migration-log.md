@@ -30,3 +30,4 @@ describe('page equals custPage() for loading, error, restricted branches and the
 });
 
 - Visual baselines updated (2026-11-20): 2.149.0: --card-gap 12px to 16px (owner revision 2026-11-20), plain Area labels, Alert for the new draft version note (484 snapshots in tests/e2e/__screenshots__). Do not accept a broken screen as a baseline.
+- 2.150.0: AUM and revenue columns of the Analytics team table (RV-01); `tests/unit/helpers/canon.ts` removes the five new columns before the comparison with the oracle (the prototype has none); the formulas wait for the owner.

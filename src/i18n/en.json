@@ -5678,5 +5678,10 @@
  "cs.s.date": "Date",
  "cs.s.foot": "Rates and fees are as listed in the product catalogue on the date above.",
  "cs.s.file": "summary-{id}",
- "lg.a.sheet": "Made the summary sheet of a customer"
+ "lg.a.sheet": "Made the summary sheet of a customer",
+ "an.t.aum": "AUM",
+ "an.t.est": "Revenue (estimate)",
+ "an.t.bank": "Revenue (bank figure)",
+ "an.t.kora": "Through Kora",
+ "an.t.other": "Without Kora"
 }

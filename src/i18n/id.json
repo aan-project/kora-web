@@ -5678,5 +5678,10 @@
  "cs.s.date": "Tanggal",
  "cs.s.foot": "Imbal hasil dan biaya sesuai katalog produk pada tanggal di atas.",
  "cs.s.file": "ringkasan-{id}",
- "lg.a.sheet": "Membuat lembar ringkasan nasabah"
+ "lg.a.sheet": "Membuat lembar ringkasan nasabah",
+ "an.t.aum": "AUM",
+ "an.t.est": "Pendapatan (perkiraan)",
+ "an.t.bank": "Pendapatan (angka bank)",
+ "an.t.kora": "Lewat Kora",
+ "an.t.other": "Tanpa Kora"
 }
