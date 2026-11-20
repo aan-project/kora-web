@@ -37,14 +37,16 @@ import { Cust360View, type C360Actions } from './Cust360View';
 import { TabState, EngagementTab, OverviewTab, PortfolioTab, ProductsTab, RiskTab, SignalsTab, type TabCtx, type TabLoad } from './Cust360Tabs';
 import { TxColsDrawer, TxFilterDrawer, TxTab, type TxActions } from './Cust360Tx';
 import { useLogOptional } from '../log/LogProvider';
+import { SummarySheetDrawer } from './SummarySheetDrawer';
 
 const SCR = 'customer-360';
 
 /** Page head (prototype custHead): the Export and Add to audience actions appear once the customer is loaded and in scope. */
-export function Cust360Head({ id, shown, role, onBack, onExport, onAudience }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onExport?: () => void; onAudience?: () => void }) {
+export function Cust360Head({ id, shown, role, onBack, onExport, onAudience, onSheet }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onExport?: () => void; onAudience?: () => void; onSheet?: () => void }) {
   const { t } = usePrefs();
   const acts = shown ? (
     <>
+      {roleHas(role, 'opp.take') ? <Button label={t('cs.btn')} icon="description" type="outlined" intent="neutral" disabled={!can(role, 'opp.take')} onClick={onSheet} /> : null}
       {roleHas(role, 'export') ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" disabled={!can(role, 'export')} onClick={onExport} /> : null}
       {roleHas(role, 'segment.update') ? <Button label={t('aud.add')} icon="group_add" type="outlined" intent="neutral" disabled={!can(role, 'segment.update')} onClick={onAudience} /> : null}
     </>) : null;
@@ -71,7 +73,7 @@ export interface Cust360PageProps {
 }
 type Load = { status: 'loading' | 'ok' | 'error'; err: string };
 
-type Drawer = null | 'filter' | 'cols';
+type Drawer = null | 'filter' | 'cols' | 'sheet';
 export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onShown, onTxExport, dtLib, chartLib }: Cust360PageProps) {
   const ex = useExportOptional(), mkt = useMarketingOptional();
   const { t, prefs } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
@@ -138,7 +140,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
       tf.openTake(o, ch);
     },
   };
-  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('c360', { id }); } }} onAudience={() => { if (guard('segment.update')) { if (onAudience) onAudience(id); else mkt?.openToAud([id]); } }} />;
+  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} onSheet={() => { if (guard('opp.take')) setDrawer('sheet'); }} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('c360', { id }); } }} onAudience={() => { if (guard('segment.update')) { if (onAudience) onAudience(id); else mkt?.openToAud([id]); } }} />;
   // DA-04: the scenario of several opportunities adds two real ones for this customer (and takes them away when it is off); the list, the side panel and the counts then agree
   const multiOn = flags.multi, appMutate = app?.mutate;
   useEffect(() => { if (!appMutate) return; const sd = app!.data.seed; if ((multiOn ? withMulti(sd, id) : withoutMulti(sd)) !== sd) appMutate((d) => { d.seed = multiOn ? withMulti(d.seed, id) : withoutMulti(d.seed); }); }, [multiOn, id, appMutate, app]);
@@ -176,6 +178,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
   const drawers = (<>
     {drawer === 'filter' ? <TxFilterDrawer f={X.f} onChange={(k, v) => setX((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => setX((s) => ({ ...s, sf: '', f: emptyTxFilters(), page: 1 }))} onClose={() => setDrawer(null)} /> : null}
     {drawer === 'cols' ? <TxColsDrawer cols={X.cols} onToggle={(k, on) => setX((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => setX((s) => ({ ...s, cols: defaultTxCols() }))} onClose={() => setDrawer(null)} /> : null}
+    {drawer === 'sheet' && c ? <SummarySheetDrawer c={c} products={HD.catalog} rm={c.rm} onClose={() => setDrawer(null)} onLog={(how, codes) => log?.write({ cat: 'biz', a: 'sheet', o: { t: 'cus', id: c.id }, m: { how, n: codes.length } })} /> : null}
   </>);
   return <>{head}{main}{tf.drawer}{drawers}</>;
 }

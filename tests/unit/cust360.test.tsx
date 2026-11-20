@@ -11,7 +11,9 @@ const label = (c: C360Case) => `${c.name} [${c.role} ${c.lang} ${c.id} ${c.fx.jo
 
 describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases).toHaveLength(65); }); });
 
-describe('page head equals custHead()', () => { for (const c of cases) it(label(c), () => { expect(canon(renderHead(c))).toBe(canon(c.head)); }); });
+/** DS 2.148 (SH-01): the button Summary sheet is new, the prototype has none. */
+const SHEET_BTN = /<button(?:(?!<\/button>)[\s\S])*?(?:Summary sheet|Lembar ringkasan)(?:(?!<\/button>)[\s\S])*?<\/button>/g;
+describe('page head equals custHead()', () => { for (const c of cases) it(label(c), () => { expect(canon(renderHead(c).replace(SHEET_BTN, ''))).toBe(canon(c.head)); }); });
 
 describe('loaded shell equals the pieces of custPage()', () => {
   for (const c of cases.filter((x) => x.ok)) {

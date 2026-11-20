@@ -83,9 +83,9 @@ describe('approval by area, and the rules of the Administrator [AR-05]', () => {
 });
 
 describe('the labels of the areas [AR-06]', () => {
-  it('[AR-06] every area is one label All; two areas are two labels; more are two labels and one label "N more" with the others as chips in a bubble', () => {
+  it('[AR-06] every area is the plain text All; two areas are two plain labels (no chip); more are two labels and "N more" with the others as chips in a bubble', () => {
     const html = (areas: string[]) => { const d = document.createElement('div'); d.innerHTML = renderToStaticMarkup(<PrefsProvider><AreaLabels areas={areas} /></PrefsProvider>); return d; };
-    expect(html(['all']).textContent).toBe('All'); expect(html(['depok', 'jakarta']).textContent).toBe('DepokJakarta');
+    expect(html(['all']).textContent).toBe('All'); expect(html(['depok', 'jakarta']).textContent).toBe('Depok, Jakarta'); expect(html(['all']).querySelector('.chip, .ch')).toBeNull(); expect(html(['depok', 'jakarta']).querySelector('.chip, .ch')).toBeNull();
     const many = html(['depok', 'jakarta', 'bali', 'bandung', 'surabaya']); expect(many.querySelector('[data-testid="sr-areas-more"]')!.textContent).toBe('3 more');
     expect(many.textContent).toContain('Bali'); expect(many.textContent).toContain('Bandung'); expect(many.textContent).toContain('Surabaya');   // the bubble is in the page, closed
     for (const k of ['sr.area.all', 'sr.area.more', 'sr.area.moreT', 'sr.th.area', 'sr.f.area', 'sr.area.ph', 'sr.area.hintA', 'sr.area.hintP']) { expect(translate('en', k), k).toBeTruthy(); expect(translate('id', k), k).toBeTruthy(); }

@@ -1,6 +1,6 @@
 // The Signal-rule editor page (prototype srHead() in edit mode, srEditPage() with srBuilder / srGroupHtml / srLeafHtml / srValueCtl / srFieldPanel / srLogicSummary / srTools and the node menu srNodePop).
 // Presentational: the editor state (SrEditorState) and the commands come in as props (RuleEditorPage supplies them).
-import { Fragment, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useActionMenu } from '../../design-system/components/popoverHost';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useFormLayout, type FormLayout } from '../../lib/formLayout';
@@ -222,6 +222,13 @@ export function RuleEditorView(p: RuleEditorProps) {
       <p className="mut">{fill(t('sr.doneD.' + S.done), { n: r ? r.name : '', v: r ? (S.done === 'publish' ? r.ver : ((w as any) && (w as any).n) || r.ver) : '' })}</p>
       <div className="rw" style={{ justifyContent: 'center' }}><LinkButton label={t('sr.backList')} href="#/rules" type="outlined" intent="neutral" />{r ? <LinkButton label={t('sr.d.open')} href={'#/rules/' + r.id} /> : null}</div></div>} />;
   }
+  // rule FP-01: the field list of a condition closes with a press outside it (the field button, the list and the popovers drawn over it are inside), so it never stays open under another dropdown
+  const fpId = (S.fp as { id?: string } | null)?.id ?? '';
+  useEffect(() => {
+    if (!fpId) return;
+    const down = (e: globalThis.MouseEvent) => { const n = e.target as Element | null; if (n && !n.closest('.sbfp, .sbfb, .fpop-fix')) A.onFieldOpen(fpId); };
+    document.addEventListener('mousedown', down, true); return () => document.removeEventListener('mousedown', down, true);
+  }, [fpId, A]);
   const R = srForm(S), isNew = !ex, E = srErr(R, S.full, S.id, rules, fx, typeof A.rc === 'object' ? A.rc.cat : undefined), F = srFindings(R, S.id, undefined, { rules, d, fx, lang, cat: typeof A.rc === 'object' ? A.rc.cat : undefined }), sh = S.touched;
   const ek = (k: string): string => (sh && (E as any)[k] ? (E as any)[k] : ''), et = (k: string): string => (ek(k) ? fill(t(ek(k)), { n: ({ name: 80, why: 200, obj: 200, note: 500 } as Record<string, number>)[k] ?? '' }) : '');
   const w = ex ? srWork(ex) : null, wChanged = S.wOn && RX_F.some((k) => Number(S.wv[k]) !== (p.weights as any)[k]), dirty = srDirty(S as any);
@@ -230,7 +237,7 @@ export function RuleEditorView(p: RuleEditorProps) {
   const wd = w && (w as any).dec && w.status === 'rejected' ? (w as any).dec : null;
   const dec = wd ? <Alert intent="warning" text={fill(t('sr.rejNote'), { n: wd.reason || '—', u: wd.by })} />
     : (w && w.status === 'rejected' && (w as any).rej ? <Alert intent="warning" text={fill(t('sr.rejNote0'), { n: (w as any).rej })} /> : null);
-  const rev = ex && S.newRev ? <p className="mut">{fill(t('sr.noteRev'), { v: ex.ver, n: ex.ver + 1 })}</p> : null;
+  const rev = ex && S.newRev ? <Alert intent="info" role="status" text={fill(t('sr.noteRev'), { v: ex.ver, n: ex.ver + 1 })} /> : null;
   const sel = (k: string, label: string, opts: readonly (readonly [string, string])[], req: boolean) => <Fld label={label} err={ek(k)} req={req} opt={!req}><Select opts={opts} val={S[k]} size="md" aria={label} onChange={(v) => A.onForm(k, v)} /></Fld>;
   const used = [...new Set(srLeaves(S.tree).map((c) => c.f))];
   const wsum = RX_F.reduce((n, k) => n + (Number(S.wv[k]) || 0), 0);
