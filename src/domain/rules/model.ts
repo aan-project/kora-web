@@ -7,6 +7,7 @@ import { dfmt } from '../data/format.ts';
 import { rcClean, rcClone, rcEqual, rcSummary, type RcBlock, type RcRef } from './recommendation.ts';
 import { RX_F, type RxWeights } from '../rx/weights.ts';
 import { FT_CUSTOMER, featureById, type FtDef } from '../features/catalog.ts';
+import { areaName, cleanAreas } from '../areas/areas.ts';
 import { entFld, isScopeKind, relDef } from '../features/scope.ts';
 
 export const SR_KEY = 'srules', SR_CFG_KEY = 'srcfg', SR_TIP_KEY = 'srtips';
@@ -49,7 +50,7 @@ export const SR_MAXB = 4, SR_MAXA = 4;
 export interface SrBranch { id: string; lv: string; rel?: string; tree: SrGroup }
 export interface SrGuard { cool: number; stale: number; cap: number }
 export interface SrContent {
-  name: string; type: string; tree: SrGroup; sev: string; why: string; from: string; to: string; g: SrGuard; w: RxWeights | null; recs: string[] | null; miss: string; obj: string; tags: string[]; review: string; /** Recommendation candidates (rules RC-01, RC-07); absent for a rule without the block */ rc?: RcBlock; /** the scope to an entity and the relation blocks (rules PE-01 to PE-03); absent for a customer rule */ scope?: SrScope; relationBlocks?: SrRelBlock[]; /** rule PE-14: the OR across the levels; absent for a rule without it */ anyOf?: SrBranch[];
+  name: string; type: string; tree: SrGroup; sev: string; why: string; from: string; to: string; g: SrGuard; w: RxWeights | null; recs: string[] | null; miss: string; obj: string; tags: string[]; review: string; /** Recommendation candidates (rules RC-01, RC-07); absent for a rule without the block */ rc?: RcBlock; /** the scope to an entity and the relation blocks (rules PE-01 to PE-03); absent for a customer rule */ scope?: SrScope; relationBlocks?: SrRelBlock[]; /** rule PE-14: the OR across the levels; absent for a rule without it */ anyOf?: SrBranch[]; /** rules AR-01 to AR-06: the areas the rule applies in (ids of the master data of Core Banking, or `all`); absent means every area */ areas?: string[];
 }
 /** `tm` (HH:MM, device clock) is written by the workflow for new events and is absent from the seed events: a time is never invented (rule AL-04). */
 export interface SrEvent { at: string; by: string; role: string; act: string; v: number; note: string; k: string; tm?: string }
@@ -272,7 +273,7 @@ function srMigTree(n: any): void {
 export function srDerive(r: { tree: SrGroup; conds?: any; mode?: any }): void { const lf = srLeaves(r.tree); r.conds = lf.map((c) => ({ f: c.f, op: c.op, v: c.v })); r.mode = r.tree.op === 'or' ? 'any' : 'all'; }
 function srMigC(x: any): void {
   if (!x.tree) x.tree = srTreeFrom(x.conds, x.mode); else srMigTree(x.tree);
-  if (x.miss == null) x.miss = 'ne'; if (x.obj == null) x.obj = ''; if (!Array.isArray(x.tags)) x.tags = []; if (x.review == null) x.review = ''; if (x.rc !== undefined) { const c = rcClean(x.rc); if (c) x.rc = c; else delete x.rc; }
+  if (x.miss == null) x.miss = 'ne'; if (x.obj == null) x.obj = ''; if (!Array.isArray(x.tags)) x.tags = []; if (x.review == null) x.review = ''; if (x.rc !== undefined) { const c = rcClean(x.rc); if (c) x.rc = c; else delete x.rc; } if (x.areas !== undefined) { const a = cleanAreas(x.areas); if (a.length && !a.includes('all')) x.areas = a; else delete x.areas; }
   srMigScope(x);
 }
 /** Rule PE-01: the scope and the blocks are kept when they are well formed (a tree, strings); a malformed value is dropped. A well formed one that is wrong in meaning is kept, so the validation can refuse it. */
@@ -307,10 +308,10 @@ export function srMig(r: any): SrRule {
   return r as SrRule;
 }
 export const srContent = (r: Partial<SrContent> & { tree?: SrGroup; conds?: any[]; mode?: string }): SrContent => srClone({
-  name: r.name, type: r.type, tree: srTreeOf(r), sev: r.sev, why: r.why, from: r.from, to: r.to, g: r.g, w: r.w, recs: r.recs, miss: r.miss || 'ne', obj: r.obj || '', tags: r.tags || [], review: r.review || '', ...(r.rc ? { rc: rcClone(r.rc) } : {}), ...(r.scope ? { scope: r.scope } : {}), ...(r.relationBlocks && r.relationBlocks.length ? { relationBlocks: r.relationBlocks } : {}), ...(r.anyOf && r.anyOf.length ? { anyOf: r.anyOf } : {}),
+  name: r.name, type: r.type, tree: srTreeOf(r), sev: r.sev, why: r.why, from: r.from, to: r.to, g: r.g, w: r.w, recs: r.recs, miss: r.miss || 'ne', obj: r.obj || '', tags: r.tags || [], review: r.review || '', ...(r.rc ? { rc: rcClone(r.rc) } : {}), ...(r.scope ? { scope: r.scope } : {}), ...(r.relationBlocks && r.relationBlocks.length ? { relationBlocks: r.relationBlocks } : {}), ...(r.anyOf && r.anyOf.length ? { anyOf: r.anyOf } : {}), ...(r.areas && r.areas.length && !r.areas.includes('all') ? { areas: [...r.areas] } : {}),
 }) as SrContent;
 /** Copy a content onto a rule or its working copy; a block the content does not have is removed from the target (rule RC-07). */
-export function srApply(target: Record<string, any>, c: SrContent): void { Object.assign(target, c); if (!c.rc) delete target.rc; if (!c.scope) delete target.scope; if (!c.relationBlocks) delete target.relationBlocks; if (!c.anyOf) delete target.anyOf; }   // rule PE-11: a part the content does not have is removed from the target
+export function srApply(target: Record<string, any>, c: SrContent): void { Object.assign(target, c); if (!c.rc) delete target.rc; if (!c.scope) delete target.scope; if (!c.relationBlocks) delete target.relationBlocks; if (!c.anyOf) delete target.anyOf; if (!c.areas) delete target.areas; }   // rule PE-11: a part the content does not have is removed from the target
 type Differ = SrContent & { tree?: SrGroup };
 /** Field-by-field difference of two rule contents. NOTE: the prototype declares a second `srDiff` (word diff) that shadows this one, so its content comparisons show "[object Object]"; see docs/open-questions.md (OQ-M12-1). */
 export function srContentDiff(a: Differ, b: Differ, lang: Lang): [string, string, string][] {
@@ -323,6 +324,7 @@ export function srContentDiff(a: Differ, b: Differ, lang: Lang): [string, string
   if (blocksSig(a) !== blocksSig(b)) add('sr.f.relations', srBlocksText(a.scope, a.relationBlocks, lang).join(' · ') || '—', srBlocksText(b.scope, b.relationBlocks, lang).join(' · ') || '—');
   add('sr.f.miss', T(lang, 'sr.miss.' + (a.miss || 'ne')), T(lang, 'sr.miss.' + (b.miss || 'ne')));
   add('sr.f.obj', a.obj || '—', b.obj || '—'); add('sr.f.sev', T(lang, 'pri.' + a.sev), T(lang, 'pri.' + b.sev)); add('sr.f.why', a.why || '—', b.why || '—'); add('sr.f.valid', (a.from || '…') + ' – ' + (a.to || '…'), (b.from || '…') + ' – ' + (b.to || '…'));
+  if (JSON.stringify(a.areas ?? ['all']) !== JSON.stringify(b.areas ?? ['all'])) { const nm = (l: readonly string[]): string => (l.includes('all') ? T(lang, 'sr.area.all') : l.map(areaName).join(', ')); add('sr.f.area', nm(a.areas ?? ['all']), nm(b.areas ?? ['all'])); }
   if (!rcEqual(a.rc, b.rc)) { const nm = (x: RcRef): string => (x.kind === 'product' ? x.code : x.kind === 'class' ? T(lang, 'pd.cat.' + x.cls) : T(lang, 'rc.cat.' + x.cat)); add('sr.f.rc', rcSummary(a.rc, nm) || '—', rcSummary(b.rc, nm) || '—'); }
   add('sr.f.cool', a.g.cool, b.g.cool); add('sr.f.stale', a.g.stale, b.g.stale); add('sr.f.cap', a.g.cap, b.g.cap);
   const wt = (w: RxWeights | null): string => (w ? RX_F.map((k) => w[k]).join('/') : T(lang, 'sr.w.master')); add('sr.f.w', wt(a.w), wt(b.w));

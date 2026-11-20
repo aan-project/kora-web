@@ -15,6 +15,8 @@ import type { PgTarget } from '../../domain/nav';
 import { pageOf } from '../../domain/opportunities';
 import { kitFc } from '../../domain/marketing';
 import type { KitState } from '../../domain/marketing/workspace.ts';
+import { srAreasOf } from '../../domain/rules/workflow.ts';
+import { AreaLabels } from './AreaLabels';
 import { srAction, srEval, srKitOrder, srKitSpec, srReady, type SrKitPre, type SrListCtx, type SrRule } from '../../domain/rules';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
@@ -65,6 +67,7 @@ export function RulesKitTable(p: RulesKitProps) {
   const act = (r: SrRule) => srAction(r, c.role, c.actor);   // rule AC-02
   const colCell = (k: string, r: SrRule): ReactNode => {
     switch (k) {
+      case 'area': return <AreaLabels areas={srAreasOf(r)} />;
       case 'type': return <Badge label={t('sig.' + r.type)} {...badgeProps('signalType', r.type)} />;
       case 'status': return <><SrStBadge s={r.status} size={tsz} />{act(r) ? <div className="srna" data-testid="sr-action">{t('sr.act.' + act(r))}</div> : null}{r.rev ? <div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))', marginTop: 4 }}>{fill(t('sr.revLine'), { v: r.rev.n, s: t('sr.st.' + r.rev.status) })}</div> : null}{r.status === 'active' ? <PerfFlagBadge rule={r.id} ver={r.ver} block /> : null}</>;
       case 'ver': return r.ver ? 'v' + r.ver : '—';

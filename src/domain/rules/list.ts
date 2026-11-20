@@ -9,14 +9,15 @@ import { srEval, SR_NOFX, type SrData, type SrFx } from './eval.ts';
 import { srSeed } from './seed.ts';
 import { srUidGet, srUidSet } from './model.ts';
 import { srReady } from './validate.ts';
-import { srExec, srProposer, srVisible, srWork, type SrExec } from './workflow.ts';
+import { AREAS, areaName, inAreas } from '../areas/areas.ts';
+import { srAreasOf, srCanDecide, srExec, srProposer, srVisible, srWork, type SrExec } from './workflow.ts';
 
 export const SR_SI: Readonly<Record<string, string>> = { draft: 'neutral', proposed: 'info', approved: 'purple', rejected: 'danger', scheduled: 'purple', active: 'success', paused: 'warning', archived: 'neutral' };
 export type SrKitPre = 'sr';
 export const SR_TYPE_ORDER = ['investment', 'inactivity', 'maturity', 'retention', 'campaign'] as const;
 
 /** ui.sr. */
-export const srKitInit = (_pre: SrKitPre): KitState => ({ sf: '', q: '', field: 'name', f: { status: '', type: '' }, cols: { type: true, status: true, ver: true, ready: true, hit: true, upd: true }, sel: new Set(), page: 1, rpp: 10, order: ['name', 'asc'] });
+export const srKitInit = (_pre: SrKitPre): KitState => ({ sf: '', q: '', field: 'name', f: { status: '', type: '', area: '' }, cols: { type: true, area: true, status: true, ver: true, ready: true, hit: true, upd: true }, sel: new Set(), page: 1, rpp: 10, order: ['name', 'asc'] });
 
 export interface SrListCtx { rules: readonly SrRule[]; role: RoleKey; actor: string; fx: SrFx; d: SrData; lang: Lang }
 
@@ -40,8 +41,8 @@ export function srNeedsMe(r: SrRule, role: RoleKey, actor: string): boolean {
 export type SrAction = 'approve' | 'publish' | 'revise';
 export function srAction(r: SrRule, role: RoleKey, actor: string): SrAction | null {
   const w = srWork(r); if (!w) return null;
-  if (roleHas(role, 'sig.approve') && w.status === 'proposed' && srProposer(w) !== actor) return 'approve';
-  if (roleHas(role, 'sig.publish') && w.status === 'approved') return 'publish';
+  if (srCanDecide(r, role, actor)) return 'approve';
+  if (roleHas(role, 'sig.publish') && w.status === 'approved') return 'publish';   // what the Administrator made needs no approval, so it is not an action for anyone else
   if (w.owner === actor && w.status === 'rejected' && roleHas(role, 'sig.propose')) return 'revise';
   return null;
 }
@@ -54,9 +55,9 @@ export interface SrKitCol { k: string; h: string; num?: boolean }
 export interface SrKitSpec { first: { k: string; h: string }; cols: SrKitCol[]; fields: [string, string][]; filters: [string, string, [string, string][]][] }
 /** Column / filter definitions (labels are translation keys; a field label "ID" is literal and marked with a leading '='). */
 export function srKitSpec(_pre: SrKitPre, t: (k: string) => string): SrKitSpec {
-  return { first: { k: 'name', h: 'sr.th.rule' }, cols: [{ k: 'type', h: 'rules.type' }, { k: 'status', h: 'tbl.status' }, { k: 'ver', h: 'sr.th.ver' }, { k: 'ready', h: 'sr.th.ready' }, { k: 'hit', h: 'sr.th.hit', num: true }, { k: 'upd', h: 'sr.th.upd' }],
+  return { first: { k: 'name', h: 'sr.th.rule' }, cols: [{ k: 'type', h: 'rules.type' }, { k: 'area', h: 'sr.th.area' }, { k: 'status', h: 'tbl.status' }, { k: 'ver', h: 'sr.th.ver' }, { k: 'ready', h: 'sr.th.ready' }, { k: 'hit', h: 'sr.th.hit', num: true }, { k: 'upd', h: 'sr.th.upd' }],
     fields: [['name', t('sr.f.name')], ['id', 'ID'], ['owner', t('sr.owner')]],
-    filters: [['status', 'tbl.status', SR_STS.map((s) => [s, t('sr.st.' + s)] as [string, string])], ['type', 'rules.type', SR_TYPE_ORDER.map((k) => [k, t('type.' + k)] as [string, string])]] };
+    filters: [['status', 'tbl.status', SR_STS.map((s) => [s, t('sr.st.' + s)] as [string, string])], ['type', 'rules.type', SR_TYPE_ORDER.map((k) => [k, t('type.' + k)] as [string, string])], ['area', 'sr.th.area', [['all', t('sr.area.all')], ...AREAS.map((a) => [a.id, a.name] as [string, string])]]] };
 }
 
 /** KT.sr.list: filtered rows in stored order (the table library sorts and pages them). */
@@ -66,7 +67,8 @@ export function srKitList(_pre: SrKitPre, O: KitState, c: SrListCtx): SrRule[] {
   return srVisibleList(c).filter((r) => {
     const fv = ({ name: r.name, id: r.id, owner: r.owner } as Record<string, string>)[O.field];
     if (q && !String(fv).toLowerCase().includes(q)) return false;
-    return (!F.status || r.status === F.status) && (!F.type || r.type === F.type);
+    const ar = srAreasOf(r);   // rule AR-06: a rule is in an area when it lists it or applies to every area
+    return (!F.status || r.status === F.status) && (!F.type || r.type === F.type) && (!F.area || (F.area === 'all' ? ar.includes('all') : inAreas(ar, F.area)));
   });
 }
 /** The sort key of a column (data-order). */
@@ -74,6 +76,7 @@ export function srKitOrder(_pre: SrKitPre, k: string, r: SrRule, c: SrListCtx, t
   switch (k) {
     case 'name': return r.name.toLowerCase();
     case 'type': return t('type.' + r.type);
+    case 'area': return srAreasOf(r).includes('all') ? '' : srAreasOf(r).map(areaName).join(', ');
     case 'status': return r.status;
     case 'ver': return r.ver || 0;
     case 'ready': return srReady(r, c.d, c.fx, c.lang).st;

@@ -5624,5 +5624,14 @@
  "sr.act.approve": "Waiting for your approval",
  "sr.act.publish": "Ready to publish",
  "sr.act.revise": "Rejected: revise it",
- "nav.cntRules": "{n} signal rules waiting for your action"
+ "nav.cntRules": "{n} signal rules waiting for your action",
+ "sr.th.area": "Area",
+ "sr.area.all": "All",
+ "sr.area.more": "{n} more",
+ "sr.area.moreT": "{n} more areas",
+ "sr.f.area": "Area",
+ "sr.e.area": "A rule of your own is for your area only.",
+ "sr.area.ph": "Select areas",
+ "sr.area.hintA": "Where the rule applies. The areas come from Core Banking and cannot be changed here. All areas applies everywhere.",
+ "sr.area.hintP": "Your area. The rule applies to the customers of your area only."
 }

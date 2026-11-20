@@ -58,9 +58,9 @@ test('[RL-02] rm 390 light: a Relationship Manager proposes (Propose, never Publ
   await expect(page.getByRole('button', { name: 'Propose' })).toBeVisible(); await expect(page.getByRole('button', { name: 'Publish', exact: true })).toHaveCount(0); await noOverflow(page); expect(errors.get(page)).toEqual([]);
 });
 
-test('[RL-02] adm 1440 light: the Administrator proposes like everybody else; nobody publishes from the editor (Propose, never Publish)', async ({ context }) => {
+test('[AR-05] adm 1440 light: the Administrator publishes a rule of their own from the editor (Publish, no Propose step); nobody else does', async ({ context }) => {
   const page = await newPage(context, 'adm', D, 'light'); await page.goto('/#/rules/new'); await expect(page.locator('#srd-name')).toBeVisible({ timeout: 20000 }); await page.locator('#srstp button').nth(4).click();
-  await expect(page.getByRole('button', { name: 'Propose' })).toBeVisible(); await expect(page.getByRole('button', { name: 'Publish', exact: true })).toHaveCount(0); expect(errors.get(page)).toEqual([]);
+  await expect(page.getByRole('button', { name: 'Publish', exact: true })).toBeVisible(); await expect(page.getByRole('button', { name: 'Propose' })).toHaveCount(0); expect(errors.get(page)).toEqual([]);
 });
 
 for (const [vp, theme] of [[D, 'light'], [M, 'dark']] as const) {

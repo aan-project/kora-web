@@ -5624,5 +5624,14 @@
  "sr.act.approve": "Menunggu persetujuan Anda",
  "sr.act.publish": "Siap diterbitkan",
  "sr.act.revise": "Ditolak: revisi",
- "nav.cntRules": "{n} signal rule menunggu tindakan Anda"
+ "nav.cntRules": "{n} signal rule menunggu tindakan Anda",
+ "sr.th.area": "Area",
+ "sr.area.all": "Semua",
+ "sr.area.more": "{n} lainnya",
+ "sr.area.moreT": "{n} area lainnya",
+ "sr.f.area": "Area",
+ "sr.e.area": "Rule Anda hanya untuk area Anda.",
+ "sr.area.ph": "Pilih area",
+ "sr.area.hintA": "Tempat rule berlaku. Daftar area berasal dari Core Banking dan tidak dapat diubah di sini. Semua area berlaku di mana saja.",
+ "sr.area.hintP": "Area Anda. Rule hanya berlaku untuk nasabah di area Anda."
 }

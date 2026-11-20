@@ -223,6 +223,7 @@ export function srForm(S: SrFormState): SrFormLike & Record<string, any> {
     id: S.id, name: S.name.trim(), type: S.type, tree, conds: srLeaves(tree).map((c) => ({ f: c.f, op: c.op, v: String(c.v).trim() })), mode: tree.op === 'or' ? 'any' : 'all', sev: S.sev, why: S.why.trim(), from: S.from, to: S.to,
     g: { cool: srNum(S.cool), stale: srNum(S.stale), cap: srNum(S.cap) }, w: S.wOn ? Object.fromEntries(RX_F.map((k) => [k, srNum(S.wv[k])])) as unknown as RxWeights : null, recs: S.recAll ? null : S.recSel.slice(), miss: S.miss, obj: S.obj.trim(),
     tags: S.tags.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 6), review: S.review, note: S.note.trim(), ...(S.rc ? { rc: rcClone(S.rc) } : {}),
+    ...(S.areas && S.areas.length && !S.areas.includes('all') ? { areas: [...S.areas] } : {}),
     ...(S.scope ? { scope: srClone(S.scope) } : {}), ...(S.relationBlocks && S.relationBlocks.length ? { relationBlocks: srClone(S.relationBlocks) } : {}), ...(S.anyOf && S.anyOf.length ? { anyOf: srClone(S.anyOf) } : {}),   // rules PE-01, PE-11: kept by the editor
   };
 }

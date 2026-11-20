@@ -233,7 +233,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
   }, [leaveEditor]);
   const saveForm = useCallback((kind: SrSaveKind) => {   // srSaveForm: a synchronous check, the fake API, then the write
     const S = draftRef.current; if (!S || S.busy) return;
-    const chk = srSaveCheck(kind, S as never, false, ctx());
+    const chk = srSaveCheck(kind, S as never, kind === 'publish' && !!S.flood, ctx());
     if (chk.out) { handle(chk.out); return; }
     S.touched = true; S.full = chk.full; S.err = chk.err;
     if (chk.jump !== null) S.step = chk.jump;

@@ -5,12 +5,13 @@ roles: [adm]
 topic: start
 order: 10
 related: [adm-issues]
-checked: 2.144.0
+checked: 2.145.0
 ---
 Sebagai Administrator Anda menjaga Kora tetap berjalan: pengguna dan peran, signal rule, sumber data, branding, dan activity log. Anda tidak melihat nama nasabah (scope: none).
 
 - **Data & Integration**: sistem sumber, dan **Execution routing** yang memberi tahu Kora alamat tim mana yang menerima permintaan eksekusi tiap kategori produk, dan dalam berapa hari kerja harus dikonfirmasi.
 - **Signal rules**: Anda menerbitkan rule yang sudah disetujui Branch Manager. Draft atau usulan tidak diterbitkan langsung, dan tidak ada yang menerbitkan dari editor. Tab **Perlu tindakan saya** dan angka di menu menunjukkan rule yang sudah disetujui dan menunggu Anda.
+- **Area rule**: sebuah rule berlaku untuk satu atau beberapa area, atau semuanya. Anda memilih area dari daftar Core Banking, yang tidak diubah Kora. Rule buatan Anda diterbitkan tanpa persetujuan; tabel punya kolom Area dan filter.
 - **Products & rates**: Anda menentukan apakah sebuah produk tersedia. Rate dan fee berasal dari sumber.
 - **Problem reports**: laporan yang dikirim pengguna. Lihat [Laporan masalah](help:adm-issues).
 

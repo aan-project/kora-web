@@ -249,6 +249,15 @@ function foldApproval(root: ParentNode) {
   root.querySelectorAll('option[value="approved"]').forEach((o) => o.remove());
   root.querySelectorAll('.dsx').forEach((x) => { if ((x.querySelector('.dsl')?.textContent ?? '').includes('tr-act')) x.remove(); });   // the Design page example of the row that waits for an action
   root.querySelectorAll('.dsh').forEach((x) => { if (['Row that waits for an action', 'Baris yang menunggu tindakan'].includes(x.textContent?.trim() ?? '')) x.remove(); });
+  /** Rule AR-06 (2026-11-20): the column Area of the table of Signal rules, its item in the drawers of columns and filters, the row Area of the Proposal card and the field Area of the editor; the oracle has none of them. */
+  root.querySelectorAll('table').forEach((tb) => {
+    const ths = [...tb.querySelectorAll('thead th')], k = ths.findIndex((h) => ['Area'].includes((h.textContent ?? '').trim()));
+    if (k < 0) return; ths[k]!.remove(); tb.querySelectorAll('tbody tr').forEach((r) => { const c = r.children[k]; if (c) c.remove(); });
+  });
+  root.querySelectorAll('.sec').forEach((x) => { if (['Area'].includes((x.querySelector('.fw6')?.textContent ?? '').trim())) x.remove(); });
+  root.querySelectorAll('.drawer .db label, .drawer .db .chk').forEach((x) => { if ((x.textContent ?? '').trim() === 'Area') (x.closest('.chk, label') ?? x).remove(); });
+  root.querySelectorAll('.dr').forEach((x) => { if ((x.querySelector('.k, .dk, :scope > *:first-child')?.textContent ?? '').trim() === 'Area') x.remove(); });
+  root.querySelectorAll('[id^="srd-area"]').forEach((x) => x.closest('.fld')?.remove());
   root.querySelectorAll('.srna').forEach((x) => x.remove());   // rule AC-02 (2026-11-20): the line of the action of the person in the status cell
   root.querySelectorAll('tr.tr-act').forEach((x) => { x.classList.remove('tr-act'); if (!x.getAttribute('class')) x.removeAttribute('class'); });
   root.querySelectorAll('.srtabs [role="tab"]').forEach((x) => { if (['Needs my action', 'Perlu tindakan saya'].some((t) => (x.textContent ?? '').includes(t))) x.remove(); });   // the tab Needs my action (AC-01)

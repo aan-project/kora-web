@@ -1,5 +1,6 @@
 // The Signal-rule detail page (prototype srHead() in detail mode, srDetailPage() with srTabOv / srTabLg / srTabRv / srTabVr / srTabAc, srAtAGlance, srEvList). Presentational:
 // state and commands come in as props (RuleDetailPage supplies them from the RulesProvider).
+import { AreaLabels } from './AreaLabels';
 import { PerfFlagBadge, PerfRuleCard } from './PerfCard';
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -20,7 +21,7 @@ import { can, roleHas } from '../../domain/roles/access.ts';
 import { ROLES } from '../../domain/roles/roles.ts';
 import { RX_F, type RxWeights } from '../../domain/rx/weights.ts';
 import {
-  SR_FLOOD, SR_LV, SR_SI, srContent, srLogEntries, srContentDiff, srEval, srExpr, srFindings, srFld, srLeaves, srNums, srPrimary, srReady, srTreeOf, srVisible, srWhy, srWork, srCanEdit, srCanDelete, srEditPerm, srNeedsMe, srProposer,
+  SR_FLOOD, SR_LV, SR_SI, srContent, srLogEntries, srContentDiff, srEval, srExpr, srFindings, srFld, srLeaves, srNums, srPrimary, srReady, srTreeOf, srVisible, srWhy, srWork, srCanEdit, srCanDelete, srEditPerm, srNeedsMe, srCanDecide, srPublishable, srAreasOf,
   type SrListCtx, type SrRule,
 } from '../../domain/rules';
 import { fill } from '../../i18n/fill.ts';
@@ -96,7 +97,7 @@ function RuleSide({ p, x, cur, w }: { p: Sub; x: SrRule; cur: SrRule; w: ReturnT
     {roleHas(role, 'sig.publish') && ['active', 'paused'].includes(x.status)
       ? <Button label={t(x.status === 'active' ? 'sr.pause' : 'sr.resume')} icon={x.status === 'active' ? 'pause_circle' : 'play_circle'} type="outlined" intent="neutral" disabled={!canA('sig.publish')} onClick={() => A.onToggle(x.id)} /> : null}
     {srCanDelete(x, role, actor) ? <Button label={t('tbl.srDelete')} icon="delete" type="outlined" intent="danger" disabled={!canA('sig.propose')} onClick={() => A.onDelete(x.id)} /> : null}   {/* rule RL-08 */}
-    {roleHas(role, 'sig.approve') && w && w.status === 'proposed' && srProposer(w) !== actor   // rule DT-11: the Branch Manager can reject a proposal from here (never their own, RL-06); the reason is asked on the Proposal tab
+    {srCanDecide(x, role, actor)   // rule DT-11: the Branch Manager can reject a proposal from here (never their own, RL-06); the reason is asked on the Proposal tab
       ? <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={!canA('sig.approve')} onClick={() => { A.onTab('rv'); setTimeout(() => document.getElementById('srv-reason')?.focus(), 50); }} /> : null}
     {P ? <Button label={t(P.label)} icon={P.icon} disabled={!canA(P.perm)} onClick={() => A.onPrimary(P.act, x.id)} /> : null}</>;
   return <div className="odside">
@@ -232,6 +233,7 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
     <DetailRow label={t('sr.th.maker')}><UserName name={w.owner} role={w.ownerRole} /> · {t('role.' + w.ownerRole + '.name')}</DetailRow>
     <DetailRow label={t('sr.th.rev')}>{w === x ? t('sr.revNew') : 'v' + wa.n}</DetailRow>
     {w.submitted ? <DetailRow label={t('sr.th.sub')}>{dfmt(w.submitted.at, prefs.lang)}</DetailRow> : null}
+    <DetailRow label={t('sr.f.area')}><AreaLabels areas={srAreasOf(x)} /></DetailRow>
     <DetailRow label={t('sr.f.obj')}>{content.obj || '—'}</DetailRow>
     <DetailRow label={t('sr.f.rat')}>{w.note || '—'}</DetailRow>
     {w.dec ? <DetailRow label={t('sr.rv.lastdec')}>{t('sr.ev.' + w.dec.kind)} · <UserName name={w.dec.by} /> · {dfmt(w.dec.at, prefs.lang)}<div className="mut" data-testid="sr-reject-reason">{w.dec.reason}</div></DetailRow> : null}
@@ -246,15 +248,15 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
   const snap = wa.sim ? <p className="mut">{fill(t('sr.rv.simAt'), { d: dfmt(wa.sim.at, prefs.lang), m: wa.sim.m, e: wa.sim.e, n: wa.sim.ne })}</p> : null;
   const sim = <Card title={t('sr.rv.sim')} actions={<Button label={t('sr.viewRes')} icon="visibility" type="outlined" intent="neutral" size="sm" onClick={() => A.onResult(x.id, w !== x)} />} body={<><Kpis ev={ev} />{snap}</>} />;
   let dp: ReactNode = null;
-  const reasonErr = V.touched && !String(V.reason || '').trim() ? 'v.req' : '', pub = roleHas(role, 'sig.publish'), apr = roleHas(role, 'sig.approve'), mine = srProposer(w) === actor;
-  if (apr && st === 'proposed' && !mine) {
+  const reasonErr = V.touched && !String(V.reason || '').trim() ? 'v.req' : '', pub = roleHas(role, 'sig.publish');
+  if (srCanDecide(x, role, actor)) {
     dp = <Card title={t('sr.rv.decide')} body={<>
       {rd.st === 'blocked' ? <Alert intent="danger" text={t('sr.rv.pubBlocked')} /> : null}
       {V.err ? <Alert intent="danger" text={fill(t('sr.e.' + V.err), { u: '' })} /> : null}
       <Textarea id="srv-reason" req label={t('sr.rv.reason')} val={V.reason || ''} max={300} err={reasonErr} hint={t('sr.rv.reasonH')} onChange={A.onReason} />
       <div className="rw"><Button label={t('sr.approve')} icon="check_circle" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onApprove(x.id)} />
         <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onReject()} /></div></>} />;
-  } else if (pub && st === 'approved') {
+  } else if (pub && srPublishable(x)) {
     dp = <Card title={t('sr.rv.publish')} body={<>
       <p className="mut">{t('sr.rv.pubD2')}</p>
       {rd.st === 'blocked' ? <Alert intent="danger" text={t('sr.rv.pubBlocked')} /> : null}

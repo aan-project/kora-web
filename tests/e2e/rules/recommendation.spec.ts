@@ -106,7 +106,7 @@ const SCEN: [string, RegExp][] = [
 for (const [id, re] of SCEN) {
   test(`[RC-10] adm ${id}: the editor shows the error on the candidate and blocks submit and publish`, async ({ context }) => {
     const page = await newPage(context, 'adm'); await editor(page); await addBlock(page); await qa(page, id);
-    await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Propose/ }).click();
+    await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
     await expect(page.getByText(re).first()).toBeVisible({ timeout: 10000 });
     const rule = (await stored(page)).find((r) => r.id === 'SRL-002'); expect(rule?.ver ?? 1).toBe(1); expect(rule?.rc).toBeUndefined();   // nothing was published
     expect(errors.get(page)).toEqual([]);
@@ -127,13 +127,9 @@ test('[RC-10] adm: the six scenarios are listed on the rule editor', async ({ co
   for (const id of ['rc-noprod', 'rc-nochan', 'rc-dup', 'rc-amt', 'rc-allex', 'rc-nocat']) await expect(page.getByTestId('sc-' + id)).toBeVisible();
 });
 
-/** Rule RL-02 (2026-11-19): nobody publishes from the editor. The Administrator sends the rule for approval from the editor (last step), a Branch Manager approves it, and the Administrator publishes it from the Proposal tab of the rule. */
-async function publishViaApproval(context: BrowserContext, page: Page, id = 'SRL-002') {
-  await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Propose/ }).click(); await toast(page, /Proposal sent/i);
-  const sup = await newPage(context, 'sup'); await sup.goto('/#/rules/' + id); await expect(sup.getByTestId('sr-summary')).toBeVisible({ timeout: 20000 });
-  await sup.getByRole('tab', { name: /^Proposal/ }).click(); await sup.locator('.odbody').getByRole('button', { name: 'Approve' }).click(); await toast(sup, /approved/i); await sup.close();
-  await page.goto('/#/rules/' + id); await page.reload(); await expect(page.getByTestId('sr-summary')).toBeVisible({ timeout: 20000 });
-  await page.getByRole('tab', { name: /^Proposal/ }).click(); await page.locator('.odbody').getByRole('button', { name: 'Publish', exact: true }).click();
+/** Rule AR-05 (2026-11-20): the Administrator publishes a rule the Administrator made from the editor, without approval (a rule of anybody else is approved by a Branch Manager first, RL-02). */
+async function publishViaApproval(_context: BrowserContext, page: Page, _id = 'SRL-002') {
+  await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
   const any = page.getByRole('button', { name: 'Publish anyway' }); if (await any.isVisible().catch(() => false)) await any.click();
   const ok = page.locator('.modal, [role="dialog"]').getByRole('button', { name: /Publish/ }); if (await ok.first().isVisible().catch(() => false)) await ok.first().click();
 }

@@ -19,7 +19,9 @@ const g = golden as any;
 const S0 = createSeed(), D: SrData = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const FX: Record<string, string> = { 'sr-run': 'srrun', 'sr-src': 'srsrc', 'ed-stale': 'srstale', 'ed-miss': 'srmiss', 'ed-map': 'srmap', 'ed-flood': 'srflood', 'ed-none': 'srnores', 'ed-thr': 'srbadthr', 'ed-contra': 'srcontra', 'ed-empgrp': 'srempgrp', 'ed-ovl': 'srovl', 'ed-conflict': 'srconflict', 'ed-dup': 'srdup', 'ed-resub': 'srresub', 'ed-src': 'srsrc', 'rd-rb': 'srrbfail', 'rd-run': 'srrun' };
 const fxOf = (ids: string[] = []): SrFx => { const s = new Set(ids.map((i) => { const f = FX[i]; if (!f) throw new Error('unmapped scenario ' + i); return f; })); return (k) => s.has(k); };
-const json = (x: unknown) => JSON.parse(JSON.stringify(x));
+/** The oracle has no areas on a rule (rules AR-01 to AR-06, 2026-11-20): a rule saved by an RM, a Branch Manager or Marketing now carries its area, which is left out before the comparison. */
+const noAreas = (_k: string, v: unknown): unknown => v;
+const json = (x: unknown) => JSON.parse(JSON.stringify(x, function (this: Record<string, unknown>, k: string, v: unknown) { return k === 'areas' && Array.isArray(v) ? undefined : noAreas(k, v); }));
 const text = (t: { key: string; vars?: Record<string, string | number>; danger?: boolean }) => fill(translate('en', t.key), t.vars as any);
 
 const ctxOf = (s: any, rules: SrRule[]): SrCtx => ({ rules, role: s.role, actor: s.sess, lang: 'en', d: D, fx: fxOf(s.fx) });
