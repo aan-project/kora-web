@@ -1,6 +1,6 @@
 // The areas of the bank (rules AR-01 to AR-06, owner decision 2026-11-20): where a Signal rule applies. The list comes from Core Banking (the master data of the branches and cities) and is read only in Kora: nobody here edits it.
 // A person belongs to the area of his unit; a customer belongs to the area of his RM (the RM is given to the customer by the branch where the account was opened). `all` means every area.
-import { DEMO_ORG } from '../org/demo.ts';
+import { currentOrg } from '../org/store.ts';
 
 export const AREA_ALL = 'all';
 export interface Area { id: string; name: string }
@@ -16,9 +16,8 @@ export function unitArea(unit: string): string | null {
   const u = unit.trim().toLowerCase(); if (!u || u === 'head office') return null;
   return AREAS.find((a) => u.includes(a.name.toLowerCase()))?.id ?? 'jakarta';
 }
-const UNIT_OF = new Map(DEMO_ORG.map((u) => [u.name, u.unit]));
 /** The area of a person of the demo directory; null for a person of no area (the Administrator at the head office); a name that is not in the directory is read as Jakarta, where the demo branch is. */
-export const userArea = (name: string): string | null => (UNIT_OF.has(name) ? unitArea(UNIT_OF.get(name)!) : 'jakarta');
+export const userArea = (name: string): string | null => { const u = currentOrg().find((x) => x.name === name); return u ? unitArea(u.unit) : 'jakarta'; };
 /** The area of a customer: the area of his RM. */
 export const custArea = (c: { rm: string }): string => userArea(c.rm) ?? 'jakarta';
 /** The areas of a rule; a rule without the field applies to every area. */

@@ -5633,5 +5633,12 @@
  "sr.e.area": "A rule of your own is for your area only.",
  "sr.area.ph": "Select areas",
  "sr.area.hintA": "Where the rule applies. The areas come from Core Banking and cannot be changed here. All areas applies everywhere.",
- "sr.area.hintP": "Your area. The rule applies to the customers of your area only."
+ "sr.area.hintP": "Your area. The rule applies to the customers of your area only.",
+ "dpk.t": "Demo branch of Depok",
+ "dpk.d": "A second area for the demo: a Branch Manager and three RMs of Depok who can sign in, twelve customers with their opportunities (four customers have several), transactions and contacts. Off by default; the base data and the other rules do not change.",
+ "dpk.sw": "Use the demo branch of Depok",
+ "dpk.t.on": "The demo branch of Depok is on.",
+ "dpk.t.off": "The demo branch of Depok is off.",
+ "dpk.n": "{c} customers and {o} opportunities of Depok.",
+ "lg.a.srdepokpack": "Turned the demo branch of Depok on or off"
 }

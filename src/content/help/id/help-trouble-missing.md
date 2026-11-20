@@ -5,7 +5,7 @@ roles: [rm, sup, mkt]
 topic: trouble
 order: 20
 related: [help-report]
-checked: 2.145.0
+checked: 2.146.0
 ---
 Kora menampilkan catatan yang boleh dilihat peran Anda (**scope** Anda):
 

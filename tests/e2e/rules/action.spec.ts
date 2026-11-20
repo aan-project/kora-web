@@ -32,7 +32,7 @@ for (const [vp, theme] of [[D, 'light'], [M, 'dark']] as const) {
     await expect(adm.getByRole('tab', { name: /^Needs my action/ })).toHaveCount(0); await expect(adm.locator('#ktbl-sr tr.tr-act')).toHaveCount(0);
     for (const p of [sup, adm]) expect(errors.get(p)).toEqual([]);
   });
-  test(`[AC-03] ${vp.width} ${theme}: the menu item Signal rules has the count; it follows the approval: Administrator sees it after the Branch Manager approves`, async ({ context }) => {
+  test(`[AC-02] ${vp.width} ${theme}: the menu item Signal rules has the count; it follows the approval: Administrator sees it after the Branch Manager approves`, async ({ context }) => {
     const sup = await newPage(context, 'sup', vp, theme); await sup.goto('/#/home'); await expect(sup.getByTestId('route')).toBeVisible({ timeout: 20000 });
     const link = (p: Page) => (vp.width <= 640 ? p.locator('nav.bn') : p.locator('aside')).getByRole('link', { name: /Signal rules|Rules/ });
     if (vp.width > 640) await expect(link(sup).first()).toContainText('1');

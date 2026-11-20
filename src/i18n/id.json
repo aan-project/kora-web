@@ -5633,5 +5633,12 @@
  "sr.e.area": "Rule Anda hanya untuk area Anda.",
  "sr.area.ph": "Pilih area",
  "sr.area.hintA": "Tempat rule berlaku. Daftar area berasal dari Core Banking dan tidak dapat diubah di sini. Semua area berlaku di mana saja.",
- "sr.area.hintP": "Area Anda. Rule hanya berlaku untuk nasabah di area Anda."
+ "sr.area.hintP": "Area Anda. Rule hanya berlaku untuk nasabah di area Anda.",
+ "dpk.t": "Cabang demo Depok",
+ "dpk.d": "Area kedua untuk demo: Branch Manager dan tiga RM Depok yang dapat masuk, dua belas nasabah beserta peluangnya (empat nasabah punya beberapa peluang), transaksi, dan kontak. Mati secara bawaan; data dasar dan rule lain tidak berubah.",
+ "dpk.sw": "Pakai cabang demo Depok",
+ "dpk.t.on": "Cabang demo Depok aktif.",
+ "dpk.t.off": "Cabang demo Depok nonaktif.",
+ "dpk.n": "{c} nasabah dan {o} peluang Depok.",
+ "lg.a.srdepokpack": "Mengaktifkan atau menonaktifkan cabang demo Depok"
 }

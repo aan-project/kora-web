@@ -478,10 +478,10 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | int-menu-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
 | int-menu-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
 | int-menu-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-page-entities-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-page-entities-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-page-entities-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
-| int-page-entities-phone-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
+| int-page-entities-desktop-dark.png | rapi | 2.146.0 AR-07, direkam ulang dengan izin owner (2026-11-20): kartu Demo branch of Depok; desktop-light dan phone-dark dibuka dan diperiksa, dua lainnya mengikuti |
+| int-page-entities-desktop-light.png | rapi | 2.146.0 AR-07, direkam ulang dengan izin owner (2026-11-20): kartu Demo branch of Depok; desktop-light dan phone-dark dibuka dan diperiksa, dua lainnya mengikuti |
+| int-page-entities-phone-dark.png | rapi | 2.146.0 AR-07, direkam ulang dengan izin owner (2026-11-20): kartu Demo branch of Depok; desktop-light dan phone-dark dibuka dan diperiksa, dua lainnya mengikuti |
+| int-page-entities-phone-light.png | rapi | 2.146.0 AR-07, direkam ulang dengan izin owner (2026-11-20): kartu Demo branch of Depok; desktop-light dan phone-dark dibuka dan diperiksa, dua lainnya mengikuti |
 | int-page-outbox-desktop-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
 | int-page-outbox-desktop-light.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |
 | int-page-outbox-phone-dark.png | rapi | 2.13 DI-10, dibuka dan diperiksa (2026-11-02); int-page-sources-phone-light dibuat ulang sekali karena font ikon belum termuat |

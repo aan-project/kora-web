@@ -63,8 +63,8 @@ describe('the soft row [AC-02]', () => {
   });
 });
 
-describe('the count on the menu [AC-03]', () => {
-  it('[AC-03] the menu item Signal rules counts what waits for the person and shows nothing with none; the tip exists in English and Indonesian', () => {
+describe('the count on the menu [AC-02]', () => {
+  it('[AC-02] the menu item Signal rules counts what waits for the person and shows nothing with none; the tip exists in English and Indonesian', () => {
     expect(navCount('rules', 'sup', WHO.sup!, S0.OPPS, S0.ACTS, srSeed())).toBe(1); expect(navCount('rules', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, srSeed())).toBe(0);
     expect(navCount('rules', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, approved())).toBe(1); expect(navCount('rules', 'mkt', WHO.mkt!, S0.OPPS, S0.ACTS, srSeed())).toBe(1);
     expect(srActionCount(srSeed(), 'rm', WHO.rm!)).toBe(0); expect(navCount('opportunities', 'adm', WHO.adm!, S0.OPPS, S0.ACTS, srSeed())).toBe(0);   // the other items are as before
