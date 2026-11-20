@@ -5,7 +5,7 @@ roles: [mkt]
 topic: flow
 order: 20
 related: [mkt-brief]
-checked: 2.146.0
+checked: 2.147.0
 ---
 Di **Marketing Workspace**, **Build audience** memungkinkan Anda memilih kriteria dan melihat nasabah mana yang cocok, serta alasan masing-masing disertakan. Simpan hasilnya sebagai **segmen** agar dapat dipakai lagi.
 

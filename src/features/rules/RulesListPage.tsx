@@ -46,7 +46,7 @@ export function RulesListPage({ dtLib }: { dtLib?: DtLib | null }) {
     (['sr'] as const).forEach((pre) => { const pages = pageOf(srKitList(pre, S[pre], ctx), S[pre].page, S[pre].rpp).pages; if (S[pre].page > pages) set(pre, { page: pages }); });
   });
   if (!R || !ctx) return null;
-  const menuItems = (id: string) => srMenuItems(R.rules.find((r) => r.id === id), ctx.role, ctx.actor);
+  const menuItems = (id: string) => srMenuItems(R.rules.find((r) => r.id === id), ctx.role, ctx.actor, R.rules);
   const visible = () => menuItems(menu ? menu.id : '').filter((x) => roleHas(role, permOf(x[0])));
   const actions = (pre: SrKitPre): RulesKitActions => {
     const O = S[pre], pages = pageOf(srKitList(pre, O, ctx), O.page, O.rpp).pages;

@@ -1,5 +1,6 @@
 // The Signal rules & data card of every Home (rule HM-03, owner decision 2026-11-03): what the rules, the daily run and the source systems mean for the signed-in person today.
 // Pure: it reads the rules, the demo records, the state of the daily run and the state of the sources it is given; the card (features/home/HomeRulesCard.tsx) words it.
+import { srSubstitute } from '../rules/sub.ts';
 import type { SeedData } from '../data/types.ts';
 import { intRows, type IntState } from '../integration/status.ts';
 import { srEval, type SrRule } from '../rules';
@@ -25,7 +26,7 @@ const OWN_ORDER: Record<HomeRuleOwn['st'], number> = { rejected: 0, draft: 1, pr
 
 export function homeRules(role: RoleKey, sessName: string | null, rules: readonly SrRule[], d: SeedData, run: RunState, int: IntState, today: string, max = 3): HomeRulesView {
   const data = { CUS: d.CUS, OPPS: d.OPPS, TXN: d.TXN, INT: int };
-  const liveRules = rules.filter((r) => r.status === 'active');
+  const liveRules = srSubstitute(rules).filter((r) => r.status === 'active');
   const live = liveRules.map((r): HomeRuleLive => {
     const all = ROLES[role].scope === 'none', rows = srEval(r, data).rows.filter((x) => all || inScope(role, (x.c as { rm: string }).rm, sessName));   // a role without a data scope (the Administrator) sees every customer, as in the result (rule DT-13)
     return { id: r.id, name: r.name, n: rows.length, open: rows.filter((x) => !!x.ex).length };

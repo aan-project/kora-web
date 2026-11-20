@@ -5640,5 +5640,11 @@
  "dpk.t.on": "Cabang demo Depok aktif.",
  "dpk.t.off": "Cabang demo Depok nonaktif.",
  "dpk.n": "{c} nasabah dan {o} peluang Depok.",
- "lg.a.srdepokpack": "Mengaktifkan atau menonaktifkan cabang demo Depok"
+ "lg.a.srdepokpack": "Mengaktifkan atau menonaktifkan cabang demo Depok",
+ "tbl.srSub": "Usulkan sub rule",
+ "sr.sub.name": "{n} ({a})",
+ "sr.sub.note": "Sub rule dari {id} untuk {a}",
+ "sr.toast.sub": "Sub rule {id} dibuat sebagai draf",
+ "sr.e.nosub": "Sub rule hanya dapat dibuat dari rule aktif milik Admin yang berlaku di area Anda dan belum punya sub rule untuk area itu",
+ "lg.a.srsub": "Mengusulkan sub rule dari rule Admin"
 }

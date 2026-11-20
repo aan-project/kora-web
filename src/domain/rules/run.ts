@@ -1,6 +1,7 @@
 // Signal rules, the daily run (rules RN-01 to RN-13, owner decision 2026-10-27): live rules are evaluated on the demo customers and produce Signals and Opportunities.
 // Pure: no React, no DOM, no storage, no random value, no clock. The business date is an argument; the facts of the demo data are relative to "today", so the run sets the demo clock to
 // that date while it computes and puts it back before it returns (also when it throws). The same input gives the same output; the input is never mutated.
+import { srSubstitute } from './sub.ts';
 import { TODAY, dAdd } from '../data/dates.ts';
 import { RANK } from '../data/derive.ts';
 import { holdings } from '../data/seed.ts';
@@ -65,7 +66,7 @@ export function impactOf(rule: Pick<SrRule, 'id' | 'ver' | 'name'>, ev: Pick<SrE
 export function runImpact(rules: readonly SrRule[], d: SrData, date: string, fx: SrFx = SR_NOFX, ext?: XsRunIn): IntImpact[] {
   if (!d.INT) return [];
   const prev = TODAY; setToday(date);
-  try { return [...rules.filter((r) => runIsLive(r, date)).slice().sort((a, b) => (a.id < b.id ? -1 : 1)).flatMap((r) => impactOf(r, srEval(r, d, {}, fx))), ...extImpact(d, date, ext)]; } finally { setToday(prev); }
+  try { return [...srSubstitute(rules).filter((r) => runIsLive(r, date)).slice().sort((a, b) => (a.id < b.id ? -1 : 1)).flatMap((r) => impactOf(r, srEval(r, d, {}, fx))), ...extImpact(d, date, ext)]; } finally { setToday(prev); }
 }
 /** Rule XS-07: the external events that wait because their source is not connected, one row per source (the number is events, not customers). */
 export function extImpact(d: Pick<SrData, 'INT'>, date: string, ext?: XsRunIn): IntImpact[] {
@@ -145,7 +146,7 @@ function extPass(inp: RunInput, d: SrData, cfg: RunConfig, date: string, cands: 
 
 function compute(inp: RunInput): RunOut {
   const date = inp.date, cfg: RunConfig = { ...RUN_CFG, ...inp.config }, d = inp.d, fx = inp.fx ?? SR_NOFX, rid = runId(date), confirm = new Set(inp.confirm ?? []);
-  const live = inp.rules.filter((r) => runIsLive(r, date) && (!inp.only || inp.only.includes(r.id))).slice().sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const live = srSubstitute(inp.rules).filter((r) => runIsLive(r, date) && (!inp.only || inp.only.includes(r.id))).slice().sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const res: RunRuleRes[] = [], notEvaluable: RunNe[] = [], held: RunHeld[] = [], skippedActive: RunSkip[] = [], skippedCooldown: RunSkip[] = [], cands = new Map<string, Cand>(), rcSkipped: RunRcSkip[] = [];
   const resOf = new Map<string, RunRuleRes>(), impact: IntImpact[] = [];
 

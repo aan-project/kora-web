@@ -59,7 +59,7 @@ export interface SrHist { v: number; date: string; by: string; au: string; act: 
 export interface SrRule extends SrContent {
   id: string; kind: string; status: string; ver: number; owner: string; ownerRole: string; created: string; updated: string; note: string; rej: string;
   hist: SrHist[]; ev: SrEvent[]; rev: (SrContent & Record<string, any>) | null; conds: { f: string; op: string; v: string }[]; mode: 'all' | 'any';
-  submitted?: { by: string; at: string } | null; /** the rejection of a proposal by an Administrator (rule RL-03): the reason is required; `csig` is the content at that moment (resubmitting it unchanged is refused) */ dec?: { kind: string; by: string; at: string; reason: string; sig?: string; csig?: string } | null;
+  /** rule SB-01: the id of the rule of the Administrator this rule is a sub rule of (one Branch Manager, one area); the sub rule replaces its parent in that area once published */ parent?: string; submitted?: { by: string; at: string } | null; /** the rejection of a proposal by an Administrator (rule RL-03): the reason is required; `csig` is the content at that moment (resubmitting it unchanged is refused) */ dec?: { kind: string; by: string; at: string; reason: string; sig?: string; csig?: string } | null;
   [k: string]: any;
 }
 

@@ -5,7 +5,7 @@ roles: [sup]
 topic: start
 order: 10
 related: [help-trouble-missing, help-glossary-kora]
-checked: 2.146.0
+checked: 2.147.0
 ---
 Anda bekerja dengan **tim** Anda (scope: team): para RM di bawah Anda, pada kedalaman organisasi berapa pun.
 
@@ -16,6 +16,7 @@ Anda bekerja dengan **tim** Anda (scope: team): para RM di bawah Anda, pada keda
 - **Signal rules**: setujui atau tolak rule yang diusulkan orang lain, dengan alasan saat menolak. Anda tidak pernah memutuskan usulan Anda sendiri. Setelah Anda menyetujui sebuah rule, Administrator yang menerbitkannya.
 - **Perlu tindakan saya**: di Signal rules, muncul tab dengan angka selama ada usulan yang menunggu keputusan Anda, dan angka yang sama tampil di menu. Barisnya berlatar lembut dan bertuliskan "Menunggu persetujuan Anda".
 - **Area**: sebuah rule berlaku untuk satu area. Anda membuat dan menyetujui rule hanya untuk area Anda, dan tidak melihat rule area lain.
+- **Sub rule**: pada rule buatan Admin untuk beberapa area, pilih "Usulkan sub rule" untuk menyesuaikannya dengan area Anda. Admin yang menyetujui dan menerbitkannya, lalu sub rule menggantikan rule asli hanya di area Anda.
 - **My activity**: tab Team menampilkan semua yang dikerjakan orang di cabang Anda, di setiap kategori, dan Anda dapat mengekspornya.
 - **Pengingat**: Anda diberi tahu bila permintaan eksekusi tim Anda terlambat.
 

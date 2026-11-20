@@ -34,7 +34,7 @@ export const srVisibleList = (c: SrListCtx): SrRule[] => srSeedView(c.rules, c.f
 /** srNeedsMe: waiting for this user's action: a proposal for a Branch Manager (not their own), an approved rule for an Administrator to publish, a draft or a rejected proposal for its owner (rules RL-02, RL-03). */
 export function srNeedsMe(r: SrRule, role: RoleKey, actor: string): boolean {
   const w = srWork(r); if (!w) return false;
-  return (roleHas(role, 'sig.approve') && w.status === 'proposed' && srProposer(w) !== actor) || (roleHas(role, 'sig.publish') && w.status === 'approved') || (w.owner === actor && ['rejected', 'draft'].includes(w.status) && roleHas(role, 'sig.propose'));
+  return (roleHas(role, 'sig.approve') && !r.parent && w.status === 'proposed' && srProposer(w) !== actor) || (!!r.parent && roleHas(role, 'sig.publish') && w.status === 'proposed') || (roleHas(role, 'sig.publish') && w.status === 'approved') || (w.owner === actor && ['rejected', 'draft'].includes(w.status) && roleHas(role, 'sig.propose'));
 }
 
 /** Rule AC-01 (owner decision 2026-11-20): what a rule waits for from THIS person. `approve`: a proposal of someone else for a Branch Manager; `publish`: an approved rule for an Administrator; `revise`: a rejected proposal of its owner. A draft is the owner's own work and is not an action. */

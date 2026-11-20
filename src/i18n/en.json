@@ -5640,5 +5640,11 @@
  "dpk.t.on": "The demo branch of Depok is on.",
  "dpk.t.off": "The demo branch of Depok is off.",
  "dpk.n": "{c} customers and {o} opportunities of Depok.",
- "lg.a.srdepokpack": "Turned the demo branch of Depok on or off"
+ "lg.a.srdepokpack": "Turned the demo branch of Depok on or off",
+ "tbl.srSub": "Propose a sub rule",
+ "sr.sub.name": "{n} ({a})",
+ "sr.sub.note": "Sub rule of {id} for {a}",
+ "sr.toast.sub": "Sub rule {id} created as a draft",
+ "sr.e.nosub": "A sub rule can be made only of a live rule of the Administrator that applies in your area and has no sub rule for it yet",
+ "lg.a.srsub": "Proposed a sub rule of a rule of the Administrator"
 }

@@ -5,7 +5,7 @@ roles: [mkt]
 topic: flow
 order: 30
 related: [mkt-segments]
-checked: 2.146.0
+checked: 2.147.0
 ---
 An **engagement brief** plans a campaign for one saved segment: its name, objective, channel and period.
 

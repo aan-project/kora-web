@@ -5,7 +5,7 @@ roles: [sup]
 topic: start
 order: 10
 related: [help-trouble-missing, help-glossary-kora]
-checked: 2.146.0
+checked: 2.147.0
 ---
 You work with your **team** (scope: team): the RMs under you, at any depth of the organisation.
 
@@ -16,6 +16,7 @@ You work with your **team** (scope: team): the RMs under you, at any depth of th
 - **Signal rules**: approve or reject the rules that other people propose, with a reason when you reject. You never decide on your own proposal. After you approve a rule, an Administrator publishes it.
 - **Needs my action**: on Signal rules, a tab with a count appears while a proposal waits for your decision, and the same number shows on the menu. Those rows have a soft tint and say "Waiting for your approval".
 - **Area**: a rule is for one area. You make and approve rules for your own area only, and you do not see rules of other areas.
+- **Sub rule**: on a rule the Administrator made for several areas, use "Propose a sub rule" to adapt it to your area. The Administrator approves and publishes it, and from then on it replaces the original rule in your area only.
 - **My activity**: the Team tab shows everything the people of your branch did, in every category, and you can export it.
 - **Reminders**: you are told when an execution request of your team is overdue.
 

@@ -8,7 +8,7 @@ import { fill } from '../../i18n/fill.ts';
 import type { DemoUser } from '../admin/users.ts';
 import { statusOf } from '../admin/usersState.ts';
 import { nextId } from '../marketing/seed.ts';
-import { inAreas, ruleAreas, userArea } from '../areas/areas.ts';
+import { areaName, inAreas, ruleAreas, userArea } from '../areas/areas.ts';
 import { roleHas } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 import type { Product } from '../rx/catalog.ts';
@@ -16,6 +16,7 @@ import { rcEqual } from './recommendation.ts';
 import { srEval, SR_NOFX, type SrData, type SrEval, type SrFx } from './eval.ts';
 import { SR_LV, SR_WF, srApply, srClone, srContent, srContentDiff, srDerive, srRekey, type SrRule } from './model.ts';
 import { srSeed } from './seed.ts';
+import { srSubEligible } from './sub.ts';
 import { srEv, srErr, srFindings, srForm, srJumpErr, srReady, type SrFormState } from './validate.ts';
 
 export interface SrLogReq { cat: string; a: string; o: { t: 'sr'; id: string }; m: Record<string, unknown> | null; d: [string, string, string][] | null; ok: boolean; who: string }
@@ -37,7 +38,9 @@ export const srAreasOf = (r: SrRule): readonly string[] => ruleAreas((r.rev as {
 export const srAreaOk = (r: SrRule, role: RoleKey, actor: string): boolean => srSeeAll(role) || inAreas(srAreasOf(r), userArea(actor)) || inAreas(ruleAreas(r), userArea(actor));
 export const srVisible = (r: SrRule, role: RoleKey, actor: string): boolean => srAreaOk(r, role, actor) && (srSeeAll(role) || ['active', 'paused', 'scheduled'].includes(r.status) || r.owner === actor || !!(r.rev && r.rev.owner === actor) || srSeenByApprover(r, role));
 /** Rule AR-05: a Branch Manager decides on a proposal of someone else for his area, never on a rule made by the Administrator (the Administrator publishes it directly). */
-export const srCanDecide = (r: SrRule, role: RoleKey, actor: string): boolean => { const w = srWork(r); return !!w && roleHas(role, 'sig.approve') && w.status === 'proposed' && w.ownerRole !== 'adm' && srProposer(w) !== actor && srAreaOk(r, role, actor); };
+export const srCanDecide = (r: SrRule, role: RoleKey, actor: string): boolean => { const w = srWork(r); if (!w || w.status !== 'proposed' || srProposer(w) === actor) return false; if (r.parent) return roleHas(role, 'sig.publish'); return roleHas(role, 'sig.approve') && w.ownerRole !== 'adm' && srAreaOk(r, role, actor); };   // rule SB-02: a sub rule is decided by the Administrator, never by a Branch Manager
+/** The permission that decides a proposal: the Administrator for a sub rule (rule SB-02), the Branch Manager for every other rule (rule RL-02). */
+const srDecidePerm = (r: SrRule | undefined): string => (r && r.parent ? 'sig.publish' : 'sig.approve');
 /** Rule AR-05: what the Administrator can publish: an approved rule, or a rule the Administrator made (no approval). */
 export const srPublishable = (r: SrRule): boolean => { const w = srWork(r); return !!w && (w.status === 'approved' || (w.ownerRole === 'adm' && ['draft', 'proposed'].includes(w.status))); };
 /** Rule RL-02: the person who proposed the work item (the one who sent it for approval; the owner when that is not stored). Nobody approves or rejects what they proposed themselves. */
@@ -62,7 +65,7 @@ export function srCanDelete(r: SrRule, role: RoleKey, actor: string): boolean {
 }
 
 /** Row menu items: [action, icon]. */
-export function srMenuItems(r: SrRule | undefined, role: RoleKey, actor: string): [string, string][] {
+export function srMenuItems(r: SrRule | undefined, role: RoleKey, actor: string, rulesOf: readonly SrRule[] = []): [string, string][] {
   if (!r) return [];
   const L: [string, string][] = [], w = srWork(r), st = w ? w.status : '';
   if (srCanEdit(r, role, actor)) L.push([w ? 'srEdit' : (['active', 'paused'].includes(r.status) ? 'srPropose' : 'srEdit'), 'edit']);
@@ -71,6 +74,7 @@ export function srMenuItems(r: SrRule | undefined, role: RoleKey, actor: string)
   if (w && w.owner === actor && st === 'proposed' && roleHas(role, 'sig.propose')) L.push(['srWithdraw', 'undo']);
   if (r.rev && (r.rev.owner === actor || roleHas(role, 'sig.publish')) && ['draft', 'rejected'].includes(r.rev.status)) L.push(['srDiscard', 'delete_outline']);
   if (srCanDelete(r, role, actor)) L.push(['srDelete', 'delete']);   // rule RL-08
+  if (roleHas(role, 'sig.approve') && r.status === 'active' && srSubEligible(r as never, rulesOf, userArea(actor))) L.push(['srSub', 'call_split']);   // rule SB-01
   if (roleHas(role, 'sig.propose') && r.status !== 'archived') L.push(['srDup', 'content_copy']);
   if (roleHas(role, 'sig.publish') && ['active', 'paused'].includes(r.status)) L.push([r.status === 'active' ? 'srPause' : 'srResume', r.status === 'active' ? 'pause_circle' : 'play_circle']);
   if (roleHas(role, 'sig.publish') && r.status === 'scheduled') L.push(['srActivate', 'play_circle']);
@@ -132,8 +136,7 @@ export function srPublishApply(id: string, c: SrCtx): SrOut {
 /* ---------------- approval of a proposal (rule RL-02) ---------------- */
 /** A Branch Manager approves a proposal; the Administrator publishes it afterwards. Nobody approves their own proposal (rule RL-06). Synchronous checks; null when the page may go on to the fake API call. */
 export function srApproveCheck(id: string, c: SrCtx): SrOut | null {
-  const d = perm(c, 'sig.approve'); if (d) return d;
-  const r = byId(c, id), w = r && srWork(r);
+  const r = byId(c, id), w = r && srWork(r), d = perm(c, srDecidePerm(r)); if (d) return d;
   if (!r || !srVisible(r, c.role, c.actor)) return { ok: false, toast: { key: 'sr.goneT', danger: true }, logs: [] };
   if (!w || w.status !== 'proposed') return { ok: false, err: 'trans', logs: [], render: true };
   if (srProposer(w) === c.actor) return { ok: false, err: 'self', toast: { key: 'sr.e.self', danger: true }, logs: [log(c, 'deny', 'srapprove', id, { why: 'own proposal' }, null, false)], render: true };
@@ -150,8 +153,7 @@ export function srApproveApply(id: string, c: SrCtx): SrOut {
 /* ---------------- rejection of a proposal (rule RL-03) ---------------- */
 /** A Branch Manager rejects a proposal with a reason (required; rule RL-03). The proposer sees the reason, revises the rule and sends it again. Nobody rejects their own proposal (rule RL-06). */
 export function srRejectCheck(id: string, reason: string, c: SrCtx): SrOut | null {
-  const d = perm(c, 'sig.approve'); if (d) return d;
-  const r = byId(c, id), w = r && srWork(r);
+  const r = byId(c, id), w = r && srWork(r), d = perm(c, srDecidePerm(r)); if (d) return d;
   if (!r || !srVisible(r, c.role, c.actor)) return { ok: false, toast: { key: 'sr.goneT', danger: true }, logs: [] };
   if (!w || w.status !== 'proposed') return { ok: false, err: 'trans', logs: [], render: true };
   if (srProposer(w) === c.actor) return { ok: false, err: 'self', toast: { key: 'sr.e.self', danger: true }, logs: [log(c, 'deny', 'srreject', id, { why: 'own proposal' }, null, false)], render: true };
@@ -204,6 +206,20 @@ export function srDelete(id: string, c: SrCtx): SrOut {
   }
   c.rules.splice(c.rules.indexOf(r), 1);
   return { ok: true, logs: [log(c, 'biz', 'srdelete', id, { name: r.name, st: r.status }, null, true)], toast: { key: 'sr.toast.delete', vars: { n: r.name } }, nav: '#/rules', render: true };
+}
+/** Rule SB-01: a Branch Manager makes a draft sub rule of a live rule of the Administrator, for his own area (a copy of the parent with the area locked to his; the editor opens on it). */
+export function srSub(id: string, c: SrCtx): SrOut {
+  const d = perm(c, 'sig.approve'); if (d) return d;
+  const r = byId(c, id); if (!r || !srVisible(r, c.role, c.actor)) return srGone();
+  const area = userArea(c.actor);
+  if (!area || !srSubEligible(r as never, c.rules, area)) return { ok: false, toast: { key: 'sr.e.nosub', danger: true }, logs: [log(c, 'deny', 'srsub', id, { why: 'not eligible' }, null, false)], render: true };
+  const C = srContent(r) as any, an = areaName(area); let nm = fill(T(c, 'sr.sub.name'), { n: r.name, a: an }), i = 1;
+  while (c.rules.some((x) => x.name.toLowerCase() === nm.toLowerCase())) nm = fill(T(c, 'sr.sub.name'), { n: r.name, a: an }) + ' ' + (++i);
+  const tree = srRekey(srClone(C.tree));
+  const n: SrRule = Object.assign(C, { id: nextId('SRL', c.rules), name: nm, tree, kind: 'signal', status: 'draft', ver: 0, owner: c.actor, ownerRole: c.role, created: TODAY, updated: TODAY, note: '', rej: '', hist: [], ev: [], rev: null, parent: r.id, areas: [area] });
+  n.ev = [{ at: TODAY, by: c.actor, role: c.role, act: 'created', v: 0, note: fill(T(c, 'sr.sub.note'), { id: r.id, a: an }), k: 'draft', ...(c.tm ? { tm: c.tm } : {}) }]; srDerive(n);
+  c.rules.push(n);
+  return { ok: true, logs: [log(c, 'biz', 'srsub', n.id, { parent: r.id, area }, null, true)], toast: { key: 'sr.toast.sub', vars: { id: n.id } }, nav: '#/rules/' + n.id + '/edit' };
 }
 export function srWithdraw(id: string, c: SrCtx): SrOut {
   const d = perm(c, 'sig.propose'); if (d) return d;

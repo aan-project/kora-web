@@ -5,7 +5,7 @@ roles: [mkt]
 topic: flow
 order: 20
 related: [mkt-brief]
-checked: 2.146.0
+checked: 2.147.0
 ---
 In the **Marketing Workspace**, **Build audience** lets you choose criteria and see which customers match, and why each was included. Save the result as a **segment** so you can reuse it.
 

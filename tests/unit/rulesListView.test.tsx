@@ -60,7 +60,7 @@ function body(c: Case): ReactElement | null {
     return kd === 'kfilter' ? <RulesFilterDrawer pre={pre} state={kit[pre]} onFilter={noop} onReset={noop} onClose={noop} /> : <RulesColsDrawer pre={pre} state={kit[pre]} onToggle={noop} onReset={noop} onClose={noop} />;
   }
   if (c.menu) {
-    const items = srMenuItems(rules.find((r) => r.id === c.menu), c.role, c.name).filter((x) => roleHas(c.role, permOf(x[0])));
+    const items = srMenuItems(rules.find((r) => r.id === c.menu), c.role, c.name).filter((x) => x[0] !== 'srSub' && roleHas(c.role, permOf(x[0])));   // DS 2.147 (AR-05): the item Propose a sub rule is new, the prototype has none
     return <ActionMenu pos={{ id: c.menu, top: 120, right: 40 }} items={items} perm={(a) => can(c.role, permOf(a))} danger={['dismiss', 'archive', 'cancelBrief', 'srDiscard', 'srArchive', 'srReject']} onPick={noop} onClose={noop} />;
   }
   if (c.cf) { const cf = c.cf as SrConfirm, r = cf.id ? rules.find((x) => x.id === cf.id) : null; return <RulesConfirm cf={cf} name={r ? r.name : ''} onOk={noop} onCancel={noop} />; }

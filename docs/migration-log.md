@@ -1404,3 +1404,4 @@ Kartu Riwayat respons di Overview Customer 360 dan saran kanal dan jam di Take A
 
 - Tests (2026-11-20, 2.146.0, rules AR-07, AR-08): the pack of Depok is off in every oracle golden and every test that does not switch it on, so no golden changed; `tests/unit/rules/depok.rules.test.tsx` switches it on and off and leaves it off. The page of the entities of Data & Integration has one card more (a visual baseline changes). Not built: the sub rules (2b).
 - 2.146.0: 4 baseline visual int-page-entities-* direkam ulang (izin owner 2026-11-20) karena kartu paket demo Depok pada halaman Entity pack.
+- 2.147.0: sub rules (AR-05); no golden or baseline changes; `tests/unit/rulesListView.test.tsx` leaves the new row menu item srSub out of the comparison with the oracle (the prototype has none); the parent is changed only by a live sub rule, and the seed has none.

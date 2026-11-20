@@ -19,7 +19,7 @@ import { FT_PACK_PERM, ftApplyPack, ftData, ftPackOn, ftRepo } from '../../domai
 import { writeRunRaw } from '../../domain/rules/runStore.ts';
 import type { RxWeights } from '../../domain/rx/weights.ts';
 import {
-  srPackDelete, srPackLoad, srPackRules, srScopedRules, clearRules, clearRunState, emptyRunState, PERF_DEFAULTS, PERF_TH_KEYS, perfCfgOf, perfImpact, runThSig, runThresholdsApply, runAdvance, runConfirm, runExternal, runDefaultScore, runEvents, runIgnore, runApplySim, runOverlayOf, runPerf, runPerfStep, runSimulate, runToday, loadRunState, saveRunState, dropOldCfg, saveRules, saveTips, srGone, srActivate, srArchive, srRejectApply, srApproveCheck, srApproveApply, srRejectCheck, srDiscard, srDelete, srDup, srPublishApply, srPublishCheck, srResetCheck, srResetLog, srRestore, srSeed, srSeedMemoReset,
+  srPackDelete, srPackLoad, srPackRules, srScopedRules, clearRules, clearRunState, emptyRunState, PERF_DEFAULTS, PERF_TH_KEYS, perfCfgOf, perfImpact, runThSig, runThresholdsApply, runAdvance, runConfirm, runExternal, runDefaultScore, runEvents, runIgnore, runApplySim, runOverlayOf, runPerf, runPerfStep, runSimulate, runToday, loadRunState, saveRunState, dropOldCfg, saveRules, saveTips, srGone, srActivate, srArchive, srRejectApply, srApproveCheck, srApproveApply, srRejectCheck, srDiscard, srDelete, srDup, srSub, srPublishApply, srPublishCheck, srResetCheck, srResetLog, srRestore, srSeed, srSeedMemoReset,
   srToggle, srWithdraw, srActor, srCanEdit, srVisible, srInit, srSaveCheck, srSaveApply, srErr, srForm, srDirty, srJumpErr, srDelNode, SR_LV,
   type EdCtx, type PerfCfg, type PerfImpact, type PerfThresholds, type PerfView, type RunCmd, type RunCtx, type RunRecord, type RunState, type SrCtx, type SrEditorState, type SrOut, type SrRule, type SrSaveKind,
 } from '../../domain/rules';
@@ -164,7 +164,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     go('signal-rule-detail').then(() => { setSrv({ busy: false, reason: '', touched: false }); handle(srRejectApply(id, reason, ctx())); }, fail);
   }, [ctx, handle, setSrv, go, fail]);
   const cmd = useCallback(<A extends unknown[]>(f: (...a: [...A, SrCtx]) => SrOut) => (...a: A) => handle(f(...a, ctx())), [ctx, handle]);
-  const toggle = cmd(srToggle), activate = cmd(srActivate), archive = cmd(srArchive), discard = cmd(srDiscard), del = cmd(srDelete), withdraw = cmd(srWithdraw), restore = cmd(srRestore), dup = cmd(srDup);
+  const toggle = cmd(srToggle), activate = cmd(srActivate), archive = cmd(srArchive), discard = cmd(srDiscard), del = cmd(srDelete), withdraw = cmd(srWithdraw), restore = cmd(srRestore), dup = cmd(srDup), subRule = cmd(srSub);
 
   const reset = useCallback(() => {
     const c = ctx(), d = srResetCheck(c); if (d) { handle(d); return; }
@@ -193,12 +193,13 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     else if (a === 'srPublish') publish(id);
     else if (a === 'srPause' || a === 'srResume') toggle(id);
     else if (a === 'srDup') dup(id);
+    else if (a === 'srSub') subRule(id);
     else if (a === 'srWithdraw') withdraw(id);
     else if (a === 'srDiscard') ask('discard', id);
     else if (a === 'srDelete') ask('delrule', id);
     else if (a === 'srArchive') ask('archive', id);
     else if (a === 'srActivate') activate(id);
-  }, [ctx, rules, handle, toast, t, goTab, publish, approve, toggle, dup, withdraw, ask, activate]);
+  }, [ctx, rules, handle, toast, t, goTab, publish, approve, toggle, dup, subRule, withdraw, ask, activate]);
 
   // a route change clears the confirmation and the detail view state (prototype srRoute, keyed like ui.lastKey); a route that is not the open editor is held back while the draft has unsaved changes (srLeaveGuard)
   const lastKey = useRef(routeKey()), ctxRef = useRef(ctx); ctxRef.current = ctx;
