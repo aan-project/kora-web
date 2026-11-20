@@ -1,4 +1,4 @@
-// Supervisor Home: the sets and numbers (prototype supHome / supRem) and the `h-status` chart options.
+// Branch Manager Home: the sets and numbers (prototype supHome / supRem) and the `h-status` chart options.
 import { withChart, type chartBase } from '../../design-system/adapters/chartBase.ts';
 import type { ChartOptions } from '../../design-system/adapters/chartTypes.ts';
 import type { Lang } from '../../i18n';
@@ -16,7 +16,7 @@ export interface SupFlags extends RmHomeFlags { noteam?: boolean }
 export const noActHi = (o: Opportunity, opps: readonly Opportunity[], acts: readonly Activity[]): boolean => isActive(o) && o.pri === 'high' && !acts.some((a) => a.oi === opps.indexOf(o));
 export const teamOf = (members: readonly string[], f: { noteam?: boolean }): readonly string[] => (f.noteam ? members.filter((m) => m !== 'Maya Putri' && m !== 'Dewi Lestari') : members);
 
-/** Rule RL-02 (owner decision 2026-11-01): the Supervisor Home counts the proposals of the person who is signed in. `waiting` (proposed, or approved and waiting for an Administrator to publish) and `rejected` are open proposals (a new rule or a revision of a published one) that the person owns,
+/** Rule RL-02 (owner decision 2026-11-01): the Branch Manager Home counts the proposals of the person who is signed in. `waiting` (proposed, or approved and waiting for an Administrator to publish) and `rejected` are open proposals (a new rule or a revision of a published one) that the person owns,
  *  `draft` the drafts not yet proposed, `published` the rules the person owns that went live (active, scheduled or paused). Only data that exists: the rule store; nothing here changes a rule or its evaluation. */
 export interface SupProposals { waiting: number; rejected: number; draft: number; published: number }
 export function supProposals(rules: readonly SrRule[], me: string): SupProposals {

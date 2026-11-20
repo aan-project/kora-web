@@ -38,7 +38,7 @@ export function auditList(all: readonly LogEntry[], G: AuditFilter, env: LogLabe
   return L;
 }
 export interface MyLogFilter { mper?: string; mcat?: string; mem?: string }
-/** My activity history: `team` = the supervisor's team tab. Returns the list and the categories offered in the filter. */
+/** My activity history: `team` = the Branch Manager's team tab. Returns the list and the categories offered in the filter. */
 export function mylogList(all: readonly LogEntry[], G: MyLogFilter, team: boolean, v: LogViewer): { L: readonly LogEntry[]; cats: readonly string[] } {
   let L: readonly LogEntry[] = all.filter((e) => (team ? v.team.includes(e.u) && (v.has('log.view.branch') || LG_TEAM.includes(e.cat)) : e.u === v.name && (v.has('log.view.all') || LG_OWN.includes(e.cat))));
   L = lgPer(L, G.mper || '7');
@@ -64,5 +64,5 @@ export function lgCsvFile(rows: readonly (readonly string[])[]): { csv: string; 
   const q = (v: string) => (/[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v);
   return { csv: '\ufeff' + rows.map((r) => r.map(q).join(',')).join('\n'), file: 'kora-activity-log-' + TODAY + '.csv' };
 }
-/** Home "latest activity": the user's own business entries (RM, Marketing) or the team's (Supervisor), newest five. */
+/** Home "latest activity": the user's own business entries (RM, Marketing) or the team's (Branch Manager), newest five. */
 export const homeLogList = (all: readonly LogEntry[], team: boolean, v: LogViewer): LogEntry[] => all.filter((e) => LG_TEAM.includes(e.cat) && (team ? v.team.includes(e.u) : e.u === v.name)).slice(0, 5);

@@ -11,7 +11,7 @@ checked: 2.143.0
 
 1. Buka **Marketing Workspace** dan pilih **Create brief**.
 2. Pilih segmen tersimpan dan isi brief. Anda dapat menyimpannya sebagai draf.
-3. **Submit for review.** Kora membuat **engagement request** untuk tim yang akan melaksanakannya; seorang supervisor meninjaunya.
+3. **Submit for review.** Kora membuat **engagement request** untuk tim yang akan melaksanakannya; seorang Branch Manager meninjaunya.
 4. Pantau statusnya di **Engagement requests**.
 
 Sebuah brief juga dapat dibatalkan.

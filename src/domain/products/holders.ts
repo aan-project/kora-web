@@ -1,5 +1,5 @@
 // Product catalogue, the customers who hold a product (rule PD-06): the holdings are DEMO data made from the product code and the customer id, so the same product always has the same holders.
-// What a person sees follows the scope of the role: an RM the own customers, a Supervisor the team (the whole subtree of the hierarchy), Marketing everyone; an Administrator (scope `none`) only the count and the total, no names.
+// What a person sees follows the scope of the role: an RM the own customers, a Branch Manager the team (the whole subtree of the hierarchy), Marketing everyone; an Administrator (scope `none`) only the count and the total, no names.
 import type { Customer } from '../data/types.ts';
 import { inScope, type AccessFlags } from '../roles/access.ts';
 import { ROLES, type RoleKey } from '../roles/roles.ts';

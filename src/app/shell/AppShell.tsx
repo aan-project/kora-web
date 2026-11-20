@@ -211,7 +211,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
           {roleNote !== null && (
             <Alert intent="warning" text={fill(t('role.invalid'), { v: roleNote })} onClose={clearRoleNote} />
           )}
-          {(pageAllowed(role, page.route) || (page.route === 'marketing' && page.arg === 'request' && roleHas(role, 'engagementRequest.review'))) && !scenarioDeny ? children :   /* the Supervisor reviews a request from Home: its page opens although Marketing is not in the menu (DS 2.67) */ <Restricted route={page.route} />}
+          {(pageAllowed(role, page.route) || (page.route === 'marketing' && page.arg === 'request' && roleHas(role, 'engagementRequest.review'))) && !scenarioDeny ? children :   /* the Branch Manager reviews a request from Home: its page opens although Marketing is not in the menu (DS 2.67) */ <Restricted route={page.route} />}
         </main>
       </div>
       <QaButton where="fl" />

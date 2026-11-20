@@ -257,7 +257,7 @@ function foldApproval(root: ParentNode) {
 
 export function canon(html: string): string {
   const t = document.createElement('template');
-  t.innerHTML = legacyApproval(legacyVars(html));   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
@@ -274,5 +274,5 @@ export function canon(html: string): string {
   foldButtonCounts(t.content);
   maskHoldings(t.content);
   maskRecSwitches(t.content);
-  return Array.from(t.content.childNodes).map(walk).join('');
+  return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }

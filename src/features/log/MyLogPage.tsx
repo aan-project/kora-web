@@ -1,4 +1,4 @@
-// The `mylog` route (prototype pageHead('mylog') + mylogView + the lgf / lgmore / lgsc handlers): the signed-in user's own activity; supervisors also see the team.
+// The `mylog` route (prototype pageHead('mylog') + mylogView + the lgf / lgmore / lgsc handlers): the signed-in user's own activity; Branch Managers also see the team.
 import { useRemembered } from '../../lib/listMemory';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';

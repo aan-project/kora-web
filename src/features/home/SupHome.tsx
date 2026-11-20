@@ -1,4 +1,4 @@
-// Supervisor Home (prototype supHome): hero -> KPIs -> team priority list -> workload / overdue -> requests -> RX monitor -> charts -> signals -> rail.
+// Branch Manager Home (prototype supHome): hero -> KPIs -> team priority list -> workload / overdue -> requests -> RX monitor -> charts -> signals -> rail.
 import { type MouseEventHandler, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import type { ChartCtor, ChartOptions } from '../../design-system/adapters/chartTypes';

@@ -1,9 +1,13 @@
-// The Branch Manager approves and the Administrator publishes a rule (rule RL-02, owner decision 2026-11-19), so some texts of the rule pages changed. The oracle goldens (the prototype's markup) keep the old words:
+// The Branch Manager approves and the Administrator publishes a rule (rule RL-02, owner decision 2026-11-19) and the word Supervisor became Branch Manager everywhere (owner decision 2026-11-20), so some texts changed. The oracle goldens (the prototype's markup) keep the old words:
 // a text that is compared with an oracle is read back with the old wording first. Generated from the changed keys of src/i18n; the new wording itself is guarded by tests/unit/rules/approval.rules.test.tsx.
 const PAIRS: readonly (readonly [string, string])[] = [
  [
   "Approve or reject rule proposals",
   "Approve, reject or request changes"
+ ],
+ [
+  "Record why no recommendation is taken now. The decision stays on the opportunity for your Branch Manager.",
+  "Record why no recommendation is taken now. The decision stays on the opportunity for your supervisor."
  ],
  [
   "Your proposals, waiting for approval or publishing",
@@ -66,8 +70,24 @@ const PAIRS: readonly (readonly [string, string])[] = [
   "Your proposal · waiting for an Administrator"
  ],
  [
+  "RM sees the own customers, Branch Manager the team, Marketing everyone.",
+  "RM sees the own customers, Supervisor the team, Marketing everyone."
+ ],
+ [
+  "{team} team · Cc you and your Branch Manager",
+  "{team} team · Cc you and your supervisor"
+ ],
+ [
+  "Branch Manager",
+  "Supervisor"
+ ],
+ [
   "Menyetujui atau menolak usulan rule",
   "Setujui, tolak, atau minta revisi"
+ ],
+ [
+  "Catat alasan tidak mengambil rekomendasi sekarang. Keputusan tersimpan di peluang dan dapat dilihat Branch Manager.",
+  "Catat alasan tidak mengambil rekomendasi sekarang. Keputusan tersimpan di peluang dan dapat dilihat supervisor."
  ],
  [
   "Usulan Anda, menunggu persetujuan atau penerbitan",
@@ -122,16 +142,26 @@ const PAIRS: readonly (readonly [string, string])[] = [
   "Menunggu Admin, yang menerbitkannya atau menolaknya dengan alasan."
  ],
  [
+  "Tips Branch Manager",
+  "Tips supervisor"
+ ],
+ [
   "Ditolak Branch Manager. Baca alasannya, ubah rule, lalu kirim lagi.",
   "Ditolak Admin. Baca alasannya, ubah rule, lalu kirim lagi."
  ],
  [
   "Usulan Anda · menunggu Branch Manager",
   "Usulan Anda · menunggu Administrator"
+ ],
+ [
+  "RM melihat nasabah sendiri, Branch Manager tim, Marketing semua nasabah.",
+  "RM melihat nasabah sendiri, Supervisor tim, Marketing semua nasabah."
  ]
 ];
 /** The Branch Manager has two permissions more (`sig.approve`, `log.view.branch`): the role line of the Administrator Home counts 20 in the oracle. */
+/** Texts written in the code of the Design page (not in src/i18n). */
+const CODE: readonly (readonly [string, string])[] = [['a Branch Manager sees team size', 'a supervisor sees team size'], ['Branch Manager melihat ukuran tim', 'supervisor melihat ukuran tim']];
 const PERMS: readonly (readonly [string, string])[] = [['9 menus · 22 permissions', '9 menus · 20 permissions'], ['9 menu · 22 izin', '9 menu · 20 izin']];
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** The text with the new wording of the approval flow written as the old one (plain and HTML-escaped), the longest text first. */
-export const legacyApproval = (s: string): string => [...PAIRS, ...PERMS].slice().sort((x, y) => y[0].length - x[0].length).reduce((a, [n, o]) => a.split(n).join(o).split(esc(n)).join(esc(o)), s);
+export const legacyApproval = (s: string): string => [...PAIRS, ...CODE, ...PERMS].slice().sort((x, y) => y[0].length - x[0].length).reduce((a, [n, o]) => a.split(n).join(o).split(esc(n)).join(esc(o)), s);

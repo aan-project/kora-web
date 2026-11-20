@@ -11,7 +11,7 @@ An **engagement brief** plans a campaign for one saved segment: its name, object
 
 1. Open **Marketing Workspace** and choose **Create brief**.
 2. Pick the saved segment and fill in the brief. You can save it as a draft.
-3. **Submit for review.** Kora creates an **engagement request** for the team that will carry it out; a supervisor reviews it.
+3. **Submit for review.** Kora creates an **engagement request** for the team that will carry it out; a Branch Manager reviews it.
 4. Follow its status in **Engagement requests**.
 
 A brief can also be cancelled.

@@ -18,7 +18,7 @@ Kora also checks the **risk profile**. If the profile has expired, or the produc
 | Status | Meaning |
 |---|---|
 | Email sent / Waiting for confirmation | The team has the request. |
-| Overdue | The working days to confirm have passed. You and your supervisor are reminded. |
+| Overdue | The working days to confirm have passed. You and your Branch Manager are reminded. |
 | Email failed | The email did not go. Resend it. |
 | Confirmed | The source system shows the purchase. This is automatic. |
 | Cancelled | You cancelled it; the opportunity is open again. |

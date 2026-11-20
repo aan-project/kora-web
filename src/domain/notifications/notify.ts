@@ -98,7 +98,7 @@ export function ntBuild(c: NtCtx): Notif[] {
     const team = c.acts.filter((a) => a.state !== 'done' && days(a.due, c.today) < 0 && inScope(c.role, a.rm, c.name));
     if (team.length) add({ id: `teamLate:${c.today}:${team.length}`, kind: 'teamLate', at: c.today, dest: '#/activities', a: { n: team.length, rms: new Set(team.map((a) => a.rm)).size } });
   }
-  const ex = c.exec ?? [];   // rule XR-08: overdue -> the RM and the supervisor, email failed -> the RM (resend) and the Administrator (a count), confirmed -> the RM
+  const ex = c.exec ?? [];   // rule XR-08: overdue -> the RM and the Branch Manager, email failed -> the RM (resend) and the Administrator (a count), confirmed -> the RM
   if (c.role === 'rm' || c.role === 'sup') {
     const mine = ex.filter((r) => (c.role === 'rm' ? r.rm === c.name : inScope(c.role, r.rm, c.name)));
     for (const r of mine.filter((x) => x.status === 'sent' && c.today > x.dueAt).slice(0, CAP)) add({ id: `execOverdue:${r.id}:${r.dueAt}`, kind: 'execOverdue', at: c.today, dest: '#/opportunities/' + r.oppId, a: { id: r.id } });

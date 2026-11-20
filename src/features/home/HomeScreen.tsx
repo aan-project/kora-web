@@ -1,6 +1,6 @@
 // Home route: loads like the prototype (api('home') with a version guard: 600 ms, or 3.5 s with the `slow` scenario; a failed load still shows the page,
 // where the scenario flags explain what is wrong), then shows the view of the signed-in role. Only the RM view exists so far (M6.5); the other roles
-// are rendered by `renderRole` (supervisor, marketing and admin arrive in slice 6.6).
+// are rendered by `renderRole` (Branch Manager, marketing and admin arrive in slice 6.6).
 import { rxPerf } from '../../domain/home/data.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
@@ -67,7 +67,7 @@ export function HomeScreen({ data, homeData, logCard, anRmBuild, anFunnelBuild, 
   const retry = useCallback(() => { sc?.heal('home'); load(); }, [sc, load]);
   const me = sess?.name ?? '', d = now(), hour = d.getHours(), nowMin = minutesOf(d);
 
-  // The charts `an-rm` (Supervisor) and `an-funnel` (Marketing) are the Analytics charts shown on Home: the prototype draws them with anChart() from the Analytics state,
+  // The charts `an-rm` (Branch Manager) and `an-funnel` (Marketing) are the Analytics charts shown on Home: the prototype draws them with anChart() from the Analytics state,
   // which here is the default state (last 30 days, no filters) because that state lives with the Analytics page.
   const anBuild = (id: string): NonNullable<SupHomeProps['anRmBuild']> => (base) => {
     const rxEnv = { lang: prefs.lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, perf: rxPerf(HD) };

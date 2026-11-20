@@ -18,7 +18,7 @@ Kora juga memeriksa **profil risiko**. Bila profil sudah kedaluwarsa, atau produ
 | Status | Arti |
 |---|---|
 | Email sent / Waiting for confirmation | Tim sudah menerima permintaan. |
-| Overdue | Hari kerja untuk konfirmasi sudah lewat. Anda dan supervisor Anda diingatkan. |
+| Overdue | Hari kerja untuk konfirmasi sudah lewat. Anda dan Branch Manager Anda diingatkan. |
 | Email failed | Email tidak terkirim. Kirim ulang. |
 | Confirmed | Sistem sumber menampilkan pembelian. Ini otomatis. |
 | Cancelled | Anda membatalkannya; opportunity terbuka lagi. |

@@ -134,7 +134,7 @@ export function RoleHero({ name, hour, roleKey, extra }: { name: string; hour: n
 }
 
 export interface SupRemProps { reminders: { overN: number; overRms: number; pend: { id: string }[]; hpNo: number }; onGo?: (tab: string) => void; onReq?: (id: string) => void; onAn?: () => void }
-/** Supervisor reminders of the rail (prototype supRem). */
+/** Branch Manager reminders of the rail (prototype supRem). */
 export function SupRem({ reminders: R, onGo, onReq, onAn }: SupRemProps) {
   const { t } = usePrefs();
   return (

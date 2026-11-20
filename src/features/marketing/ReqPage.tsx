@@ -27,7 +27,7 @@ import { UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
 
 export interface ReqForm { id: string; mode: 'view' | 'reject'; reason: string; notes: string; touched: boolean; err: string; busy: boolean; last: string; sim: unknown }
-export interface ReqPerms { review: MktPerm; briefView: boolean; briefUpdate: MktPerm; navOpps: boolean; /** Marketing is in the menu of the role (a Supervisor reviews from Home and has no Marketing page to go back to) */ navMkt?: boolean }
+export interface ReqPerms { review: MktPerm; briefView: boolean; briefUpdate: MktPerm; navOpps: boolean; /** Marketing is in the menu of the role (a Branch Manager reviews from Home and has no Marketing page to go back to) */ navMkt?: boolean }
 export interface ReqActions { onReason(v: string): void; onNotes(v: string): void; onMode(m: 'view' | 'reject'): void; onReview(k: 'accept' | 'reject' | 'done' | 'conv'): void; onRetry(): void; onOpenBrief(id: string): void; onClose(): void }
 export interface ReqPageProps { Q: ReqForm; mk: MktStore; D: SeedData; on: (fx: string) => boolean; perms: ReqPerms; actions: ReqActions }
 

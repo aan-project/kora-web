@@ -1,4 +1,4 @@
-// Home "latest activity" card (prototype homeLogCard): RM and Marketing see their own work, a Supervisor the team's. Admin has the Audit log instead.
+// Home "latest activity" card (prototype homeLogCard): RM and Marketing see their own work, a Branch Manager the team's. Admin has the Audit log instead.
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
 import { Card } from '../../design-system/components/Card';
