@@ -300,12 +300,16 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | sidebar-hover-expand-desktop-light.png | rapi |  |
 | signal-rules-desktop-dark.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
 | signal-rules-desktop-light.png | rapi |  |
+| signal-rules-action-desktop-dark.png | meragukan | 2.144: tab Needs my action dan baris lembut untuk Branch Manager; direkam ulang setelah perbaikan tint, belum dibuka (2026-11-20). |
+| signal-rules-action-desktop-light.png | rapi | 2.144: dibuka dan diperiksa (2026-11-20): tab Needs my action, baris SRL-004 berlatar lembut dengan teks Waiting for your approval, tanpa tumpang tindih di kolom aksi. |
+| signal-rules-action-phone-dark.png | meragukan | 2.144: belum dibuka (2026-11-20). |
+| signal-rules-action-phone-light.png | meragukan | 2.144: belum dibuka (2026-11-20). |
 | signal-rules-phone-dark.png | rapi |  |
 | signal-rules-phone-light.png | rapi | 2.10: dibuka dan diperiksa (2026-10-30), bersih. |
-| rule-proposal-tab-desktop-dark.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
-| rule-proposal-tab-desktop-light.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
-| rule-proposal-tab-phone-dark.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
-| rule-proposal-tab-phone-light.png | rapi | 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal SRL-006 untuk Admin; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-desktop-dark.png | rapi | 2.143 (2026-11-20): tab Proposal SRL-004 untuk Branch Manager, empat langkah dengan kartu Decision (Approve dan Reject); 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-desktop-light.png | rapi | 2.143 (2026-11-20): tab Proposal SRL-004 untuk Branch Manager, empat langkah dengan kartu Decision (Approve dan Reject); 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-phone-dark.png | rapi | 2.143 (2026-11-20): tab Proposal SRL-004 untuk Branch Manager, empat langkah dengan kartu Decision (Approve dan Reject); 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
+| rule-proposal-tab-phone-light.png | rapi | 2.143 (2026-11-20): tab Proposal SRL-004 untuk Branch Manager, empat langkah dengan kartu Decision (Approve dan Reject); 2.10, dibuka dan diperiksa (2026-10-30): tab Proposal; di phone halaman tergulir ke tab sehingga kartu Decision di bawah bingkai. |
 | rc-editor-empty-desktop-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
 | rc-editor-empty-desktop-light.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |
 | rc-editor-empty-phone-dark.png | rapi | DS 1.99, dibuka dan diperiksa (2026-10-27) |

@@ -5619,5 +5619,10 @@
  "hm.sr.dec.t.publish": "Rule yang disetujui, menunggu diterbitkan",
  "nt.approved.t": "Rule disetujui, siap diterbitkan",
  "nt.approved.d": "{name} · disetujui oleh {by}",
- "pl.log.view.branch": "Melihat dan mengekspor log aktivitas cabang"
+ "pl.log.view.branch": "Melihat dan mengekspor log aktivitas cabang",
+ "sr.tab.act": "Perlu tindakan saya",
+ "sr.act.approve": "Menunggu persetujuan Anda",
+ "sr.act.publish": "Siap diterbitkan",
+ "sr.act.revise": "Ditolak: revisi",
+ "nav.cntRules": "{n} signal rule menunggu tindakan Anda"
 }

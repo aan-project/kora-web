@@ -5619,5 +5619,10 @@
  "hm.sr.dec.t.publish": "Approved rules waiting to be published",
  "nt.approved.t": "Rule approved, ready to publish",
  "nt.approved.d": "{name} · approved by {by}",
- "pl.log.view.branch": "View and export the activity log of the branch"
+ "pl.log.view.branch": "View and export the activity log of the branch",
+ "sr.tab.act": "Needs my action",
+ "sr.act.approve": "Waiting for your approval",
+ "sr.act.publish": "Ready to publish",
+ "sr.act.revise": "Rejected: revise it",
+ "nav.cntRules": "{n} signal rules waiting for your action"
 }

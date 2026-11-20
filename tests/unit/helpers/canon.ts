@@ -247,6 +247,11 @@ function maskRecSwitches(root: ParentNode): void {
  *  the status "Approved" in a filter, and the Home reminder of the decision (the Administrator's proposals in the oracle, the approved rules to publish now). The rest of the page is still compared. */
 function foldApproval(root: ParentNode) {
   root.querySelectorAll('option[value="approved"]').forEach((o) => o.remove());
+  root.querySelectorAll('.dsx').forEach((x) => { if ((x.querySelector('.dsl')?.textContent ?? '').includes('tr-act')) x.remove(); });   // the Design page example of the row that waits for an action
+  root.querySelectorAll('.dsh').forEach((x) => { if (['Row that waits for an action', 'Baris yang menunggu tindakan'].includes(x.textContent?.trim() ?? '')) x.remove(); });
+  root.querySelectorAll('.srna').forEach((x) => x.remove());   // rule AC-02 (2026-11-20): the line of the action of the person in the status cell
+  root.querySelectorAll('tr.tr-act').forEach((x) => { x.classList.remove('tr-act'); if (!x.getAttribute('class')) x.removeAttribute('class'); });
+  root.querySelectorAll('.srtabs [role="tab"]').forEach((x) => { if (['Needs my action', 'Perlu tindakan saya'].some((t) => (x.textContent ?? '').includes(t))) x.remove(); });   // the tab Needs my action (AC-01)
   root.querySelectorAll('.srps').forEach((x) => x.remove());   // the flow of the proposal has a fourth step, Approved
   const BTN = ['Reject', 'Publish', 'Approve', 'Propose', 'Resubmit', 'Tolak', 'Terbitkan', 'Setujui', 'Usulkan', 'Ajukan ulang'];   // who may reject, approve or publish moved from the Administrator to the Branch Manager and the Administrator
   root.querySelectorAll('button[aria-label]').forEach((x) => { if (BTN.includes(x.getAttribute('aria-label') ?? '')) x.remove(); });

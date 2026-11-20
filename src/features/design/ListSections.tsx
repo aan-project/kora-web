@@ -108,6 +108,12 @@ export function SigrulesSection() {
             <td className="fr"><Button label={t('sr.res.more')} type="transparent" size="md" /></td></tr></>} /></div>
       </DsDemo>
       <p className="mut">{B('More information opens the drawer of the customer: the facts, Why (or Reason), the best recommendation and the Rules met table. From the View result drawer it opens in place of the result, with a Back button before its title that returns to the result as it was.', 'More information membuka drawer customer: fakta, Mengapa (atau Alasan), rekomendasi terbaik, dan tabel Rule terpenuhi. Dari drawer View result, drawer ini menggantikan hasil, dengan tombol Back sebelum judulnya yang kembali ke hasil seperti semula.')}</p>
+      <DsH>{B('Row that waits for an action', 'Baris yang menunggu tindakan')}</DsH>
+      <DsDemo label={B('A very soft brand tint and one line that says the action (rule AC-02)', 'Tinta brand yang sangat lembut dan satu baris yang menyebut tindakannya (aturan AC-02)') + ' · tr.tr-act'}>
+        <div className="tw t-sm dsapi" style={{ width: '100%' }}><table className="dtbl nosel"><thead><tr><th>{B('Rule', 'Rule')}</th><th>{B('Status', 'Status')}</th></tr></thead><tbody>
+          <tr className="tr-act"><td>{B('AUM drop of 7% or more', 'Penurunan AUM 7% atau lebih')}</td><td><SrStBadge s="proposed" size="sm" /><div className="srna">{t('sr.act.approve')}</div></td></tr>
+          <tr><td>{B('Idle cash above 30 days', 'Dana menganggur di atas 30 hari')}</td><td><SrStBadge s="active" size="sm" /></td></tr></tbody></table></div>
+      </DsDemo>
       <DsDemo label={B('Flood warning', 'Peringatan flood') + ' · Alert'}><Alert intent="warning" text={B('This rule matches more than 10% of the customers checked. Publishing asks for a second confirmation.', 'Rule ini cocok dengan lebih dari 10% customer yang diperiksa. Publish meminta konfirmasi kedua.')} /></DsDemo>
       <DsH>{B('Rule list row actions', 'Aksi baris daftar rule')}</DsH>
       <DsDemo label={B('View · View result · more menu', 'View · View result · menu lainnya') + ' · .acts LinkButton Button'}>

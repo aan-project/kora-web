@@ -36,9 +36,10 @@ import { NotificationHost } from '../../features/notifications/NotificationHost'
 function useNavCount(role: RoleKey) {
   const app = useAppDataOptional(), { sess } = useSession();
   const seed = app?.data.seed;
-  return (k: string) => (seed ? navCount(k, role, sess?.name ?? null, seed.OPPS, seed.ACTS) : 0);
+  const rules = app?.data.rules;
+  return (k: string) => (seed ? navCount(k, role, sess?.name ?? null, seed.OPPS, seed.ACTS, rules) : 0);
 }
-const CNT_TIP: Record<string, string> = { opportunities: 'nav.cntOpp', activities: 'nav.cntAct' };
+const CNT_TIP: Record<string, string> = { opportunities: 'nav.cntOpp', activities: 'nav.cntAct', rules: 'nav.cntRules' };
 function NavCnt({ n, k }: { n: number; k: string }) {
   const { t } = usePrefs();
   if (!n) return null;

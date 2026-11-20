@@ -36,6 +36,20 @@ export function srNeedsMe(r: SrRule, role: RoleKey, actor: string): boolean {
   return (roleHas(role, 'sig.approve') && w.status === 'proposed' && srProposer(w) !== actor) || (roleHas(role, 'sig.publish') && w.status === 'approved') || (w.owner === actor && ['rejected', 'draft'].includes(w.status) && roleHas(role, 'sig.propose'));
 }
 
+/** Rule AC-01 (owner decision 2026-11-20): what a rule waits for from THIS person. `approve`: a proposal of someone else for a Branch Manager; `publish`: an approved rule for an Administrator; `revise`: a rejected proposal of its owner. A draft is the owner's own work and is not an action. */
+export type SrAction = 'approve' | 'publish' | 'revise';
+export function srAction(r: SrRule, role: RoleKey, actor: string): SrAction | null {
+  const w = srWork(r); if (!w) return null;
+  if (roleHas(role, 'sig.approve') && w.status === 'proposed' && srProposer(w) !== actor) return 'approve';
+  if (roleHas(role, 'sig.publish') && w.status === 'approved') return 'publish';
+  if (w.owner === actor && w.status === 'rejected' && roleHas(role, 'sig.propose')) return 'revise';
+  return null;
+}
+/** The rules of the list (the person sees them) that wait for an action of this person. */
+export const srActionRows = (c: SrListCtx): SrRule[] => srVisibleList(c).filter((r) => srAction(r, c.role, c.actor) !== null);
+/** The number on the menu item Signal rules (rule AC-03): the rules waiting for the signed-in person, whatever the list shows. */
+export const srActionCount = (rules: readonly SrRule[], role: RoleKey, actor: string): number => rules.filter((r) => srVisible(r, role, actor) && srAction(r, role, actor) !== null).length;
+
 export interface SrKitCol { k: string; h: string; num?: boolean }
 export interface SrKitSpec { first: { k: string; h: string }; cols: SrKitCol[]; fields: [string, string][]; filters: [string, string, [string, string][]][] }
 /** Column / filter definitions (labels are translation keys; a field label "ID" is literal and marked with a leading '='). */

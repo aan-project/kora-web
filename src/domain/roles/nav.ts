@@ -4,11 +4,14 @@ import { inScope, roleHas } from './access.ts';
 import { INT_PAGES, INT_PAGE_PERM, isIntPage } from '../integration/pages.ts';
 import { isDueNow } from '../data/derive.ts';
 import type { Activity, Opportunity } from '../data/types.ts';
+import { srActionCount } from '../rules/list.ts';
+import type { SrRule } from '../rules/model.ts';
 
 /** Items awaiting action per menu (prototype navCount): new/assigned opportunities and activities due now, within the role's scope. */
-export function navCount(k: string, role: RoleKey, sessName: string | null, opps: readonly Opportunity[], acts: readonly Activity[]): number {
+export function navCount(k: string, role: RoleKey, sessName: string | null, opps: readonly Opportunity[], acts: readonly Activity[], rules: readonly SrRule[] = []): number {
   if (k === 'opportunities') return opps.filter((o) => inScope(role, o.rm, sessName) && (o.status === 'new' || o.status === 'assigned')).length;
   if (k === 'activities') return acts.filter((a) => inScope(role, a.rm, sessName) && isDueNow(a)).length;
+  if (k === 'rules') return srActionCount(rules, role, sessName ?? '');   // rule AC-03: Signal rules that wait for the person
   return 0;
 }
 
