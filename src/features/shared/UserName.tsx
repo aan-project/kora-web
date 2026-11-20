@@ -13,6 +13,7 @@ import type { Customer } from '../../domain/data/types.ts';
 import { idr } from '../../domain/data/format.ts';
 import { customerFields, profileFields } from '../../domain/roles/profile.ts';
 import { DIRECTORY, ISSUERS, type ProductInfo } from '../../domain/products/directory.ts';
+import { certLine } from '../../domain/certs/certs.ts';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { productLogo } from '../products/issuerLogo';
 import { ROLES } from '../../domain/roles/roles.ts';
@@ -40,6 +41,7 @@ export function useUserCard(name: string, role?: string): ProfileCardData | null
   if (f.roleKey) rows.push([t('pc.role'), t('role.' + f.roleKey + '.name')]);
   if (f.branch) rows.push([t('pc.branch'), f.branch]);
   if (f.team) rows.push([t('users.team'), f.team]);
+  if (f.certs) rows.push([t('pc.cert'), certLine(f.name, p?.prefs.lang ?? 'en', t)]);
   if (f.status) rows.push([t('users.status'), <Badge key="s" label={t('users.' + f.status)} {...badgeFor('personStatus', f.status)} domain="personStatus" />]);
   return { name: f.name, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows };
 }

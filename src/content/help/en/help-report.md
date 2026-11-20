@@ -5,7 +5,7 @@ roles: [rm, sup, mkt, adm]
 topic: trouble
 order: 30
 related: [help-glossary-kora]
-checked: 2.150.0
+checked: 2.151.0
 ---
 Something wrong, or an idea? Use [Report a problem](#/help/report).
 

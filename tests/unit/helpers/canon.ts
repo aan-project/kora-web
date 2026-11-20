@@ -272,6 +272,8 @@ function foldApproval(root: ParentNode) {
 /** Rules RV-01 (2026-11-20): the five columns of the team table of Analytics (AUM, the two revenues, through Kora, without Kora) and their switches in the drawer of columns; the oracle has none of them. */
 const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
 function foldRmMoney(root: ParentNode) {
+  /** Rule VC-01 (2026-11-20): the warning of Take Action when the RM does not hold the certification of the product, and the row Certifications of the card of an RM; the oracle has none. */
+  root.querySelectorAll('.al.i-warning').forEach((x) => { if (/certification for this product|sertifikasi untuk produk ini/.test(x.textContent ?? '')) x.remove(); });
   root.querySelectorAll('table#ktbl-r').forEach((tb) => {
     const ths = [...tb.querySelectorAll('thead th')], ks = ths.map((h, i) => (RM_MONEY.includes((h.textContent ?? '').trim()) ? i : -1)).filter((i) => i >= 0).reverse();
     ks.forEach((k) => { ths[k]!.remove(); tb.querySelectorAll('tbody tr').forEach((r) => { r.children[k]?.remove(); }); });

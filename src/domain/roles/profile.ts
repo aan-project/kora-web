@@ -12,7 +12,7 @@ import { statusOf } from '../admin/usersState.ts';
 import { inScope, roleHas } from './access.ts';
 import { ROLES, type RoleKey } from './roles.ts';
 
-export interface ProfileFields { name: string; roleKey?: RoleKey; position?: string; nik?: string; branch?: string; team?: string; status?: 'active' | 'inactive'; system?: boolean }
+export interface ProfileFields { name: string; roleKey?: RoleKey; position?: string; nik?: string; branch?: string; team?: string; status?: 'active' | 'inactive'; /** rule VC-01: the certifications of an RM (from Core Banking) */ certs?: boolean; system?: boolean }
 export interface ProfileViewer { role: RoleKey; name: string }
 
 const isRole = (r: string | undefined): r is RoleKey => !!r && r in ROLES;
@@ -32,6 +32,7 @@ export function profileFields(actor: { name: string; role?: string }, users: rea
   if (d && team) out.branch = d.branch;
   if (u && u[2] && team) out.team = u[2];
   if (u && roleHas(viewer.role, 'adm.users')) out.status = statusOf(u);
+  if (roleKey === 'rm' && team) out.certs = true;   // rule VC-01: only the people who may see the team, and the RM himself
   return out;
 }
 

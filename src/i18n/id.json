@@ -5683,5 +5683,10 @@
  "an.t.est": "Pendapatan (perkiraan)",
  "an.t.bank": "Pendapatan (angka bank)",
  "an.t.kora": "Lewat Kora",
- "an.t.other": "Tanpa Kora"
+ "an.t.other": "Tanpa Kora",
+ "pc.cert": "Sertifikasi",
+ "cert.until": "berlaku sampai {d}",
+ "cert.expired": "kedaluwarsa {d}",
+ "tk.cert.gap": "{rm} tidak memiliki sertifikasi untuk produk ini: {c}. Tugaskan peluang ke RM yang memilikinya{s}.",
+ "tk.cert.who": " (misalnya {l})"
 }

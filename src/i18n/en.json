@@ -5683,5 +5683,10 @@
  "an.t.est": "Revenue (estimate)",
  "an.t.bank": "Revenue (bank figure)",
  "an.t.kora": "Through Kora",
- "an.t.other": "Without Kora"
+ "an.t.other": "Without Kora",
+ "pc.cert": "Certifications",
+ "cert.until": "valid until {d}",
+ "cert.expired": "expired {d}",
+ "tk.cert.gap": "{rm} does not hold the certification for this product: {c}. Assign the opportunity to an RM who does{s}.",
+ "tk.cert.who": " (for example {l})"
 }
