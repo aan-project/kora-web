@@ -829,6 +829,8 @@
  "hero.a": "{n} peluang aktif",
  "hero.b": "{n} aksi jatuh tempo hari ini atau terlambat",
  "hm.ptT": "Peluang terbuka menurut prioritas",
+ "hm.ptTs": "Peluang terbuka menurut prioritas · tim saya",
+ "hm.ptTa": "Peluang terbuka menurut prioritas · semua tim",
  "hm.pt4": "4 mgg",
  "hm.pt12": "12 mgg",
  "hm.pt26": "6 bln",

@@ -521,3 +521,5 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | home-rm-phone-dark.png | rapi | 2.156.0, dibuka 2026-11-22: hero RM satu kolom, chart di bawah tombol (HM-04) |
 | home-rm-desktop-dark.png | meragukan | 2.156.0, belum dibuka 2026-11-22: hero RM dengan chart (HM-04) |
 | home-rm-phone-light.png | meragukan | 2.156.0, belum dibuka 2026-11-22: hero RM dengan chart (HM-04) |
+
+- 2026-11-23, DS 2.157.0 (HM-04, owner): 12 snapshot `home-{rm,sup,adm}-{desktop,phone}-{light,dark}` direkam ulang (hero semua role = satu kartu putih selebar penuh dengan chart, kartu samping dihapus). Dibuka: `home-rm-desktop-light`, `home-adm-desktop-light`, `home-sup-phone-dark`. Tidak diinspeksi: sembilan lainnya.

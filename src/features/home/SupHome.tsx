@@ -24,7 +24,7 @@ import type { RoleKey } from '../../domain/roles/roles';
 import { cv } from '../../lib/cssVar';
 import { fill } from '../../i18n/fill.ts';
 import type { Lang } from '../../i18n';
-import { Avatar, HAct, HLink, HPartial, HStale, HomeShell, MiniBtn, MiniC, MiniErr, MiniLink, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
+import { Avatar, HAct, HLink, HPartial, HStale, HeroPrioChart, HomeShell, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
 import { RxMonitorCard } from './HomeCards';
 import { ChartBox, fillNodes } from './RmHome';
 import { CustomerName, UserName } from '../shared/UserName';
@@ -42,13 +42,10 @@ export interface SupHomeProps {
 }
 export function SupHome({ name, hour, lang, data, flags, perms, role, rail, logCard, rulesCard, chartLib, anRmBuild, onRetry, onRemGo, onTake, onAssign, onRmOpps }: SupHomeProps) {
   const { t } = usePrefs(), S = data.seed, X = supSets(teamMembers({}, name), S.OPPS, S.ACTS, S.OUTS, flags), eo = !!flags.opp, ek = !!flags.kpi, part = !!flags.partial;
-  const PR = supProposals(data.rules, name), o1 = X.hpNo[0];
+  const PR = supProposals(data.rules, name);
   const sum = eo ? t('hm.oppErr') : fillNodes(t('hr.sup.sum'), { a: <HLink label={fill(t('hr.sup.a'), { n: X.A.length })} href="#/opportunities" />, h: X.H.length, d: X.due, o: <HAct label={fill(t('hr.sup.o'), { n: X.over.length })} onClick={() => onRemGo?.('over')} /> });
-  const m1 = <MiniC icon="person_add" title={t('hr.sup.m1')}>{eo ? <MiniErr onRetry={onRetry} /> : o1
-    ? <><span className="mut">{fill(t('hr.sup.m1n'), { n: X.hpNo.length })}</span><span className="mut"><span className="fw6"><CustomerName name={cusName(S.CUS, o1.cid)} id={o1.cid} /></span> · {oTitle(o1, lang)} · <UserName name={o1.rm} /></span>
-      {perms.roleAssign ? <MiniBtn label={t('hr.assign')} disabled={!perms.canAssign} onClick={() => onAssign?.(o1.id)} /> : <MiniLink label={t('tbl.view')} href={'#/opportunities/' + o1.id} />}</>
-    : <span className="mut">{t('hr.sup.m1none')}</span>}</MiniC>;
-  const hero = <RoleHeroRich name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} side={<>{m1}</>} />;
+  const chart = <HeroPrioChart opps={X.allT} title={t('hm.ptTs')} lang={lang} failed={flags.chart} onRetry={onRetry} chartLib={chartLib} />;
+  const hero = <RoleHeroRich name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} chart={chart} />;
   const kp = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('sh.k1')} n={PR.waiting} note={t('sh.k1n')} /><KPI label={t('sh.k2')} n={PR.rejected} note={t('sh.k2n')} />

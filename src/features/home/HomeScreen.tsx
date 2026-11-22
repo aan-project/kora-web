@@ -33,10 +33,10 @@ const go = (hash: string) => { if (typeof location !== 'undefined') location.has
 
 export interface HomeScreenProps {
   data?: SeedData; homeData?: HomeData; logCard?: ReactNode; anRmBuild?: SupHomeProps['anRmBuild']; chartLib?: ChartCtor; now?: () => Date;
-  onTake?: (oppId: string) => void; onReengage?: () => void; onRemGo?: (tab: string) => void; onSchedule?: (actId: string) => void;
+  onTake?: (oppId: string) => void; onRemGo?: (tab: string) => void; onSchedule?: (actId: string) => void;
   onAssign?: (oppId: string) => void; onRmOpps?: (rm: string) => void;
 }
-export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmOpps, chartLib, now = () => new Date(), onTake, onReengage, onRemGo, onSchedule }: HomeScreenProps) {
+export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmOpps, chartLib, now = () => new Date(), onTake, onRemGo, onSchedule }: HomeScreenProps) {
   const { prefs, t, brand } = usePrefs(), { sess, role } = useSession(), sc = useScenarioOptional();
   const app = useAppDataOptional(), shared = app?.data, rev = app?.rev;
   // The shared application records (M7) when the app provides them; otherwise the Home builds its own (tests, stand-alone use).
@@ -80,11 +80,11 @@ export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmO
   }
   if (role === 'adm') {
     const sr = intRows(int, TODAY), inputs = { brand, users: defaultUsers(), catalog: HD.catalog, weights: HD.weights, src: { conn: sr.filter((x) => x.conn === 'connected').length, total: sr.length, ok: intHealthy(int, TODAY) } };
-    return <AdmHome name={me} hour={hour} lang={prefs.lang} inputs={inputs} data={D} flags={flags} logCard={logCard} rulesCard={rulesCard} onRetry={retry} rail={<AdmRail inputs={inputs} data={D} flags={flags} onRetry={retry} />} />;
+    return <AdmHome name={me} hour={hour} lang={prefs.lang} inputs={inputs} data={D} flags={flags} logCard={logCard} rulesCard={rulesCard} chartLib={chartLib} onRetry={retry} rail={<AdmRail inputs={inputs} data={D} flags={flags} onRetry={retry} />} />;
   }
   const railActs = flags.noact ? [] : D.ACTS.filter((a) => a.rm === me);
   const rail = <RailCard cal={cal} acts={railActs} opps={D.OPPS} customers={D.CUS} now={nowMin} lang={prefs.lang} rem={reminders(railActs, D.OPPS, D.CUS, nowMin, prefs.lang)}
     onSel={(iso) => setCal(calSelect(iso))} onNav={(v) => setCal((c) => calNav(c, v))} onGo={onSchedule} onRem={onRemGo ?? (() => go('#/activities'))} />;
   return <RmHome me={me} hour={hour} lang={prefs.lang} opps={D.OPPS} acts={D.ACTS} customers={D.CUS} flags={flags} roleTake={roleHas(role, 'opp.take')} canTake={can(role, 'opp.take')}
-    rail={rail} rulesCard={rulesCard} chartLib={chartLib} onRetry={retry} onTake={onTake} onReengage={onReengage ?? (() => go('#/customers'))} />;
+    rail={rail} rulesCard={rulesCard} chartLib={chartLib} onRetry={retry} onTake={onTake} />;
 }

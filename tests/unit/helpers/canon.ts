@@ -292,7 +292,8 @@ function foldRmMoney(root: ParentNode) {
 }
 
 // DS 2.156 (HM-04, owner 2026-11-22): the hero of the RM Home is a white card with a chart where the oracle has the card with the mascot; that card is left out on both sides (the rest of the hero, the two cards on its right, is still compared; the card is guarded in tests/unit/rules/homechart.rules.test.tsx).
-function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero > .hero-card, .ph.hero > .hero-chart').forEach((e) => e.remove()); }
+/** HM-04 (2026-11-23): the hero of every role is a card with a chart and nothing beside it; the oracle's hero (mascot card plus side cards) is not compared. */
+function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero').forEach((e) => e.remove()); }
 
 export function canon(html: string): string {
   const t = document.createElement('template');
