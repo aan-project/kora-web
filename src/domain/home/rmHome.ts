@@ -49,3 +49,24 @@ export function trendOptions(base: Base, cv: Cv, opps: readonly Opportunity[], l
   });
 }
 export { TODAY };
+
+/** The open opportunities of the RM by priority, week by week, at most `weeks` weeks back (rule HM-04, owner 2026-11-22): each week counts the opportunities created up to the end of that week that are still open, so the last point is today's active opportunities, the same number as the card Active opportunities. The records do not keep the date an opportunity was closed, so one that is closed now is not counted in any week. */
+export const PRIS = ['low', 'medium', 'high'] as const;
+export interface PrioTrend { dates: string[]; series: Record<(typeof PRIS)[number], number[]> }
+export function prioTrend(mine: readonly Opportunity[], weeks: number): PrioTrend {
+  // the weeks before the first opportunity of the RM are not drawn (a flat zero is no information), but at least four points stay
+  const open = mine.filter(isActive), first = open.reduce((m, o) => (o.created < m ? o.created : m), TODAY), span = Math.min(weeks, Math.max(4, Math.ceil(-diff(first) / 7) + 2));
+  const dates = Array.from({ length: span }, (_, i) => dAdd(-7 * (span - 1 - i)));
+  const series = { low: [] as number[], medium: [] as number[], high: [] as number[] };
+  dates.forEach((d) => PRIS.forEach((p) => series[p].push(open.filter((o) => o.pri === p && o.created <= d).length)));
+  return { dates, series };
+}
+/** Stacked area of the open opportunities by priority (rules HM-04, CT-01, CT-02): the colour of each priority is the one of its badge (high danger, medium warning, low neutral). */
+export function prioTrendOptions(base: Base, cv: Cv, tr: PrioTrend, lang: Lang): ChartOptions {
+  const t = (k: string) => translate(lang, k), col: Record<(typeof PRIS)[number], string> = { high: cv('--color-surface-danger-default'), medium: cv('--color-surface-warning-default'), low: cv('--color-surface-neutral-tertiary') };
+  return withChart(base, { type: 'area', stacked: true, height: 280 }, {
+    series: PRIS.map((p) => ({ name: t('pri.' + p), data: tr.series[p] })), colors: PRIS.map((p) => col[p]), legend: { show: true, position: 'bottom', fontSize: cv('--fs-sm') },
+    xaxis: { categories: tr.dates.map((d) => dfmt(d, lang).slice(0, 6)), tickAmount: Math.min(6, tr.dates.length - 1) },
+    yaxis: { min: 0, forceNiceScale: true, labels: { formatter: (v: number) => Math.round(v) } },
+  });
+}

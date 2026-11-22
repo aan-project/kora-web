@@ -53,7 +53,7 @@ describe('retry', () => {
 describe('charts and calendar', () => {
   it('creates the two charts after loading, with options from the data', async () => {
     render(tree()); await settle(700); await act(async () => { await Promise.resolve(); });
-    expect(FakeChart.made.map((m) => m.id).sort()).toEqual(['dist', 'trend']);
+    expect(FakeChart.made.map((m) => m.id).sort()).toEqual(['dist', 'hm-prio', 'trend']);   // HM-04: the chart of the hero of the RM
     expect((FakeChart.made.find((m) => m.id === 'dist')!.opts.series as number[]).length).toBe(5);
   });
   it('month navigation changes the calendar title and selecting a day marks it', async () => {

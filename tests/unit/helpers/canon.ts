@@ -291,6 +291,9 @@ function foldRmMoney(root: ParentNode) {
   root.querySelectorAll('.drawer .db label').forEach((x) => { if (RM_MONEY.includes((x.textContent ?? '').trim()) && x.querySelector('input[id^="col-"]')) (x.closest('.sw, .fld') ?? x).remove(); });
 }
 
+// DS 2.156 (HM-04, owner 2026-11-22): the hero of the RM Home is a white card with a chart where the oracle has the card with the mascot; that card is left out on both sides (the rest of the hero, the two cards on its right, is still compared; the card is guarded in tests/unit/rules/homechart.rules.test.tsx).
+function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero > .hero-card, .ph.hero > .hero-chart').forEach((e) => e.remove()); }
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
@@ -310,6 +313,7 @@ export function canon(html: string): string {
   unifyChips(t.content);
   foldButtonCounts(t.content);
   maskHoldings(t.content);
+  maskHeroCard(t.content);
   maskRecSwitches(t.content);
   return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }

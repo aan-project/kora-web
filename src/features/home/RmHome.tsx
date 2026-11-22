@@ -1,6 +1,6 @@
 // RM Home (prototype homeView for role rm): hero -> KPIs -> priority list -> charts -> recent signals -> activity log -> sticky rail.
 // Presentational: data, scenario flags, clock and permissions come in as props; actions go out as callbacks.
-import { Fragment, type MouseEventHandler, type ReactNode } from 'react';
+import { Fragment, useState, type MouseEventHandler, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { ApexChart } from '../../design-system/adapters/ApexChart';
 import type { ChartCtor } from '../../design-system/adapters/chartTypes';
@@ -9,9 +9,10 @@ import { Card } from '../../design-system/components/Card';
 import { LinkButton } from '../../design-system/components/Button';
 import { EmptyState, ErrorState, RetryButton } from '../../design-system/components/States';
 import { KPI } from '../../design-system/components/Widgets';
+import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { agoLabel, dueLabel, oWhat } from '../../domain/data/format.ts';
 import type { Activity, Customer, Opportunity } from '../../domain/data/types.ts';
-import { distOptions, rmHomeSets, trendOptions, type RmHomeFlags } from '../../domain/home/rmHome.ts';
+import { distOptions, prioTrend, prioTrendOptions, rmHomeSets, trendOptions, type RmHomeFlags } from '../../domain/home/rmHome.ts';
 import { cusName } from '../../domain/home/util.ts';
 import { fill } from '../../i18n/fill.ts';
 import type { Lang } from '../../i18n';
@@ -37,13 +38,14 @@ export function ChartBox({ id, title, q, failed, build, dataKey, onRetry, lib }:
   );
 }
 
+const PRIS_KEY = (tr: ReturnType<typeof prioTrend>): string => tr.series.high.join(',') + '/' + tr.series.medium.join(',') + '/' + tr.series.low.join(',');
 export interface RmHomeProps {
   me: string; hour: number; lang: Lang; opps: readonly Opportunity[]; acts: readonly Activity[]; customers: readonly Customer[]; flags: RmHomeFlags;
   roleTake: boolean; canTake: boolean; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03) */ rulesCard?: ReactNode; chartLib?: ChartCtor;
   onRetry?: Click; onTake?: (oppId: string) => void; onReengage?: () => void;
 }
 export function RmHome({ me, hour, lang, opps, acts, customers, flags, roleTake, canTake, rail, logCard, rulesCard, chartLib, onRetry, onTake, onReengage}: RmHomeProps) {
-  const { t } = usePrefs();
+  const { t } = usePrefs(), [wk, setWk] = useState('12');
   const S = rmHomeSets(me, opps, acts, customers, flags), eo = !!flags.opp, ek = !!flags.kpi, part = !!flags.partial, top0 = S.top[0];
   const eb = <><span className="mut">{t('hm.oppErr')}</span><RetryButton size="sm" onClick={onRetry as never} /></>;
   const sum = eo ? t('hm.oppErr') : fillNodes(t('hero.sum'), {
@@ -58,7 +60,13 @@ export function RmHome({ me, hour, lang, opps, acts, customers, flags, roleTake,
       ? <><span className="mut">{fill(t('re.d'), { n: S.reengage.length })}</span><span className="mut">{S.reengage.slice(0, 2).map((c, i) => <Fragment key={c.id}>{i ? ', ' : ''}<CustomerName name={c.name} id={c.id} /></Fragment>)}{S.reengage.length > 2 ? '…' : ''}</span><MiniBtn label={t('re.cta')} onClick={onReengage as never} /></>
       : eo ? eb : <span className="mut">{t('re.none')}</span>}</MiniC>
   </>;
-  const hero = <RoleHeroRich name={me} hour={hour} tag={t('hero.tag')} sum={sum} cta={<LinkButton label={t('hero.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} side={side} />;
+  const weeks = Number(wk), tr = prioTrend(S.mine, weeks);
+  const chart = <>
+    <div className="hero-chh"><h2>{t('hm.ptT')}</h2><SegmentedControl id="hm-period" aria={t('hm.ptA')} size="sm" val={wk} items={[['4', t('hm.pt4')], ['12', t('hm.pt12')], ['26', t('hm.pt26')]]} onChange={setWk} /></div>
+    {flags.chart ? <ErrorState size="md" icon="bar_chart" title={t('hm.chartErr')} desc={t('chart.failD')} cta={<RetryButton onClick={onRetry as never} />} />
+      : <ApexChart id="hm-prio" build={(b) => prioTrendOptions(b, cv, tr, lang)} dataKey={'p|' + lang + '|' + wk + '|' + PRIS_KEY(tr)} lib={chartLib} fallback={<EmptyState size="sm" icon="bar_chart" title={t('chart.na')} desc={t('chart.naD')} />} />}
+  </>;
+  const hero = <RoleHeroRich name={me} hour={hour} tag={t('hero.tag')} sum={sum} cta={<LinkButton label={t('hero.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} side={side} chart={chart} />;
   const kpis = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('home.kOpp')} n={eo ? DASH : S.A.length} note={fill(t('home.kOppN'), { n: S.newToday })} />

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const CASES: [file: string, user: string, name: string, charts: string[]][] = [
-  ['home-rm', 'andi.wijaya', 'Andi Wijaya', ['dist', 'trend']],
+  ['home-rm', 'andi.wijaya', 'Andi Wijaya', ['dist', 'trend', 'hm-prio']],   // HM-04: the chart of the hero of the RM
   ['home-sup', 'yohanes.setiawan', 'Yohanes Setiawan', ['h-status', 'an-rm']],
   ['home-adm', 'fikri.ramadhan', 'Fikri Ramadhan', []],
 ];

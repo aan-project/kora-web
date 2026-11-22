@@ -62,8 +62,10 @@ export function StateErr({ code, size = 'lg', back, onAction }: { code: string; 
   const cta = code === 'session' ? <Button label={t('err.relogin')} onClick={onAction as never} /> : code === 'forbidden' || code === 'unavailable' ? <LinkButton label={bk[1]} href={bk[0]} type="outlined" intent="neutral" /> : <RetryButton onClick={onAction as never} />;
   return <ErrorState size={size} icon={ic} title={t('err.' + code + '.t')} desc={t('err.' + code + '.d')} cta={cta} />;
 }
-export function RoleHeroRich({ name, hour, tag, sum, cta, side }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side: ReactNode }) {
+/** `chart`: the hero of the RM (rule HM-04) is a white card with the greeting, the button and one chart, no mascot; the other roles keep the hero with the mascot. */
+export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side: ReactNode; chart?: ReactNode }) {
   const { t } = usePrefs();
+  if (chart) return <div className="ph hero"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section><div className="hero-side">{side}</div></div>;
   return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
 }
 
