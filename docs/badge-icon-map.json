@@ -1441,6 +1441,22 @@
      "decision": null
     },
     {
+     "value": "pc.cert.on",
+     "label": "Active",
+     "intent": "success",
+     "why": "a certification that is still valid",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
+     "value": "pc.cert.off",
+     "label": "Expired",
+     "intent": "neutral",
+     "why": "a certification that has run out",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
      "value": "sr.vr.cur",
      "label": "Current (version)",
      "intent": "success",

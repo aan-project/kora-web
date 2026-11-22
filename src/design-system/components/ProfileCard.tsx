@@ -13,6 +13,7 @@ import { translate } from '../../i18n';
 import { initials } from '../../lib/text';
 import { LinkButton } from './Button';
 import { Icon } from './Icon';
+import { IconTile } from './Hints';
 import { ProductLogo } from './ProductLogo';
 import { ttPlace, type Placed } from './Tooltip';
 
@@ -27,6 +28,8 @@ export interface ProfileCardData {
   action?: { label: string; href: string };
   /** an actor that is not a person: the card says "System" and shows nothing else */
   system?: boolean;
+  /** a second column on the right (rule PC-06): a heading and items, each with an icon, a title, a line under it and rows (the certifications of an RM); the card is then wide, in two columns */
+  side?: { title: string; items: readonly { icon: string; title: string; sub?: string; rows: readonly (readonly [string, ReactNode])[] }[] };
   /** the card of a product (rule UN-03): its logo (the issuer's) takes the place of the initials and the texts say product, not profile; only the most important facts are the rows */
   logo?: { name: string; src?: string };
 }
@@ -55,12 +58,19 @@ function Face({ data, size }: { data: ProfileCardData; size: 'sm' | 'xl' }) {
 export function ProfileCardBody({ data, id, label, preview }: { data: ProfileCardData; id?: string; label?: string; /** a static preview on the Design page: a group, not a dialog */ preview?: boolean }) {
   const p = usePrefsOptional(), t = (k: string) => (p ? p.t(k) : translate('en', k)), who = data.system ? t('lg.system') : data.name;
   const rows = data.system ? [] : data.rows ?? [];
+  const inner = (<>
+    <Face data={data} size="xl" />
+    <div className="pcx-n"><span className="fw6">{who}</span>{data.subtitle && !data.system ? <span className="mut">{data.subtitle}</span> : null}</div>
+    {rows.length ? <dl className="pcx-r">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl> : null}
+    {data.action && !data.system ? <LinkButton label={data.action.label} href={data.action.href} type="soft" intent="neutral" cls="pcx-act" /> : null}
+  </>), main = data.side && !data.system ? <div className="pcx-m">{inner}</div> : inner;
   return (
-    <div className="pcx" role={preview ? 'group' : 'dialog'} aria-modal={preview ? undefined : 'false'} id={id} aria-label={label ?? fill(t(data.logo ? 'pc.pcard' : 'pc.card'), { n: who })}>
-      <Face data={data} size="xl" />
-      <div className="pcx-n"><span className="fw6">{who}</span>{data.subtitle && !data.system ? <span className="mut">{data.subtitle}</span> : null}</div>
-      {rows.length ? <dl className="pcx-r">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl> : null}
-      {data.action && !data.system ? <LinkButton label={data.action.label} href={data.action.href} type="soft" intent="neutral" cls="pcx-act" /> : null}
+    <div className={`pcx${data.side && !data.system ? ' pcx-2' : ''}`} role={preview ? 'group' : 'dialog'} aria-modal={preview ? undefined : 'false'} id={id} aria-label={label ?? fill(t(data.logo ? 'pc.pcard' : 'pc.card'), { n: who })}>
+      {main}
+      {data.side && !data.system ? <section className="pcx-sd" aria-label={data.side.title}><h3 className="pcx-sh">{data.side.title}</h3>
+        <ul className="pcx-si">{data.side.items.map((it) => (
+          <li key={it.title}><div className="pcx-ih"><IconTile icon={it.icon} /><span><span className="fw6">{it.title}</span>{it.sub ? <span className="mut">{it.sub}</span> : null}</span></div>
+            <dl className="pcx-r pcx-ri">{it.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></li>))}</ul></section> : null}
     </div>
   );
 }

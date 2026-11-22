@@ -38,11 +38,11 @@ export function ChartBox({ id, title, q, failed, build, dataKey, onRetry, lib }:
 }
 
 export interface RmHomeProps {
-  me: string; hour: number; lang: Lang; opps: readonly Opportunity[]; acts: readonly Activity[]; customers: readonly Customer[]; flags: RmHomeFlags;
+  me: string; hour: number; /** today written out, the chip above the greeting (HM-05) */ dateLabel?: string; lang: Lang; opps: readonly Opportunity[]; acts: readonly Activity[]; customers: readonly Customer[]; flags: RmHomeFlags;
   roleTake: boolean; canTake: boolean; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03) */ rulesCard?: ReactNode; chartLib?: ChartCtor;
   onRetry?: Click; onTake?: (oppId: string) => void;
 }
-export function RmHome({ me, hour, lang, opps, acts, customers, flags, roleTake, canTake, rail, logCard, rulesCard, chartLib, onRetry, onTake }: RmHomeProps) {
+export function RmHome({ me, hour, lang, dateLabel, opps, acts, customers, flags, roleTake, canTake, rail, logCard, rulesCard, chartLib, onRetry, onTake }: RmHomeProps) {
   const { t } = usePrefs();
   const S = rmHomeSets(me, opps, acts, customers, flags), eo = !!flags.opp, ek = !!flags.kpi, part = !!flags.partial;
   const sum = eo ? t('hm.oppErr') : fillNodes(t('hero.sum'), {
@@ -50,7 +50,7 @@ export function RmHome({ me, hour, lang, opps, acts, customers, flags, roleTake,
     b: <LinkButton label={fill(t('hero.b'), { n: S.due })} href="#/activities" type="link" size="md" />,
   });
   const chart = <HeroPrioChart opps={S.mine} title={t('hm.ptT')} lang={lang} failed={flags.chart} onRetry={onRetry} chartLib={chartLib} />;
-  const hero = <RoleHeroRich name={me} hour={hour} tag={t('hero.tag')} sum={sum} cta={<LinkButton label={t('hero.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} chart={chart} />;
+  const hero = <RoleHeroRich date={dateLabel} name={me} hour={hour} tag={t('hero.tag')} sum={sum} cta={<LinkButton label={t('hero.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} chart={chart} />;
   const kpis = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('home.kOpp')} n={eo ? DASH : S.A.length} note={fill(t('home.kOppN'), { n: S.newToday })} />

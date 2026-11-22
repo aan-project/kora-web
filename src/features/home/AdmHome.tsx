@@ -43,13 +43,13 @@ export function AdmRail({ inputs, data, flags, onRetry }: { inputs: AdmInputs; d
   );
 }
 
-export interface AdmHomeProps { name: string; hour: number; lang: Lang; inputs: AdmInputs; data: SeedData; flags: AdmFlags; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03), in place of the placeholder card of the sources */ rulesCard?: ReactNode; chartLib?: ChartCtor; onRetry?: Click }
-export function AdmHome({ name, hour, lang, inputs, data: S, flags, rail, logCard, rulesCard, chartLib, onRetry }: AdmHomeProps) {
+export interface AdmHomeProps { name: string; hour: number; /** today written out, the chip above the greeting (HM-05) */ dateLabel?: string; lang: Lang; inputs: AdmInputs; data: SeedData; flags: AdmFlags; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03), in place of the placeholder card of the sources */ rulesCard?: ReactNode; chartLib?: ChartCtor; onRetry?: Click }
+export function AdmHome({ name, hour, lang, dateLabel, inputs, data: S, flags, rail, logCard, rulesCard, chartLib, onRetry }: AdmHomeProps) {
   const { t } = usePrefs(), { brand, users, catalog } = inputs;
   const custom = brandCustomAny(brand), ina = users.filter((u) => u[3] === 'inactive').length;
   const sum = fillNodes(t('hr.adm.sum'), { u: <HLink label={fill(t('hr.adm.u'), { n: users.length })} href="#/users" />, r: ROLE_KEYS.length, i: ina, b: <HLink label={t(custom ? 'hr.adm.custom' : 'hr.adm.default')} href="#/branding" />, s: inputs.src ? inputs.src.conn : 0, t: inputs.src ? inputs.src.total : 6 });
   const chart = <HeroPrioChart opps={S.OPPS} title={t('hm.ptTa')} lang={lang} chartLib={chartLib} />;
-  const hero = <RoleHeroRich name={name} hour={hour} tag={t('role.adm.q')} sum={sum} cta={<LinkButton label={t('ah.open')} href="#/branding" icon="arrow_forward" size="md" />} chart={chart} />;
+  const hero = <RoleHeroRich date={dateLabel} name={name} hour={hour} tag={t('role.adm.q')} sum={sum} cta={<LinkButton label={t('ah.open')} href="#/branding" icon="arrow_forward" size="md" />} chart={chart} />;
   const kp = flags.kpi ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('ah.k1')} n={ROLE_KEYS.length} note={t('ah.k1n')} /><KPI label={t('ah.k2')} n={users.length} note={fill(t('hr.adm.k2n'), { a: users.length - ina, i: ina })} />

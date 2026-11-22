@@ -127,8 +127,10 @@ for (const [role, id, actor, has, not] of CARDS) test(`[PC-01] ${role} opens the
   await start(page, role, id, VP[0]!);
   await page.locator('.alog-t .pcx-t:not(.pcx-ta)', { hasText: actor }).first().click(); await expect(card(page)).toBeVisible();
   await expect(card(page)).toContainText(actor);
-  for (const r of has) await expect(card(page).locator('dt', { hasText: r })).toHaveCount(1);
-  for (const r of not) await expect(card(page).locator('dt', { hasText: r })).toHaveCount(0);
+  // PC-06 (2026-11-23): the facts are the rows of the first column; the certifications of an RM (Status, Valid until) are rows of the second column (`.pcx-ri`) and are not facts
+  const facts = card(page).locator('.pcx-r:not(.pcx-ri) dt');
+  for (const r of has) await expect(facts.filter({ hasText: r })).toHaveCount(1);
+  for (const r of not) await expect(facts.filter({ hasText: r })).toHaveCount(0);
   expect(((await card(page).textContent()) || '')).not.toMatch(/phone|telepon|e-?mail|photo|foto/i);
   if (has.includes('NIK')) await expect(card(page).locator('dd').first()).toHaveText(/^\d{16}$/);   // the NIK of a user is shown whole, to the admin and to the person only
   await expect(card(page).locator('img')).toHaveCount(0);

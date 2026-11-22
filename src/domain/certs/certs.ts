@@ -4,11 +4,11 @@ import type { Lang } from '../../i18n';
 import { dfmt } from '../data/format.ts';
 import { TODAY } from '../time.ts';
 
-export interface CertDef { id: string; en: string; in: string; /** the product families (the `pf` of the catalogue, the `product` of an opportunity) that need it */ families: readonly string[] }
+export interface CertDef { id: string; en: string; in: string; /** the short name on the profile card (the title) and what it licenses (the line under it), rule PC-06 */ short: string; descEn: string; descIn: string; /** the product families (the `pf` of the catalogue, the `product` of an opportunity) that need it */ families: readonly string[] }
 export const CERTS: readonly CertDef[] = [
-  { id: 'waperd', en: 'WAPERD (mutual fund agent)', in: 'WAPERD (agen penjual reksa dana)', families: ['Mutual Fund', 'Equity Fund'] },
-  { id: 'bond', en: 'Government bond seller', in: 'Penjual SBN', families: ['Fixed Income'] },
-  { id: 'aaji', en: 'AAJI (insurance agent)', in: 'AAJI (agen asuransi)', families: ['Insurance'] },
+  { id: 'waperd', en: 'WAPERD (mutual fund agent)', in: 'WAPERD (agen penjual reksa dana)', short: 'WAPERD', descEn: 'Mutual fund agent', descIn: 'Agen penjual reksa dana', families: ['Mutual Fund', 'Equity Fund'] },
+  { id: 'bond', en: 'Government bond seller', in: 'Penjual SBN', short: 'SBN', descEn: 'Government bond seller', descIn: 'Penjual Surat Berharga Negara', families: ['Fixed Income'] },
+  { id: 'aaji', en: 'AAJI (insurance agent)', in: 'AAJI (agen asuransi)', short: 'AAJI', descEn: 'Insurance agent', descIn: 'Agen asuransi', families: ['Insurance'] },
 ];
 export interface CertHeld { id: string; /** the last day it is valid (ISO) */ until: string }
 const LONG = '2027-12-31';
@@ -34,3 +34,8 @@ export const certHolders = (names: readonly string[], families: readonly string[
 /** Rule VC-01: "WAPERD (valid until 31 Dec 2027), AAJI (expired 30 Sep 2026)" for a card. */
 export const certLine = (name: string, lang: Lang, t: (k: string) => string, today: string = TODAY): string =>
   certsOf(name).map((h) => certName(h.id, lang) + ' (' + t(certValid(h, today) ? 'cert.until' : 'cert.expired').replace('{d}', dfmt(h.until, lang)) + ')').join(', ') || '—';
+
+/** Rule PC-06: the certifications of an RM as the items of the profile card: the short name, what it licenses, whether it is still valid and until when. */
+export interface CertItem { id: string; title: string; sub: string; valid: boolean; until: string }
+export const certItems = (name: string, lang: Lang, today: string = TODAY): CertItem[] =>
+  certsOf(name).map((h) => { const c = CERTS.find((x) => x.id === h.id); return { id: h.id, title: c ? c.short : h.id, sub: c ? (lang === 'id' ? c.descIn : c.descEn) : '', valid: certValid(h, today), until: h.until }; });

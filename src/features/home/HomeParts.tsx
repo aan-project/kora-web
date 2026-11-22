@@ -4,6 +4,7 @@ import type { MouseEventHandler, ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
+import { Chip } from '../../design-system/components/Chip';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { EmptyState, ErrorState, AlertAction, LoadingState, RetryButton } from '../../design-system/components/States';
@@ -69,9 +70,9 @@ export function StateErr({ code, size = 'lg', back, onAction }: { code: string; 
   return <ErrorState size={size} icon={ic} title={t('err.' + code + '.t')} desc={t('err.' + code + '.d')} cta={cta} />;
 }
 /** `chart` (rule HM-04): the hero of every role is one full-width white card with the greeting, the summary, the button and one chart, no mascot and no cards beside it. */
-export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side?: ReactNode; chart?: ReactNode }) {
+export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart, date }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side?: ReactNode; chart?: ReactNode; /** today, written out (rule HM-05): a soft chip above the greeting */ date?: string }) {
   const { t } = usePrefs();
-  if (chart) return <div className="ph hero hero-one"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section></div>;
+  if (chart) return <div className="ph hero hero-one"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{date ? <Chip label={date} icon="event" tone="soft" selected /> : null}<h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section></div>;
   return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
 }
 
