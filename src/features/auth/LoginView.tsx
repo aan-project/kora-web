@@ -22,6 +22,10 @@ const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w
 const initials = (n: string) => String(n || '?').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const readLock = () => Number(readJSON<unknown>('lglock', 0, 'session')) || 0;
 
+/** Two demo accounts can share a role (Andi Wijaya and Maya Putri are RMs): the second and later ones are told apart by the first name, and keep a test id of their own. */
+const dup = (a: readonly [string, string, string]): boolean => LG_ACCTS.filter((x) => x[2] === a[2]).length > 1;
+const first = (a: readonly [string, string, string]): boolean => LG_ACCTS.find((x) => x[2] === a[2]) === a;
+
 export function LoginView() {
   const { t, prefs, brand, setPref } = usePrefs(), logo = useLogo();
   const { signIn } = useSession(), log = useLogOptional();
@@ -145,7 +149,7 @@ export function LoginView() {
           <Button label={t('lg.sso')} icon="login" type="outlined" intent="neutral" size="lg" full testid="sso" onClick={() => setSso(true)} />
           <Button label={t('auth.fill')} icon="badge" type="outlined" intent="neutral" size="lg" full testid="demo" onClick={() => setDemo('andi.wijaya@kora-demo.id')} />
           <div className="lg-demo"><span className="mut">{t('lg.demoOther')}</span>
-            {LG_ACCTS.map((a, i) => <span key={a[0]}>{i > 0 && <span className="mut">·</span>}<Button label={t('role.' + a[2] + '.name')} type="link" size="sm" title={a[0] + '@kora-demo.id'} testid={'acct-' + a[2]} onClick={() => setDemo(a[0] + '@kora-demo.id')} /></span>)}
+            {LG_ACCTS.map((a, i) => <span key={a[0]}>{i > 0 && <span className="mut">·</span>}<Button label={t('role.' + a[2] + '.name') + (dup(a) ? ' (' + a[1].split(' ')[0] + ')' : '')} type="link" size="sm" title={a[0] + '@kora-demo.id'} testid={'acct-' + (first(a) ? a[2] : a[0])} onClick={() => setDemo(a[0] + '@kora-demo.id')} /></span>)}
             <span className="mut">{fill(t('lg.demoPw'), { p: DEMO_PW })}</span></div>
           <p className="lg-foot mut"><Icon name="verified_user" />{t('lg.foot')}</p>
         </div>
@@ -154,7 +158,7 @@ export function LoginView() {
     {sso ? (
       <Drawer title={t('lg.ssoT')} size="sm" closeLabel="Close" onClose={() => setSso(false)} footer={<Button label={t('take.close')} onClick={() => setSso(false)} />}>
         <p className="mut">{t('lg.ssoD')}</p>
-        {LG_ACCTS.map((a) => <Button key={a[0]} label={a[1] + ' · ' + t('role.' + a[2] + '.name')} type="outlined" intent="neutral" full testid={'sso-' + a[2]} disabled={busy} onClick={() => { setSso(false); submit(a[0] + '@kora-demo.id', DEMO_PW, false); }} />)}
+        {LG_ACCTS.map((a) => <Button key={a[0]} label={a[1] + ' · ' + t('role.' + a[2] + '.name')} type="outlined" intent="neutral" full testid={'sso-' + (first(a) ? a[2] : a[0])} disabled={busy} onClick={() => { setSso(false); submit(a[0] + '@kora-demo.id', DEMO_PW, false); }} />)}
       </Drawer>
     ) : null}
     </div>

@@ -218,8 +218,8 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | home-sup-desktop-light.png | rapi | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); opened and checked |
 | home-sup-phone-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
 | home-sup-phone-light.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
-| login-desktop-dark.png | meragukan | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); not opened |
-| login-desktop-light.png | rapi | 2.154.0, re-recorded (Marketing and the Outbox removed, owner decisions 2026-11-20); opened and checked |
+| login-desktop-dark.png | meragukan | 2.154.0, re-recorded again (demo accounts of the same role are told apart by first name); not opened |
+| login-desktop-light.png | rapi | 2.154.0, re-recorded again (demo accounts of the same role are told apart by first name); opened and checked |
 | login-phone-dark.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
 | login-phone-light.png | rapi | Dark: white text on a deeper gradient, measured at 4.5:1 or more (F2 fixed, LG-04). Light: text 2.75 to 4.4:1 against the aura, known regression LG-04b (fixme). Opened login-desktop-dark and login-phone-dark; the light ones were taken from the contact sheet only. |
 | opp-detail-desktop-dark.png | rapi | 1.82: reopened; the ribbon text is dark (opp-detail) |
