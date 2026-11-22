@@ -65,7 +65,7 @@ describe('second revision 2026-11-09', () => {
   });
   it('[TB-21] the tabs of every list page are in .srtabs, 8px under; the tabs of Key information are segmented', () => {
     expect(css).toContain('.srtabs{margin-bottom:8px}');
-    for (const f of ['admin/UsersView', 'rules/RulesListView', 'marketing/MarketingView', 'products/ProductsView']) expect(readFileSync('src/features/' + f + '.tsx', 'utf8')).toContain('className="srtabs"');
+    for (const f of ['admin/UsersView', 'rules/RulesListView', 'products/ProductsView']) expect(readFileSync('src/features/' + f + '.tsx', 'utf8')).toContain('className="srtabs"');
     expect(readFileSync('src/features/activities/ActListView.tsx', 'utf8')).not.toContain('<Tabs');   // Activities has no tabs since 2.46: one list, the status cards narrow it
     expect(readFileSync('src/features/products/ProductDetailView.tsx', 'utf8')).toContain('variant="seg" size="sm" onChange={setKt}');
     const c = detail('RDPT-D02', true); expect(c.querySelector('.odside > .card:nth-child(2) .srtabs .tabs.t-seg')).toBeTruthy();

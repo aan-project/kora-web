@@ -1,9 +1,9 @@
 // Rule guards (browser): Data & Integration, the state of the source systems that decides what the Signal rules can evaluate (DI-06, DI-07, DI-09; the domain rules are in tests/unit/rules/integration.rules.test.ts;
-// owner decision 2026-10-27, P4). Administrator, RM, Supervisor and Marketing, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
+// owner decision 2026-10-27, P4). Administrator, RM and Branch Manager, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 const KEY = 'kora.react.integration';
@@ -99,7 +99,7 @@ for (const vp of VPS) {
   });
 }
 
-for (const role of ['rm', 'sup', 'mkt'] as const) for (const [vp, theme] of [[VPS[0]!, 'light'], [VPS[1]!, 'dark']] as const) {
+for (const role of ['rm', 'sup'] as const) for (const [vp, theme] of [[VPS[0]!, 'light'], [VPS[1]!, 'dark']] as const) {
   test(`[DI-06] [DI-07] ${role} ${vp.width} ${theme}: a role without the permission sees the card with the numbers and no controls and no link; healthy sources show nothing; the page is not theirs`, async ({ context }) => {
     const page = await newPage(context, role, vp, theme); await monitoring(page); await expect(card(page)).toHaveCount(0); await noOverflow(page);
     const bad = await newPage(context, role, vp, theme, down({ WMS: { conn: 'disconnected' } })); await monitoring(bad);

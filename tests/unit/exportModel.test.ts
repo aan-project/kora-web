@@ -10,7 +10,7 @@ import { RXW_DEF, type RxEnv } from '../../src/domain/rx';
 import { dataAsOf } from '../../src/domain/analytics/perf';
 
 const HD = createHomeData();
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { kind: string; name: string; role: string; lang: string; sc: string[]; st: Record<string, any>; selN: number; scope: string | null; related: boolean; cols: string; pageN: number; rev: boolean; fmt: string | null; res: any }
 const cases = golden.cases as unknown as Case[];
 const envOf = (c: Case): PerfEnv => {
@@ -36,7 +36,7 @@ function run(c: Case) {
   return { env, ctx, E, filt };
 }
 describe('export model equals the prototype', () => {
-  it('golden has the expected shape', () => { expect(cases.length).toBe(434); expect(golden.meta.pageErrors).toEqual([]); });
+  it('golden has the expected shape', () => { expect(cases.length).toBe(310); expect(golden.meta.pageErrors).toEqual([]); });
   const groups = new Map<string, Case[]>();
   for (const c of cases) groups.set(c.kind, [...(groups.get(c.kind) ?? []), c]);
   for (const [kind, list] of groups) {

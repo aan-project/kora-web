@@ -5,13 +5,13 @@ import { managerChain, orgIssues, subordinatesOf, type OrgUser } from '../../../
 import { TEAM } from '../../../src/domain/roles/roles';
 
 const u = (id: string, role: OrgUser['role'], managerId?: string): OrgUser => ({ id, name: id.toUpperCase(), role, managerId, unit: 'B', position: '', status: 'active', lastLogin: '' });
-// Branch A: BM1 over RM1, RM2 and the marketing user M1, and over a second manager BM2 (over RM3); branch B: BM3 over RM4 only (no layer between)
-const ORG: OrgUser[] = [u('bm1', 'sup'), u('rm1', 'rm', 'bm1'), u('rm2', 'rm', 'bm1'), u('m1', 'mkt', 'bm1'), u('bm2', 'sup', 'bm1'), u('rm3', 'rm', 'bm2'), u('bm3', 'sup'), u('rm4', 'rm', 'bm3'), u('adm', 'adm')];
+// Branch A: BM1 over RM1 and RM2, and over a second manager BM2 (over RM3); branch B: BM3 over RM4 only (no layer between)
+const ORG: OrgUser[] = [u('bm1', 'sup'), u('rm1', 'rm', 'bm1'), u('rm2', 'rm', 'bm1'), u('bm2', 'sup', 'bm1'), u('rm3', 'rm', 'bm2'), u('bm3', 'sup'), u('rm4', 'rm', 'bm3'), u('adm', 'adm')];
 const ids = (l: readonly OrgUser[]) => l.map((x) => x.id).sort();
 
 describe('organisation hierarchy [OG-01] [OG-02] [OG-04]', () => {
   it('[OG-02] the team of a person is all their subordinates, at any depth, never the person and never a user of another branch', () => {
-    expect(ids(subordinatesOf(ORG, 'bm1'))).toEqual(['bm2', 'm1', 'rm1', 'rm2', 'rm3']);
+    expect(ids(subordinatesOf(ORG, 'bm1'))).toEqual(['bm2', 'rm1', 'rm2', 'rm3']);
     expect(ids(subordinatesOf(ORG, 'bm2'))).toEqual(['rm3']); expect(ids(subordinatesOf(ORG, 'bm3'))).toEqual(['rm4']);
     expect(subordinatesOf(ORG, 'rm1')).toEqual([]); expect(subordinatesOf(ORG, 'nobody')).toEqual([]);
   });
@@ -32,31 +32,30 @@ describe('organisation hierarchy [OG-01] [OG-02] [OG-04]', () => {
     expect(orgIssues(DEMO_ORG)).toEqual([]);
     const bm = DEMO_ORG.find((x) => x.name === TEAM.lead)!; expect(bm.role).toBe('sup');
     expect(subordinatesOf(DEMO_ORG, bm.id).filter((x) => x.role === 'rm').map((x) => x.name)).toEqual([...TEAM.members]);   // the order of the demo team is kept
-    expect(subordinatesOf(DEMO_ORG, bm.id).filter((x) => x.role === 'mkt').map((x) => x.name)).toEqual(['Ratih Anggraeni']);   // Marketing is under the Branch Manager too
   });
 });
 
 import { inScope, teamMembers, teamPeople } from '../../../src/domain/roles/access';
 describe('access follows the hierarchy [OG-02]', () => {
-  const org: OrgUser[] = [u('bm1', 'sup'), { ...u('rm1', 'rm', 'bm1'), name: 'R One' }, { ...u('rm2', 'rm', 'bm1'), name: 'R Two' }, { ...u('m1', 'mkt', 'bm1'), name: 'M One' }, { ...u('bm2', 'sup'), name: 'BM Two' }, { ...u('rm3', 'rm', 'bm2'), name: 'R Three' }];
+  const org: OrgUser[] = [u('bm1', 'sup'), { ...u('rm1', 'rm', 'bm1'), name: 'R One' }, { ...u('rm2', 'rm', 'bm1'), name: 'R Two' }, { ...u('bm2', 'sup'), name: 'BM Two' }, { ...u('rm3', 'rm', 'bm2'), name: 'R Three' }];
   org[0] = { ...org[0]!, name: 'BM One' };
-  it('[OG-02] a Branch Manager has the RMs under them as team (records) and the RMs and Marketing as people (activity log); another branch is not theirs', () => {
-    expect(teamMembers({ org }, 'BM One')).toEqual(['R One', 'R Two']); expect(teamPeople({ org }, 'BM One')).toEqual(['R One', 'R Two', 'M One']);
+  it('[OG-02] a Branch Manager has the RMs under them as team (records) and the RMs as people (activity log; Marketing was removed on 2026-11-20); another branch is not theirs', () => {
+    expect(teamMembers({ org }, 'BM One')).toEqual(['R One', 'R Two']); expect(teamPeople({ org }, 'BM One')).toEqual(['R One', 'R Two']);
     expect(teamMembers({ org }, 'BM Two')).toEqual(['R Three']);
     expect(inScope('sup', 'R Three', 'BM One', { org })).toBe(false); expect(inScope('sup', 'R Three', 'BM Two', { org })).toBe(true); expect(inScope('sup', 'R One', 'BM One', { org })).toBe(true);
     expect(inScope('rm', 'R One', 'R One', { org })).toBe(true); expect(inScope('rm', 'R Two', 'R One', { org })).toBe(false);
   });
   it('[OG-02] without a known manager the demo branch is used (callers that do not know the viewer keep the state they had), and the demo team is the demo TEAM', () => {
-    expect(teamMembers()).toEqual([...TEAM.members]); expect(teamMembers({}, 'Yohanes Setiawan')).toEqual([...TEAM.members]); expect(teamPeople({}, 'Yohanes Setiawan')).toEqual([...TEAM.members, 'Ratih Anggraeni']);
+    expect(teamMembers()).toEqual([...TEAM.members]); expect(teamMembers({}, 'Yohanes Setiawan')).toEqual([...TEAM.members]); expect(teamPeople({}, 'Yohanes Setiawan')).toEqual([...TEAM.members]);
     expect(teamMembers({ noteam: true }, 'Yohanes Setiawan')).toEqual(['Andi Wijaya', 'Rizky Pratama']);   // the scenario "incomplete team mapping" is unchanged
   });
 });
 
 import { translate } from '../../../src/i18n';
 describe('role and position [OG-03], a move in the hierarchy [OG-05]', () => {
-  it('[OG-03] the capabilities are the four roles (RL-01), the position is data of the identity source: the role `sup` is shown as Branch Manager (Kepala Cabang), and no role was added', () => {
+  it('[OG-03] the capabilities are the three roles (RL-01; Marketing was removed on 2026-11-20), the position is data of the identity source: the role `sup` is shown as Branch Manager (Kepala Cabang), and no role was added', () => {
     expect(translate('en', 'role.sup.name')).toBe('Branch Manager'); expect(translate('id', 'role.sup.name')).toBe('Kepala Cabang');
-    expect(DEMO_ORG.find((x) => x.role === 'sup')!.position).toBe('Branch Manager'); expect([...new Set(DEMO_ORG.map((x) => x.role))].sort()).toEqual(['adm', 'mkt', 'rm', 'sup']);
+    expect(DEMO_ORG.find((x) => x.role === 'sup')!.position).toBe('Branch Manager'); expect([...new Set(DEMO_ORG.map((x) => x.role))].sort()).toEqual(['adm', 'rm', 'sup']);
   });
   it('[OG-05] when a person moves to another manager the new team has them and the old one does not, with no step to do by hand; what was written in the past is not touched', () => {
     const org: OrgUser[] = [{ ...u('bm1', 'sup'), name: 'BM One' }, { ...u('bm2', 'sup'), name: 'BM Two' }, { ...u('rm1', 'rm', 'bm1'), name: 'R One' }];

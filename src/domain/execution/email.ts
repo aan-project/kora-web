@@ -75,7 +75,7 @@ export function summaryProduct(r: Pick<ExecutionRequest, 'code'>, lang: Lang): {
   const p = infoOf(r.code);
   return { name: p ? (lang === 'id' ? p.id : p.en) : r.code, code: r.code, issuer: p?.issuer ?? '' };
 }
-/** Rule XR-05: the email of a request for a route. The cc is the RM and the supervisor. */
+/** Rule XR-05: the email of a request for a route. The cc is the RM and the Branch Manager. */
 export function buildEmail(r: ExecutionRequest, route: XRoute, lang: Lang, supervisor: string): EmailMsg {
   return {
     to: route.email.trim(), cc: ['RM ' + r.rm, supervisor || T(lang, 'xr.sup')], subject: fill(T(lang, 'xr.sub.' + r.cat), { id: r.id }),

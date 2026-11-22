@@ -4,7 +4,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { showTable } from '../helpers/oppView';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 async function start(page: Page, role: string, hash: string, vp: { width: number; height: number }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => {
@@ -25,7 +25,6 @@ const TABLES: { hash: string; role: string; ready: (p: Page) => Promise<void> }[
   { hash: '#/opportunities', role: 'rm', ready: async (p) => { await showTable(p); } },
   { hash: '#/customers', role: 'rm', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
   { hash: '#/activities', role: 'rm', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
-  { hash: '#/marketing', role: 'mkt', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
   { hash: '#/analytics', role: 'sup', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
 ];
 for (const v of VPS) {

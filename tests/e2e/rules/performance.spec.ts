@@ -1,9 +1,9 @@
 // Rule guards (browser): the performance of the rules from outcomes, Outcome to Rule (PM-06, PM-08, PM-09, PM-13, PM-14; the domain rules PM-01 to PM-12 are in tests/unit/rules/performance.rules.test.ts;
-// owner decision 2026-10-27, P2). Administrator, RM, Supervisor and Marketing, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
+// owner decision 2026-10-27, P2). Administrator, RM and Branch Manager, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 
@@ -56,7 +56,7 @@ for (const vp of VPS) for (const theme of THEMES) {
   });
 }
 
-for (const role of ['rm', 'sup', 'mkt'] as const) {
+for (const role of ['rm', 'sup'] as const) {
   test(`[PM-14] ${role}: sees the flag in Monitoring and in the rule detail, has no Simulate, Ignore, Create revision or Pause button`, async ({ context }) => {
     const adm = await newPage(context, 'adm'); await monitoring(adm); await flagged(adm);
     const page = await newPage(context, role); await monitoring(page);

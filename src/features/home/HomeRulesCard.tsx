@@ -20,10 +20,10 @@ export function HomeRulesCard({ data }: { data: HomeData }) {
   const rows = [
     ...V.live.map((r) => <RemA key={'l' + r.id} cls="i-info" ic="rule" ti={r.name} sub={fill(t('hm.sr.live.' + scope), { n: r.n, o: r.open })} href={'#/rules/' + r.id} />),
     ...(V.live.length ? [] : [<RemD key="l0" cls="i-info" ic="rule" ti={t('hm.sr.noneT')} sub={fill(t('hm.sr.noneD'), { n: V.liveN })} />]),
-    ...V.own.map((r) => <RemA key={'o' + r.id + r.st} cls={r.st === 'rejected' ? 'i-danger' : 'i-info'} ic={r.st === 'rejected' ? 'undo' : r.st === 'draft' ? 'edit_note' : 'hourglass_top'} ti={r.name} sub={t('hm.sr.own.' + r.st)} href={'#/rules/' + r.id} />),
+    ...V.own.map((r) => <RemA key={'o' + r.id + r.st} cls={r.st === 'rejected' ? 'i-danger' : 'i-info'} ic={r.st === 'rejected' ? 'undo' : r.st === 'draft' ? 'edit_note' : r.st === 'approved' ? 'task_alt' : 'hourglass_top'} ti={r.name} sub={t('hm.sr.own.' + r.st)} href={'#/rules/' + r.id} />),
     ...(V.decide ? [V.decide.ids.length
-      ? <RemA key="d" cls="i-warning" ic="gavel" ti={t('hm.sr.dec.t')} sub={fill(t('hm.sr.dec.n'), { n: V.decide.ids.length, x: V.decide.ids.join(', ') })} href="#/rules" />
-      : <RemD key="d" cls="i-success" ic="gavel" ti={t('hm.sr.dec.t')} sub={t('hm.sr.dec.none')} />] : []),
+      ? <RemA key="d" cls="i-warning" ic="gavel" ti={t('hm.sr.dec.t.' + V.decide.kind)} sub={fill(t('hm.sr.dec.n'), { n: V.decide.ids.length, x: V.decide.ids.join(', ') })} href="#/rules" />
+      : <RemD key="d" cls="i-success" ic="gavel" ti={t('hm.sr.dec.t.' + V.decide.kind)} sub={t('hm.sr.dec.none')} />] : []),
     ...(V.run ? [<RemA key="r" cls={V.run.st === 'held' ? 'i-warning' : V.run.st === 'done' ? 'i-success' : 'i-info'} ic="sync" ti={t('hm.sr.run.t')}
       sub={fill(t('hm.sr.run.' + V.run.st), { d: dfmt(V.run.date, lang), n: V.run.created, x: V.run.held.join(', ') })} href="#/rules" />] : []),
     ...(V.src ? [<RemA key="s" cls={V.src.conn === V.src.total && !V.src.notFresh ? 'i-success' : 'i-warning'} ic="hub" ti={t('hm.sr.src.t')}

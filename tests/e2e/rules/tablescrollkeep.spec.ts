@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 test('[TB-32] a click on a column title keeps the sideways scroll of the table', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 800 });
   await page.addInitScript(() => {
-    sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: 'Fikri Ramadhan', role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('mkt'));
+    sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: 'Yohanes Setiawan', role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('sup'));
   });
   await page.goto('/#/customers');
   const tw = page.locator('.tw').first(); await expect(tw).toBeVisible({ timeout: 30000 });

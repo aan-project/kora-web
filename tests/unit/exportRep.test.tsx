@@ -14,7 +14,7 @@ import { ExportDrawer } from '../../src/features/export/ExportDrawer';
 import { canon } from './helpers/canon';
 
 const HD = createHomeData();
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { role: string; lang: string; sc: string[]; fmt: string | null; name: string | null; file: string | null; cols: string[] | null; touched: boolean; err: string; busy: boolean; done: { file: string; bytes: number; n: number } | null; res: any }
 const cases = golden.cases as unknown as Case[];
 const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
@@ -37,7 +37,7 @@ function setup(c: Case) {
   return { env, R, M, ctx, rep, E };
 }
 describe('Reports export equals the prototype', () => {
-  it('golden has the expected shape', () => { expect(cases.length).toBe(400); expect(golden.meta.pageErrors).toEqual([]); });
+  it('golden has the expected shape', () => { expect(cases.length).toBe(294); expect(golden.meta.pageErrors).toEqual([]); });
   cases.forEach((c, i) => {
     const r = c.res; if (!r.can || !r.rv || r.noopen) return;
     it(`${i} ${c.role} ${c.lang} ${c.sc.join('+')} defaults, issues, build`, () => {

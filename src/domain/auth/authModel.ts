@@ -10,8 +10,10 @@ export const LOCK_MS = 60000;
 export const DEMO_DOMAIN = '@kora-demo.id';
 
 export const LG_ACCTS: readonly (readonly [string, string, RoleKey])[] = [
-  ['andi.wijaya', 'Andi Wijaya', 'rm'], ['yohanes.setiawan', 'Yohanes Setiawan', 'sup'], ['ratih.anggraeni', 'Ratih Anggraeni', 'mkt'],
+  ['andi.wijaya', 'Andi Wijaya', 'rm'], ['yohanes.setiawan', 'Yohanes Setiawan', 'sup'],
   ['fikri.ramadhan', 'Fikri Ramadhan', 'adm'],
+  // owner request 2026-11-20: Maya Putri can sign in (she has the insurance gap of the certifications, VC-01)
+  ['maya.putri', 'Maya Putri', 'rm'],
 ];
 
 export interface Acct { user: string; email: string; name: string; role: RoleKey }

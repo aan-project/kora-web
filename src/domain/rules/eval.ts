@@ -1,6 +1,7 @@
 // Signal rules, evaluation (prototype srFacts / srLeaf / srNode / srEval / srVO / srRecs / srWhy): canonical facts of a customer, three-state evaluation of a
 // condition tree (pass / fail / cannot be evaluated), the daily-run summary with flood, cooldown and per-RM cap, and the recommendations of a matched customer.
 // Pure: customers, opportunities, transactions, the scenario flags and the data preset are explicit inputs.
+import { custArea, inAreas, ruleAreas } from '../areas/areas.ts';
 import type { Lang } from '../../i18n';
 import { translate } from '../../i18n';
 import { TODAY, dAdd, diff } from '../data/dates.ts';
@@ -205,7 +206,7 @@ function scopedRows(R: { scope?: SrScope; relationBlocks?: SrRelBlock[]; anyOf?:
   });
 }
 /** The dry run of a rule over every customer. `ms` is the prototype's measured run time; callers that compare results ignore it. */
-export function srEval(R: Pick<SrRule, 'type' | 'miss' | 'g'> & { tree?: SrGroup; conds?: any[]; mode?: string; scope?: SrScope; relationBlocks?: SrRelBlock[]; anyOf?: SrBranch[]; why?: string }, d: SrData, opt: { preset?: SrPreset } = {}, fx: SrFx = SR_NOFX): SrEval {
+export function srEval(R: Pick<SrRule, 'type' | 'miss' | 'g'> & { tree?: SrGroup; conds?: any[]; mode?: string; areas?: string[]; scope?: SrScope; relationBlocks?: SrRelBlock[]; anyOf?: SrBranch[]; why?: string }, d: SrData, opt: { preset?: SrPreset } = {}, fx: SrFx = SR_NOFX): SrEval {
   const t0 = typeof performance !== 'undefined' ? performance.now() : 0;
   const g = R.g || ({} as SrRule['g']), tree = srTreeOf(R), pre = opt.preset || 'live', all: SrRow[] = [], X: { miss: Set<string> } = { miss: new Set() }, miss = R.miss || 'ne', lim = Number(g.stale) || 2;
   const first = srLeaves(tree)[0];
@@ -215,7 +216,9 @@ export function srEval(R: Pick<SrRule, 'type' | 'miss' | 'g'> & { tree?: SrGroup
   if ((pre === 'missing' || fx('srmiss')) && first) X.miss.add(first.f);
   let neStale = 0, neMiss = 0, neOp = 0, neHist = 0;
   const dIds = [...new Set([tree, ...(R.anyOf ?? []).filter((b) => b.lv === 'customer').map((b) => b.tree)].flatMap(srDerivedIds))];   // rule FT-03: the derived features are computed only for a rule that reads one
+  const areas = ruleAreas(R as { areas?: string[] });   // rule AR-03: a customer out of the areas of the rule is not evaluated at all
   d.CUS.forEach((c, ci) => {
+    if (!inAreas(areas, custArea(c))) return;
     const F = dIds.length ? { ...srFacts(c, d), ...srDerivedFacts(c, dIds, d) } : srFacts(c, d); let age = -diff(srAsof(c, d, fx)); if (pre === 'stale' && ci % 2 === 0) age = Math.max(age, 5);
     if (down.length) { neMiss++; all.push({ c, F, st: 'ne', why: 'missing', age, res: null }); return; }
     const old = Math.max(age, srcAge);

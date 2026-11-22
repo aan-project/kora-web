@@ -1,9 +1,9 @@
 // Rule guards (browser): the recommendation candidates of a Signal rule (RC-09 to RC-11; the domain rules RC-01 to RC-08 are in tests/unit/rules/recommendation.rules.test.ts; owner decision 2026-10-27, P3).
-// Administrator, RM, Supervisor and Marketing, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
+// Administrator, RM and Branch Manager, at 1440 and 390, light and dark. A failing test is a broken rule: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 
@@ -69,9 +69,7 @@ test('[RC-09] adm: save a block, publish, run and confirm; the run opportunity k
   const rule = (await stored(page)).find((r) => r.id === 'SRL-002')!;
   expect(rule.rev.rc.items).toHaveLength(1); expect(rule.rev.rc.items[0]).toMatchObject({ ref: { kind: 'product', code: 'TD-01M' }, ch: ['phone'], amt: { basis: 'idle', pct: 10 } });
   expect(rule.rc).toBeUndefined();                                                                // the live version is untouched until it is published
-  await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
-  const any = page.getByRole('button', { name: 'Publish anyway' }); if (await any.isVisible().catch(() => false)) await any.click();
-  const ok = page.locator('.modal, [role="dialog"]').getByRole('button', { name: /Publish/ }); if (await ok.first().isVisible().catch(() => false)) await ok.first().click();
+  await publishViaApproval(context, page);
   await expect.poll(async () => (await stored(page)).find((r) => r.id === 'SRL-002')!.ver, { timeout: 10000 }).toBeGreaterThan(1);
   expect((await stored(page)).find((r) => r.id === 'SRL-002')!.rc.items).toHaveLength(1);
   expect(await page.evaluate(() => window.localStorage.getItem('kora.react.srschema'))).toBe('6');   // on purpose, RL-04 (2026-10-30): 5 -> 6 (4 -> 5 by PE-14; it was 2 before P6b)
@@ -94,7 +92,7 @@ test('[RC-09] a rule without the block behaves as before: the seed rules store n
   expect(errors.get(page)).toEqual([]);
 });
 
-for (const role of ['rm', 'sup', 'mkt'] as const) {
+for (const role of ['rm', 'sup'] as const) {
   test(`[RC-11] ${role}: sees no block in the rule detail of a rule without candidates, and no edit commands`, async ({ context }) => {
     const page = await newPage(context, role); await page.goto('/#/rules/SRL-001'); await expect(page.getByText('SRL-001').first()).toBeVisible({ timeout: 20000 });
     await page.getByRole('tab', { name: /Logic/ }).click(); await expect(page.getByRole('heading', { name: 'Recommendation candidates' })).toHaveCount(0);
@@ -129,11 +127,16 @@ test('[RC-10] adm: the six scenarios are listed on the rule editor', async ({ co
   for (const id of ['rc-noprod', 'rc-nochan', 'rc-dup', 'rc-amt', 'rc-allex', 'rc-nocat']) await expect(page.getByTestId('sc-' + id)).toBeVisible();
 });
 
-/** adm: a block with talking points on SRL-002, published, then the run of the day confirmed; the session is then switched to the RM */
-async function publishRunAsRm(page: Page, tp: string) {
-  await editor(page); await addBlock(page); await editItem(page, 0, async (d) => { await d.locator('#rc-tp').fill(tp); });
+/** Rule AR-05 (2026-11-20): the Administrator publishes a rule the Administrator made from the editor, without approval (a rule of anybody else is approved by a Branch Manager first, RL-02). */
+async function publishViaApproval(_context: BrowserContext, page: Page, _id = 'SRL-002') {
   await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
   const any = page.getByRole('button', { name: 'Publish anyway' }); if (await any.isVisible().catch(() => false)) await any.click();
+  const ok = page.locator('.modal, [role="dialog"]').getByRole('button', { name: /Publish/ }); if (await ok.first().isVisible().catch(() => false)) await ok.first().click();
+}
+/** adm: a block with talking points on SRL-002, published, then the run of the day confirmed; the session is then switched to the RM */
+async function publishRunAsRm(context: BrowserContext, page: Page, tp: string) {
+  await editor(page); await addBlock(page); await editItem(page, 0, async (d) => { await d.locator('#rc-tp').fill(tp); });
+  await publishViaApproval(context, page);
   await expect.poll(async () => (await stored(page)).find((r) => r.id === 'SRL-002')?.ver, { timeout: 10000 }).toBeGreaterThan(1);
   await page.goto('/#/rules'); await page.getByRole('tab', { name: /Monitoring/ }).click();
   await page.getByTestId('rn-run').click(); await toast(page, /on hold/); await page.getByTestId('rn-conf-SRL-002').click(); await toast(page, /Confirmed/);
@@ -146,7 +149,7 @@ async function takeFromCandidate(page: Page) {
 }
 for (const vp of VPS) for (const theme of THEMES) {
   test(`[RC-12] rm ${vp.width} ${theme}: Take Action opens with the talking points of the candidate in the notes, the RM can edit them, the page fits and has no error`, async ({ context }) => {
-    const page = await newPage(context, 'adm', vp, theme); await publishRunAsRm(page, 'Ask about the short-term plan.');
+    const page = await newPage(context, 'adm', vp, theme); await publishRunAsRm(context, page, 'Ask about the short-term plan.');
     await takeFromCandidate(page);
     const notes = page.locator('#tk-notes'); await expect(notes).toHaveValue(/Ask about the short-term plan\.$/); expect((await notes.inputValue()).length).toBeLessThanOrEqual(300);
     await notes.fill('My own note.'); await expect(notes).toHaveValue('My own note.');                      // editable, and nothing puts the text back
@@ -154,7 +157,7 @@ for (const vp of VPS) for (const theme of THEMES) {
   });
 }
 test('[RC-12] rm: a candidate without talking points leaves the notes as the standard note', async ({ context }) => {
-  const page = await newPage(context, 'adm'); await publishRunAsRm(page, ''); await takeFromCandidate(page);
+  const page = await newPage(context, 'adm'); await publishRunAsRm(context, page, ''); await takeFromCandidate(page);
   await expect(page.locator('#tk-notes')).toHaveValue(/^From recommendation RX-0091-RC1\. Edit before confirming\.$/); expect(errors.get(page)).toEqual([]);
 });
 for (const vp of VPS) for (const theme of THEMES) {

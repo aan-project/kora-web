@@ -10,7 +10,7 @@ import { rxFor, RXW_DEF, type RxEnv } from '../../../src/domain/rx';
 import { detailFlags, detailPerms, OppDetailView } from '../../../src/features/opportunities/OppDetailView';
 import { DetailBranch } from '../../../src/features/opportunities/OppDetailPage';
 
-export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface DetailCase { name: string; oid: string; role: string; lang: string; fx: string[]; tab: string; lt: string; bar: boolean }
 const noop = () => undefined;
 
@@ -19,7 +19,7 @@ export function renderDetailCase(c: DetailCase, over: { onTab?: (v: string) => v
   const HD = createHomeData(), D = HD.seed, role = c.role as RoleKey, on = (f: string) => c.fx.includes(f), lang = c.lang as 'en' | 'id';
   const fx = detailFlags(on), o = D.OPPS.find((z) => z.id === c.oid)!;
   const rxEnv: RxEnv = { lang, flags: fx.rx, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS };
-  const logEnv: LogEnv = { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: { ...rxEnv, flags: {} }, briefId: HD.mkt.briefs[0]?.id };
+  const logEnv: LogEnv = { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: { ...rxEnv, flags: {} } };
   const hist = lgHistFor('opp', o.id, lgSeed(logEnv), D.OPPS, D.ACTS);
   const shown = inScope(role, o.rm, NAMES[c.role]!, { noteam: on('noteam') });
   const view = shown ? <OppDetailView o={o} data={D} catalog={HD.catalog} rxsel={HD.rxsel} R={rxFor(o, rxEnv)} fx={fx} perms={detailPerms(role, fx.actdeny, '')} tab={c.tab} lt={c.lt} barOpen={c.bar} hist={hist} logEnv={logEnv}

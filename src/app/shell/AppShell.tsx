@@ -23,7 +23,7 @@ import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { Icon } from '../../design-system/components/Icon';
 import { mobileSplit, navCount, navCur, navGroups, navHas, type NavItem } from '../../domain/roles/nav';
-import { pageAllowed, roleHas } from '../../domain/roles/access';
+import { pageAllowed } from '../../domain/roles/access';
 import type { RoleKey } from '../../domain/roles/roles';
 import { useAppDataOptional } from '../providers/AppDataProvider';
 import { usePrefs } from '../providers/PrefsProvider';
@@ -36,9 +36,10 @@ import { NotificationHost } from '../../features/notifications/NotificationHost'
 function useNavCount(role: RoleKey) {
   const app = useAppDataOptional(), { sess } = useSession();
   const seed = app?.data.seed;
-  return (k: string) => (seed ? navCount(k, role, sess?.name ?? null, seed.OPPS, seed.ACTS) : 0);
+  const rules = app?.data.rules;
+  return (k: string) => (seed ? navCount(k, role, sess?.name ?? null, seed.OPPS, seed.ACTS, rules) : 0);
 }
-const CNT_TIP: Record<string, string> = { opportunities: 'nav.cntOpp', activities: 'nav.cntAct' };
+const CNT_TIP: Record<string, string> = { opportunities: 'nav.cntOpp', activities: 'nav.cntAct', rules: 'nav.cntRules' };
 function NavCnt({ n, k }: { n: number; k: string }) {
   const { t } = usePrefs();
   if (!n) return null;
@@ -211,7 +212,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
           {roleNote !== null && (
             <Alert intent="warning" text={fill(t('role.invalid'), { v: roleNote })} onClose={clearRoleNote} />
           )}
-          {(pageAllowed(role, page.route) || (page.route === 'marketing' && page.arg === 'request' && roleHas(role, 'engagementRequest.review'))) && !scenarioDeny ? children :   /* the Supervisor reviews a request from Home: its page opens although Marketing is not in the menu (DS 2.67) */ <Restricted route={page.route} />}
+          {pageAllowed(role, page.route) && !scenarioDeny ? children : <Restricted route={page.route} />}
         </main>
       </div>
       <QaButton where="fl" />

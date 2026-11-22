@@ -15,13 +15,13 @@ describe('identity and role mapping [ID-01] [ID-02] [OG-04]', () => {
     const map = { ...DEFAULT_ROLE_MAP }; delete (map as Record<string, string>)[DEMO_IDENTITIES.find((i) => i.name === 'Maya Putri')!.sourceRole];
     const o = buildOrg(DEMO_IDENTITIES, map);
     expect(o.users.some((u) => u.name === 'Maya Putri')).toBe(false); expect(o.issues.filter((i) => i.kind === 'unmappedRole').length).toBeGreaterThan(0);
-    const swapped = buildOrg(DEMO_IDENTITIES, { ...DEFAULT_ROLE_MAP, [DEMO_IDENTITIES[1]!.sourceRole]: 'mkt' });   // the RMs are mapped to Marketing: they are no longer anyone's RM
-    expect(swapped.users.find((u) => u.name === 'Andi Wijaya')!.role).toBe('mkt');
+    const swapped = buildOrg(DEMO_IDENTITIES, { ...DEFAULT_ROLE_MAP, [DEMO_IDENTITIES[1]!.sourceRole]: 'adm' });   // the RMs are mapped to Administrator: they are no longer anyone's RM
+    expect(swapped.users.find((u) => u.name === 'Andi Wijaya')!.role).toBe('adm');
   });
   it('[ID-02] the mapping is kept (React key `rolemap`), is read by the access functions, and an unknown Kora role in it is ignored', () => {
     expect(loadRoleMap()).toEqual(DEFAULT_ROLE_MAP);
-    saveRoleMap({ ...DEFAULT_ROLE_MAP, [DEMO_IDENTITIES[1]!.sourceRole]: 'mkt' });
-    expect(currentOrg().find((u) => u.name === 'Andi Wijaya')!.role).toBe('mkt'); expect(teamMembers({}, 'Yohanes Setiawan')).not.toContain('Andi Wijaya');
+    saveRoleMap({ ...DEFAULT_ROLE_MAP, [DEMO_IDENTITIES[1]!.sourceRole]: 'adm' });
+    expect(currentOrg().find((u) => u.name === 'Andi Wijaya')!.role).toBe('adm'); expect(teamMembers({}, 'Yohanes Setiawan')).not.toContain('Andi Wijaya');
     localStorage.setItem('kora.react.rolemap', JSON.stringify({ [DEMO_IDENTITIES[1]!.sourceRole]: 'boss' })); saveRoleMap(loadRoleMap());
     expect(loadRoleMap()[DEMO_IDENTITIES[1]!.sourceRole]).toBe(DEFAULT_ROLE_MAP[DEMO_IDENTITIES[1]!.sourceRole]);
   });

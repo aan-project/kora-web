@@ -35,19 +35,10 @@ export function Table({ head, children, tsz, minW = 0 }: { head: ReactNode; chil
 }
 const Bul = ({ items }: { items: readonly string[] }) => <ul className="cl">{items.map((s, i) => <li key={i}><Icon name="chevron_right" /><span>{s}</span></li>)}</ul>;
 
-/** Marketing roles have no Take Action: the page offers audience / brief entry points instead (prototype mktOppActions; the drawers belong to the marketing milestone). */
-export interface MktPerms { segCreate: boolean; canSegCreate: boolean; briefCreate: boolean; canBriefCreate: boolean; roleName: string }
-export function MktOppActions({ o: _o, p, onAudience, onBrief }: { o: Opportunity; p: MktPerms; onAudience?: Click; onBrief?: Click }) {
-  const { t } = usePrefs();
-  const a = p.segCreate || p.briefCreate;
-  return a
-    ? <><p className="mut">{t('mk.oppNote')}</p><div className="rw">{p.segCreate ? <Button label={t('aud.build')} icon="group_add" type="outlined" intent="neutral" disabled={!p.canSegCreate} onClick={onAudience} /> : null}{p.briefCreate ? <Button label={t('brf.create')} icon="edit_note" disabled={!p.canBriefCreate} onClick={onBrief} /> : null}</div></>
-    : <p className="mut">{fill(t('perm.viewOnly'), { r: p.roleName })}</p>;
-}
-export interface TakeBlockProps { o: Opportunity; sel?: RxSel; roleTake: boolean; canAct: boolean; canTakeIt: boolean; /** a request waits for its confirmation (XR-12): the reason shown is its own */ awaiting?: boolean; mkt: MktPerms; onTake?: Click; onAudience?: Click; onBrief?: Click }
-export function TakeBlock({ o, sel, roleTake, canAct, canTakeIt, awaiting, mkt, onTake, onAudience, onBrief }: TakeBlockProps) {
+export interface TakeBlockProps { o: Opportunity; sel?: RxSel; roleTake: boolean; canAct: boolean; canTakeIt: boolean; /** a request waits for its confirmation (XR-12): the reason shown is its own */ awaiting?: boolean; /** the name of the role, for the view-only line of a role without Take Action */ roleName: string; onTake?: Click }
+export function TakeBlock({ sel, roleTake, canAct, canTakeIt, awaiting, roleName, onTake }: TakeBlockProps) {
   const { t } = usePrefs(), ok = canTakeIt && canAct;
-  if (!roleTake) return <div className="odmk"><MktOppActions o={o} p={mkt} onAudience={onAudience} onBrief={onBrief} /></div>;
+  if (!roleTake) return <div className="odmk"><p className="mut">{fill(t('perm.viewOnly'), { r: roleName })}</p></div>;
   const pend = !!sel && sel.status === 'pending';
   return <><Button label={t('det.take')} icon="bolt" type={pend ? 'outlined' : 'fill'} intent={pend ? 'neutral' : 'brand'} disabled={!ok} onClick={onTake} /><p className="mut c3hint">{t(ok ? 'rx.takeNote' : canAct ? (awaiting ? 'xr.noTake' : 'det.noAct') : 'perm.action')}</p></>;
 }

@@ -9,7 +9,7 @@ import { rxFor, rxTitle, type RxEnv } from '../rx';
 import { addDays } from '../../lib/text.ts';
 import { LG_IP, LG_OBJ, type LogEntry, type LogObj } from './catalog.ts';
 
-export interface LogEnv { lang: Lang; opps: readonly Opportunity[]; acts: readonly Activity[]; customers: readonly Customer[]; rx: RxEnv; briefId?: string }
+export interface LogEnv { lang: Lang; opps: readonly Opportunity[]; acts: readonly Activity[]; customers: readonly Customer[]; rx: RxEnv }
 
 export function lgSeed(env: LogEnv): readonly LogEntry[] {
   const L: LogEntry[] = [], day = (n: number) => addDays(TODAY, -n), { opps: OPPS, acts: ACTS, lang } = env;
@@ -31,6 +31,7 @@ export function lgSeed(env: LogEnv): readonly LogEntry[] {
   add(0, '11:20', 'Andi Wijaya', 'rm', 'chg', 'resched', { t: 'act', id: ac('Andi Wijaya').id }, null, [['lg.f.due', dfmt(day(0), lang) + ' · 10:00', dfmt(day(-1), lang) + ' · 14:00']]);
   add(0, '11:58', 'Fikri Ramadhan', 'adm', 'cfg', 'weights', { t: 'cfg', id: 'rules' }, null, [['rx.f.' + F[0], '25%', '30%'], ['rx.f.' + F[1], '30%', '25%']]);
   add(0, '13:10', 'Rizky Pratama', 'rm', 'biz', 'take', o_(R0), { ch: 'phone' });
+  // the two entries of Ratih Anggraeni (Marketing, removed on 2026-11-20) stay: the activity log keeps its history
   add(0, '13:47', 'Ratih Anggraeni', 'mkt', 'exp', 'export', { t: 'file', id: 'kora-audience-' + TODAY + '.csv' }, { n: 120 });
   add(0, '14:05', 'Andi Wijaya', 'rm', 'read', 'c360', { t: 'cus', id: A0.cid });
   add(0, '14:32', 'Andi Wijaya', 'rm', 'biz', 'outcome', { t: 'act', id: ac('Andi Wijaya', 1).id }, { out: 'follow_up' });
@@ -42,7 +43,7 @@ export function lgSeed(env: LogEnv): readonly LogEntry[] {
   if (top) { add(1, '16:38', '', 'sys', 'sys', 'rxshow', o_(A0), { n: R.ranked.length, s: top.score }, null, null); add(1, '16:40', 'Andi Wijaya', 'rm', 'biz', 'rxsel', o_(A0), { t: title(top) }); }
   add(2, '10:05', 'Yohanes Setiawan', 'sup', 'biz', 'assign', o_(A0), { to: 'Andi Wijaya' });
   add(2, '11:00', 'Fikri Ramadhan', 'adm', 'cfg', 'user', { t: 'user', id: 'Maya Putri' }, null, [['users.status', 'users.inactive', 'users.active']]);
-  add(2, '14:20', 'Ratih Anggraeni', 'mkt', 'biz', 'briefsub', { t: 'brf', id: env.briefId ?? 'BRF-0001' });
+  add(2, '14:20', 'Ratih Anggraeni', 'mkt', 'biz', 'briefsub', { t: 'brf', id: 'BRF-001' });
   add(3, '09:30', 'Yohanes Setiawan', 'sup', 'exp', 'export', { t: 'file', id: 'kora-activities-' + day(3) + '.csv' }, { n: 42 });
   add(3, '16:00', 'Fikri Ramadhan', 'adm', 'cfg', 'brand', { t: 'cfg', id: 'branding' }, null, [['lg.f.primary', '#0062cc', '#007bff']]);
   add(4, '10:10', 'Rizky Pratama', 'rm', 'biz', 'outcome', { t: 'act', id: ac('Rizky Pratama').id }, { out: 'interested' });

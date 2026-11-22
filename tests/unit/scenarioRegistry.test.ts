@@ -14,9 +14,9 @@ describe('registry equals the oracle', () => {
     expect(golden.meta.pageErrors).toEqual([]);
   });
   it('197 rows, same order, ids unique', () => {
-    expect(SCEN.length).toBe(197);   // 200 until 2026-10-30: rd-self, rd-pre and rd-unauth were removed with the maker-checker (RL-02)
+    expect(SCEN.length).toBe(169);   // 200 until 2026-10-30 (rd-self, rd-pre and rd-unauth were removed with the maker-checker, RL-02); 197 until 2026-11-20: the 28 scenarios of Marketing were removed
     expect(SCEN.map((s) => [...s])).toEqual(golden.scen);
-    expect(new Set(SCEN.map((s) => s[0])).size).toBe(197);
+    expect(new Set(SCEN.map((s) => s[0])).size).toBe(169);
   });
   it('metadata and EN / ID texts are identical', () => {
     expect(JSON.parse(JSON.stringify(SCM))).toEqual(golden.scm);
@@ -24,9 +24,9 @@ describe('registry equals the oracle', () => {
     expect(JSON.parse(JSON.stringify(SCT.id))).toEqual(golden.sct.id);
   });
   it('counts per group and per screen equal the blueprint (confirmed from source)', () => {
-    expect(count(SCEN.map((s) => SCM[s[0]]!.g))).toEqual({ data: 64, net: 41, perm: 29, val: 30, biz: 23, ui: 10 });
-    expect(count(SCEN.map((s) => s[1]))).toEqual({ 'opportunity-detail': 22, home: 16, 'signal-rule': 16, analytics: 13, 'opportunity-list': 12, 'customer-360': 10, 'audience-builder': 10, 'take-action': 9, 'engagement-brief': 9, activities: 8, administration: 8, 'signal-rule-detail': 5, 'customer-list': 7, rules: 7, reports: 7, login: 6, 'activity-outcome': 6, 'engagement-request': 6, export: 6, design: 4, users: 4, marketing: 3, audit: 1, mylog: 1, integration: 1 });
-    expect(screensWithScenarios().length).toBe(25);
+    expect(count(SCEN.map((s) => SCM[s[0]]!.g))).toEqual({ data: 58, net: 36, perm: 26, val: 23, biz: 17, ui: 9 });
+    expect(count(SCEN.map((s) => s[1]))).toEqual({ 'opportunity-detail': 22, home: 16, 'signal-rule': 16, analytics: 13, 'opportunity-list': 12, 'customer-360': 10, 'take-action': 9, activities: 8, administration: 8, 'signal-rule-detail': 5, 'customer-list': 7, rules: 7, reports: 7, login: 6, 'activity-outcome': 6, export: 6, design: 4, users: 4, audit: 1, mylog: 1, integration: 1 });
+    expect(screensWithScenarios().length).toBe(21);
     expect(SC_GROUPS.length).toBe(6);
   });
   it('every i18n key the panel needs exists in both languages (known prototype quirk: severity "medium" has no label, 3 scenarios)', () => {
@@ -55,7 +55,7 @@ describe('scOn / scAny / scHeal equal the oracle', () => {
       const after = scHeal(new Set(h.before), scr);
       expect([...after]).toEqual(h.after);
     }
-    expect(Object.keys(golden.heal).length).toBe(25);
+    expect(Object.keys(golden.heal).length).toBe(21);
   });
   it('scHeal does not mutate its input', () => {
     const a = new Set(['lg-invalid']); scHeal(a, 'login'); expect([...a]).toEqual(['lg-invalid']);

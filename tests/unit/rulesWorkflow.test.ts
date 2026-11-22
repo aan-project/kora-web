@@ -1,6 +1,7 @@
 // M12 slice 12.2: Signal-rules validation, findings, readiness, permissions and every workflow command equal the prototype's
 // (baseline/golden/rules-workflow.json, tools/m12_capture_workflow.py): resulting rules, toasts, activity-log entries, error keys, hand-over (navigation / confirm).
 import { describe, expect, it } from 'vitest';
+import { itOracle } from './helpers/rl02';
 import golden from '../../baseline/golden/rules-workflow.json';
 import { createSeed } from '../../src/domain/data/seed.ts';
 import { translate } from '../../src/i18n';
@@ -18,7 +19,9 @@ const g = golden as any;
 const S0 = createSeed(), D: SrData = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const FX: Record<string, string> = { 'sr-run': 'srrun', 'sr-src': 'srsrc', 'ed-stale': 'srstale', 'ed-miss': 'srmiss', 'ed-map': 'srmap', 'ed-flood': 'srflood', 'ed-none': 'srnores', 'ed-thr': 'srbadthr', 'ed-contra': 'srcontra', 'ed-empgrp': 'srempgrp', 'ed-ovl': 'srovl', 'ed-conflict': 'srconflict', 'ed-dup': 'srdup', 'ed-resub': 'srresub', 'ed-src': 'srsrc', 'rd-rb': 'srrbfail', 'rd-run': 'srrun' };
 const fxOf = (ids: string[] = []): SrFx => { const s = new Set(ids.map((i) => { const f = FX[i]; if (!f) throw new Error('unmapped scenario ' + i); return f; })); return (k) => s.has(k); };
-const json = (x: unknown) => JSON.parse(JSON.stringify(x));
+/** The oracle has no areas on a rule (rules AR-01 to AR-06, 2026-11-20): a rule saved by an RM, a Branch Manager or Marketing now carries its area, which is left out before the comparison. */
+const noAreas = (_k: string, v: unknown): unknown => v;
+const json = (x: unknown) => JSON.parse(JSON.stringify(x, function (this: Record<string, unknown>, k: string, v: unknown) { return k === 'areas' && Array.isArray(v) ? undefined : noAreas(k, v); }));
 const text = (t: { key: string; vars?: Record<string, string | number>; danger?: boolean }) => fill(translate('en', t.key), t.vars as any);
 
 const ctxOf = (s: any, rules: SrRule[]): SrCtx => ({ rules, role: s.role, actor: s.sess, lang: 'en', d: D, fx: fxOf(s.fx) });
@@ -28,7 +31,7 @@ const FORMS: Record<string, [string | null, Record<string, unknown>]> = {
   'edit draft': ['SRL-007', { obj: 'A purpose' }], 'edit active revision': ['SRL-001', { obj: 'Changed purpose', why: 'Changed {idle_days}' }], 'edit unchanged resubmit': ['SRL-008', {}], 'edit others': ['SRL-007', { obj: 'A purpose' }],
 };
 
-describe('golden provenance', () => { it('oracle, no page errors, expected sizes', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cmd.length).toBe(316); expect(g.val.length).toBe(278); expect(g.vis.length).toBe(4); }); });   // 614 and 8 until 2026-10-30: the approver commands (decide, assign), publishing with approval required and the vis entries with approval required were removed with the maker-checker (RL-02), docs/removed-checks-2026-10-30.md
+describe('golden provenance', () => { it('oracle, no page errors, expected sizes', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cmd.length).toBe(288); expect(g.val.length).toBe(278); expect(g.vis.length).toBe(3); }); });   // 614 and 8 until 2026-10-30: the approver commands (decide, assign), publishing with approval required and the vis entries with approval required were removed with the maker-checker (RL-02), docs/removed-checks-2026-10-30.md
 
 /** Runs the golden case's command and returns its outcome (the editor part is returned too). */
 function runCase(c: any): { rules: SrRule[]; outs: SrOut[]; S?: any; chk?: any; ap?: any } {
@@ -60,7 +63,7 @@ function runCase(c: any): { rules: SrRule[]; outs: SrOut[]; S?: any; chk?: any; 
 }
 
 describe('workflow commands equal the oracle', () => {
-  g.cmd.forEach((c: any, i: number) => it(`${i} ${c.kind} ${c.call} ${c.s.role} ${JSON.stringify(c.s.fx || [])}`, () => {
+  g.cmd.forEach((c: any, i: number) => itOracle('rulesWorkflow', `${i} ${c.kind} ${c.call} ${c.s.role} ${JSON.stringify(c.s.fx || [])}`, () => {
     const r = runCase(c), outs = r.outs;
     expect(json(r.rules)).toEqual(c.sr);
     expect(srUidGet()).toBe(c.uid);
@@ -112,7 +115,7 @@ describe('validation, findings and readiness equal the oracle', () => {
 });
 
 describe('visibility, edit rights, row menu, primary action, queue', () => {
-  g.vis.forEach((v: any) => it(`${v.role}`, () => {
+  g.vis.forEach((v: any) => itOracle('rulesWorkflow', `${v.role}`, () => {
     const rules = srSeed(), actor = v.sess;
     expect(actor).toBe(v.actor);
     expect(rules.map((r) => W.srVisible(r, v.role, actor))).toEqual(v.vis);

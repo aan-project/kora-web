@@ -6,6 +6,7 @@ import { showKanban, showTable } from './helpers/oppView';
 import { pickIfAsked } from './helpers/take';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, { result: string; pageAllowed?: boolean }>>;
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
 const STAGES = ['New', 'Assigned', 'In Progress', 'Completed', 'Dismissed', 'Expired'];
 const KEYS = ['new', 'assigned', 'in_progress', 'completed', 'dismissed', 'expired'];
 
@@ -123,7 +124,7 @@ test('switch to Table and back; a reload keeps the choice', async ({ page }) => 
   expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('kora.react.oppview.')))).toHaveLength(1);
 });
 
-for (const [role, user] of Object.entries({ rm: 'andi.wijaya', sup: 'yohanes.setiawan', mkt: 'ratih.anggraeni', adm: 'fikri.ramadhan' })) {
+for (const [role, user] of Object.entries({ rm: 'andi.wijaya', sup: 'yohanes.setiawan', adm: 'fikri.ramadhan' })) {
   const c = gold[role]?.opportunities;
   if (!c || c.result.startsWith('DENIED') || (c.result.startsWith('redirect') && c.pageAllowed === false)) continue;
   test(`${role}: opens in both views without console errors`, async ({ page }) => {

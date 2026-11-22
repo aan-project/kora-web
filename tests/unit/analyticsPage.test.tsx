@@ -14,7 +14,7 @@ import { ScenarioProvider, useScenarioOptional } from '../../src/scenarios/Scena
 
 class NoChart { constructor(_el: unknown, _o: unknown) {} render() { return Promise.resolve(); } destroy() {} updateOptions() { return Promise.resolve(); } }
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Trigger({ id }: { id: string }) { const sc = useScenarioOptional(); return <button data-testid="trig" onClick={() => { void sc?.activate(id); }}>go</button>; }
 function Page({ active = [], trigger, ...p }: { active?: string[]; trigger?: string } & AnalyticsPageProps) {
   return <PrefsProvider><SessionProvider><ScenarioProvider initialActive={active}><AppDataProvider><ToastProvider>{trigger ? <Trigger id={trigger} /> : null}<AnalyticsPage dtLib={null} chartLib={NoChart as unknown as NonNullable<AnalyticsPageProps['chartLib']>} {...p} /></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>;

@@ -14,7 +14,7 @@ import { RulesProvider } from '../../src/features/rules/RulesProvider';
 import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Probe() {
   const app = useAppData(), lg = useLogOptional();
   return <><span data-testid="st">{app.data.rules.map((r) => r.id + ':' + r.status + ':' + r.ver + (r.rev ? '+' + r.rev.status : '')).join(',')}</span><span data-testid="log">{(lg?.written ?? []).map((e) => e.a).join(',')}</span></>;
@@ -122,8 +122,8 @@ describe('saving', () => {
   it('Propose with a blocking error jumps to the step that has it', async () => {
     await mount('rm', ''); await step(4); await click(btn(T('sr.submit')), 700); expect(st('SRL-011') === undefined).toBe(true); expect(has(q('#srd-name'))).toBe(true);
   });
-  it('the administrator publishes directly (rule RL-02: there is no approval to switch off)', async () => {
-    await mount('adm', ''); await fillNew(); await type('input[id^="sbv-"]', '999'); await step(4); await click(btn(T('sr.pub')), 700);
+  it('the administrator publishes a rule of their own directly; every other role proposes (rules RL-02, AR-05)', async () => {
+    await mount('adm', ''); await fillNew(); await type('input[id^="sbv-"]', '999'); await step(4); expect(has(btn(T('sr.submit')))).toBe(false); await click(btn(T('sr.pub')), 700);
     expect(st('SRL-011')).toMatch(/SRL-011:(active|scheduled):1/); expect(text()).toContain(T('sr.done.publish'));
   });
   it('a failed save keeps the form and offers Retry', async () => {

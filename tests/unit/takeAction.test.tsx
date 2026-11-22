@@ -7,7 +7,7 @@ import { renderTakeCase, type TakeCase } from './helpers/takeFixture';
 
 beforeEach(() => { localStorage.clear(); });
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.cases.length).toBe(111); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.cases.length).toBe(109); }); });
 
 describe('markup equals the prototype', () => {
   for (const c of golden.cases as unknown as TakeCase[]) {

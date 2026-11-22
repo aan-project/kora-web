@@ -12,6 +12,9 @@ import { ftPackOn } from '../../domain/features/index.ts';
 import { srPackRules } from '../../domain/rules';
 import { useRulesOptional } from '../rules/RulesProvider';
 import { EntityPackCard } from './EntityPackCard';
+import { DepokPackCard } from './DepokPackCard';
+import { DEPOK_RMS, getDepokPack, setDepokPack, syncDepokIdentities } from '../../domain/areas/depok.ts';
+import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { INT_PERM, INT_THR_MAX, INT_THR_MIN, intFail, intLoad, intOptDefault, intOptRows, intRestore, intRows, intSetThr, type IntCmd } from '../../domain/integration/status.ts';
 import { intRecovered, setInt } from '../../domain/integration/store.ts';
 import { roleHas } from '../../domain/roles/access.ts';
@@ -52,6 +55,7 @@ export function IntegrationBody({ sub, form }: { sub: IntPage; form?: IntForm | 
   const rows = useMemo(() => [...intRows(st, TODAY), ...(packOn ? intOptRows(st, TODAY) : [])], [st, packOn]);
   const map = useMemo(() => intMapping(st, TODAY, fx('intnomap') ? new Set(['kyc_valid_until']) : new Set()), [st, sc?.active]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [riskMap, setRiskMap] = useState<RiskMapRow[]>(loadRiskMap);
+  const app = useAppDataOptional(), depokOn = getDepokPack();
   const actor = () => srActor(loadUsers(), role, sess?.name ?? '');
   const audit = (a: string, name: string, ok: boolean, d: [string, string, string][] | null) => log?.write({ cat: 'cfg', a, o: { t: 'sr', id: '' }, m: { s: name }, d, ok, who: actor() });
   /** Runs a command, stores what it gives, and tells the user. Returns the message key of an error to show in a form, or ''. */
@@ -92,7 +96,12 @@ export function IntegrationBody({ sub, form }: { sub: IntPage; form?: IntForm | 
         onReset: () => { if (!clearRiskMap()) { toast(t('di.t.save'), 'danger'); return; } setRiskMap(loadRiskMap()); audit('srriskmap', '*', true, null); toast(t('di.rk.resetDone')); },
       }} /> : null}
       {sub === 'entities' && roleHas(role, 'adm.signals') && R ? <EntityPackCard on={packOn} n={srPackRules(R.rules).length} A={{ onSwitch: R.entSet, onLoad: R.packLoad, onDelete: R.packDelete }} /> : null}   {/* rule RP-09: the Administrator only */}
-      {sub === 'signals' || sub === 'outbox' ? <ExternalBody part={sub} form={form} /> : null}
+      {sub === 'entities' && roleHas(role, 'adm.signals') ? <DepokPackCard on={depokOn} n={{ cus: app?.data.seed.CUS.filter((c) => DEPOK_RMS.includes(c.rm)).length ?? 0, opps: app?.data.seed.OPPS.filter((o) => DEPOK_RMS.includes(o.rm)).length ?? 0 }} A={{ onSwitch: (want) => {   // rules AR-07, AR-08: the Administrator only; the records of Depok are made or taken away with the organisation
+        if (!roleHas(role, 'adm.signals')) { log?.denied('adm.signals'); toast(t('perm.action')); return; }
+        if (!setDepokPack(want)) { toast(t('di.t.save'), 'danger'); return; }
+        syncDepokIdentities(want); app?.reset(); audit('srdepokpack', 'Depok', true, [[t('dpk.t'), want ? 'off' : 'on', want ? 'on' : 'off']]); toast(t(want ? 'dpk.t.on' : 'dpk.t.off'));
+      } }} /> : null}
+      {sub === 'signals' ? <ExternalBody part={sub} form={form} /> : null}
       {sub === 'routing' ? <ExecRoutingBody form={form} /> : null}
     </>);
 }

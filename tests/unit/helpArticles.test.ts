@@ -16,7 +16,7 @@ describe('articles by role', () => {
     expect(getArticle('RM-START', 'rm', 'id')).toBeNull();
   });
   it('articlesFor never lists an article the role may not read', () => {
-    for (const role of ['rm', 'sup', 'mkt', 'adm'] as const) {
+    for (const role of ['rm', 'sup', 'adm'] as const) {
       for (const a of articlesFor(role, 'en')) expect(a.roles).toContain(role);
     }
   });

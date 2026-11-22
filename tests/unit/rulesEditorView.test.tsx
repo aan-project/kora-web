@@ -11,6 +11,7 @@ import type { RoleKey } from '../../src/domain/roles/roles.ts';
 import { srLoc, srSeed, srSeedMemoReset, type SrListCtx, type SrRule } from '../../src/domain/rules';
 import { RuleEditorHead, RuleEditorView, SrNodePop, type RuleEditorActions } from '../../src/features/rules/RuleEditorView';
 import { canon } from './helpers/canon';
+import { itOracle } from './helpers/rl02';
 
 interface Case { role: RoleKey; lang: 'en' | 'id'; id: string; sc: string[]; appr: boolean; mut: string[]; name: string; hide?: string[]; pop?: number[]; dir?: string; out: { state: any; head: string; html: string; pop: string; tips: string[] } }
 const g = golden as unknown as { meta: { pageErrors: string[] }; cases: Case[] };
@@ -31,16 +32,16 @@ function ctxOf(c: Case): SrListCtx {
   const rules: SrRule[] = srSeed(), on = new Set(c.sc.map((x) => FL[x]));
   return { rules, role: c.role, actor: c.name, fx: (k) => on.has(k), d: D, lang: c.lang };
 }
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 g.cases.forEach((c) => { c.name = NAMES[c.role] as string; });
 const nodeAt = (S: any, p: number[]): any => { let n = S.tree; for (const i of p) n = n.kids[i]; return n; };
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(615); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(603); }); });
 describe('rule editor equals the oracle', () => {
   g.cases.forEach((c, i) => {
     const label = `${i} ${c.role} ${c.lang} ${c.id || 'new'} ${c.sc.join('+')} ${c.appr ? '' : 'no-appr '}${c.mut.join(' ; ').slice(0, 110)}`;
-    it(label + ' head', () => { same(render(c, <RuleEditorHead role={c.role} id={c.id} onBack={noop} />), c.out.head); });
-    it(label, () => {
+    itOracle('rulesEditorView', label + ' head', () => { same(render(c, <RuleEditorHead role={c.role} id={c.id} onBack={noop} />), c.out.head); });
+    itOracle('rulesEditorView', label, () => {
       const ctx = ctxOf(c), S = JSON.parse(JSON.stringify(c.out.state)), menuId = c.pop ? nodeAt(S, c.pop).id : '';
       same(render(c, <RuleEditorView ctx={ctx} S={S} weights={RXW_DEF} hidden={new Set(c.hide || [])} stDir={c.dir || null} deny={ctx.fx('actdeny')} menuId={menuId} A={A} />), c.out.html);
       if (c.pop) same(render(c, <SrNodePop S={S} m={{ id: menuId, top: 120, left: 340 }} A={{ onMenuAct: noop }} />), c.out.pop);

@@ -9,7 +9,7 @@ import type { DtLib } from '../../design-system/adapters/dtTypes';
 import type { PgTarget } from '../../domain/nav';
 import { pgTarget } from '../../domain/nav';
 import { pageOf } from '../../domain/opportunities';
-import type { KitState } from '../../domain/marketing/workspace.ts';
+import type { KitState } from '../../domain/kitState.ts';
 import { can, permOf, roleHas } from '../../domain/roles/access.ts';
 import { srKitInit, srKitList, srMenuItems, srVisible, type SrKitPre } from '../../domain/rules';
 import { menuTop, ActionMenu, type RowMenuPos } from '../opportunities/OppDrawers';
@@ -46,7 +46,7 @@ export function RulesListPage({ dtLib }: { dtLib?: DtLib | null }) {
     (['sr'] as const).forEach((pre) => { const pages = pageOf(srKitList(pre, S[pre], ctx), S[pre].page, S[pre].rpp).pages; if (S[pre].page > pages) set(pre, { page: pages }); });
   });
   if (!R || !ctx) return null;
-  const menuItems = (id: string) => srMenuItems(R.rules.find((r) => r.id === id), ctx.role, ctx.actor);
+  const menuItems = (id: string) => srMenuItems(R.rules.find((r) => r.id === id), ctx.role, ctx.actor, R.rules);
   const visible = () => menuItems(menu ? menu.id : '').filter((x) => roleHas(role, permOf(x[0])));
   const actions = (pre: SrKitPre): RulesKitActions => {
     const O = S[pre], pages = pageOf(srKitList(pre, O, ctx), O.page, O.rpp).pages;

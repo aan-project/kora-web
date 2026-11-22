@@ -266,6 +266,14 @@
      "decision": null
     },
     {
+     "value": "approved",
+     "label": "Approved",
+     "intent": "purple",
+     "why": "approved by a Branch Manager, waiting for an Administrator to publish (rule RL-02, 2026-11-19); not live yet, like Scheduled",
+     "noIcon": "tidak",
+     "decision": null
+    },
+    {
      "value": "rejected",
      "label": "Rejected",
      "intent": "danger",

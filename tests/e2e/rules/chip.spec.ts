@@ -24,7 +24,7 @@ for (const mode of ['light', 'dark']) for (const vp of [{ width: 1440, height: 9
 }
 test('[BD-10] a badge is never inside a button or a link (written exceptions: the plain labels inside the one action of a row: the header of an Accordion `.acc-b`, a Home list row `.hp-m` or `.si2`, an opportunity row of Customer 360 `.c3c`)', async ({ page }) => {
   const bad: string[] = [];
-  for (const [role, name, hash] of [['adm', 'Fikri Ramadhan', '#/design/all'], ['rm', 'Andi Wijaya', '#/opportunities'], ['rm', 'Andi Wijaya', '#/opportunities/OPP-0002'], ['rm', 'Andi Wijaya', '#/customers'], ['adm', 'Fikri Ramadhan', '#/rules'], ['adm', 'Fikri Ramadhan', '#/rules/new'], ['mkt', 'Ratih Anggraeni', '#/home']] as const) {
+  for (const [role, name, hash] of [['adm', 'Fikri Ramadhan', '#/design/all'], ['rm', 'Andi Wijaya', '#/opportunities'], ['rm', 'Andi Wijaya', '#/opportunities/OPP-0002'], ['rm', 'Andi Wijaya', '#/customers'], ['adm', 'Fikri Ramadhan', '#/rules'], ['adm', 'Fikri Ramadhan', '#/rules/new']] as const) {
     await open(page, role, name, hash, 'light'); await page.waitForTimeout(1500);
     bad.push(...await page.evaluate(() => [...document.querySelectorAll('button .bdg, a .bdg, [role=button] .bdg')].filter((b) => !b.closest('.acc-b, .ccb, .hp-m, .si2, .c3c')).map((b) => (b.closest('button,a,[role=button]')?.className ?? '') + ' > ' + (b.textContent ?? '').trim().slice(0, 24))));
   }

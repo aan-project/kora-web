@@ -2,6 +2,7 @@
 // (baseline/golden/users.json, tools/m11_capture_users.py).
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { itOracle } from './helpers/rl02';
 import golden from '../../baseline/golden/users.json';
 import { PrefsProvider } from '../../src/app/providers/PrefsProvider';
 import { demoUsers, type DemoUser } from '../../src/domain/admin/users.ts';
@@ -26,7 +27,7 @@ beforeEach(async () => { await new Promise<void>((r) => setTimeout(r, 0)); });
 beforeEach(() => { localStorage.clear(); });
 
 const envOf = (lang: 'en' | 'id') => ({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS });
-const seed = lgSeed({ ...envOf('en'), rx: { lang: 'en', flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS } as RxEnv, briefId: HD.mkt.briefs[0]?.id });
+const seed = lgSeed({ ...envOf('en'), rx: { lang: 'en', flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS } as RxEnv });
 const written = g.alog.map((e) => Object.freeze({ ...e }));   // opening the Log tab writes a "log viewed" entry before the list is built (lgLogView), so it is part of the list
 const directory = (mut: boolean): DemoUser[] => demoUsers().map((u, i) => { const m = mut ? g.meta.mut[String(i)] : undefined; return [u[0], m ? m[0] : u[1], u[2], m ? m[1] : 'active'] as DemoUser; });
 const prefs = (c: { lang: string; table: string }) => localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: c.lang, table: c.table }));
@@ -49,7 +50,7 @@ function renderCase(c: Case): { head?: string; html: string } {
 describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(g.meta.counts[0]! + g.meta.counts[1]!); expect(g.saves.length).toBe(g.meta.counts[2]); }); });
 describe('users page and drawer equal the oracle', () => {
   g.cases.forEach((c, i) => {
-    it(`${i} ${c.k} ${c.role} ${c.lang} ${c.table} ${(c.sc ?? []).join('+')} ${c.k === 'drawer' ? c.i + ' ' + c.tab : ''} ${c.mut ? 'mut' : ''}`, () => {
+    itOracle('usersView', `${i} ${c.k} ${c.role} ${c.lang} ${c.table} ${(c.sc ?? []).join('+')} ${c.k === 'drawer' ? c.i + ' ' + c.tab : ''} ${c.mut ? 'mut' : ''}`, () => {
       const r = renderCase(c);
       const same = (a: string, b: string) => { const got = canon(a), want = canon(b); if (got !== want) { let k = 0; while (k < got.length && got[k] === want[k]) k++; throw new Error('differs at ' + k + '\n got: ' + got.slice(Math.max(0, k - 80), k + 160) + '\nwant: ' + want.slice(Math.max(0, k - 80), k + 160)); } };
       if (c.k === 'view') same(r.head!, c.res.head!);
@@ -59,7 +60,7 @@ describe('users page and drawer equal the oracle', () => {
 });
 describe('saving a user equals the oracle (administrator rule, diff, persisted directory)', () => {
   g.saves.forEach((s, i) => {
-    it(`${i} ${s.role} #${s.i} -> ${s.r}/${s.s}`, () => {
+    itOracle('usersView', `${i} ${s.role} #${s.i} -> ${s.r}/${s.s}`, () => {
       if (!can(s.role, 'adm.users')) { expect(s.res.open).toBe(true); expect(s.res.log.map((l) => l.a)).toEqual(['denied']); expect(s.res.stored).toEqual({}); return; }
       const before = demoUsers().map((u) => [u[0], u[1], u[2], 'active'] as DemoUser), r = applyUserEdit(before, s.i, s.r, s.s);
       expect(r.err).toBe(s.res.err);
@@ -73,8 +74,8 @@ describe('saving a user equals the oracle (administrator rule, diff, persisted d
     });
   });
   it('a stored directory with an unknown role or status is ignored per user', () => {
-    localStorage.setItem('kora.react.' + USERS_KEY, JSON.stringify({ 0: ['superuser', 'active'], 1: ['sup', 'gone'], 2: ['mkt', 'inactive'] }));
+    localStorage.setItem('kora.react.' + USERS_KEY, JSON.stringify({ 0: ['superuser', 'active'], 1: ['sup', 'gone'], 2: ['adm', 'inactive'] }));
     const u = loadUsers();
-    expect(u[0]![1]).toBe('rm'); expect(u[1]![1]).toBe('rm'); expect(u[1]![3]).toBe('active'); expect(u[2]![1]).toBe('mkt'); expect(u[2]![3]).toBe('inactive');
+    expect(u[0]![1]).toBe('rm'); expect(u[1]![1]).toBe('rm'); expect(u[1]![3]).toBe('active'); expect(u[2]![1]).toBe('adm'); expect(u[2]![3]).toBe('inactive');   // 'mkt' is no longer a role (2026-11-20): a stored 'mkt' is ignored like any unknown role
   });
 });

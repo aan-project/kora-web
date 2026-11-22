@@ -22,8 +22,8 @@ function RoleData() { const { t } = usePrefs(); return <><RoleHero name={ME} hou
 export function renderSup(lang: 'en' | 'id', fx: string[], rxdec = false): string {
   localStorage.setItem('kora.react.prefs', JSON.stringify({ lang }));
   const flags = supFlagsOf(fx), data = supData(rxdec), S = data.seed, mem = teamOf(TEAM.members, flags), acts = flags.noact ? [] : S.ACTS.filter((a) => mem.includes(a.rm));
-  const X = supSets(TEAM.members, TEAM.id, S.OPPS, S.ACTS, S.OUTS, data.mkt, flags);
-  const rail = <RailCard cal={initialCal()} acts={acts} opps={S.OPPS} customers={S.CUS} now={NOW} lang={lang} sup supRem={<SupRem reminders={{ overN: X.over.length, overRms: new Set(X.over.map((a) => a.rm)).size, pend: X.pend, hpNo: X.hpNo.length }} />} />;
+  const X = supSets(TEAM.members, S.OPPS, S.ACTS, S.OUTS, flags);
+  const rail = <RailCard cal={initialCal()} acts={acts} opps={S.OPPS} customers={S.CUS} now={NOW} lang={lang} sup supRem={<SupRem reminders={{ overN: X.over.length, overRms: new Set(X.over.map((a) => a.rm)).size, hpNo: X.hpNo.length }} />} />;
   const perms = { roleTake: true, canTake: true, roleAssign: true, canAssign: true, roleReview: true, canReview: true, rxView: true };
   const el = flags.roledata ? <RoleData /> : <SupHome name={ME} hour={HOUR} lang={lang} data={data} flags={flags} perms={perms} role="sup" rail={rail} />;
   return renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>);

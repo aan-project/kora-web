@@ -15,6 +15,8 @@ import { pageOf } from '../../domain/opportunities';
 import { navOk, roleHas } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles.ts';
 import { fill } from '../../i18n/fill.ts';
+import { idr } from '../../domain/data/format.ts';
+import { sheetMoney } from '../../domain/sheet/sheet.ts';
 import { UserName } from '../shared/UserName';
 import { keepScrollX } from '../shared/keepScrollX';
 
@@ -54,7 +56,7 @@ export function TeamTable(p: TeamTableProps) {
     return <>{tb}<EmptyState size="lg" icon="search_off" title={srch ? fill(t('ost.noResT'), { q: srch }) : t('ost.noFilT')} desc={srch ? t('ost.noResD') : t('ost.noFilD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={A.onClear} /></div></>;
   }
   const holderKey = useDT ? dtKey({ keys: dtKeys, order: O.order, page: pg.page, rpp: O.rpp, ids }) + '#' + p.rebuild : 'plain#' + p.rebuild;
-  const val = (r: RmRow, k: RmCol) => (k === 'rate' ? r.rate + '%' : r[k]);
+  const lang = prefs.lang, val = (r: RmRow, k: RmCol) => (k === 'rate' || k === 'kora' || k === 'other' ? r[k] + '%' : k === 'aum' ? idr(r.aum, lang) : k === 'est' || k === 'bank' ? sheetMoney(r[k], lang) : r[k]);   // rules RV-01
   return (
     <>
       {tb}
@@ -70,7 +72,7 @@ export function TeamTable(p: TeamTableProps) {
               <tr key={r.rm}>
                 <td className="ck"><input type="checkbox" data-id={r.rm} checked={O.sel.has(r.rm)} aria-label={r.rm} onChange={(e) => A.onSel(r.rm, e.target.checked)} /></td>
                 <td className="fl f2" data-order={r.rm.toLowerCase()}><div><UserName name={r.rm} /></div></td>
-                {cols.map((k) => <td key={k} className="num" data-order={k === 'rate' ? r.rate : r[k]}>{val(r, k)}</td>)}
+                {cols.map((k) => <td key={k} className="num" data-order={r[k]}>{val(r, k)}</td>)}
                 <td className="fr"><div className="acts">
                   {navOk(role, 'opportunities') ? <Button label={t('nav.opportunities')} type="transparent" size={tsz} onClick={() => A.onOpps(r.rm)} /> : null}
                   {navOk(role, 'customers') ? <Button label={t('nav.customers')} type="transparent" size={tsz} onClick={() => A.onCust(r.rm)} /> : null}

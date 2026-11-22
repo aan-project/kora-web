@@ -71,7 +71,7 @@ export function LogProvider({ children }: { children: ReactNode }) {
     if (!signedIn) return NONE;   // nothing to read before sign-in: the seed (a recommendation run) is built on first use
     if (!seedRef.current) {
       const rx: RxEnv = { lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, perf: rxPerf(HD) };
-      seedRef.current = lgSeed({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx, briefId: HD.mkt.briefs[0]?.id });
+      seedRef.current = lgSeed({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx });
     }
     return seedRef.current;
   }, [signedIn, lang, HD, D]);

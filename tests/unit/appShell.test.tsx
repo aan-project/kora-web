@@ -57,7 +57,7 @@ describe('app shell', () => {
   it('role switcher: opens, persists the role, toasts, and goes Home when the new role cannot open the page', () => {
     signIn('rm'); render(<Shell at="/opportunities" />);
     fireEvent.click(screen.getByTestId('user')); // the role switcher is in the user menu (DS 1.58)
-    expect(screen.getAllByRole('menuitemradio').length).toBe(4);   // six until 2026-10-30 (RL-01)
+    expect(screen.getAllByRole('menuitemradio').length).toBe(3);   // six until 2026-10-30 (RL-01), four until 2026-11-20 (Marketing removed)
     expect(screen.getByTestId('role-rm').getAttribute('aria-checked')).toBe('true');
     fireEvent.click(screen.getByTestId('role-adm'));
     expect(JSON.parse(sessionStorage.getItem('kora.react.role')!)).toBe('adm');

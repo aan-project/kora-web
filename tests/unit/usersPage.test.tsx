@@ -14,7 +14,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Host({ active = [], children }: { active?: string[]; children: ReactNode }) {
   return <PrefsProvider><SessionProvider><ScenarioProvider initialActive={active}><AppDataProvider><ToastProvider><LogProvider>{children}</LogProvider></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>;
 }
@@ -32,9 +32,9 @@ const view = async (i: number) => { await click(btns(T('tbl.view'))[i]); };
 const stored = () => JSON.parse(localStorage.getItem('kora.react.rolemap') || 'null');
 
 describe('page', () => {
-  it('lists the seven people of the identity source read only: no Edit, no create, no deactivate; a View button per person', async () => {
-    await mount('adm'); expect(btns(T('tbl.view')).length).toBe(7); expect(btns(T('users.edit')).length).toBe(0);
-    for (const n of ['Yohanes Setiawan', 'Andi Wijaya', 'Ratih Anggraeni', 'Fikri Ramadhan']) expect(text()).toContain(n);
+  it('lists the six people of the identity source read only: no Edit, no create, no deactivate; a View button per person', async () => {
+    await mount('adm'); expect(btns(T('tbl.view')).length).toBe(6); expect(btns(T('users.edit')).length).toBe(0);
+    for (const n of ['Yohanes Setiawan', 'Andi Wijaya', 'Fikri Ramadhan']) expect(text()).toContain(n);
     expect(text()).toContain(T('role.sup.name')); expect(text()).toContain('Branch Manager');   // the position comes from the identity source
   });
   it('the current role is marked in the role table (the Roles tab)', async () => { await mount('adm'); await click(btns(T('um.g.roles'))[0]); expect(text()).toContain(T('users.current')); });
@@ -53,8 +53,8 @@ describe('person drawer (read only)', () => {
 describe('role mapping (ID-02)', () => {
   it('the Administrator maps a Cashdoor role to a Kora role: it is saved, changes who is whose RM, and is written to the activity log once', async () => {
     await mount('adm'); await click(btns(T('um.g.map'))[0]); const before = loadAlog().length;
-    expect(mapSel('DEMO_RM').value).toBe('rm'); await act(async () => { fireEvent.change(mapSel('DEMO_RM'), { target: { value: 'mkt' } }); }); await settle(0);
-    expect(stored().DEMO_RM).toBe('mkt'); const w = loadAlog().slice(before).filter((e) => e.a === 'rolemap'); expect(w.length).toBe(1); expect(w[0]!.cat).toBe('cfg'); expect(w[0]!.d).toEqual([['DEMO_RM', 'role.rm.name', 'role.mkt.name']]);
+    expect(mapSel('DEMO_RM').value).toBe('rm'); await act(async () => { fireEvent.change(mapSel('DEMO_RM'), { target: { value: 'adm' } }); }); await settle(0);
+    expect(stored().DEMO_RM).toBe('adm'); const w = loadAlog().slice(before).filter((e) => e.a === 'rolemap'); expect(w.length).toBe(1); expect(w[0]!.cat).toBe('cfg'); expect(w[0]!.d).toEqual([['DEMO_RM', 'role.rm.name', 'role.adm.name']]);
   });
   it('a Cashdoor role without a Kora role gives its people "No Kora role", an Alert that names the number, and no team (OG-04)', async () => {
     await mount('adm'); await click(btns(T('um.g.map'))[0]);

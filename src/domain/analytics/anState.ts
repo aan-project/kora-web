@@ -70,20 +70,37 @@ export function anChartOptions(id: string, base: Base, cv: Cv, env: PerfEnv, A: 
   return withChart(base, { type: 'donut', height: 260 }, { series: ks.map((k) => D.eng.filter((e) => e.out === k).length), labels: ks.map((k) => t('out.' + k)), colors: ks.map((k) => cm[k]), legend: { position: 'bottom', fontSize: cv('--fs-sm') }, plotOptions: { pie: { donut: { size: '66%' } } }, stroke: { width: 2, colors: [cv('--color-surface-neutral-primary')] } });
 }
 
+// ---- AUM and revenue of an RM (rules RV-01) ----
+/** Rule RV-01: the rate of the fee that the bank reports in the demo (percent of the settled volume); in production the figure comes from the bank. */
+export const BANK_FEE_PCT = 0.4;
+/** Rule RV-01: the fee rate of a product family from the catalogue (the average of its products that have a fee; none = 0). */
+export function feePct(family: string, cat: readonly { pf: string; fee?: number; avail?: boolean }[]): number {
+  const fs = cat.filter((p) => p.pf === family && p.fee != null).map((p) => p.fee as number); return fs.length ? fs.reduce((a, b) => a + b, 0) / fs.length : 0;
+}
+/** Rules RV-01: for one RM, the AUM of the customers (billions), the estimated fee of the period (billions: the settled subscriptions times the fee of the product family in the catalogue), the figure of the bank (billions: the settled volume times the rate of the bank) and the share of the settled subscriptions that came through Kora (a customer who agreed in a conversation of Kora: the amount of the converted outcomes in the period) and without it (the rest; percent, one is 100 minus the other; 0 and 0 when there were no subscriptions). */
+export function rmMoney(env: PerfEnv, A: AnState, rm: string): { aum: number; est: number; bank: number; kora: number; other: number } {
+  const { CUS, TXN, OUTS, OPPS } = env.seed, mine = new Set(CUS.filter((c) => c.rm === rm).map((c) => c.id)), f = A.f.from, to = A.f.to, inP = (d: string) => (!f || d >= f) && (!to || d <= to);
+  const tx = TXN.filter((x) => mine.has(x.cid) && x.st === 'settled' && inP(x.date)), subs = tx.filter((x) => x.type === 'subscription');
+  const cat = env.rxEnv.catalog;
+  const est = subs.reduce((s, x) => s + (x.amt * feePct(x.product, cat)) / 100, 0), vol = tx.reduce((s, x) => s + x.amt, 0), sv = subs.reduce((s, x) => s + x.amt, 0);
+  const via = OUTS.filter((o) => o.cs === 'converted' && OPPS[o.oi]?.rm === rm && inP(o.date)).reduce((s, o) => s + o.amt, 0), kora = sv ? Math.min(100, Math.round((via / sv) * 100)) : 0;
+  return { aum: CUS.filter((c) => c.rm === rm).reduce((s, c) => s + c.aum, 0), est, bank: (vol * BANK_FEE_PCT) / 100, kora, other: sv ? 100 - kora : 0 };
+}
+
 // ---- the team table (KT.r) ----
-export const RM_COLS = ['opps', 'high', 'acts', 'done', 'over', 'eng', 'conv', 'rate'] as const;
+export const RM_COLS = ['opps', 'high', 'acts', 'done', 'over', 'eng', 'conv', 'rate', 'aum', 'est', 'bank', 'kora', 'other'] as const;
 export type RmCol = (typeof RM_COLS)[number];
-export interface RmRow { rm: string; opps: number; high: number; acts: number; done: number; over: number; eng: number; conv: number; rate: number }
+export interface RmRow { rm: string; opps: number; high: number; acts: number; done: number; over: number; eng: number; conv: number; rate: number; /** rule RV-01: the AUM of the customers of the RM (billions), the estimated fee, the figure of the bank (billions) and the share of the volume that came through Kora and without Kora (percent) */ aum: number; est: number; bank: number; kora: number; other: number }
 export interface RmTableState { q: string; field: string; cols: Record<RmCol, boolean>; sel: ReadonlySet<string>; page: number; rpp: number; order: readonly [string, 'asc' | 'desc'] }
-export const initialRmTable = (): RmTableState => ({ q: '', field: 'rm', cols: { opps: true, high: true, acts: true, done: true, over: true, eng: true, conv: true, rate: true }, sel: new Set(), page: 1, rpp: 10, order: ['conv', 'desc'] });
+export const initialRmTable = (): RmTableState => ({ q: '', field: 'rm', cols: { opps: true, high: true, acts: true, done: true, over: true, eng: true, conv: true, rate: true, aum: true, est: true, bank: true, kora: true, other: true }, sel: new Set(), page: 1, rpp: 10, order: ['conv', 'desc'] });
 export function rmRows(env: PerfEnv, A: AnState, O: RmTableState): RmRow[] {
   const { OPPS } = env.seed, q = O.q.trim().toLowerCase(), D = anData(env, A);
   return RMS.filter((r) => inScope(env.role, r, env.sessName, env.flags, ROLES[env.role].an) && (!A.f.rm || r === A.f.rm)).filter((r) => !q || r.toLowerCase().includes(q)).map((rm) => {
     const o = D.opps.filter((x) => x.rm === rm), ac = D.acts.filter((a) => a.rm === rm), cv = D.conv.filter((c) => OPPS[c.oi]!.rm === rm).length;
-    return { rm, opps: o.length, high: o.filter((x) => x.pri === 'high').length, acts: ac.length, done: ac.filter((a) => a.state === 'done').length, over: ac.filter((a) => aStatus(a) === 'overdue').length, eng: D.eng.filter((e) => e.rm === rm).length, conv: cv, rate: o.length ? Math.round((cv / o.length) * 100) : 0 };
+    return { rm, opps: o.length, high: o.filter((x) => x.pri === 'high').length, acts: ac.length, done: ac.filter((a) => a.state === 'done').length, over: ac.filter((a) => aStatus(a) === 'overdue').length, eng: D.eng.filter((e) => e.rm === rm).length, conv: cv, rate: o.length ? Math.round((cv / o.length) * 100) : 0, ...rmMoney(env, A, rm) };
   });
 }
-export const RM_HEAD: Readonly<Record<RmCol, string>> = { opps: 'an.t.opps', high: 'an.t.high', acts: 'an.t.acts', done: 'an.t.done', over: 'an.t.over', eng: 'an.t.eng', conv: 'an.t.conv', rate: 'an.t.rate' };
+export const RM_HEAD: Readonly<Record<RmCol, string>> = { opps: 'an.t.opps', high: 'an.t.high', acts: 'an.t.acts', done: 'an.t.done', over: 'an.t.over', eng: 'an.t.eng', conv: 'an.t.conv', rate: 'an.t.rate', aum: 'an.t.aum', est: 'an.t.est', bank: 'an.t.bank', kora: 'an.t.kora', other: 'an.t.other' };
 export const SEGS3 = ['Priority', 'Affluent', 'Mass'] as const;
 export const CHS4 = ['phone', 'whatsapp', 'email', 'meeting'] as const;
 export const PRODUCTS5 = ['Fixed Income', 'Mutual Fund', 'Time Deposit', 'Equity Fund', 'Insurance'] as const;

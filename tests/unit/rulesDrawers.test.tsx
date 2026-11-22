@@ -18,7 +18,7 @@ const g = golden as unknown as { meta: { pageErrors: string[] }; cases: Case[] }
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const HD = createHomeData();
 const FL: Record<string, string> = { 'rd-resfail': 'srresfail', 'sr-src': 'srsrc', 'rd-run': 'srrun' };
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 g.cases.forEach((c) => { c.name = NAMES[c.role] as string; });
 const noop = () => undefined;
 beforeEach(() => { srSeedMemoReset(); });
@@ -37,7 +37,7 @@ function drawer(c: Case): ReactElement {
   return <SrResDrawer B={B} X={X} ctx={ctx} env={env} inScope={(rm) => inScope(c.role, rm, c.name)} actions={A} />;
 }
 
-describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(230); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
+describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(220); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
 describe('rules drawers equal the oracle', () => {
   g.cases.forEach((c, i) => {
     it(`${i} ${c.kind} ${c.role} ${c.lang} ${c.table} ${c.id} ${c.sc.join('+')} ${JSON.stringify(c.X)}${c.openN ? ' open' + c.openN : ''}`, () => { same(render(c, drawer(c)), c.res.html); });

@@ -12,7 +12,7 @@ beforeEach(() => { localStorage.clear(); });
 // The prototype's stat cards (.stats) were removed from this page (kanban-spec section 2): left out of the comparison.
 const noStats = (html: string) => { const t = document.createElement('template'); t.innerHTML = html; t.content.querySelector('.stats')?.remove(); return t.innerHTML; };
 
-describe('golden provenance', () => { it('oracle, no page errors, plain table', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases).toHaveLength(68); }); });   // was 71 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
+describe('golden provenance', () => { it('oracle, no page errors, plain table', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases).toHaveLength(67); }); });   // was 71 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
 
 describe('markup equals listView()', () => {
   for (const c of golden.cases as unknown as (OppCase & { html: string })[]) {

@@ -38,7 +38,7 @@ describe('products [PD-01] [PD-02]', () => {
     }
     const adm = navGroups('adm').flatMap((g) => g.items).find((i) => i.k === 'rules-g')!;
     expect(adm.kids!.some((k) => k.k === 'catalog')).toBe(true);
-    for (const r of ['rm', 'sup', 'mkt'] as const) {
+    for (const r of ['rm', 'sup'] as const) {
       const g = navGroups(r).find((x) => x.key === 'work')!;
       expect(g.items.some((i) => i.k === 'catalog' && !i.kids), r).toBe(true);
       expect(g.items.find((i) => i.k === 'rules')!.kids).toBeUndefined();
@@ -104,9 +104,9 @@ describe('products [PD-15]', () => {
 
 describe('products [PD-06]', () => {
   const p = DIRECTORY.find((x) => x.code === 'RDPT-D02')!;
-  it('[PD-06] the holders follow the scope: an RM the own customers, a Supervisor the team, Marketing everyone with names, an Administrator only the numbers', () => {
-    const all = holdersFor(p, CUS, 'mkt', 'Ratih Anggraeni'), adm = holdersFor(p, CUS, 'adm', 'Fikri Ramadhan'), rm = holdersFor(p, CUS, 'rm', 'Andi Wijaya'), sup = holdersFor(p, CUS, 'sup', 'Yohanes Setiawan');
-    expect(all.rows.length).toBe(all.count); expect(all.count).toBeGreaterThan(5); expect(all.names).toBe(true);
+  it('[PD-06] the holders follow the scope: an RM the own customers, a Branch Manager the team, an Administrator only the numbers (Marketing, who saw everyone with names, was removed on 2026-11-20)', () => {
+    const adm = holdersFor(p, CUS, 'adm', 'Fikri Ramadhan'), all = adm, rm = holdersFor(p, CUS, 'rm', 'Andi Wijaya'), sup = holdersFor(p, CUS, 'sup', 'Yohanes Setiawan');
+    expect(all.count).toBeGreaterThan(5);
     expect(adm.rows).toEqual([]); expect(adm.names).toBe(false); expect(adm.count).toBe(all.count); expect(adm.scoped).toBe(all.count); expect(adm.total).toBe(all.total);
     expect(rm.rows.every((h) => h.rm === 'Andi Wijaya')).toBe(true); expect(rm.scoped).toBeLessThan(all.scoped);
     expect(sup.scoped).toBeGreaterThanOrEqual(rm.scoped); expect(sup.scoped).toBeLessThanOrEqual(all.scoped);

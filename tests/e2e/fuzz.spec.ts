@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, unknown>>;
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
 const STEPS = Number(process.env.FUZZ_STEPS ?? 120), SEED = Number(process.env.FUZZ_SEED ?? 20261021);
 const WORDS = ['', 'a', '0', '-1', '30', '9999999999', 'Test rule', '<b>x</b>', "'; drop", 'é😀', ' '.repeat(5), 'x'.repeat(300)];
 

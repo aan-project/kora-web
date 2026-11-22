@@ -54,7 +54,7 @@ describe('Revisions of 2026-11-17 (2.118.0)', () => {
     }
   });
   it('[FM-23] a form page does not hold a SegmentedControl as the control of a field (FormShell owns the layout toggle in the page head)', () => {
-    for (const f of ['marketing/AudFormPage', 'marketing/BriefFormPage', 'integration/ExecRouting', 'integration/ExternalBody', 'integration/IntegrationPage', 'reports/RepDrawers'])
+    for (const f of ['integration/ExecRouting', 'integration/ExternalBody', 'integration/IntegrationPage', 'reports/RepDrawers'])
       expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).not.toContain('<SegmentedControl');
   });
 });

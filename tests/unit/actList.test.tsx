@@ -11,7 +11,7 @@ import { renderActCase, type ActCase } from './helpers/actListFixture';
 
 beforeEach(() => { localStorage.clear(); });
 
-describe('golden provenance', () => { it('oracle, no page errors, plain page slice (no table library)', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases.length).toBe(85); }); });   // was 87 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
+describe('golden provenance', () => { it('oracle, no page errors, plain page slice (no table library)', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases.length).toBe(83); }); });   // was 87 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
 
 describe('list markup equals actView()', () => {
   for (const c of golden.cases as unknown as ActCase[]) {

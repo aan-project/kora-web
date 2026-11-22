@@ -3,7 +3,6 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { LoginView } from '../features/auth/LoginView';
 import { ExportProvider } from '../features/export/ExportProvider';
 import { RulesProvider } from '../features/rules/RulesProvider';
-import { MarketingProvider } from '../features/marketing/MarketingProvider';
 import { LogProvider } from '../features/log/LogProvider';
 import { AppDataProvider } from './providers/AppDataProvider';
 import { OverlayProvider } from './providers/OverlayProvider';
@@ -30,7 +29,6 @@ export function App() {
           <OverlayProvider>
             <LogProvider>
             <ExportProvider>
-            <MarketingProvider>
             <RulesProvider>
             <HashRouter>
               <Routes>
@@ -39,7 +37,6 @@ export function App() {
               <QaPanel />
             </HashRouter>
             </RulesProvider>
-            </MarketingProvider>
             </ExportProvider>
             </LogProvider>
           </OverlayProvider>

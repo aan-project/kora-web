@@ -9,7 +9,7 @@ import { scOn } from '../../src/scenarios/model';
 import type { RoleKey } from '../../src/domain/roles/roles';
 
 type Case = (typeof golden.cases)[number];
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const SECS = ['exec', 'kpi', 'cmp', 'opp', 'eng', 'conv', 'rec', 'team', 'find', 'act', 'app'];
 const HD = createHomeData();
 const json = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
@@ -28,7 +28,7 @@ const sum = (c: Calc) => {
 };
 const caseName = (c: Case) => `${c.role} ${c.lang} ${c.per.join('..')}${Object.keys(c.F).length ? ' ' + JSON.stringify(c.F) : ''}${c.sc.length ? ' [' + c.sc.join(',') + ']' : ''}${c.dec ? ' dec' : ''}`;
 
-describe('golden provenance', () => { it('oracle, no page errors, enough cases', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.cases.length).toBe(golden.meta.n); expect(golden.cases.length).toBeGreaterThan(200); }); });
+describe('golden provenance', () => { it('oracle, no page errors, enough cases', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.cases.length).toBe(golden.meta.n); expect(golden.cases.length).toBeGreaterThan(180); }); });
 
 describe('periodOf', () => {
   it('presets and their comparison ranges', () => {

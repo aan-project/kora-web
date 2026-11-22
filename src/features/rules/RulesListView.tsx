@@ -10,11 +10,11 @@ import { AlertAction, EmptyState } from '../../design-system/components/States';
 import { Tabs } from '../../design-system/components/Tabs';
 import { KPI, Spark, StatCards } from '../../design-system/components/Widgets';
 import { dAdd } from '../../domain/data/dates.ts';
-import { pctOf } from '../../domain/marketing';
-import type { KitState } from '../../domain/marketing/workspace.ts';
+import { pctOf } from '../../domain/ids.ts';
+import type { KitState } from '../../domain/kitState.ts';
 import { can, roleHas } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles.ts';
-import { srIsAdm, srKitList, srMonitorModel, srStats, srVisibleList, type SrKitPre, type SrListCtx } from '../../domain/rules';
+import { srActionRows, srIsAdm, srKitList, srMonitorModel, srStats, srVisibleList, type SrKitPre, type SrListCtx } from '../../domain/rules';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { RulesKitTable, SrStBadge, type RulesKitActions } from './RulesKitTable';
@@ -24,7 +24,7 @@ import { RunCard } from './RunCard';
 import { Chip } from '../../design-system/components/Chip';
 import { ListTable, type LtCol, type LtFilter } from '../shared/ListTable';
 
-export type RulesTab = 'lib' | 'mon';
+export type RulesTab = 'lib' | 'act' | 'mon';
 
 /** srHead() in list mode. */
 export function RulesListHead({ role, anyRule, empty, onNew }: { role: RoleKey; anyRule: boolean; empty: boolean; onNew(): void }) {
@@ -55,10 +55,10 @@ export function RulesListView(p: RulesListViewProps) {
   if (!V.length || fx('srempty')) {
     return <>{al}<Card body={<><EmptyState size="lg" icon="rule" title={t('sr.emptyT')} desc={t('sr.emptyD')} />{roleHas(c.role, 'sig.propose') ? <div style={{ textAlign: 'center' }}><Button label={t(srIsAdm(c.role) ? 'sr.new' : 'sr.newP')} icon="add" disabled={!can(c.role, 'sig.propose')} onClick={p.onNew} /></div> : null}</>} /><Disclaimers items={[note]} /></>;
   }
-  const S = srStats(c), N = S.n, tab = p.tab;
-  const tabs = <Tabs items={[['lib', t('sr.tab.lib'), N], ['mon', t('sr.tab.mon')]]} active={tab} size="md" onChange={(v) => p.onTab(v as RulesTab)} />;
+  const S = srStats(c), N = S.n, A = srActionRows(c), tab: RulesTab = p.tab === 'act' && !A.length ? 'lib' : p.tab;   // rule AC-01: the tab Needs my action is there only while something waits for the person
+  const tabs = <Tabs items={[['lib', t('sr.tab.lib'), N], ...(A.length ? [['act', t('sr.tab.act'), A.length] as [string, string, number]] : []), ['mon', t('sr.tab.mon')]]} active={tab} size="md" onChange={(v) => p.onTab(v as RulesTab)} />;
   const stats = <StatCards items={[{ intent: 'success', n: S.active, label: t('sr.st.active'), pct: pctOf(S.active, N) }, { intent: 'info', n: S.pending, label: t('sr.st.proposed'), pct: pctOf(S.pending, N) }, { intent: 'danger', n: S.rejected, label: t('sr.st.rejected'), pct: pctOf(S.rejected, N) }, { intent: 'warning', n: S.paused, label: t('sr.st.paused'), pct: pctOf(S.paused, N) }]} />;
-  const table = (pre: SrKitPre) => <RulesKitTable pre={pre} rows={srKitList(pre, p.kit[pre], c)} state={p.kit[pre]} ctx={c} dtFail={p.dtFail} rebuild={p.rebuild} dtLib={p.dtLib} actions={p.actions[pre]} />;
+  const table = (pre: SrKitPre) => <RulesKitTable pre={pre} rows={tab === 'act' ? srKitList(pre, p.kit[pre], c).filter((r) => A.includes(r)) : srKitList(pre, p.kit[pre], c)} state={p.kit[pre]} ctx={c} dtFail={p.dtFail} rebuild={p.rebuild} dtLib={p.dtLib} actions={p.actions[pre]} />;
   const body = tab === 'mon' ? <><RunCard /><DataImpactCard /><PerfCard /><ExtPerfCard /><PerfSimHeading /><RulesMonitor ctx={c} /></> : table('sr');
   return <>{al}{stats}<Card body={<><div className="srtabs">{tabs}</div>{body}</>} /><Disclaimers items={[note]} /></>;
 }

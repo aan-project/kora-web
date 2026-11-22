@@ -5,8 +5,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, unknown>>;
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
 // the information note of a page or a drawer is an info Alert from the start (CD-08, owner decision 2026-11-11); warning, danger and success are conditions and must not be there
 // SG-12 (owner decision 2026-11-15): the findings of the rule editor (blocking error, warning, information of the form being filled) are compact Alerts that are there when the editor opens, so `.sbfind .al` is not counted
 const alertsIn = (page: Page, scope: string) => page.$$eval(scope + ' .al:not(.i-info):not(.sbfind .al)', (els) => els.map((e) => (e.textContent ?? '').trim().slice(0, 90)));
@@ -26,7 +27,7 @@ async function probeDrawers(page: Page, where: string, bad: string[]) {
     await check(what); return true;
   };
   for (const [name, what] of [[/^Advanced filter/, 'filter'], [/Show \/ hide columns/, 'columns'], [/^Export$/, 'export'], [/^Create engagement brief/, 'brief'], [/^New rule$|^Propose a rule$/, 'new rule'], [/Governance/i, 'governance'], [/^Take Action$/, 'take action']] as const) await tryClick(name, what);
-  // an existing record opened in its drawer (marketing briefs and requests, audiences)
+  // an existing record opened in its drawer (the requests of execution)
   for (const name of [/^View$/, /^Open$/]) {
     const b = page.locator('main.ct table tbody').getByRole('button', { name }).first();
     if (await b.count()) { await b.click({ timeout: 2500 }).catch(() => undefined); await check('row ' + String(name)); }

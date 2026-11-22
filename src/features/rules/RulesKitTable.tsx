@@ -13,9 +13,11 @@ import { Pagination } from '../../design-system/components/Pagination';
 import { EmptyState } from '../../design-system/components/States';
 import type { PgTarget } from '../../domain/nav';
 import { pageOf } from '../../domain/opportunities';
-import { kitFc } from '../../domain/marketing';
-import type { KitState } from '../../domain/marketing/workspace.ts';
-import { srEval, srKitOrder, srKitSpec, srReady, type SrKitPre, type SrListCtx, type SrRule } from '../../domain/rules';
+import { kitFc } from '../../domain/kitState.ts';
+import type { KitState } from '../../domain/kitState.ts';
+import { srAreasOf } from '../../domain/rules/workflow.ts';
+import { AreaLabels } from './AreaLabels';
+import { srAction, srEval, srKitOrder, srKitSpec, srReady, type SrKitPre, type SrListCtx, type SrRule } from '../../domain/rules';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { UserName } from '../shared/UserName';
@@ -62,10 +64,12 @@ export function RulesKitTable(p: RulesKitProps) {
   const more = (id: string) => <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => A.onMenu(id, e.currentTarget)} />;
   const run = c.fx('srrun');
   const firstCell = (r: SrRule): ReactNode => <><div>{r.name}</div><div className="mut" style={mutStyle}>{r.id} · <UserName name={r.owner} /></div>{r.w ? <div style={{ marginTop: 4 }}><SrScoreBadge size="sm" /></div> : null}</>;
+  const act = (r: SrRule) => srAction(r, c.role, c.actor);   // rule AC-02
   const colCell = (k: string, r: SrRule): ReactNode => {
     switch (k) {
+      case 'area': return <AreaLabels areas={srAreasOf(r)} />;
       case 'type': return <Badge label={t('sig.' + r.type)} {...badgeProps('signalType', r.type)} />;
-      case 'status': return <><SrStBadge s={r.status} size={tsz} />{r.rev ? <div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))', marginTop: 4 }}>{fill(t('sr.revLine'), { v: r.rev.n, s: t('sr.st.' + r.rev.status) })}</div> : null}{r.status === 'active' ? <PerfFlagBadge rule={r.id} ver={r.ver} block /> : null}</>;
+      case 'status': return <><SrStBadge s={r.status} size={tsz} />{act(r) ? <div className="srna" data-testid="sr-action">{t('sr.act.' + act(r))}</div> : null}{r.rev ? <div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))', marginTop: 4 }}>{fill(t('sr.revLine'), { v: r.rev.n, s: t('sr.st.' + r.rev.status) })}</div> : null}{r.status === 'active' ? <PerfFlagBadge rule={r.id} ver={r.ver} block /> : null}</>;
       case 'ver': return r.ver ? 'v' + r.ver : '—';
       case 'ready': return <SrRdBadge s={srReady(r, c.d, c.fx, c.lang).st} size={tsz} />;
       case 'hit': return run ? '—' : srEval(r, c.d, {}, c.fx).matched;
@@ -84,7 +88,7 @@ export function RulesKitTable(p: RulesKitProps) {
           </tr></thead>
           <tbody>
             {shown.map((r) => (
-              <tr key={r.id}>
+              <tr key={r.id} className={srAction(r, c.role, c.actor) ? 'tr-act' : undefined}>
                 <td className="fl f2" data-order={String(srKitOrder(pre, spec.first.k, r, c, t))}>{firstCell(r)}</td>
                 {vis.map((x) => <td key={x.k} className={x.num ? 'num' : ''} data-order={String(srKitOrder(pre, x.k, r, c, t))}>{colCell(x.k, r)}</td>)}
                 <td className="fr">{actCell(r)}</td>

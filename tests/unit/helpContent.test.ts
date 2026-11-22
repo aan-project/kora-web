@@ -29,10 +29,10 @@ describe('articles', () => {
     for (const r of ROLE_KEYS) {
       expect(articlesFor(r, 'en').some((a) => a.topic === 'start'), r).toBe(true);
     }
-    for (const r of ['rm', 'mkt'] as const) expect(articlesFor(r, 'en').filter((a) => a.topic === 'start' || a.topic === 'flow').length, r).toBeGreaterThanOrEqual(3);
+    for (const r of ['rm'] as const) expect(articlesFor(r, 'en').filter((a) => a.topic === 'start' || a.topic === 'flow').length, r).toBeGreaterThanOrEqual(3);
   });
   it('a guide for a role names no menu that the role does not have (compared in English)', () => {
-    for (const r of ['rm', 'sup', 'mkt'] as const) {
+    for (const r of ['rm', 'sup'] as const) {
       const foreign = ROLES.adm.nav.filter((k) => !ROLES[r].nav.includes(k)).map((k) => translate('en', 'nav.' + k)).filter((n) => !['Home'].includes(n));
       for (const a of articlesFor(r, 'en').filter((x) => x.topic !== 'glossary')) for (const n of foreign) expect(a.body.includes(`**${n}**`), `${a.id} names the menu ${n}`).toBe(false);
     }

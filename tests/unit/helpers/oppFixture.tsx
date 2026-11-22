@@ -8,7 +8,7 @@ import type { RoleKey } from '../../../src/domain/roles/roles';
 import { rxFor, RXW_DEF, type RxEnv } from '../../../src/domain/rx';
 import { OppListView, type ListStatus, type OppListActions, type OppListPerms } from '../../../src/features/opportunities/OppListView';
 
-export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface OppCase { name: string; role: string; lang: string; fx: string[]; o: Record<string, unknown>; status: string | null; rxdec: string[]; listStatus?: string; err?: string }
 const noop = () => undefined;
 export const NO_ACTIONS: OppListActions = { onField: noop, onQuery: noop, onClearQuery: noop, onFilters: noop, onCols: noop, onExport: noop, onBulk: noop, onSel: noop, onSelAll: noop, onTake: noop, onMenu: noop,

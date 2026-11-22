@@ -72,7 +72,7 @@ describe('Help Center (DS 2.68)', () => {
 
 describe('every list page has the layout of Signal rules (DK-22)', () => {
   it('[DK-22] the list views have the stat cards, the standard Pagination (or the table kit) and the Disclaimers or the card of the list', () => {
-    for (const f of ['issues/IssuesPage', 'rules/RulesListView', 'admin/UsersView', 'activities/ActListView', 'customers/CustListView', 'marketing/MarketingView']) {
+    for (const f of ['issues/IssuesPage', 'rules/RulesListView', 'admin/UsersView', 'activities/ActListView', 'customers/CustListView']) {
       const s = readFileSync(`src/features/${f}.tsx`, 'utf8');
       expect(s, f).toContain('StatCards'); expect(/Pagination|KitTable|ListTable|Table/.test(s), f).toBe(true);
     }
@@ -82,7 +82,7 @@ describe('every list page has the layout of Signal rules (DK-22)', () => {
 describe('the table of the List pattern for a short list (AU-01)', () => {
   const rows = ['Ayu', 'Budi', 'Citra', 'Dewi', 'Eka', 'Fajar', 'Gita'].map((n, i) => ({ id: 'r' + i, n, g: i % 2 ? 'x' : 'y' }));
   const mount = () => render(<PrefsProvider><ListTable id="t-demo" rows={rows} rowKey={(r) => r.id} first={{ k: 'n', h: 'Name', cell: (r) => r.n, text: (r) => r.n }} cols={[{ k: 'g', h: 'Group', cell: (r) => r.g, text: (r) => r.g }]} filters={[{ k: 'g', label: 'Group', opts: [['x', 'X'], ['y', 'Y']], pick: (r) => r.g }]} rpp={5} /></PrefsProvider>);
-  it('[AU-01] search, Advanced filter, Show / hide columns and Pagination work, and the choice of columns is remembered per table', () => {
+  it('[TB-17] search, Advanced filter, Show / hide columns and Pagination work, and the choice of columns is remembered per table', () => {
     const { container } = mount();
     expect(container.querySelectorAll('tbody tr')).toHaveLength(5); expect(container.textContent).toContain('1–5');
     fireEvent.change(container.querySelector('#q-t-demo')!, { target: { value: 'dew' } }); expect(container.querySelectorAll('tbody tr')).toHaveLength(1);
@@ -95,26 +95,13 @@ describe('the table of the List pattern for a short list (AU-01)', () => {
     expect(container.querySelector('th:nth-child(2)')?.textContent).not.toBe('Group');
     expect(JSON.parse(localStorage.getItem('kora.react.cols.t-demo') ?? '{}')).toEqual({ g: false });
   });
-  it('[AU-01] the audience preview of the builder and of the request is stat cards above this table, and the old list and the old table of the builder are gone', () => {
-    const a = readFileSync('src/features/marketing/AudFormPage.tsx', 'utf8'), r = readFileSync('src/features/marketing/ReqPage.tsx', 'utf8'), p = readFileSync('src/features/marketing/AudPreview.tsx', 'utf8');
-    expect(a).toContain('<AudPreview'); expect(r).toContain('<AudPreview'); expect(a).not.toContain('<Table'); expect(r).not.toContain('aud.slice(0, 6)');
-    expect(p).toContain('<StatCards'); expect(p).toContain('<ListTable');
-  });
 });
 
 describe('long forms and notes (DS 2.68)', () => {
-  it('[DK-21] the engagement brief form (five groups) has the vertical Wizard as its rail on the right, never a jump rail (owner 2026-11-17)', () => {
-    expect(readFileSync('src/features/marketing/BriefFormPage.tsx', 'utf8')).not.toMatch(/jump/); expect(readFileSync('src/features/marketing/BriefFormPage.tsx', 'utf8')).toContain('groups={groups}');
-    const fs = readFileSync('src/features/shared/FormShell.tsx', 'utf8'); expect(fs).not.toContain('AnchorNav'); expect(fs).toContain("variant === 'vertical'");
-  });
   it('[CD-21] there is no class `.note` (a note that stays is helper text, a condition is an Alert) and no element of the app uses it', () => {
     expect(allCssText()).not.toMatch(/(^|[},\s])\.note\s*\{/);
     const bad = walk('src').filter((f) => f.endsWith('.tsx') && /className="note"|className='note'/.test(readFileSync(f, 'utf8')));
     expect(bad).toEqual([]);
-  });
-  it('[CD-21] a brief that can no longer be edited says so in an Alert (a status that blocks the action), and its View request button is in the padded quick-action block', () => {
-    const s = readFileSync('src/features/marketing/BriefDetailPage.tsx', 'utf8');
-    expect(s).toMatch(/<Alert intent="info" text=\{fill\(t\('brf\.viewOnly'\)/); expect(s).toContain('className="c3qa"');
   });
 });
 

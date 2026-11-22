@@ -23,7 +23,6 @@ import type { LogEntry } from '../../domain/log';
 import { SR_STS } from '../../domain/rules';
 import { LogList } from '../log/LogList';
 import { SrRdBadge, SrScoreBadge, SrStBadge } from '../rules/RulesKitTable';
-import { BriefRow } from '../home/MktHome';
 import { Table } from '../home/HomeCards';
 import { PrioRow } from '../home/HomeParts';
 import { DsApi, DsDemo, DsH, DsSec, DsTo, sty, useB } from './ds';
@@ -41,12 +40,10 @@ const Rules = ({ items }: { items: readonly (readonly [string, string])[] }) => 
 const apiRows = (rows: readonly (readonly Tx[])[], f: (x: Tx) => string) => rows.map((r) => [f(r[0]!), f(r[1]!), f(r[2]!), f(r[3]!)] as const);
 
 export function ListsSection() {
-  const B = useB(), f = useTx(), { t, prefs } = usePrefs(), HD = useDemoData(), D = HD.seed, o1 = D.OPPS[0]!, cus = D.CUS.find((c) => c.id === o1.cid)!, b0 = HD.mkt.briefs[0];
-  const perms = { segCreate: false, canSegCreate: false, briefCreate: false, canBriefCreate: false, briefUpdate: false, canBriefUpdate: false, rxView: true };
+  const B = useB(), f = useTx(), { t, prefs } = usePrefs(), HD = useDemoData(), D = HD.seed, o1 = D.OPPS[0]!, cus = D.CUS.find((c) => c.id === o1.cid)!;
   return (
     <DsSec id="lists" title={B('List rows', 'Baris daftar')} lead={B(LISTS_LEAD[0], LISTS_LEAD[1])}>
       <DsDemo label={B('Opportunity row', 'Baris peluang') + ' · PrioRow'}><div className="dsframe" style={sty('flex:1 1 100%')}><PrioRow o={o1} lang={prefs.lang} customer={cus.name} roleTake canTake roleAssign={false} canAssign={false} /></div></DsDemo>
-      {b0 ? <DsDemo label={B('Engagement brief row', 'Baris engagement brief') + ' · BriefRow'}><div className="dsframe" style={sty('flex:1 1 100%')}><BriefRow b={b0} data={HD} perms={perms} /></div></DsDemo> : null}
       <DsDemo label={B('Schedule item (rail)', 'Item jadwal (rail)') + ' · .si2'}>
         <div className="sch" style={{ width: 320 }}><button type="button" className="si2 i-info"><span className="tm"><span className="fw6">09:30</span></span><span className="bd"><span className="fw6">{B('Call customer', 'Telepon customer')}</span><span>Lina Wijaya · {t('ch.phone')}</span></span><span className="st" /></button></div>
       </DsDemo>
@@ -108,6 +105,12 @@ export function SigrulesSection() {
             <td className="fr"><Button label={t('sr.res.more')} type="transparent" size="md" /></td></tr></>} /></div>
       </DsDemo>
       <p className="mut">{B('More information opens the drawer of the customer: the facts, Why (or Reason), the best recommendation and the Rules met table. From the View result drawer it opens in place of the result, with a Back button before its title that returns to the result as it was.', 'More information membuka drawer customer: fakta, Mengapa (atau Alasan), rekomendasi terbaik, dan tabel Rule terpenuhi. Dari drawer View result, drawer ini menggantikan hasil, dengan tombol Back sebelum judulnya yang kembali ke hasil seperti semula.')}</p>
+      <DsH>{B('Row that waits for an action', 'Baris yang menunggu tindakan')}</DsH>
+      <DsDemo label={B('A very soft brand tint and one line that says the action (rule AC-02)', 'Tinta brand yang sangat lembut dan satu baris yang menyebut tindakannya (aturan AC-02)') + ' · tr.tr-act'}>
+        <div className="tw t-sm dsapi" style={{ width: '100%' }}><table className="dtbl nosel"><thead><tr><th>{B('Rule', 'Rule')}</th><th>{B('Status', 'Status')}</th></tr></thead><tbody>
+          <tr className="tr-act"><td>{B('AUM drop of 7% or more', 'Penurunan AUM 7% atau lebih')}</td><td><SrStBadge s="proposed" size="sm" /><div className="srna">{t('sr.act.approve')}</div></td></tr>
+          <tr><td>{B('Idle cash above 30 days', 'Dana menganggur di atas 30 hari')}</td><td><SrStBadge s="active" size="sm" /></td></tr></tbody></table></div>
+      </DsDemo>
       <DsDemo label={B('Flood warning', 'Peringatan flood') + ' · Alert'}><Alert intent="warning" text={B('This rule matches more than 10% of the customers checked. Publishing asks for a second confirmation.', 'Rule ini cocok dengan lebih dari 10% customer yang diperiksa. Publish meminta konfirmasi kedua.')} /></DsDemo>
       <DsH>{B('Rule list row actions', 'Aksi baris daftar rule')}</DsH>
       <DsDemo label={B('View · View result · more menu', 'View · View result · menu lainnya') + ' · .acts LinkButton Button'}>

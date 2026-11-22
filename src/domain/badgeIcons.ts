@@ -53,6 +53,7 @@ export const BADGE_MAP: Readonly<Record<BadgeDomain, Readonly<Record<string, Bad
   ruleStatus: {
     'draft': { intent: 'neutral' },
     'proposed': { intent: 'info' },
+    'approved': { intent: 'purple' },
     'rejected': { intent: 'danger' },
     'scheduled': { intent: 'purple' },
     'active': { intent: 'success' },

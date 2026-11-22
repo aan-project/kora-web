@@ -8,7 +8,7 @@ import { dfmt, idr } from './data/format.ts';
 import { CAT_INT, heldIn, worth, type Holding } from './products/portfolio.ts';
 import { PRODUCT_CATS, type ProductCat } from './products/taxonomy.ts';
 import type { Customer, Opportunity, Transaction } from './data/types.ts';
-import { pctOf } from './marketing';
+import { pctOf } from './ids.ts';
 
 export const CATOF: Readonly<Record<string, string>> = { 'Fixed Income': 'cat.fi', 'Mutual Fund': 'cat.fund', 'Time Deposit': 'cat.dep', 'Equity Fund': 'cat.eq', Insurance: 'cat.ins', Cash: 'cat.cash' };
 /** Risk level of a product category (prototype LVL). */

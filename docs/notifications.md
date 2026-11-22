@@ -10,13 +10,13 @@ The bell in the sidebar footer shows what concerns the signed-in account. In the
 | Source system needs attention | Administrator | the state of the source systems (not connected, or data not fresh; the sixth source only while the entity pack is on) | Source systems |
 | Daily run finished | Administrator | the last run record (rules, opportunities created, held) | the Library |
 | Rule needs review | Administrator | a rule version in review (`seen` of the run state, the `flagged` event of the rule) | the rule |
-| Your proposal was rejected | RM, Supervisor, Marketing | own rule with status `rejected`, with the reason | the rule |
-| Your rule was published / paused | RM, Supervisor, Marketing | `activated` / `published` / `paused` events of own rules in the last 14 days | the rule |
-| Your rule was deleted | RM, Supervisor, Marketing | `srdelete` entries of the activity log written by the account | the Library |
+| Your proposal was rejected | RM, Branch Manager, Marketing | own rule with status `rejected`, with the reason | the rule |
+| Your rule was published / paused | RM, Branch Manager, Marketing | `activated` / `published` / `paused` events of own rules in the last 14 days | the rule |
+| Your rule was deleted | RM, Branch Manager, Marketing | `srdelete` entries of the activity log written by the account | the Library |
 | New opportunity assigned | RM | own opportunities `new` or `assigned`, created in the last 14 days (5 at most) | the opportunity |
 | Activities due today / overdue | RM | own activities not done | Activities |
 | Opportunity about to expire | RM | own active opportunities that expire within 3 days (5 at most) | the opportunity |
-| Team activities overdue | Supervisor | activities of the team not done and past their date | Activities |
+| Team activities overdue | Branch Manager | activities of the team not done and past their date | Activities |
 
 Nothing is added to the seed, and building the list never changes a rule, a run, an event or an evaluation. An account only gets what concerns it. The texts carry business values only (rule names, opportunity ids, products, counts, the name of the proposer or the source); never a customer name or id, a contact, or a personal or medical detail.
 

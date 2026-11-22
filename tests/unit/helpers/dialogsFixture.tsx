@@ -14,7 +14,7 @@ export interface DlgCase {
   opened?: boolean; toast0?: string; html?: string; html1?: string; asg0?: AsgForm; dis0?: DisForm; rsc0?: RscForm; out0?: OutForm; actRec?: Activity; clashWith?: unknown; same?: boolean; analytics?: unknown;
   after?: { open?: boolean; asg?: AsgForm | null; dis?: DisForm | null; rsc?: RscForm | null; toast?: string; opps?: unknown[][]; acts?: unknown[][]; out?: OutForm; n?: number[]; n0?: number[]; act?: Activity; o?: string; lastOut?: Record<string, unknown>; lastAct?: Activity };
 }
-export const DLG_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+export const DLG_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 export const allFx = (c: DlgCase) => [...c.fx, ...c.fxa];
 export const permOfKind = (k: DlgCase['kind']) => (k === 'asg' ? 'opp.assign' : k === 'dis' ? 'opp.dismiss' : k === 'rsc' ? 'act.manage' : 'act.complete');
 export const actdenyOf = (c: DlgCase, fx = allFx(c)) => fx.some((f) => f.endsWith(':actdeny'));

@@ -27,7 +27,7 @@ const dialog = (page: Page) => page.locator('#srcfmodal');
 const gotoInt = async (page: Page) => { await page.goto('/#/integration/entities'); await expect(page.locator('#ent-pack-sw')).toBeVisible({ timeout: 20000 }); };
 
 test('[PK-09] [PK-10] rm 390 light: a role that is not the Administrator sees neither the card nor the commands', async ({ context }) => {
-  for (const role of ['rm', 'sup', 'mkt']) {
+  for (const role of ['rm', 'sup']) {
     const page = await newPage(context, role, M, 'light'); await page.goto('/#/integration'); await page.locator('aside.sb, nav.bn').first().waitFor({ timeout: 25000 });
     await expect(page.locator('#ent-pack-sw')).toHaveCount(0); await expect(page.getByTestId('pack-load')).toHaveCount(0); await expect(page.getByTestId('pack-del')).toHaveCount(0); await expect(page.getByText('Goal and insurance entities')).toHaveCount(0);
     expect(errors.get(page)).toEqual([]);

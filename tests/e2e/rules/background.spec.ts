@@ -1,10 +1,10 @@
 // Rule guard (browser): no large decorative shape behind the content of a work page, and every SegmentedControl thumb stays inside its toggle (BG-07, owner decision 2026-10-24).
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const ROUTES: Record<string, string[]> = {
   rm: ['#/home', '#/opportunities', '#/opportunities/OPP-0001', '#/customers', '#/customers/CUS-0001', '#/activities', '#/rules', '#/rules/SRL-007', '#/rules/new', '#/analytics', '#/reports'],
-  sup: ['#/home', '#/opportunities', '#/analytics', '#/reports'], mkt: ['#/home', '#/marketing', '#/customers'],
+  sup: ['#/home', '#/opportunities', '#/analytics', '#/reports'],
   adm: ['#/home', '#/users', '#/audit', '#/branding', '#/design', '#/integration', '#/scoring', '#/rules', '#/rules/SRL-001', '#/rules/SRL-001/edit'],
 };
 /** Elements that look like a big circle or pill (radius 50% or 200px+) wider or higher than 600px, a radial gradient or a blur on a large element, outside the designed aura places. */

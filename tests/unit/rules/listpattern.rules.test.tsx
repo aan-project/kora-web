@@ -33,7 +33,7 @@ describe('List pattern on Audit log and Users & Roles [TB-17]', () => {
     const t = (k: string) => (k === 'role.rm.name' ? 'Relationship manager' : k), us = userRows(DEMO_IDENTITIES, DEMO_ORG);
     expect(filterUsers(us, { ...USERS_LIST0, q: 'andi' }, t).map((x) => x.name)).toEqual(['Andi Wijaya']);
     expect(filterUsers(us, { ...USERS_LIST0, qf: 'role', q: 'relationship' }, t).length).toBeGreaterThan(1);
-    expect(filterUsers(us, { ...USERS_LIST0, qf: 'manager', q: 'yohanes' }, t).length).toBe(5);   // the four RMs and Marketing are under the Branch Manager
+    expect(filterUsers(us, { ...USERS_LIST0, qf: 'manager', q: 'yohanes' }, t).length).toBe(4);   // the four RMs are under the Branch Manager (Marketing was removed on 2026-11-20)
     expect(filterUsers(us, { ...USERS_LIST0, f: { role: 'adm', manager: '', status: '' } }, t).every((x) => x.role === 'adm')).toBe(true);
     expect(filterUsers(us, { ...USERS_LIST0, f: { role: '', manager: '', status: 'inactive' } }, t).length).toBe(0);
     expect(filterUsers(us, USERS_LIST0, t).map((x) => x.id)).toEqual(us.map((x) => x.id));

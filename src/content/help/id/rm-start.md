@@ -5,7 +5,7 @@ roles: [rm]
 topic: start
 order: 10
 related: [rm-opportunities, help-glossary-kora]
-checked: 2.142.0
+checked: 2.154.0
 ---
 Kora menunjukkan nasabah mana yang perlu Anda hubungi dan apa yang ditawarkan. Mulailah dari **Home**: di sana tertera apa yang perlu Anda perhatikan hari ini.
 
@@ -15,7 +15,7 @@ Kora menunjukkan nasabah mana yang perlu Anda hubungi dan apa yang ditawarkan. M
 - **Activities**: panggilan dan pertemuan yang Anda rencanakan, dan tempat mencatat hasilnya.
 - **Signal rules**: aturan yang menemukan opportunity. Anda dapat mengusulkan aturan.
 - **Products & rates**: produk yang dapat Anda tawarkan. Anda dapat membacanya; rate dan fee tidak dapat Anda ubah.
-- **Analytics** dan **Reports**: bagaimana pekerjaan Anda berjalan.
+- **Analytics** dan **Reports**: bagaimana pekerjaan Anda berjalan. AUM dan pendapatan Anda ada di tabel tim (pendapatan berupa perkiraan dari biaya produk, di samping angka bank dan persentase yang lewat Kora).
 
 ## Urutan yang biasa
 1. Ambil sebuah opportunity.

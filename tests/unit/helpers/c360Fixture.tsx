@@ -12,7 +12,7 @@ import { C360Branch, Cust360Head } from '../../../src/features/customers/Cust360
 import { Cust360View, type C360Actions } from '../../../src/features/customers/Cust360View';
 import { HistCard } from '../../../src/features/log/LogList';
 
-export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface C360Case {
   name: string; role: string; lang: string; id: string; fx: string[]; lt: string; tab: string; state: string | null; err: string | null;
   status: string; ok: boolean; head: string; page: string; left?: string; right?: string; tabs?: string; stale?: string; histN?: number;
@@ -26,7 +26,7 @@ export function setup(c: C360Case) {
   const HD = createHomeData(), D = HD.seed, role = c.role as RoleKey, cust = D.CUS.find((x) => x.id === c.id) ?? null;
   const shown = !!cust && inScope(role, cust.rm, NAMES[c.role]!);
   const lang = c.lang as 'en' | 'id', rx = { lang, flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS };
-  const logEnv = { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx, briefId: HD.mkt.briefs[0]?.id };
+  const logEnv = { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx };
   const hist = cust ? lgHistFor('cus', cust.id, lgSeed(logEnv), D.OPPS, D.ACTS) : [];
   return { HD, D, role, cust, shown, logEnv, hist };
 }

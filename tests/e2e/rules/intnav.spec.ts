@@ -2,15 +2,14 @@
 // Ids: docs/design-system/rules-register.md. Administrator at 1440 and 390, light and dark. A failing test here means a rule is broken: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 type Vp = { id: string; width: number; height: number };
 const VPS: Vp[] = [{ id: '1440', width: 1440, height: 900 }, { id: '390', width: 390, height: 844 }];
 const PAGES = [
   { k: 'sources', label: 'Source systems', mark: '[data-int-src="Core Banking"]' },
   { k: 'signals', label: 'External signals', mark: '[data-testid="xs-sum"]' },
-  { k: 'outbox', label: 'Outbox', mark: 'text=Outbound log' },
   { k: 'entities', label: 'Entity pack', mark: '#ent-pack-sw' },
-  { k: 'routing', label: 'Execution routing', mark: '[data-xr-route]' },   // XR-06: the fifth submenu
+  { k: 'routing', label: 'Execution routing', mark: '[data-xr-route]' },   // XR-06: the fourth submenu
 ];
 async function newPage(ctx: BrowserContext, role: string, vp: Vp, theme: string, seed: Record<string, unknown> = {}): Promise<Page> {
   const page = await ctx.newPage(), errs: string[] = [];
@@ -56,8 +55,7 @@ for (const v of VPS) for (const theme of ['light', 'dark']) {
     test('each page keeps to its part: the other parts and their test ids are not on it', async ({ context }) => {
       const page = await newPage(context, 'adm', v, theme);
       await page.goto('/#/integration/sources'); await expect(page.getByTestId('di-load-Core Banking')).toBeVisible({ timeout: 25000 }); await expect(page.getByTestId('xs-demo')).toHaveCount(0); await expect(page.locator('#ent-pack-sw')).toHaveCount(0);
-      await page.goto('/#/integration/signals'); await expect(page.getByTestId('xs-demo')).toBeVisible(); await expect(page.getByRole('heading', { name: 'Unmapped queue' })).toBeVisible(); await expect(page.getByRole('heading', { name: 'Outbound log' })).toHaveCount(0); await expect(page.getByTestId('di-load-Core Banking')).toHaveCount(0);
-      await page.goto('/#/integration/outbox'); await expect(page.getByRole('heading', { name: 'Outbound log' })).toBeVisible(); await expect(page.getByTestId('xs-demo')).toHaveCount(0);
+      await page.goto('/#/integration/signals'); await expect(page.getByTestId('xs-demo')).toBeVisible(); await expect(page.getByRole('heading', { name: 'Unmapped queue' })).toBeVisible(); await expect(page.getByTestId('di-load-Core Banking')).toHaveCount(0);
       await page.goto('/#/integration/entities'); await expect(page.locator('#ent-pack-sw')).toBeVisible(); await expect(page.getByTestId('pack-load')).toBeVisible(); await expect(page.locator('[data-int-src]')).toHaveCount(0);
       await noOverflow(page);
     });
@@ -67,7 +65,7 @@ for (const v of VPS) for (const theme of ['light', 'dark']) {
       const page = await newPage(context, 'adm', v, theme); await page.goto('/#/home'); await expect(page.locator('h1').first()).toBeVisible({ timeout: 25000 });
       await page.evaluate(() => { location.hash = '#/integration'; }); await expect.poll(() => hash(page)).toBe('#/integration/sources'); await expect(page.locator('h1')).toHaveText('Source systems');
       await page.goBack(); await expect.poll(() => hash(page)).toBe('#/home');   // the redirect left no entry: Back does not loop
-      await page.goto('/#/integration/outbox'); await expect(page.locator('h1')).toHaveText('Outbox', { timeout: 25000 });
+      await page.goto('/#/integration/outbox'); await expect.poll(() => hash(page), { timeout: 25000 }).toBe('#/integration/sources');   // the Outbox is gone (2026-11-20): its old address opens the first page
       await page.evaluate(() => { location.hash = '#/integration/nope'; }); await expect.poll(() => hash(page)).toBe('#/integration/sources');
       await page.goto('/#/integration'); await expect.poll(() => hash(page)).toBe('#/integration/sources'); await expect(page.getByTestId('di-load-Core Banking')).toBeVisible();   // the test ids of the old page are where they were
     });
@@ -76,7 +74,7 @@ for (const v of VPS) for (const theme of ['light', 'dark']) {
 
 for (const v of VPS) test.describe(`[DI-12] ${v.id}`, () => {
   test('the other roles get the restricted view at every page and no Data & Integration group', async ({ context }) => {
-    for (const role of ['rm', 'sup', 'mkt']) {
+    for (const role of ['rm', 'sup']) {
       const page = await newPage(context, role, v, 'light');
       for (const p of ['#/integration', ...PAGES.map((x) => '#/integration/' + x.k)]) { await page.goto('/' + p); await expect(page.getByText('This page is not available for the current role.')).toBeVisible({ timeout: 25000 }); await expect(page.getByTestId('di-load-Core Banking')).toHaveCount(0); await expect(page.locator('#ent-pack-sw')).toHaveCount(0); }
       if (v.width >= 641) await expect(page.locator('.sb button.nvt', { hasText: 'Data & Integration' })).toHaveCount(0);
@@ -86,10 +84,10 @@ for (const v of VPS) test.describe(`[DI-12] ${v.id}`, () => {
   test('the pack state hides no submenu: with the pack off the Entity pack page is there and holds the switch; turning it on adds the Insurance row to Source systems only', async ({ context }) => {
     const page = await newPage(context, 'adm', v, 'light'); await page.goto('/#/integration/entities'); await expect(page.locator('#ent-pack-sw')).toBeVisible({ timeout: 25000 });
     const kids = '.sb .nvp:has(button.nvt:has-text("Data & Integration")) .nvk a.nvi';   // the sidebar group is checked in the phone drawer by the DI-10 test
-    await expect(page.locator(kids)).toHaveCount(5);
+    await expect(page.locator(kids)).toHaveCount(4);
     await expect(page.locator('#ent-pack-sw')).not.toBeChecked(); await page.evaluate(() => { location.hash = '#/integration/sources'; }); await expect(page.locator('[data-int-src]')).toHaveCount(5);
     await page.evaluate(() => { location.hash = '#/integration/entities'; }); await page.locator('#ent-pack-sw').click(); await expect(page.locator('#ent-pack-sw')).toBeChecked();
-    await expect(page.locator(kids)).toHaveCount(5);   // still five with the pack on
+    await expect(page.locator(kids)).toHaveCount(4);   // still four with the pack on
     await page.evaluate(() => { location.hash = '#/integration/sources'; }); await expect(page.locator('[data-int-src]')).toHaveCount(6); await expect(page.locator('[data-int-src="Insurance System"]')).toBeVisible();
     await page.evaluate(() => { location.hash = '#/integration/signals'; }); await expect(page.locator('[data-int-src]')).toHaveCount(0);
   });

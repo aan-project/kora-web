@@ -3,8 +3,8 @@ import { DEMO_PW, LG_ACCTS, decide, lgAcct, lockLeft, parseStoredRole, precheck,
 
 const base = { user: 'andi.wijaya', pw: DEMO_PW, lockLeftSec: 0 };
 describe('sign-in model (prototype rules)', () => {
-  it('accounts: 4, one per role; username/email/case', () => {
-    expect(LG_ACCTS.length).toBe(4);   // 6 until 2026-10-30: Approver and Auditor were removed (RL-01)
+  it('accounts: one per role and the RM Maya Putri; username/email/case', () => {
+    expect(LG_ACCTS.length).toBe(4); expect(LG_ACCTS.slice(0, 3).map((a) => a[2])).toEqual(['rm', 'sup', 'adm']); expect(lgAcct('maya.putri')?.role).toBe('rm');   // 6 until 2026-10-30: Approver and Auditor were removed (RL-01); Maya Putri was added on 2026-11-20 (owner request)
     expect(lgAcct(' ANDI.Wijaya@Kora-DEMO.ID ')?.name).toBe('Andi Wijaya');
     expect(lgAcct('nobody')).toBeNull();
     expect(lgAcct(null)).toBeNull();

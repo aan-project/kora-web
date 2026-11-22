@@ -16,7 +16,7 @@ import { MyLogHead } from '../../src/features/log/MyLogPage';
 import { HomeLogCardView } from '../../src/features/log/HomeLogCard';
 import { canon } from './helpers/canon';
 
-const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 interface Case { view: 'audit' | 'mylog' | 'user' | 'detail' | 'home'; role: string; lang: 'en' | 'id'; table: string; G: Record<string, string | number>; tab: 'me' | 'team'; sc: string[]; name: string; id: string; under: boolean; res: { head?: string; html: string; id?: string } }
 const g = golden as unknown as { meta: { pageErrors: string[] }; alog: LogEntry[]; cases: Case[] };
 const HD = createHomeData(), D = HD.seed, written = g.alog.map((e) => Object.freeze({ ...e }));
@@ -26,12 +26,13 @@ beforeEach(async () => { await new Promise<void>((r) => setTimeout(r, 0)); });
 beforeEach(() => { localStorage.clear(); });
 
 const envOf = (lang: 'en' | 'id') => ({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS });
-const seed = lgSeed({ ...envOf('en'), rx: { lang: 'en', flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS } as RxEnv, briefId: HD.mkt.briefs[0]?.id });
+const seed = lgSeed({ ...envOf('en'), rx: { lang: 'en', flags: {}, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS } as RxEnv });
 const all = lgAll(seed, written);
 function viewer(role: string): LogViewer {
   const r = role as RoleKey, name = NAMES[role]!;
   return {
-    name, has: (p) => roleHas(r, p), team: teamMembers({}),
+    name, has: (p) => p !== 'log.view.branch' && roleHas(r, p),   // the oracle has no branch log (rule RL-09, 2026-11-19): it is guarded by tests/unit/rules/approval.rules.test.tsx
+    team: teamMembers({}),
     objIn: (o) => { if (!o) return false; if (o.t === 'opp') { const x = D.OPPS.find((z) => z.id === o.id); return !!x && inScope(r, x.rm, name); } if (o.t === 'cus') { const c = D.CUS.find((z) => z.id === o.id); return !!c && inScope(r, c.rm, name); } if (o.t === 'act') { const a = D.ACTS.find((z) => z.id === o.id); return !!a && inScope(r, a.rm, name); } return false; },
   };
 }
@@ -69,7 +70,7 @@ function head(c: Case): string {
   return renderToStaticMarkup(<PrefsProvider>{c.view === 'audit' ? <AuditHead /> : <MyLogHead />}</PrefsProvider>);
 }
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(338); expect(g.alog.length).toBe(20); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(282); expect(g.alog.length).toBe(20); }); });
 describe('log screens equal the oracle', () => {
   g.cases.forEach((c, i) => {
     const name = `${i} ${c.view} ${c.role} ${c.lang} ${c.table} ${c.tab} ${JSON.stringify(c.G)} ${c.name || c.res.id || ''} ${c.sc.join('+')}${c.under ? ' under' : ''}`;

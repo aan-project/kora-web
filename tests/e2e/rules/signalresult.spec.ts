@@ -1,7 +1,7 @@
 // Rule guard (browser): the result of a signal rule per role at 1440 and 390 (SG-08; owner decision 2026-10-26), its table and drawers (DT-12 to DT-14). A failing test is a broken rule: do not weaken it.
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { adm: 'Fikri Ramadhan', mkt: 'Ratih Anggraeni' };
+const NAME: Record<string, string> = { adm: 'Fikri Ramadhan' };
 async function open(page: Page, role: string, vp: { width: number; height: number }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: n, role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify(r)); }, [role, NAME[role]!]);

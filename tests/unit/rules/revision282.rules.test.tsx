@@ -31,7 +31,7 @@ describe('Role mapping, Role definitions and Permission matrix are List tables (
     });
   }
   it('[TB-26] the Permission matrix keeps its role columns centred and a role column sorts by who has the permission; the Role mapping keeps its Select in a cell', () => {
-    const a = mount('perm'); expect(a.container.querySelectorAll('table#ktbl-um-perm th.pmc')).toHaveLength(4); expect(a.container.querySelector('td.pmc .pmy')).toBeTruthy(); a.unmount();
+    const a = mount('perm'); expect(a.container.querySelectorAll('table#ktbl-um-perm th.pmc')).toHaveLength(3); expect(a.container.querySelector('td.pmc .pmy')).toBeTruthy(); a.unmount();
     const b = mount('map'); expect(b.container.querySelectorAll('table#ktbl-um-map tbody tr')).toHaveLength(sources.length); expect(b.container.querySelector('table#ktbl-um-map tbody select, table#ktbl-um-map tbody .sl-t')).toBeTruthy();
   });
 });

@@ -13,13 +13,14 @@ import { inScope } from '../../src/domain/roles/access.ts';
 import { srSeed, srSeedMemoReset, srContentDiff, type SrListCtx, type SrRule } from '../../src/domain/rules';
 import { RuleDetailHead, RuleDetailView, type RuleDetailActions } from '../../src/features/rules/RuleDetailView';
 import { canon } from './helpers/canon';
+import { itOracle } from './helpers/rl02';
 import { inlineFor } from './helpers/ruleInline';
 
 interface Case { role: RoleKey; lang: 'en' | 'id'; table: string; sc: string[]; id: string; tab: string; show: string; srv: any; cmp: any; pre: [string, string, unknown][]; name: string; res: { head?: string; html: string; err?: string } }
 const g = golden as unknown as { meta: { pageErrors: string[] }; cases: Case[] };
 const S0 = createSeed(), D = { CUS: S0.CUS, OPPS: S0.OPPS, TXN: S0.TXN };
 const FL: Record<string, string> = { 'rd-gone': 'srgone', 'rd-resfail': 'srresfail', 'rd-deny': 'actdeny', 'rd-rb': 'srrbfail', 'rd-run': 'srrun' };
-const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni' };
+const NAMES: Record<string, string> = { adm: 'Fikri Ramadhan', rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
 g.cases.forEach((c) => { c.name = NAMES[c.role] as string; });
 const noop = () => undefined;
 beforeEach(() => { srSeedMemoReset(); });
@@ -27,7 +28,7 @@ beforeEach(() => { srSeedMemoReset(); });
 const ms = (x: string) => x.replace(/\d+ ms/g, 'N ms');
 const same = (a: string, b: string) => { const got = ms(canon(a)), want = ms(canon(b)); if (got !== want) { let k = 0; while (k < got.length && got[k] === want[k]) k++; throw new Error('differs at ' + k + '\n got: ' + got.slice(Math.max(0, k - 120), k + 200) + '\nwant: ' + want.slice(Math.max(0, k - 120), k + 200)); } };
 const render = (c: Case, el: ReactElement) => { localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: c.lang, table: c.table })); return renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>); };
-const A: RuleDetailActions = { onTab: noop, onShow: noop, onResult: noop, onToggle: noop, onPrimary: noop, onReason: noop, onReject: noop, onPublish: noop, onEdit: noop, onWithdraw: noop, onDelete: noop, onRestore: noop, onCmp: noop, onRetry: noop, onBack: noop };
+const A: RuleDetailActions = { onTab: noop, onShow: noop, onResult: noop, onToggle: noop, onPrimary: noop, onReason: noop, onReject: noop, onPublish: noop, onApprove: noop, onEdit: noop, onWithdraw: noop, onDelete: noop, onRestore: noop, onCmp: noop, onRetry: noop, onBack: noop };
 const oracleDiff = () => ['[object Object]', '[object Object]'] as any;
 
 function setup(c: Case): { ctx: SrListCtx; rules: SrRule[] } {
@@ -41,12 +42,12 @@ const props = (c: Case) => {
     inScope: (rm: string) => inScope(c.role, rm, c.name), actions: A };
 };
 
-describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(485); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
+describe('golden provenance', () => { it('oracle, no page errors, no render errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(419); expect(g.cases.filter((c) => c.res.err).length).toBe(0); }); });
 describe('rule detail equals the oracle', () => {
   g.cases.forEach((c, i) => {
     const label = `${i} ${c.role} ${c.lang} ${c.table} ${c.id} ${c.tab || 'default'} ${c.sc.join('+')} ${c.show}${c.srv && Object.keys(c.srv).length ? ' srv ' + JSON.stringify(c.srv) : ''}${c.cmp && Object.keys(c.cmp).length ? ' cmp ' + JSON.stringify(c.cmp) : ''}`;
-    it(label + ' head', () => { const p = props(c); same(render(c, <RuleDetailHead ctx={p.ctx} id={c.id} deny={p.deny} actions={A} />), c.res.head!); });
-    it(label, () => { same(render(c, <RuleDetailView {...props(c)} diff={oracleDiff} />), c.res.html); });
+    itOracle('rulesDetailView', label + ' head', () => { const p = props(c); same(render(c, <RuleDetailHead ctx={p.ctx} id={c.id} deny={p.deny} actions={A} />), c.res.head!); });
+    itOracle('rulesDetailView', label, () => { same(render(c, <RuleDetailView {...props(c)} diff={oracleDiff} />), c.res.html); });
   });
 });
 describe('the intended change list (OQ-M12-1)', () => {

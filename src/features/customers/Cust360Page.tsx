@@ -28,7 +28,6 @@ import { can, inScope, navOk, roleHas } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles.ts';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useExportOptional } from '../export/ExportProvider';
-import { useMarketingOptional } from '../marketing/MarketingProvider';
 import { StateErr } from '../home/HomeParts';
 import { HistCard } from '../log/LogList';
 import { RestrictedBox } from '../opportunities/OppDetailPage';
@@ -37,16 +36,17 @@ import { Cust360View, type C360Actions } from './Cust360View';
 import { TabState, EngagementTab, OverviewTab, PortfolioTab, ProductsTab, RiskTab, SignalsTab, type TabCtx, type TabLoad } from './Cust360Tabs';
 import { TxColsDrawer, TxFilterDrawer, TxTab, type TxActions } from './Cust360Tx';
 import { useLogOptional } from '../log/LogProvider';
+import { SummarySheetDrawer } from './SummarySheetDrawer';
 
 const SCR = 'customer-360';
 
 /** Page head (prototype custHead): the Export and Add to audience actions appear once the customer is loaded and in scope. */
-export function Cust360Head({ id, shown, role, onBack, onExport, onAudience }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onExport?: () => void; onAudience?: () => void }) {
+export function Cust360Head({ id, shown, role, onBack, onExport, onSheet }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onExport?: () => void; onSheet?: () => void }) {
   const { t } = usePrefs();
   const acts = shown ? (
     <>
+      {roleHas(role, 'opp.take') ? <Button label={t('cs.btn')} icon="description" type="outlined" intent="neutral" disabled={!can(role, 'opp.take')} onClick={onSheet} /> : null}
       {roleHas(role, 'export') ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" disabled={!can(role, 'export')} onClick={onExport} /> : null}
-      {roleHas(role, 'segment.update') ? <Button label={t('aud.add')} icon="group_add" type="outlined" intent="neutral" disabled={!can(role, 'segment.update')} onClick={onAudience} /> : null}
     </>) : null;
   return <PageHeader crumbs={[['#/home', t('nav.home')], ['#/customers', t('nav.customers')], ['#/customers/' + id, id]]} title={shown ? t('c3.title') : id} sub={t('c3.sub')} onBack={onBack} backLabel={t('hdr.back')} actions={shown && (roleHas(role, 'export') || roleHas(role, 'segment.update')) ? acts : null} />;
 }
@@ -64,16 +64,16 @@ export interface Cust360PageProps {
   id: string; homeData?: HomeData;
   /** replaces the built-in tab bodies (tests); receives what the tabs need */
   tabBody?: (ctx: { c: Customer; tab: string; flags: C360Flags; retry: () => void }) => ReactNode;
-  onExport?: (id: string) => void; onAudience?: (id: string) => void; onShown?: (shown: boolean) => void;
+  onExport?: (id: string) => void; onShown?: (shown: boolean) => void;
   /** Transactions export (Reports, M9): the selected ids, or every filtered row when null */
   onTxExport?: (ids: string[] | null) => void;
   dtLib?: DtLib | null; chartLib?: ChartCtor;
 }
 type Load = { status: 'loading' | 'ok' | 'error'; err: string };
 
-type Drawer = null | 'filter' | 'cols';
-export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onShown, onTxExport, dtLib, chartLib }: Cust360PageProps) {
-  const ex = useExportOptional(), mkt = useMarketingOptional();
+type Drawer = null | 'filter' | 'cols' | 'sheet';
+export function Cust360Page({ id, homeData, tabBody, onExport, onShown, onTxExport, dtLib, chartLib }: Cust360PageProps) {
+  const ex = useExportOptional();
   const { t, prefs } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
@@ -116,7 +116,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
   useEffect(() => { onShown?.(shown); }, [shown, onShown]);
 
   const rxEnv = useMemo<RxEnv>(() => ({ lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, perf: rxPerf(HD) }), [lang, HD, D, rev]);
-  const logEnv = useMemo<Omit<LogEnv, 'rx'> & { rx: RxEnv }>(() => ({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: rxEnv, briefId: HD.mkt.briefs[0]?.id }), [lang, D, rxEnv, HD, rev]);
+  const logEnv = useMemo<Omit<LogEnv, 'rx'> & { rx: RxEnv }>(() => ({ lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: rxEnv }), [lang, D, rxEnv, HD, rev]);
   const seed = useMemo(() => lgSeed(logEnv), [logEnv]);
   const hist = useMemo(() => (c ? (log ? log.hist('cus', c.id) : lgHistFor('cus', c.id, seed, D.OPPS, D.ACTS)) : []), [c, seed, D, rev, log]);
   useEffect(() => { if (c && shown) log?.c360Read(c.id); }, [c, shown, log]);
@@ -138,7 +138,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
       tf.openTake(o, ch);
     },
   };
-  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('c360', { id }); } }} onAudience={() => { if (guard('segment.update')) { if (onAudience) onAudience(id); else mkt?.openToAud([id]); } }} />;
+  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} onSheet={() => { if (guard('opp.take')) setDrawer('sheet'); }} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('c360', { id }); } }} />;
   // DA-04: the scenario of several opportunities adds two real ones for this customer (and takes them away when it is off); the list, the side panel and the counts then agree
   const multiOn = flags.multi, appMutate = app?.mutate;
   useEffect(() => { if (!appMutate) return; const sd = app!.data.seed; if ((multiOn ? withMulti(sd, id) : withoutMulti(sd)) !== sd) appMutate((d) => { d.seed = multiOn ? withMulti(d.seed, id) : withoutMulti(d.seed); }); }, [multiOn, id, appMutate, app]);
@@ -176,6 +176,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onAudience, onSho
   const drawers = (<>
     {drawer === 'filter' ? <TxFilterDrawer f={X.f} onChange={(k, v) => setX((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => setX((s) => ({ ...s, sf: '', f: emptyTxFilters(), page: 1 }))} onClose={() => setDrawer(null)} /> : null}
     {drawer === 'cols' ? <TxColsDrawer cols={X.cols} onToggle={(k, on) => setX((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => setX((s) => ({ ...s, cols: defaultTxCols() }))} onClose={() => setDrawer(null)} /> : null}
+    {drawer === 'sheet' && c ? <SummarySheetDrawer c={c} products={HD.catalog} rm={c.rm} onClose={() => setDrawer(null)} onLog={(how, codes) => log?.write({ cat: 'biz', a: 'sheet', o: { t: 'cus', id: c.id }, m: { how, n: codes.length } })} /> : null}
   </>);
   return <>{head}{main}{tf.drawer}{drawers}</>;
 }

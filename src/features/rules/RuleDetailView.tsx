@@ -1,5 +1,6 @@
 // The Signal-rule detail page (prototype srHead() in detail mode, srDetailPage() with srTabOv / srTabLg / srTabRv / srTabVr / srTabAc, srAtAGlance, srEvList). Presentational:
 // state and commands come in as props (RuleDetailPage supplies them from the RulesProvider).
+import { AreaLabels } from './AreaLabels';
 import { PerfFlagBadge, PerfRuleCard } from './PerfCard';
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -20,7 +21,7 @@ import { can, roleHas } from '../../domain/roles/access.ts';
 import { ROLES } from '../../domain/roles/roles.ts';
 import { RX_F, type RxWeights } from '../../domain/rx/weights.ts';
 import {
-  SR_FLOOD, SR_LV, SR_SI, srContent, srLogEntries, srContentDiff, srEval, srExpr, srFindings, srFld, srLeaves, srNums, srPrimary, srReady, srTreeOf, srVisible, srWhy, srWork, srCanEdit, srCanDelete, srEditPerm, srNeedsMe,
+  SR_FLOOD, SR_LV, SR_SI, srContent, srLogEntries, srContentDiff, srEval, srExpr, srFindings, srFld, srLeaves, srNums, srPrimary, srReady, srTreeOf, srVisible, srWhy, srWork, srCanEdit, srCanDelete, srEditPerm, srNeedsMe, srCanDecide, srPublishable, srAreasOf,
   type SrListCtx, type SrRule,
 } from '../../domain/rules';
 import { fill } from '../../i18n/fill.ts';
@@ -42,7 +43,7 @@ import { SrResInline, srResBaseOf, type SrResActions, type SrResState } from './
 export interface RuleDetailActions {
   /** `hl`: the index of the Versions row to mark (the link of an Activity log event, rule AL-03) */
   onTab(v: string, hl?: number): void; onShow(v: 'live' | 'rev'): void; onResult(id: string, rev: boolean): void; onToggle(id: string): void; onPrimary(act: string, id: string): void;
-  onReason(v: string): void; onReject(): void; onPublish(id: string): void; onEdit(id: string): void; onWithdraw(id: string): void; onDelete(id: string): void;
+  onReason(v: string): void; onReject(): void; onPublish(id: string): void; onApprove(id: string): void; onEdit(id: string): void; onWithdraw(id: string): void; onDelete(id: string): void;
   onRestore(id: string, v: number): void; onCmp(k: 'a' | 'b', v: string): void; onRetry(): void; onBack(): void;
 }
 export interface SrDetailSrv { err: string; busy: boolean; touched: boolean; reason: string }
@@ -70,7 +71,7 @@ export function RuleDetailHead({ ctx, id, actions }: { ctx: SrListCtx; id: strin
 }
 
 
-const ST_IC: Record<string, string> = { active: 'check_circle', paused: 'pause_circle', draft: 'edit_note', proposed: 'rate_review', rejected: 'block', archived: 'inventory_2', scheduled: 'schedule' };
+const ST_IC: Record<string, string> = { active: 'check_circle', paused: 'pause_circle', draft: 'edit_note', proposed: 'rate_review', approved: 'task_alt', rejected: 'block', archived: 'inventory_2', scheduled: 'schedule' };
 
 /** The wide card on top of the left column (rules DT-01, DT-08): the rule as an entity, in the summary card frame: icon tile, `id · type`, the rule name (h2), the priority and the definition fields (business objective, tags) with the note that published versions are never overwritten. */
 function RuleIdentity({ x, cur }: { x: SrRule; cur: SrRule }) {
@@ -90,14 +91,14 @@ function RuleSide({ p, x, cur, w }: { p: Sub; x: SrRule; cur: SrRule; w: ReturnT
   const ev = srEval(cur, ctx.d, {}, fx), failed = fx('srresfail'), rd = srReady(cur, ctx.d, fx, ctx.lang);
   const run = ['active', 'paused', 'scheduled'].includes(x.status);
   const exe = !run ? <Badge label={t('sr.ex.none')} {...badgeProps('ruleRun', 'none')} /> : x.status !== 'active' ? null : fx('srrun') ? <Badge label={t('sr.ex.fail')} {...badgeProps('ruleRun', 'fail')} /> : <Badge label={t('sr.ex.ok')} {...badgeProps('ruleRun', 'ok')} />;
-  const next = x.status === 'draft' ? (roleHas(role, 'sig.publish') ? 'sr.sm.n.draft1' : 'sr.sm.n.draft0') : x.status === 'proposed' ? 'sr.sm.n.proposed' : x.status === 'rejected' ? 'sr.sm.n.rejected' : x.status === 'active' ? 'sr.sm.n.active' : x.status === 'archived' ? 'sr.sm.n.archived' : '';
+  const next = x.status === 'draft' ? 'sr.sm.n.draft0' : x.status === 'proposed' ? 'sr.sm.n.proposed' : x.status === 'approved' ? 'sr.sm.n.approved' : x.status === 'rejected' ? 'sr.sm.n.rejected' : x.status === 'active' ? 'sr.sm.n.active' : x.status === 'archived' ? 'sr.sm.n.archived' : '';
   const res = failed ? t('sr.res.failT') : ev.evald ? fill(t('sr.sm.resLine'), { m: ev.matched, e: ev.evald, p: ev.pct }) : t('sr.sm.resNone');
   const P = srPrimary(x, role, actor), cta = <>
     {roleHas(role, 'sig.publish') && ['active', 'paused'].includes(x.status)
       ? <Button label={t(x.status === 'active' ? 'sr.pause' : 'sr.resume')} icon={x.status === 'active' ? 'pause_circle' : 'play_circle'} type="outlined" intent="neutral" disabled={!canA('sig.publish')} onClick={() => A.onToggle(x.id)} /> : null}
     {srCanDelete(x, role, actor) ? <Button label={t('tbl.srDelete')} icon="delete" type="outlined" intent="danger" disabled={!canA('sig.propose')} onClick={() => A.onDelete(x.id)} /> : null}   {/* rule RL-08 */}
-    {roleHas(role, 'sig.publish') && w && w.status === 'proposed'   // rule DT-11: the Administrator can reject a proposal from here; the reason is asked on the Proposal tab
-      ? <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={!canA('sig.publish')} onClick={() => { A.onTab('rv'); setTimeout(() => document.getElementById('srv-reason')?.focus(), 50); }} /> : null}
+    {srCanDecide(x, role, actor)   // rule DT-11: the Branch Manager can reject a proposal from here (never their own, RL-06); the reason is asked on the Proposal tab
+      ? <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={!canA('sig.approve')} onClick={() => { A.onTab('rv'); setTimeout(() => document.getElementById('srv-reason')?.focus(), 50); }} /> : null}
     {P ? <Button label={t(P.label)} icon={P.icon} disabled={!canA(P.perm)} onClick={() => A.onPrimary(P.act, x.id)} /> : null}</>;
   return <div className="odside">
     <DetailPanel testid="sr-summary" label={t('sr.d.sum')}
@@ -220,10 +221,10 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
   if (!w) return <EmptyState size="lg" icon="rate_review" title={t('sr.rv.noneT')} desc={t('sr.rv.noneD')} />;
   const own = w.owner === actor, content: SrRule = w === x ? x : Object.assign({}, w, { id: x.id }) as SrRule;
   const F = srFindings(content as any, x.id, undefined, { rules: ctx.rules, d: ctx.d, fx, lang }), rd = F.rd, ev = F.ev, st = w.status;
-  const alm: Record<string, [string, string]> = { proposed: ['info', 'sr.rv.s.proposed'], rejected: ['danger', 'sr.rv.s.rejected'], draft: ['info', 'sr.rv.s.draft'] };
+  const alm: Record<string, [string, string]> = { proposed: ['info', 'sr.rv.s.proposed'], approved: ['success', 'sr.rv.s.approved'], rejected: ['danger', 'sr.rv.s.rejected'], draft: ['info', 'sr.rv.s.draft'] };
   const stAl = alm[st] as [string, string];
-  const order: Record<string, number> = { draft: 0, rejected: 0, proposed: 1 }, curI = order[st] == null ? 0 : order[st] as number;
-  const steps = ['draft', 'proposed', 'active'].map((s, i) => ({ label: t('sr.stp.' + s), err: st === 'rejected' && i === curI }));   // a rejected proposal is the error mark on the step it stopped at
+  const order: Record<string, number> = { draft: 0, rejected: 0, proposed: 1, approved: 2 }, curI = order[st] == null ? 0 : order[st] as number;
+  const steps = ['draft', 'proposed', 'approved', 'active'].map((s, i) => ({ label: t('sr.stp.' + s), err: st === 'rejected' && i === curI }));   // a rejected proposal is the error mark on the step it stopped at
   const wa = w as any;
   const prop = <Card title={t('sr.rv.prop')} flush body={<>
     <div className="srps"><Wizard id="srv-flow" variant="status" steps={steps} cur={curI} aria={t('sr.rv.flow')} readOnly /></div>
@@ -232,6 +233,7 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
     <DetailRow label={t('sr.th.maker')}><UserName name={w.owner} role={w.ownerRole} /> · {t('role.' + w.ownerRole + '.name')}</DetailRow>
     <DetailRow label={t('sr.th.rev')}>{w === x ? t('sr.revNew') : 'v' + wa.n}</DetailRow>
     {w.submitted ? <DetailRow label={t('sr.th.sub')}>{dfmt(w.submitted.at, prefs.lang)}</DetailRow> : null}
+    <DetailRow label={t('sr.f.area')}><AreaLabels areas={srAreasOf(x)} /></DetailRow>
     <DetailRow label={t('sr.f.obj')}>{content.obj || '—'}</DetailRow>
     <DetailRow label={t('sr.f.rat')}>{w.note || '—'}</DetailRow>
     {w.dec ? <DetailRow label={t('sr.rv.lastdec')}>{t('sr.ev.' + w.dec.kind)} · <UserName name={w.dec.by} /> · {dfmt(w.dec.at, prefs.lang)}<div className="mut" data-testid="sr-reject-reason">{w.dec.reason}</div></DetailRow> : null}
@@ -247,14 +249,14 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
   const sim = <Card title={t('sr.rv.sim')} actions={<Button label={t('sr.viewRes')} icon="visibility" type="outlined" intent="neutral" size="sm" onClick={() => A.onResult(x.id, w !== x)} />} body={<><Kpis ev={ev} />{snap}</>} />;
   let dp: ReactNode = null;
   const reasonErr = V.touched && !String(V.reason || '').trim() ? 'v.req' : '', pub = roleHas(role, 'sig.publish');
-  if (pub && st === 'proposed') {
+  if (srCanDecide(x, role, actor)) {
     dp = <Card title={t('sr.rv.decide')} body={<>
       {rd.st === 'blocked' ? <Alert intent="danger" text={t('sr.rv.pubBlocked')} /> : null}
       {V.err ? <Alert intent="danger" text={fill(t('sr.e.' + V.err), { u: '' })} /> : null}
       <Textarea id="srv-reason" req label={t('sr.rv.reason')} val={V.reason || ''} max={300} err={reasonErr} hint={t('sr.rv.reasonH')} onChange={A.onReason} />
-      <div className="rw"><Button label={t('sr.pub')} icon="publish" disabled={V.busy || !p.canA('sig.publish')} onClick={() => A.onPublish(x.id)} />
-        <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={V.busy || !p.canA('sig.publish')} onClick={() => A.onReject()} /></div></>} />;
-  } else if (pub && st === 'draft') {
+      <div className="rw"><Button label={t('sr.approve')} icon="check_circle" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onApprove(x.id)} />
+        <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onReject()} /></div></>} />;
+  } else if (pub && srPublishable(x)) {
     dp = <Card title={t('sr.rv.publish')} body={<>
       <p className="mut">{t('sr.rv.pubD2')}</p>
       {rd.st === 'blocked' ? <Alert intent="danger" text={t('sr.rv.pubBlocked')} /> : null}
@@ -262,6 +264,8 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
       <div className="rw"><Button label={t('sr.pub')} icon="publish" disabled={V.busy || !p.canA('sig.publish')} onClick={() => A.onPublish(x.id)} /></div></>} />;
   } else if (st === 'rejected' && own && roleHas(role, 'sig.propose')) {
     dp = <Card title={t('sr.rv.respond')} body={<><p className="mut">{t('sr.rv.respondD')}</p><div className="rw"><Button label={t('sr.revise')} icon="edit" disabled={!p.canA('sig.propose')} onClick={() => A.onEdit(x.id)} /></div></>} />;
+  } else if (st === 'approved') {
+    dp = <Card title={t('sr.rv.waitPub')} body={<p className="mut">{t('sr.rv.waitPubD')}</p>} />;
   } else if (st === 'proposed' && own && roleHas(role, 'sig.propose')) {
     dp = <Card title={t('sr.rv.wait')} body={<><p className="mut">{t('sr.rv.waitD')}</p><div className="rw"><Button label={t('sr.withdraw')} icon="undo" type="outlined" intent="neutral" onClick={() => A.onWithdraw(x.id)} /></div></>} />;
   }

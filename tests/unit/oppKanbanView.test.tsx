@@ -13,7 +13,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 function Page({ active = [], ...p }: { active?: string[] } & OppListPageProps) {
   return <PrefsProvider><SessionProvider><ScenarioProvider initialActive={active}><AppDataProvider><ToastProvider><OppListPage dtLib={null} initialView="kanban" {...p} /></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>;
 }
@@ -122,7 +122,7 @@ describe('board', () => {
     expect(onDismiss).toHaveBeenCalledWith([id]); expect(document.querySelector('.drawer')).toBeTruthy();
   });
   it('closed cards offer Export only', async () => {
-    const { container } = await mount('mkt'); // scope "all": the seed has completed / dismissed / expired cards
+    const { container } = await mount('sup'); // scope "team" (all four RMs): the seed has completed / dismissed / expired cards
     const card = qa(container, '.kbk').find((c) => lane(container, 'completed').contains(c) || lane(container, 'dismissed').contains(c) || lane(container, 'expired').contains(c));
     expect(card).toBeTruthy();
     fireEvent.click(more(card!)!); await settle(0);

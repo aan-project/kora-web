@@ -5,7 +5,7 @@ import { tol } from './tolerance';
 import { perfState, type PerfKind } from './perfState';
 import { XS_DEFAULT_MAPS, xsDemoEvents } from '../../../src/domain/integration/external.ts';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VIEWPORTS = [{ k: 'desktop', width: 1440, height: 900 }, { k: 'phone', width: 390, height: 844 }];
 const THEMES = ['light', 'dark'] as const;
 
@@ -81,8 +81,10 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   test(`rule delete button draft ${tag}`, async ({ page }) => { await myDraft(page, false); await expect(page.getByTestId('sr-summary').getByRole('button', { name: 'Delete rule' })).toBeVisible(); await shot(page, `rule-delete-draft-${tag}`); });
   test(`rule delete button proposal ${tag}`, async ({ page }) => { await myDraft(page, true); await expect(page.getByTestId('sr-summary').getByRole('button', { name: 'Delete rule' })).toBeVisible(); await page.getByRole('tab', { name: /Proposal/ }).click(); await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(300); await shot(page, `rule-delete-proposal-${tag}`); });
   test(`rule delete confirm ${tag}`, async ({ page }) => { await myDraft(page, false); await page.getByTestId('sr-summary').getByRole('button', { name: 'Delete rule' }).click(); await expect(page.locator('#srcfmodal')).toBeVisible(); await page.mouse.move(vp.width - 4, 4); await shot(page, `rule-delete-confirm-${tag}`); });
-  // RL-02 (DS 2.10): the Proposal tab of a proposed rule (SRL-006) for the Administrator: the proposal flow, Publish and Reject
-  test(`rule proposal tab ${tag}`, async ({ page }) => { await open(page, 'adm', '#/rules/SRL-006', vp, theme); await page.getByRole('tab', { name: /Proposal/ }).click(); await expect(page.locator('.odbody').getByRole('button', { name: 'Reject' })).toBeVisible(); await shot(page, `rule-proposal-tab-${tag}`); });
+  // RL-02 (DS 2.143): the Proposal tab of the revision of SRL-004, proposed by Maya Putri, for the Branch Manager: the proposal flow with its fourth step, Approve and Reject
+  test(`rule proposal tab ${tag}`, async ({ page }) => { await open(page, 'sup', '#/rules/SRL-004', vp, theme); await page.getByRole('tab', { name: /Proposal/ }).click(); await expect(page.locator('.odbody').getByRole('button', { name: 'Reject' })).toBeVisible(); await shot(page, `rule-proposal-tab-${tag}`); });
+  // AC-01, AC-02 (DS 2.144): the Branch Manager list with the tab Needs my action and the soft row that says what waits
+  test(`signal rules action ${tag}`, async ({ page }) => { await open(page, 'sup', '#/rules', vp, theme); await expect(page.locator('#ktbl-sr tr.tr-act')).toHaveCount(1); await page.addStyleTag({ content: '.toast{display:none}' }); await shot(page, `signal-rules-action-${tag}`); });
   // RN-14 (DS 1.95): the Monitoring tab before and after the daily run (admin), and the detail of an opportunity the run made (RM, tab Reason & evidence, "Created by rule")
   const runUi = async (page: Page) => { await page.getByRole('tab', { name: /Monitoring/ }).click(); await expect(page.getByRole('heading', { name: 'Daily run' })).toBeVisible(); await page.addStyleTag({ content: '.toast{display:none} nav.bn{display:none} .topbar{display:none}' }); };   // the sticky bars would be drawn inside the tall element
   const cardShot = async (page: Page, name: string) => { const c = page.locator('.card', { has: page.getByRole('heading', { name: 'Daily run' }) }).first(); await c.scrollIntoViewIfNeeded(); await stable(page); await expect(c).toHaveScreenshot(name + '.png', { animations: 'disabled', caret: 'hide', ...tol(name) }); };
@@ -138,7 +140,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   });
   test(`opportunity detail from rule candidates ${tag}`, async ({ page }) => {
     await open(page, 'adm', '#/rules/SRL-002/edit', vp, theme); await rcEditor(page); await page.getByRole('button', { name: 'Add recommendation candidates' }).click(); await rcSave(page);
-    await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();
+    await page.locator('#srstp button').nth(4).click(); await page.getByRole('button', { name: /^Publish/ }).click();   // AR-05: the Administrator publishes a rule of their own
     const any = page.getByRole('button', { name: 'Publish anyway' }); if (await any.isVisible().catch(() => false)) await any.click();
     await expect.poll(async () => (await page.evaluate(() => JSON.parse(localStorage.getItem('kora.react.srules') || '[]') as { id: string; ver: number }[])).find((r) => r.id === 'SRL-002')?.ver, { timeout: 10000 }).toBeGreaterThan(1);
     await page.goto('/#/rules'); await runUi(page); await page.getByTestId('rn-run').click(); await page.getByTestId('rn-conf-SRL-002').click(); await expect(page.getByText('Run done')).toBeVisible();
@@ -216,11 +218,6 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   });
   test(`external signals queue ${tag}`, async ({ page }) => { await seedXs(page, xsBase); await open(page, 'adm', '#/integration/signals', vp, theme); await diShot(page, 'Unmapped queue', `xs-queue-${tag}`); });
   test(`external signals priority ${tag}`, async ({ page }) => { await seedXs(page, { ...xsBase, prio: ['external', 'rule'], stale: 5 }); await open(page, 'adm', '#/integration/signals', vp, theme); await diShot(page, 'Merging and freshness', `xs-prio-${tag}`); });
-  test(`external signals outbound ${tag}`, async ({ page }) => {
-    const out = [{ id: 'MSG-001', source: 'CRM', ref: 'CRM-CMP-2102', opp: 'OPP-0091', kind: 'action', rec: 'ACT-0030', at: '2026-10-03', status: 'sent', tries: 1 }, { id: 'MSG-002', source: 'CRM', ref: 'CRM-CMP-2102', opp: 'OPP-0091', kind: 'outcome', rec: 'OUT-0030', at: '2026-10-03', status: 'failed', tries: 1 },
-      { id: 'MSG-003', source: 'WMS', ref: 'WMS-MAT-3102', opp: 'OPP-0094', kind: 'action', rec: 'ACT-0031', at: '2026-10-03', status: 'retried', tries: 2 }];
-    await seedXs(page, { ...xsBase, out }); await open(page, 'adm', '#/integration/outbox', vp, theme); await diShot(page, 'Outbound log', `xs-outbound-${tag}`);
-  });
   // NT-01, NT-02 (DS 2.14): the bell in the footer of the sidebar (expanded, and in the 68px rail of a detail page), the panel with unread rows, and the empty panel (Design page example)
   const ntShot = async (page: Page, loc: ReturnType<Page['locator']>, name: string) => { await page.addStyleTag({ content: '.toast{display:none}' }); await page.mouse.move(vp.width - 2, vp.height - 2); await page.waitForTimeout(400); await stable(page); await expect(loc).toHaveScreenshot(name + '.png', { animations: 'disabled', caret: 'hide', ...tol(name) }); };
   test(`notification bell expanded ${tag}`, async ({ page }) => {
@@ -250,11 +247,11 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   test(`integration menu ${tag}`, async ({ page }) => {
     await open(page, 'adm', '#/integration/signals', vp, theme); await page.addStyleTag({ content: '.toast{display:none}' });
     if (vp.k === 'phone') await page.locator('nav.bn button').last().click();
-    const g = page.locator('.sb .nvp', { has: page.locator('button.nvt', { hasText: 'Data & Integration' }) }); await expect(g.locator('button.nvt').first()).toHaveAttribute('aria-expanded', 'true'); await expect(g.locator('.nvk a.nvi')).toHaveCount(5); await page.mouse.move(vp.width - 2, vp.height - 2); await page.waitForTimeout(400); await stable(page);
+    const g = page.locator('.sb .nvp', { has: page.locator('button.nvt', { hasText: 'Data & Integration' }) }); await expect(g.locator('button.nvt').first()).toHaveAttribute('aria-expanded', 'true'); await expect(g.locator('.nvk a.nvi')).toHaveCount(4); await page.mouse.move(vp.width - 2, vp.height - 2); await page.waitForTimeout(400); await stable(page);
     await expect(page.locator('aside.sb')).toHaveScreenshot(`int-menu-${tag}.png`, { animations: 'disabled', caret: 'hide', ...tol(`int-menu-${tag}`) });
   });
-  for (const k of ['sources', 'signals', 'outbox', 'entities']) test(`integration page ${k} ${tag}`, async ({ page }) => {
-    await seedXs(page, { ...xsBase, out: [{ id: 'MSG-001', source: 'CRM', ref: 'CRM-CMP-2102', opp: 'OPP-0091', kind: 'action', rec: 'ACT-0030', at: '2026-10-03', status: 'sent', tries: 1 }] });
+  for (const k of ['sources', 'signals', 'entities']) test(`integration page ${k} ${tag}`, async ({ page }) => {
+    await seedXs(page, xsBase);
     await open(page, 'adm', '#/integration/' + k, vp, theme); await page.addStyleTag({ content: '.toast{display:none}' }); await expect(page.locator('h1')).toBeVisible(); await page.mouse.move(vp.width - 2, vp.height - 2); await shot(page, `int-page-${k}-${tag}`);
   });
   test(`external signals performance ${tag}`, async ({ page }) => {

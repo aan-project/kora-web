@@ -19,7 +19,7 @@ import { TYPES } from '../../domain/home/rmHome.ts';
 import { can, teamMembers } from '../../domain/roles/access.ts';
 import { type RxEnv } from '../../domain/rx';
 import { TODAY } from '../../domain/time.ts';
-import { nextId } from '../../domain/marketing/seed.ts';
+import { nextId } from '../../domain/ids.ts';
 import { SCEN } from '../../scenarios/registry';
 import { scOn } from '../../scenarios/model';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';

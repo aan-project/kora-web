@@ -1,6 +1,6 @@
 // The Signal-rule editor page (prototype srHead() in edit mode, srEditPage() with srBuilder / srGroupHtml / srLeafHtml / srValueCtl / srFieldPanel / srLogicSummary / srTools and the node menu srNodePop).
 // Presentational: the editor state (SrEditorState) and the commands come in as props (RuleEditorPage supplies them).
-import { Fragment, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useActionMenu } from '../../design-system/components/popoverHost';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useFormLayout, type FormLayout } from '../../lib/formLayout';
@@ -12,7 +12,8 @@ import { Card } from '../../design-system/components/Card';
 import { ChangeNotice } from '../../design-system/components/ChangeNotice';
 import { Select, Switch } from '../../design-system/components/Controls';
 import { SegmentedControl } from '../../design-system/components/SegmentedControl';
-import { DateField } from '../../design-system/components/Pickers';
+import { DateField, MultiSelect } from '../../design-system/components/Pickers';
+import { AREA_ALL, AREAS, areaName } from '../../domain/areas/areas.ts';
 import { Input, Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
 import { Tooltip } from '../../design-system/components/Tooltip';
@@ -212,7 +213,7 @@ export function RuleEditorView(p: RuleEditorProps) {
   if (S.id && (!ex || !srVisible(ex, role, actor))) return gone();
   if (!S.id && !roleHas(role, 'sig.propose')) return gone(t('sr.noEditD'));
   if (ex && !srCanEdit(ex, role, actor) && !S.done) {
-    const w = srWork(ex), why = w && w.status === 'proposed' ? 'sr.noEditRev' : w && w.owner !== actor ? 'sr.noEditOwn' : 'sr.noEditD';
+    const w = srWork(ex), why = w && ['proposed', 'approved'].includes(w.status) ? 'sr.noEditRev' : w && w.owner !== actor ? 'sr.noEditOwn' : 'sr.noEditD';
     return <Card body={<ErrorState size="lg" icon="lock" title={t('sr.noEditT')} desc={fill(t(why), { n: w ? w.owner : ex.owner })} cta={<LinkButton label={t('tbl.view')} href={'#/rules/' + ex.id} type="outlined" intent="neutral" />} />} />;
   }
   if (S.done) {
@@ -221,6 +222,13 @@ export function RuleEditorView(p: RuleEditorProps) {
       <p className="mut">{fill(t('sr.doneD.' + S.done), { n: r ? r.name : '', v: r ? (S.done === 'publish' ? r.ver : ((w as any) && (w as any).n) || r.ver) : '' })}</p>
       <div className="rw" style={{ justifyContent: 'center' }}><LinkButton label={t('sr.backList')} href="#/rules" type="outlined" intent="neutral" />{r ? <LinkButton label={t('sr.d.open')} href={'#/rules/' + r.id} /> : null}</div></div>} />;
   }
+  // rule FP-01: the field list of a condition closes with a press outside it (the field button, the list and the popovers drawn over it are inside), so it never stays open under another dropdown
+  const fpId = (S.fp as { id?: string } | null)?.id ?? '';
+  useEffect(() => {
+    if (!fpId) return;
+    const down = (e: globalThis.MouseEvent) => { const n = e.target as Element | null; if (n && !n.closest('.sbfp, .sbfb, .fpop-fix')) A.onFieldOpen(fpId); };
+    document.addEventListener('mousedown', down, true); return () => document.removeEventListener('mousedown', down, true);
+  }, [fpId, A]);
   const R = srForm(S), isNew = !ex, E = srErr(R, S.full, S.id, rules, fx, typeof A.rc === 'object' ? A.rc.cat : undefined), F = srFindings(R, S.id, undefined, { rules, d, fx, lang, cat: typeof A.rc === 'object' ? A.rc.cat : undefined }), sh = S.touched;
   const ek = (k: string): string => (sh && (E as any)[k] ? (E as any)[k] : ''), et = (k: string): string => (ek(k) ? fill(t(ek(k)), { n: ({ name: 80, why: 200, obj: 200, note: 500 } as Record<string, number>)[k] ?? '' }) : '');
   const w = ex ? srWork(ex) : null, wChanged = S.wOn && RX_F.some((k) => Number(S.wv[k]) !== (p.weights as any)[k]), dirty = srDirty(S as any);
@@ -229,15 +237,21 @@ export function RuleEditorView(p: RuleEditorProps) {
   const wd = w && (w as any).dec && w.status === 'rejected' ? (w as any).dec : null;
   const dec = wd ? <Alert intent="warning" text={fill(t('sr.rejNote'), { n: wd.reason || '—', u: wd.by })} />
     : (w && w.status === 'rejected' && (w as any).rej ? <Alert intent="warning" text={fill(t('sr.rejNote0'), { n: (w as any).rej })} /> : null);
-  const rev = ex && S.newRev ? <p className="mut">{fill(t('sr.noteRev'), { v: ex.ver, n: ex.ver + 1 })}</p> : null;
+  const rev = ex && S.newRev ? <Alert intent="info" role="status" text={fill(t('sr.noteRev'), { v: ex.ver, n: ex.ver + 1 })} /> : null;
   const sel = (k: string, label: string, opts: readonly (readonly [string, string])[], req: boolean) => <Fld label={label} err={ek(k)} req={req} opt={!req}><Select opts={opts} val={S[k]} size="md" aria={label} onChange={(v) => A.onForm(k, v)} /></Fld>;
   const used = [...new Set(srLeaves(S.tree).map((c) => c.f))];
   const wsum = RX_F.reduce((n, k) => n + (Number(S.wv[k]) || 0), 0);
+  /** Rule AR-02: the Administrator picks the areas (the MultiSelect of the design system, the list of Core Banking, `All` alone); every other role works in the own area, which is shown and cannot be changed. */
+  const admArea = roleHas(role, 'sig.publish'), areas: string[] = S.areas ?? [AREA_ALL];
+  const areaField = admArea
+    ? <MultiSelect key={areas.includes(AREA_ALL) ? 'all' : 'some'} id="srd-area" req label={t('sr.f.area')} opts={[[AREA_ALL, t('sr.area.all')], ...AREAS.map((a) => [a.id, a.name] as const)]} val={areas} ph={t('sr.area.ph')} hint={t('sr.area.hintA')} onChange={(v) => { const had = areas.includes(AREA_ALL), next = v.includes(AREA_ALL) && !had ? [AREA_ALL] : v.filter((x) => x !== AREA_ALL); A.onForm('areas', (next.length ? next : [AREA_ALL]) as never); }} />
+    : <Input id="srd-area" label={t('sr.f.area')} val={areas.map((a) => (a === AREA_ALL ? t('sr.area.all') : areaName(a))).join(', ')} hint={t('sr.area.hintP')} onChange={() => undefined} ro />;
   const c1 = <Card title={t('sr.s1')} body={<>
     <div className="rw sbfam"><Badge label={t('sr.family')} {...badgeProps('fixed', 'sr.family')} /><span className="mut">{t('sr.familyD')}</span></div>
     <Input id="srd-name" req label={t('sr.f.name')} val={S.name} err={et('name')} onChange={(v) => A.onForm('name', v)} inputProps={{ maxLength: 80 }} />
     <Textarea id="srd-obj" req label={t('sr.f.obj') + ' (' + S.obj.length + '/200)'} val={S.obj} max={200} err={ek('obj')} hint={t('sr.f.objH')} onChange={(v) => A.onForm('obj', v)} />
     <div className="g2">{sel('type', t('sr.f.type'), TYPES.map((k) => [k, t('type.' + k)] as const), true)}{sel('sev', t('sr.f.sev'), ['high', 'medium', 'low'].map((k) => [k, t('pri.' + k)] as const), true)}</div>
+    {areaField}
     <Textarea id="srd-note" opt label={t('sr.f.rat') + ' (' + S.note.length + '/500)'} val={S.note} max={500} err={ek('note')} onChange={(v) => A.onForm('note', v)} />
     <div className="g2"><Input id="srd-tags" opt label={t('sr.f.tags')} val={S.tags} hint={t('sr.f.tagsH')} onChange={(v) => A.onForm('tags', v)} inputProps={{ maxLength: 80 }} /><DateField id="srd-review" opt label={t('sr.f.review')} from={S.review} onChange={(f) => A.onForm('review', f)} /></div>
     <div className="g2"><DateField id="srd-from" opt label={t('sr.f.from')} from={S.from} onChange={(f) => A.onForm('from', f)} /><DateField id="srd-to" opt label={t('sr.f.to')} from={S.to} err={et('to')} onChange={(f) => A.onForm('to', f)} /></div>
@@ -273,11 +287,12 @@ export function RuleEditorView(p: RuleEditorProps) {
       <Input id="srd-stale" req label={t('sr.f.stale')} val={S.stale} err={et('stale')} suf={t('sr.u.d')} onChange={(v) => A.onForm('stale', v)} inputProps={{ inputMode: 'numeric' }} />
       <Input id="srd-cap" req label={t('sr.f.cap')} val={S.cap} err={et('cap')} onChange={(v) => A.onForm('cap', v)} inputProps={{ inputMode: 'numeric' }} /></div>
     <Fld label={t('sr.f.miss')} err="" req><Select opts={[['ne', t('sr.miss.ne')], ['nm', t('sr.miss.nm')]]} val={S.miss} size="md" aria={t('sr.f.miss')} onChange={(v) => A.onForm('miss', v)} /></Fld><p className="mut">{t('sr.miss.d')}</p></>} />;
-  const resub = !!w && w.status === 'rejected', direct = roleHas(role, 'sig.publish');
+  const resub = !!w && w.status === 'rejected';
   const noPerm = !canP('sig.propose'), why0 = S.busy ? t('sr.dis.busy') : noPerm ? t('sr.dis.perm') : '', blk = sh && F.nErr ? t(F.nErr === 1 ? 'sr.bar.blk1' : 'sr.bar.blk').replace('{n}', String(F.nErr)) : '';
   const barMsg = why0 || blk || (dirty ? t('sr.unsaved') : (isNew ? t('sr.bar.new') : t('sr.saved')));
+  const direct = roleHas(role, 'sig.publish') && (!w || w.ownerRole === 'adm');   // rule AR-05: what the Administrator makes is published by the Administrator, without approval
   const subBtn = direct ? <Button label={S.busy ? t('sr.saving') : t(S.flood ? 'sr.pubAny' : 'sr.pub')} iconRight="publish" disabled={S.busy || !canP('sig.publish')} title={S.busy ? t('sr.dis.busy') : !canP('sig.publish') ? t('sr.dis.perm') : ''} onClick={A.onPublish} />
-    : <Button label={S.busy ? t('sr.saving') : t(resub ? 'sr.resubmit' : 'sr.submit')} iconRight="send" disabled={S.busy || !canP('sig.propose')} title={why0} onClick={A.onSubmit} />;   // an Administrator publishes directly; the other roles propose (rule RL-02)
+    : <Button label={S.busy ? t('sr.saving') : t(resub ? 'sr.resubmit' : 'sr.submit')} iconRight="send" disabled={S.busy || !canP('sig.propose')} title={why0} onClick={A.onSubmit} />;   // every other role sends a rule for approval; a Branch Manager approves and an Administrator publishes (rule RL-02)
   const bar = <div className="odbar st" role="region" aria-label={t('sr.bar.t')}><div className="odbar-r"><span className="odbar-ic"><Icon name={dirty ? 'edit_note' : 'task_alt'} /></span>
     <div className="m"><div className="odbar-l"><span className="fw6">{S.name.trim() || t('sr.titleN')}</span>{ex ? <span className="mut">{ex.id}</span> : null}</div><div className="odbar-t mut" role="status">{barMsg}</div></div></div>
     <div className="odbar-a"><Button label={t('sr.viewRes')} icon="play_arrow" type="outlined" intent="neutral" disabled={S.busy} title={S.busy ? t('sr.dis.busy') : ''} onClick={A.onViewResult} />

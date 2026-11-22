@@ -19,7 +19,7 @@ import { translate } from '../../src/i18n';
 import { ScenarioProvider } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 let api: ReturnType<typeof useLogOptional> = null;
 function Grab() { api = useLogOptional(); return null; }
 function Host({ active = [], children }: { active?: string[]; children: ReactNode }) {

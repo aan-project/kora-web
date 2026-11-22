@@ -23,6 +23,7 @@ import { aTitle } from '../../domain/home/util.ts';
 import { takeErr, TAKE_CH, type TakeForm } from '../../domain/opportunities';
 import { rxTitle, type Product, type RxSel } from '../../domain/rx';
 import { fill } from '../../i18n/fill.ts';
+import { certGap, certHolders, certName } from '../../domain/certs/certs.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { CustomerName } from '../shared/UserName';
 
@@ -52,6 +53,7 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, don
         <DetailRow label={t('out.cust')}>{customer.name}</DetailRow><DetailRow label={t('take.action')}>{aTitle(a, lang)}</DetailRow><DetailRow label={t('take.chan')}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></DetailRow><DetailRow label={t('take.dt')}>{dfmt(a.due, lang) + ' · ' + a.at}</DetailRow><DetailRow label={t('take.rm')}>{a.rm}</DetailRow><DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
       </Drawer>);
   }
+  const fams = T.recIds && sel ? sel.snap.map((s) => catalog.find((p) => p.code === s.code)?.pf ?? '').filter(Boolean) : [o.product], gap = certGap(T.rm, fams), who = gap.length ? certHolders(rms.filter((r) => r !== T.rm), fams) : [];   // rule VC-01: a real condition, not a block
   const E = takeErr(T), sh = T.touched, avail = flags.canTakeOpp && !flags.forbidden && flags.canTake;
   const msg = flags.forbidden ? 'tk.err.forbidden' : T.err ? 'tk.err.' + T.err : '';
   const extra = (T.err === 'timeout' || T.err === 'save') && !flags.forbidden ? <AlertAction k="state.retry" onClick={onRetry} /> : T.err === 'gone' ? <Button label={t('rx.backRecs')} type="transparent" intent="neutral" size="sm" onClick={onBackRecs} /> : '';
@@ -60,6 +62,7 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, don
       <p className="mut"><CustomerName name={customer.name} id={customer.id} /> · {oTitle(o, lang)}</p>
       {msg ? <Alert intent="danger" text={fill(t(msg), { rm: T.rm })} extra={extra} /> : null}
       {!flags.canTakeOpp ? <Alert intent="warning" text={t('det.noAct')} /> : null}
+      {gap.length ? <Alert intent="warning" text={fill(t('tk.cert.gap'), { rm: T.rm, c: gap.map((c) => certName(c.id, lang)).join(', '), s: who.length ? fill(t('tk.cert.who'), { l: who.slice(0, 3).join(', ') }) : '' })} /> : null}
       {T.recIds && sel ? <RxTakeBox sel={sel} opps={opps} catalog={catalog} />
         : <div className="pv box"><span className="fw6 mut">{t('take.rec')}</span><DetailRow label={t('det.what')}>{oWhat(o, lang)}</DetailRow><DetailRow label={t('det.when')}>{dueLabel(o.due, lang)}</DetailRow><DetailRow label={t('det.channel')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailRow></div>}
       <Input id="tk-action" req label={t('take.action')} val={T.action} err={sh && E.action ? fill(t(E.action), { n: 300 }) : ''} onChange={(v) => onChange({ action: v })} />

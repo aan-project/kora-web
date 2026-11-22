@@ -4,7 +4,7 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { openQa } from '../helpers/shell';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VPS = [{ width: 1440, height: 900 }, { width: 390, height: 844 }], THEMES = ['light', 'dark'] as const;
 const errors = new WeakMap<Page, string[]>();
 
@@ -52,7 +52,7 @@ for (const vp of VPS) for (const theme of THEMES) {
   });
 }
 
-for (const role of ['rm', 'sup', 'mkt'] as const) {
+for (const role of ['rm', 'sup'] as const) {
   test(`[RN-14] ${role}: sees the card and the last run but no Run, Advance or Reset button`, async ({ context }) => {
     const page = await newPage(context, role); await monitoring(page);
     await expect(page.getByText('Only an Administrator can run, move the date or reset.')).toBeVisible();

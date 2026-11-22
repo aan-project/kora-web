@@ -3,16 +3,16 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
 import { clist, initialCustList, loadCustRows, type CustListState } from '../../../src/domain/custList';
 import { createHomeData } from '../../../src/domain/home/data';
-import { can, permOf, roleHas } from '../../../src/domain/roles/access';
+import { can, roleHas } from '../../../src/domain/roles/access';
 import type { RoleKey } from '../../../src/domain/roles/roles';
 import { CustListView, type CustListActions, type CustListPerms, type CustListStatus } from '../../../src/features/customers/CustListView';
 
-export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
+export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface CustCase { name: string; role: string; lang: string; fx: string[]; o: Record<string, unknown>; status: string | null; listStatus?: string; err?: string }
 const noop = () => undefined;
 export const NO_ACTIONS: CustListActions = { onField: noop, onQuery: noop, onClearQuery: noop, onStat: noop, onFilters: noop, onCols: noop, onExport: noop, onBulk: noop, onSel: noop, onSelAll: noop, onOpps: noop, onMenu: noop,
   onPage: noop, onRpp: noop, onOrder: noop, onClear: noop, onReset: noop, onRefresh: noop, onRetryLoad: noop, onDtFail: noop };
-export const custPerms = (role: RoleKey): CustListPerms => ({ export: roleHas(role, 'export'), canExport: can(role, 'export'), audience: roleHas(role, permOf('audience')), canAudience: can(role, permOf('audience')) });
+export const custPerms = (role: RoleKey): CustListPerms => ({ export: roleHas(role, 'export'), canExport: can(role, 'export') });
 export function custState(c: CustCase, all: readonly { id: string }[]): CustListState {
   const s = initialCustList();
   const { f, cols, sel, ...rest } = c.o as { f?: object; cols?: Record<string, number>; sel?: string[] | 'ALL' };

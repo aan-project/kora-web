@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 50
 related: [rm-outcome, rm-products]
-checked: 2.142.0
+checked: 2.154.0
 ---
 Choosing **Customer agreed** does not buy anything. The purchase happens in another bank system, done by the operations, dealer or investment team. Kora sends them an **execution request** by email.
 
@@ -18,7 +18,7 @@ Kora also checks the **risk profile**. If the profile has expired, or the produc
 | Status | Meaning |
 |---|---|
 | Email sent / Waiting for confirmation | The team has the request. |
-| Overdue | The working days to confirm have passed. You and your supervisor are reminded. |
+| Overdue | The working days to confirm have passed. You and your Branch Manager are reminded. |
 | Email failed | The email did not go. Resend it. |
 | Confirmed | The source system shows the purchase. This is automatic. |
 | Cancelled | You cancelled it; the opportunity is open again. |

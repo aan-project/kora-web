@@ -8,6 +8,8 @@ import { PrefsProvider } from '../../src/app/providers/PrefsProvider';
 import { SessionProvider } from '../../src/app/providers/SessionProvider';
 import { ToastProvider } from '../../src/app/providers/ToastProvider';
 import { translate } from '../../src/i18n';
+import { saveRules } from '../../src/domain/rules/store';
+import { srSeed } from '../../src/domain/rules/seed';
 import { srRuleFor } from '../../src/domain/rx/srRules.ts';
 import { LogProvider, useLogOptional } from '../../src/features/log/LogProvider';
 import { RulesListPage } from '../../src/features/rules/RulesListPage';
@@ -15,7 +17,7 @@ import { RulesProvider } from '../../src/features/rules/RulesProvider';
 import { ScenarioProvider, useScenarioOptional } from '../../src/scenarios/ScenarioProvider';
 
 const T = (k: string) => translate('en', k);
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 function Probe() {
   const app = useAppData(), lg = useLogOptional();
   return <><span data-testid="st">{app.data.rules.map((r) => r.id + ':' + r.status + ':' + r.ver + (r.rev ? '+' : '')).join(',')}</span><span data-testid="log">{(lg?.written ?? []).map((e) => e.a).join(',')}</span><span data-testid="eng">{String(srRuleFor('investment', app.data.rules)?.id)}</span></>;
@@ -26,6 +28,8 @@ function Host({ active = [], children }: { active?: string[]; children: ReactNod
 }
 const signIn = (role: string) => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: NAME[role], role: 'x', email: 'x@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify(role)); };
 beforeEach(() => { vi.useFakeTimers(); localStorage.clear(); sessionStorage.clear(); location.hash = '#/rules'; });
+const approved = (id: string) => { const R = srSeed(); (R.find((r) => r.id === id) as { status: string }).status = 'approved'; saveRules(R); };   // rule RL-02: an Administrator publishes only what a Branch Manager approved
+
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 const settle = async (ms = 0) => { await act(async () => { vi.advanceTimersByTime(ms); }); };
 const q = (s: string) => document.querySelector(s) as HTMLElement;
@@ -90,13 +94,16 @@ describe('row menu and commands', () => {
     expect(Boolean(q('#srcfmodal'))).toBe(true); expect(text()).toContain(T('sr.cf.archive.t')); await click(btn(T('fnd.cancel'))); expect(Boolean(q('#srcfmodal'))).toBe(false); expect(st('SRL-001')).toBe('SRL-001:active:2');
     await menu('SRL-001'); await pick('srArchive'); await click(btn(T('sr.cf.archive.b'))); expect(st('SRL-001')).toBe('SRL-001:archived:2'); expect(tid('log').textContent).toBe('srarchive');
   });
-  it('Publish of a proposal runs the fake call (busy), then publishes version 1', async () => {
-    await mount(); await menu('SRL-009'); await pick('srPublish'); expect(st('SRL-009')).toBe('SRL-009:proposed:0'); await settle(700);
+  it('Publish of an approved rule runs the fake call (busy), then publishes version 1', async () => {
+    approved('SRL-009'); await mount(); await menu('SRL-009'); await pick('srPublish'); expect(st('SRL-009')).toBe('SRL-009:approved:0'); await settle(700);
     expect(st('SRL-009')).toMatch(/SRL-009:(active|scheduled):1/); expect(tid('log').textContent).toBe('srpublish'); expect(toast()).toContain('published');
   });
   it('Publish of a flooding rule asks for confirmation first (scenario), and Confirm publishes', async () => {
-    await mount('adm', ['ed-flood']); await menu('SRL-009'); await pick('srPublish'); expect(q('#srcfmodal')).toBeTruthy(); expect(text()).toContain(T('sr.cf.publishflood.t'));
+    approved('SRL-009'); await mount('adm', ['ed-flood']); await menu('SRL-009'); await pick('srPublish'); expect(q('#srcfmodal')).toBeTruthy(); expect(text()).toContain(T('sr.cf.publishflood.t'));
     await click(btn(T('sr.cf.publishflood.b')), 700); expect(st('SRL-009')).toMatch(/SRL-009:(active|scheduled):1/);
+  });
+  it('a Branch Manager approves the revision of Maya Putri from the row menu; the Administrator then has Publish and the proposal stays open', async () => {
+    await mount('sup'); await menu('SRL-004'); await pick('srApprove', 700); expect(st('SRL-004')).toBe('SRL-004:active:1+'); expect(tid('log').textContent).toBe('srapprove'); expect(toast()).toContain('approved');
   });
   it('Duplicate creates a draft SRL-011 and opens its editor', async () => {
     await mount(); await menu('SRL-001'); await pick('srDup'); expect(st('SRL-011')).toBe('SRL-011:draft:0'); expect(location.hash).toBe('#/rules/SRL-011/edit'); expect(toast()).toContain('SRL-011');

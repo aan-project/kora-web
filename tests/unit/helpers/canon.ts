@@ -6,6 +6,7 @@
 // design-system page's data-act=dsgo / dslogclear (handled with that page). Whitespace-only text nodes are ignored too.
 // <x-raw> is a transparent wrapper used by tests to inject HTML-string props. An element with data-user (the profile-card trigger of a user name, rule UN-01) is transparent too.
 import { dictionaries } from '../../../src/i18n';
+import { legacyApproval } from './approvalLegacy';
 import { legacyVars } from './legacy';
 const KEEP_DATA = new Set(['data-tip', 'data-l']);
 const ignored = (name: string) => name.startsWith('data-') && !KEEP_DATA.has(name);
@@ -242,9 +243,59 @@ function maskRecSwitches(root: ParentNode): void {
   root.querySelectorAll('.srl').forEach((e) => { if (e.querySelector('[id^="srd-rec-"], x-opt')) e.remove(); });
 }
 
+/** Rule RL-02 (owner decision 2026-11-19): a Branch Manager approves and an Administrator publishes, so what the oracle (the prototype) shows for the Administrator's decision is not there any more. Removed from both sides:
+ *  the status "Approved" in a filter, and the Home reminder of the decision (the Administrator's proposals in the oracle, the approved rules to publish now). The rest of the page is still compared. */
+function foldApproval(root: ParentNode) {
+  root.querySelectorAll('option[value="approved"]').forEach((o) => o.remove());
+  root.querySelectorAll('.dsx').forEach((x) => { if ((x.querySelector('.dsl')?.textContent ?? '').includes('tr-act')) x.remove(); });   // the Design page example of the row that waits for an action
+  root.querySelectorAll('.dsh').forEach((x) => { if (['Row that waits for an action', 'Baris yang menunggu tindakan'].includes(x.textContent?.trim() ?? '')) x.remove(); });
+  /** Rule AR-06 (2026-11-20): the column Area of the table of Signal rules, its item in the drawers of columns and filters, the row Area of the Proposal card and the field Area of the editor; the oracle has none of them. */
+  root.querySelectorAll('table').forEach((tb) => {
+    const ths = [...tb.querySelectorAll('thead th')], k = ths.findIndex((h) => ['Area'].includes((h.textContent ?? '').trim()));
+    if (k < 0) return; ths[k]!.remove(); tb.querySelectorAll('tbody tr').forEach((r) => { const c = r.children[k]; if (c) c.remove(); });
+  });
+  root.querySelectorAll('.sec').forEach((x) => { if (['Area'].includes((x.querySelector('.fw6')?.textContent ?? '').trim())) x.remove(); });
+  root.querySelectorAll('.drawer .db label, .drawer .db .chk').forEach((x) => { if ((x.textContent ?? '').trim() === 'Area') (x.closest('.chk, label') ?? x).remove(); });
+  root.querySelectorAll('.dr').forEach((x) => { if ((x.querySelector('.k, .dk, :scope > *:first-child')?.textContent ?? '').trim() === 'Area') x.remove(); });
+  root.querySelectorAll('[id^="srd-area"]').forEach((x) => x.closest('.fld')?.remove());
+  root.querySelectorAll('.srna').forEach((x) => x.remove());   // rule AC-02 (2026-11-20): the line of the action of the person in the status cell
+  root.querySelectorAll('tr.tr-act').forEach((x) => { x.classList.remove('tr-act'); if (!x.getAttribute('class')) x.removeAttribute('class'); });
+  root.querySelectorAll('.srtabs [role="tab"]').forEach((x) => { if (['Needs my action', 'Perlu tindakan saya'].some((t) => (x.textContent ?? '').includes(t))) x.remove(); });   // the tab Needs my action (AC-01)
+  root.querySelectorAll('.srps').forEach((x) => x.remove());   // the flow of the proposal has a fourth step, Approved
+  const BTN = ['Reject', 'Publish', 'Approve', 'Propose', 'Resubmit', 'Tolak', 'Terbitkan', 'Setujui', 'Usulkan', 'Ajukan ulang'];   // who may reject, approve or publish moved from the Administrator to the Branch Manager and the Administrator
+  root.querySelectorAll('button[aria-label]').forEach((x) => { if (BTN.includes(x.getAttribute('aria-label') ?? '')) x.remove(); });
+  root.querySelectorAll('.card').forEach((c) => { const h = c.querySelector(':scope > .ch h2, :scope > .ch h3, :scope > h2, :scope > h3, :scope > .ch .t')?.textContent?.trim() ?? ''; if (['Decision', 'Keputusan'].includes(h) || (['Publish', 'Terbitkan'].includes(h) && c.querySelector('#srv-reason, .rw') !== null && !c.querySelector('table'))) c.remove(); });
+  const T = ['Proposals waiting for your decision', 'Approved rules waiting to be published', 'Usulan menunggu keputusan Anda', 'Rule yang disetujui, menunggu diterbitkan'];
+  root.querySelectorAll('.rem').forEach((r) => { const ti = r.querySelector('.rt, .t, b, strong')?.textContent ?? r.textContent ?? ''; if (T.some((x) => ti.includes(x))) r.remove(); });
+}
+
+/** Rules RV-01 (2026-11-20): the five columns of the team table of Analytics (AUM, the two revenues, through Kora, without Kora) and their switches in the drawer of columns; the oracle has none of them. */
+const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
+function foldRmMoney(root: ParentNode) {
+  /** Marketing was removed (2026-11-20): the Home of a Branch Manager has no engagement request (the second item of the hero, the card, the reminder); the oracle has them. */
+  /** Ratih Anggraeni (Marketing) left the directory on 2026-11-20: her old entries show the name without an avatar. */
+  root.querySelectorAll('.dsx').forEach((x) => { if (/BriefRow|Engagement brief row|Baris engagement brief/.test(x.textContent ?? '') && (x.textContent ?? '').length < 2000) x.remove(); });   // the Design page example of the brief row (Marketing was removed on 2026-11-20)
+  root.querySelectorAll('.alog-i .pcx-ta[data-user="Ratih Anggraeni"]').forEach((x) => x.remove());   // the avatar with the card trigger of the oracle
+  root.querySelectorAll('.alog-i').forEach((r) => { [...r.childNodes].forEach((n) => { if (n.nodeType === 3 && (n.textContent ?? '').trim() === 'Ratih Anggraeni') n.remove(); else if (n.nodeType === 1 && (n as Element).classList.contains('hav') && (n.textContent ?? '').trim() === 'RA') n.remove(); }); });
+  root.querySelectorAll('[data-testid="role-mkt"]').forEach((x) => x.remove());   // the role switcher has no Marketing
+  root.querySelectorAll('.mini').forEach((x) => { if ((x.querySelector('.mh .ic')?.textContent ?? '') === 'outbox') x.remove(); });
+  root.querySelectorAll('.card').forEach((c) => { const h = c.querySelector(':scope > .ch h2, :scope > .ch h3, :scope > h2, :scope > h3, :scope > .ch .t')?.textContent?.trim() ?? ''; if (['Engagement requests', 'Request engagement'].includes(h)) c.remove(); });
+  root.querySelectorAll('.li').forEach((r) => { if (r.querySelector('.m > .t')?.textContent?.trim() === 'Marketing' && /menus? · \d+ (permissions|izin)/.test(r.textContent ?? '')) r.remove(); });   // the row of the role Marketing in the role list of the Administrator Home
+  root.querySelectorAll('.rem').forEach((r) => { const ti = r.querySelector('.rt, .t, b, strong')?.textContent ?? r.textContent ?? ''; if (['Requests to review', 'Permintaan untuk ditinjau'].some((x) => ti.includes(x))) r.remove(); });
+  /** Rule VC-01 (2026-11-20): the warning of Take Action when the RM does not hold the certification of the product, and the row Certifications of the card of an RM; the oracle has none. */
+  root.querySelectorAll('.al.i-warning').forEach((x) => { if (/certification for this product|sertifikasi untuk produk ini/.test(x.textContent ?? '')) x.remove(); });
+  root.querySelectorAll('table#ktbl-r').forEach((tb) => {
+    const ths = [...tb.querySelectorAll('thead th')], ks = ths.map((h, i) => (RM_MONEY.includes((h.textContent ?? '').trim()) ? i : -1)).filter((i) => i >= 0).reverse();
+    ks.forEach((k) => { ths[k]!.remove(); tb.querySelectorAll('tbody tr').forEach((r) => { r.children[k]?.remove(); }); });
+  });
+  root.querySelectorAll('.drawer .db label').forEach((x) => { if (RM_MONEY.includes((x.textContent ?? '').trim()) && x.querySelector('input[id^="col-"]')) (x.closest('.sw, .fld') ?? x).remove(); });
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  foldApproval(t.content);
+  foldRmMoney(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
   unifyDates(t.content);
@@ -255,9 +306,10 @@ export function canon(html: string): string {
   unifyChoices(t.content);
   trendColours(t.content);
   unifyBadges(t.content);
+  t.content.querySelectorAll('.dsv > .bdg-c').forEach((b) => { if (['Approved', 'Disetujui'].includes(b.textContent?.trim() ?? '')) b.remove(); });   // the Design page lists every rule status; Approved is new (RL-02, 2026-11-19)
   unifyChips(t.content);
   foldButtonCounts(t.content);
   maskHoldings(t.content);
   maskRecSwitches(t.content);
-  return Array.from(t.content.childNodes).map(walk).join('');
+  return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }

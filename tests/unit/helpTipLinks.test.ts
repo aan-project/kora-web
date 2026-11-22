@@ -19,6 +19,5 @@ describe('tooltip links', () => {
   it('gives nothing for a term that is not on the list, or for a role that is not listed for it', () => {
     expect(tipAction('no.such.term', 'rm', t)).toBeUndefined();
     expect(tipAction('rx.score', 'adm', t)).toBeUndefined();
-    expect(tipAction('product.notMapped', 'mkt', t)).toBeUndefined();
   });
 });

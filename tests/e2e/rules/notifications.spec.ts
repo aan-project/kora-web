@@ -1,11 +1,11 @@
-// Rule guards (browser): the notifications of the signed-in account (NT-01, NT-02, NT-08; owner decision 2026-11-02). Administrator, RM, Supervisor and Marketing at 1440 and 390, light and dark.
+// Rule guards (browser): the notifications of the signed-in account (NT-01, NT-02, NT-08; owner decision 2026-11-02). Administrator, RM and Branch Manager at 1440 and 390, light and dark.
 // Ids: docs/design-system/rules-register.md. A failing test here means a rule is broken: do not weaken it.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 type Vp = { id: string; width: number; height: number };
 const VPS: Vp[] = [{ id: '1440', width: 1440, height: 900 }, { id: '390', width: 390, height: 844 }];
-const ROLES = ['adm', 'rm', 'sup', 'mkt'];
+const ROLES = ['adm', 'rm', 'sup'];
 const errs = new WeakMap<Page, string[]>();
 async function newPage(ctx: BrowserContext, role: string, vp: Vp, theme: string, seed: Record<string, unknown> = {}): Promise<Page> {
   const page = await ctx.newPage(), e: string[] = []; errs.set(page, e);
@@ -63,31 +63,36 @@ for (const v of VPS) test.describe(`[NT-01] rail ${v.id}`, () => {
   });
 });
 
+/** Rule RL-02: the Branch Manager approves the revision of SRL-004 (proposed by Maya Putri), so the Administrator has an approved rule to publish. */
+async function approveSrl4(ctx: BrowserContext, v: Vp): Promise<void> {
+  const sup = await newPage(ctx, 'sup', v, 'light'); await sup.goto('/#/rules/SRL-004'); await expect(sup.getByTestId('sr-summary')).toBeVisible({ timeout: 20000 });
+  await sup.getByRole('tab', { name: /^Proposal/ }).click(); await sup.locator('.odbody').getByRole('button', { name: 'Approve' }).click(); await expect(sup.locator('.toast').filter({ hasText: /approved/i }).first()).toBeVisible({ timeout: 10000 }); await sup.close();
+}
 const SRC5 = { v: 1, src: Object.fromEntries(['Core Banking', 'Transaction System', 'CRM', 'WMS', 'Customer Master'].map((n) => [n, { conn: 'disconnected', last: '2026-10-02', thr: 2 }])) };
 const pop = (page: Page) => page.locator('#notifpop');
 for (const v of VPS) test.describe(`[NT-02] ${v.id}`, () => {
   test('[NT-02] the dropdown: title, Mark all as read as a link, the category tabs, the unread rows newest first, View all in the footer; a row marks itself read and opens its destination; Escape returns the focus', async ({ context }) => {
-    const page = await newPage(context, 'adm', v, 'light'); await page.goto('/#/home'); await menu(page, v); const n0 = Number(await badge(page));
+    const page = await newPage(context, 'sup', v, 'light'); await page.goto('/#/home'); await menu(page, v); const n0 = Number(await badge(page));
     expect(n0).toBeGreaterThan(0); await bell(page).click(); await expect(pop(page)).toBeVisible(); await expect(pop(page)).toHaveAttribute('aria-label', 'Notifications'); await expect(page.locator('.drawer')).toHaveCount(0);
     await expect(pop(page).locator('h2')).toHaveText('Notifications'); await expect(page.getByTestId('notif-markall')).toHaveText('Mark all as read'); await expect(page.getByTestId('notif-markall')).toBeEnabled();
     await expect(pop(page).getByRole('tab')).toHaveText(['All', 'Rules', 'Data', 'Work']); await expect(pop(page).getByRole('tab', { name: 'All' })).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByTestId('notif-viewall')).toContainText('View all notifications'); await expect(page.getByRole('button', { name: /export/i })).toHaveCount(0); await expect(pop(page).getByRole('button', { name: /^more( actions)?$/i })).toHaveCount(0);
+    await expect(page.getByTestId('notif-viewall')).toContainText('View all notifications'); await expect(pop(page).getByRole('button', { name: /export/i })).toHaveCount(0);   // the dropdown has none (the Home of a Branch Manager has an Export of its own) await expect(pop(page).getByRole('button', { name: /^more( actions)?$/i })).toHaveCount(0);
     await expect(rows(page)).toHaveCount(n0);
     for (const r of await rows(page).all()) { await expect(r).toHaveAttribute('data-unread', '1'); await expect(r.locator('.hp-ic .ic')).toBeVisible(); await expect(r.locator('.fw6')).not.toBeEmpty(); await expect(r.locator('.nti-d')).not.toBeEmpty(); await expect(r.locator('.nti-t')).toHaveText(/^(Today|Yesterday|\d+ days ago) · (Rules|Data|Work)$/); await expect(r.locator('.nti-dot')).toBeVisible(); }
     const b = (await pop(page).boundingBox())!; expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(v.width + 1); expect(b.y).toBeGreaterThanOrEqual(0); expect(b.y + b.height).toBeLessThanOrEqual(v.height + 1); await noOverflow(page);
-    const first = rows(page).first(), id = (await first.getAttribute('data-testid'))!; await first.click();
+    const first = rows(page).filter({ hasText: 'Rule proposal waiting' }).first(), id = (await first.getAttribute('data-testid'))!; await first.click();
     await expect(pop(page)).toHaveCount(0); await expect.poll(() => hash(page)).toMatch(/^#\/rules\/SRL-\d+$/);   // a proposal opens its rule
     await menu(page, v); expect(await badge(page)).toBe(expected(n0 - 1)); await bell(page).click(); await expect(page.getByTestId(id)).toHaveCount(0);   // read: not in the dropdown any more
     await page.keyboard.press('Escape'); await expect(pop(page)).toHaveCount(0); await expect(bell(page)).toBeFocused();
     await page.reload(); await menu(page, v); expect(await badge(page)).toBe(expected(n0 - 1)); expect(errs.get(page)).toEqual([]);   // the read state survives a reload
   });
   test('[NT-09] the dropdown holds five rows at most (the newest unread); View all opens the drawer with every notification, the tabs filter, and Mark all as read empties the badge', async ({ context }) => {
-    const page = await newPage(context, 'adm', v, 'light', { 'kora.react.integration': SRC5 }); await page.goto('/#/home'); await menu(page, v);
-    const total = Number(await badge(page)) || 9; expect(total).toBeGreaterThan(5);   // 3 proposals and 5 sources: 8 (the badge reads 8)
+    await approveSrl4(context, v); const page = await newPage(context, 'adm', v, 'light', { 'kora.react.integration': SRC5 }); await page.goto('/#/home'); await menu(page, v);
+    const total = Number(await badge(page)) || 9; expect(total).toBeGreaterThan(5);   // one approved rule and 5 sources: 6
     await bell(page).click(); await expect(rows(page)).toHaveCount(5);
     await expect(page.getByTestId('notif-viewall')).toHaveClass(/b-transparent/); await expect(page.getByTestId('notif-viewall')).toHaveClass(/i-brand/); await expect(page.getByTestId('notif-viewall').locator('.ic')).toHaveText('arrow_forward');   // a transparent brand button with a right arrow
     await page.getByTestId('notif-viewall').click(); await expect(pop(page)).toHaveCount(0); const dlg = page.locator('#notifpanel'); await expect(dlg).toBeVisible(); await expect(page.locator('.drawer.dw-sm')).toBeVisible();
-    await expect(rows(page)).toHaveCount(8); await noOverflow(page);
+    await expect(rows(page)).toHaveCount(6); await noOverflow(page);
     const mk = page.getByTestId('notif-markall-all'), cl = page.getByTestId('dclose'); await expect(mk).toHaveAttribute('aria-label', 'Mark all as read'); await expect(mk).toHaveText('done_all');   // an icon button: the name is the label, there is no text
     await page.waitForTimeout(600); const mb = (await mk.boundingBox())!, cb = (await cl.boundingBox())!; expect(mb.x + mb.width).toBeLessThanOrEqual(cb.x + 1); expect(Math.abs(mb.y - cb.y)).toBeLessThan(2);   // left of Close, on its row (after the slide-in)
     await expect(dlg.getByTestId('notif-window')).toHaveText('Only the last 3 months are shown.'); const lastRow = (await rows(page).last().boundingBox())!, wl = (await dlg.getByTestId('notif-window').boundingBox())!; expect(wl.y).toBeGreaterThan(lastRow.y);   // the line is at the end of the list
@@ -98,7 +103,7 @@ for (const v of VPS) test.describe(`[NT-02] ${v.id}`, () => {
     expect(await dlg.locator('.db').evaluate((e) => getComputedStyle(e).rowGap)).toBe('16px'); expect(await rows(page).first().evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('0px');
     const times = await page.locator('.nti-t').allTextContents(), age = (x: string) => { const w = x.split(' · ')[0]!; return w === 'Today' ? 0 : w === 'Yesterday' ? 1 : Number(w.split(' ')[0]); }; expect(times.map(age)).toEqual([...times.map(age)].sort((a, c) => a - c));   // newest first
     await dlg.getByRole('tab', { name: 'Data' }).click(); await expect(rows(page)).toHaveCount(5); for (const r of await rows(page).all()) await expect(r).toHaveAttribute('data-cat', 'data');
-    await dlg.getByRole('tab', { name: 'Rules' }).click(); await expect(rows(page)).toHaveCount(3); await dlg.getByRole('tab', { name: 'Work' }).click(); await expect(dlg).toContainText('You are all caught up'); await dlg.getByRole('tab', { name: 'All' }).click();
+    await dlg.getByRole('tab', { name: 'Rules' }).click(); await expect(rows(page)).toHaveCount(1); await dlg.getByRole('tab', { name: 'Work' }).click(); await expect(dlg).toContainText('You are all caught up'); await dlg.getByRole('tab', { name: 'All' }).click();
     await page.getByTestId('notif-markall-all').click(); await expect(page.getByTestId('notif-markall-all')).toHaveCount(0); for (const r of await rows(page).all()) await expect(r).toHaveAttribute('data-unread', '0');   // all read: the icon is gone, the list stays
     await page.keyboard.press('Escape'); await expect(dlg).toHaveCount(0); await expect(bell(page)).toBeFocused(); await expect(page.getByTestId('notif-badge')).toHaveCount(0); await expect(bell(page)).toHaveAttribute('aria-label', 'Notifications');
     await bell(page).click(); await expect(pop(page)).toBeVisible(); await expect(rows(page)).toHaveCount(5); for (const r of await rows(page).all()) await expect(r).toHaveAttribute('data-unread', '0'); await expect(page.getByTestId('notif-markall')).toHaveCount(0); await expect(page.getByTestId('notif-viewall')).toBeVisible();   // everything is read: the five newest stay in the list and Mark all as read is gone
@@ -109,13 +114,12 @@ for (const v of VPS) test.describe(`[NT-02] ${v.id}`, () => {
     await expect(rows(page)).toHaveCount(4); await pop(page).getByRole('tab', { name: 'Work' }).click(); await expect(rows(page)).toHaveCount(4);
     await pop(page).getByRole('tab', { name: 'Rules' }).click(); await expect(rows(page)).toHaveCount(0); await expect(pop(page)).toContainText('You are all caught up'); await pop(page).getByRole('tab', { name: 'Data' }).click(); await expect(rows(page)).toHaveCount(0);
   });
-  test('an account sees only what concerns it: the RM gets work items and no proposal of the Administrator, the Supervisor the team line, Marketing its rejected proposal; each destination opens', async ({ context }) => {
+  test('an account sees only what concerns it: the RM gets work items and no proposal of the Administrator, the Supervisor the team line, each destination opens', async ({ context }) => {
     const want: Record<string, { has: RegExp; not: RegExp; dest: RegExp }> = {
-      rm: { has: /Overdue activities/, not: /Rule proposal waiting|Team activities/, dest: /^#\/activities$/ },
-      sup: { has: /Team activities overdue/, not: /Rule proposal waiting|Overdue activities$/, dest: /^#\/activities$/ },
-      mkt: { has: /Your proposal was rejected/, not: /Rule proposal waiting|Overdue activities/, dest: /^#\/rules\/SRL-008$/ },
+      rm: { has: /Overdue activities/, not: /Rule proposal waiting|Team activities|ready to publish/, dest: /^#\/activities$/ },
+      sup: { has: /Team activities overdue/, not: /Overdue activities$/, dest: /^#\/activities$/ },   // the Branch Manager also gets the proposal of someone else (RL-02)
     };
-    for (const role of ['rm', 'sup', 'mkt']) {
+    for (const role of ['rm', 'sup']) {
       const page = await newPage(context, role, v, 'light'); await page.goto('/#/home'); await menu(page, v); await bell(page).click(); const text = (await pop(page).innerText());
       expect(text).toMatch(want[role]!.has); expect(text).not.toMatch(want[role]!.not);
       await pop(page).locator('[data-testid^="notif-"][data-unread]', { hasText: want[role]!.has }).first().click(); await expect.poll(() => hash(page)).toMatch(want[role]!.dest);

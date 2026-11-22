@@ -25,14 +25,14 @@ describe('detail layout is declared per page key [SB-30]', () => {
     expect(detail.sort()).toEqual(['catalog/X-1', 'catalog/X-1/edit', 'catalog/new', 'customers/X-1', 'customers/X-1/edit', 'customers/new', 'help/X-1', 'help/X-1/edit', 'help/new', 'issues/X-1', 'issues/X-1/edit', 'issues/new', 'opportunities/X-1', 'opportunities/X-1/edit', 'opportunities/new', 'rules/X-1', 'rules/X-1/edit', 'rules/new'].sort());
   });
   it('[SB-30] list, overview and admin pages are not detail pages, with or without an argument', () => {
-    for (const r of ['home', 'analytics', 'reports', 'activities', 'marketing', 'users', 'audit', 'mylog', 'branding', 'design', 'integration', 'scoring', 'detection', 'logpolicy']) { expect(isDetailPage(page(r)), r).toBe(false); expect(isDetailPage(page(r, 'X-1')), r).toBe(false); }
+    for (const r of ['home', 'analytics', 'reports', 'activities', 'users', 'audit', 'mylog', 'branding', 'design', 'integration', 'scoring', 'detection', 'logpolicy']) { expect(isDetailPage(page(r)), r).toBe(false); expect(isDetailPage(page(r, 'X-1')), r).toBe(false); }
     expect(isDetailPage(page('catalog')), 'catalog').toBe(false); expect(isDetailPage(page('catalog', 'RDPT-D02')), 'catalog/:code').toBe(true);   // SB-30 amended 2026-11-09: the product detail
     for (const r of ['opportunities', 'customers', 'rules']) expect(isDetailPage(page(r)), r).toBe(false);
   });
   it('[SB-30] every page key declares its layout (the table is exhaustive) and a new key with layout detail is a detail page', () => {
     const keys = Object.keys(PAGE_LAYOUT) as PageKey[]; expect(keys.length).toBeGreaterThanOrEqual(22);
     for (const r of ROUTES) for (const arg of ['', 'X-1', 'new']) { const k = pageKey(page(r, arg)); if (k) expect(PAGE_LAYOUT[k], `${r}/${arg}`).toMatch(/^(list|detail)$/); }
-    expect(keys.filter((k) => PAGE_LAYOUT[k] === 'detail').sort()).toEqual(['catalogd', 'custd', 'helpd', 'intform', 'issuesd', 'mktbrief', 'mktreq', 'mktseg', 'oppd', 'repcfg', 'ruled', 'rulee']);
+    expect(keys.filter((k) => PAGE_LAYOUT[k] === 'detail').sort()).toEqual(['catalogd', 'custd', 'helpd', 'intform', 'issuesd', 'oppd', 'repcfg', 'ruled', 'rulee']);
   });
 });
 

@@ -23,7 +23,7 @@ describe('Revisions of 2026-11-17', () => {
     const mixed = withChart(b, { type: 'line' }, { series: [{ name: 'a', type: 'candlestick', data: [] }, { name: 'b', type: 'bar', data: [] }] }) as Record<string, unknown>; expect(mixed.tooltip).toBeUndefined();
     expect(multiLine({ chart: { type: 'donut' }, series: [1, 2] })).toEqual({ chart: { type: 'donut' }, series: [1, 2] });
     expect(wgPath([[0, 0], [10, 8], [20, 2], [30, 9]])).toContain(' C');   // the SVG lines of the widgets and the sparklines are smooth curves too
-    for (const f of ['src/domain/cust360Tabs.ts', 'src/domain/home/mktHome.ts', 'src/features/products/charts.ts', 'src/domain/analytics/anState.ts']) expect(readFileSync(f, 'utf8'), f).toContain('withChart(');   // every Apex line chart goes through withChart
+    for (const f of ['src/domain/cust360Tabs.ts', 'src/features/products/charts.ts', 'src/domain/analytics/anState.ts']) expect(readFileSync(f, 'utf8'), f).toContain('withChart(');   // every Apex line chart goes through withChart
   });
   it('[CT-02] the legend of every chart is under the chart; a hidden legend stays hidden; withChart does it for every builder', () => {
     const b = chartBase(false, () => 'x');
@@ -32,7 +32,7 @@ describe('Revisions of 2026-11-17', () => {
   });
   it('[TB-29] the tab bar of a detail page is segmented (see tabvariant.rules.test.ts)', () => { expect(readFileSync('src/features/rules/RuleDetailView.tsx', 'utf8')).toMatch(/<div className="c3tabs srtabs"><Tabs [^>]*variant="seg"/); });
   it('[TB-31] every stat card of a list page is wired to its table: each page that shows StatCards passes onStat (the Design page is the only exception)', () => {
-    const files = ['src/features/activities/ActListView.tsx', 'src/features/admin/UsersView.tsx', 'src/features/admin/RulesCfgView.tsx', 'src/features/customers/Cust360Tx.tsx', 'src/features/customers/CustListView.tsx', 'src/features/issues/IssuesPage.tsx', 'src/features/log/LogViews.tsx', 'src/features/marketing/AudPreview.tsx', 'src/features/marketing/MarketingView.tsx', 'src/features/products/ProductsView.tsx'];
+    const files = ['src/features/activities/ActListView.tsx', 'src/features/admin/UsersView.tsx', 'src/features/admin/RulesCfgView.tsx', 'src/features/customers/Cust360Tx.tsx', 'src/features/customers/CustListView.tsx', 'src/features/issues/IssuesPage.tsx', 'src/features/log/LogViews.tsx', 'src/features/products/ProductsView.tsx'];
     for (const f of files) { const src = readFileSync(f, 'utf8'), uses = src.split('<StatCards ').length - 1, wired = src.split('onStat=').length - 1; expect(uses, f).toBeGreaterThan(0); expect(wired, f).toBeGreaterThanOrEqual(uses); }
   });
   it('[TB-31] a press on Active or Closed narrows the detection table to the types with such opportunities, a second press shows every row', () => {
@@ -57,9 +57,7 @@ describe('Revisions of 2026-11-17', () => {
     cleanup(); r = render(shell('p2')); expect(r.container.querySelector('#mf-steps.wz-numbered')).toBeTruthy();   // another page keeps its own choice
     expect(JSON.parse(localStorage.getItem('kora.react.prefs') ?? '{}')).not.toHaveProperty('steps');   // it is not a preference
   });
-  it('[DK-24] the audience builder and the rule editor build the vertical layout without Back and Next, each under its own key, and My Preferences has no form layout', () => {
-    const aud = readFileSync('src/features/marketing/AudFormPage.tsx', 'utf8'); expect(aud).toContain("useFormLayout('aud')"); expect(aud).toContain("if (layout === 'v')"); expect(aud).not.toContain("jump: 'aud'");
-    const vertical = aud.slice(aud.indexOf("if (layout === 'v')"), aud.indexOf("return shell(0,", aud.indexOf("if (layout === 'v')") + 40) + 300); expect(vertical).not.toContain('X.onNext'); expect(vertical).not.toContain('X.onBack');
+  it('[DK-24] the rule editor builds the vertical layout without Back and Next, each under its own key, and My Preferences has no form layout', () => {
     const ed = readFileSync('src/features/rules/RuleEditorView.tsx', 'utf8'); expect(ed).toContain("useFormLayout('rule')"); expect(ed).toContain("variant={vert ? 'vertical' : 'numbered'}"); expect(ed).toContain('onStep={vert ? (i) => { setVsec(i); document.getElementById(\'sbs-\' + i)?.scrollIntoView'); expect(ed).not.toMatch(/vert \? \(i\) => \{ A\.onStep/);   // the vertical rail only scrolls to the section: it never changes the step, so the page does not jump to the top first expect(ed).toContain('const nav = vert ? <Card title="" body={<div className="sbnav last">{subBtn}</div>} />'); expect(ed).toContain('<section key={i} id={\'sbs-\' + i}'); expect(ed).toContain('id="formlayout"');
     const pf = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8'); expect(pf).not.toContain('pf-steps'); expect(pf).not.toMatch(/fl\.t|layout/i);
     const css = readFileSync('src/design-system/styles/52-login.css', 'utf8'); expect(css).toContain('.sbstack{display:flex;flex-direction:column;gap:16px;min-width:0}'); expect(css).toContain('.sbstack>section{display:flex;flex-direction:column;gap:16px;min-width:0}');   // the cards of one step keep the gap of a step in the vertical layout expect(css).toContain('.stpv{padding:16px;'); expect(css).toContain('.odside.odstk{position:sticky;top:var(--page-pad)}'); expect(css).toContain('.stpa{display:flex;flex-direction:column;gap:8px}'); expect(css).toContain('.odside.odstk{height:calc(100vh - var(--page-pad) * 2);height:calc(100dvh - var(--page-pad) * 2);overflow-y:auto;scrollbar-width:thin}'); expect(css).toContain('.sbaside.sbs{height:calc(100vh - var(--page-pad) * 2);height:calc(100dvh - var(--page-pad) * 2);overflow-y:auto;scrollbar-width:thin}'); expect(css).toContain('.sbaside.sbs>*{flex:none}'); expect(css).toContain('.odside.odstk>*{flex:none}');   // the cards in the panel never shrink: the panel scrolls instead of cutting them   // the content of the right panel scrolls inside it   // the side column with the rail stays in place when the page scrolls
@@ -75,15 +73,15 @@ describe('Revisions of 2026-11-17', () => {
     const fs = readFileSync('src/features/shared/FormShell.tsx', 'utf8'), css = readFileSync('src/design-system/styles/52-login.css', 'utf8');
     expect(fs).toMatch(/className="anv-tools"/); expect(fs).toMatch(/readiness \? /); expect(fs.indexOf('anv-tools')).toBeLessThan(fs.indexOf('stpa'));
     expect(css).toMatch(/\.odside \.anv-tools,\.sbaside \.anv-tools\{flex-direction:row/);
-    for (const f of ['marketing/BriefFormPage', 'marketing/AudFormPage', 'integration/ExecRouting', 'integration/ExternalBody', 'integration/IntegrationPage', 'reports/RepDrawers']) expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).toMatch(/tips=\{ftTips\(/);
+    for (const f of ['integration/ExecRouting', 'integration/ExternalBody', 'integration/IntegrationPage', 'reports/RepDrawers']) expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).toMatch(/tips=\{ftTips\(/);
   });
   it('[DK-26] Recent activity only for a record that exists: an add form passes no activity and shows no button', () => {
     const fs = readFileSync('src/features/shared/FormShell.tsx', 'utf8'); expect(fs).toMatch(/activity \? tb\('act'/);
-    for (const [f, c] of [['marketing/BriefFormPage', 'B.id ?'], ['marketing/AudFormPage', 'A.id ?'], ['integration/ExternalBody', 'd.edit ?']]) expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).toContain('activity={' + c);
+    for (const [f, c] of [['integration/ExternalBody', 'd.edit ?']]) expect(readFileSync(`src/features/${f}.tsx`, 'utf8'), f).toContain('activity={' + c);
     expect(readFileSync('src/features/reports/RepDrawers.tsx', 'utf8')).not.toMatch(/activity=\{/);
   });
   it('[DK-26] Data readiness is shown to every role (no permission check) and names the source systems, one row each', () => {
-    for (const f of ['marketing/AudFormPage', 'reports/RepDrawers']) { const t = readFileSync(`src/features/${f}.tsx`, 'utf8'), i = t.indexOf('readiness={{'); expect(i, f).toBeGreaterThan(-1); const m = [t.slice(i, i + 600)]; expect(m[0], f).not.toMatch(/perms|roleHas|canP|repSecOk/); expect(m[0], f).toMatch(/Customer Master/); expect(m[0], f).toMatch(/DetailRow/); }
+    for (const f of ['reports/RepDrawers']) { const t = readFileSync(`src/features/${f}.tsx`, 'utf8'), i = t.indexOf('readiness={{'); expect(i, f).toBeGreaterThan(-1); const m = [t.slice(i, i + 600)]; expect(m[0], f).not.toMatch(/perms|roleHas|canP|repSecOk/); expect(m[0], f).toMatch(/Customer Master/); expect(m[0], f).toMatch(/DetailRow/); }
   });
   it('[CD-28] the Tooltip opens on hover or keyboard focus only: a mouse press closes it and a click focus does not open it', () => {
     const t = readFileSync('src/design-system/components/Tooltip.tsx', 'utf8');
@@ -110,7 +108,7 @@ describe('Revisions of 2026-11-17', () => {
     cleanup(); r = render(shell('m2', null)); expect(r.container.querySelector('#formlayout')).toBeNull(); expect(r.container.querySelector('#mf-steps')).toBeNull(); expect(r.container.querySelector('.od-r .odstk .stpa')?.textContent).toBe('SAVECancel');   // a form of one group: no Wizard, no toggle, the actions still on the right
   });
   it('[DK-24] every form page of the app goes through FormShell with groups (or one card) and the actions card; no form page uses a jump rail or a footer on a card', () => {
-    for (const f of ['src/features/integration/ExecRouting.tsx', 'src/features/integration/ExternalBody.tsx', 'src/features/reports/RepDrawers.tsx', 'src/features/marketing/BriefFormPage.tsx']) { const src = readFileSync(f, 'utf8'); expect(src, f).toContain('groups='); expect(src, f).not.toMatch(/jump[=:]/); }
+    for (const f of ['src/features/integration/ExecRouting.tsx', 'src/features/integration/ExternalBody.tsx', 'src/features/reports/RepDrawers.tsx']) { const src = readFileSync(f, 'utf8'); expect(src, f).toContain('groups='); expect(src, f).not.toMatch(/jump[=:]/); }
     const fs = readFileSync('src/features/shared/FormShell.tsx', 'utf8'); expect(fs).toContain('<Card title="" body={<div className="stpa">{nav}</div>} />'); expect(fs).not.toMatch(/<Card[^>]*footer=/);
   });
 });

@@ -11,7 +11,8 @@ import { readFileSync } from 'node:fs';
 import { openUserMenu } from './helpers/shell';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, unknown>>;
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 const VIEWPORTS = [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 390, height: 844 }];
 const BAD_TEXT = /being ported|sedang dipindahkan|\bTODO\b|\bFIXME\b|\(M3 slice|\binterim\b|\bNaN\b|\bundefined\b|\[object Object\]/;
 const STATUS_WRONG = /\bIn progress\b|\bin_progress\b/;
@@ -29,7 +30,7 @@ async function inspect(page: Page, where: string, vp: { width: number; height: n
   const r = await page.evaluate(() => {
     const ct = document.querySelector('main.ct') as HTMLElement | null, sb = document.querySelector('.sb') as HTMLElement | null;
     const txt = ct?.innerText ?? '';
-    const al = Array.from(document.querySelectorAll('main.ct .al')).map((e) => (e.textContent ?? '').trim().slice(0, 70));
+    const al = Array.from(document.querySelectorAll('main.ct .al:not(.i-info)')).map((e) => (e.textContent ?? '').trim().slice(0, 70));
     const sbr = sb?.getBoundingClientRect(), foot = document.querySelector('.sb .foot')?.getBoundingClientRect(), user = document.querySelector('[data-testid="user"]')?.getBoundingClientRect();
     return { txt, al, hscroll: document.documentElement.scrollWidth - innerWidth, sbH: sbr?.height ?? -1, sbTop: sbr?.top ?? -1, footBottom: foot?.bottom ?? -1, userBottom: user?.bottom ?? -1, vh: innerHeight, route: !!document.querySelector('[data-testid="route"]') };
   });

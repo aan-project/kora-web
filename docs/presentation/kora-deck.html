@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Kora: pengenalan untuk tim Praisindo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Icons+Outlined">
+<style>
+@page{size:1280px 720px;margin:0}
+:root{--navy:#001933;--brand:#007bff;--brand-d:#0058b8;--soft:#eaf3ff;--soft2:#f4f8fd;--ink:#121212;--mut:#5b6573;--line:#dbe4ef;--ok:#1b9a59;--okbg:#e6f6ee;--warn:#c77700;--warnbg:#fff3df;--bad:#c93b3b;--badbg:#fdeaea;--bg:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;font-family:'Figtree',system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;page-break-after:always;break-after:page;padding:48px 56px 44px;background:var(--bg);display:flex;flex-direction:column}
+.slide:last-child{page-break-after:auto;break-after:auto}
+.mi{font-family:'Material Icons Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
+.kick{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+h1{font-size:40px;line-height:1.15;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700;color:var(--navy)}
+.lead{font-size:19px;line-height:1.45;color:var(--mut);margin-top:12px;max-width:980px}
+.foot{position:absolute;left:56px;right:56px;bottom:18px;display:flex;justify-content:space-between;font-size:12px;color:#8a94a3}
+.body{flex:1;display:flex;flex-direction:column;margin-top:22px;min-height:0}
+.row{display:flex;gap:20px}.col{display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px 22px}
+.card.soft{background:var(--soft2);border-color:#e3ecf7}
+.ibox{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--brand);display:flex;align-items:center;justify-content:center;flex:none}
+.ibox .mi{font-size:28px}
+.ibox.red{background:var(--badbg);color:var(--bad)}.ibox.green{background:var(--okbg);color:var(--ok)}.ibox.amber{background:var(--warnbg);color:var(--warn)}.ibox.navy{background:var(--navy);color:#fff}
+.t{font-size:18px;font-weight:700;color:var(--navy)}.s{font-size:15px;color:var(--mut);line-height:1.4;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;background:var(--soft);color:var(--brand-d)}
+.chip.ok{background:var(--okbg);color:var(--ok)}.chip.warn{background:var(--warnbg);color:var(--warn)}.chip.bad{background:var(--badbg);color:var(--bad)}.chip.n{background:#eef1f5;color:#445}
+.arrow{display:flex;align-items:center;justify-content:center;color:#9bb3d1}
+.arrow .mi{font-size:34px}
+.shot{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,25,51,.10);background:#fff}
+.shot img{display:block;width:100%}
+table{border-collapse:collapse;width:100%}
+table.big td{padding:19px 14px;font-size:18px}table.big th{padding:14px}
+th,td{padding:12px 14px;text-align:left;font-size:16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:700;background:var(--soft2)}
+td.c,th.c{text-align:center}
+.y{color:var(--ok)}.n{color:#b9c2cf}.p{color:var(--warn)}
+.dark{background:var(--navy);color:#fff}.dark h1,.dark h2,.dark .t{color:#fff}.dark .lead,.dark .s{color:#b9cbe3}.dark .kick{color:#6fb4ff}.dark .foot{color:#6f86a3}
+</style></head><body>
+
+<!-- 1 COVER -->
+<section class="slide dark" style="justify-content:center;padding:0 80px">
+  <img src="img/kora-logo-white.svg" style="width:260px;margin-bottom:46px" alt="Kora">
+  <div style="font-size:54px;line-height:1.1;font-weight:800;max-width:900px;letter-spacing:-.02em">Dari data nasabah ke tindakan RM<br><span style="color:#6fb4ff">yang terbukti hasilnya</span></div>
+  <div class="lead" style="margin-top:26px">Pengenalan Kora untuk tim Praisindo: posisi, solusi, sistem yang terhubung, dan cara menjualnya.</div>
+  <div style="position:absolute;right:70px;bottom:60px;display:flex;gap:18px;opacity:.9">
+    <div class="ibox navy" style="background:#0a2a52;width:74px;height:74px"><span class="mi" style="font-size:40px;color:#6fb4ff">sensors</span></div>
+    <div class="ibox navy" style="background:#0a2a52;width:74px;height:74px"><span class="mi" style="font-size:40px;color:#6fb4ff">lightbulb</span></div>
+    <div class="ibox navy" style="background:#0a2a52;width:74px;height:74px"><span class="mi" style="font-size:40px;color:#6fb4ff">verified</span></div>
+  </div>
+  <div class="foot"><span>Praisindo · Internal</span><span>2026</span></div>
+</section>
+
+<!-- 2 PENGENALAN -->
+<section class="slide">
+  <div class="kick">Pengenalan</div>
+  <h1>Sinyal data menjadi peluang yang dikerjakan RM</h1>
+  <div class="body" style="justify-content:center">
+    <div class="row" style="align-items:stretch">
+      <div class="card" style="flex:1;text-align:center;padding:34px 22px"><div class="ibox" style="margin:0 auto 18px;width:76px;height:76px"><span class="mi" style="font-size:42px">sensors</span></div><div class="t" style="font-size:22px">1. Deteksi sinyal</div><div class="s" style="font-size:17px">Jatuh tempo, dana menganggur, nasabah tidak aktif, portofolio turun</div></div>
+      <div class="arrow"><span class="mi">arrow_forward</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 22px"><div class="ibox" style="margin:0 auto 18px;width:76px;height:76px"><span class="mi" style="font-size:42px">lightbulb</span></div><div class="t" style="font-size:22px">2. Peluang berprioritas</div><div class="s" style="font-size:17px">RM tahu siapa dihubungi lebih dulu, lewat kanal apa, dengan apa</div></div>
+      <div class="arrow"><span class="mi">arrow_forward</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 22px"><div class="ibox green" style="margin:0 auto 18px;width:76px;height:76px"><span class="mi" style="font-size:42px">fact_check</span></div><div class="t" style="font-size:22px">3. Hasil tercatat</div><div class="s" style="font-size:17px">Setiap tindakan dan jawaban nasabah tersimpan dan bisa dibuktikan</div></div>
+    </div>
+    <div style="margin-top:26px;text-align:center"><span class="chip" style="font-size:16px;padding:9px 18px"><span class="mi" style="font-size:20px">hub</span>Dipasang di atas WMS, CRM, dan sistem bank lain, tanpa menggantikannya</span></div>
+  </div>
+  <div class="foot"><span>Kora</span><span>2</span></div>
+</section>
+
+<!-- 3 MASALAH -->
+<section class="slide">
+  <div class="kick">Masalah</div>
+  <h1>RM kebanjiran data, tetapi hasil kerjanya tidak tercatat</h1>
+  <div class="body">
+    <div class="row" style="flex:1">
+      <div class="col" style="flex:1;justify-content:center;gap:16px">
+        <div class="card row" style="align-items:center;gap:16px"><div class="ibox red"><span class="mi">dns</span></div><div><div class="t">Data tersebar</div><div class="s">Banyak sistem, tidak ada satu pandangan nasabah</div></div></div>
+        <div class="card row" style="align-items:center;gap:16px"><div class="ibox red"><span class="mi">low_priority</span></div><div><div class="t">Prioritas tidak jelas</div><div class="s">Siapa dihubungi dulu dan kapan, diputuskan sendiri</div></div></div>
+        <div class="card row" style="align-items:center;gap:16px"><div class="ibox red"><span class="mi">edit_note</span></div><div><div class="t">Hasil hilang</div><div class="s">Jawaban nasabah tertinggal di catatan bebas</div></div></div>
+      </div>
+      <div class="card soft" style="flex:1.1;display:flex;flex-direction:column;justify-content:center">
+        <div class="t" style="margin-bottom:14px">Titik buta hari ini</div>
+        <div class="row" style="align-items:center;gap:10px;flex-wrap:nowrap">
+          <div style="text-align:center"><div class="ibox navy" style="margin:0 auto 6px"><span class="mi">dashboard</span></div><div class="s" style="margin:0">WMS</div></div>
+          <span class="mi" style="color:#9bb3d1">arrow_forward</span>
+          <div style="text-align:center"><div class="ibox navy" style="margin:0 auto 6px"><span class="mi">notifications</span></div><div class="s" style="margin:0">Notifikasi</div></div>
+          <span class="mi" style="color:#9bb3d1">arrow_forward</span>
+          <div style="text-align:center"><div class="ibox navy" style="margin:0 auto 6px"><span class="mi">support_agent</span></div><div class="s" style="margin:0">RM menanggapi</div></div>
+          <span class="mi" style="color:var(--bad)">more_horiz</span>
+          <div style="text-align:center"><div class="ibox red" style="margin:0 auto 6px"><span class="mi">help_outline</span></div><div class="s" style="margin:0;color:var(--bad);font-weight:600">Tidak tercatat</div></div>
+        </div>
+        <div class="s" style="margin-top:18px;font-size:16px">Notifikasi WMS tidak mencatat apa pun setelah RM menanggapi, dan CRM Praisindo belum mencatat aktivitas RM. <b style="color:var(--navy)">Tanpa catatan, tidak ada pembuktian.</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>3</span></div>
+</section>
+
+<!-- 4 SOLUSI -->
+<section class="slide">
+  <div class="kick">Solusi</div>
+  <h1>Satu siklus tertutup: dari sinyal sampai bukti</h1>
+  <div class="body">
+    <div class="row" style="flex:1;align-items:center;gap:30px">
+      <div style="flex:none;position:relative;width:600px;height:430px">
+        <svg viewBox="0 0 600 430" width="600" height="430" style="position:absolute;left:0;top:0">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#007bff"/></marker></defs>
+          <circle cx="300" cy="215" r="150" fill="none" stroke="#e3ecf7" stroke-width="2" stroke-dasharray="2 8"/>
+          <path d="M338.8 70.1 A150 150 0 0 1 444.9 176.2" fill="none" stroke="#007bff" stroke-width="3.5" marker-end="url(#ah)"/>
+          <path d="M444.9 253.8 A150 150 0 0 1 338.8 359.9" fill="none" stroke="#007bff" stroke-width="3.5" marker-end="url(#ah)"/>
+          <path d="M261.2 359.9 A150 150 0 0 1 155.1 253.8" fill="none" stroke="#007bff" stroke-width="3.5" marker-end="url(#ah)"/>
+          <path d="M155.1 176.2 A150 150 0 0 1 261.2 70.1" fill="none" stroke="#007bff" stroke-width="3.5" marker-end="url(#ah)"/>
+          <text x="300" y="208" text-anchor="middle" font-size="24" font-weight="800" fill="#001933" font-family="Figtree">Hasil yang</text>
+          <text x="300" y="238" text-anchor="middle" font-size="24" font-weight="800" fill="#007bff" font-family="Figtree">terbukti</text>
+        </svg>
+        <div style="position:absolute;left:250px;top:4px;width:100px;text-align:center" class="t">Deteksi</div>
+        <div class="ibox" style="position:absolute;left:274px;top:39px"><span class="mi">sensors</span></div>
+        <div class="ibox" style="position:absolute;left:424px;top:189px"><span class="mi">flag</span></div>
+        <div class="t" style="position:absolute;left:488px;top:204px;width:112px">Prioritaskan</div>
+        <div class="ibox" style="position:absolute;left:274px;top:339px"><span class="mi">call</span></div>
+        <div style="position:absolute;left:230px;top:396px;width:140px;text-align:center" class="t">Tindak lanjut</div>
+        <div class="ibox green" style="position:absolute;left:124px;top:189px"><span class="mi">fact_check</span></div>
+        <div class="t" style="position:absolute;left:0;top:204px;width:112px;text-align:right">Catat hasil</div>
+      </div>
+      <div class="col" style="flex:1;gap:16px">
+        <div class="card row" style="gap:14px;align-items:center"><span class="mi" style="color:var(--brand)">rule</span><div class="t" style="font-size:17px">Aturan diatur tim bisnis sendiri, tanpa programmer</div></div>
+        <div class="card row" style="gap:14px;align-items:center"><span class="mi" style="color:var(--brand)">storage</span><div class="t" style="font-size:17px">Data dari banyak sistem dalam satu tempat</div></div>
+        <div class="card row" style="gap:14px;align-items:center"><span class="mi" style="color:var(--brand)">query_stats</span><div class="t" style="font-size:17px">Hasil kontak RM menunjukkan aturan mana yang berhasil</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>4</span></div>
+</section>
+
+<!-- 5 WORKFLOW -->
+<section class="slide">
+  <div class="kick">Workflow</div>
+  <h1>Dari sinyal sampai hasil dalam satu alur</h1>
+  <div class="body" style="justify-content:center">
+    <div class="row" style="align-items:stretch;gap:10px">
+      <div class="card" style="flex:1;text-align:center;padding:34px 12px"><div class="ibox navy" style="margin:0 auto 14px"><span class="mi">storage</span></div><div class="t" style="font-size:16px">Sumber data</div><div class="s" style="font-size:14px">Core Banking, WMS, CRM, dll.</div></div>
+      <div class="arrow"><span class="mi">chevron_right</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 12px"><div class="ibox" style="margin:0 auto 14px"><span class="mi">rule</span></div><div class="t" style="font-size:16px">Aturan sinyal</div><div class="s" style="font-size:14px">Dicek setiap hari</div></div>
+      <div class="arrow"><span class="mi">chevron_right</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 12px"><div class="ibox" style="margin:0 auto 14px"><span class="mi">lightbulb</span></div><div class="t" style="font-size:16px">Peluang</div><div class="s" style="font-size:14px">Diurutkan dari yang terpenting</div></div>
+      <div class="arrow"><span class="mi">chevron_right</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 12px"><div class="ibox" style="margin:0 auto 14px"><span class="mi">call</span></div><div class="t" style="font-size:16px">Tindak lanjut</div><div class="s" style="font-size:14px">RM menghubungi nasabah (Take Action)</div></div>
+      <div class="arrow"><span class="mi">chevron_right</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 12px"><div class="ibox green" style="margin:0 auto 14px"><span class="mi">fact_check</span></div><div class="t" style="font-size:16px">Hasil kontak</div><div class="s" style="font-size:14px">Jawaban dan alasan nasabah (Outcome)</div></div>
+      <div class="arrow"><span class="mi">chevron_right</span></div>
+      <div class="card" style="flex:1;text-align:center;padding:34px 12px;background:var(--soft);border-color:#bcd8fb"><div class="ibox" style="margin:0 auto 14px;background:#fff"><span class="mi">query_stats</span></div><div class="t" style="font-size:16px">Performa aturan</div><div class="s" style="font-size:14px">Aturan mana yang berhasil</div></div>
+    </div>
+    <svg viewBox="0 0 1168 70" width="100%" height="70" style="margin-top:6px"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#007bff"/></marker></defs>
+      <path d="M1080 6 L1080 46 L260 46 L260 8" fill="none" stroke="#007bff" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah2)"/>
+      <text x="670" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#0058b8">Admin menyempurnakan aturan dari hasil ini</text></svg>
+    <div class="row" style="margin-top:12px;gap:14px">
+      <div class="chip n"><span class="mi" style="font-size:18px">email</span>Permintaan transaksi dikirim lewat email</div>
+      <div class="chip n"><span class="mi" style="font-size:18px">notifications_active</span>Notifikasi ke RM</div>
+      <div class="chip n"><span class="mi" style="font-size:18px">sync_alt</span>Tindakan dan hasil RM dikirim balik ke sistem asal</div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>5</span></div>
+</section>
+
+<!-- 6 ARSITEKTUR -->
+<section class="slide">
+  <div class="kick">Arsitektur dan integrasi</div>
+  <h1>Kora membaca sistem yang ada dan mengirim hasilnya kembali</h1>
+  <div class="body" style="justify-content:center">
+    <div class="row" style="align-items:stretch;gap:0">
+      <div class="card" style="width:330px"><div class="t" style="margin-bottom:12px;display:flex;gap:8px;align-items:center"><span class="mi" style="color:var(--brand)">domain</span>Sistem sumber bank</div>
+        <div class="col" style="gap:8px">
+          <div class="chip n" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">account_balance</span>Core Banking</div>
+          <div class="chip n" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">receipt_long</span>Transaction System</div>
+          <div class="chip n" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">groups</span>CRM</div>
+          <div class="chip n" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">savings</span>WMS</div>
+          <div class="chip n" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">badge</span>Customer Master</div>
+          <div class="chip n" style="border-radius:10px;font-size:15px;padding:9px 12px;border:1.5px dashed #b9c2cf;background:#fff"><span class="mi" style="font-size:19px">health_and_safety</span>Asuransi (opsional)</div>
+        </div></div>
+      <div class="col" style="width:150px;align-items:center;justify-content:center;gap:6px;color:#6b86a8;text-align:center">
+        <div style="font-size:13px;font-weight:700;color:var(--brand-d)">Data masuk</div><span class="mi" style="font-size:40px;color:var(--brand)">east</span><div style="font-size:12px">sambungan langsung atau file</div>
+        <div style="height:20px"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--ok)">Tindakan dan hasil kembali</div><span class="mi" style="font-size:40px;color:var(--ok)">west</span><div style="font-size:12px">kembali ke sumber</div>
+      </div>
+      <div class="card" style="width:330px;background:var(--navy);border-color:var(--navy);color:#fff">
+        <div class="t" style="margin-bottom:12px;color:#fff;display:flex;gap:8px;align-items:center"><span class="mi" style="color:#6fb4ff">hub</span>Kora</div>
+        <div class="col" style="gap:8px">
+          <div class="chip" style="background:#0f3566;color:#cfe3ff;border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">cable</span>Penghubung data standar</div>
+          <div class="chip" style="background:#0f3566;color:#cfe3ff;border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">rule</span>Pengecek aturan sinyal</div>
+          <div class="chip" style="background:#0f3566;color:#cfe3ff;border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">lightbulb</span>Peluang dan Take Action</div>
+          <div class="chip" style="background:#0f3566;color:#cfe3ff;border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">fact_check</span>Hasil kontak dan riwayat respons</div>
+          <div class="chip" style="background:#0f3566;color:#cfe3ff;border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">query_stats</span>Performa dan laporan</div>
+          <div class="chip" style="background:#0f3566;color:#cfe3ff;border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">shield</span>Hak akses dan catatan aktivitas</div>
+        </div></div>
+      <div class="col" style="width:80px;align-items:center;justify-content:center;color:var(--brand)"><span class="mi" style="font-size:40px">east</span></div>
+      <div class="card" style="flex:1"><div class="t" style="margin-bottom:12px;display:flex;gap:8px;align-items:center"><span class="mi" style="color:var(--brand)">groups</span>Pengguna</div>
+        <div class="col" style="gap:8px">
+          <div class="chip" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">support_agent</span>RM</div>
+          <div class="chip" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">supervisor_account</span>Branch Manager</div>
+          <div class="chip" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">campaign</span>Marketing</div>
+          <div class="chip" style="border-radius:10px;font-size:15px;padding:9px 12px"><span class="mi" style="font-size:19px">admin_panel_settings</span>Admin</div>
+          
+        </div></div>
+    </div>
+    <div class="s" style="margin-top:16px;text-align:center;font-size:15px">Kora menampilkan status tiap sistem (tersambung atau tidak, data terbaru atau sudah lama), jadi gangguan diketahui sebelum RM terdampak. Cara mengambil data WMS v1 masih harus dicek.</div>
+  </div>
+  <div class="foot"><span>Kora</span><span>6</span></div>
+</section>
+
+<!-- 7 PLATFORM -->
+<section class="slide">
+  <div class="kick">Platform yang ditawarkan</div>
+  <h1>Aplikasi web untuk semua peran, aplikasi mobile untuk RM</h1>
+  <div class="body">
+    <div class="row" style="flex:1;gap:28px;align-items:stretch">
+      <div class="card" style="flex:1.5;padding:8px 10px">
+        <table class="big">
+          <tr><th>Peran</th><th>Fungsi utama</th><th class="c">Web</th><th class="c">Mobile</th></tr>
+          <tr><td><b>RM</b></td><td>Peluang, tindak lanjut, hasil kontak, Customer 360</td><td class="c"><span class="mi y">check_circle</span></td><td class="c"><span class="mi p">schedule</span></td></tr>
+          <tr><td><b>Branch Manager</b></td><td>Pantau tim dan peluang</td><td class="c"><span class="mi y">check_circle</span></td><td class="c"><span class="mi p">schedule</span></td></tr>
+          <tr><td><b>Marketing</b></td><td>Brief kampanye dan segmen</td><td class="c"><span class="mi y">check_circle</span></td><td class="c"><span class="mi n">remove</span></td></tr>
+          <tr><td><b>Admin</b></td><td>Aturan sinyal, sambungan data, pengguna, catatan aktivitas</td><td class="c"><span class="mi y">check_circle</span></td><td class="c"><span class="mi n">remove</span></td></tr>
+          
+        </table>
+        <div class="row" style="padding:14px 14px 6px;gap:18px;font-size:13px;color:var(--mut)"><span><span class="mi y" style="font-size:16px;vertical-align:-3px">check_circle</span> Tersedia</span><span><span class="mi p" style="font-size:16px;vertical-align:-3px">schedule</span> Dalam rencana</span><span><span class="mi n" style="font-size:16px;vertical-align:-3px">remove</span> Tidak diperlukan</span></div>
+      </div>
+      <div class="col" style="flex:1;gap:14px">
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox green"><span class="mi">desktop_windows</span></div><div><div class="t">Web (tersedia)</div><div class="s">Terang dan gelap, bahasa Inggris dan Indonesia</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center;border-color:#f1d49b;background:var(--warnbg)"><div class="ibox amber"><span class="mi">smartphone</span></div><div><div class="t">Aplikasi mobile untuk RM (rencana)</div><div class="s">Aplikasi sungguhan, bukan tampilan web yang diperkecil. Fokus: peluang, tindak lanjut, hasil kontak</div></div></div>
+        <div class="card soft" style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="t" style="font-size:16px;margin-bottom:6px">Mengapa mobile untuk RM</div><div class="s">RM bekerja di lapangan: peluang dan hasil kontak harus bisa dicatat saat itu juga.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>7</span></div>
+</section>
+
+<!-- 8 TAMPILAN PRODUK -->
+<section class="slide">
+  <div class="kick">Produk nyata</div>
+  <h1>Bukan konsep: aplikasinya sudah berjalan</h1>
+  <div class="body" style="justify-content:center">
+    <div class="row" style="gap:32px;align-items:flex-start">
+      <div style="flex:1"><div class="shot"><img src="img/opps.png"></div><div class="row" style="margin-top:16px;gap:12px;align-items:center"><div class="ibox"><span class="mi">lightbulb</span></div><div><div class="t">Daftar peluang untuk RM</div><div class="s" style="margin:0">Diurutkan dari yang terpenting, tombol Take Action satu klik</div></div></div></div>
+      <div style="flex:1"><div class="shot"><img src="img/c360.png"></div><div class="row" style="margin-top:16px;gap:12px;align-items:center"><div class="ibox"><span class="mi">person_search</span></div><div><div class="t">Customer 360</div><div class="s" style="margin:0">Profil, portofolio, riwayat, dan peluang satu nasabah dalam satu layar</div></div></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora · data demo, nama nasabah fiktif</span><span>8</span></div>
+</section>
+
+<!-- 9 POSISI -->
+<section class="slide">
+  <div class="kick">Posisi Kora</div>
+  <h1>Kora merangkul sistem dari vendor mana pun</h1>
+  <div class="body">
+    <div style="position:relative;flex:1">
+      <svg viewBox="0 0 1168 440" width="1168" height="440" style="position:absolute;left:0;top:0">
+        <defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#007bff"/></marker></defs>
+        <g stroke="#007bff" stroke-width="2.5" fill="none" marker-start="url(#ah3)" marker-end="url(#ah3)">
+          <path d="M282 143 L470 200"/><path d="M282 233 L470 240"/>
+          <path d="M886 73 L704 190"/><path d="M886 157 L704 205"/><path d="M886 241 L704 235"/><path d="M886 325 L704 250"/>
+        </g>
+      </svg>
+      <div style="position:absolute;left:0;top:70px;width:282px"><div class="chip" style="background:var(--navy);color:#fff;margin-bottom:10px"><span class="mi" style="font-size:18px">business</span>Sistem Praisindo</div><div class="col" style="gap:20px"><div class="card row" style="gap:12px;align-items:center;padding:12px 16px;border-color:var(--navy)"><div class="ibox navy" style="width:44px;height:44px"><span class="mi" style="font-size:24px">savings</span></div><div><div class="t" style="font-size:16px">WMS Praisindo</div><div class="s" style="margin:0;font-size:13px">v1, v2, v3</div></div></div><div class="card row" style="gap:12px;align-items:center;padding:12px 16px;border-color:var(--navy)"><div class="ibox navy" style="width:44px;height:44px"><span class="mi" style="font-size:24px">groups</span></div><div><div class="t" style="font-size:16px">CRM Praisindo</div><div class="s" style="margin:0;font-size:13px">v1, v2</div></div></div></div></div>
+      <div style="position:absolute;left:886px;top:0;width:282px"><div class="chip n" style="margin-bottom:10px"><span class="mi" style="font-size:18px">public</span>Sistem vendor lain</div><div class="col" style="gap:14px"><div class="card row" style="gap:12px;align-items:center;padding:12px 16px;border-color:#9db4cf"><div class="ibox" style="width:44px;height:44px"><span class="mi" style="font-size:24px">savings</span></div><div><div class="t" style="font-size:16px">WMS vendor lain</div><div class="s" style="margin:0;font-size:13px">merek apa pun</div></div></div><div class="card row" style="gap:12px;align-items:center;padding:12px 16px;border-color:#9db4cf"><div class="ibox" style="width:44px;height:44px"><span class="mi" style="font-size:24px">groups</span></div><div><div class="t" style="font-size:16px">CRM vendor lain</div><div class="s" style="margin:0;font-size:13px">merek apa pun</div></div></div><div class="card row" style="gap:12px;align-items:center;padding:12px 16px;border-color:#9db4cf"><div class="ibox" style="width:44px;height:44px"><span class="mi" style="font-size:24px">account_balance</span></div><div><div class="t" style="font-size:16px">Core Banking</div><div class="s" style="margin:0;font-size:13px">sistem inti bank</div></div></div><div class="card row" style="gap:12px;align-items:center;padding:12px 16px;border-color:#9db4cf"><div class="ibox" style="width:44px;height:44px"><span class="mi" style="font-size:24px">receipt_long</span></div><div><div class="t" style="font-size:16px">Sistem transaksi</div><div class="s" style="margin:0;font-size:13px">dan sistem lainnya</div></div></div></div></div>
+      <div style="position:absolute;left:470px;top:150px;width:234px;height:140px;border-radius:24px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,25,51,.25)"><img src="img/kora-logo-white.svg" style="width:120px;margin-bottom:10px"><div style="font-size:14px;color:#b9cbe3;text-align:center;line-height:1.35">Satu lapisan tindakan<br>untuk semua sistem</div></div>
+      <div style="position:absolute;left:470px;top:330px;width:234px;text-align:center"><span class="mi" style="font-size:34px;color:var(--brand)">sync_alt</span><div class="s" style="margin:0;font-size:14px">Membaca data dari sistem,<br>mengirim hasil RM kembali</div></div>
+      <div class="chip" style="position:absolute;left:0;bottom:6px;font-size:15px;padding:9px 18px"><span class="mi" style="font-size:20px">support_agent</span>Dipakai RM, Branch Manager, Marketing, dan Admin</div>
+      <div class="chip ok" style="position:absolute;right:0;bottom:6px;font-size:15px;padding:9px 18px"><span class="mi" style="font-size:20px">check_circle</span>Tidak ada sistem yang diganti</div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>9</span></div>
+</section>
+
+<!-- 10 SKENARIO BANK -->
+<section class="slide">
+  <div class="kick">Skenario bank</div>
+  <h1>Apa pun kombinasi sistem bank, Kora punya jalur masuk</h1>
+  <div class="body">
+    <div class="row" style="flex:none;gap:12px;align-items:stretch;margin-top:auto">
+      <!-- A -->
+      <div class="card col" style="flex:1;padding:16px 14px;gap:8px;align-items:center;text-align:center">
+        <div class="t" style="font-size:16px">Bank Aurora</div><span class="chip n">Tipe A · prioritas 3</span>
+        <div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">WMS v1</div><div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">CRM v2</div>
+        <span class="mi" style="color:var(--brand);margin:6px 0">south</span>
+        <div class="chip" style="background:var(--navy);color:#fff;width:100%;justify-content:center">Kora</div>
+        <div class="s" style="font-size:14px">Penghubung ke CRM v2 dan WMS v1. Sedang uji coba naik ke WMS v3.</div>
+        <span class="chip warn" style="margin-top:10px">Cek akses data dulu</span>
+      </div>
+      <!-- B -->
+      <div class="card col" style="flex:1;padding:16px 14px;gap:8px;align-items:center;text-align:center">
+        <div class="t" style="font-size:16px">Bank Bima</div><span class="chip n">Tipe B · prioritas 2</span>
+        <div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">WMS v2</div><div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">CRM v1</div>
+        <span class="mi" style="color:var(--brand);margin:6px 0">south</span>
+        <div class="chip" style="background:var(--navy);color:#fff;width:100%;justify-content:center">Kora</div>
+        <div class="s" style="font-size:14px">WMS v2 lewat sambungan langsung atau file, plus penghubung CRM v1.</div>
+        <span class="chip ok" style="margin-top:10px">Siap dimulai</span>
+      </div>
+      <!-- C -->
+      <div class="card col" style="flex:1;padding:16px 14px;gap:8px;align-items:center;text-align:center">
+        <div class="t" style="font-size:16px">Bank Cakra</div><span class="chip n">Tipe C · prioritas 4</span>
+        <div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">WMS vendor lain</div><div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">CRM v2</div>
+        <span class="mi" style="color:var(--brand);margin:6px 0">south</span>
+        <div class="chip" style="background:var(--navy);color:#fff;width:100%;justify-content:center">Kora</div>
+        <div class="s" style="font-size:14px">Penghubung file standar + CRM v2. Membuktikan Kora bisa dipakai tanpa WMS Praisindo.</div>
+        <span class="chip" style="margin-top:10px">Bukti: bisa tanpa WMS Praisindo</span>
+      </div>
+      <!-- D -->
+      <div class="card col" style="flex:1;padding:16px 14px;gap:8px;align-items:center;text-align:center">
+        <div class="t" style="font-size:16px">Bank Dharma</div><span class="chip n">Tipe D · prioritas 1</span>
+        <div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">WMS v2 → v3</div><div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">CRM v2</div>
+        <span class="mi" style="color:var(--brand);margin:6px 0">south</span>
+        <div class="chip" style="background:var(--navy);color:#fff;width:100%;justify-content:center">Kora</div>
+        <div class="s" style="font-size:14px">WMS v2 sekarang, pindah ke v3 saat naik. Struktur data v3 sama, jadi tidak perlu pekerjaan tambahan.</div>
+        <span class="chip ok" style="margin-top:10px">Siap dimulai</span>
+      </div>
+      <!-- E -->
+      <div class="card col" style="flex:1;padding:16px 14px;gap:8px;align-items:center;text-align:center">
+        <div class="t" style="font-size:16px">Bank Elang</div><span class="chip n">Tipe E · prioritas 5</span>
+        <div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">WMS vendor lain</div><div class="chip n" style="width:100%;justify-content:center;font-size:15px;padding:9px 12px">CRM vendor lain</div>
+        <span class="mi" style="color:var(--brand);margin:6px 0">south</span>
+        <div class="chip" style="background:var(--navy);color:#fff;width:100%;justify-content:center">Kora</div>
+        <div class="s" style="font-size:14px">Hanya penghubung file atau sambungan standar. Membuktikan Kora bisa berdiri sendiri.</div>
+        <span class="chip n" style="margin-top:10px">Menyusul</span>
+      </div>
+    </div>
+    <div class="row" style="margin-top:20px;margin-bottom:auto;align-items:center;gap:10px"><span class="chip" style="font-size:14px"><span class="mi" style="font-size:18px">flag</span>Urutan usulan: D dan B dulu (data paling siap), lalu A (sejalan dengan uji coba WMS v3), C (bukti tanpa WMS Praisindo), E terakhir</span><span class="s" style="font-size:12px;margin:0 0 0 auto">Nama bank adalah nama contoh</span></div>
+  </div>
+  <div class="foot"><span>Kora</span><span>10</span></div>
+</section>
+
+<!-- 11 KOMPETITOR -->
+<section class="slide">
+  <div class="kick">Kompetitor</div>
+  <h1>Belum ada pilihan yang mencatat hasil sampai terbukti</h1>
+  <div class="body">
+    <div class="card" style="padding:8px 10px">
+      <table class="big">
+        <tr><th style="width:34%">Kemampuan</th><th class="c">CRM umum</th><th class="c">Laporan buatan sendiri (BI)</th><th class="c">Fitur bawaan WMS</th><th class="c">Proses manual</th><th class="c" style="background:var(--soft);color:var(--brand-d)">Kora</th></tr>
+        <tr><td>Membaca data dari banyak sistem</td><td class="c"><span class="mi p">remove_circle_outline</span></td><td class="c"><span class="mi y">check_circle</span></td><td class="c"><span class="mi y">check_circle</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c" style="background:var(--soft2)"><span class="mi y">check_circle</span></td></tr>
+        <tr><td>Peluang berprioritas untuk RM</td><td class="c"><span class="mi p">remove_circle_outline</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi p">remove_circle_outline</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c" style="background:var(--soft2)"><span class="mi y">check_circle</span></td></tr>
+        <tr><td>Aturan diatur tim bisnis, tanpa programmer</td><td class="c"><span class="mi p">remove_circle_outline</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c" style="background:var(--soft2)"><span class="mi y">check_circle</span></td></tr>
+        <tr><td>Hasil kontak RM tercatat rapi</td><td class="c"><span class="mi p">remove_circle_outline</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c" style="background:var(--soft2)"><span class="mi y">check_circle</span></td></tr>
+        <tr><td>Bukti aturan mana yang berhasil</td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c"><span class="mi n">cancel</span></td><td class="c" style="background:var(--soft2)"><span class="mi y">check_circle</span></td></tr>
+        </table>
+    </div>
+    <div class="row" style="margin-top:12px;gap:18px;font-size:13px;color:var(--mut);align-items:center"><span style="white-space:nowrap"><span class="mi y" style="font-size:16px;vertical-align:-3px">check_circle</span> Ada</span><span style="white-space:nowrap"><span class="mi p" style="font-size:16px;vertical-align:-3px">remove_circle_outline</span> Sebagian, tergantung produk</span><span style="white-space:nowrap"><span class="mi n" style="font-size:16px;vertical-align:-3px">cancel</span> Umumnya tidak ada</span></div><div class="s" style="margin-top:10px;font-size:14px"><span>WMS sudah bisa membaca sistem lain dan punya aturan serta notifikasi; yang belum ada adalah mencatat hasil setelah RM menanggapi. Perbandingan per kategori, belum diverifikasi per produk.</span></div>
+  </div>
+  <div class="foot"><span>Kora</span><span>11</span></div>
+</section>
+
+<!-- 12 BENEFIT -->
+<section class="slide">
+  <div class="kick">Benefit</div>
+  <h1>Nilai untuk klien, dan nilai untuk Praisindo</h1>
+  <div class="body">
+    <div class="row" style="flex:1;gap:24px;align-items:stretch">
+      <div class="col" style="flex:1;gap:12px"><div class="chip" style="align-self:flex-start;font-size:15px"><span class="mi" style="font-size:20px">account_balance</span>Untuk bank (klien)</div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox"><span class="mi">support_agent</span></div><div><div class="t">RM lebih terarah</div><div class="s">Tahu siapa dihubungi, kapan, dan lewat apa</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox"><span class="mi">insights</span></div><div><div class="t">Manajemen melihat buktinya</div><div class="s">Berapa peluang dibuat, ditindaklanjuti, dan jadi transaksi</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox"><span class="mi">policy</span></div><div><div class="t">Mudah diperiksa</div><div class="s">Setiap tindakan RM tercatat lengkap dengan alasan dan waktunya</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox"><span class="mi">hearing</span></div><div><div class="t">Nasabah didengar</div><div class="s">Alasan "nanti saja" menjadi saran jam dan kanal berikutnya</div></div></div>
+      </div>
+      <div class="col" style="flex:1;gap:12px"><div class="chip" style="align-self:flex-start;font-size:15px;background:var(--navy);color:#fff"><span class="mi" style="font-size:20px">business</span>Untuk Praisindo</div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox navy"><span class="mi">extension</span></div><div><div class="t">Alasan naik ke WMS terbaru</div><div class="s">Klien WMS v1 dan v2 punya alasan nyata untuk naik ke v3</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox navy"><span class="mi">door_front</span></div><div><div class="t">Pintu ke bank yang tidak memakai WMS Praisindo</div><div class="s">Kora bisa dipasang di bank seperti Cakra dan Elang</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox navy"><span class="mi">sync</span></div><div><div class="t">Data yang belum dimiliki sistem lain</div><div class="s">Hasil setelah RM menanggapi nasabah belum dicatat WMS maupun CRM</div></div></div>
+        <div class="card row" style="gap:14px;align-items:center"><div class="ibox navy"><span class="mi">leaderboard</span></div><div><div class="t">Perbandingan antar-bank</div><div class="s">Data gabungan tanpa nama bank, sesuai klausul data</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>12</span></div>
+</section>
+
+<!-- 13 MODEL BISNIS -->
+<section class="slide">
+  <div class="kick">Bisnis Praisindo</div>
+  <h1>Dari uji coba berbayar ringan ke pendapatan berulang per RM</h1>
+  <div class="body">
+    <div class="row" style="flex:1;gap:26px;align-items:stretch">
+      <div class="col" style="flex:1.2;justify-content:flex-end;gap:0;height:350px">
+        <div style="display:flex;align-items:flex-end;gap:14px;height:350px">
+          <div class="card col" style="flex:1;height:42%;justify-content:center;text-align:center;background:var(--soft);border-color:#bcd8fb;padding:12px"><span class="mi" style="color:var(--brand);margin:0 auto">rocket_launch</span><div class="t" style="font-size:16px">Uji coba</div><div class="s" style="font-size:13px;margin:0">Biaya kecil, dipotong dari kontrak</div></div>
+          <div class="card col" style="flex:1;height:62%;justify-content:center;text-align:center;background:var(--soft);border-color:#9cc8fa;padding:12px"><span class="mi" style="color:var(--brand);margin:0 auto">badge</span><div class="t" style="font-size:16px">Biaya per RM</div><div class="s" style="font-size:13px;margin:0">Pendapatan tumbuh bersama jumlah RM</div></div>
+          <div class="card col" style="flex:1;height:82%;justify-content:center;text-align:center;background:var(--navy);border-color:var(--navy);padding:12px"><span class="mi" style="color:#6fb4ff;margin:0 auto">cable</span><div class="t" style="font-size:16px;color:#fff">Penghubung data standar</div><div class="s" style="font-size:13px;margin:0;color:#b9cbe3">Produk jadi, bukan proyek</div></div>
+          <div class="card col" style="flex:1;height:100%;justify-content:center;text-align:center;padding:12px"><span class="mi" style="color:var(--brand);margin:0 auto">trending_up</span><div class="t" style="font-size:16px">Tambahan</div><div class="s" style="font-size:13px;margin:0">Modul dan layanan baru</div></div>
+        </div>
+      </div>
+      <div class="col" style="flex:1;gap:12px;justify-content:center">
+        <div class="t" style="font-size:16px;color:var(--brand-d)">Penguat penjualan</div>
+        <div class="card row" style="gap:12px;align-items:center;padding:14px 16px"><span class="mi" style="color:var(--brand)">verified</span><div><div class="t" style="font-size:16px">Bukti dalam 90 hari</div><div class="s" style="margin:0;font-size:13px">Tiga ukuran keberhasilan disepakati sebelum mulai, hasil dilaporkan apa adanya</div></div></div>
+        <div class="card row" style="gap:12px;align-items:center;padding:14px 16px"><span class="mi" style="color:var(--brand)">calculate</span><div><div class="t" style="font-size:16px">Kalkulator nilai</div><div class="s" style="margin:0;font-size:13px">Jumlah RM dan dana kelolaan menjadi perkiraan manfaat, diisi dari data uji coba</div></div></div>
+        <div class="card row" style="gap:12px;align-items:center;padding:14px 16px"><span class="mi" style="color:var(--brand)">dashboard</span><div><div class="t" style="font-size:16px">Satu halaman untuk direksi</div><div class="s" style="margin:0;font-size:13px">Papan skor peluang per tim</div></div></div>
+        <div class="card row" style="gap:12px;align-items:center;padding:14px 16px"><span class="mi" style="color:var(--brand)">gavel</span><div><div class="t" style="font-size:16px">Catatan aktivitas untuk kepatuhan</div><div class="s" style="margin:0;font-size:13px">Siapa melakukan apa dan kapan, memudahkan pemeriksaan</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Kora · tahun pertama adalah pembuktian, harga belum ditetapkan</span><span>13</span></div>
+</section>
+
+<!-- 14 KEKURANGAN -->
+<section class="slide">
+  <div class="kick">Kekurangan dan cara mengatasinya</div>
+  <h1>Kami jujur soal batasnya, dan sudah punya cara menutupnya</h1>
+  <div class="body">
+    <div class="card" style="padding:6px 10px">
+      <table class="big">
+        <tr><th style="width:5%"></th><th style="width:40%">Keterbatasan</th><th>Langkah penutup</th></tr>
+        <tr><td><span class="mi" style="color:var(--warn)">cable</span></td><td><b>Data bergantung pada sambungan ke sistem bank</b></td><td>Penghubung standar; status tiap sistem terlihat di Kora</td></tr>
+        <tr><td><span class="mi" style="color:var(--warn)">search</span></td><td><b>Cara mengambil data WMS v1 belum dipastikan</b></td><td>Dicek lebih dulu di bank tipe A sebelum uji coba</td></tr>
+        <tr><td><span class="mi" style="color:var(--warn)">smartphone</span></td><td><b>Aplikasi mobile belum ada</b></td><td>Aplikasi mobile RM direncanakan; versi web sudah bisa dipakai untuk uji coba</td></tr>
+        <tr><td><span class="mi" style="color:var(--warn)">speed</span></td><td><b>Belum diuji di skala besar</b></td><td>Uji coba terbatas di satu tim, lalu diperluas bertahap</td></tr>
+        <tr><td><span class="mi" style="color:var(--warn)">gavel</span></td><td><b>Riwayat respons nasabah perlu persetujuan bagian kepatuhan bank</b></td><td>Alasan dipilih dari daftar baku, tanpa teks bebas; minta persetujuan sebelum dipakai nyata</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Kora</span><span>14</span></div>
+</section>
+
+<!-- 15 LANGKAH -->
+<section class="slide dark">
+  <div class="kick">Langkah berikut</div>
+  <h1>Mulai dengan uji coba 90 hari di satu tim</h1>
+  <div class="body" style="justify-content:center">
+    <div class="row" style="gap:16px;align-items:stretch">
+      <div class="card" style="flex:1;background:#0a2a52;border-color:#16467f"><div class="chip" style="background:#16467f;color:#cfe3ff">Hari 0 sampai 30</div><div class="ibox navy" style="background:#16467f;margin:16px 0 10px"><span class="mi" style="color:#6fb4ff">cable</span></div><div class="t">Sambungkan data</div><div class="s">Cek sistem sumber, pasang penghubung data, dan sepakati 3 ukuran keberhasilan</div></div>
+      <div class="arrow"><span class="mi" style="color:#6fb4ff">arrow_forward</span></div>
+      <div class="card" style="flex:1;background:#0a2a52;border-color:#16467f"><div class="chip" style="background:#16467f;color:#cfe3ff">Hari 31 sampai 60</div><div class="ibox navy" style="background:#16467f;margin:16px 0 10px"><span class="mi" style="color:#6fb4ff">support_agent</span></div><div class="t">RM bekerja dengan Kora</div><div class="s">Peluang, tindak lanjut, dan hasil kontak dicatat setiap hari</div></div>
+      <div class="arrow"><span class="mi" style="color:#6fb4ff">arrow_forward</span></div>
+      <div class="card" style="flex:1;background:#0a2a52;border-color:#16467f"><div class="chip" style="background:#16467f;color:#cfe3ff">Hari 61 sampai 90</div><div class="ibox navy" style="background:#16467f;margin:16px 0 10px"><span class="mi" style="color:#6fb4ff">verified</span></div><div class="t">Laporan bukti</div><div class="s">Hasil dilaporkan apa adanya, lalu keputusan lanjut atau tidak</div></div>
+    </div>
+    <div style="margin-top:34px;display:flex;gap:14px;align-items:center"><span class="chip" style="background:#fff;color:var(--navy);font-size:17px;padding:12px 22px"><span class="mi">flag</span>Keputusan hari ini: bank mana yang menjadi uji coba pertama</span></div>
+  </div>
+  <div class="foot"><span>Praisindo · Internal</span><span>15</span></div>
+</section>
+</body></html>

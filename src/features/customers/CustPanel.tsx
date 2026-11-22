@@ -17,7 +17,7 @@ import { agoLabel, dueLabel, idr } from '../../domain/data/format.ts';
 import type { Activity, Customer, SeedData } from '../../domain/data/types.ts';
 import { CHINT } from '../../domain/home/schedule.ts';
 import { aTitle } from '../../domain/home/util.ts';
-import { engOf, lastEng } from '../../domain/marketing/audience.ts';
+import { engOf, lastEng } from '../../domain/engagement.ts';
 import { kyc } from '../../domain/rx/engine.ts';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';

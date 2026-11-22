@@ -81,7 +81,7 @@ describe('user menu', () => {
     const text = (id: string) => within(m).getByTestId(id).textContent!.replace(/^[a-z_]+(?=[A-Z])/, ''); // the icon name comes first
     expect(text('prefs-open')).toBe('My preferences');
     expect(text('mylog')).toBe('Activity history'); expect(text('logout')).toBe('Sign out');
-    expect(ROLE_KEYS.every((k) => within(m).getByTestId('role-' + k))).toBe(true); expect(within(m).getAllByRole('menuitemradio')).toHaveLength(4);   // six until 2026-10-30 (RL-01)
+    expect(ROLE_KEYS.every((k) => within(m).getByTestId('role-' + k))).toBe(true); expect(within(m).getAllByRole('menuitemradio')).toHaveLength(3);   // six until 2026-10-30 (RL-01), four until 2026-11-20 (Marketing removed)
     expect(m.querySelector('.rh')!.textContent).toContain('Switch demo role');
     expect(within(m).getByTestId('logout').className).toContain('danger');
   });

@@ -83,15 +83,15 @@ describe('Profile card fields (PC-01, PC-05)', () => {
   it('[PC-01] internal user: position and role to everyone; NIK for adm.users and the own card; branch and team for team viewers and the own card; status for adm.users; the system is only a label', () => {
     const a = { name: 'Andi Wijaya', role: 'rm' }, base = { name: 'Andi Wijaya', roleKey: 'rm', position: 'Senior Relationship Manager' };
     expect(profileFields(a, U, { role: 'rm', name: 'Maya Putri' })).toEqual(base);                                                           // another RM: the same
-    expect(profileFields(a, U, { role: 'rm', name: 'Andi Wijaya' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01' });   // own card
-    expect(profileFields(a, U, { role: 'sup', name: 'Yohanes Setiawan' })).toEqual({ ...base, branch: 'Jakarta Selatan', team: 'TEAM-JKT-01' });   // supervisor: branch and team, no NIK, no status
+    expect(profileFields(a, U, { role: 'rm', name: 'Andi Wijaya' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', certs: true });   // own card (the certifications of an RM, VC-01)
+    expect(profileFields(a, U, { role: 'sup', name: 'Yohanes Setiawan' })).toEqual({ ...base, branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', certs: true });   // supervisor: branch and team, no NIK, no status
     // the Approver (position and role only) and Auditor (branch and team) lines were removed with the roles on 2026-10-30 (RL-01)
-    expect(profileFields(a, U, { role: 'adm', name: 'Fikri Ramadhan' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', status: 'active' });
+    expect(profileFields(a, U, { role: 'adm', name: 'Fikri Ramadhan' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', status: 'active', certs: true });
     expect(profileFields({ name: 'Dewi Lestari', role: 'rm' }, inactive, { role: 'adm', name: 'Fikri Ramadhan' }).status).toBe('inactive');
     expect(profileFields({ name: '', role: 'sys' }, U, { role: 'adm', name: 'Fikri Ramadhan' })).toEqual({ name: '', system: true });
-    expect(profileFields({ name: 'Someone New', role: 'mkt' }, U, { role: 'adm', name: 'Fikri Ramadhan' })).toEqual({ name: 'Someone New', roleKey: 'mkt' });   // not in the directory: only what the event says
+    expect(profileFields({ name: 'Someone New', role: 'adm' }, U, { role: 'adm', name: 'Fikri Ramadhan' })).toEqual({ name: 'Someone New', roleKey: 'adm' });   // not in the directory: only what the event says
     expect(profileFields({ name: 'Ratih Anggraeni', role: 'mkt' }, U, { role: 'adm', name: 'Fikri Ramadhan' }).team).toBeUndefined();         // a user without a team: no team row
-    for (const v of ['rm', 'sup', 'adm'] as const) expect(keys(profileFields(a, U, { role: v, name: 'Fikri Ramadhan' })).filter((k) => !['name', 'roleKey', 'position', 'nik', 'branch', 'team', 'status'].includes(k))).toEqual([]);   // no phone, email, photo
+    for (const v of ['rm', 'sup', 'adm'] as const) expect(keys(profileFields(a, U, { role: v, name: 'Fikri Ramadhan' })).filter((k) => !['name', 'roleKey', 'position', 'nik', 'branch', 'team', 'status', 'certs'].includes(k))).toEqual([]);   // no phone, email, photo
   });
   it('[PC-05] customer: name and segment for everyone; the rest and the link for cust.view in scope; the NIK is masked and derived from the id', () => {
     const c = createSeed().CUS[0]!;   // CUS-0001 Budi Santoso, Priority, RM Andi Wijaya
@@ -99,7 +99,6 @@ describe('Profile card fields (PC-01, PC-05)', () => {
     expect(customerFields(c, { role: 'rm', name: 'Andi Wijaya' }).href).toBe('#/customers/CUS-0001');
     expect(customerFields(c, { role: 'rm', name: 'Maya Putri' })).toEqual({ name: 'Budi Santoso', seg: 'Priority' });                 // another RM: the customer is not in scope
     expect(keys(customerFields(c, { role: 'sup', name: 'Yohanes Setiawan' })).includes('href')).toBe(true);                         // the supervisor's team
-    expect(keys(customerFields(c, { role: 'mkt', name: 'Ratih Anggraeni' })).includes('href')).toBe(true);                          // marketing sees all customers
     for (const r of ['adm'] as const) expect(customerFields(c, { role: r, name: 'x' })).toEqual({ name: 'Budi Santoso', seg: 'Priority' });   // no cust.view
     expect(demoCustNik('CUS-0001')).toBe(demoCustNik('CUS-0001')); expect(demoCustNik('CUS-0001')).toMatch(/^\d{16}$/); expect(demoCustNik('CUS-0001')).not.toBe(demoCustNik('CUS-0002'));
     expect(maskNik('3173101234567890')).toBe('3173••••••••7890');

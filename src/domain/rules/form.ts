@@ -2,6 +2,7 @@
 import type { RoleKey } from '../roles/roles.ts';
 import type { RxWeights } from '../rx/weights.ts';
 import { SR_CAND, srClone, srGroupNew, srLeafNew, type SrRule } from './model.ts';
+import { defaultAreas } from '../areas/areas.ts';
 import { srForm, type SrFormState } from './validate.ts';
 import { srWork } from './workflow.ts';
 
@@ -21,6 +22,7 @@ export function srInit(id: string | null, c: { rules: readonly SrRule[]; role: R
     touched: false, full: false, err: '', busy: false, done: '', flood: false, conflict: false,
     hs: [], hi: -1, note2: '', logicNote: null, orderNote: false, mn: '', fp: null, ctx: { tips: true, act: true, int: true, chk: true }, focus: '', tipsAll: false, rdy: false,
   };
+  S.areas = b.areas && b.areas.length ? [...b.areas] : (r ? ['all'] : defaultAreas(c.role, c.actor));   // rule AR-02: a new rule of an RM or a Branch Manager is in their area, of the Administrator in every area
   if (b.rc) S.rc = srClone(b.rc);
   if (b.scope) S.scope = srClone(b.scope); if (b.relationBlocks) S.relationBlocks = srClone(b.relationBlocks); if (b.anyOf) S.anyOf = srClone(b.anyOf);   // rules PE-01, PE-11
   S.hs = [JSON.stringify(S.tree)]; S.hi = 0; S.base = JSON.stringify(srForm(S));

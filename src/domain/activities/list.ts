@@ -4,7 +4,7 @@ import { diff } from '../data/dates.ts';
 import { oTitle } from '../data/format.ts';
 import type { Activity, Customer, Opportunity } from '../data/types.ts';
 import { aTitle } from '../home/util.ts';
-import { pctOf } from '../marketing';
+import { pctOf } from '../ids.ts';
 import type { Lang } from '../../i18n';
 import { inScope, type AccessFlags } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';

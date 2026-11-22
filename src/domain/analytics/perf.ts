@@ -1,6 +1,5 @@
 // Performance model (prototype section 10): one calculation layer shared by Analytics, Reports and their exports.
 // Every global of the prototype (role, session, scenario flags, RXSEL / RXDEC, the language, the clock) arrives in PerfEnv.
-import type { MktStore } from '../marketing/seed.ts';
 import { translate, type Lang } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat.ts';
@@ -27,7 +26,6 @@ export interface PerfEnv {
   active: ReadonlySet<string>;
   seed: SeedData; rxsel: Readonly<Record<string, RxSel>>; rxdec: Readonly<Record<string, RxDec>>; rxEnv: RxEnv;
   /** Marketing records (segments, briefs, requests); only the Marketing kit exports read them. */
-  mkt?: MktStore;
   /** The execution requests (a confirmed one has moved money): the portfolio of a customer export reads them (rule DA-02). */
   reqs?: readonly import('../execution/request.ts').ExecutionRequest[];
   /** Wall clock for the "generated" stamp (local time of the browser). */

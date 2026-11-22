@@ -7,7 +7,7 @@ import { openQa } from './helpers/shell';
 
 type Plan = { kind: 'load' | 'skip'; role: string; hash: string; tab?: string; signature: string[] };
 const plan = JSON.parse(readFileSync('baseline/golden/scenarios-m8.json', 'utf8')) as Record<string, Plan>;
-const USER: Record<string, string> = { rm: 'andi.wijaya', sup: 'yohanes.setiawan', mkt: 'ratih.anggraeni' };
+const USER: Record<string, string> = { rm: 'andi.wijaya', sup: 'yohanes.setiawan' };
 
 async function signIn(page: Page, user: string) {
   await page.goto('/#/home');
@@ -90,7 +90,7 @@ test('customer 360: the trend chart is drawn, Portfolio draws both charts and th
 });
 
 test('customer 360: the Transactions table searches, filters with a stat card and keeps its rows after a search is cleared', async ({ page }) => {
-  await signIn(page, 'ratih.anggraeni');
+  await signIn(page, 'yohanes.setiawan');
   await page.evaluate(() => { location.hash = '#/customers/CUS-0001'; });
   await expect(page.locator('.c3l')).toBeVisible({ timeout: 15000 });
   await page.getByRole('tab', { name: /^Transactions/ }).click();

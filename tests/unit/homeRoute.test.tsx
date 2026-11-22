@@ -35,7 +35,7 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 const settle = async (ms: number) => { await act(async () => { vi.advanceTimersByTime(ms); }); };
 
 describe('home route', () => {
-  for (const [role, name, kpis] of [['rm', 'Andi Wijaya', 4], ['sup', 'Yohanes Setiawan', 4], ['mkt', 'Ratih Anggraeni', 4], ['adm', 'Fikri Ramadhan', 4]] as const) {
+  for (const [role, name, kpis] of [['rm', 'Andi Wijaya', 4], ['sup', 'Yohanes Setiawan', 4], ['adm', 'Fikri Ramadhan', 4]] as const) {
     it(`${role}: the Home loads inside the shell with its four KPIs and the route marker`, async () => {
       signIn(role, name); const { container } = render(<Shell at="/home" />);
       await settle(700);

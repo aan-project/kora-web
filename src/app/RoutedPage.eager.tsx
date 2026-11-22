@@ -6,8 +6,6 @@ import { HomePage } from '../features/home/HomePage';
 import { RuleDetailPage } from '../features/rules/RuleDetailPage';
 import { RuleEditorPage } from '../features/rules/RuleEditorPage';
 import { RulesRoute } from '../features/rules/RulesListPage';
-import { MarketingRoute } from '../features/marketing/MarketingPage';
-import { BriefFormRoute, RequestPageRoute, SegmentFormRoute } from '../features/marketing/MarketingFormPages';
 import { BrandingRoute } from '../features/admin/BrandingPage';
 import { UsersRoute } from '../features/admin/UsersPage';
 import { DetectionRoute, IntegrationRoute, LogPolicyRoute, ScoringRoute } from '../features/admin/RulesCfgPage';
@@ -31,7 +29,7 @@ import type { PageInfo } from './routing/RouteGate';
 
 const BODY: Record<PageKey, (id: string) => ReactNode> = {
   design: (id) => <DesignRoute id={id} />, home: () => <HomePage />, opp: () => <OppListRoute />, oppd: (id) => <OppDetailPage id={id} />, cust: () => <CustListRoute />, custd: (id) => <Cust360Page id={id} />,
-  act: () => <ActListRoute />, an: () => <AnalyticsRoute />, mkt: () => <MarketingRoute />, mktseg: (id) => <SegmentFormRoute id={id} />, mktbrief: (id) => <BriefFormRoute id={id} />, mktreq: (id) => <RequestPageRoute id={id} />, brand: () => <BrandingRoute />, rules: () => <RulesRoute />, ruled: (id) => <RuleDetailPage id={id} />,
+  act: () => <ActListRoute />, an: () => <AnalyticsRoute />, brand: () => <BrandingRoute />, rules: () => <RulesRoute />, ruled: (id) => <RuleDetailPage id={id} />,
   rulee: (id) => <RuleEditorPage id={id} />, users: () => <UsersRoute />, scoring: () => <ScoringRoute />, catalog: () => <ProductsRoute />, catalogd: (id) => <ProductDetailPage id={id} />, detection: () => <DetectionRoute />,
   logpolicy: () => <LogPolicyRoute />, integration: (id) => <IntegrationRoute id={id} />, intform: (id) => <IntegrationRoute id={id} />, audit: () => <AuditRoute />, mylog: () => <MyLogRoute />, reports: () => <ReportsRoute />, repcfg: (id) => <ReportsRoute id={id} />, help: (id) => <HelpRoute id={id} />, helpd: (id) => <HelpRoute id={id} />, issues: (id) => <IssuesRoute id={id} />, issuesd: (id) => <IssuesRoute id={id} />,
 };

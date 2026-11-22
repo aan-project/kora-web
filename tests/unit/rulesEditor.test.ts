@@ -55,7 +55,7 @@ const cmp = (got: Step, want: Step) => {
   expect(got.toasts).toEqual(want.toasts.filter((x) => !x[0].startsWith('Signed in as')));  // the capture picked up one late sign-in toast expect(got.uid).toBe(want.uid); expect(got.targets).toEqual(want.targets); expect(got.groups).toEqual(want.groups);
 };
 
-describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(64); }); });
+describe('golden provenance', () => { it('oracle, no page errors', () => { expect(g.meta.pageErrors).toEqual([]); expect(g.cases.length).toBe(58); }); });
 describe('editor operations equal the oracle', () => {
   g.cases.forEach((c, i) => {
     it(`${i} ${c.lang} ${c.role} ${c.id || 'new'} ${c.ops.slice(0, 4).map((o) => o[0] + (o[1] !== undefined && typeof o[1] === 'string' ? ':' + o[1] : '')).join(',')} (${c.ops.length} steps)`, () => {

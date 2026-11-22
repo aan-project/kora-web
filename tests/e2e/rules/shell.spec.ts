@@ -1,8 +1,8 @@
 // Rule guards (browser): sidebar, avatar menu, navigation. Ids: docs/design-system/rules-register.md. A failing test here means a rule is broken: do not weaken it.
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
-const HOME2: Record<string, string> = { rm: '#/opportunities', sup: '#/analytics', mkt: '#/customers', adm: '#/design' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
+const HOME2: Record<string, string> = { rm: '#/opportunities', sup: '#/analytics', adm: '#/design' };
 async function start(page: Page, role: string, hash = '#/home', vp = { width: 1440, height: 900 }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => {

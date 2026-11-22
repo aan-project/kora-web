@@ -5,6 +5,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, unknown>>;
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
 
 function watch(page: Page) {
   const bad: string[] = [];
@@ -39,7 +40,7 @@ for (const role of Object.keys(gold)) {
     }
 
     // table interactions: every table kit page toggles each column in its Columns drawer, switches tabs and pages
-    for (const key of ['rules', 'marketing', 'customers', 'activities', 'analytics'].filter((k) => keys.includes(k))) {
+    for (const key of ['rules', 'customers', 'activities', 'analytics'].filter((k) => keys.includes(k))) {
       const from = bad.length;
       await go(page, '#/' + key);
       for (const tab of await page.getByRole('tab').all()) { await tab.click({ timeout: 3000 }).catch(() => undefined); await page.waitForTimeout(300); }

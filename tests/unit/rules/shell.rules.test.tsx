@@ -36,21 +36,20 @@ describe('shell and sidebar', () => {
   it('[SB-13] no divider between groups when expanded (12px gap); the divider shows when collapsed', () => {
     expect(css).toContain('.ng+.ng{margin-top:12px}'); expect(has('.coll .ng+.ng', 'border-top:1px solid var(--color-border-neutral-subtle)')).toBe(true);
   });
-  it('[SB-14] the demo role switcher is in the avatar menu (four roles) and nowhere else in the shell', () => {
+  it('[SB-14] the demo role switcher is in the avatar menu (three roles; Marketing was removed on 2026-11-20) and nowhere else in the shell', () => {
     signIn('rm'); render(<Shell at="/home" />);
     expect(document.querySelector('.ropt')).toBeNull(); fireEvent.click(screen.getByTestId('user'));
-    const m = screen.getByRole('menu', { name: 'User menu' }); expect(within(m).getAllByRole('menuitemradio')).toHaveLength(4); expect(document.querySelectorAll('.ropt').length).toBe(4);
-    expect(document.querySelectorAll('.upop .ropt').length).toBe(4);
+    const m = screen.getByRole('menu', { name: 'User menu' }); expect(within(m).getAllByRole('menuitemradio')).toHaveLength(3); expect(document.querySelectorAll('.ropt').length).toBe(3);
+    expect(document.querySelectorAll('.upop .ropt').length).toBe(3);
   });
   it('[SB-15] menu items are grouped under caption headings, Home stands alone; the groups per role', () => {
     const key = (r: string) => navGroups(r as never).map((g) => g.key);
     expect(key('rm')).toEqual(['', 'work', 'insight']); expect(key('adm')).toEqual(['', 'admin', 'insight']);   // Branding, Design System and Help Center are in the menu of the user (NV-13)
-    for (const r of ['rm', 'sup', 'mkt', 'adm']) expect(navGroups(r as never)[0]!.items.map((i) => i.k)).toEqual(['home']);
+    for (const r of ['rm', 'sup', 'adm']) expect(navGroups(r as never)[0]!.items.map((i) => i.k)).toEqual(['home']);
   });
-  it('[SB-16] menu order: Marketing has its workspace right after Home; Admin reads Users & Roles, Rules, Data & Integration, then Problem reports', () => {
+  it('[SB-16] menu order: Admin reads Users & Roles, Rules, Data & Integration, then Problem reports', () => {
     const items = (r: string) => navGroups(r as never).flatMap((g) => g.items.map((i) => i.k));
-    expect(items('mkt').slice(0, 2)).toEqual(['home', 'marketing']);
-    for (const r of ['rm', 'sup', 'mkt', 'adm']) expect(items(r), r).not.toContain('help');
+    for (const r of ['rm', 'sup', 'adm']) expect(items(r), r).not.toContain('help');
     expect(items('adm').slice(0, 5)).toEqual(['home', 'users-g', 'rules-g', 'integration-g', 'issues']); expect(items('adm')).not.toContain('branding'); expect(items('adm')).not.toContain('design');   // Problem reports (IR-10) sit right after Data & Integration; Branding and Design System are in the menu of the user (NV-13)
   });
   it('[SB-18] the collapsed sidebar shows the logo mark and hides labels and group titles (the tip card and its lightbulb link are gone: SB-31)', () => {

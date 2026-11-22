@@ -7,6 +7,7 @@ import { LG_ACCTS } from '../../src/domain/auth/authModel';
 
 interface Cell { final_hash: string; pageAllowed: boolean | null; result: string }
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, Cell>>;
+delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
 const roles = Object.keys(gold);
 
 type Seen = { hash: string; state: 'page' | 'restricted' | 'other'; route: string };

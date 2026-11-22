@@ -8,7 +8,7 @@ import { Button } from '../../design-system/components/Button';
 import { Select } from '../../design-system/components/Controls';
 import { Input } from '../../design-system/components/Field';
 import { TODAY } from '../../domain/data/dates.ts';
-import { XS_PERM, XS_SEVS, XS_STALE_MAX, XS_STALE_MIN, XS_TYPES, xsMap, xsMapErr, xsPast, xsPause, xsQueue, xsReceiveDemo, xsRetry, xsSetPrio, xsSetStale, type ExtEvent, type ExtMapping, type XsCmd, type XsMapErr } from '../../domain/integration/external.ts';
+import { XS_PERM, XS_SEVS, XS_STALE_MAX, XS_STALE_MIN, XS_TYPES, xsMap, xsMapErr, xsPast, xsPause, xsQueue, xsReceiveDemo, xsSetPrio, xsSetStale, type ExtEvent, type ExtMapping, type XsCmd, type XsMapErr } from '../../domain/integration/external.ts';
 import { setXs, xsRecovered } from '../../domain/integration/externalStore.ts';
 import { INT_SOURCES, intRows } from '../../domain/integration/status.ts';
 import { loadUsers } from '../../domain/admin/usersState.ts';
@@ -63,7 +63,7 @@ function StalePage({ cur, onSave, onClose }: { cur: number; onSave(v: string): s
     </FormShell>);
 }
 
-export function ExternalBody({ part, form }: { part: 'signals' | 'outbox'; form?: IntForm | null }) {
+export function ExternalBody({ part, form }: { part: 'signals'; form?: IntForm | null }) {
   const { t } = usePrefs(), { role, sess } = useSession(), { toast } = useToast(), log = useLogOptional(), sc = useScenarioOptional(), R = useRulesOptional();
   const xs = useExternal(), INT = useIntegration();   // the mapping and the freshness forms are pages at #/integration/mapping/<source>::<code> (or `new`) and #/integration/stale (rule DK-01)
   const fx = (k: string) => !!sc?.isOn('integration', k);
@@ -106,11 +106,6 @@ export function ExternalBody({ part, form }: { part: 'signals' | 'outbox'; form?
       if (apply(c)) { audit('xsprio', {}, [[t('xs.p.ord'), xs.prio.map(name).join(' > '), o.map(name).join(' > ')]]); toast(fill(t('xs.t.prio'), { a: name(o[0] as string) })); }
     },
     onStale: () => { if (!canAct) { log?.denied(XS_PERM); toast(t('perm.action')); return; } window.location.hash = '#/integration/stale'; },
-    onRetry: (id: string) => {
-      const c = xsRetry(xs, id, canAct, fx('xsoutfail'));
-      if (c.kind === 'conflict') { setXs(c.state); toast(fill(t('xs.t.retryfail'), { m: id }), 'danger'); return; }   // it failed again: the attempt is counted, nothing else changes
-      if (apply(c)) { audit('xsretry', { m: id }, null); toast(fill(t('xs.t.retry'), { m: id })); }
-    },
   };
   const leave = () => goBack(intHref('signals'));
   /** The draft of a mapping form: the mapping when it exists, else what a queue row suggests (the person can change it). */

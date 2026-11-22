@@ -1,4 +1,5 @@
 // Design System page against the frozen prototype's dsView() output (golden: baseline/golden/ds-page.json): frame and every ported section, en + id.
+import { itOracle } from './helpers/rl02';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import golden from '../../baseline/golden/ds-page.json';
@@ -46,7 +47,7 @@ describe('design system page equals the prototype (golden)', () => {
       };
       it('added section kanban is rendered (not in the prototype golden)', () => { expect(doc().querySelector('section[data-ds="kanban"] .kb')).toBeTruthy(); });
       for (const id of DS_ORDER.filter((x) => !DS_ADDED.has(x))) {
-        it(`section ${id}`, () => {
+        itOracle('dsPage', `section ${id}`, () => {
           const mine = doc().querySelector(`section[data-ds="${id}"]`)!.outerHTML, gold = (g.sections as Record<string, string>)[id]!;
           // "What's new" shows the live change log (docs/design-system/changelog.md, v1.66) in front of the prototype's: the frame is compared, the rows and the version line are not.
           const frame = (h: string) => { if (id === 'principles') { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.dsp, .dsp-a').forEach((e) => e.remove()); return d.innerHTML; }   // DS 2.91: Principles is the Rules log; its rows and the number of rules come from the register, so only the frame and the lead are compared

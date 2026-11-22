@@ -2,7 +2,7 @@
 // (a mouse user stays over the sidebar: it must really collapse), detail pages collapse it and a list restores it, a collapsed sidebar expands on hover.
 import { expect, test, type Page } from '@playwright/test';
 
-const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', mkt: 'Ratih Anggraeni', adm: 'Fikri Ramadhan' };
+const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 async function start(page: Page, role: string, hash: string) {
   await page.addInitScript(([r, n]) => {
     if (!sessionStorage.getItem('kora.react.sess')) {
@@ -16,7 +16,7 @@ async function start(page: Page, role: string, hash: string) {
 }
 const width = async (page: Page) => Math.round((await page.locator('aside.sb').boundingBox())!.width);
 
-const GO: Record<string, string> = { rm: '#/opportunities', sup: '#/analytics', mkt: '#/customers', adm: '#/design' };   // the Design page is for admin only
+const GO: Record<string, string> = { rm: '#/opportunities', sup: '#/analytics', adm: '#/design' };   // the Design page is for admin only
 for (const role of Object.keys(NAME)) {
   for (const hash of ['#/home', GO[role]!]) {
     test(`edge button: visible, on top, mouse and keyboard toggle 232 <-> 68 (pointer stays on it): ${role} ${hash}`, async ({ page }) => {
