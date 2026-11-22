@@ -4,6 +4,7 @@ import type { MouseEventHandler, ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
+import { Chip } from '../../design-system/components/Chip';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { EmptyState, ErrorState, AlertAction, LoadingState, RetryButton } from '../../design-system/components/States';
@@ -19,6 +20,12 @@ import type { Lang } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt, localeOf } from '../../lib/dateFormat';
 import { MASCOT_SVG } from './mascotSvg';
+import { useState } from 'react';
+import { ApexChart } from '../../design-system/adapters/ApexChart';
+import type { ChartCtor } from '../../design-system/adapters/chartTypes';
+import { SegmentedControl } from '../../design-system/components/SegmentedControl';
+import { prioTrend, prioTrendOptions } from '../../domain/home/rmHome.ts';
+import { cv } from '../../lib/cssVar';
 import { UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
 
@@ -62,9 +69,21 @@ export function StateErr({ code, size = 'lg', back, onAction }: { code: string; 
   const cta = code === 'session' ? <Button label={t('err.relogin')} onClick={onAction as never} /> : code === 'forbidden' || code === 'unavailable' ? <LinkButton label={bk[1]} href={bk[0]} type="outlined" intent="neutral" /> : <RetryButton onClick={onAction as never} />;
   return <ErrorState size={size} icon={ic} title={t('err.' + code + '.t')} desc={t('err.' + code + '.d')} cta={cta} />;
 }
-export function RoleHeroRich({ name, hour, tag, sum, cta, side }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side: ReactNode }) {
+/** `chart` (rule HM-04): the hero of every role is one full-width white card with the greeting, the summary, the button and one chart, no mascot and no cards beside it. */
+export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart, date }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side?: ReactNode; chart?: ReactNode; /** today, written out (rule HM-05): a soft chip above the greeting */ date?: string }) {
   const { t } = usePrefs();
+  if (chart) return <div className="ph hero hero-one"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{date ? <Chip label={date} icon="event" tone="soft" selected /> : null}<h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section></div>;
   return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
+}
+
+/** The one chart of the hero of every role (rule HM-04): open opportunities by priority per week, with the period switch 4W / 12W / 6M. `opps` are the opportunities of the role's scope (own, team, or every team); `title` names that scope. */
+export function HeroPrioChart({ opps, title, lang, failed, onRetry, chartLib }: { opps: readonly Opportunity[]; title: string; lang: Lang; failed?: boolean; onRetry?: MouseEventHandler<HTMLElement>; chartLib?: ChartCtor }) {
+  const { t } = usePrefs(), [wk, setWk] = useState('12'), tr = prioTrend(opps, Number(wk));
+  return <>
+    <div className="hero-chh"><h2>{title}</h2><SegmentedControl id="hm-period" aria={t('hm.ptA')} size="sm" val={wk} items={[['4', t('hm.pt4')], ['12', t('hm.pt12')], ['26', t('hm.pt26')]]} onChange={setWk} /></div>
+    {failed ? <ErrorState size="md" icon="bar_chart" title={t('hm.chartErr')} desc={t('chart.failD')} cta={<RetryButton onClick={onRetry as never} />} />
+      : <ApexChart id="hm-prio" build={(b) => prioTrendOptions(b, cv, tr, lang)} dataKey={'p|' + lang + '|' + wk + '|' + tr.series.high.join(',') + '/' + tr.series.medium.join(',') + '/' + tr.series.low.join(',')} lib={chartLib} fallback={<EmptyState size="sm" icon="bar_chart" title={t('chart.na')} desc={t('chart.naD')} />} />}
+  </>;
 }
 
 export interface PrioRowProps {

@@ -12,6 +12,8 @@ import { badgeProps } from '../../domain/badgeIcons';
 const E = (id: string, ts: string, u: string, r: string, a: string, cat: string): LogEntry => ({ id, ts, u, r, cat, a, o: null, m: null, d: null, ok: null, scr: '', dev: '', ip: '' });
 const ON = <Badge label="Active" {...badgeProps('personStatus', 'active')} />;
 const STAFF_ADMIN: ProfileCardData = { name: 'Andi Wijaya', subtitle: 'Senior Relationship Manager', rows: [['NIK', '3174011505900001'], ['Role', 'Relationship Manager'], ['Branch', 'Jakarta Selatan'], ['Team', 'TEAM-JKT-01'], ['Status', ON]] };
+const CERT = (title: string, sub: string, on: boolean, until: string) => ({ icon: 'workspace_premium', title, sub, rows: [['Status', <Badge key="s" label={on ? 'Active' : 'Expired'} {...badgeProps('fixed', on ? 'pc.cert.on' : 'pc.cert.off')} />], ['Valid until', until]] as const });
+const STAFF_RM: ProfileCardData = { ...STAFF_ADMIN, side: { title: 'Certifications', items: [CERT('WAPERD', 'Mutual fund agent', true, '31 Dec 2027'), CERT('SBN', 'Government bond seller', false, '31 Dec 2025'), CERT('AAJI', 'Insurance agent', true, '31 Dec 2027')] } };
 const STAFF_BASIC: ProfileCardData = { name: 'Maya Putri', subtitle: 'Relationship Manager', rows: [['Role', 'Relationship Manager']] };
 const CUSTOMER: ProfileCardData = { name: 'Budi Santoso', subtitle: 'Priority', rows: [['NIK', '3173••••••••8920'], ['Customer ID', 'CUS-0001'], ['Status', ON], ['AUM', 'Rp4.8B'], ['Risk profile', 'Moderate'], ['RM', 'Andi Wijaya']], action: { label: 'View Detail', href: '#/customers/CUS-0001' } };
 const CUSTOMER_LIMITED: ProfileCardData = { name: 'Budi Santoso', subtitle: 'Priority' };
@@ -53,6 +55,9 @@ export function QuickViewExamples() {
       <DsH>{B('Profile card (a small popover on a name or an avatar)', 'Kartu profil (popover kecil pada nama atau avatar)')}</DsH>
       <DsDemo label={B('Internal user, for an administrator (every row) and for another RM (name, position, role)', 'Internal user, untuk administrator (semua baris) dan untuk RM lain (nama, posisi, peran)') + ' · ProfileCardBody preview'}>
         <div style={sty('display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start')}><ProfileCardBody data={STAFF_ADMIN} preview /><ProfileCardBody data={STAFF_BASIC} preview /><ProfileCardBody data={SYS} preview /></div>
+      </DsDemo>
+      <DsDemo label={B('Relationship Manager with certifications: two columns, the facts on the left and the certifications on the right (rule PC-06); one column on a phone', 'Relationship Manager dengan sertifikasi: dua kolom, fakta di kiri dan sertifikasi di kanan (aturan PC-06); satu kolom di ponsel') + ' · ProfileCardBody preview'}>
+        <div style={sty('display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start')}><ProfileCardBody data={STAFF_RM} preview /></div>
       </DsDemo>
       <DsDemo label={B('Customer, for a viewer who may open the customer (rows and View Detail) and for one who may not', 'Customer, untuk viewer yang boleh membuka customer (baris dan Lihat Detail) dan yang tidak') + ' · ProfileCardBody preview'}>
         <div style={sty('display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start')}><ProfileCardBody data={CUSTOMER} preview /><ProfileCardBody data={CUSTOMER_LIMITED} preview /></div>

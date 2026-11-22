@@ -24,7 +24,7 @@ import type { RoleKey } from '../../domain/roles/roles';
 import { cv } from '../../lib/cssVar';
 import { fill } from '../../i18n/fill.ts';
 import type { Lang } from '../../i18n';
-import { Avatar, HAct, HLink, HPartial, HStale, HomeShell, MiniBtn, MiniC, MiniErr, MiniLink, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
+import { Avatar, HAct, HLink, HPartial, HStale, HeroPrioChart, HomeShell, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
 import { RxMonitorCard } from './HomeCards';
 import { ChartBox, fillNodes } from './RmHome';
 import { CustomerName, UserName } from '../shared/UserName';
@@ -35,20 +35,17 @@ const DASH = '—';
 
 export interface SupPerms { roleTake: boolean; canTake: boolean; roleAssign: boolean; canAssign: boolean; roleReview: boolean; canReview: boolean; rxView: boolean }
 export interface SupHomeProps {
-  name: string; hour: number; lang: Lang; data: HomeData; flags: SupFlags; perms: SupPerms; role: RoleKey; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03) */ rulesCard?: ReactNode; chartLib?: ChartCtor;
+  name: string; hour: number; /** today written out, the chip above the greeting (HM-05) */ dateLabel?: string; lang: Lang; data: HomeData; flags: SupFlags; perms: SupPerms; role: RoleKey; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03) */ rulesCard?: ReactNode; chartLib?: ChartCtor;
   /** Options of the analytics chart `an-rm` (arrives with the Analytics milestone); the container is rendered either way. */
   anRmBuild?: (base: ReturnType<typeof chartBase>) => ChartOptions;
   onRetry?: Click; onRemGo?: (tab: string) => void; onTake?: (oppId: string) => void; onAssign?: (oppId: string) => void; onReqOpen?: (id: string) => void; onRmOpps?: (rm: string) => void;
 }
-export function SupHome({ name, hour, lang, data, flags, perms, role, rail, logCard, rulesCard, chartLib, anRmBuild, onRetry, onRemGo, onTake, onAssign, onRmOpps }: SupHomeProps) {
+export function SupHome({ name, hour, lang, dateLabel, data, flags, perms, role, rail, logCard, rulesCard, chartLib, anRmBuild, onRetry, onRemGo, onTake, onAssign, onRmOpps }: SupHomeProps) {
   const { t } = usePrefs(), S = data.seed, X = supSets(teamMembers({}, name), S.OPPS, S.ACTS, S.OUTS, flags), eo = !!flags.opp, ek = !!flags.kpi, part = !!flags.partial;
-  const PR = supProposals(data.rules, name), o1 = X.hpNo[0];
+  const PR = supProposals(data.rules, name);
   const sum = eo ? t('hm.oppErr') : fillNodes(t('hr.sup.sum'), { a: <HLink label={fill(t('hr.sup.a'), { n: X.A.length })} href="#/opportunities" />, h: X.H.length, d: X.due, o: <HAct label={fill(t('hr.sup.o'), { n: X.over.length })} onClick={() => onRemGo?.('over')} /> });
-  const m1 = <MiniC icon="person_add" title={t('hr.sup.m1')}>{eo ? <MiniErr onRetry={onRetry} /> : o1
-    ? <><span className="mut">{fill(t('hr.sup.m1n'), { n: X.hpNo.length })}</span><span className="mut"><span className="fw6"><CustomerName name={cusName(S.CUS, o1.cid)} id={o1.cid} /></span> · {oTitle(o1, lang)} · <UserName name={o1.rm} /></span>
-      {perms.roleAssign ? <MiniBtn label={t('hr.assign')} disabled={!perms.canAssign} onClick={() => onAssign?.(o1.id)} /> : <MiniLink label={t('tbl.view')} href={'#/opportunities/' + o1.id} />}</>
-    : <span className="mut">{t('hr.sup.m1none')}</span>}</MiniC>;
-  const hero = <RoleHeroRich name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} side={<>{m1}</>} />;
+  const chart = <HeroPrioChart opps={X.allT} title={t('hm.ptTs')} lang={lang} failed={flags.chart} onRetry={onRetry} chartLib={chartLib} />;
+  const hero = <RoleHeroRich date={dateLabel} name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} chart={chart} />;
   const kp = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('sh.k1')} n={PR.waiting} note={t('sh.k1n')} /><KPI label={t('sh.k2')} n={PR.rejected} note={t('sh.k2n')} />

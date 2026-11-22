@@ -4,9 +4,9 @@ import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 const CASES: [file: string, user: string, name: string, charts: string[]][] = [
-  ['home-rm', 'andi.wijaya', 'Andi Wijaya', ['dist', 'trend']],
-  ['home-sup', 'yohanes.setiawan', 'Yohanes Setiawan', ['h-status', 'an-rm']],
-  ['home-adm', 'fikri.ramadhan', 'Fikri Ramadhan', []],
+  ['home-rm', 'andi.wijaya', 'Andi Wijaya', ['dist', 'trend', 'hm-prio']],   // HM-04: the chart of the hero of the RM
+  ['home-sup', 'yohanes.setiawan', 'Yohanes Setiawan', ['h-status', 'an-rm', 'hm-prio']],
+  ['home-adm', 'fikri.ramadhan', 'Fikri Ramadhan', ['hm-prio']],   // HM-04 (2026-11-23): the hero of every role has the chart
 ];
 const kpisOf = (html: string): string[][] => {
   const block = html.slice(html.indexOf('class="kpis'), html.indexOf('class="kpis') + 4000);

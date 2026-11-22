@@ -247,7 +247,7 @@ function maskRecSwitches(root: ParentNode): void {
  *  the status "Approved" in a filter, and the Home reminder of the decision (the Administrator's proposals in the oracle, the approved rules to publish now). The rest of the page is still compared. */
 function foldApproval(root: ParentNode) {
   root.querySelectorAll('option[value="approved"]').forEach((o) => o.remove());
-  root.querySelectorAll('.dsx').forEach((x) => { if ((x.querySelector('.dsl')?.textContent ?? '').includes('tr-act')) x.remove(); });   // the Design page example of the row that waits for an action
+  root.querySelectorAll('.dsx').forEach((x) => { const l = x.querySelector('.dsl')?.textContent ?? ''; if (l.includes('tr-act') || /Relationship Manager with certifications|Relationship Manager dengan sertifikasi/.test(l)) x.remove(); });   // PC-06 (2026-11-23): the example of the card of an RM with certifications is not in the oracle;    // the Design page example of the row that waits for an action
   root.querySelectorAll('.dsh').forEach((x) => { if (['Row that waits for an action', 'Baris yang menunggu tindakan'].includes(x.textContent?.trim() ?? '')) x.remove(); });
   /** Rule AR-06 (2026-11-20): the column Area of the table of Signal rules, its item in the drawers of columns and filters, the row Area of the Proposal card and the field Area of the editor; the oracle has none of them. */
   root.querySelectorAll('table').forEach((tb) => {
@@ -291,6 +291,17 @@ function foldRmMoney(root: ParentNode) {
   root.querySelectorAll('.drawer .db label').forEach((x) => { if (RM_MONEY.includes((x.textContent ?? '').trim()) && x.querySelector('input[id^="col-"]')) (x.closest('.sw, .fld') ?? x).remove(); });
 }
 
+// DS 2.156 (HM-04, owner 2026-11-22): the hero of the RM Home is a white card with a chart where the oracle has the card with the mascot; that card is left out on both sides (the rest of the hero, the two cards on its right, is still compared; the card is guarded in tests/unit/rules/homechart.rules.test.tsx).
+/** HM-04 (2026-11-23): the hero of every role is a card with a chart and nothing beside it; the oracle's hero (mascot card plus side cards) is not compared. */
+/** TB-33 (2026-11-23): the cells Activity and Opportunity of the Activities table are cut in the middle (a `.tcl` with the `.mid` markup); the oracle has the plain text, so the cut markup is folded back to the text, and the conflict badge back to the title line. */
+function maskActCells(root: ParentNode): void {
+  root.querySelectorAll('table#atbl .tcl').forEach((w) => {
+    const a = w.querySelector('a.btn'), full = w.querySelector('[title]')?.getAttribute('title') ?? a?.getAttribute('title') ?? w.textContent ?? '';
+    if (a) { a.removeAttribute('title'); a.textContent = full; w.replaceWith(a); } else { const d = document.createElement('div'); d.textContent = full; const cell = w.closest('td'); const bdg = cell?.querySelector('.mut [class*="bdg"]'); if (bdg) { const m = bdg.parentElement!; d.textContent = full + ' '; d.append(bdg); const last = m.lastChild; if (last && last.nodeType === 3) last.textContent = last.textContent!.replace(/\s+$/, ''); } w.replaceWith(d); }
+  });
+}
+function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero').forEach((e) => e.remove()); }
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
@@ -310,6 +321,8 @@ export function canon(html: string): string {
   unifyChips(t.content);
   foldButtonCounts(t.content);
   maskHoldings(t.content);
+  maskHeroCard(t.content);
+  maskActCells(t.content);
   maskRecSwitches(t.content);
   return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }

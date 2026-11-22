@@ -248,6 +248,8 @@ export const BADGE_MAP: Readonly<Record<BadgeDomain, Readonly<Record<string, Bad
     'sr.scoreChanged': { intent: 'purple' },
     'act.conflictB': { intent: 'warning' },
     'users.current': { intent: 'brand' },
+    'pc.cert.on': { intent: 'success' },
+    'pc.cert.off': { intent: 'neutral' },
     'sr.vr.cur': { intent: 'success' },
     'cal.now': { intent: 'brand' },
     'cal.done': { intent: 'success' },

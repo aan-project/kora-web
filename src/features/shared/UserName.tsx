@@ -5,7 +5,7 @@ import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { useSessionOptional } from '../../app/providers/SessionProvider';
 import { usePrefsOptional } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
-import { badgeFor } from '../../domain/badgeIcons';
+import { badgeFor, badgeProps } from '../../domain/badgeIcons';
 import { ProfileCard, type ProfileCardData } from '../../design-system/components/ProfileCard';
 import { loadUsersCached } from '../../domain/admin/usersState.ts';
 import { createSeed } from '../../domain/data/seed.ts';
@@ -13,7 +13,8 @@ import type { Customer } from '../../domain/data/types.ts';
 import { idr } from '../../domain/data/format.ts';
 import { customerFields, profileFields } from '../../domain/roles/profile.ts';
 import { DIRECTORY, ISSUERS, type ProductInfo } from '../../domain/products/directory.ts';
-import { certLine } from '../../domain/certs/certs.ts';
+import { certItems } from '../../domain/certs/certs.ts';
+import { dfmt } from '../../domain/data/format.ts';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { productLogo } from '../products/issuerLogo';
 import { ROLES } from '../../domain/roles/roles.ts';
@@ -41,9 +42,12 @@ export function useUserCard(name: string, role?: string): ProfileCardData | null
   if (f.roleKey) rows.push([t('pc.role'), t('role.' + f.roleKey + '.name')]);
   if (f.branch) rows.push([t('pc.branch'), f.branch]);
   if (f.team) rows.push([t('users.team'), f.team]);
-  if (f.certs) rows.push([t('pc.cert'), certLine(f.name, p?.prefs.lang ?? 'en', t)]);
   if (f.status) rows.push([t('users.status'), <Badge key="s" label={t('users.' + f.status)} {...badgeFor('personStatus', f.status)} domain="personStatus" />]);
-  return { name: f.name, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows };
+  const lang: Lang = p?.prefs.lang ?? 'en';
+  const side = f.certs ? { title: t('pc.cert'), items: certItems(f.name, lang).map((c) => ({ icon: 'workspace_premium', title: c.title, sub: c.sub, rows: [
+    [t('users.status'), <Badge key="s" label={t(c.valid ? 'pc.cert.on' : 'pc.cert.off')} {...badgeProps('fixed', c.valid ? 'pc.cert.on' : 'pc.cert.off')} />] as Row,
+    [t('pc.certU'), dfmt(c.until, lang)] as Row] })) } : undefined;
+  return { name: f.name, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows, ...(side ? { side } : {}) };
 }
 
 /** `role`: the role written next to the name when it is known (a role key); the directory wins. A name that is not a user (a dash, "unassigned", a customer) stays plain text. */

@@ -1,5 +1,6 @@
 // Admin Home (prototype admHome / admRail): hero with the setup checklist -> KPIs -> roles / configuration -> catalogue -> data quality / sources.
 import type { MouseEventHandler } from 'react';
+import type { ChartCtor } from '../../design-system/adapters/chartTypes';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { LinkButton } from '../../design-system/components/Button';
 import { Badge } from '../../design-system/components/Badge';
@@ -12,10 +13,9 @@ import type { SeedData } from '../../domain/data/types.ts';
 import { admChecks, admDq, brandCustomAny, type AdmInputs } from '../../domain/home/admHome.ts';
 import { pName } from '../../domain/rx';
 import { ROLE_KEYS, ROLES } from '../../domain/roles/roles.ts';
-import { RX_F } from '../../domain/rx/weights.ts';
 import { fill } from '../../i18n/fill.ts';
 import type { Lang } from '../../i18n';
-import { HLink, HStale, HomeShell, MiniC, MiniLink, RailErr, RemA, RemD, RoleHeroRich, StateErr } from './HomeParts';
+import { HLink, HStale, HeroPrioChart, HomeShell, RailErr, RemA, RemD, RoleHeroRich, StateErr } from './HomeParts';
 import { Table } from './HomeCards';
 import { fillNodes } from './RmHome';
 import type { ReactNode } from 'react';
@@ -43,15 +43,13 @@ export function AdmRail({ inputs, data, flags, onRetry }: { inputs: AdmInputs; d
   );
 }
 
-export interface AdmHomeProps { name: string; hour: number; lang: Lang; inputs: AdmInputs; data: SeedData; flags: AdmFlags; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03), in place of the placeholder card of the sources */ rulesCard?: ReactNode; onRetry?: Click }
-export function AdmHome({ name, hour, lang, inputs, data: S, flags, rail, logCard, rulesCard, onRetry }: AdmHomeProps) {
-  const { t } = usePrefs(), { brand, users, catalog, weights } = inputs;
-  const custom = brandCustomAny(brand), C = admChecks(inputs), ok = C.filter((c) => c[1]).length, next = C.find((c) => !c[1]), ina = users.filter((u) => u[3] === 'inactive').length, un = catalog.filter((p) => !p.avail);
+export interface AdmHomeProps { name: string; hour: number; /** today written out, the chip above the greeting (HM-05) */ dateLabel?: string; lang: Lang; inputs: AdmInputs; data: SeedData; flags: AdmFlags; rail: ReactNode; logCard?: ReactNode; /** the Signal rules & data card (rule HM-03), in place of the placeholder card of the sources */ rulesCard?: ReactNode; chartLib?: ChartCtor; onRetry?: Click }
+export function AdmHome({ name, hour, lang, dateLabel, inputs, data: S, flags, rail, logCard, rulesCard, chartLib, onRetry }: AdmHomeProps) {
+  const { t } = usePrefs(), { brand, users, catalog } = inputs;
+  const custom = brandCustomAny(brand), ina = users.filter((u) => u[3] === 'inactive').length;
   const sum = fillNodes(t('hr.adm.sum'), { u: <HLink label={fill(t('hr.adm.u'), { n: users.length })} href="#/users" />, r: ROLE_KEYS.length, i: ina, b: <HLink label={t(custom ? 'hr.adm.custom' : 'hr.adm.default')} href="#/branding" />, s: inputs.src ? inputs.src.conn : 0, t: inputs.src ? inputs.src.total : 6 });
-  const m1 = <MiniC icon="checklist" title={t('hr.adm.m1')}>{flags.cfgchk ? <><span className="mut">{t('hr.adm.ckErr')}</span><RetryButton size="sm" onClick={onRetry as never} /></>
-    : <><span className="mut">{fill(t('hr.adm.ckN'), { a: ok, b: C.length })}</span><Meter v={Math.round(ok / C.length * 100)} /><span className="mut">{next ? fill(t('hr.adm.next'), { x: t('hr.ck.' + next[0]) }) : t('hr.adm.allOk')}</span>{next ? <MiniLink label={t('hr.adm.cont')} href={next[2]} /> : null}</>}</MiniC>;
-  const m2 = <MiniC icon="tune" title={t('hr.adm.m2')}><span className="mut">{RX_F.map((k) => t('hr.w.' + k) + ' ' + weights[k]).join(' · ')}</span><span className="mut">{un.length ? fill(t('hr.adm.unav'), { n: un.length, p: un.map((p) => p.code).join(', ') }) : t('hr.adm.allAv')}</span><MiniLink label={t('hr.adm.rules')} href="#/rules" /></MiniC>;
-  const hero = <RoleHeroRich name={name} hour={hour} tag={t('role.adm.q')} sum={sum} cta={<LinkButton label={t('ah.open')} href="#/branding" icon="arrow_forward" size="md" />} side={<>{m1}{m2}</>} />;
+  const chart = <HeroPrioChart opps={S.OPPS} title={t('hm.ptTa')} lang={lang} chartLib={chartLib} />;
+  const hero = <RoleHeroRich date={dateLabel} name={name} hour={hour} tag={t('role.adm.q')} sum={sum} cta={<LinkButton label={t('ah.open')} href="#/branding" icon="arrow_forward" size="md" />} chart={chart} />;
   const kp = flags.kpi ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
       <KPI label={t('ah.k1')} n={ROLE_KEYS.length} note={t('ah.k1n')} /><KPI label={t('ah.k2')} n={users.length} note={fill(t('hr.adm.k2n'), { a: users.length - ina, i: ina })} />

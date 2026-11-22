@@ -25,6 +25,7 @@ import type { PerfEnv } from '../../domain/analytics/perf';
 import { cv } from '../../lib/cssVar';
 import { intHealthy, intRows } from '../../domain/integration/status';
 import { TODAY } from '../../domain/time';
+import { localeOf } from '../../lib/dateFormat';
 import { useIntegration } from '../integration/useIntegration';
 import { HomeRulesCard } from './HomeRulesCard';
 
@@ -33,10 +34,10 @@ const go = (hash: string) => { if (typeof location !== 'undefined') location.has
 
 export interface HomeScreenProps {
   data?: SeedData; homeData?: HomeData; logCard?: ReactNode; anRmBuild?: SupHomeProps['anRmBuild']; chartLib?: ChartCtor; now?: () => Date;
-  onTake?: (oppId: string) => void; onReengage?: () => void; onRemGo?: (tab: string) => void; onSchedule?: (actId: string) => void;
+  onTake?: (oppId: string) => void; onRemGo?: (tab: string) => void; onSchedule?: (actId: string) => void;
   onAssign?: (oppId: string) => void; onRmOpps?: (rm: string) => void;
 }
-export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmOpps, chartLib, now = () => new Date(), onTake, onReengage, onRemGo, onSchedule }: HomeScreenProps) {
+export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmOpps, chartLib, now = () => new Date(), onTake, onRemGo, onSchedule }: HomeScreenProps) {
   const { prefs, t, brand } = usePrefs(), { sess, role } = useSession(), sc = useScenarioOptional();
   const app = useAppDataOptional(), shared = app?.data, rev = app?.rev;
   // The shared application records (M7) when the app provides them; otherwise the Home builds its own (tests, stand-alone use).
@@ -58,7 +59,7 @@ export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmO
 
   const flags = useMemo<RmHomeFlags & { noteam?: boolean }>(() => Object.fromEntries(FLAGS.map((f) => [f, !!sc?.isOn('home', f)])), [sc]);
   const retry = useCallback(() => { sc?.heal('home'); load(); }, [sc, load]);
-  const me = sess?.name ?? '', d = now(), hour = d.getHours(), nowMin = minutesOf(d);
+  const me = sess?.name ?? '', d = now(), hour = d.getHours(), nowMin = minutesOf(d), dateLabel = d.toLocaleDateString(localeOf(prefs.lang), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   // The charts `an-rm` (Branch Manager) and `an-funnel` (Marketing) are the Analytics charts shown on Home: the prototype draws them with anChart() from the Analytics state,
   // which here is the default state (last 30 days, no filters) because that state lives with the Analytics page.
@@ -75,16 +76,16 @@ export function HomeScreen({ data, homeData, logCard, anRmBuild, onAssign, onRmO
     const X = supSets(rms, D.OPPS, D.ACTS, D.OUTS, flags);
     const rail = <RailCard cal={cal} acts={supActs} opps={D.OPPS} customers={D.CUS} now={nowMin} lang={prefs.lang} sup onSel={(iso) => setCal(calSelect(iso))} onNav={(v) => setCal((c) => calNav(c, v))} onGo={onSchedule}
       supRem={<SupRem reminders={{ overN: X.over.length, overRms: new Set(X.over.map((a) => a.rm)).size, hpNo: X.hpNo.length }} onGo={goTab} onAn={() => go('#/analytics')} />} />;
-    return <SupHome name={me} hour={hour} lang={prefs.lang} data={HD} flags={flags} role={role} rail={rail} logCard={logCard} rulesCard={rulesCard} chartLib={chartLib} anRmBuild={anRmBuild ?? anBuild('an-rm')} onRetry={retry} onRemGo={goTab} onAssign={onAssign}
+    return <SupHome name={me} hour={hour} dateLabel={dateLabel} lang={prefs.lang} data={HD} flags={flags} role={role} rail={rail} logCard={logCard} rulesCard={rulesCard} chartLib={chartLib} anRmBuild={anRmBuild ?? anBuild('an-rm')} onRetry={retry} onRemGo={goTab} onAssign={onAssign}
       onRmOpps={onRmOpps} onTake={onTake} perms={{ roleTake: roleHas(role, 'opp.take'), canTake: can(role, 'opp.take'), roleAssign: roleHas(role, 'opp.assign'), canAssign: can(role, 'opp.assign'), roleReview: roleHas(role, 'engagementRequest.review'), canReview: can(role, 'engagementRequest.review'), rxView: roleHas(role, 'rx.view') }} />;
   }
   if (role === 'adm') {
     const sr = intRows(int, TODAY), inputs = { brand, users: defaultUsers(), catalog: HD.catalog, weights: HD.weights, src: { conn: sr.filter((x) => x.conn === 'connected').length, total: sr.length, ok: intHealthy(int, TODAY) } };
-    return <AdmHome name={me} hour={hour} lang={prefs.lang} inputs={inputs} data={D} flags={flags} logCard={logCard} rulesCard={rulesCard} onRetry={retry} rail={<AdmRail inputs={inputs} data={D} flags={flags} onRetry={retry} />} />;
+    return <AdmHome name={me} hour={hour} dateLabel={dateLabel} lang={prefs.lang} inputs={inputs} data={D} flags={flags} logCard={logCard} rulesCard={rulesCard} chartLib={chartLib} onRetry={retry} rail={<AdmRail inputs={inputs} data={D} flags={flags} onRetry={retry} />} />;
   }
   const railActs = flags.noact ? [] : D.ACTS.filter((a) => a.rm === me);
   const rail = <RailCard cal={cal} acts={railActs} opps={D.OPPS} customers={D.CUS} now={nowMin} lang={prefs.lang} rem={reminders(railActs, D.OPPS, D.CUS, nowMin, prefs.lang)}
     onSel={(iso) => setCal(calSelect(iso))} onNav={(v) => setCal((c) => calNav(c, v))} onGo={onSchedule} onRem={onRemGo ?? (() => go('#/activities'))} />;
-  return <RmHome me={me} hour={hour} lang={prefs.lang} opps={D.OPPS} acts={D.ACTS} customers={D.CUS} flags={flags} roleTake={roleHas(role, 'opp.take')} canTake={can(role, 'opp.take')}
-    rail={rail} rulesCard={rulesCard} chartLib={chartLib} onRetry={retry} onTake={onTake} onReengage={onReengage ?? (() => go('#/customers'))} />;
+  return <RmHome me={me} hour={hour} dateLabel={dateLabel} lang={prefs.lang} opps={D.OPPS} acts={D.ACTS} customers={D.CUS} flags={flags} roleTake={roleHas(role, 'opp.take')} canTake={can(role, 'opp.take')}
+    rail={rail} rulesCard={rulesCard} chartLib={chartLib} onRetry={retry} onTake={onTake} />;
 }
