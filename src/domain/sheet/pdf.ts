@@ -1,15 +1,18 @@
 // The PDF of the customer summary sheet (rule SH-01): drawn with jsPDF, so the text stays text (sharp, selectable), not a picture. The library is loaded only when a sheet is made. A4 portrait, millimetres.
+import type { SheetLogo } from './logo.ts';
 import type { SheetModel } from './sheet.ts';
 
 /** The page numbers of the layout (mm): margins, the table columns (their widths add up to the width of the text area). */
 export const SHEET_PAGE = { w: 210, h: 297, m: 20 } as const;
 const COLS = [42, 26, 26, 30, 28, 18] as const;
-export async function sheetPdf(m: SheetModel): Promise<Blob> {
+/** `logo`: the logo of the brand as a PNG (null: the name of the app is written instead); `brand`: the name of the app. */
+export async function sheetPdf(m: SheetModel, logo: SheetLogo | null = null, brand = 'Kora'): Promise<Blob> {
   const { jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' }), { w, m: mg } = SHEET_PAGE, tw = w - 2 * mg;
   doc.setProperties({ title: m.tx.title + ' - ' + m.customer, author: m.rm, creator: 'Kora' });
   let y = mg + 4;
-  doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(10, 61, 140).text('Kora', mg, y);
+  if (logo) { const h = 10; doc.addImage(logo.data, 'PNG', mg, y - 8, h * logo.ratio, h); }
+  else doc.setFont('helvetica', 'bold').setFontSize(20).setTextColor(10, 61, 140).text(brand, mg, y);
   doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(90, 90, 90).text(m.tx.date + ': ' + m.date, w - mg, y, { align: 'right' });
   y += 4; doc.setDrawColor(10, 61, 140).setLineWidth(0.6).line(mg, y, w - mg, y);
   y += 14; doc.setFont('helvetica', 'bold').setFontSize(16).setTextColor(20, 20, 20).text(m.tx.title, mg, y);
