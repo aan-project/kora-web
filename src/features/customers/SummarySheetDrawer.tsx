@@ -11,19 +11,22 @@ import type { Customer } from '../../domain/data/types.ts';
 import { pName, type Product } from '../../domain/rx/catalog.ts';
 import { sheetModel } from '../../domain/sheet/sheet.ts';
 import { sheetPdf } from '../../domain/sheet/pdf.ts';
+import { logoPng, type SheetLogo } from '../../domain/sheet/logo.ts';
+import { useLogo } from '../../design-system/components/Logo';
 
 export interface SummarySheetDrawerProps { c: Customer; products: readonly Product[]; rm: string; onClose: () => void; onLog?: (how: 'print' | 'pdf' | 'email', codes: string[]) => void }
 export function SummarySheetDrawer({ c, products, rm, onClose, onLog }: SummarySheetDrawerProps) {
-  const { t, prefs } = usePrefs(), lang = prefs.lang, { toast } = useToast();
+  const { t, prefs } = usePrefs(), lang = prefs.lang, { toast } = useToast(), L = useLogo(), [logo, setLogo] = useState<SheetLogo | null | undefined>(undefined);   // undefined: the logo is still being read
   const [codes, setCodes] = useState<string[]>([]), [blob, setBlob] = useState<Blob | null>(null), [url, setUrl] = useState(''), frame = useRef<HTMLIFrameElement>(null);
   const opts = useMemo(() => products.filter((p) => p.avail).map((p) => [p.code, pName(p, lang)] as const), [products, lang]);
   const model = useMemo(() => sheetModel(c, products.filter((p) => codes.includes(p.code)), lang, rm, TODAY), [c, products, codes, lang, rm]);
+  useEffect(() => { let live = true; logoPng(L.url).then((l) => { if (live) setLogo(l); }); return () => { live = false; }; }, [L.url]);
   useEffect(() => {
     let live = true, made = '';
-    if (!codes.length) { setBlob(null); setUrl(''); return; }
-    sheetPdf(model).then((b) => { if (!live) return; made = URL.createObjectURL(b); setBlob(b); setUrl(made + '#toolbar=0&navpanes=0'); }, () => { if (live) toast(t('cs.fail')); });
+    if (!codes.length || logo === undefined) { setBlob(null); setUrl(''); return; }
+    sheetPdf(model, logo, L.brand.appName).then((b) => { if (!live) return; made = URL.createObjectURL(b); setBlob(b); setUrl(made + '#toolbar=0&navpanes=0'); }, () => { if (live) toast(t('cs.fail')); });
     return () => { live = false; if (made) URL.revokeObjectURL(made); };
-  }, [model, codes.length]);   // eslint-disable-line react-hooks/exhaustive-deps
+  }, [model, codes.length, logo]);   // eslint-disable-line react-hooks/exhaustive-deps
   const off = !blob;
   const print = () => { frame.current?.contentWindow?.focus(); frame.current?.contentWindow?.print(); onLog?.('print', codes); };
   const download = () => { if (!blob) return; const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = model.file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); toast(t('cs.saved')); onLog?.('pdf', codes); };

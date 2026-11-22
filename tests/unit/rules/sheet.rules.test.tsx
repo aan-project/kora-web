@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createSeed } from '../../../src/domain/data/seed';
 import { sheetModel, sheetMoney } from '../../../src/domain/sheet/sheet';
 import { sheetPdf, SHEET_PAGE } from '../../../src/domain/sheet/pdf';
+import { logoPng } from '../../../src/domain/sheet/logo';
 import { PCAT_DEF } from '../../../src/domain/rx/catalog';
 import { translate } from '../../../src/i18n';
 
@@ -20,5 +21,12 @@ describe('the sheet [SH-01]', () => {
     const m = sheetModel(c, P, 'en', 'Andi Wijaya', '2026-11-20'), b = await sheetPdf(m), bytes = new Uint8Array(await new Promise<ArrayBuffer>((res) => { const r = new FileReader(); r.onload = () => res(r.result as ArrayBuffer); r.readAsArrayBuffer(b); })), head = new TextDecoder().decode(bytes.slice(0, 5));
     expect(head).toBe('%PDF-'); expect(bytes.length).toBeGreaterThan(1500); expect(m.file).toBe('summary-' + c.id + '.pdf'); expect(SHEET_PAGE).toMatchObject({ w: 210, h: 297 });
     const txt = new TextDecoder('latin1').decode(bytes); expect((txt.match(/\/Type\s*\/Page\b/g) ?? []).length).toBe(1); expect(txt).toContain(m.tx.title.split(' ')[0]!);
+  });
+  it('[SH-01] the logo of the brand is drawn on the sheet as an image when there is one; without a canvas or a logo the name of the app is written', async () => {
+    const m = sheetModel(c, P, 'en', 'Andi Wijaya', '2026-11-20'), read = (b: Blob) => new Promise<string>((res) => { const r = new FileReader(); r.onload = () => res(new TextDecoder('latin1').decode(r.result as ArrayBuffer)); r.readAsArrayBuffer(b); });
+    const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const withLogo = await read(await sheetPdf(m, { data: png, ratio: 3 })), without = await read(await sheetPdf(m, null, 'Acme Bank'));
+    expect(withLogo).toMatch(/\/Subtype\s*\/Image/); expect(without).not.toMatch(/\/Subtype\s*\/Image/); expect(without).toContain('Acme Bank');
+    expect(await logoPng('')).toBeNull(); expect(await logoPng('data:image/png;base64,xx')).toBeNull();   // no canvas, no logo: the name is written
   });
 });
