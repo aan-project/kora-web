@@ -130,11 +130,11 @@ describe('scenarios', () => {
 });
 
 describe('head hooks', () => {
-  it('Export calls its hook with the customer id for a role that has it', async () => {
-    const onExport = vi.fn(); const { container } = await mount('rm', { onExport });
+  it('Export opens a menu of the briefing (SH-01) for a role that has it', async () => {
+    const { container } = await mount('rm');
     const head = q(container, '.ph .rw');
     fireEvent.click(qa(head, 'button').find((b) => b.textContent!.includes(T('tbl.export')))!);
-    expect(onExport).toHaveBeenCalledWith('CUS-0001');
+    expect(document.body.textContent).toContain(T('bf.m.stmt'));
   });
   it('the head has no Add to audience (Marketing and its audiences were removed, 2026-11-20)', async () => {
     const { container } = await mount('rm');

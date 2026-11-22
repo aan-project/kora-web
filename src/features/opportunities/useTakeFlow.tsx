@@ -21,6 +21,9 @@ import { TakeDrawer } from './TakeDrawer';
 import { respHistory, respSuggest } from '../../domain/response/history';
 import { respIsOff } from '../../domain/response/off';
 import { CustomerName } from '../shared/UserName';
+import { addBriefMail, briefFileNames, briefRecipients, buildBriefMail, newPassword, type BriefMail, type BriefCtx } from '../../domain/briefing';
+import { TODAY } from '../../domain/data/dates.ts';
+import { BriefMailDrawer } from '../briefing/BriefMailDrawer';
 
 export interface TakeFlowCtx {
   HD: HomeData; Dref: MutableRefObject<HomeData['seed']>; mutate: (fn: (d: HomeData) => void) => void; role: RoleKey; sessName: string | null;
@@ -34,6 +37,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
   const { prefs, t } = usePrefs(), lang = prefs.lang, sc = useScenarioOptional(), log = useLogOptional(), api = sc?.api, isOn = sc?.isOn, registerHooks = sc?.registerHooks, setDrawerId = sc?.setDrawerId;
   const { HD, Dref, mutate } = c, D = HD.seed;
   const [take, setTake] = useState<TakeForm | null>(null);
+  const [bmail, setBmail] = useState<BriefMail | null>(null), [bview, setBview] = useState(false);   // the briefing email of the last confirmed action (rule SH-01)
   const [pick, setPick] = useState<PickState | null>(null), [back, setBack] = useState<PickState | null>(null);   // `back`: where Back goes when the Take drawer came from the pick drawer
   useEffect(() => { if (!setDrawerId) return undefined; setDrawerId(take ? 'take' : null); return () => setDrawerId(null); }, [!!take, setDrawerId]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => (registerHooks ? registerHooks({ onApply: (sid) => {
@@ -55,7 +59,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
   }, [pick, take]);
   /** RS-09: the form opens with the channel and the time that worked for this customer, when his history has a pattern. */
   const suggest = (T: TakeForm, o: Opportunity): TakeForm => { const cid = o.cid; if (respIsOff(cid)) return T; return respSuggest(T, respHistory(cid, Dref.current.OUTS, Dref.current.ACTS, Dref.current.OPPS)); };
-  const openTakeDirect = (o: Opportunity, ch?: string) => { let T = initTake(o, lang); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; else T = suggest(T, o); setBack(null); setTake(T); };
+  const openTakeDirect = (o: Opportunity, ch?: string) => { setBmail(null); setBview(false); let T = initTake(o, lang); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; else T = suggest(T, o); setBack(null); setTake(T); };
   const rxEnv = (): RxEnv => c.rxEnv ?? { lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped: new Set<string>(), perf: rxPerf(HD) };
   const hasSel = (oid: string) => { const sl = HD.rxsel[oid]; return !!sl && sl.status !== 'unavailable'; };
   /** Take Action: with a selected recommendation (or when a recommendation cannot be selected by this role / for this opportunity) the Take drawer opens at once; otherwise the pick drawer comes first. */
@@ -84,6 +88,17 @@ export function useTakeFlow(c: TakeFlowCtx) {
       if (newId) {   // prototype: logA('biz','take') and, for a selected recommendation, logA('biz','rxsel')
         log?.write({ cat: 'biz', a: 'take', o: { t: 'opp', id: T.oid }, m: { ch: T.ch } });
         if (T.recIds && snap0) log?.write({ cat: 'biz', a: 'rxsel', o: { t: 'opp', id: T.oid }, m: { t: rxTitle(snap0, D.OPPS, HD.catalog, lang) } });
+        // rule SH-01: one email, only to the RM of the action and the Branch Manager of the RM, with the form and the files (a simulation: nothing leaves the device)
+        try {
+          const oo = Dref.current.OPPS.find((z) => z.id === T.oid);
+          if (oo) {
+            const bc: BriefCtx = { lang, seed: Dref.current, catalog: HD.catalog, rxEnv: rxEnv(), today: TODAY }, rc = briefRecipients(T.rm);
+            if (rc.to.length) {
+              const m = buildBriefMail('confirm', bc, { cid: oo.cid, oid: oo.id, what: 'all', password: newPassword(), files: briefFileNames('all', bc, oo.cid, oo.id), to: rc.to, cc: rc.cc, planned: { id: newId, ch: T.ch, due: T.dt.slice(0, 10), at: T.dt.slice(11, 16), rm: T.rm, title: T.action, notes: T.notes } });
+              addBriefMail(m); setBmail(m); log?.write({ cat: 'biz', a: 'briefsend', o: { t: 'opp', id: T.oid }, m: { n: m.files.length } });
+            }
+          }
+        } catch { /* the action is saved; the drawer shows no email */ }
       }
       setTake((x) => (x ? { ...x, busy: false, done: newId || x.done } : x));
     }, (e) => setTake((x) => (x ? { ...x, busy: false, err: typeof e === 'string' ? e : 'save' } : x)));
@@ -96,7 +111,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
   const tkO = take ? D.OPPS.find((z) => z.id === take.oid) : undefined, tkC = tkO ? D.CUS.find((z) => z.id === tkO.cid) : undefined;
   const drawer: ReactNode = take && tkO && tkC ? <TakeDrawer o={tkO} customer={tkC} T={take} opps={D.OPPS} catalog={HD.catalog} sel={take.recIds ? HD.rxsel[take.oid] : undefined} doneAct={take.done ? D.ACTS.find((a) => a.id === take.done) : undefined}
     rms={RMS.filter((r) => r === take.rm || inScope(c.role, r, c.sessName, { noteam: c.noteam }))} flags={{ forbidden: !!isOn?.('take-action', 'forbidden'), canTakeOpp: c.canTakeOpp(tkO), canTake: c.canTake, canAssign: c.canAssign }}
-    onChange={(pp) => setTake((x) => (x ? { ...x, ...pp } : x))} onClose={() => setTake(null)} onConfirm={confirmTake} onRetry={retryTake} onBackRecs={backToRecs} onBack={back && back.oid === take.oid && !take.done ? backToPick : undefined} onView={() => { setTake(null); window.location.hash = '#/activities'; }} /> : null;
+    onChange={(pp) => setTake((x) => (x ? { ...x, ...pp } : x))} onClose={() => setTake(null)} onConfirm={confirmTake} onRetry={retryTake} onBackRecs={backToRecs} onBack={back && back.oid === take.oid && !take.done ? backToPick : undefined} onView={() => { setTake(null); window.location.hash = '#/activities'; }} briefMail={take.done ? bmail : null} onMail={() => setBview(true)} /> : null;
   // the pick drawer (OP-03): recommendations from the rx engine of the opportunity; Continue records the selection and opens the Take drawer with it
   let pickR: RxResult | null = null, pickFailed = false;
   const pickO = pick ? D.OPPS.find((z) => z.id === pick.oid) : undefined;
@@ -112,6 +127,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
   };
   const pickDrawer: ReactNode = pick && pickO ? <RecommendationPickDrawer items={items} chosen={pick.ids[0] ?? null} error={pick.err ? t('rx.err.' + pick.err) : undefined} failed={pickFailed} subtitle={(() => { const z = D.CUS.find((x) => x.id === pickO.cid); return z ? <CustomerName name={z.name} id={z.id} /> : undefined; })()}
     onChoose={(id) => setPick({ ...pick, ids: [id], err: '' })} onContinue={pickContinue} onCancel={() => setPick(null)} onRetry={() => setPick({ ...pick })} /> : null;
-  const closeAll = () => { setTake(null); setPick(null); setBack(null); };
-  return { take, setTake, pick, setPick, closeAll, openTake, openTakeSel, drawer: pickDrawer ?? drawer };
+  const closeAll = () => { setTake(null); setPick(null); setBack(null); setBmail(null); setBview(false); };
+  const mailDrawer: ReactNode = bview && bmail ? <BriefMailDrawer mail={bmail} ctx={{ lang, seed: Dref.current, catalog: HD.catalog, rxEnv: rxEnv(), today: TODAY }} onClose={() => setBview(false)} /> : null;
+  return { take, setTake, pick, setPick, closeAll, openTake, openTakeSel, drawer: <>{pickDrawer ?? drawer}{mailDrawer}</> };
 }

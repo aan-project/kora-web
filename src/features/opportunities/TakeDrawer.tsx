@@ -26,11 +26,11 @@ import { fill } from '../../i18n/fill.ts';
 import { certGap, certHolders, certName } from '../../domain/certs/certs.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { CustomerName } from '../shared/UserName';
-
+import type { BriefMail } from '../../domain/briefing';
 export interface TakeFlags { forbidden: boolean; canTakeOpp: boolean; canTake: boolean; canAssign: boolean }
 export interface TakeDrawerProps {
   o: Opportunity; customer: Customer; T: TakeForm; flags: TakeFlags; rms: readonly string[]; opps: readonly Opportunity[]; catalog: readonly Product[];
-  sel?: RxSel; doneAct?: Activity; onChange: (p: Partial<TakeForm>) => void; onClose: () => void; onConfirm: () => void; onRetry: () => void; onBackRecs: () => void; onView: () => void;
+  sel?: RxSel; doneAct?: Activity; onChange: (p: Partial<TakeForm>) => void; onClose: () => void; onConfirm: () => void; onRetry: () => void; onBackRecs: () => void; onView: () => void; briefMail?: BriefMail | null; onMail?: () => void;
   /** set when the drawer was opened from the recommendation pick drawer: shows Back and returns there */ onBack?: () => void;
 }
 function Fld({ label, err, hint, children }: { label: string; err?: string; hint?: string; children: ReactNode }) {
@@ -43,13 +43,13 @@ function RxTakeBox({ sel, opps, catalog }: { sel: RxSel; opps: readonly Opportun
   return <><div className="pv box"><span className="fw6 mut">{t('rx.take.box')}</span>{sel.snap.map((s, i) => <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{rxTitle(s, opps, catalog, prefs.lang)}{s.amt != null ? <> <span className="mut">· {rpv(s.amt, prefs.lang)}</span></> : null}</DetailRow>)}</div><Alert intent="info" text={t('rx.take.safe')} /></>;
 }
 
-export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, doneAct, onChange, onClose, onConfirm, onRetry, onBackRecs, onView, onBack }: TakeDrawerProps) {
+export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, doneAct, onChange, onClose, onConfirm, onRetry, onBackRecs, onView, onBack, briefMail, onMail }: TakeDrawerProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, dt = splitDt(T.dt);   // the date and the time of the follow-up are two fields (DS 2.81)
   if (T.done && doneAct) {
     const a = doneAct;
     return (
-      <Drawer title={t('take.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('take.view')} icon="arrow_forward" onClick={onView} /></>}>
-        <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t('take.doneT')}</h3><p className="mut">{fill(t('take.doneD'), { id: T.done, st: t('os.' + o.status) })}</p></div>
+      <Drawer title={t('take.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} />{briefMail ? <><span style={{ marginRight: 'auto' }} /><Button label={t('bf.d.viewMail')} icon="mail_outline" type="outlined" intent="neutral" onClick={onMail} /></> : null}<Button label={t('take.view')} icon="arrow_forward" onClick={onView} /></>}>
+        <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t('take.doneT')}</h3><p className="mut">{fill(t('take.doneD'), { id: T.done, st: t('os.' + o.status) })}</p>{briefMail ? <p className="mut">{fill(t('bf.t.sent'), { to: [...briefMail.to, ...briefMail.cc].join(', ') })}. {t('bf.t.sentD')}</p> : null}</div>
         <DetailRow label={t('out.cust')}>{customer.name}</DetailRow><DetailRow label={t('take.action')}>{aTitle(a, lang)}</DetailRow><DetailRow label={t('take.chan')}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></DetailRow><DetailRow label={t('take.dt')}>{dfmt(a.due, lang) + ' · ' + a.at}</DetailRow><DetailRow label={t('take.rm')}>{a.rm}</DetailRow><DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
       </Drawer>);
   }

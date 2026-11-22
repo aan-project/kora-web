@@ -32,6 +32,7 @@ import type { PageInfo } from '../routing/RouteGate';
 import { isDetailPage, pageRouteId } from '../routeKey';
 import { Chip } from '../../design-system/components/Chip';
 import { NotificationHost } from '../../features/notifications/NotificationHost';
+import { BriefReminders } from '../../features/briefing/BriefReminders';
 
 function useNavCount(role: RoleKey) {
   const app = useAppDataOptional(), { sess } = useSession();
@@ -213,6 +214,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
             <Alert intent="warning" text={fill(t('role.invalid'), { v: roleNote })} onClose={clearRoleNote} />
           )}
           {pageAllowed(role, page.route) && !scenarioDeny ? children : <Restricted route={page.route} />}
+          <BriefReminders />
         </main>
       </div>
       <QaButton where="fl" />
