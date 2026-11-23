@@ -75,3 +75,6 @@ describe('page equals custPage() for loading, error, restricted branches and the
 ## 2.167.0 (2026-11-23): detail produk lebar kolom sama dengan Customer 360, KPI di dalam kartu NAV, ikon KPI tersembunyi saat sempit
 - Kelas `.c3-w` dan `.kpis.k2` dihapus lagi (tidak terpakai); `.kpi.kpi-dl` menjadi container; tidak ada golden prototipe yang terlibat.
 - Visual baselines updated (2026-11-23): detail produk 272/288 dan KPI di kartu NAV (14 snapshot; design alog dikecualikan).
+
+## 2.168.0 (2026-11-23): tab Key information menggulir ke samping
+- Aturan CSS pembungkus dua baris (2.167.0) dibuang; strip tab memakai `overflow-x:auto` dasar. Tidak ada golden prototipe yang terlibat.
