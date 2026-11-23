@@ -83,8 +83,8 @@ describe('Profile card fields (PC-01, PC-05)', () => {
   it('[PC-01] internal user: position and role to everyone; NIK for adm.users and the own card; branch and team for team viewers and the own card; status for adm.users; the system is only a label', () => {
     const a = { name: 'Andi Wijaya', role: 'rm' }, base = { name: 'Andi Wijaya', roleKey: 'rm', position: 'Senior Relationship Manager' };
     expect(profileFields(a, U, { role: 'rm', name: 'Maya Putri' })).toEqual(base);                                                           // another RM: the same
-    expect(profileFields(a, U, { role: 'rm', name: 'Andi Wijaya' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', certs: true });   // own card (the certifications of an RM, VC-01)
-    expect(profileFields(a, U, { role: 'sup', name: 'Yohanes Setiawan' })).toEqual({ ...base, branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', certs: true });   // supervisor: branch and team, no NIK, no status
+    expect(profileFields(a, U, { role: 'rm', name: 'Andi Wijaya' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', status: 'active', certs: true });   // own card (the certifications of an RM, VC-01)
+    expect(profileFields(a, U, { role: 'sup', name: 'Yohanes Setiawan' })).toEqual({ ...base, branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', status: 'active', certs: true });   // supervisor: branch and team, and the status of an RM (PC-06, 2026-11-23), no NIK
     // the Approver (position and role only) and Auditor (branch and team) lines were removed with the roles on 2026-10-30 (RL-01)
     expect(profileFields(a, U, { role: 'adm', name: 'Fikri Ramadhan' })).toEqual({ ...base, nik: '3174011505900001', branch: 'Jakarta Selatan', team: 'TEAM-JKT-01', status: 'active', certs: true });
     expect(profileFields({ name: 'Dewi Lestari', role: 'rm' }, inactive, { role: 'adm', name: 'Fikri Ramadhan' }).status).toBe('inactive');

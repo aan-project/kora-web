@@ -26,7 +26,11 @@ describe('the KPI icon card [WG-16]', () => {
     for (const f of ['src/features/home/RmHome.tsx', 'src/features/home/SupHome.tsx', 'src/features/home/AdmHome.tsx', 'src/features/rules/RunCard.tsx', 'src/features/rules/PerfCard.tsx', 'src/features/rules/RuleDetailView.tsx', 'src/features/rules/RulesDrawers.tsx', 'src/features/rules/RulesListView.tsx', 'src/features/products/ProductDetailView.tsx', 'src/features/customers/Cust360Tabs.tsx']) { const code = src(f); const all = (code.match(/<KPI /g) ?? []).length, withIcon = (code.match(/<KPI icon="/g) ?? []).length; expect(withIcon, f).toBe(all); }
   });
   it('[WG-16] the card is on the 4px grid and the Design page shows the icon cards and no longer the plain KPI with a note', () => {
-    const css = src('src/design-system/styles/42-widgets.css'); expect(css).toContain('.kpi.kpi-dl{gap:16px;padding:16px}'); expect(css).toContain('.kpi-top{display:flex;flex-direction:column;align-items:flex-start;gap:8px}'); expect(css).toContain('.kpi-top>.hp-ic{flex:none;width:28px;height:28px;border-radius:8px}'); expect(css).not.toContain('@container (max-width:175px)');   // the icon is small, top left, and never hidden expect(css).toContain('.kpi-ft .dlt{height:auto;padding:0;background:none;border-radius:0}');   // the change is text, no badge
+    const css = src('src/design-system/styles/42-widgets.css'); expect(css).toContain('.kpi.kpi-dl{gap:8px;padding:16px;container-type:inline-size}'); expect(css).toContain('@container (max-width:147px){.kpi-top{flex-direction:column;justify-content:flex-start}.kpi-top>.hp-ic{width:28px;height:28px;border-radius:8px}'); expect(css).toContain('.kpi-ft .dlt{height:auto;padding:0;background:none;border-radius:0}');   // gap 8px; the icon is on the right, small and above the label under 180px; the change is text, no badge
     const d = src('src/features/design/ComponentSections.tsx'); expect(d).not.toContain("'KPI with a note'"); expect((d.match(/' · KPI delta'/g) ?? []).length).toBe(4);
+  });
+  it('[WG-16] the note under the number is one line, cut with an ellipsis, and its whole text is its title', () => {
+    const { container } = render(<PrefsProvider><KPI label="Need action" n={0} note="Active and not started yet" icon="notifications" /></PrefsProvider>);
+    const n = container.querySelector('.kpi-ft > .wg-t1')!; expect(n.getAttribute('title')).toBe('Active and not started yet');
   });
 });

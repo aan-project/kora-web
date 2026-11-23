@@ -31,7 +31,7 @@ export function profileFields(actor: { name: string; role?: string }, users: rea
   if (d && (roleHas(viewer.role, 'adm.users') || own)) out.nik = d.nik;
   if (d && team) out.branch = d.branch;
   if (u && u[2] && team) out.team = u[2];
-  if (u && roleHas(viewer.role, 'adm.users')) out.status = statusOf(u);
+  if (u && (roleHas(viewer.role, 'adm.users') || (roleKey === 'rm' && team))) out.status = statusOf(u);   // rule PC-06: the card of an RM shows his status under the team to those who see the team
   if (roleKey === 'rm' && team) out.certs = true;   // rule VC-01: only the people who may see the team, and the RM himself
   return out;
 }
