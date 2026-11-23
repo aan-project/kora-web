@@ -273,6 +273,11 @@ function foldApproval(root: ParentNode) {
 const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
 /** Rule WG-16 (2.164.0, owner 2026-11-23): the KPI card is the icon card (icon tile, label and number, then the change and the note); the oracle draws the plain card (label, number, note). The icon card is folded back to the plain card, so the label, the number, the note and the sparkline are still compared. */
 function foldKpiIcon(root: ParentNode) {
+  /** Rule CD-30 (2.165.0): the label of a KPI or stat card is one line (the class `wg-t1`) and its whole text is its title; the oracle has neither. */
+  root.querySelectorAll('.wg-t1').forEach((e) => { e.classList.remove('wg-t1'); e.removeAttribute('title'); if (!e.getAttribute('class')) e.removeAttribute('class'); });
+  root.querySelectorAll('.kpi .l[title], .stat .nv .l[title]').forEach((e) => e.removeAttribute('title'));
+  /** Rule DT-19 (2.165.0): the small tabs of the entity panel of a detail page are segmented by themselves (same look: a tab bar inside a card already was); the oracle has no `t-seg` class there. */
+  root.querySelectorAll('.cpanel .tabs.t-seg').forEach((e) => e.classList.remove('t-seg'));
   root.querySelectorAll('.kpi.kpi-dl').forEach((k) => {
     const l = k.querySelector(':scope > .kpi-top > .kpi-tx > .l'), n = k.querySelector(':scope > .kpi-top > .kpi-tx > .n'), ft = k.querySelector(':scope > .kpi-ft'), note = ft?.querySelector(':scope > .mut') ?? null, dl = ft?.querySelector(':scope > .dlt') ?? null;
     if (!l || !n) return;

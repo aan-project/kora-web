@@ -5515,5 +5515,9 @@
  "cp.pw": "password",
  "cp.email": "email address",
  "cp.phone": "phone number",
- "cp.wa": "WhatsApp number"
+ "cp.wa": "WhatsApp number",
+ "pd.t.overview": "Overview",
+ "pd.t.perf": "Performance",
+ "pd.t.comp": "Composition",
+ "pd.t.holders": "Holders"
 }

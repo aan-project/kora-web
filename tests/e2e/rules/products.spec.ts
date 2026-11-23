@@ -30,13 +30,13 @@ test('[PD-04] the table scrolls sideways when it does not fit and the product co
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test('[PD-05] the detail is a full page with two columns (the right one 360px), Documents with a period or version and a download that is written to the activity log', async ({ page }) => {
+test('[PD-05] [PD-16] the detail is a full page with three columns (Key information 336px on the left, the right one 288px), Documents with a period or version and a download that is written to the activity log', async ({ page }) => {
   await open(page, 'rm', 'catalog/RDPT-D02'); await expect(page.locator('h1')).toContainText('Product detail', { timeout: 15000 }); await expect(page.locator('.odh h2')).toContainText('Fixed Income Fund D02'); await expect(page.locator('aside.drawer')).toHaveCount(0);
-  const left = (await page.locator('.od .c3m').boundingBox())!, right = (await page.locator('.od .odside').boundingBox())!;
-  expect(right.x).toBeGreaterThan(left.x + left.width - 2); expect(Math.round(right.width)).toBe(360);
+  const left = (await page.locator('.c3 .c3m').boundingBox())!, right = (await page.locator('.c3 .odside').boundingBox())!, key = (await page.locator('.c3 aside.c3l').boundingBox())!;
+  expect(right.x).toBeGreaterThan(left.x + left.width - 2); expect(Math.round(right.width)).toBe(288); expect(Math.round(key.width)).toBe(336); expect(key.x + key.width).toBeLessThanOrEqual(left.x + 1);
   await expect(page.locator('nav[aria-label], .bc').first()).toBeVisible();
   const docs = page.locator('.odside .card', { hasText: 'Documents' }); await expect(docs.locator('.li')).toHaveCount(4); await expect(docs.locator('select')).toHaveCount(0);
-  const av = page.locator('.odside .card').first(); await expect(av).toContainText('Availability'); const cards = await page.locator('.odside > .card').allInnerTexts(); expect(cards.map((c) => c.split('\n')[0])).toEqual(['Availability', 'Key information', 'Documents', 'Disclaimers']);
+  const av = page.locator('.odside .card').first(); await expect(av).toContainText('Availability'); const cards = await page.locator('.odside > .card').allInnerTexts(); expect(cards.map((c) => c.split('\n')[0])).toEqual(['Availability', 'Documents', 'Disclaimers']);
   await docs.getByRole('button', { name: /Download Fund fact sheet/ }).click(); const menu = page.getByRole('menu'); await expect(menu.getByRole('button')).toHaveCount(12);
   const dl = page.waitForEvent('download'); await menu.getByRole('button').first().click(); expect((await dl).suggestedFilename()).toMatch(/\.pdf$/);
   await page.goto('/#/mylog'); await expect(page.getByText('Downloaded a product document').first()).toBeVisible({ timeout: 15000 });
@@ -46,6 +46,7 @@ test('[PD-05] every role can download a document; an Administrator sees the hold
     const ctx = await browser.newContext(), page = await ctx.newPage(); await open(page, role, 'catalog/RDPT-D02');
     const docs = page.locator('.odside .card', { hasText: 'Documents' }); await expect(docs).toBeVisible({ timeout: 15000 });
     await docs.getByRole('button', { name: /Download Prospectus/ }).click(); const dl = page.waitForEvent('download'); await page.getByRole('menu').getByRole('button').first().click(); await dl;
+    await page.getByRole('tab', { name: /Holders/ }).click();   // PD-16: the holders are on their own tab
     const holders = page.locator('.card', { hasText: 'Customers holding this product' });
     if (role === 'adm') { await expect(holders).toContainText('Names are not shown to an Administrator'); await expect(holders.locator('table')).toHaveCount(0); await expect(page.locator('#pd-avail')).toBeVisible(); }
     else { expect(await holders.locator('tbody tr').count()).toBeGreaterThan(0); await expect(page.locator('#pd-avail')).toHaveCount(0); }

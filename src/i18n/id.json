@@ -5515,5 +5515,9 @@
  "cp.pw": "kata sandi",
  "cp.email": "alamat email",
  "cp.phone": "nomor telepon",
- "cp.wa": "nomor WhatsApp"
+ "cp.wa": "nomor WhatsApp",
+ "pd.t.overview": "Ringkasan",
+ "pd.t.perf": "Kinerja",
+ "pd.t.comp": "Komposisi",
+ "pd.t.holders": "Pemegang"
 }

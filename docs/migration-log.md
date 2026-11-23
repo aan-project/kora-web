@@ -63,3 +63,11 @@ describe('page equals custPage() for loading, error, restricted branches and the
 - Delta berupa teks berwarna tanpa badge; semua `<KPI>` memakai kartu ikon dan punya `icon`. Golden Home (RM, Branch Manager, Admin), daftar, detail dan drawer Signal rules, serta Signals Customer 360 dibandingkan setelah `foldKpiIcon` (tests/unit/helpers/canon.ts) melipat kartu ikon ke kartu polos prototipe; tidak ada kasus golden yang dilewati selain yang sudah dicatat pada 2.162.0 (kasus dengan delta).
 
 - Visual baselines updated (2026-11-23): kartu ikon KPI (WG-16), tombol salin (CB-01) dan layar yang memuatnya (58 snapshot, `design alog` dan VR-02 dikecualikan karena kartu profil PC-06 meluap di phone; tidak dibekukan).
+
+## 2.165.0 (2026-11-23): label satu baris (CD-30), ikon KPI di kanan, tab detail segmented (DT-19)
+- Label KPI dan stat satu baris dengan title; tab di dalam `DetailLayout` otomatis segmented lewat `DetailPageContext`. Golden prototipe: `foldKpiIcon` di canon juga melepas kelas `wg-t1`, title label, dan kelas `t-seg` pada tab kecil panel entitas (`.cpanel`), jadi perbandingan isi tidak berubah.
+- Visual baselines updated (2026-11-23): ikon KPI di kanan dan label satu baris (CD-30, WG-16, 42 snapshot; design alog dikecualikan).
+
+## 2.166.0 (2026-11-23): detail produk tiga kolom (PD-16)
+- `ProductDetailView` memakai `DetailLayout third`: Key information kiri, kepala dan tab segmented (Overview, Performance, Composition, Holders) di tengah, Availability, Documents dan Disclaimers kanan. Tes aturan layout dua kolom (DT-18, PD-12, PD-14, TB-21) disesuaikan dengan keputusan owner; tidak ada golden prototipe yang terlibat (halaman ini tidak ada di prototipe).
+- Visual baselines updated (2026-11-23): detail produk tiga kolom (PD-16) dan perbaikan ikon KPI (12 snapshot berubah, 4 baru).

@@ -506,6 +506,10 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 | nt-popover-read-phone-light.png | rapi | 2.17 NT-02, dibuka dan diperiksa (2026-11-02) |
 | product-detail-desktop-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | product-detail-desktop-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
+| product-detail-composition-desktop-light.png | rapi | 2.166.0: tab Composition, dibuka 2026-11-23 |
+| product-detail-composition-desktop-dark.png | meragukan | 2.166.0 (PD-16), belum dibuka 2026-11-23 |
+| product-detail-composition-phone-light.png | meragukan | 2.166.0 (PD-16), belum dibuka 2026-11-23 |
+| product-detail-composition-phone-dark.png | meragukan | 2.166.0 (PD-16), belum dibuka 2026-11-23 |
 | product-detail-phone-dark.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | product-detail-phone-light.png | meragukan | 2.149.0, direkam ulang dengan izin owner (2026-11-20): --card-gap 16px; belum dibuka |
 | products-list-desktop-dark.png | rapi | 2.39 PD-04, dibuka dan diperiksa (2026-11-09) |
@@ -529,3 +533,7 @@ F8 (select empty on a phone) fixed (DS-11), F9 (white chevron step in dark) fixe
 ## 2026-11-23 (2.159.0 sampai 2.164.0)
 Snapshot yang direkam ulang karena perubahan yang disengaja (hanya yang gagal, 58 berkas): kartu KPI menjadi kartu ikon di semua halaman (WG-16: Home RM, Branch Manager dan Admin, monitor dan hasil Signal rules, performa rule, Customer 360 phone, detail produk, halaman Design Widgets), tombol salin di tabel Execution routing (CB-01), dan menu avatar, menu phone dan konfirmasi hapus rule yang menampilkan layar di belakangnya. Dibuka dan dicek: home-rm-desktop-light, product-detail-phone-light, design-motion-desktop-light (layar utuh dan tidak rusak).
 Tidak direkam ulang: `design alog` (4 snapshot) dan tes [VR-02] "nothing on the Design page is larger than its section: 390" gagal karena kartu profil dua kolom RM (PC-06, 2.158.0, kelas `pcx-2`, 374px di section 358px) keluar dari section di phone; itu kerusakan layar yang sudah ada sebelum perubahan ini dan tidak dibekukan sebagai baseline. Dilaporkan ke owner.
+
+- 2026-11-23, DS 2.165.0 (CD-30, WG-16, DT-19, owner): snapshot KPI direkam ulang lagi (ikon KPI di kanan, label satu baris dengan ...; 42 berkas yang gagal). Dibuka: home-rm-desktop-light (label "Active opportun…" terpotong, ikon di kanan). `design alog` tetap tidak direkam ulang (kartu profil PC-06 meluap di phone).
+
+- 2026-11-23, DS 2.166.0 (PD-16, owner): `product-detail-{desktop,phone}-{light,dark}` direkam ulang (tiga kolom, tab segmented) dan `product-detail-composition-*` baru (tab Composition); home-{rm,sup,adm}-desktop-light, perf-th-drawer-desktop-light, perf-score-history-desktop-light, perf-score-history-phone-dark dan design-cards-phone-dark ikut berubah karena ikon KPI yang tidak lagi mengecil. Dibuka: product-detail-desktop-light dan product-detail-composition-desktop-light (layar utuh, kolom kiri 336px memuat empat tab). `design alog` tetap tidak direkam ulang (PC-06 meluap di phone).

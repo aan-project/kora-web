@@ -1,4 +1,4 @@
-// Products & rates, the detail (rules PD-05, PD-06, PD-08): a full page, two columns: the charts and tables on the left; Key information and Documents on the right (wider than the 288px of DT-01: 360px, `od-w`).
+// Products & rates, the detail (rules PD-05, PD-06, PD-08, PD-16): a full page in three columns like Customer 360: Key information on the left; the head, the segmented tabs and their content in the middle; Availability, Documents and Disclaimers on the right.
 // Presentational. Rates and fees are read-only (PD-02); every role may download a document (the page writes the activity log); the holders follow the scope of the role (an Administrator sees only the numbers).
 import { showsSince } from '../../domain/products/portfolio.ts';
 import { trendCls } from '../../domain/widgets';
@@ -13,7 +13,7 @@ import { DetailItem, DetailList } from '../../design-system/components/DetailLis
 import { Chip } from '../../design-system/components/Chip';
 import { SegBadge } from '../../design-system/components/DomainBadges';
 import { Icon } from '../../design-system/components/Icon';
-import { Tabs } from '../../design-system/components/Tabs';
+import { Tabs, type TabItem } from '../../design-system/components/Tabs';
 import { SearchBar, Switch } from '../../design-system/components/Controls';
 import { DetailLayout, DetailSummary } from '../../design-system/components/DetailLayout';
 import { IconTile } from '../../design-system/components/Hints';
@@ -65,7 +65,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   const nm0 = isUnmapped(p, a.custom);
   const avail = a.admin ? <Switch id="pd-avail" label={t(a.on ? 'rl.c.on' : 'rl.c.off')} checked={a.on} onChange={a.onAvail} /> : <Badge label={t(a.on ? 'rl.c.on' : 'rl.c.off')} {...badgeProps('availability', a.on ? 'on' : 'off')} />;
   const [kt, setKt] = useState('product'), [pt, setPt] = useState<'area' | 'candle'>('area'), [rt, setRt] = useState<'bar' | 'spline'>('bar');   // rule PD-14: the chart variant of the price (stock) and of the return by period
-  const [menu, setMenu] = useState<{ k: DocKind; top: number; right: number } | null>(null);
+  const [menu, setMenu] = useState<{ k: DocKind; top: number; right: number } | null>(null), [tab, setTab] = useState('overview');   // rule PD-16: the tabs of the middle column
   const head = (
     <DetailSummary key="head" label={nm} testid="pd-head" avatar={<ProductLogo size="lg" name={iss} src={productLogo(p.code, p.issuer)} />}
       kicker={p.code + ' · ' + iss} title={nm}
@@ -73,7 +73,7 @@ export function ProductDetailView(a: ProductDetailProps) {
       next={<div className="odnx none"><Icon name="info" /><span className="mut">{fill(t('pd.det.sync'), { d: dfmt(TODAY, lang), s: t('pd.src.' + (SOURCE[cat])) })}</span></div>} />);   {/* the head is the summary card of the entity, as in the Signal rule detail (PD-12); the sync line is its footer */}
 
   /* ---- left column ---- */
-  const left: React.ReactNode[] = [head];
+  const ov: React.ReactNode[] = [], perf: React.ReactNode[] = [], cmp: React.ReactNode[] = [], hol: React.ReactNode[] = [];   // the content of the tabs Overview, Performance, Composition and Holders (rule PD-16)
   const period = (
     <div className="rw">
       <SegmentedControl id="pd-period" items={PERIODS.map((k) => [k, k === 'ALL' ? t('pd.per.all') : k] as [string, string])} val={rng ? '' : a.period} aria={t('pd.per.t')} onChange={(v) => { setRng(null); setRk((n) => n + 1); a.onPeriod(v as Period); }} />
@@ -83,23 +83,25 @@ export function ProductDetailView(a: ProductDetailProps) {
   if (trend) {
     const hi = Math.max(...shown.map((x) => x.v)), lo = Math.min(...shown.map((x) => x.v)), last = shown[shown.length - 1]?.v ?? 0, r = retOf(shown, 3650);
     const cd = (cat === 'stock' || cat === 'gold') && pt === 'candle', ptSwitch = cat === 'stock' || cat === 'gold' ? <SegmentedControl size="sm" id="pd-ptype" items={[['area', '', 'area_chart', t('pd.ct.area')], ['candle', '', 'candlestick_chart', t('pd.ct.candle')]]} val={pt} aria={t('pd.ct.t')} onChange={(v) => setPt(v as 'area' | 'candle')} /> : undefined;
-    left.push(<Card key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<>
+    ov.push(
+    <div key="kpis" className="kpis k2">
+      <KPI icon="payments" slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
+      <KPI icon="trending_up" slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
+      <KPI icon="arrow_upward" slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
+      <KPI icon="arrow_downward" slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
+    </div>
+    );   // rule PD-16: the number cards sit above the chart, not inside its card
+    ov.push(<Card key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<>
       {trend.name === 'nav' ? null : <p className="mut">{t('pd.ch.' + trend.name + 'D')}</p>}
-      <div className="kpis k4">
-        <KPI icon="payments" slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
-        <KPI icon="trending_up" slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
-        <KPI icon="arrow_upward" slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
-        <KPI icon="arrow_downward" slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
-      </div>
-      <ApexChart id="pd-nav" minHeight={cd ? 320 : 280} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
+      <ApexChart id="pd-nav" minHeight={cd ? 400 : 360} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
       {period}
     </>} />);
-    left.push(<Card key="ret" title={t('pd.ch.ret')} actions={<SegmentedControl size="sm" id="pd-rtype" items={[['bar', '', 'bar_chart', t('pd.ct.bar')], ['spline', '', 'area_chart', t('pd.ct.spline')]]} val={rt} aria={t('pd.ct.t')} onChange={(v) => setRt(v as 'bar' | 'spline')} />} body={<><p className="mut">{t('pd.ch.retD')}</p>
+    perf.push(<Card key="ret" title={t('pd.ch.ret')} actions={<SegmentedControl size="sm" id="pd-rtype" items={[['bar', '', 'bar_chart', t('pd.ct.bar')], ['spline', '', 'area_chart', t('pd.ct.spline')]]} val={rt} aria={t('pd.ct.t')} onChange={(v) => setRt(v as 'bar' | 'spline')} />} body={<><p className="mut">{t('pd.ch.retD')}</p>
       <ApexChart id="pd-ret" minHeight={260} lib={a.chartLib} dataKey={p.code + lang + rt} build={(b) => (rt === 'spline' ? returnSplineOptions : returnOptions)(b, cv, returnRows(p, series), [t('pd.ch.fund'), t('pd.ch.bench')])} /></>} />);
   }
   if (cat === 'mf') {
     const c = composition(p), L = (k: string) => t('pd.cmp.' + k);
-    left.push(<Card key="comp" title={t('pd.ch.comp')} flush body={<>
+    cmp.push(<Card key="comp" title={t('pd.ch.comp')} flush body={<>
       <div className="pc2">
         <div><span className="fw6">{t('pd.ch.byAsset')}</span><ApexChart id="pd-comp-a" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.a, L)} /></div>
         <div><span className="fw6">{t(p.sub === 'equity' || p.sub === 'sharia' ? 'pd.ch.bySector' : 'pd.ch.byMat')}</span><ApexChart id="pd-comp-b" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.b, L)} /></div></div>
@@ -110,28 +112,28 @@ export function ProductDetailView(a: ProductDetailProps) {
   }
   if (cat === 'bond' || cat === 'td') {
     const rows = cat === 'td' ? tenorRates(p) : yieldCurve(p);
-    left.push(<Card key="tenor" title={t(cat === 'td' ? 'pd.ch.tdRate' : 'pd.ch.yield')} body={<><p className="mut">{t(cat === 'td' ? 'pd.ch.tdRateD' : 'pd.ch.yieldD')}</p>
+    ov.push(<Card key="tenor" title={t(cat === 'td' ? 'pd.ch.tdRate' : 'pd.ch.yield')} body={<><p className="mut">{t(cat === 'td' ? 'pd.ch.tdRateD' : 'pd.ch.yieldD')}</p>
       <ApexChart id="pd-tenor" minHeight={240} lib={a.chartLib} dataKey={p.code + lang} build={(b) => tenorOptions(b, cv, rows, t(cat === 'td' ? 'pd.col.rate' : 'pd.col.yieldP'))} />
       <Table minW={400} head={<>{H_('tenor', t('pd.th.tenor'), 'k')}{H_('tenor', t('pd.col.rate'), 'rate', 'num')}</>} rows={sortBy(rows, S('tenor'), (r, k) => (k === 'rate' ? r.rate : rows.indexOf(r)), lang).map((x) => <tr key={x.k}><td>{x.k}</td><td className="num">{num(x.rate, 2, lang)}%</td></tr>)} /></>} />);
   }
   if (cat === 'bond') {
     const cpn = Number(p.m.coupon), min = Number(p.m.minBuy);
-    left.push(<Card key="cpn" title={t('pd.ch.cpn')} body={<><p className="mut">{fill(t('pd.ch.cpnD'), { c: num(cpn, 2, lang), f: t('pd.v.freq.' + String(p.m.freq)) })}</p>
+    ov.push(<Card key="cpn" title={t('pd.ch.cpn')} body={<><p className="mut">{fill(t('pd.ch.cpnD'), { c: num(cpn, 2, lang), f: t('pd.v.freq.' + String(p.m.freq)) })}</p>
       <Table minW={480} head={<>{H_('cpn', t('pd.th.date'), 'i')}{H_('cpn', t('pd.th.coupon'), 'amt', 'num')}</>} rows={sortBy([1, 2, 3, 4], S('cpn'), (i) => i, lang).map((i) => <tr key={i}><td>{dfmt(dAdd(30 * i), lang)}</td><td className="num">{money(Math.round(min * cpn / 100 / 12), lang)}</td></tr>)} /></>} />);
   }
-  if (cat === 'casa') left.push(<Card key="tiers" title={t('pd.ch.tiers')} body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td>{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />);
+  if (cat === 'casa') ov.push(<Card key="tiers" title={t('pd.ch.tiers')} body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td>{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />);
   if (cat === 'bancas') {
     const prem = Number(p.m.premiumFrom);
-    left.push(<Card key="ben" title={t('pd.ch.ben')} body={<><p className="mut">{t('pd.ch.benD')}</p>
+    ov.push(<Card key="ben" title={t('pd.ch.ben')} body={<><p className="mut">{t('pd.ch.benD')}</p>
       <Table minW={480} head={<>{H_('ben', t('pd.th.age'), 'a')}{H_('ben', t('pd.col.premiumFrom'), 'p', 'num')}{H_('ben', t('pd.col.benefitMax'), 'm', 'num')}</>}
         rows={sortBy([[18, 1], [35, 1.4], [50, 2.1]] as [number, number][], S('ben'), (r, k) => (k === 'p' ? r[1] : r[0]), lang).map(([age, m]) => <tr key={age}><td>{age + '–' + (age! + 14)}</td><td className="num">{money(Math.round(prem * m!), lang)}</td><td className="num">{moneyCompact(Number(p.m.benefitMax), lang)}</td></tr>)} /></>} />);
   }
-  if (cat === 'credit') left.push(<Card key="fee" title={t('pd.ch.fees')} body={<Table minW={480} head={<><th>{t('pd.th.item')}</th><th className="num">{t('pd.th.value')}</th></>}
+  if (cat === 'credit') ov.push(<Card key="fee" title={t('pd.ch.fees')} body={<Table minW={480} head={<><th>{t('pd.th.item')}</th><th className="num">{t('pd.th.value')}</th></>}
     rows={[['feeAnnual', 'money'], ['ratetxt', 'ratetxt'], ['fee', 'pct'], ['limit', 'moneyc']].map(([k, kd]) => <tr key={k}><td>{t('pd.col.' + k)}</td><td className="num">{fmtVal(p, k!, kd as never, lang, t)}</td></tr>)} />} />);
 
   /* ---- holders ---- */
   const H = a.holders, hq = a.hl.q.trim().toLowerCase(), hrows = sortBy(H.rows.filter((h) => !hq || h.name.toLowerCase().includes(hq) || h.cid.toLowerCase().includes(hq)), S('h'), (h, k) => (k === 'units' ? h.units : k === 'value' ? h.value : k === 'since' ? h.since : k === 'seg' ? h.seg : k === 'rm' ? h.rm : h.name), lang), hp = pageOf(hrows, a.hl.page, a.hl.rpp);
-  left.push(<Card key="holders" title={t('pd.h.t')} body={<>
+  hol.push(<Card key="holders" title={t('pd.h.t')} body={<>
     <p className="mut">{H.names ? fill(t('pd.h.scope'), { n: H.scoped, v: moneyCompact(H.scopedTotal, lang) }) : fill(t('pd.h.adm'), { n: H.count, v: moneyCompact(H.total, lang) })}</p>
     {H.names ? (H.rows.length ? <>
       <SearchBar fields={[['name', t('pd.h.cust')]]} size="md" fv="name" q={a.hl.q} id="pdhq" onField={() => undefined} onQuery={a.onHQuery} onClear={() => a.onHQuery('')} />
@@ -166,9 +168,16 @@ export function ProductDetailView(a: ProductDetailProps) {
       {kact ? <DetailList layout="rows" key={kact.g}>{kact.rows.map(([r, v]) => <DetailItem key={r.k} label={t('pd.col.' + r.k)}>{r.kind === 'pcts' ? <span className={trendCls(p.m[r.k])}>{v}</span> : v}</DetailItem>)}</DetailList> : null}
     </>} />);
 
+  const nH = H.names ? H.scoped : H.count, tabItems: TabItem[] = [['overview', t('pd.t.overview')], ...(perf.length ? [['perf', t('pd.t.perf')] as TabItem] : []), ...(cmp.length ? [['comp', t('pd.t.comp')] as TabItem] : []), ['holders', t('pd.t.holders'), nH]];
+  const cur = tabItems.some((x) => x[0] === tab) ? tab : 'overview', body = cur === 'perf' ? perf : cur === 'comp' ? cmp : cur === 'holders' ? hol : ov;
   return <>
     <PageHeader crumbs={crumbs} title={t('pd.det.title')} sub={t('pd.det.lead')} onBack={a.onBack} backLabel={t('hdr.back')} />
-    <DetailLayout side="right" wide panel={<div className="odside">{avc}{key}{docs}<Disclaimers items={[t('pd.det.note')]} /></div>}>{left}</DetailLayout>   {/* rule DC-01: the note is the card under Key information */}
+    {/* rule PD-16 (owner 2026-11-23): three columns like Customer 360: Key information, then the head with the segmented tabs and their content, then Availability, Documents and Disclaimers (DT-19: the tabs are segmented by the layout) */}
+    <DetailLayout wide panel={<aside className="c3l" aria-label={t('pd.ki.t')}>{key}</aside>} third={<div className="odside">{avc}{docs}<Disclaimers items={[t('pd.det.note')]} /></div>}>
+      {head}
+      <div className="c3tabs"><Tabs items={tabItems} active={cur} size="md" onChange={setTab} /></div>
+      {body}
+    </DetailLayout>
     {menu ? <DocMenu k={menu.k} top={menu.top} right={menu.right} onPick={(v) => { setMenu(null); a.onDoc(menu.k, v); }} onClose={() => setMenu(null)} /> : null}
   </>;
 }

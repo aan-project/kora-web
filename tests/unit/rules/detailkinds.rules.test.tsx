@@ -10,9 +10,9 @@ describe('Detail pages of an entity and of a product (DT-17, DT-18)', () => {
     expect(v).toContain('<div className="c3">'); expect(v.indexOf('<CustPanel')).toBeLessThan(v.indexOf('<section className="c3m">')); expect(v.indexOf('<section className="c3m">')).toBeLessThan(v.indexOf('<C3Right'));
     expect(src('src/features/design/PatternSections.tsx')).toContain('(rule DT-17)');
   });
-  it('[DT-18] the Product detail is the layout of a product: DetailLayout with the wide column on the left and the right column with Availability, Documents and Key information', () => {
+  it('[DT-18] the Product detail is the layout of a product: DetailLayout in three columns (PD-16, owner 2026-11-23): Key information on the left, the head and the tabs in the middle, Availability, Documents and Disclaimers on the right', () => {
     const v = src('src/features/products/ProductDetailView.tsx');
-    expect(v).toContain('<DetailLayout side="right" wide panel={<div className="odside">{avc}{key}{docs}'); expect(src('src/features/design/PatternSections.tsx')).toContain('(rule DT-18)');
+    expect(v).toContain('<DetailLayout wide panel={<aside className="c3l" aria-label={t(\'pd.ki.t\')}>{key}</aside>} third={<div className="odside">{avc}{docs}<Disclaimers'); expect(src('src/features/design/PatternSections.tsx')).toContain('(rule DT-18)');
   });
   it('[CD-29] the insight under the tabs of the Customer 360 Overview and the note of the quick filter of the Opportunities list are Alerts, not plain lines', () => {
     const o = src('src/features/customers/Cust360Tabs.tsx'); expect(o).toContain("<Alert intent={intent === 'danger' ? 'danger' : 'info'} text={txt + (rel ? ' ' + rel : '')}"); expect(o).not.toContain('<p className="mut">{txt}</p>');
