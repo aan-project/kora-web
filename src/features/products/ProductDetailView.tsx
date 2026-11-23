@@ -83,17 +83,15 @@ export function ProductDetailView(a: ProductDetailProps) {
   if (trend) {
     const hi = Math.max(...shown.map((x) => x.v)), lo = Math.min(...shown.map((x) => x.v)), last = shown[shown.length - 1]?.v ?? 0, r = retOf(shown, 3650);
     const cd = (cat === 'stock' || cat === 'gold') && pt === 'candle', ptSwitch = cat === 'stock' || cat === 'gold' ? <SegmentedControl size="sm" id="pd-ptype" items={[['area', '', 'area_chart', t('pd.ct.area')], ['candle', '', 'candlestick_chart', t('pd.ct.candle')]]} val={pt} aria={t('pd.ct.t')} onChange={(v) => setPt(v as 'area' | 'candle')} /> : undefined;
-    ov.push(
-    <div key="kpis" className="kpis k2">
-      <KPI icon="payments" slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
-      <KPI icon="trending_up" slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
-      <KPI icon="arrow_upward" slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
-      <KPI icon="arrow_downward" slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
-    </div>
-    );   // rule PD-16: the number cards sit above the chart, not inside its card
     ov.push(<Card key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<>
       {trend.name === 'nav' ? null : <p className="mut">{t('pd.ch.' + trend.name + 'D')}</p>}
-      <ApexChart id="pd-nav" minHeight={cd ? 400 : 360} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
+      <div className="kpis k4">
+        <KPI icon="payments" slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
+        <KPI icon="trending_up" slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
+        <KPI icon="arrow_upward" slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
+        <KPI icon="arrow_downward" slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
+      </div>
+      <ApexChart id="pd-nav" minHeight={cd ? 320 : 280} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
       {period}
     </>} />);
     perf.push(<Card key="ret" title={t('pd.ch.ret')} actions={<SegmentedControl size="sm" id="pd-rtype" items={[['bar', '', 'bar_chart', t('pd.ct.bar')], ['spline', '', 'area_chart', t('pd.ct.spline')]]} val={rt} aria={t('pd.ct.t')} onChange={(v) => setRt(v as 'bar' | 'spline')} />} body={<><p className="mut">{t('pd.ch.retD')}</p>
@@ -173,7 +171,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   return <>
     <PageHeader crumbs={crumbs} title={t('pd.det.title')} sub={t('pd.det.lead')} onBack={a.onBack} backLabel={t('hdr.back')} />
     {/* rule PD-16 (owner 2026-11-23): three columns like Customer 360: Key information, then the head with the segmented tabs and their content, then Availability, Documents and Disclaimers (DT-19: the tabs are segmented by the layout) */}
-    <DetailLayout wide panel={<aside className="c3l" aria-label={t('pd.ki.t')}>{key}</aside>} third={<div className="odside">{avc}{docs}<Disclaimers items={[t('pd.det.note')]} /></div>}>
+    <DetailLayout panel={<aside className="c3l" aria-label={t('pd.ki.t')}>{key}</aside>} third={<div className="odside">{avc}{docs}<Disclaimers items={[t('pd.det.note')]} /></div>}>
       {head}
       <div className="c3tabs"><Tabs items={tabItems} active={cur} size="md" onChange={setTab} /></div>
       {body}

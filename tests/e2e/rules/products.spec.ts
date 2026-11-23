@@ -30,10 +30,10 @@ test('[PD-04] the table scrolls sideways when it does not fit and the product co
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test('[PD-05] [PD-16] the detail is a full page with three columns (Key information 336px on the left, the right one 288px), Documents with a period or version and a download that is written to the activity log', async ({ page }) => {
+test('[PD-05] [PD-16] the detail is a full page with three columns (Key information 272px on the left and the right one 288px, the same as Customer 360), Documents with a period or version and a download that is written to the activity log', async ({ page }) => {
   await open(page, 'rm', 'catalog/RDPT-D02'); await expect(page.locator('h1')).toContainText('Product detail', { timeout: 15000 }); await expect(page.locator('.odh h2')).toContainText('Fixed Income Fund D02'); await expect(page.locator('aside.drawer')).toHaveCount(0);
   const left = (await page.locator('.c3 .c3m').boundingBox())!, right = (await page.locator('.c3 .odside').boundingBox())!, key = (await page.locator('.c3 aside.c3l').boundingBox())!;
-  expect(right.x).toBeGreaterThan(left.x + left.width - 2); expect(Math.round(right.width)).toBe(288); expect(Math.round(key.width)).toBe(336); expect(key.x + key.width).toBeLessThanOrEqual(left.x + 1);
+  expect(right.x).toBeGreaterThan(left.x + left.width - 2); expect(Math.round(right.width)).toBe(288); expect(Math.round(key.width)).toBe(272); expect(key.x + key.width).toBeLessThanOrEqual(left.x + 1);
   await expect(page.locator('nav[aria-label], .bc').first()).toBeVisible();
   const docs = page.locator('.odside .card', { hasText: 'Documents' }); await expect(docs.locator('.li')).toHaveCount(4); await expect(docs.locator('select')).toHaveCount(0);
   const av = page.locator('.odside .card').first(); await expect(av).toContainText('Availability'); const cards = await page.locator('.odside > .card').allInnerTexts(); expect(cards.map((c) => c.split('\n')[0])).toEqual(['Availability', 'Documents', 'Disclaimers']);

@@ -71,3 +71,7 @@ describe('page equals custPage() for loading, error, restricted branches and the
 ## 2.166.0 (2026-11-23): detail produk tiga kolom (PD-16)
 - `ProductDetailView` memakai `DetailLayout third`: Key information kiri, kepala dan tab segmented (Overview, Performance, Composition, Holders) di tengah, Availability, Documents dan Disclaimers kanan. Tes aturan layout dua kolom (DT-18, PD-12, PD-14, TB-21) disesuaikan dengan keputusan owner; tidak ada golden prototipe yang terlibat (halaman ini tidak ada di prototipe).
 - Visual baselines updated (2026-11-23): detail produk tiga kolom (PD-16) dan perbaikan ikon KPI (12 snapshot berubah, 4 baru).
+
+## 2.167.0 (2026-11-23): detail produk lebar kolom sama dengan Customer 360, KPI di dalam kartu NAV, ikon KPI tersembunyi saat sempit
+- Kelas `.c3-w` dan `.kpis.k2` dihapus lagi (tidak terpakai); `.kpi.kpi-dl` menjadi container; tidak ada golden prototipe yang terlibat.
+- Visual baselines updated (2026-11-23): detail produk 272/288 dan KPI di kartu NAV (14 snapshot; design alog dikecualikan).

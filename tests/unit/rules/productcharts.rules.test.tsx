@@ -53,7 +53,7 @@ describe('product detail 2026-11-11', () => {
   it('[PD-16] the product detail has three columns: Key information, the head with the segmented tabs, and the right column; Performance, Composition and Holders have their own tab', () => {
     const c = detail('RDPT-D02'), tabs = [...c.querySelectorAll('.c3m > .c3tabs [role="tab"]')].map((x) => x.textContent!.replace(/\d+$/, '').trim());
     expect(tabs).toEqual(['Overview', 'Performance', 'Composition', 'Holders']); expect(c.querySelector('.c3m > .c3tabs .tabs.t-seg')).toBeTruthy(); expect(c.querySelector('.c3 > aside.c3l .card h2')!.textContent).toBe('Key information'); expect(c.querySelector('.c3 > .c3r .odside')).toBeTruthy();
-    expect(c.querySelectorAll('.c3m .kpis.k2 .kpi').length).toBe(4);   // the number cards of Overview, two per row
+    expect(c.querySelectorAll('.c3m .card .kpis.k4 .kpi').length).toBe(4);   // the number cards of Overview are inside the price card (owner 2026-11-23)
     cleanup(); const bond = detail(DIRECTORY.find((x) => x.category === 'td')!.code); expect([...bond.querySelectorAll('.c3m > .c3tabs [role="tab"]')].map((x) => x.textContent!.replace(/\d+$/, '').trim())).toEqual(['Overview', 'Holders']);   // no price, no composition: no such tabs
   });
   it('[PD-14] an icon-only option of the SegmentedControl has no margin on its icon', () => { expect(css).toMatch(/\.sgc-o\.ico \.ic\{margin-right:0\}/); });
