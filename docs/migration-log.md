@@ -58,3 +58,8 @@ describe('page equals custPage() for loading, error, restricted branches and the
 
 ## 2.162.0 (2026-11-23): KPI kartu ikon (WG-16)
 - KPI dengan delta tanpa sparkline menjadi kartu ikon. Golden prototipe yang berbeda dengan sengaja dan dikeluarkan dari perbandingan dengan alasan: bagian `widgets` di `dsPage.test.tsx` dan empat kasus `kpi.down-bad`, `kpi.down-good`, `kpi.zero-delta`, `kpi.id` di `uiKitWidgets.test.tsx`; dijaga oleh `tests/unit/rules/kpidelta.rules.test.tsx`. Hash CSS golden (`baseline/golden/css-source.json`) diperbarui karena 42-widgets.css bertambah satu baris aturan.
+
+## 2.163.0 dan 2.164.0 (2026-11-23): KPI kartu ikon di semua halaman (WG-16)
+- Delta berupa teks berwarna tanpa badge; semua `<KPI>` memakai kartu ikon dan punya `icon`. Golden Home (RM, Branch Manager, Admin), daftar, detail dan drawer Signal rules, serta Signals Customer 360 dibandingkan setelah `foldKpiIcon` (tests/unit/helpers/canon.ts) melipat kartu ikon ke kartu polos prototipe; tidak ada kasus golden yang dilewati selain yang sudah dicatat pada 2.162.0 (kasus dengan delta).
+
+- Visual baselines updated (2026-11-23): kartu ikon KPI (WG-16), tombol salin (CB-01) dan layar yang memuatnya (58 snapshot, `design alog` dan VR-02 dikecualikan karena kartu profil PC-06 meluap di phone; tidak dibekukan).

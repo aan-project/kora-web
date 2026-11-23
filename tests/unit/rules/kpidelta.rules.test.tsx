@@ -17,11 +17,16 @@ describe('the KPI icon card [WG-16]', () => {
     const up = mount(<KPI variant="card" animate={false} label="a" n="1" delta={5} note="n" />).querySelector('.kpi-ft .dlt')!, dn = mount(<KPI variant="card" animate={false} label="a" n="1" delta={-5} note="n" intent="danger" />).querySelector('.kpi-ft .dlt')!;
     expect(up.className).toContain('i-success'); expect(dn.className).toContain('i-danger'); expect(mount(<KPI variant="card" animate={false} label="a" n="1" delta={5} />).querySelector('.kpi-top')!.innerHTML).toContain('list_alt');
   });
-  it('[WG-16] a KPI with a sparkline, or with no change, keeps the plain layout', () => {
-    expect(mount(<KPI variant="card" animate={false} label="a" n="1" delta={5} spark={[1, 2, 3]} />).querySelector('.kpi-dl')).toBeNull(); expect(mount(<KPI variant="card" animate={false} label="a" n="1" note="x" />).querySelector('.kpi-dl')).toBeNull();
+  it('[WG-16] every KPI card is the icon card: with a note only, with a sparkline, with a change; the plain card no longer exists', () => {
+    const note = mount(<KPI variant="card" animate={false} label="a" n="1" note="x" icon="lightbulb" />).querySelector('.kpi-dl')!; expect(note.querySelector('.kpi-top')!.innerHTML).toContain('lightbulb'); expect(note.querySelector('.kpi-ft .mut')!.textContent).toBe('x'); expect(note.querySelector('.dlt')).toBeNull();
+    const sp = mount(<KPI variant="card" animate={false} label="a" n="1" delta={5} spark={[1, 2, 3]} />).querySelector('.kpi-dl')!; expect(sp.querySelector('.kpi-top')).not.toBeNull(); expect(sp.className).toContain('has-sp'); expect(sp.querySelector('svg')).not.toBeNull();
+    expect(mount(<KPI variant="card" animate={false} label="a" n="1" />).querySelector('.kpi:not(.kpi-dl)')).toBeNull(); expect(mount(<KPI variant="card" animate={false} label="a" n="1" />).querySelector('.kpi-ft')).toBeNull();
+  });
+  it('[WG-16] every KPI of the screens has an icon of its own', () => {
+    for (const f of ['src/features/home/RmHome.tsx', 'src/features/home/SupHome.tsx', 'src/features/home/AdmHome.tsx', 'src/features/rules/RunCard.tsx', 'src/features/rules/PerfCard.tsx', 'src/features/rules/RuleDetailView.tsx', 'src/features/rules/RulesDrawers.tsx', 'src/features/rules/RulesListView.tsx', 'src/features/products/ProductDetailView.tsx', 'src/features/customers/Cust360Tabs.tsx']) { const code = src(f); const all = (code.match(/<KPI /g) ?? []).length, withIcon = (code.match(/<KPI icon="/g) ?? []).length; expect(withIcon, f).toBe(all); }
   });
   it('[WG-16] the card is on the 4px grid and the Design page shows the icon cards and no longer the plain KPI with a note', () => {
-    const css = src('src/design-system/styles/42-widgets.css'); expect(css).toContain('.kpi.kpi-dl{gap:16px;padding:16px}'); expect(css).toContain('.kpi-top{display:flex;align-items:center;gap:12px}');
+    const css = src('src/design-system/styles/42-widgets.css'); expect(css).toContain('.kpi.kpi-dl{gap:16px;padding:16px}'); expect(css).toContain('.kpi-top{display:flex;align-items:center;gap:12px}'); expect(css).toContain('.kpi-ft .dlt{height:auto;padding:0;background:none;border-radius:0}');   // the change is text, no badge
     const d = src('src/features/design/ComponentSections.tsx'); expect(d).not.toContain("'KPI with a note'"); expect((d.match(/' · KPI delta'/g) ?? []).length).toBe(4);
   });
 });

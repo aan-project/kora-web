@@ -86,10 +86,10 @@ export function ProductDetailView(a: ProductDetailProps) {
     left.push(<Card key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<>
       {trend.name === 'nav' ? null : <p className="mut">{t('pd.ch.' + trend.name + 'D')}</p>}
       <div className="kpis k4">
-        <KPI slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
-        <KPI slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
-        <KPI slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
-        <KPI slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
+        <KPI icon="payments" slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
+        <KPI icon="trending_up" slot="kpiCard" animate={false} label={t('pd.k.ret')} n={r == null ? '—' : <span className={trendCls(r)}>{(r > 0 ? '+' : '') + num(r, 2, lang) + '%'}</span>} intent={r != null && r < 0 ? 'danger' : 'success'} />
+        <KPI icon="arrow_upward" slot="kpiCard" animate={false} label={t('pd.k.hi')} n={num(hi, 2, lang)} intent="neutral" />
+        <KPI icon="arrow_downward" slot="kpiCard" animate={false} label={t('pd.k.lo')} n={num(lo, 2, lang)} intent="neutral" />
       </div>
       <ApexChart id="pd-nav" minHeight={cd ? 320 : 280} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
       {period}

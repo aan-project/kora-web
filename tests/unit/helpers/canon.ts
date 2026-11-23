@@ -271,6 +271,17 @@ function foldApproval(root: ParentNode) {
 
 /** Rules RV-01 (2026-11-20): the five columns of the team table of Analytics (AUM, the two revenues, through Kora, without Kora) and their switches in the drawer of columns; the oracle has none of them. */
 const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
+/** Rule WG-16 (2.164.0, owner 2026-11-23): the KPI card is the icon card (icon tile, label and number, then the change and the note); the oracle draws the plain card (label, number, note). The icon card is folded back to the plain card, so the label, the number, the note and the sparkline are still compared. */
+function foldKpiIcon(root: ParentNode) {
+  root.querySelectorAll('.kpi.kpi-dl').forEach((k) => {
+    const l = k.querySelector(':scope > .kpi-top > .kpi-tx > .l'), n = k.querySelector(':scope > .kpi-top > .kpi-tx > .n'), ft = k.querySelector(':scope > .kpi-ft'), note = ft?.querySelector(':scope > .mut') ?? null, dl = ft?.querySelector(':scope > .dlt') ?? null;
+    if (!l || !n) return;
+    const rest = [...k.children].filter((c) => !c.classList.contains('kpi-top') && !c.classList.contains('kpi-ft'));
+    if (dl) { const last = n.lastChild; if (last && last.nodeType === 3) last.textContent += ' '; else n.append(' '); n.append(dl); }
+    k.className = k.className.replace(/\bkpi-dl\b\s*/, '').trim();
+    k.replaceChildren(l, n, ...(note ? [note] : []), ...rest);
+  });
+}
 function foldRmMoney(root: ParentNode) {
   /** Marketing was removed (2026-11-20): the Home of a Branch Manager has no engagement request (the second item of the hero, the card, the reminder); the oracle has them. */
   /** Ratih Anggraeni (Marketing) left the directory on 2026-11-20: her old entries show the name without an avatar. */
@@ -307,6 +318,7 @@ export function canon(html: string): string {
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
   foldRmMoney(t.content);
+  foldKpiIcon(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
   unifyDates(t.content);

@@ -52,8 +52,8 @@ export function AdmHome({ name, hour, lang, dateLabel, inputs, data: S, flags, r
   const hero = <RoleHeroRich date={dateLabel} name={name} hour={hour} tag={t('role.adm.q')} sum={sum} cta={<LinkButton label={t('ah.open')} href="#/branding" icon="arrow_forward" size="md" />} chart={chart} />;
   const kp = flags.kpi ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
-      <KPI label={t('ah.k1')} n={ROLE_KEYS.length} note={t('ah.k1n')} /><KPI label={t('ah.k2')} n={users.length} note={fill(t('hr.adm.k2n'), { a: users.length - ina, i: ina })} />
-      <KPI label={t('ah.k3')} n={t(custom ? 'ah.custom' : 'ah.default')} note={brand.appName} /><KPI label={t('ah.k4')} n={inputs.src ? inputs.src.conn + ' / ' + inputs.src.total : '0 / 6'} note={t(inputs.src ? 'ah.k4n.live' : 'ah.k4n')} />
+      <KPI icon="admin_panel_settings" label={t('ah.k1')} n={ROLE_KEYS.length} note={t('ah.k1n')} /><KPI icon="group" label={t('ah.k2')} n={users.length} note={fill(t('hr.adm.k2n'), { a: users.length - ina, i: ina })} />
+      <KPI icon="palette" label={t('ah.k3')} n={t(custom ? 'ah.custom' : 'ah.default')} note={brand.appName} /><KPI icon="hub" label={t('ah.k4')} n={inputs.src ? inputs.src.conn + ' / ' + inputs.src.total : '0 / 6'} note={t(inputs.src ? 'ah.k4n.live' : 'ah.k4n')} />
     </div>
   );
   const mxU = Math.max(1, ...ROLE_KEYS.map((k) => users.filter((u) => u[1] === k).length));

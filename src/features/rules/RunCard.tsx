@@ -26,11 +26,11 @@ export function RunCard() {
     <Button label={t('rn.btn.adv')} icon="skip_next" type="outlined" intent="neutral" size="md" testid="rn-adv" onClick={() => exec('advance')} />
     <Button label={t('rn.btn.reset')} icon="restart_alt" type="transparent" intent="neutral" size="md" testid="rn-reset" onClick={() => R.ask('reset', '')} /></div> : undefined;
   const kp = tot ? <div className="kpis k5">
-    <KPI slot="kpiCard" label={t('rn.k.hit')} n={tot.hits} note={fill(t('rn.k.hitN'), { r: tot.rules, e: tot.evaluated })} intent="brand" />
-    <KPI slot="kpiCard" label={t('rn.k.new')} n={tot.opportunities} note={fill(t('rn.k.newN'), { n: tot.created })} intent="success" />
-    <KPI slot="kpiCard" label={t('rn.k.skip')} n={tot.skippedActive + tot.skippedCooldown} note={fill(t('rn.k.skipN'), { a: tot.skippedActive, c: tot.skippedCooldown })} intent="neutral" />
-    <KPI slot="kpiCard" label={t('rn.k.def')} n={tot.deferred} note={t('rn.k.defN')} intent={tot.deferred ? 'warning' : 'neutral'} />
-    <KPI slot="kpiCard" label={t('rn.k.ne')} n={tot.notEvaluable} note={t('rn.k.neN')} intent={tot.notEvaluable ? 'warning' : 'neutral'} /></div> : null;
+    <KPI icon="check_circle" slot="kpiCard" label={t('rn.k.hit')} n={tot.hits} note={fill(t('rn.k.hitN'), { r: tot.rules, e: tot.evaluated })} intent="brand" />
+    <KPI icon="lightbulb" slot="kpiCard" label={t('rn.k.new')} n={tot.opportunities} note={fill(t('rn.k.newN'), { n: tot.created })} intent="success" />
+    <KPI icon="skip_next" slot="kpiCard" label={t('rn.k.skip')} n={tot.skippedActive + tot.skippedCooldown} note={fill(t('rn.k.skipN'), { a: tot.skippedActive, c: tot.skippedCooldown })} intent="neutral" />
+    <KPI icon="schedule" slot="kpiCard" label={t('rn.k.def')} n={tot.deferred} note={t('rn.k.defN')} intent={tot.deferred ? 'warning' : 'neutral'} />
+    <KPI icon="help_outline" slot="kpiCard" label={t('rn.k.ne')} n={tot.notEvaluable} note={t('rn.k.neN')} intent={tot.notEvaluable ? 'warning' : 'neutral'} /></div> : null;
   const rows = last ? last.rules.map((r) => <tr key={r.rule}>
     <td style={{ whiteSpace: 'normal', minWidth: 200 }}><a className="srlk" href={'#/rules/' + r.rule}>{r.name}</a><div className="mut">{r.rule}</div></td><td>v{r.ver}</td>
     <td className="num">{r.hits}</td><td className="num">{r.created}</td><td className="num">{r.skippedActive + r.skippedCooldown}</td><td className="num">{r.deferred}</td><td className="num">{r.stale + r.missing + (r.badOp ?? 0)}</td>

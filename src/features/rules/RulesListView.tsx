@@ -67,10 +67,10 @@ export function RulesListView(p: RulesListViewProps) {
 export function RulesMonitor({ ctx: c }: { ctx: SrListCtx }) {
   const { t, prefs } = usePrefs(), M = srMonitorModel(c), run = c.fx('srrun'), tsz = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md', { tot } = M;
   const kp = <div className="kpis k4">
-    <KPI label={t('sr.mon.k1')} n={M.active} note={fill(t('sr.mon.k1n'), { n: M.total })} intent="success" />
-    <KPI label={t('sr.mon.k2')} n={tot.m} note={fill(t('sr.mon.k2n'), { e: tot.ev })} intent="brand" />
-    <KPI label={t('sr.mon.k3')} n={tot.ne} note={t('sr.mon.k3n')} intent={tot.ne ? 'warning' : 'neutral'} />
-    <KPI label={t('sr.mon.k4')} n={run ? tot.er : 0} note={t('sr.mon.k4n')} intent={run ? 'danger' : 'neutral'} />
+    <KPI icon="play_circle" label={t('sr.mon.k1')} n={M.active} note={fill(t('sr.mon.k1n'), { n: M.total })} intent="success" />
+    <KPI icon="groups" label={t('sr.mon.k2')} n={tot.m} note={fill(t('sr.mon.k2n'), { e: tot.ev })} intent="brand" />
+    <KPI icon="help_outline" label={t('sr.mon.k3')} n={tot.ne} note={t('sr.mon.k3n')} intent={tot.ne ? 'warning' : 'neutral'} />
+    <KPI icon="error_outline" label={t('sr.mon.k4')} n={run ? tot.er : 0} note={t('sr.mon.k4n')} intent={run ? 'danger' : 'neutral'} />
   </div>;
   type MRow = (typeof M.rows)[number];
   const dash = '—', rate = (x: MRow['x']) => (x.last.ev ? Math.round(x.last.m / x.last.ev * 100) : 0), val = (v: string | number) => (run ? dash : String(v));

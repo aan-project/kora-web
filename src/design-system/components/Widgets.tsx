@@ -69,17 +69,12 @@ export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1
   const pf = usePrefsOptional(), v = variant ?? pf?.prefs.cards[slot] ?? 'card';
   if (v === 'compact') return <KpiCompact animate={animate} title={label} value={n} label={note} spark={spark} intent={intent} delta={delta} good={good} />;
   if (v === 'trend' && (spark || delta != null)) return <KpiTrend animate={animate} title={label} value={n} spark={spark} delta={delta} good={good} note={note} />;
-  // rule WG-16: a card with a change and no sparkline is the icon card: an icon tile, the label and the number, and under them the change (a Delta) with the note (the period it is compared with)
-  if (delta != null && !spark) return (
-    <div className={`kpi kpi-dl s-${size}`}>
-      <div className="kpi-top"><IconTile icon={icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} /><div className="kpi-tx"><span className="l">{label}</span><span className="n"><Cnt v={n} animate={animate} /></span></div></div>
-      <div className="kpi-ft"><Delta v={delta} good={good} />{note ? <span className="mut">{note}</span> : null}</div>
-    </div>
-  );
+  // rule WG-16: the KPI card is the icon card: an icon tile, the label and the number, then (when there is something to say) the change (a Delta) with the note, which names the period it is compared with, and the sparkline
   return (
-    <div className={`kpi s-${size}${spark ? ' has-sp' : ''}`}>
-      <span className="l">{label}</span><span className="n"><Cnt v={n} animate={animate} />{delta != null ? <> <Delta v={delta} good={good} /></> : null}</span>
-      {note ? <span className="mut">{note}</span> : null}{spark ? <Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} h={32} label={label} /> : null}
+    <div className={`kpi kpi-dl s-${size}${spark ? ' has-sp' : ''}`}>
+      <div className="kpi-top"><IconTile icon={icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} /><div className="kpi-tx"><span className="l">{label}</span><span className="n"><Cnt v={n} animate={animate} /></span></div></div>
+      {delta != null || note ? <div className="kpi-ft">{delta != null ? <Delta v={delta} good={good} /> : null}{note ? <span className="mut">{note}</span> : null}</div> : null}
+      {spark ? <Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} h={32} label={label} /> : null}
     </div>
   );
 }

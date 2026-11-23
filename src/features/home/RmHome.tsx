@@ -53,10 +53,10 @@ export function RmHome({ me, hour, lang, dateLabel, opps, acts, customers, flags
   const hero = <RoleHeroRich date={dateLabel} name={me} hour={hour} tag={t('hero.tag')} sum={sum} cta={<LinkButton label={t('hero.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} chart={chart} />;
   const kpis = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
-      <KPI label={t('home.kOpp')} n={eo ? DASH : S.A.length} note={fill(t('home.kOppN'), { n: S.newToday })} />
-      <KPI label={t('home.kHigh')} n={eo ? DASH : S.H.length} note={t('home.kHighN')} />
-      <KPI label={t('home.kDue')} n={part ? DASH : S.due} note={t('home.kDueN')} />
-      <KPI label={t('home.kFu')} n={part ? DASH : S.fu} note={t('home.kFuN')} />
+      <KPI icon="lightbulb" label={t('home.kOpp')} n={eo ? DASH : S.A.length} note={fill(t('home.kOppN'), { n: S.newToday })} />
+      <KPI icon="priority_high" label={t('home.kHigh')} n={eo ? DASH : S.H.length} note={t('home.kHighN')} />
+      <KPI icon="schedule" label={t('home.kDue')} n={part ? DASH : S.due} note={t('home.kDueN')} />
+      <KPI icon="forum" label={t('home.kFu')} n={part ? DASH : S.fu} note={t('home.kFuN')} />
     </div>
   );
   const rows = S.top.map((o) => <PrioRow key={o.id} o={o} lang={lang} customer={cusName(customers, o.cid)} roleTake={roleTake} canTake={canTake} roleAssign={false} canAssign={false} onTake={() => onTake?.(o.id)} />);
