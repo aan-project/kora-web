@@ -47,7 +47,8 @@ describe('design system page equals the prototype (golden)', () => {
       };
       it('added section kanban is rendered (not in the prototype golden)', () => { expect(doc().querySelector('section[data-ds="kanban"] .kb')).toBeTruthy(); });
       for (const id of DS_ORDER.filter((x) => !DS_ADDED.has(x))) {
-        itOracle('dsPage', `section ${id}`, () => {
+        // WG-16 (2.162.0): the Widgets section shows the KPI icon cards in place of the prototype's KPI examples (owner 2026-11-23); guarded by tests/unit/rules/kpidelta.rules.test.tsx
+        (id === 'widgets' ? (t: string, f: () => void) => it.skip(t, f) : (t: string, f: () => void) => itOracle('dsPage', t, f))(`section ${id}`, () => {
           const mine = doc().querySelector(`section[data-ds="${id}"]`)!.outerHTML, gold = (g.sections as Record<string, string>)[id]!;
           // "What's new" shows the live change log (docs/design-system/changelog.md, v1.66) in front of the prototype's: the frame is compared, the rows and the version line are not.
           const frame = (h: string) => { if (id === 'principles') { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.dsp, .dsp-a').forEach((e) => e.remove()); return d.innerHTML; }   // DS 2.91: Principles is the Rules log; its rows and the number of rules come from the register, so only the frame and the lead are compared

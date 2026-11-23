@@ -5,7 +5,7 @@ roles: [sup]
 topic: start
 order: 10
 related: [help-trouble-missing, help-glossary-kora]
-checked: 2.160.0
+checked: 2.162.0
 ---
 Anda bekerja dengan **tim** Anda (scope: team): para RM di bawah Anda, pada kedalaman organisasi berapa pun.
 

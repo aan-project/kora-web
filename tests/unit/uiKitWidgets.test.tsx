@@ -41,8 +41,10 @@ describe('state and widget components equal the prototype helper output (golden)
     expect(golden.cases.length).toBe(97);
     expect([...new Set(golden.cases.map((c) => c.fn))].filter((f) => !(f in RENDER))).toEqual([]);
   });
+  // WG-16 (2.162.0): a KPI with a change and no sparkline is the icon card (owner 2026-11-23), so these prototype cases differ on purpose; guarded by tests/unit/rules/kpidelta.rules.test.tsx
+  const WG16 = new Set(['kpi.down-bad', 'kpi.down-good', 'kpi.zero-delta', 'kpi.id']);
   for (const c of golden.cases) {
-    it(c.id, () => {
+    (WG16.has(c.id) ? it.skip : it)(c.id, () => {
       const lang = (c as { lang?: string }).lang ?? 'en';
       localStorage.setItem('kora.react.prefs', JSON.stringify({ lang }));
       const html = renderToStaticMarkup(<PrefsProvider>{RENDER[c.fn]!(c.args as any[])}</PrefsProvider>);

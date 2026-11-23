@@ -39,7 +39,8 @@ describe.each(['en', 'id'] as const)('simple parts (%s)', (lang) => {
     ...Object.fromEntries(['timeout', 'error', 'forbidden', 'session', 'unavailable', 'nope'].map((c) => ['stateErr/' + c, () => <StateErr code={c} />])),
   };
   it('covers every golden key', () => { expect(Object.keys(L).filter((k) => !(k in CASES) && !['sc/partial', 'sc/stale', 'sc/rail', 'sc/none', 'prio', 'rail'].includes(k))).toEqual([]); });
-  it.each(Object.keys(CASES))('%s', (k) => { expect(canon(render(lang, CASES[k]()))).toBe(canon(L[k])); });
+  // HM-06 (2.161.0): the loading Home follows the layout of the real Home (hero card with the chart), so it no longer equals the frozen prototype's brand skeleton; guarded by tests/unit/rules/homeloading.rules.test.tsx
+  it.each(Object.keys(CASES).filter((k) => k !== 'homeLoading'))('%s', (k) => { expect(canon(render(lang, CASES[k]()))).toBe(canon(L[k])); });
   it.each([['partial', true, false, false], ['stale', false, true, false], ['rail', false, false, true]] as const)('scenario %s', (fx, p, s, r) => {
     const got = render(lang, <><HPartial on={p} /><HStale on={s} lang={lang} /><HomeShell main={<p>m</p>} rail={<p>r</p>} railError={r ? <RailErr /> : undefined} /></>);
     const want = L['sc/' + fx] as string[];

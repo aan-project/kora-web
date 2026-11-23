@@ -65,10 +65,17 @@ export function DonutSegs({ segs, size = 140, stroke = 22, inner, label = '' }: 
 const WgHead = ({ title, actions }: { title: string; actions?: ReactNode }) => <div className="wg-h"><h3 className="wg-ht">{title}</h3>{actions}</div>;
 const WgDot = ({ intent }: { intent: string }) => <i className={`wg-dot i-${intent}`} aria-hidden="true" />;
 
-export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1, spark, intent = 'brand', slot = 'kpiPage', variant }: { /** the place of the card (rule PP-05): the look comes from My Preferences */ slot?: 'kpiPage' | 'kpiCard'; /** a look that does not depend on the place (Design page): card, solid or compact */ variant?: string; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; label: string; n: ReactNode; note?: string; size?: string; delta?: unknown; good?: number; spark?: readonly unknown[]; intent?: string }) {
+export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1, spark, intent = 'brand', icon, slot = 'kpiPage', variant }: { /** the icon of the card with a change (rule WG-16); by default the icon of its intent, like a stat card */ icon?: string; /** the place of the card (rule PP-05): the look comes from My Preferences */ slot?: 'kpiPage' | 'kpiCard'; /** a look that does not depend on the place (Design page): card, solid or compact */ variant?: string; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; label: string; n: ReactNode; note?: string; size?: string; delta?: unknown; good?: number; spark?: readonly unknown[]; intent?: string }) {
   const pf = usePrefsOptional(), v = variant ?? pf?.prefs.cards[slot] ?? 'card';
   if (v === 'compact') return <KpiCompact animate={animate} title={label} value={n} label={note} spark={spark} intent={intent} delta={delta} good={good} />;
   if (v === 'trend' && (spark || delta != null)) return <KpiTrend animate={animate} title={label} value={n} spark={spark} delta={delta} good={good} note={note} />;
+  // rule WG-16: a card with a change and no sparkline is the icon card: an icon tile, the label and the number, and under them the change (a Delta) with the note (the period it is compared with)
+  if (delta != null && !spark) return (
+    <div className={`kpi kpi-dl s-${size}`}>
+      <div className="kpi-top"><IconTile icon={icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} /><div className="kpi-tx"><span className="l">{label}</span><span className="n"><Cnt v={n} animate={animate} /></span></div></div>
+      <div className="kpi-ft"><Delta v={delta} good={good} />{note ? <span className="mut">{note}</span> : null}</div>
+    </div>
+  );
   return (
     <div className={`kpi s-${size}${spark ? ' has-sp' : ''}`}>
       <span className="l">{label}</span><span className="n"><Cnt v={n} animate={animate} />{delta != null ? <> <Delta v={delta} good={good} /></> : null}</span>

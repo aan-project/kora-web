@@ -14,7 +14,7 @@ const clip = (ok = true) => { const writeText = vi.fn(() => (ok ? Promise.resolv
 describe('the copy button [CB-01]', () => {
   it('[CB-01] it is an icon-only Button named after the value, with the copy icon, and it copies the value (not the label)', async () => {
     const w = clip(); mount(<CopyButton value="4EVET8YV" label="password" />);
-    const b = screen.getByRole('button', { name: 'Copy password' }); expect(b.className).toMatch(/b-transparent/); expect(b.className).toMatch(/\bio\b/); expect(b.textContent).toContain('content_copy'); expect(b.getAttribute('title')).toBe('Copy password');
+    const b = screen.getByRole('button', { name: 'Copy password' }); expect(b.className).toMatch(/b-link/); expect(b.className).toMatch(/i-neutral/); expect(b.className).toMatch(/\bio\b/); expect(b.textContent).toContain('content_copy'); expect(b.getAttribute('title')).toBe('Copy password');
     await act(async () => { fireEvent.click(b); await Promise.resolve(); }); expect(w).toHaveBeenCalledWith('4EVET8YV');
   });
   it('[CB-01] after a copy the icon is a check for two seconds and a toast says it was copied', async () => {
