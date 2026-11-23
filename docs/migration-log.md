@@ -48,3 +48,6 @@ describe('page equals custPage() for loading, error, restricted branches and the
 ## 2.159.0 (2026-11-23): briefing nasabah (SH-01 ditulis ulang)
 - Lembar ringkasan (Summary sheet) diganti briefing: Export di Customer 360 jadi dropdown, drawer seperti Export, email simulasi setelah Confirm Action (RM to, Branch Manager cc) dan pengingat hari kontak; PDF rahasia dan berkata sandi (jsPDF encryption). Domain di `src/domain/briefing` (statement lewat `StatementProvider`, siap diganti WMS di produksi), UI di `src/features/briefing`.
 - Golden: tidak ada golden prototipe yang berubah (kepala halaman Customer 360 tetap sama dengan prototipe: satu tombol Export). Tes lama `sheet.rules.test.tsx` dan `sheet.spec.ts` ditulis ulang untuk aturan baru.
+
+## 2.160.0 (2026-11-23): CopyButton (CB-01)
+- Komponen baru `CopyButton` (disetujui owner) dan halaman Design "Copy button"; fungsi salin dipindah ke `src/lib/copyText.ts`. Tidak ada golden prototipe yang berubah; halaman Design menambah satu bagian baru (DS_ADDED), jadi daftar bagian di tes e2e dan visual disesuaikan.

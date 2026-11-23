@@ -8,6 +8,7 @@ import { DetailRow } from '../../design-system/components/Card';
 import { TagInput, type TagSuggestion } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { FieldLabel, Input, Textarea } from '../../design-system/components/Field';
+import { CopyButton } from '../../design-system/components/CopyButton';
 import { Icon } from '../../design-system/components/Icon';
 import { addBriefMail, briefFileNames, buildBriefMail, makeBriefFiles, newPassword, statementOf, type BriefCtx, type BriefMail, type BriefWhat } from '../../domain/briefing';
 import { DEMO_IDENTITIES } from '../../domain/auth/identity.ts';
@@ -40,7 +41,7 @@ export function BriefDrawer({ ctx, cid, oid, what, rm, onClose, onLog, onSent }:
       }
     } catch { setErr(true); } finally { setBusy(false); }
   };
-  const pwBox = <div className="pv box"><DetailRow label={t('bf.d.pw')}><span className="fw6">{pw}</span></DetailRow></div>;
+  const pwBox = <div className="pv box"><DetailRow label={t('bf.d.pw')}><span className="rw" style={{ gap: '4px', alignItems: 'center' }}><span className="fw6">{pw}</span><CopyButton value={pw} label={t('cp.pw')} /></span></DetailRow></div>;
   if (done) {
     return (
       <Drawer title={t('tbl.export')} size="md" closeLabel="Close" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} /></>}>

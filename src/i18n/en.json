@@ -5508,5 +5508,12 @@
  "lg.a.briefsend": "Sent the briefing email of an action",
  "lg.a.briefremind": "Sent the reminder email of a contact",
  "lg.a.briefexport": "Made the statement or the file of an opportunity",
- "bf.r.sent": "Reminder email sent for {n} contact(s) today"
+ "bf.r.sent": "Reminder email sent for {n} contact(s) today",
+ "cp.aria": "Copy {n}",
+ "cp.done": "{n} copied",
+ "cp.fail": "Could not copy. Select the text and copy it by hand.",
+ "cp.pw": "password",
+ "cp.email": "email address",
+ "cp.phone": "phone number",
+ "cp.wa": "WhatsApp number"
 }

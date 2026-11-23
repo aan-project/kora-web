@@ -19,6 +19,7 @@ const KNOWN: Record<string, string> = {
   'Badge.tsx': 'Badge',
   'Breadcrumb.tsx': 'Breadcrumb',
   'Button.tsx': 'Button,LinkButton',
+  'CopyButton.tsx': 'CopyButton',   // added with the owner's permission of 2026-11-23 (PR-04, CB-01)
   'Chip.tsx': 'Chip',   // the one component added for the badge migration, with the owner's permission of 2026-10-26 (PR-04, CH-01)
   'Card.tsx': 'Card,Disclaimers,GroupTitle,PlainSection,DetailRow',   // Disclaimers: added with the owner's permission (2026-11-02, DC-01)
   'ChangeNotice.tsx': 'ChangeNotice',

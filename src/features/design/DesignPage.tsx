@@ -15,7 +15,7 @@ import { Input } from '../../design-system/components/Field';
 import { scOn } from '../../scenarios/model';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { ChangesSection, ColorsSection, IconsSection, PrinciplesSection, SpaceSection, StartSection, TypeSection } from './GuideSections';
-import { AlertsSection, BadgesSection, ButtonsSection, ChipsSection, WidgetsSection } from './ComponentSections';
+import { AlertsSection, BadgesSection, ButtonsSection, ChipsSection, CopySection, WidgetsSection } from './ComponentSections';
 import { OverlaysSection } from './OverlaySections';
 import { TooltipSection } from './TooltipSection';
 import { AlogSection, ListsSection, SigrulesSection, TablesSection } from './ListSections';
@@ -29,28 +29,14 @@ import { buildCodeIndex, findCodeTarget, searchCode, type CodeHit, type CodeInde
 import { Icon } from '../../design-system/components/Icon';
 import { DS_HERO_DOWN, DS_HERO_ROOM, DS_HERO_UP, DS_LOCK_MS, DS_SHOW_TOP_AT, dsLogHit, dsSpyPick } from './dsModel';
 import { Chip } from '../../design-system/components/Chip';
+import { copyText } from '../../lib/copyText';
 
 
 /** Section ids in page order (the prototype renders 27, `sigrules` is not in the contents list). */
-export const DS_ORDER = ['start', 'changes', 'principles', 'colors', 'type', 'space', 'grid4', 'icons', 'motion', 'buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'layouts', 'nav', 'mobile', 'content', 'scenarios'] as const;
+export const DS_ORDER = ['start', 'changes', 'principles', 'colors', 'type', 'space', 'grid4', 'icons', 'motion', 'buttons', 'badges', 'chips', 'copy', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'layouts', 'nav', 'mobile', 'content', 'scenarios'] as const;
 /** Sections added after the migration (not in the frozen prototype, so not in the golden files). */
-export const DS_ADDED: ReadonlySet<string> = new Set(['kanban', 'motion', 'tooltip', 'grid4', 'chips']);
+export const DS_ADDED: ReadonlySet<string> = new Set(['kanban', 'motion', 'tooltip', 'grid4', 'chips', 'copy']);
 const reduced = (): boolean => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/** Clipboard copy with the prototype's fallback (hidden textarea + execCommand). Resolves to whether it worked. */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
-  } catch { /* fall through to the textarea route */ }
-  try {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-    document.body.appendChild(ta); ta.select();
-    const r = document.execCommand('copy');
-    ta.remove();
-    return r;
-  } catch { return false; }
-}
 
 /** Full change history drawer with its own search (prototype dsLogDrawer). */
 function LogDrawer({ onClose }: { onClose: () => void }) {
@@ -108,7 +94,7 @@ function useDsSections({ onToast, onVeil }: Pick<DesignPageProps, 'onToast' | 'o
   const sections: Record<string, ReactNode> = {
     start: <StartSection />, changes: <ChangesSection onOpenLog={() => setLog(true)} />, principles: <PrinciplesSection />, colors: <ColorsSection onCopy={copy} down={dOn('tokens')} onRetry={() => sc?.heal('design')} />,
     type: <TypeSection />, space: <SpaceSection />, grid4: <Grid4Section />, icons: <IconsSection />,
-    buttons: <ButtonsSection />, badges: <BadgesSection />, chips: <ChipsSection />, alerts: <AlertsSection />,
+    buttons: <ButtonsSection />, badges: <BadgesSection />, chips: <ChipsSection />, copy: <CopySection />, alerts: <AlertsSection />,
     forms: <FormsSection />, selection: <SelectionSection />, tabs: <TabsSection />, cards: <CardsSection />, widgets: <WidgetsSection />, lists: <ListsSection />, alog: <AlogSection />, sigrules: <SigrulesSection />, tables: <TablesSection />, kanban: <KanbanSection />, motion: <MotionSection onVeil={onVeil} />, tooltip: <TooltipSection />,
     overlays: <OverlaysSection onDrawer={(_d, size) => setDemo(size)} onToast={() => onToast?.(sample)} onModal={setModal} />,
     feedback: <FeedbackSection />, pagehead: <PageheadSection />, layouts: <LayoutsSection />, nav: <NavSection />, mobile: <MobileSection />, content: <ContentSection />, scenarios: <ScenariosSection />,

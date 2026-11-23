@@ -11,6 +11,7 @@ import { Icon } from '../../design-system/components/Icon';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Chip } from '../../design-system/components/Chip';
+import { CopyButton } from '../../design-system/components/CopyButton';
 import { DsApi, DsDemo, DsDo, DsH, DsSec, DsTo, sty, useB } from './ds';
 
 const SIZES = ['sm', 'md', 'lg'] as const;
@@ -269,4 +270,28 @@ export function WidgetsSection() {
       ]} />
     </DsSec>
   );
+}
+
+/** The copy button (rule CP-01): a live example with the real component. */
+export function CopySection() {
+  const B = useB(), { t } = usePrefs();
+  const rules = [
+    B('Put a CopyButton right after every value the user has to carry to another place: a password, a one-time code (OTP), a phone or WhatsApp number, an email, an account or virtual-account number, an amount to pay, a reference or an ID. The value stays readable text.', 'Pasang CopyButton tepat setelah setiap nilai yang harus dibawa pengguna ke tempat lain: kata sandi, kode sekali pakai (OTP), nomor telepon atau WhatsApp, email, nomor rekening atau virtual account, nominal yang harus dibayar, referensi atau ID. Nilainya tetap berupa teks yang terbaca.'),
+    B('One click copies the value (not the label), the icon turns into a check for two seconds and a toast says it was copied; if the browser refuses, the toast says so. The accessible label names the value ("Copy password").', 'Satu klik menyalin nilainya (bukan labelnya), ikon menjadi centang selama dua detik dan toast menyatakan sudah disalin; bila browser menolak, toast mengatakannya. Label aksesibilitasnya menyebut nilainya ("Salin kata sandi").'),
+    B('Copy the value as the user will use it: a phone number as it is dialled, an amount as digits for the field of the payment app, a password as it is. Never a copy button on a value that is secret and not meant to be moved (a stored credential of someone else).', 'Salin nilai sebagaimana akan dipakai pengguna: nomor telepon seperti yang ditekan, nominal sebagai angka untuk kolom aplikasi pembayaran, kata sandi apa adanya. Jangan beri tombol salin pada nilai rahasia yang tidak untuk dipindahkan (kredensial milik orang lain).'),
+  ];
+  const Line = ({ k, v }: { k: string; v: string }) => <span className="rw" style={{ gap: '4px', alignItems: 'center' }}><span className="mut">{k}</span><span className="fw6">{v}</span><CopyButton value={v} label={k} /></span>;
+  return (
+    <DsSec id="copy" title={B('Copy button', 'Tombol salin')} lead={B('The icon button that copies a value to the clipboard: a password, a code, a number, an email, an amount.', 'Tombol ikon yang menyalin sebuah nilai ke clipboard: kata sandi, kode, nomor, email, nominal.')}>
+      <DsDemo label={B('After a value', 'Setelah sebuah nilai') + ' · CopyButton'}>
+        <Line k={t('cp.pw')} v="4EVET8YV" /><Line k={t('cp.email')} v="andi.wijaya@kora-demo.id" /><Line k={t('cp.phone')} v="+62 812-3456-7890" /><Line k="OTP" v="482913" />
+      </DsDemo>
+      <DsDemo label={B('Payment details', 'Rincian pembayaran') + ' · CopyButton'}>
+        <Line k={B('Virtual account', 'Virtual account')} v="8808 1234 5678 9012" /><Line k={B('Amount', 'Nominal')} v="1500000" />
+      </DsDemo>
+      <ul className="dsrules">{rules.map((x) => <li key={x}>{x}</li>)}</ul>
+      <DsApi rows={[
+        ['CopyButton({value, label, size, onCopied})', 'string · string · sm | md · handler', 'size sm', B('An icon-only Button (transparent, neutral) with the icon content_copy; a click copies `value`, the icon is a check for 2 s, a toast confirms (cp.done) or reports a refusal (cp.fail). `label` names the value for the aria-label and the tooltip (cp.aria). `onCopied` lets a page record the copy.', 'Button ikon saja (transparent, neutral) berikon content_copy; klik menyalin `value`, ikon menjadi centang 2 dtk, toast mengonfirmasi (cp.done) atau melaporkan penolakan (cp.fail). `label` menamai nilai untuk aria-label dan tooltip (cp.aria). `onCopied` agar halaman dapat mencatat penyalinan.')],
+      ]} />
+    </DsSec>);
 }

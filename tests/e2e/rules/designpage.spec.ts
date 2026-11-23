@@ -57,7 +57,7 @@ test('[DS-17] the Widget section shows the name of every variant next to it: a l
   }
 });
 test('[DS-17] every component example of the Design page has its variant name and its component name on the left: "name · Component", nothing shown outside a labelled row', async ({ page }) => {
-  const SECS = ['buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'nav'];
+  const SECS = ['buttons', 'badges', 'chips', 'copy', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'nav'];
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await open(page, vp);
     const r = await page.evaluate((ids) => ids.map((id) => {

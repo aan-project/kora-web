@@ -5508,5 +5508,12 @@
  "lg.a.briefsend": "Mengirim email briefing sebuah action",
  "lg.a.briefremind": "Mengirim email pengingat sebuah kontak",
  "lg.a.briefexport": "Membuat statement atau berkas peluang",
- "bf.r.sent": "Email pengingat terkirim untuk {n} kontak hari ini"
+ "bf.r.sent": "Email pengingat terkirim untuk {n} kontak hari ini",
+ "cp.aria": "Salin {n}",
+ "cp.done": "{n} disalin",
+ "cp.fail": "Tidak dapat menyalin. Pilih teksnya dan salin manual.",
+ "cp.pw": "kata sandi",
+ "cp.email": "alamat email",
+ "cp.phone": "nomor telepon",
+ "cp.wa": "nomor WhatsApp"
 }
