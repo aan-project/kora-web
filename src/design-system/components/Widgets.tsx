@@ -72,7 +72,7 @@ export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1
   // rule WG-16: the KPI card is the icon card: an icon tile, the label and the number, then (when there is something to say) the change (a Delta) with the note, which names the period it is compared with, and the sparkline
   return (
     <div className={`kpi kpi-dl s-${size}${spark ? ' has-sp' : ''}`}>
-      <div className="kpi-top"><div className="kpi-tx"><span className="l" title={label}>{label}</span><span className="n"><Cnt v={n} animate={animate} /></span></div><IconTile icon={icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} /></div>
+      <div className="kpi-top"><IconTile icon={icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} /><div className="kpi-tx"><span className="l" title={label}>{label}</span><span className="n"><Cnt v={n} animate={animate} /></span></div></div>
       {delta != null || note ? <div className="kpi-ft">{delta != null ? <Delta v={delta} good={good} /> : null}{note ? <span className="mut">{note}</span> : null}</div> : null}
       {spark ? <Spark vals={spark} intent={chartIntentOfDelta(delta, intent)} h={32} label={label} /> : null}
     </div>

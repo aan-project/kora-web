@@ -19,6 +19,18 @@ export function Tabs({ items, active, size = SZ, variant, onChange }: TabsProps)
     const bl = b.getBoundingClientRect().left, tl = t.getBoundingClientRect().left - bl, tr = tl + t.offsetWidth;
     if (tl < 0) b.scrollLeft = Math.max(0, b.scrollLeft + tl - 4); else if (tr > b.clientWidth) b.scrollLeft = b.scrollLeft + tr - b.clientWidth + 4;
   }, [active]);
+  // rule TB-34 (owner 2026-11-23): every tab bar that does not fit scrolls sideways with the mouse too: the wheel moves it and a drag with the mouse moves it (a scroll bar alone is hidden on many systems)
+  useEffect(() => {
+    const b = box.current; if (!b) return undefined;
+    let down = false, moved = false, sx = 0, sl = 0;
+    const wheel = (e: WheelEvent) => { if (b.scrollWidth <= b.clientWidth || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; b.scrollLeft += e.deltaY; e.preventDefault(); };
+    const pd = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || e.button !== 0 || b.scrollWidth <= b.clientWidth) return; down = true; moved = false; sx = e.clientX; sl = b.scrollLeft; };
+    const pm = (e: PointerEvent) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; b.classList.add('drag'); } if (moved) b.scrollLeft = sl - dx; };
+    const pu = () => { down = false; b.classList.remove('drag'); };
+    const click = (e: MouseEvent) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } };   // a drag is not a click on the tab under the pointer
+    b.addEventListener('wheel', wheel, { passive: false }); b.addEventListener('pointerdown', pd); b.addEventListener('click', click, true); window.addEventListener('pointermove', pm); window.addEventListener('pointerup', pu);
+    return () => { b.removeEventListener('wheel', wheel); b.removeEventListener('pointerdown', pd); b.removeEventListener('click', click, true); window.removeEventListener('pointermove', pm); window.removeEventListener('pointerup', pu); };
+  }, []);
   return (
     <div ref={box} className={`tabs${variant === 'seg' ? ' t-seg' : ''}`} role="tablist">
       {items.map(([v, l, n]) => (

@@ -104,7 +104,7 @@ export function ProductDetailView(a: ProductDetailProps) {
         <div><span className="fw6">{t('pd.ch.byAsset')}</span><ApexChart id="pd-comp-a" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.a, L)} /></div>
         <div><span className="fw6">{t(p.sub === 'equity' || p.sub === 'sharia' ? 'pd.ch.bySector' : 'pd.ch.byMat')}</span><ApexChart id="pd-comp-b" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.b, L)} /></div></div>
       <div className="pdtop"><GroupTitle text={t('pd.ch.top')} />
-        <Table minW={480} head={<>{H_('top', t('pd.th.holding'), 'name')}{H_('top', t('pd.th.type'), 'type')}{H_('top', t('pd.th.weight'), 'w', 'num')}</>} rows={sortBy(c.top, S('top'), (r, k) => (k === 'w' ? r.w : k === 'type' ? L(r.type) : r.name), lang).map((x) => <tr key={x.name}><td>{x.name}</td><td>{L(x.type)}</td><td className="num">{num(x.w, 2, lang)}%</td></tr>)} /></div>
+        <Table minW={480} head={<>{H_('top', t('pd.th.holding'), 'name', 'fl')}{H_('top', t('pd.th.type'), 'type')}{H_('top', t('pd.th.weight'), 'w', 'num')}</>} rows={sortBy(c.top, S('top'), (r, k) => (k === 'w' ? r.w : k === 'type' ? L(r.type) : r.name), lang).map((x) => <tr key={x.name}><td className="fl">{x.name}</td><td>{L(x.type)}</td><td className="num">{num(x.w, 2, lang)}%</td></tr>)} /></div>
       <p className="mut pcf">{fill(t('pd.ch.compD'), { d: dfmt(dAdd(-3), lang) })}</p>
     </>} />);
   }
@@ -112,22 +112,22 @@ export function ProductDetailView(a: ProductDetailProps) {
     const rows = cat === 'td' ? tenorRates(p) : yieldCurve(p);
     ov.push(<Card key="tenor" title={t(cat === 'td' ? 'pd.ch.tdRate' : 'pd.ch.yield')} body={<><p className="mut">{t(cat === 'td' ? 'pd.ch.tdRateD' : 'pd.ch.yieldD')}</p>
       <ApexChart id="pd-tenor" minHeight={240} lib={a.chartLib} dataKey={p.code + lang} build={(b) => tenorOptions(b, cv, rows, t(cat === 'td' ? 'pd.col.rate' : 'pd.col.yieldP'))} />
-      <Table minW={400} head={<>{H_('tenor', t('pd.th.tenor'), 'k')}{H_('tenor', t('pd.col.rate'), 'rate', 'num')}</>} rows={sortBy(rows, S('tenor'), (r, k) => (k === 'rate' ? r.rate : rows.indexOf(r)), lang).map((x) => <tr key={x.k}><td>{x.k}</td><td className="num">{num(x.rate, 2, lang)}%</td></tr>)} /></>} />);
+      <Table minW={400} head={<>{H_('tenor', t('pd.th.tenor'), 'k', 'fl')}{H_('tenor', t('pd.col.rate'), 'rate', 'num')}</>} rows={sortBy(rows, S('tenor'), (r, k) => (k === 'rate' ? r.rate : rows.indexOf(r)), lang).map((x) => <tr key={x.k}><td className="fl">{x.k}</td><td className="num">{num(x.rate, 2, lang)}%</td></tr>)} /></>} />);
   }
   if (cat === 'bond') {
     const cpn = Number(p.m.coupon), min = Number(p.m.minBuy);
     ov.push(<Card key="cpn" title={t('pd.ch.cpn')} body={<><p className="mut">{fill(t('pd.ch.cpnD'), { c: num(cpn, 2, lang), f: t('pd.v.freq.' + String(p.m.freq)) })}</p>
-      <Table minW={480} head={<>{H_('cpn', t('pd.th.date'), 'i')}{H_('cpn', t('pd.th.coupon'), 'amt', 'num')}</>} rows={sortBy([1, 2, 3, 4], S('cpn'), (i) => i, lang).map((i) => <tr key={i}><td>{dfmt(dAdd(30 * i), lang)}</td><td className="num">{money(Math.round(min * cpn / 100 / 12), lang)}</td></tr>)} /></>} />);
+      <Table minW={480} head={<>{H_('cpn', t('pd.th.date'), 'i', 'fl')}{H_('cpn', t('pd.th.coupon'), 'amt', 'num')}</>} rows={sortBy([1, 2, 3, 4], S('cpn'), (i) => i, lang).map((i) => <tr key={i}><td className="fl">{dfmt(dAdd(30 * i), lang)}</td><td className="num">{money(Math.round(min * cpn / 100 / 12), lang)}</td></tr>)} /></>} />);
   }
-  if (cat === 'casa') ov.push(<Card key="tiers" title={t('pd.ch.tiers')} body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td>{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />);
+  if (cat === 'casa') ov.push(<Card key="tiers" title={t('pd.ch.tiers')} body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b', 'fl')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td className="fl">{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />);
   if (cat === 'bancas') {
     const prem = Number(p.m.premiumFrom);
     ov.push(<Card key="ben" title={t('pd.ch.ben')} body={<><p className="mut">{t('pd.ch.benD')}</p>
-      <Table minW={480} head={<>{H_('ben', t('pd.th.age'), 'a')}{H_('ben', t('pd.col.premiumFrom'), 'p', 'num')}{H_('ben', t('pd.col.benefitMax'), 'm', 'num')}</>}
-        rows={sortBy([[18, 1], [35, 1.4], [50, 2.1]] as [number, number][], S('ben'), (r, k) => (k === 'p' ? r[1] : r[0]), lang).map(([age, m]) => <tr key={age}><td>{age + '–' + (age! + 14)}</td><td className="num">{money(Math.round(prem * m!), lang)}</td><td className="num">{moneyCompact(Number(p.m.benefitMax), lang)}</td></tr>)} /></>} />);
+      <Table minW={480} head={<>{H_('ben', t('pd.th.age'), 'a', 'fl')}{H_('ben', t('pd.col.premiumFrom'), 'p', 'num')}{H_('ben', t('pd.col.benefitMax'), 'm', 'num')}</>}
+        rows={sortBy([[18, 1], [35, 1.4], [50, 2.1]] as [number, number][], S('ben'), (r, k) => (k === 'p' ? r[1] : r[0]), lang).map(([age, m]) => <tr key={age}><td className="fl">{age + '–' + (age! + 14)}</td><td className="num">{money(Math.round(prem * m!), lang)}</td><td className="num">{moneyCompact(Number(p.m.benefitMax), lang)}</td></tr>)} /></>} />);
   }
-  if (cat === 'credit') ov.push(<Card key="fee" title={t('pd.ch.fees')} body={<Table minW={480} head={<><th>{t('pd.th.item')}</th><th className="num">{t('pd.th.value')}</th></>}
-    rows={[['feeAnnual', 'money'], ['ratetxt', 'ratetxt'], ['fee', 'pct'], ['limit', 'moneyc']].map(([k, kd]) => <tr key={k}><td>{t('pd.col.' + k)}</td><td className="num">{fmtVal(p, k!, kd as never, lang, t)}</td></tr>)} />} />);
+  if (cat === 'credit') ov.push(<Card key="fee" title={t('pd.ch.fees')} body={<Table minW={480} head={<><th className="fl">{t('pd.th.item')}</th><th className="num">{t('pd.th.value')}</th></>}
+    rows={[['feeAnnual', 'money'], ['ratetxt', 'ratetxt'], ['fee', 'pct'], ['limit', 'moneyc']].map(([k, kd]) => <tr key={k}><td className="fl">{t('pd.col.' + k)}</td><td className="num">{fmtVal(p, k!, kd as never, lang, t)}</td></tr>)} />} />);
 
   /* ---- holders ---- */
   const H = a.holders, hq = a.hl.q.trim().toLowerCase(), hrows = sortBy(H.rows.filter((h) => !hq || h.name.toLowerCase().includes(hq) || h.cid.toLowerCase().includes(hq)), S('h'), (h, k) => (k === 'units' ? h.units : k === 'value' ? h.value : k === 'since' ? h.since : k === 'seg' ? h.seg : k === 'rm' ? h.rm : h.name), lang), hp = pageOf(hrows, a.hl.page, a.hl.rpp);
@@ -135,8 +135,8 @@ export function ProductDetailView(a: ProductDetailProps) {
     <p className="mut">{H.names ? fill(t('pd.h.scope'), { n: H.scoped, v: moneyCompact(H.scopedTotal, lang) }) : fill(t('pd.h.adm'), { n: H.count, v: moneyCompact(H.total, lang) })}</p>
     {H.names ? (H.rows.length ? <>
       <SearchBar fields={[['name', t('pd.h.cust')]]} size="md" fv="name" q={a.hl.q} id="pdhq" onField={() => undefined} onQuery={a.onHQuery} onClear={() => a.onHQuery('')} />
-      <Table minW={720} head={<>{H_('h', t('pd.h.cust'), 'name')}{H_('h', t('pd.h.seg'), 'seg')}{H_('h', t('pd.h.rm'), 'rm')}{H_('h', t('pd.h.units'), 'units', 'num')}{H_('h', t('pd.h.value'), 'value', 'num')}{showsSince(cat) ? H_('h', t('pd.h.since'), 'since') : null}<th></th></>}
-        rows={hp.rows.map((h) => <tr key={h.cid}><td><CustomerName name={h.name} id={h.cid} /></td><td><SegBadge seg={h.seg} /></td><td><UserName name={h.rm} role="rm" /></td><td className="num">{h.units == null ? '—' : num(h.units, 0, lang)}</td><td className="num">{moneyCompact(h.value, lang)}</td>{showsSince(cat) ? <td>{dfmt(h.since, lang)}</td> : null}<td><LinkButton label={t('tbl.view')} href={'#/customers/' + h.cid} type="transparent" size="sm" /></td></tr>)} />
+      <Table minW={720} head={<>{H_('h', t('pd.h.cust'), 'name', 'fl')}{H_('h', t('pd.h.seg'), 'seg')}{H_('h', t('pd.h.rm'), 'rm')}{H_('h', t('pd.h.units'), 'units', 'num')}{H_('h', t('pd.h.value'), 'value', 'num')}{showsSince(cat) ? H_('h', t('pd.h.since'), 'since') : null}<th className="fr"><span className="sr-only">{t('tbl.action')}</span></th></>}
+        rows={hp.rows.map((h) => <tr key={h.cid}><td className="fl"><CustomerName name={h.name} id={h.cid} /></td><td><SegBadge seg={h.seg} /></td><td><UserName name={h.rm} role="rm" /></td><td className="num">{h.units == null ? '—' : num(h.units, 0, lang)}</td><td className="num">{moneyCompact(h.value, lang)}</td>{showsSince(cat) ? <td>{dfmt(h.since, lang)}</td> : null}<td className="fr"><div className="acts"><LinkButton label={t('tbl.view')} href={'#/customers/' + h.cid} type="transparent" size="sm" /></div></td></tr>)} />
       <Pagination total={hrows.length} start={hp.start} shown={hp.rows.length} pages={hp.pages} page={hp.page} rpp={a.hl.rpp} size="md" onPage={a.onHPage} onRpp={a.onHRpp} />
     </> : <EmptyState size="md" icon="groups" title={t('pd.h.none')} desc={t('pd.h.noneD')} />) : null}
   </>} />);

@@ -20,7 +20,9 @@ function onColor(bg: string): string {
 }
 /** A phone: fewer ticks and no numbers on the bars (they overlap). */
 const phone = (): ChartOptions => ({ responsive: [{ breakpoint: 600, options: { xaxis: { tickAmount: 3 }, dataLabels: { enabled: false } } }] });
-const brand = (cv: Cv) => [cv('--color-surface-brand-strong-2'), cv('--color-surface-brand-strong-1'), cv('--color-surface-brand-default'), cv('--color-surface-brand-subtle-1')];
+/** The colours of the parts of a composition (rule PD-08, owner 2026-11-23): the brand first, then the other colours of the palette in order, so a composition of many parts is told apart (never one colour family forced on it; no red: it reads as a loss). */
+const PARTS = ['brand', 'info', 'success', 'warning', 'purple', 'cyan', 'secondary'] as const;
+const partColors = (cv: Cv, n: number): string[] => Array.from({ length: n }, (_, i) => cv('--color-surface-' + PARTS[i % PARTS.length] + '-default'));
 
 /** The price, NAV or rate over the chosen period: an area line. */
 export function lineOptions(base: Base, cv: Cv, s: readonly SeriesPoint[], name: string, lang: 'en' | 'id'): ChartOptions {
@@ -46,7 +48,7 @@ export function candleOptions(base: Base, cv: Cv, c: readonly Candle[], names: [
 }
 /** One composition as ONE stacked bar that adds up to 100% (a donut is never used for four parts or more). */
 export function stackOptions(base: Base, cv: Cv, parts: readonly Part[], label: (k: string) => string): ChartOptions {
-  const tones = brand(cv).slice(0, parts.length);
+  const tones = partColors(cv, parts.length);
   return withChart(base, { type: 'bar', height: 140, stacked: true, stackType: '100%' }, { series: parts.map((x) => ({ name: label(x.k), data: [x.pct] })), xaxis: { categories: [''], labels: { show: false }, axisBorder: { show: false }, axisTicks: { show: false } }, yaxis: { labels: { show: false } }, grid: { show: false }, colors: tones, plotOptions: { bar: { horizontal: true, barHeight: '60%' } }, dataLabels: { enabled: true, formatter: (v: number) => (v < 10 ? '' : v.toFixed(2) + '%'), style: { fontSize: cv('--fs-xs'), colors: tones.map((c) => onColor(c)) } }, legend: { position: 'bottom' }, stroke: { width: 1, colors: [cv('--color-surface-neutral-primary')] } });
 }
 /** A rate by tenor (time deposit) or a yield curve (bond): bars with the number on top. */

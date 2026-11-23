@@ -78,3 +78,7 @@ describe('page equals custPage() for loading, error, restricted branches and the
 
 ## 2.168.0 (2026-11-23): tab Key information menggulir ke samping
 - Aturan CSS pembungkus dua baris (2.167.0) dibuang; strip tab memakai `overflow-x:auto` dasar. Tidak ada golden prototipe yang terlibat.
+
+## 2.169.0 (2026-11-23): tabel detail produk beku, warna komposisi, ikon KPI kiri atas, tab bisa digeser (TB-34)
+- Komponen `Tabs` mendapat roda dan drag mouse; tabel detail produk memakai `fl` dan `fr`; `stackOptions` memakai palet; ikon KPI kecil di kiri atas. Golden prototipe tidak terlibat (tidak ada perubahan markup tab pada oracle: kelas `drag` hanya ada saat drag).
+- Visual baselines updated (2026-11-23): ikon KPI kiri atas, warna komposisi, tabel Holders beku (51 snapshot; design alog dikecualikan).
