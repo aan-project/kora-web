@@ -5,7 +5,7 @@ roles: [adm]
 topic: flow
 order: 20
 related: [adm-start, help-report]
-checked: 2.175.0
+checked: 2.176.0
 ---
 Users send problems from the Help Center. You keep them as a record: a report cannot be changed or deleted.
 

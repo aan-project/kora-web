@@ -25,7 +25,7 @@ const TABLES: { hash: string; role: string; ready: (p: Page) => Promise<void> }[
   { hash: '#/opportunities', role: 'rm', ready: async (p) => { await showTable(p); } },
   { hash: '#/customers', role: 'rm', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
   { hash: '#/activities', role: 'rm', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
-  { hash: '#/analytics', role: 'sup', ready: async (p) => { await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
+  { hash: '#/analytics', role: 'sup', ready: async (p) => { await p.getByRole('tab', { name: 'RM performance', exact: true }).click(); await expect(p.getByRole('button', { name: 'More actions' }).first()).toBeVisible({ timeout: 20000 }); } },
 ];
 for (const v of VPS) {
   test.describe(`[MN-01] ${v.id}`, () => {

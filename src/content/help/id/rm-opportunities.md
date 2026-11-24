@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 20
 related: [rm-take-action, help-glossary-kora]
-checked: 2.175.0
+checked: 2.176.0
 ---
 **Opportunity** adalah alasan untuk menghubungi nasabah, ditemukan oleh sebuah signal rule. Buka **Opportunities** untuk melihat milik Anda.
 

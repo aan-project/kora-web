@@ -68,7 +68,7 @@ test('opportunity detail: Export offers xlsx, json and pdf and downloads the cho
 test('analytics: Export downloads a PDF for the chosen period', async ({ page }) => {
   await signIn(page, 'yohanes.setiawan');
   await page.evaluate(() => { location.hash = '#/analytics'; });
-  await expect(page.locator('[data-chart="an-trend"]')).toBeVisible({ timeout: 15000 });
+  await expect(page.getByTestId('an-tabs')).toBeVisible({ timeout: 15000 });   // AN-01: the sections are tabs; the Export button is in the page head
   await page.getByRole('button', { name: 'Export', exact: true }).first().click();
   await expect(page.locator('#ex-file')).toHaveValue(/^kora-analytics-\d{8}-\d{8}-20261003$/); await PICK(page, /PDF/);
   const dl = page.waitForEvent('download');
