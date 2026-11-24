@@ -36,7 +36,8 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   for (const role of Object.keys(NAME)) test(`home ${role} ${tag}`, async ({ page }) => { await open(page, role, '#/home', vp, theme); await shot(page, `home-${role}-${tag}`); });
   test(`products list ${tag}`, async ({ page }) => { await open(page, 'sup', '#/catalog', vp, theme); await expect(page.locator('#ktbl-products')).toBeVisible(); await page.waitForTimeout(400); await shot(page, `products-list-${tag}`); });
   test(`product detail ${tag}`, async ({ page }) => {
-    await open(page, 'sup', '#/catalog/RDPT-D02', vp, theme); await expect(page.locator('[data-chart="pd-nav"] svg').first()).toBeVisible({ timeout: 15000 }); await expect(page.locator('[data-chart="pd-comp-b"] svg').first()).toBeVisible(); await page.waitForTimeout(600); await shot(page, `product-detail-${tag}`, { full: true });
+    await open(page, 'sup', '#/catalog/RDPT-D02', vp, theme); await expect(page.locator('[data-chart="pd-nav"] svg').first()).toBeVisible({ timeout: 15000 }); await page.waitForTimeout(600); await shot(page, `product-detail-${tag}`, { full: true });   // PD-16: the Overview tab
+    await page.getByRole('tab', { name: /Composition/ }).click(); await expect(page.locator('[data-chart="pd-comp-b"] svg').first()).toBeVisible(); await page.waitForTimeout(600); await shot(page, `product-detail-composition-${tag}`, { full: true });   // the composition has its own tab
   });
   test(`help front page ${tag}`, async ({ page }) => { await open(page, 'rm', '#/help', vp, theme); await expect(page.locator('.dshero.top')).toBeVisible(); await expect(page.locator('.hcb').first()).toBeVisible(); await page.waitForTimeout(400); await shot(page, `help-front-${tag}`, { full: true }); });
   test(`execution routing ${tag}`, async ({ page }) => { await open(page, 'adm', '#/integration/routing', vp, theme); await expect(page.locator('[data-xr-route]').first()).toBeVisible(); await page.waitForTimeout(400); await shot(page, `exec-routing-${tag}`); });
@@ -273,7 +274,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   });
 
   // F6 (1.79): all 31 sections except `changes` ("What's new" grows with every changelog entry and is hidden for the snapshots).
-  for (const sec of ['start', 'principles', 'colors', 'type', 'space', 'grid4', 'icons', 'motion', 'buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'layouts', 'nav', 'mobile', 'content', 'scenarios']) {
+  for (const sec of ['start', 'principles', 'colors', 'type', 'space', 'grid4', 'icons', 'motion', 'buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'timeline', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'layouts', 'nav', 'mobile', 'content', 'scenarios']) {
     test(`design ${sec} ${tag}`, async ({ page }) => {
       await open(page, 'adm', '#/design/all', vp, theme); await page.addStyleTag({ content: '#ds-changes{display:none} .dshero.mini,.dshero.hide{display:none} .topbar{display:none}' });   // the small hero is fixed: it would be drawn over the top of a tall section by the element screenshot (it has its own snapshots: design-hero-*)   // "What's new" grows with every changelog entry and shifts every section below it by a sub-pixel amount; hidden so a changelog line never breaks a baseline
       const s = page.locator('#ds-' + sec); await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(250); await stable(page, '#ds-' + sec);

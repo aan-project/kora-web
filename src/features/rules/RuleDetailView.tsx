@@ -165,10 +165,10 @@ type Sub = RuleDetailProps & { x: SrRule };
 const Kpis = ({ ev }: { ev: ReturnType<typeof srEval> }) => {
   const { t } = usePrefs();
   return <div className="kpis k4">
-    <KPI slot="kpiCard" label={t('sr.res.kE')} n={ev.evald} note={fill(t('sr.res.kEn'), { n: ev.basis })} intent="neutral" />
-    <KPI slot="kpiCard" label={t('sr.res.kM')} n={ev.matched} note={fill(t('sr.res.k1n'), { p: ev.pct, e: ev.evald })} intent="brand" />
-    <KPI slot="kpiCard" label={t('sr.res.kN')} n={ev.nomatch} note={t('sr.res.kNn')} intent="neutral" />
-    <KPI slot="kpiCard" label={t('sr.res.kU')} n={ev.ne} note={fill(t('sr.res.kUn'), { s: ev.neStale, m: ev.neMiss })} intent={ev.ne ? 'warning' : 'neutral'} />
+    <KPI icon="fact_check" slot="kpiCard" label={t('sr.res.kE')} n={ev.evald} note={fill(t('sr.res.kEn'), { n: ev.basis })} intent="neutral" />
+    <KPI icon="check_circle" slot="kpiCard" label={t('sr.res.kM')} n={ev.matched} note={fill(t('sr.res.k1n'), { p: ev.pct, e: ev.evald })} intent="brand" />
+    <KPI icon="block" slot="kpiCard" label={t('sr.res.kN')} n={ev.nomatch} note={t('sr.res.kNn')} intent="neutral" />
+    <KPI icon="help_outline" slot="kpiCard" label={t('sr.res.kU')} n={ev.ne} note={fill(t('sr.res.kUn'), { s: ev.neStale, m: ev.neMiss })} intent={ev.ne ? 'warning' : 'neutral'} />
   </div>;
 };
 const wTxt = (t: (k: string) => string, w: RxWeights): string => RX_F.map((k) => t('hr.w.' + k) + ' ' + w[k]).join(' · ');

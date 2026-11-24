@@ -48,7 +48,7 @@ test('[DS-12] the chevron stepper in dark mode: the finished step is not white a
 test('[DS-17] the Widget section shows the name of every variant next to it: a label (the component name) on the left, the widget on the right', async ({ page }) => {
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await open(page, vp); const sec = page.locator('#ds-widgets'); await sec.scrollIntoViewIfNeeded();
-    const rows = sec.locator('.dsx').filter({ has: page.locator('.wgrid') }); expect(await rows.count()).toBe(18);   // 2.121: the stat card has the look Soft (StatSoft, WG-11); before: 3 KPI + 4 compact + 5 trend + 5 share and progress
+    const rows = sec.locator('.dsx').filter({ has: page.locator('.wgrid') }); expect(await rows.count()).toBe(20);   // 2.162 (WG-16): the plain KPI with a note is gone and there are four KPI icon cards (18 - 1 + 3); 2.121: the stat card has the look Soft (StatSoft, WG-11); before: 3 KPI + 4 compact + 5 trend + 5 share and progress
     const names = await rows.locator('.dsl').allTextContents(); for (const n of ['KPI', 'StatIcon', 'StatRing', 'StatSolid', 'StatSoft', 'KpiCompact', 'KpiTrend', 'WArea', 'WLine', 'WBars', 'WDonut', 'WSegments', 'WGauge', 'WProgressList', 'WRingList']) expect(names.some((x) => x.includes(n)), `${n} at ${vp.width}`).toBe(true);
     expect(await sec.locator('.wgrid, .kpi, .stats').evaluateAll((g) => g.filter((x) => !x.closest('.dsx')).length), 'no widget, KPI or stat card outside a labelled row').toBe(0);
     expect((await sec.locator('.dsx .dsl').allTextContents()).some((x) => x.includes('StatCards')), 'the stat cards have their row').toBe(true);
@@ -57,7 +57,7 @@ test('[DS-17] the Widget section shows the name of every variant next to it: a l
   }
 });
 test('[DS-17] every component example of the Design page has its variant name and its component name on the left: "name · Component", nothing shown outside a labelled row', async ({ page }) => {
-  const SECS = ['buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'nav'];
+  const SECS = ['buttons', 'badges', 'chips', 'copy', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'timeline', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'nav'];
   for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await open(page, vp);
     const r = await page.evaluate((ids) => ids.map((id) => {

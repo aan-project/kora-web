@@ -5,6 +5,8 @@ import { Button, LinkButton } from '../../design-system/components/Button';
 import { DetailRow } from '../../design-system/components/Card';
 import { DateField, RichSelect } from '../../design-system/components/Pickers';
 import { DEFAULT_TIME, joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
+import { SchedulePanel, startOpts } from '../shared/SchedulePanel';
+import { durOf } from '../../domain/schedule/schedule.ts';
 import { Badge } from '../../design-system/components/Badge';
 import { badgeProps } from '../../domain/badgeIcons';
 import { OutBadge, StBadge } from '../../design-system/components/DomainBadges';
@@ -33,7 +35,7 @@ const nameOf = (cus: readonly Customer[], cid: string) => cus.find((c) => c.id =
 export interface RescheduleDrawerProps { R: RscForm; acts: readonly Activity[]; opps: readonly Opportunity[]; customers: readonly Customer[]; canManage: boolean; onChange: (p: Partial<RscForm>) => void; onClose: () => void; onSave: () => void }
 export function RescheduleDrawer({ R, acts, opps, customers, canManage, onChange, onClose, onSave }: RescheduleDrawerProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, dt = splitDt(R.dt);   // the date and the time are two fields (DS 2.81)
-  const as = R.ids.map((id) => acts.find((a) => a.id === id)).filter((a): a is Activity => !!a), e = R.touched ? rscErr(R) : '';
+  const as = R.ids.map((id) => acts.find((a) => a.id === id)).filter((a): a is Activity => !!a), e = R.touched ? rscErr(R) : '', one = as.length === 1 ? as[0] : undefined;   // rule SM-03: the day of the RM is shown when one activity is moved
   return (
     <Drawer title={t('rsc.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('rsc.save')} icon="event" disabled={!canManage} onClick={onSave} /></>}>
       {as.length > 1 ? <Alert intent="info" text={t('rsc.hint')} /> : null}
@@ -45,8 +47,9 @@ export function RescheduleDrawer({ R, acts, opps, customers, canManage, onChange
       })}</div>
       <div className="g2">
         <DateField id="rsc-dt" req label={t('rsc.dt')} from={dt.d} min={TODAY} err={e ? t(e) : ''} onChange={(f) => onChange({ dt: joinDt(f, dt.tm) })} />
-        <Select id="rsc-tm" label={t('ff.time')} req opts={TIME_OPTS} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />
+        <Select id="rsc-tm" label={t('ff.time')} req opts={one ? startOpts(TIME_OPTS, { date: dt.d, dur: durOf(one.ch, one.dur), rm: one.rm, cid: opps[one.oi]?.cid, acts, opps, ignoreId: one.id }, t) : TIME_OPTS} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />
       </div>
+      {one ? <SchedulePanel date={dt.d} at={dt.tm} dur={durOf(one.ch, one.dur)} rm={one.rm} cid={opps[one.oi]?.cid} acts={acts} opps={opps} ignoreId={one.id} onPick={(at) => onChange({ dt: joinDt(dt.d, at) })} /> : null}
     </Drawer>);
 }
 

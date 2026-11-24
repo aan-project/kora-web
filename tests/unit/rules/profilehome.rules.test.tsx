@@ -4,6 +4,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
 import { ProfileCardBody } from '../../../src/design-system/components/ProfileCard';
+import { profileFields } from '../../../src/domain/roles/profile';
+import { loadUsersCached } from '../../../src/domain/admin/usersState';
 import { certItems } from '../../../src/domain/certs/certs';
 import { RoleHeroRich } from '../../../src/features/home/HomeParts';
 
@@ -26,6 +28,12 @@ describe('Profile card of an RM (PC-06)', () => {
   });
   it('[PC-06] the card of an RM is built from the certifications, not from a text row; the label of the date is Valid until', () => {
     const s = readFileSync('src/features/shared/UserName.tsx', 'utf8'); expect(s).toContain('certItems(f.name'); expect(s).toContain("t('pc.certU')"); expect(s).not.toContain('certLine');
+  });
+});
+describe('Status of an RM in the profile card (PC-06)', () => {
+  it('[PC-06] the card of an RM shows his status (under the team) to the viewers who see the team, not only to those with adm.users', () => {
+    const users = loadUsersCached(), rm = users.find((u) => u[1] === 'rm')!;
+    const f = profileFields({ name: rm[0], role: 'rm' }, users, { role: 'sup', name: 'x' }); expect(f.team).toBeTruthy(); expect(f.status).toBeTruthy();
   });
 });
 describe('Date above the greeting (HM-05)', () => {

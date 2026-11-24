@@ -10,7 +10,7 @@ import { nextActId } from '../ids.ts';
 import { srWhy } from '../rules/eval.ts';
 
 export interface TakeForm {
-  oid: string; action: string; ch: string; dt: string; rm: string; notes: string; touched: boolean; busy: boolean; err: string; done: string | null; recIds?: string[];
+  oid: string; action: string; ch: string; dt: string; rm: string; notes: string; /** the duration in minutes chosen by the RM (rule SM-01); absent = the default of the channel */ dur?: number; touched: boolean; busy: boolean; err: string; done: string | null; recIds?: string[];
   /** the channel and the time suggested from the response history of the customer (rule RS-09); only set when there is a pattern */ sug?: { ch: string; at: string };
 }
 export const TAKE_CH = ['phone', 'whatsapp', 'email'] as const;
@@ -48,7 +48,7 @@ export interface TakeFx { duplicate: boolean; conflict: boolean; assign: boolean
 export function takeCheck(T: Pick<TakeForm, 'oid' | 'ch' | 'rm' | 'dt'>, opps: readonly Opportunity[], acts: readonly Activity[], fx: TakeFx): string | null {
   const oi = opps.findIndex((x) => x.id === T.oid);
   if (fx.duplicate || acts.some((a) => a.oi === oi && a.ch === T.ch && a.state !== 'done')) return 'duplicate';
-  if (fx.conflict || acts.some((a) => a.rm === T.rm && a.due === T.dt.slice(0, 10) && a.at === T.dt.slice(11) && a.state !== 'done')) return 'conflict';
+  if (fx.conflict) return 'conflict';   // only the scenario (the server refuses): a real overlap is a warning in the drawer, never a block (rule SM-02, owner 2026-11-24)
   if (fx.assign) return 'assign';
   return null;
 }
@@ -58,7 +58,7 @@ export interface TakeEffect { act: Activity; status: string; rm: string; sel: Rx
 /** What a successful save does: the new activity, the opportunity's next status and owner, and the confirmed selection. */
 export function takeEffect(T: TakeForm, o: Opportunity, oi: number, acts: readonly Activity[], sel: RxSel | undefined): TakeEffect {
   const id = nextActId(acts);
-  const act: Activity = { id, oi, ch: T.ch as Channel, due: T.dt.slice(0, 10), at: T.dt.slice(11), state: 'open', title: T.action.trim(), notes: T.notes, rm: T.rm, created: TODAY, outcome: '' };
+  const act: Activity = { id, oi, ch: T.ch as Channel, due: T.dt.slice(0, 10), at: T.dt.slice(11), state: 'open', title: T.action.trim(), notes: T.notes, rm: T.rm, created: TODAY, outcome: '', ...(T.dur ? { dur: T.dur } : {}) };
   const withSel = !!T.recIds && !!sel;
   if (withSel) { act.recIds = T.recIds!.slice(); act.exp = sel!.snap; }
   return { act, status: o.status === 'new' || o.status === 'assigned' ? 'in_progress' : o.status, rm: T.rm, sel: withSel ? { ...sel!, status: 'confirmed', actId: id } : null };

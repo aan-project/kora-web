@@ -109,11 +109,11 @@ function srResParts({ B, X, ctx, env, inScope, deny, actions: A, inDrawer }: SrR
   const seeAll = ROLES[ctx.role].scope === 'none', pre = X.preset || 'live', ev = srEval(R, d, { preset: pre }, fx), base = B.base ? srEval(B.base, d, { preset: pre }, fx) : null;
   const lim = Number((R.g || {}).stale) || 2, tab = X.tab || 'match';
   const kp = <div className="kpis k5">
-    <KPI slot="kpiCard" label={t('sr.res.kE')} n={ev.evald} note={fill(t('sr.res.kEn'), { n: ev.basis })} intent="neutral" />
-    <KPI slot="kpiCard" label={t('sr.res.kM')} n={ev.matched} note={fill(t('sr.res.k1n'), { p: ev.pct, e: ev.evald })} intent="brand" />
-    <KPI slot="kpiCard" label={t('sr.res.kN')} n={ev.nomatch} note={t('sr.res.kNn')} intent="neutral" />
-    <KPI slot="kpiCard" label={t('sr.res.kU')} n={ev.ne} note={fill(t('sr.res.kUn'), { s: ev.neStale, m: ev.neMiss })} intent={ev.ne ? 'warning' : 'neutral'} />
-    <KPI slot="kpiCard" label={t('sr.res.kR')} n={ev.pct + '%'} note={fill(t('sr.res.kRn'), { x: SR_FLOOD.pct })} intent={ev.flood ? 'warning' : 'success'} /></div>;
+    <KPI icon="fact_check" slot="kpiCard" label={t('sr.res.kE')} n={ev.evald} note={fill(t('sr.res.kEn'), { n: ev.basis })} intent="neutral" />
+    <KPI icon="check_circle" slot="kpiCard" label={t('sr.res.kM')} n={ev.matched} note={fill(t('sr.res.k1n'), { p: ev.pct, e: ev.evald })} intent="brand" />
+    <KPI icon="block" slot="kpiCard" label={t('sr.res.kN')} n={ev.nomatch} note={t('sr.res.kNn')} intent="neutral" />
+    <KPI icon="help_outline" slot="kpiCard" label={t('sr.res.kU')} n={ev.ne} note={fill(t('sr.res.kUn'), { s: ev.neStale, m: ev.neMiss })} intent={ev.ne ? 'warning' : 'neutral'} />
+    <KPI icon="percent" slot="kpiCard" label={t('sr.res.kR')} n={ev.pct + '%'} note={fill(t('sr.res.kRn'), { x: SR_FLOOD.pct })} intent={ev.flood ? 'warning' : 'success'} /></div>;
   const rsi = (w: boolean, x: string) => <p className={`rsi${w ? ' warn' : ''}`}><Icon name={w ? 'warning_amber' : 'info'} /><span>{x}</span></p>;
   const tool = <div className="rw sbrt"><span className="mut">{t('sr.pre.t')}</span><Select opts={SR_PRESETS.map((k) => [k, t('sr.pre.' + k)] as [string, string])} val={pre} size="md" aria={t('sr.pre.t')} onChange={A.onPreset} />
     <Button label={t('sr.res.refresh')} icon="refresh" type="outlined" intent="neutral" size="md" onClick={A.onRefresh} /><span className="mut">{fill(t('sr.res.ms'), { n: ev.ms })}</span></div>;

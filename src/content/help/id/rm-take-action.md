@@ -5,13 +5,13 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.158.0
+checked: 2.172.0
 ---
 **Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
 
 1. Periksa tindakan yang direkomendasikan.
 2. Pilih **channel** (cara Anda menghubungi nasabah).
-3. Pilih **tanggal dan jam**. Harus hari ini atau sesudahnya, dan jam yang sudah Anda pakai ditolak.
+3. Pilih **tanggal dan jam** (harus hari ini atau sesudahnya) dan **durasi** (30 menit untuk telepon, 60 untuk pertemuan; ubah bila perlu). Di bawah kolom itu Anda melihat hari Anda: aktivitas yang sudah ada dan, bila nasabah sudah punya jadwal, jadwal itu juga. Bila waktunya bertabrakan, peringatan menyebut apa yang bertabrakan dan menawarkan jam kosong berikutnya. Itu hanya peringatan: Anda tetap dapat menyimpan.
 4. Tambahkan **catatan** bila perlu.
 5. Tekan **Confirm Action**.
 
@@ -21,6 +21,8 @@ Bila opportunity sudah punya permintaan eksekusi yang menunggu, Take Action ditu
 
 Bila nasabah sudah menanggapi Anda minimal tiga kali dalam 12 bulan terakhir, Kora menyarankan kanal dan jam yang paling berhasil, dengan satu baris keterangan. Itu hanya saran: ubah sesuka Anda. Riwayat yang sama ada di tab **Overview** nasabah, pada kartu **Riwayat respons**. Bila polanya tidak cocok untuk nasabah ini, pakai **Matikan untuk nasabah ini** pada kartu itu: Take Action berhenti menyarankan, dan **Nyalakan lagi** mengembalikannya.
 
-**Lembar ringkasan untuk nasabah**: di halaman nasabah, **Lembar ringkasan** membuat satu halaman A4 untuk nasabah. Pilih produk yang Anda bahas, lihat pratinjaunya, lalu cetak, unduh PDF, atau kirim lewat email. Lembar hanya memuat nasabah ini dan produk itu, jadi Anda tidak perlu membuka Kora di depan nasabah. Di demo ini email hanyalah simulasi: tidak ada yang keluar dari perangkat Anda.
+**Briefing untuk pertemuan dengan nasabah**: setelah Anda mengonfirmasi sebuah action, Kora mengirim satu email ke Anda dan ke Branch Manager Anda (cc) berisi consolidated statement nasabah (periode terakhir di WMS), berkas peluang (alasan, rekomendasi, bahan pembicaraan, profil, portofolio, kontak terakhir, data kontak) dan formulir yang Anda isi. Berkas berupa PDF yang ditandai rahasia dan dilindungi kata sandi; kata sandi selalu ditulis di badan email. Pada hari kontak Anda menerima email yang sama lagi sebagai pengingat. Anda juga dapat membuat berkasnya sendiri: di halaman nasabah, **Export** membuka menu berisi **Consolidated statement**, **Peluang** dan **Ekspor semua**; pilih satu, lalu unduh berkas atau kirim lewat email. Di demo ini email hanya simulasi: tidak ada yang keluar dari perangkat Anda, dan statement dibuat dari data demo (di produksi datang dari WMS).
 
 **Sertifikasi**: Anda hanya boleh menawarkan produk yang sertifikasinya Anda miliki. Sertifikasi Anda berasal dari data staf Core Banking dan tampil di kartu profil Anda. Bila RM yang dipilih di Take Action tidak memegang sertifikasi produknya, Kora memperingatkan dan menyarankan RM yang memilikinya. Anda tetap bisa menyimpan, tetapi lebih baik peluangnya diserahkan.
+
+**Tampilan minggu**: di Activities, tombol di kanan atas halaman berpindah antara tabel dan minggu Anda. Minggu hanya menampilkan aktivitas terjadwal Anda sendiri, Senin sampai Minggu, pada satu sumbu waktu; dua aktivitas yang bertumpuk digambar berdampingan dengan warna peringatan. Pakai panah untuk minggu lain dan klik aktivitas untuk membuka peluangnya.

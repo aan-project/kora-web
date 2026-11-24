@@ -26,6 +26,8 @@ const RAW: readonly DsPageDef[] = [
   P('motion', 'found', 'Motion', 'Gerak', ['motion'], ['animation', 'animasi', 'transition', 'transisi']),
 
   P('button', 'comp', 'Button', 'Tombol', ['buttons', 'selection'], ['tombol', 'link button', 'btn', 'button group'], 'actions'),
+  P('day-timeline', 'comp', 'Day timeline', 'Timeline hari', ['timeline'], ['timeline', 'jadwal', 'schedule', 'kalender', 'calendar', 'hari', 'day', 'bentrok', 'conflict', 'waktu', 'jam'], 'data'),
+  P('copy-button', 'comp', 'Copy button', 'Tombol salin', ['copy'], ['copy', 'salin', 'clipboard', 'password', 'kata sandi', 'otp', 'nomor rekening', 'virtual account', 'va', 'nominal', 'email', 'telepon', 'whatsapp'], 'actions'),
 
   P('badge', 'comp', 'Badge', 'Badge', ['badges'], ['status', 'label', 'dot'], 'labels'),
   P('chip', 'comp', 'Chip', 'Chip', ['chips', 'badges'], ['tag', 'pill', 'filter cepat', 'count', 'hitungan'], 'labels'),
@@ -111,7 +113,7 @@ export const dsPage = (id: string): DsPageDef | undefined => BY_ID.get(id);
 /** The first page of a section that is not split (or the page where a split section starts); used for the old links `#/design/<section id>`. */
 const SEC_LANDING: Record<string, string> = {
   start: 'start', changes: 'changes', principles: 'principles', colors: 'colors', type: 'type', space: 'space', grid4: 'grid4', icons: 'icons', motion: 'motion',
-  buttons: 'button', badges: 'badge', chips: 'chip', alerts: 'alert', forms: 'text-field', selection: 'checkbox-radio', tabs: 'tabs', cards: 'card', lists: 'list-rows', alog: 'activity-log',
+  buttons: 'button', badges: 'badge', chips: 'chip', copy: 'copy-button', timeline: 'day-timeline', alerts: 'alert', forms: 'text-field', selection: 'checkbox-radio', tabs: 'tabs', cards: 'card', lists: 'list-rows', alog: 'activity-log',
   sigrules: 'signal-rules', tables: 'table', widgets: 'widgets', kanban: 'kanban', tooltip: 'tooltip', feedback: 'states', overlays: 'drawer', pagehead: 'page-header',
   layouts: 'page-layouts', nav: 'wizard', mobile: 'mobile', content: 'content', scenarios: 'scenarios',
 };

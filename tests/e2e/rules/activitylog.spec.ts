@@ -121,7 +121,7 @@ test('[AL-03] SRL-005: the paused event has no row in the seed, so no link', asy
 const CARDS: [string, string, string, string[], string[]][] = [
   // role, rule, actor to open, rows expected in the card, rows that must be absent
   ['adm', 'SRL-007', 'Andi Wijaya', ['NIK', 'Role', 'Branch', 'Team', 'Status'], []],
-  ['rm', 'SRL-007', 'Andi Wijaya', ['NIK', 'Role', 'Branch', 'Team'], ['Status']], ['sup', 'SRL-006', 'Yohanes Setiawan', ['NIK', 'Role', 'Branch', 'Team'], ['Status']],
+  ['rm', 'SRL-007', 'Andi Wijaya', ['NIK', 'Role', 'Branch', 'Team', 'Status'], []],   // PC-01 (owner 2026-11-23, 2.170.0): the card of an RM shows Status below Team to everyone who sees the team ['sup', 'SRL-006', 'Yohanes Setiawan', ['NIK', 'Role', 'Branch', 'Team'], ['Status']],
 ];
 for (const [role, id, actor, has, not] of CARDS) test(`[PC-01] ${role} opens the card of ${actor}: rows ${has.join(' + ') || 'none'}; only the rows the viewer may see, never phone, email or photo`, async ({ page }) => {
   await start(page, role, id, VP[0]!);

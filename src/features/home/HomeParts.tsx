@@ -56,10 +56,11 @@ export const RemB = ({ cls, ic, ti, sub, onClick }: { cls: string; ic: string; t
 export const RemA = ({ cls, ic, ti, sub, href }: { cls: string; ic: string; ti: string; sub: string; href: string }) => <a className={`rem ${cls}`} href={href}><RemInner ic={ic} ti={ti} sub={sub} /></a>;
 export const RemD = ({ cls, ic, ti, sub }: { cls: string; ic: string; ti: string; sub: string }) => <div className={`rem ${cls}`} style={{ cursor: 'default' }}><RemInner ic={ic} ti={ti} sub={sub} chevron={false} /></div>;
 
+/** The loading Home (rule HM-06): the same shell and the same hero as the real screens (`RoleHeroRich` with `loading`), so a change of the layout of Home changes the skeleton with it; the blocks are the neutral skeleton, never a coloured card. */
 export function HomeLoading() {
   const { t } = usePrefs();
   const sk = <Card title={t('state.loading')} body={<LoadingState size="lg" />} />;
-  return <div className="hmain"><div className="hcol"><div className="ph hero"><section className="hero-card"><div className="hero-txt"><div className="sk" style={{ width: '50%', height: 28 }} /><div className="sk" style={{ width: '80%' }} /><div className="sk" style={{ width: '35%' }} /></div></section></div>{sk}{sk}</div><aside className="hrail">{sk}</aside></div>;
+  return <HomeShell main={<><RoleHeroRich loading name="" hour={0} tag="" sum={null} cta={null} />{sk}{sk}</>} rail={sk} />;
 }
 /** Shared error state (prototype StateErr). `onAction` is the Retry (or sign-in again) handler. */
 export function StateErr({ code, size = 'lg', back, onAction }: { code: string; size?: string; back?: [string, string]; onAction?: Click }) {
@@ -70,8 +71,9 @@ export function StateErr({ code, size = 'lg', back, onAction }: { code: string; 
   return <ErrorState size={size} icon={ic} title={t('err.' + code + '.t')} desc={t('err.' + code + '.d')} cta={cta} />;
 }
 /** `chart` (rule HM-04): the hero of every role is one full-width white card with the greeting, the summary, the button and one chart, no mascot and no cards beside it. */
-export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart, date }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side?: ReactNode; chart?: ReactNode; /** today, written out (rule HM-05): a soft chip above the greeting */ date?: string }) {
+export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart, date, loading }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side?: ReactNode; chart?: ReactNode; /** the skeleton of the hero with the chart (rule HM-06): the same wrappers, neutral blocks instead of the texts */ loading?: boolean; /** today, written out (rule HM-05): a soft chip above the greeting */ date?: string }) {
   const { t } = usePrefs();
+  if (loading) { const sk = (w: string, h = 12) => <div className="sk" style={{ width: w, height: h }} />; return <div className="ph hero hero-one" role="status" aria-label={t('state.loading')}><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{sk('160px', 20)}{sk('50%', 28)}{sk('70%')}{sk('40%')}</div>{sk('160px', 40)}</div>{sk('100%', 200)}</div></section></div>; }
   if (chart) return <div className="ph hero hero-one"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{date ? <Chip label={date} icon="event" tone="soft" selected /> : null}<h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section></div>;
   return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
 }

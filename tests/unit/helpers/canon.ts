@@ -271,6 +271,22 @@ function foldApproval(root: ParentNode) {
 
 /** Rules RV-01 (2026-11-20): the five columns of the team table of Analytics (AUM, the two revenues, through Kora, without Kora) and their switches in the drawer of columns; the oracle has none of them. */
 const RM_MONEY = ['AUM', 'Revenue (estimate)', 'Revenue (bank figure)', 'Through Kora', 'Without Kora', 'Pendapatan (perkiraan)', 'Pendapatan (angka bank)', 'Lewat Kora', 'Tanpa Kora'];
+/** Rule WG-16 (2.164.0, owner 2026-11-23): the KPI card is the icon card (icon tile, label and number, then the change and the note); the oracle draws the plain card (label, number, note). The icon card is folded back to the plain card, so the label, the number, the note and the sparkline are still compared. */
+function foldKpiIcon(root: ParentNode) {
+  /** Rule CD-30 (2.165.0): the label of a KPI or stat card is one line (the class `wg-t1`) and its whole text is its title; the oracle has neither. */
+  root.querySelectorAll('.wg-t1').forEach((e) => { e.classList.remove('wg-t1'); e.removeAttribute('title'); if (!e.getAttribute('class')) e.removeAttribute('class'); });
+  root.querySelectorAll('.kpi .l[title], .stat .nv .l[title]').forEach((e) => e.removeAttribute('title'));
+  /** Rule DT-19 (2.165.0): the small tabs of the entity panel of a detail page are segmented by themselves (same look: a tab bar inside a card already was); the oracle has no `t-seg` class there. */
+  root.querySelectorAll('.cpanel .tabs.t-seg').forEach((e) => e.classList.remove('t-seg'));
+  root.querySelectorAll('.kpi.kpi-dl').forEach((k) => {
+    const l = k.querySelector(':scope > .kpi-top > .kpi-tx > .l'), n = k.querySelector(':scope > .kpi-top > .kpi-tx > .n'), ft = k.querySelector(':scope > .kpi-ft'), note = ft?.querySelector(':scope > .mut') ?? null, dl = ft?.querySelector(':scope > .dlt') ?? null;
+    if (!l || !n) return;
+    const rest = [...k.children].filter((c) => !c.classList.contains('kpi-top') && !c.classList.contains('kpi-ft'));
+    if (dl) { const last = n.lastChild; if (last && last.nodeType === 3) last.textContent += ' '; else n.append(' '); n.append(dl); }
+    k.className = k.className.replace(/\bkpi-dl\b\s*/, '').trim();
+    k.replaceChildren(l, n, ...(note ? [note] : []), ...rest);
+  });
+}
 function foldRmMoney(root: ParentNode) {
   /** Marketing was removed (2026-11-20): the Home of a Branch Manager has no engagement request (the second item of the hero, the card, the reminder); the oracle has them. */
   /** Ratih Anggraeni (Marketing) left the directory on 2026-11-20: her old entries show the name without an avatar. */
@@ -300,6 +316,12 @@ function maskActCells(root: ParentNode): void {
     if (a) { a.removeAttribute('title'); a.textContent = full; w.replaceWith(a); } else { const d = document.createElement('div'); d.textContent = full; const cell = w.closest('td'); const bdg = cell?.querySelector('.mut [class*="bdg"]'); if (bdg) { const m = bdg.parentElement!; d.textContent = full + ' '; d.append(bdg); const last = m.lastChild; if (last && last.nodeType === 3) last.textContent = last.textContent!.replace(/\s+$/, ''); } w.replaceWith(d); }
   });
 }
+/** SM-01 to SM-04 (2026-11-24): the schedule panel of the drawers that pick a time (duration, the day of the RM, the warnings) and the notes in the start times; the oracle has none, so they are left out on both sides. */
+function maskSchedule(root: ParentNode): void {
+  root.querySelectorAll('[data-sm], #aview').forEach((e) => e.remove());   // SM-06: the view toggle (table, week) of the Activities toolbar is new
+  const HINT: [string, string][] = [['Must be today or later. If the time overlaps another activity, a warning shows it.', 'Must be today or later. A time slot already taken by the assignee is rejected.'], ['Harus hari ini atau setelahnya. Bila waktunya bertabrakan dengan aktivitas lain, sebuah peringatan menunjukkannya.', 'Harus hari ini atau setelahnya. Slot waktu yang sudah dipakai penerima tugas akan ditolak.']];   // hint.dt: a conflict is a warning now (SM-02)
+  root.querySelectorAll('[data-tip], [aria-label]').forEach((e) => { for (const [n, o] of HINT) for (const at of ['data-tip', 'aria-label']) if (e.getAttribute(at) === n) e.setAttribute(at, o); });
+}
 function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero').forEach((e) => e.remove()); }
 
 export function canon(html: string): string {
@@ -307,6 +329,7 @@ export function canon(html: string): string {
   t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
   foldRmMoney(t.content);
+  foldKpiIcon(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
   unifyDates(t.content);
@@ -322,6 +345,7 @@ export function canon(html: string): string {
   foldButtonCounts(t.content);
   maskHoldings(t.content);
   maskHeroCard(t.content);
+  maskSchedule(t.content);
   maskActCells(t.content);
   maskRecSwitches(t.content);
   return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text

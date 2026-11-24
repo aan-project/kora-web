@@ -1,5 +1,6 @@
 // Data & Integration › Execution routing (rules XR-05, XR-06, XR-09): for each product category the group address of the team that executes and the working days it has to confirm, the counts of its
 // requests (no customer name: the Administrator sees only status and numbers), the emails Kora sent, and the controls of the demo (the gateway that refuses, the load of the source systems).
+import { CopyButton } from '../../design-system/components/CopyButton';
 import { useRememberedValue } from '../../lib/listMemory';
 import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -52,7 +53,7 @@ export function ExecRoutingView({ routes, st, today, canAct, tab, A }: ExecRouti
       <tr key={c} data-xr-route={c}>
         <td className="fl"><span className="fw6">{t('pd.cat.' + c)}</span></td>
         <td>{r.team}</td>
-        <td>{r.email.trim() || <span className="mut">{t('xr.rt.noaddr')}</span>}</td>
+        <td>{r.email.trim() ? <span className="rw" style={{ gap: '4px', alignItems: 'center' }}>{r.email.trim()}<CopyButton value={r.email.trim()} label={t('cp.email')} /></span> : <span className="mut">{t('xr.rt.noaddr')}</span>}</td>
         <td className="num">{days(t, r.within)}</td>
         <td>{l ? dfmt(l, lang) : '—'}</td>
         <td className="num">{n.waiting}</td><td className="num">{n.overdue}</td><td className="num">{n.failed}</td>

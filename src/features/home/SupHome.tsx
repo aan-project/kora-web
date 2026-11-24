@@ -48,8 +48,8 @@ export function SupHome({ name, hour, lang, dateLabel, data, flags, perms, role,
   const hero = <RoleHeroRich date={dateLabel} name={name} hour={hour} tag={fill(t('sh.team'), { id: TEAM.id, n: X.mem.length, lead: TEAM.lead })} sum={sum} cta={<LinkButton label={t('hr.sup.cta')} href="#/opportunities" icon="arrow_forward" size="md" />} chart={chart} />;
   const kp = ek ? <Card title={t('hm.kpiT')} body={<StateErr code="error" size="sm" onAction={onRetry} />} /> : (
     <div className="kpis k4">
-      <KPI label={t('sh.k1')} n={PR.waiting} note={t('sh.k1n')} /><KPI label={t('sh.k2')} n={PR.rejected} note={t('sh.k2n')} />
-      <KPI label={t('sh.k3')} n={PR.published} note={t('sh.k3n')} /><KPI label={t('sh.k4')} n={PR.draft} note={t('sh.k4n')} />
+      <KPI icon="hourglass_empty" label={t('sh.k1')} n={PR.waiting} note={t('sh.k1n')} /><KPI icon="cancel" label={t('sh.k2')} n={PR.rejected} note={t('sh.k2n')} />
+      <KPI icon="publish" label={t('sh.k3')} n={PR.published} note={t('sh.k3n')} /><KPI icon="edit_note" label={t('sh.k4')} n={PR.draft} note={t('sh.k4n')} />
     </div>
   );
   const prioRows = X.top.slice(0, 6).map((o) => <PrioRow key={o.id} o={o} lang={lang} customer={cusName(S.CUS, o.cid)} opt={{ rm: true, assign: perms.roleAssign }} noActHi={noActHi(o, S.OPPS, S.ACTS)}

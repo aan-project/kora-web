@@ -5,13 +5,13 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.158.0
+checked: 2.172.0
 ---
 **Take Action** turns an opportunity into a planned contact.
 
 1. Check the recommended action.
 2. Choose the **channel** (how you will reach the customer).
-3. Choose the **date and time**. It must be today or later, and a time slot you already have is refused.
+3. Choose the **date and time** (it must be today or later) and the **duration** (30 minutes for a call, 60 for a meeting; change it if you need). Under the fields you see your day: the activities you already have and, if the customer already has one, that too. If the time overlaps, a warning tells you what it overlaps and offers the next free time. It is only a warning: you can still save.
 4. Add **notes** if you wish.
 5. Press **Confirm Action**.
 
@@ -21,6 +21,8 @@ If the opportunity already has an execution request that is waiting, Take Action
 
 When a customer has answered you at least three times in the last 12 months, Kora suggests the channel and the time that worked best, with a line saying so. It is only a suggestion: change anything you like. The same history is on the customer's **Overview** tab, in the card **Response history**. If the pattern does not fit this customer, use **Turn off for this customer** on that card: Take Action stops suggesting, and **Turn on again** brings it back.
 
-**Summary sheet for the customer**: on the page of a customer, **Summary sheet** makes one A4 page for the customer. Pick the products you talked about, look at the preview, then print it, download the PDF or send it by email. The sheet has only this customer and those products, so you do not need to open Kora in front of the customer. In this demo the email is a simulation: nothing leaves your device.
+**Briefing for the customer meeting**: after you confirm an action, Kora sends one email to you and to your Branch Manager (in copy) with the consolidated statement of the customer (latest period of WMS), the file of the opportunity (the reason, the recommendations, the talking points, the profile, the portfolio, the last contacts, the contact data) and the form you filled. The files are PDFs marked confidential and protected by a password; the password is always written in the body of the email. On the day of the contact you get the same email again as a reminder. You can also make the files yourself: on the page of a customer, **Export** opens a menu with **Consolidated statement**, **Opportunity** and **Export all**; pick one, then download the files or send them by email. In this demo the email is a simulation: nothing leaves your device, and the statement is made from the demo data (in production it comes from WMS).
 
 **Certifications**: you may only offer the products you hold the certification for. Your certifications come from the staff data of Core Banking and show on your profile card. If the RM chosen in Take Action does not hold the certification of the product, Kora warns you and suggests an RM who does. You can still save, but it is better to hand the opportunity over.
+
+**Week view**: in Activities, the toggle at the top right of the page switches between the table and your week. The week shows only your own planned activities, Monday to Sunday, on one time axis; two that overlap are drawn side by side in warning colours. Use the arrows for another week and click an activity to open its opportunity.

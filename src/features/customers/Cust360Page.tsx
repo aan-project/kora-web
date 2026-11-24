@@ -9,7 +9,6 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
-import { Button } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { LoadingState } from '../../design-system/components/States';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
@@ -36,17 +35,19 @@ import { Cust360View, type C360Actions } from './Cust360View';
 import { TabState, EngagementTab, OverviewTab, PortfolioTab, ProductsTab, RiskTab, SignalsTab, type TabCtx, type TabLoad } from './Cust360Tabs';
 import { TxColsDrawer, TxFilterDrawer, TxTab, type TxActions } from './Cust360Tx';
 import { useLogOptional } from '../log/LogProvider';
-import { SummarySheetDrawer } from './SummarySheetDrawer';
+import { BriefDrawer } from '../briefing/BriefDrawer';
+import { BriefMenu } from '../briefing/BriefMenu';
+import { useBriefCtx } from '../briefing/useBriefEnv';
+import type { BriefWhat } from '../../domain/briefing';
 
 const SCR = 'customer-360';
 
 /** Page head (prototype custHead): the Export and Add to audience actions appear once the customer is loaded and in scope. */
-export function Cust360Head({ id, shown, role, onBack, onExport, onSheet }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onExport?: () => void; onSheet?: () => void }) {
+export function Cust360Head({ id, shown, role, onBack, onBrief, hasOpp = true }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onBrief?: (w: BriefWhat) => void; hasOpp?: boolean }) {
   const { t } = usePrefs();
   const acts = shown ? (
     <>
-      {roleHas(role, 'opp.take') ? <Button label={t('cs.btn')} icon="description" type="outlined" intent="neutral" disabled={!can(role, 'opp.take')} onClick={onSheet} /> : null}
-      {roleHas(role, 'export') ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" disabled={!can(role, 'export')} onClick={onExport} /> : null}
+      {roleHas(role, 'export') ? <BriefMenu disabled={!can(role, 'export')} hasOpp={hasOpp} onPick={(w) => onBrief?.(w)} /> : null}
     </>) : null;
   return <PageHeader crumbs={[['#/home', t('nav.home')], ['#/customers', t('nav.customers')], ['#/customers/' + id, id]]} title={shown ? t('c3.title') : id} sub={t('c3.sub')} onBack={onBack} backLabel={t('hdr.back')} actions={shown && (roleHas(role, 'export') || roleHas(role, 'segment.update')) ? acts : null} />;
 }
@@ -71,8 +72,8 @@ export interface Cust360PageProps {
 }
 type Load = { status: 'loading' | 'ok' | 'error'; err: string };
 
-type Drawer = null | 'filter' | 'cols' | 'sheet';
-export function Cust360Page({ id, homeData, tabBody, onExport, onShown, onTxExport, dtLib, chartLib }: Cust360PageProps) {
+type Drawer = null | 'filter' | 'cols';
+export function Cust360Page({ id, homeData, tabBody, onShown, onTxExport, dtLib, chartLib }: Cust360PageProps) {
   const ex = useExportOptional();
   const { t, prefs } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const app = useAppDataOptional();
@@ -84,6 +85,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onShown, onTxExpo
   const [tab, setTab] = useState('overview'), [lt, setLt] = useState('profile');
   const ver = useRef(0), api = sc?.api, isOn = sc?.isOn, active = sc?.active;
   const [tabSt, setTabSt] = useState<Record<string, TabLoad>>({}), tver = useRef<Record<string, number>>({}), tabRef = useRef(tab); tabRef.current = tab;
+  const [brief, setBrief] = useState<BriefWhat | null>(null), briefCtx = useBriefCtx(HD, rev);
   const [X, setX] = useState<TxState>(initialTx), [dtFail, setDtFail] = useState(false), [rebuild, setRebuild] = useState(0), [drawer, setDrawer] = useState<Drawer>(null);
 
   // prototype loadTab: the lazily loaded tabs go through the scenario API; the scenario effect of the tab (TABFX) makes it fail
@@ -138,7 +140,8 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onShown, onTxExpo
       tf.openTake(o, ch);
     },
   };
-  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} onSheet={() => { if (guard('opp.take')) setDrawer('sheet'); }} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('c360', { id }); } }} />;
+  const briefOpp = c ? D.OPPS.filter((o) => o.cid === c.id && isActive(o) && inScope(role, o.rm, sess?.name ?? null)).sort((a, b) => b.score - a.score)[0] : undefined;
+  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} hasOpp={!!briefOpp} onBrief={(w) => { if (guard('export')) setBrief(w); }} />;
   // DA-04: the scenario of several opportunities adds two real ones for this customer (and takes them away when it is off); the list, the side panel and the counts then agree
   const multiOn = flags.multi, appMutate = app?.mutate;
   useEffect(() => { if (!appMutate) return; const sd = app!.data.seed; if ((multiOn ? withMulti(sd, id) : withoutMulti(sd)) !== sd) appMutate((d) => { d.seed = multiOn ? withMulti(d.seed, id) : withoutMulti(d.seed); }); }, [multiOn, id, appMutate, app]);
@@ -176,7 +179,7 @@ export function Cust360Page({ id, homeData, tabBody, onExport, onShown, onTxExpo
   const drawers = (<>
     {drawer === 'filter' ? <TxFilterDrawer f={X.f} onChange={(k, v) => setX((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => setX((s) => ({ ...s, sf: '', f: emptyTxFilters(), page: 1 }))} onClose={() => setDrawer(null)} /> : null}
     {drawer === 'cols' ? <TxColsDrawer cols={X.cols} onToggle={(k, on) => setX((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => setX((s) => ({ ...s, cols: defaultTxCols() }))} onClose={() => setDrawer(null)} /> : null}
-    {drawer === 'sheet' && c ? <SummarySheetDrawer c={c} products={HD.catalog} rm={c.rm} onClose={() => setDrawer(null)} onLog={(how, codes) => log?.write({ cat: 'biz', a: 'sheet', o: { t: 'cus', id: c.id }, m: { how, n: codes.length } })} /> : null}
+    {brief && c ? <BriefDrawer ctx={briefCtx} cid={c.id} oid={brief === 'stmt' ? null : briefOpp?.id ?? null} what={brief} rm={briefOpp?.rm ?? c.rm} onClose={() => setBrief(null)} onLog={(a, n) => log?.write({ cat: 'biz', a, o: { t: 'cus', id: c.id }, m: { n } })} /> : null}
   </>);
   return <>{head}{main}{tf.drawer}{drawers}</>;
 }

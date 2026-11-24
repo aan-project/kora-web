@@ -10,7 +10,7 @@ import { useSession } from '../../app/providers/SessionProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { clearActSeed, peekActSeed } from '../../domain/listSeeds.ts';
-import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscClash, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
+import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
 import { createHomeData, type HomeData } from '../../domain/home/data.ts';
 import { heldIn, portfolioOf } from '../../domain/products/portfolio.ts';
 import { availableProducts, loadRoutes, riskCheck, xInit, xrCreate, xrDeliver, recSnapsOf, xrAwaiting, xrFromRec } from '../../domain/execution';
@@ -33,13 +33,13 @@ import { ActListView, type ActListActions, type ActStatus } from './ActListView'
 import { useLogOptional } from '../log/LogProvider';
 
 export interface ActListPageProps {
-  homeData?: HomeData; dtLib?: DtLib | null;
+  homeData?: HomeData; dtLib?: DtLib | null; view?: 'table' | 'week';
   onComplete?: (id: string) => void; onReschedule?: (ids: string[]) => void; onExport?: (ids: string[]) => void; onExportAll?: () => void;
 }
 type Drawer = null | 'filter' | 'cols';
 const SCR = 'activities';
 
-export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExport, onExportAll }: ActListPageProps) {
+export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, onExport, onExportAll }: ActListPageProps) {
   const { prefs, t } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
@@ -106,8 +106,6 @@ export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExpor
     if (!rsc || !guard('act.manage')) return;
     const R = { ...rsc, touched: true, err: '' };
     if (rscErr(R)) { setRsc(R); return; }
-    const clash = rscClash(R, Dref.current.ACTS);
-    if (clash) { setRsc({ ...R, err: clash }); return; }
     const d = R.dt.slice(0, 10), at = R.dt.slice(11);
     const was = Dref.current.ACTS.filter((a) => R.ids.includes(a.id));
     mutate((x) => { x.seed = { ...x.seed, ACTS: x.seed.ACTS.map((a) => (R.ids.includes(a.id) ? { ...a, due: d, at } : a)) }; });
@@ -178,7 +176,7 @@ export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExpor
   const xr: XrKit | undefined = outCu ? { held: (cat) => heldIn(portfolioOf(outCu, { opps: D.OPPS, reqs: HD.exec.reqs }), cat), products: (cat) => availableProducts(cat, HD.catalog, lang), route: (cat) => loadRoutes()[cat], account: kyc(outIx).acct, profile: { level: outCu.risk, valid: kyc(outIx).valid }, risk: (_c, code) => riskCheck(outCu.risk, kyc(outIx).valid, infoOf(code)?.risk ?? 0, TODAY), rec: xrFromRec(recSnapsOf(outA, outO ? HD.rxsel[outO.id] : undefined)) } : undefined;
   return (
     <>
-      <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
+      <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} me={sess?.name} view={view} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
       {drawer === 'filter' ? <ActFilterDrawer f={A.f} onChange={(k: keyof ActFilters, v) => setA((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => set({ f: emptyActFilters(), page: 1 })} onClose={() => setDrawer(null)} /> : null}
       {drawer === 'cols' ? <ActColsDrawer cols={A.cols} onToggle={(k, on) => setA((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => set({ cols: defaultActCols() })} onClose={() => setDrawer(null)} /> : null}
       {rsc ? <RescheduleDrawer R={rsc} acts={D.ACTS} opps={D.OPPS} customers={D.CUS} canManage={perms.canManage} onChange={(p) => setRsc((c) => (c ? { ...c, ...p } : c))} onClose={() => setRsc(null)} onSave={saveRsc} /> : null}

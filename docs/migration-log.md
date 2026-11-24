@@ -44,3 +44,51 @@ describe('page equals custPage() for loading, error, restricted branches and the
 - 2026-11-23, DS 2.157.0 (HM-04 diperluas, keputusan owner): hero Home semua role memakai kartu chart (`HeroPrioChart`), kartu samping dihapus; `maskHeroCard` di `tests/unit/helpers/canon.ts` kini membuang seluruh `.ph.hero` pada kedua sisi oracle (hero prototipe sengaja berbeda); `tests/e2e/home.spec.ts` menambah `hm-prio` untuk Sup dan Adm; `APP_DATE` 2026-11-23; 12 snapshot home direkam ulang.
 
 - 2026-11-23, DS 2.158.0 (keputusan owner): kartu profil RM dua kolom (PC-06; `tests/e2e/rules/activitylog.spec.ts::[PC-01]` kini menghitung baris fakta di kolom pertama saja, `.pcx-r:not(.pcx-ri) dt`, karena Status dan Valid until sertifikasi ada di kolom kedua), chip tanggal di hero (HM-05), sel Activity dan Opportunity tabel Activities dipotong di tengah (TB-33; `maskActCells` di `canon.ts` mengembalikan markup ke teks polos untuk oracle `actView`); contoh kartu RM di halaman Design disembunyikan dari golden dsPage; 2 nilai badge baru di `docs/badge-icon-map.json`; 16 snapshot direkam ulang.
+
+## 2.159.0 (2026-11-23): briefing nasabah (SH-01 ditulis ulang)
+- Lembar ringkasan (Summary sheet) diganti briefing: Export di Customer 360 jadi dropdown, drawer seperti Export, email simulasi setelah Confirm Action (RM to, Branch Manager cc) dan pengingat hari kontak; PDF rahasia dan berkata sandi (jsPDF encryption). Domain di `src/domain/briefing` (statement lewat `StatementProvider`, siap diganti WMS di produksi), UI di `src/features/briefing`.
+- Golden: tidak ada golden prototipe yang berubah (kepala halaman Customer 360 tetap sama dengan prototipe: satu tombol Export). Tes lama `sheet.rules.test.tsx` dan `sheet.spec.ts` ditulis ulang untuk aturan baru.
+
+## 2.160.0 (2026-11-23): CopyButton (CB-01)
+- Komponen baru `CopyButton` (disetujui owner) dan halaman Design "Copy button"; fungsi salin dipindah ke `src/lib/copyText.ts`. Tidak ada golden prototipe yang berubah; halaman Design menambah satu bagian baru (DS_ADDED), jadi daftar bagian di tes e2e dan visual disesuaikan.
+
+## 2.161.0 (2026-11-23): Home loading mengikuti layout (HM-06), CopyButton link
+- `HomeLoading` dibangun dari `HomeShell` dan `RoleHeroRich loading`; golden prototipe `homeLoading` di `tests/unit/homeParts.test.tsx` tidak lagi dibandingkan (skeleton prototipe berwarna brand, keputusan owner 2026-11-23); dijaga oleh `tests/unit/rules/homeloading.rules.test.tsx`.
+- CopyButton: type link, intent neutral.
+
+## 2.162.0 (2026-11-23): KPI kartu ikon (WG-16)
+- KPI dengan delta tanpa sparkline menjadi kartu ikon. Golden prototipe yang berbeda dengan sengaja dan dikeluarkan dari perbandingan dengan alasan: bagian `widgets` di `dsPage.test.tsx` dan empat kasus `kpi.down-bad`, `kpi.down-good`, `kpi.zero-delta`, `kpi.id` di `uiKitWidgets.test.tsx`; dijaga oleh `tests/unit/rules/kpidelta.rules.test.tsx`. Hash CSS golden (`baseline/golden/css-source.json`) diperbarui karena 42-widgets.css bertambah satu baris aturan.
+
+## 2.163.0 dan 2.164.0 (2026-11-23): KPI kartu ikon di semua halaman (WG-16)
+- Delta berupa teks berwarna tanpa badge; semua `<KPI>` memakai kartu ikon dan punya `icon`. Golden Home (RM, Branch Manager, Admin), daftar, detail dan drawer Signal rules, serta Signals Customer 360 dibandingkan setelah `foldKpiIcon` (tests/unit/helpers/canon.ts) melipat kartu ikon ke kartu polos prototipe; tidak ada kasus golden yang dilewati selain yang sudah dicatat pada 2.162.0 (kasus dengan delta).
+
+- Visual baselines updated (2026-11-23): kartu ikon KPI (WG-16), tombol salin (CB-01) dan layar yang memuatnya (58 snapshot, `design alog` dan VR-02 dikecualikan karena kartu profil PC-06 meluap di phone; tidak dibekukan).
+
+## 2.165.0 (2026-11-23): label satu baris (CD-30), ikon KPI di kanan, tab detail segmented (DT-19)
+- Label KPI dan stat satu baris dengan title; tab di dalam `DetailLayout` otomatis segmented lewat `DetailPageContext`. Golden prototipe: `foldKpiIcon` di canon juga melepas kelas `wg-t1`, title label, dan kelas `t-seg` pada tab kecil panel entitas (`.cpanel`), jadi perbandingan isi tidak berubah.
+- Visual baselines updated (2026-11-23): ikon KPI di kanan dan label satu baris (CD-30, WG-16, 42 snapshot; design alog dikecualikan).
+
+## 2.166.0 (2026-11-23): detail produk tiga kolom (PD-16)
+- `ProductDetailView` memakai `DetailLayout third`: Key information kiri, kepala dan tab segmented (Overview, Performance, Composition, Holders) di tengah, Availability, Documents dan Disclaimers kanan. Tes aturan layout dua kolom (DT-18, PD-12, PD-14, TB-21) disesuaikan dengan keputusan owner; tidak ada golden prototipe yang terlibat (halaman ini tidak ada di prototipe).
+- Visual baselines updated (2026-11-23): detail produk tiga kolom (PD-16) dan perbaikan ikon KPI (12 snapshot berubah, 4 baru).
+
+## 2.167.0 (2026-11-23): detail produk lebar kolom sama dengan Customer 360, KPI di dalam kartu NAV, ikon KPI tersembunyi saat sempit
+- Kelas `.c3-w` dan `.kpis.k2` dihapus lagi (tidak terpakai); `.kpi.kpi-dl` menjadi container; tidak ada golden prototipe yang terlibat.
+- Visual baselines updated (2026-11-23): detail produk 272/288 dan KPI di kartu NAV (14 snapshot; design alog dikecualikan).
+
+## 2.168.0 (2026-11-23): tab Key information menggulir ke samping
+- Aturan CSS pembungkus dua baris (2.167.0) dibuang; strip tab memakai `overflow-x:auto` dasar. Tidak ada golden prototipe yang terlibat.
+
+## 2.171.0 (2026-11-24): manajemen jadwal (SM-01 sampai SM-05), DayTimeline
+Golden Take Action: panel jadwal (`[data-sm]`) dan teks hint.dt dilipat kembali di helper canon (`maskSchedule`); penolakan slot yang persis sama (takeCheck, rscClash di Reschedule) diganti peringatan, fungsi rscClash tetap untuk tes golden dialog. Hash CSS golden dan daftar file (71-day-timeline.css) diperbarui.
+
+## 2.170.0 (2026-11-23): kartu KPI gap 8px, catatan terpotong, ikon di bawah 180px di atas (WG-16), status RM di kartu profil (PC-06)
+Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direkam ulang (lihat visual-baseline-review).
+
+## 2.169.0 (2026-11-23): tabel detail produk beku, warna komposisi, ikon KPI kiri atas, tab bisa digeser (TB-34)
+- Komponen `Tabs` mendapat roda dan drag mouse; tabel detail produk memakai `fl` dan `fr`; `stackOptions` memakai palet; ikon KPI kecil di kiri atas. Golden prototipe tidak terlibat (tidak ada perubahan markup tab pada oracle: kelas `drag` hanya ada saat drag).
+- Visual baselines updated (2026-11-23): ikon KPI kiri atas, warna komposisi, tabel Holders beku (51 snapshot; design alog dikecualikan).
+
+## 2.172.0 (2026-11-24): tampilan minggu di Activities (SM-06)
+- Komponen `WeekTimeline`, toggle Tabel/Minggu di toolbar Activities (hanya aktivitas RM yang login), contoh ketiga di halaman Day timeline. Golden: css-source (file `72-week-timeline.css`); canon `maskSchedule` menyembunyikan `#aview` sehingga golden markup Activities tetap hijau; jumlah kunci i18n 5537.
+- Visual baselines updated (2026-11-24): hanya 4 snapshot design-timeline-* (contoh minggu ditambah); dibuka dua. design badges/cards/hero/mobile phone, design alog dan perf-score-history berubah karena noise antialiasing yang sudah ada sebelumnya, tidak direkam ulang.

@@ -1,7 +1,7 @@
 // Activities list (prototype actView / aRow): stat cards, tabs, toolbar, alerts, table, pagination. Presentational: every piece of state and every action comes in as props.
 // Without the table library the visible rows are the current page of the filtered rows; with it, all filtered rows are rendered and the library sorts and pages them.
 import { midText } from '../shared/midText';
-import { Fragment, useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { dtKey, hasDT, useDataTable } from '../../design-system/adapters/useDataTable';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
@@ -10,11 +10,14 @@ import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { SearchBar } from '../../design-system/components/Controls';
+import { WeekTimeline, type WeekBlock } from '../../design-system/components/WeekTimeline';
 import { AStBadge } from '../../design-system/components/DomainBadges';
 import { Pagination } from '../../design-system/components/Pagination';
 import { AlertAction, EmptyState, LoadingState } from '../../design-system/components/States';
 import { StatCards } from '../../design-system/components/Widgets';
 import { ACH, ACOLS, actStatItems, aConf, aFc, AORD, aStatus, type ActListEnv, type ActListState } from '../../domain/activities';
+import { dAdd, TODAY } from '../../domain/data/dates.ts';
+import { actSpan, overlap } from '../../domain/schedule/schedule';
 import { dfmt, dueLabel, oTitle } from '../../domain/data/format.ts';
 import type { Activity, Customer } from '../../domain/data/types.ts';
 import { aTitle } from '../../domain/home/util.ts';
@@ -38,7 +41,7 @@ export interface ActListActions {
   onClear(): void; onRefresh(): void; onResolve(): void; onRetryLoad(): void; onRetryPage(): void; onDtFail(e: unknown): void;
 }
 export interface ActListViewProps {
-  state: ActListState; status: ActStatus; err: string; base: readonly Activity[]; all: readonly Activity[]; env: ActListEnv; role: RoleKey; fx: ActListFx; perms: ActListPerms;
+  state: ActListState; status: ActStatus; err: string; base: readonly Activity[]; all: readonly Activity[]; env: ActListEnv; role: RoleKey; /** the name of the RM who is signed in: the week view shows only their activities (rule SM-06) */ me?: string; /** table or week; the switch is in the page head (rule SM-06) */ view?: 'table' | 'week'; fx: ActListFx; perms: ActListPerms;
   /** rows that glow for a moment (rule MO-06) */ fresh?: readonly string[]; pgErr: string | null; dtFail: boolean; rebuild: number; dtLib?: DtLib | null; actions: ActListActions;
 }
 
@@ -54,6 +57,14 @@ export function ActListView(p: ActListViewProps) {
   useDataTable(tableRef, { keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids, lib: useDT ? lib : null, onFail: X.onDtFail, onOrder: (k, d) => X.onOrder(k, d) });
   const conf = aConf(base, p.fx.conflict), cus = (a: Activity) => env.customers.find((c) => c.id === env.opps[a.oi]!.cid) as Customer;
   const team = ROLES[p.role].scope === 'team';
+  const view = p.view ?? 'table', [wk, setWk] = useState(0), wide = view === 'week' && ok && !!base.length;
+  const mon = (() => { const d = new Date(TODAY + 'T00:00:00Z'); return dAdd(-((d.getUTCDay() + 6) % 7) + wk * 7); })();
+  const days = Array.from({ length: 7 }, (_, i) => { const date = dAdd(Math.round((Date.parse(mon) - Date.parse(TODAY)) / 864e5) + i); return { date, label: new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-GB', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z')), today: date === TODAY }; });
+  const mine = all.filter((a) => a.rm === p.me && a.state !== 'done' && a.at && days.some((d) => d.date === a.due));
+  const wblocks: WeekBlock[] = mine.map((a) => {
+    const s = actSpan(a), clash = mine.some((z) => z.id !== a.id && z.due === a.due && overlap(s, actSpan(z)));
+    return { id: a.id, date: a.due, start: s.start, end: s.end, title: aTitle(a, lang), tone: clash ? 'conflict' : 'busy', href: '#/opportunities/' + env.opps[a.oi]!.id };
+  });
   const fields = [['act', t('f.act')], ['cust', t('f.customer')], ['opp', t('f.opp')], ['id', t('f.aid')]] as const;
 
   const bulk = ns ? (
@@ -80,7 +91,13 @@ export function ActListView(p: ActListViewProps) {
     </>);
 
   let body: ReactNode;
-  if (p.status === 'loading' || p.status === 'idle') body = <LoadingState size="lg" />;
+  if (wide) body = (
+    <>
+      <div className="tb"><Button icon="chevron_left" type="outlined" intent="neutral" size={size} aria={t('act.wk.prev')} onClick={() => setWk(wk - 1)} /><Button label={t('act.wk.now')} type="outlined" intent="neutral" size={size} disabled={wk === 0} onClick={() => setWk(0)} /><Button icon="chevron_right" type="outlined" intent="neutral" size={size} aria={t('act.wk.next')} onClick={() => setWk(wk + 1)} /><strong>{dfmt(days[0]!.date, lang)} – {dfmt(days[6]!.date, lang)}</strong></div>
+      <WeekTimeline days={days} blocks={wblocks} label={t('act.view.week')} />
+      {mine.length ? null : <p className="mut">{t('act.wk.none')}</p>}
+    </>);
+  else if (p.status === 'loading' || p.status === 'idle') body = <LoadingState size="lg" />;
   else if (p.status === 'error') body = <StateErr code={p.err} onAction={X.onRetryLoad as never} />;
   else if (!base.length) body = <EmptyState size="lg" icon="task_alt" title={t('act.noData')} desc={t('act.noDataD')} />;
   else if (!all.length) {
