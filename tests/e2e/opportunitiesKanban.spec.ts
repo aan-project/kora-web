@@ -3,7 +3,7 @@ import { setDt } from './helpers/dt';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { showKanban, showTable } from './helpers/oppView';
-import { pickIfAsked } from './helpers/take';
+import { pickIfAsked, takeConfirm, takeStep } from './helpers/take';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, { result: string; pageAllowed?: boolean }>>;
 delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
@@ -97,8 +97,8 @@ test('Take Action on a card opens the Take drawer, and confirming moves the card
   const col0 = await card.locator('xpath=ancestor::section[@data-col]').getAttribute('data-col');
   await card.getByRole('button', { name: 'Take Action' }).click(); await pickIfAsked(page);   // OP-03: the pick drawer comes first (opening step only)
   const dw = page.locator('aside.drawer'); await expect(dw).toBeVisible();
-  await setDt(page, 'tk-dt', '2099-01-01T08:00');
-  await dw.getByRole('button', { name: 'Confirm Action' }).click();
+  await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-01-01T08:00');
+  await takeConfirm(page);
   await expect(dw).toContainText('Action confirmed', { timeout: 10000 });
   await dw.getByRole('button', { name: /close/i }).first().click();
   await expect(page.locator(`.kbk[data-id="${id}"]`)).toHaveCount(1, { timeout: 10000 });
@@ -110,7 +110,7 @@ test('Take Action in the Table view opens the same drawer', async ({ page }) => 
   await showTable(page);
   await page.locator('#otbl tbody tr button:not([disabled])', { hasText: 'Take Action' }).first().click(); await pickIfAsked(page);   // OP-03
   await expect(page.locator('aside.drawer')).toBeVisible();
-  await expect(page.locator('#tk-dt')).toBeVisible();
+  await expect(page.locator('#tk-action')).toBeVisible();
 });
 
 test('switch to Table and back; a reload keeps the choice', async ({ page }) => {

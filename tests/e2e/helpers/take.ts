@@ -5,6 +5,10 @@ import type { Page } from '@playwright/test';
 export async function pickIfAsked(page: Page) {
   const pick = page.locator('#rp-drawer');
   if (await pick.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) {
-    await pick.locator('.rdc').first().click(); await pick.getByRole('button', { name: /^Continue/ }).click(); await page.locator('#tk-dt').waitFor({ timeout: 10000 });
+    await pick.locator('.rdc').first().click(); await pick.getByRole('button', { name: /^Continue/ }).click(); await page.locator('#tk-action').waitFor({ timeout: 10000 });
   }
 }
+
+// DK-32: Take Action is a drawer of three steps (Action, Schedule, Review). `takeStep` opens one by its rail; the date, time and Assigned To are on step 1, the notes and Confirm on step 2.
+export async function takeStep(page: Page, n: 0 | 1 | 2) { await page.locator('#tk-steps .wz-b').nth(n).click(); }
+export async function takeConfirm(page: Page) { await takeStep(page, 2); await page.getByRole('button', { name: 'Confirm Action' }).click(); }

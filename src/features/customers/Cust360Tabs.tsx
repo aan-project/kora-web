@@ -1,5 +1,6 @@
 // Customer 360 tab bodies (prototype ovTab, pfTab, prTab, rkTab, enTab, sgTab, holdTable, CChart, tabState). Presentational: the page passes the records, flags and actions.
 // Markup equals the prototype (golden: baseline/golden/cust360tabs.json); the chart container is an ApexChart adapter, so the library is created in an effect.
+import { useLoadMore } from '../shared/useLoadMore';
 import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import type { ChartCtor } from '../../design-system/adapters/chartTypes.ts';
@@ -29,7 +30,7 @@ import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { ProductName } from '../shared/UserName';
 import type { Customer, SeedData } from '../../domain/data/types.ts';
 import { riskScore } from '../../domain/customers.ts';
-import { engOf } from '../../domain/engagement.ts';
+import { engAll, engOf } from '../../domain/engagement.ts';
 import { respHistory } from '../../domain/response/history.ts';
 import { respIsOff, respOffSet } from '../../domain/response/off.ts';
 import { rxFor, type RxEnv } from '../../domain/rx/engine.ts';
@@ -197,18 +198,18 @@ export function RiskTab({ x }: { x: TabCtx }) {
 
 export function EngagementTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; onTabRetry(): void }) {
   const { t } = usePrefs(), { c, data: D, flags, lang } = x, s0 = TabState({ tab: 'engagement', st, onRetry: onTabRetry });
+  const all = s0 || flags.enEmpty ? [] : engAll(c.id, D, lang), { shown: list, tail } = useLoadMore(all);   // LS-02: 10 at a time
   if (s0) return <>{s0}</>;
-  const list = flags.enEmpty ? [] : engOf(c.id, D, lang);
-  if (!list.length) return <Card title={t('en.title')} body={<EmptyState size="lg" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />;
+  if (!all.length) return <Card title={t('en.title')} body={<EmptyState size="lg" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />;
   return (
-    <Card title={t('en.title')} flush body={<div className="tl">{list.map((e, i) => (
+    <Card title={t('en.title')} flush body={<><div className="tl">{list.map((e, i) => (
       <div className="ti" key={i}>
         <div className="tc"><span className="fw6">{dfmt(e.date, lang)}</span>{e.sched ? <AStBadge st={e.ast!} size="sm" /> : <span className="mut">{agoLabel(e.date, lang)}</span>}</div>
         <span className="tdot"><Icon name={CHI[e.ch]!} /></span>
         <div className="tc"><div className="t" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{e.act}</div><div className="mut">{e.subj}</div>
           <div className="rw"><Badge label={t('ch.' + e.ch)} {...badgeProps('channel', e.ch)} />{!e.out ? <span className="mut">{t('en.out')}: —</span> : <OutBadge k={e.out} size="sm" />}<span className="mut">{t('en.fu')}: {!e.fu ? '—' : dfmt(e.fu, lang)}</span></div>
         </div>
-      </div>))}</div>} />);
+      </div>))}</div>{tail}</>} />);
 }
 
 /** Prototype rxMini: the number of recommended options and the top one. */

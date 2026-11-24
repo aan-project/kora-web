@@ -53,7 +53,11 @@ const blocksOf = (re: RegExp): string[] => files.flatMap((f) => { const t = read
 // The other decisions: each is guarded by a structural check of the part of the app that carries it (the visual and behaviour checks are the existing rule tests named in the register).
 describe('decisions: the one surface of each intent', () => {
   it('[DK-02] a flow with several steps is a stepper form page: Wizard exists and is never inside a drawer', () => {
-    expect(src('src/design-system/components/Wizard.tsx')).toMatch(/onStep/); expect(blocksOf(/<Wizard\b/)).toEqual([]);
+    expect(src('src/design-system/components/Wizard.tsx')).toMatch(/onStep/); expect(blocksOf(/<Wizard\b/).filter((b) => !/id="tk-steps"/.test(b))).toEqual([]);   // the one exception: the Take Action drawer (DK-32)
+  });
+  it('[DK-32] the Take Action drawer is the one drawer with the vertical Wizard: size lg, three steps, Next becomes Confirm, errors turn the step red', () => {
+    const d = src('src/features/opportunities/TakeDrawer.tsx'); expect(d).toContain('size="lg"'); expect(d).toContain('<Wizard id="tk-steps" variant="vertical"'); expect(d).toMatch(/t\('tk\.next'\)/); expect(d).toContain('firstBad'); expect(d).toContain('err: sh && bad(');
+    expect(blocksOf(/<Wizard\b/).length).toBe(1);
   });
   it('[DK-03] changing one value is a control in place: the Switch is controlled and reports its change', () => { expect(src('src/design-system/components/Controls.tsx')).toMatch(/checked\?: boolean; onChange\?: \(v: boolean\) => void/); });
   it('[DK-04] a contextual action is a centred dialog or a drawer sm: the Drawer has the size sm and the dialog template exists', () => {

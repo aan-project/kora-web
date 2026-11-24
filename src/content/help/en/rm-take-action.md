@@ -5,15 +5,15 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.172.0
+checked: 2.175.0
 ---
 **Take Action** turns an opportunity into a planned contact.
 
-1. Check the recommended action.
-2. Choose the **channel** (how you will reach the customer).
-3. Choose the **date and time** (it must be today or later) and the **duration** (30 minutes for a call, 60 for a meeting; change it if you need). Under the fields you see your day: the activities you already have and, if the customer already has one, that too. If the time overlaps, a warning tells you what it overlaps and offers the next free time. It is only a warning: you can still save.
-4. Add **notes** if you wish.
-5. Press **Confirm Action**.
+Take Action is a drawer with **three steps**; the steps are on the left and you can go to any of them. **Next** moves on, **Back** goes back, and **Confirm Action** is on the last step. A step with a problem turns red.
+
+1. **Action**: check the recommended action, write what you will do and choose the **channel** (how you will reach the customer).
+2. **Schedule**: choose the **date and time** (it must be today or later) and the **duration** (30 minutes for a call, 60 for a meeting; change it if you need). Under the fields you see your day: the activities you already have and, if the customer already has one, that too. If the time overlaps, a warning tells you what it overlaps and offers the next free time. It is only a warning: you can still save. Here you also choose who it is **assigned to**.
+3. **Review**: check the action, the channel, the time and the person; the pencil next to a line takes you back to its step. Add **notes** if you wish, then press **Confirm Action**.
 
 Kora creates an **activity** and the opportunity becomes **In Progress**. You will find the activity in **Activities**.
 

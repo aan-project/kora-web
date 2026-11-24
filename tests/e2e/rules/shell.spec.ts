@@ -99,10 +99,11 @@ test('[NV-01] the back icon / breadcrumb trail with a back link appears only on 
   await page.evaluate(() => { location.hash = '#/opportunities/OPP-0002'; }); await expect(page.locator('h1').first()).toBeVisible();
   await expect(page.locator('.ttl .btn .ic:text("arrow_back")')).toBeVisible();
 });
-test('[NV-04] a new page opens at the top; Back returns to the previous scroll position', async ({ page }) => {
-  await start(page, 'rm', '#/customers'); await expect(page.locator('h1')).toBeVisible(); await page.evaluate(() => window.scrollTo(0, 300)); const y0 = await page.evaluate(() => window.scrollY);
+test('[NV-04] every page opens at the top, also when Back returns to it (owner decision 2026-11-24)', async ({ page }) => {
+  await start(page, 'rm', '#/customers'); await expect(page.locator('h1')).toBeVisible(); await expect.poll(async () => { await page.evaluate(() => window.scrollTo(0, 300)); return page.evaluate(() => window.scrollY); }, { timeout: 15000 }).toBeGreaterThan(0); const y0 = await page.evaluate(() => window.scrollY);
   await page.evaluate(() => { location.hash = '#/analytics'; }); await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
-  await page.evaluate(() => history.back()); await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(Math.min(y0, 100) - 1);
+  expect(y0).toBeGreaterThan(0);
+  await page.evaluate(() => history.back()); await expect(page.locator('h1')).toBeVisible(); await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
 
 // (SB-29, the tip card on hover-expand, was removed with the card: owner decision 2026-10-25, SB-31; listed in docs/migration-log.md)

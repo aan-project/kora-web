@@ -92,7 +92,8 @@ describe('board', () => {
     if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .rdc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
     const dr = document.querySelector('aside.drawer') as HTMLElement;
     expect(dr).toBeTruthy(); expect(dr.textContent).toContain(card.querySelector('.kbt')!.textContent!); // the customer of the card
-    setDt(document, 'tk-dt', '2099-01-01T08:00');
+    fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#tk-steps .wz-b'))[1]!); setDt(document, 'tk-dt', '2099-01-01T08:00');
+    fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#tk-steps .wz-b'))[2]!);   // DK-32: Confirm is on the last step
     fireEvent.click(qa<HTMLButtonElement>(document, 'button').find((b) => b.textContent === T('take.confirm'))!); await settle(4000);
     expect(document.querySelector('aside.drawer')!.textContent).toContain(T('take.doneT'));
     await settle(); // the list reloads from the saved records

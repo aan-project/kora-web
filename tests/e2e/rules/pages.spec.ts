@@ -107,9 +107,9 @@ async function pickFlow(page: Page, trigger: ReturnType<Page['locator']>) {
   await trigger.click(); const pick = page.locator('#rp-drawer'); await expect(pick).toBeVisible();
   const cont = pick.getByRole('button', { name: /^Continue/ }); await expect(cont).toBeDisabled();
   const cards = pick.locator('.rdc'); expect(await cards.count()).toBeGreaterThan(0); await cards.first().click(); await expect(cards.first()).toHaveAttribute('aria-pressed', 'true'); await expect(cont).toBeEnabled(); await cont.click();
-  await expect(page.locator('#tk-dt')).toBeVisible(); await expect(page.locator('aside.drawer')).toHaveCount(1); await expect(page.locator('aside.drawer')).toContainText('Selected recommendation');
+  await expect(page.locator('#tk-action')).toBeVisible(); await expect(page.locator('aside.drawer')).toHaveCount(1); await expect(page.locator('aside.drawer')).toContainText('Selected recommendation');
   await page.locator('aside.drawer').getByRole('button', { name: 'Back' }).first().click(); await expect(pick).toBeVisible(); await expect(cards.first()).toHaveAttribute('aria-pressed', 'true');
-  await pick.getByRole('button', { name: /^Continue/ }).click(); await expect(page.locator('#tk-dt')).toBeVisible();
+  await pick.getByRole('button', { name: /^Continue/ }).click(); await expect(page.locator('#tk-action')).toBeVisible();
   await page.keyboard.press('Escape'); await expect(page.locator('aside.drawer')).toHaveCount(0);
   await expect(trigger).toBeFocused();   // focus returns to the trigger once the flow is closed
 }
@@ -122,7 +122,7 @@ test('[OP-03] Take Action in the Table asks for a recommendation first, Back kee
 });
 test('[OP-03] a role that cannot select recommendations (Supervisor) goes straight to Take Action: no pick drawer, no Back', async ({ page }) => {
   await start(page, 'sup', '#/opportunities'); await expect(page.getByTestId('kanban')).toBeVisible({ timeout: 20000 });
-  await page.locator('.kbk button:not([disabled])', { hasText: 'Take Action' }).first().click(); await expect(page.locator('#tk-dt')).toBeVisible(); await expect(page.locator('#rp-drawer')).toHaveCount(0);
+  await page.locator('.kbk button:not([disabled])', { hasText: 'Take Action' }).first().click(); await expect(page.locator('#tk-action')).toBeVisible(); await expect(page.locator('#rp-drawer')).toHaveCount(0);
   await expect(page.locator('aside.drawer').getByRole('button', { name: 'Back' })).toHaveCount(0);
 });
 test('[OP-03] Take Action on the opportunity detail asks first; with a recommendation already selected it opens directly and has no Back', async ({ page }) => {

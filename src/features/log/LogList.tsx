@@ -1,4 +1,5 @@
 // Compact activity timeline (prototype LogList + histCard): time · category icon (or avatar) · title, object, meta, result · chevron. Read-only; opening an entry is the log detail drawer (M11).
+import { useLoadMore } from '../shared/useLoadMore';
 import { Fragment, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Card, GroupTitle } from '../../design-system/components/Card';
@@ -49,6 +50,6 @@ export function LogList({ entries, who = false, env, onOpen, rows = 'button', ti
 }
 /** "History" tab card of a record (prototype histCard). */
 export function HistCard({ entries, env, onOpen }: { entries: readonly LogEntry[]; env: LogListProps['env']; onOpen?: (id: string) => void }) {
-  const { t } = usePrefs();
-  return <Card title={t('lg.hist')} flush body={entries.length ? <LogList entries={entries} who env={env} onOpen={onOpen} /> : <EmptyState size="lg" icon="history" title={t('lg.noneT')} desc={t('lg.noneHist')} />} />;
+  const { t } = usePrefs(), { shown, tail } = useLoadMore(entries);   // LS-02: 10 at a time
+  return <Card title={t('lg.hist')} flush body={entries.length ? <><LogList entries={shown} who env={env} onOpen={onOpen} />{tail}</> : <EmptyState size="lg" icon="history" title={t('lg.noneT')} desc={t('lg.noneHist')} />} />;
 }

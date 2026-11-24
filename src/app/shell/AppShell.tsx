@@ -1,7 +1,7 @@
 // Signed-in shell (prototype shellView/SideNav/mobileNav/restrictedView/roleNoteView/tipCard). Since DS 1.58 there is no topbar: the sidebar footer holds quick access, language, theme
 // and the user menu (profile, preferences, activity history, demo role switcher, sign out); brand logos come from Branding (Logo components).
 // Prototype demonstration only: NOT production access control.
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PrefsDrawer } from '../../features/profile/ProfileDrawers';
 import { QaButton } from '../../scenarios/QaPanel';
@@ -140,6 +140,8 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const [still, setStill] = useState<'ptr' | 'kbd' | false>(false);   // right after the edge button collapsed it, the hover / focus-within rule must not expand it again: until the pointer (mouse) or the focus (keyboard) leaves it
   const { sidebarMode } = usePrefs();
   const detail = isDetailPage(page), here0 = pageRouteId(page), narrow = typeof innerWidth === 'number' && innerWidth < 1100;
+  // NV-04 (owner decision 2026-11-24): every page, reached by a link or by Back, opens at the top. Scroll restoration is manual (navHistory.ts), the route change does the scroll.
+  useLayoutEffect(() => { window.scrollTo?.(0, 0); }, [here0]);
   const [ov, setOv] = useState<{ at: string; coll: boolean } | null>(null);
   const coll = detail ? (ov?.at === here0 ? ov.coll : true) : sidebarMode === 'collapsed' ? true : sidebarMode === 'expanded' ? false : narrow;
   useEffect(() => { setStill(false); setOv(null); }, [here0]);   // the override ends with the route (the key check above already hides a stale one in the first render)

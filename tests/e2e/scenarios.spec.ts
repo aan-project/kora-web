@@ -43,9 +43,13 @@ for (const [id, p] of Object.entries(plan).filter(([, x]) => x.kind !== 'skip'))
     }
     await activate(page, id);
     if (p.kind === 'rxsel') await page.locator('.rxps').getByRole('button', { name: 'Select', exact: true }).and(page.locator(':not([disabled])')).first().click();
+    if (p.confirm && p.kind === 'take') await page.locator('#tk-steps .wz-b').nth(2).click();   // DK-32: Confirm is on the last step
     if (p.confirm) await page.locator('aside.drawer').getByRole('button', { name: p.kind === 'take' ? 'Confirm Action' : 'Complete Activity' }).click();
     for (const line0 of p.signature) { const line = p.kind === 'take' && line0 === 'Recommended action' ? 'Selected recommendation' : line0;   // OP-03 (the notes are prefilled from the recommendation, so the counter is not 0): Take Action now opens with a picked recommendation, whose box is titled "Selected recommendation" (the generic box title stays in the golden unit test)
-      await expect(page.locator('body')).toContainText(p.kind === 'take' && line === 'Notes (0/300)' ? /Notes \(\d+\/300\)/i : new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ \\\((\d+)\\\)$/, '\\s*\\(?$1\\)?'), 'i'),{ timeout: SLOW.has(id) ? 15000 : 8000 }); }
+      const re = p.kind === 'take' && line === 'Notes (0/300)' ? /Notes \(\d+\/300\)/i : new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ \\\((\d+)\\\)$/, '\\s*\\(?$1\\)?'), 'i');
+      if (p.kind === 'take') {   // DK-32: a line of the signature is on one of the three steps (the done view has no rail): look through the steps
+        await expect.poll(async () => { const steps = page.locator('#tk-steps .wz-b'); for (let n = 0; n < Math.max(1, await steps.count()); n++) { if (await steps.count()) await steps.nth(n).click(); if (re.test(await page.locator('body').innerText())) return true; } return false; }, { timeout: SLOW.has(id) ? 15000 : 8000 }).toBe(true);
+      } else await expect(page.locator('body')).toContainText(re, { timeout: SLOW.has(id) ? 15000 : 8000 }); }
   });
 }
 

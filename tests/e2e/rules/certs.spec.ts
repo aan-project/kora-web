@@ -9,6 +9,8 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     await page.locator('button.rdc', { hasText: 'Offer Protection Plan D01' }).click(); await page.getByRole('button', { name: 'Continue' }).click();   // the recommendation: a protection plan, which needs the insurance certification
     const dr = page.locator('.drawer').last(); await expect(dr).toBeVisible();
     await expect(dr.locator('.al.i-warning', { hasText: 'does not hold the certification' })).toBeVisible();   // OPP-0043: Protection Plan (insurance) of Maya Putri, who has no AAJI
+    await dr.locator('#tk-steps .wz-b').nth(2).click();   // DK-32: Confirm is on the last step, the warning stays above the steps
+    await expect(dr.locator('.al.i-warning', { hasText: 'does not hold the certification' })).toBeVisible();
     await expect(dr.getByRole('button', { name: /Confirm|Create/i }).last()).toBeEnabled();   // a warning, not a block
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true); expect(errs).toEqual([]);
   });

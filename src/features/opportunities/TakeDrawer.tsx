@@ -1,6 +1,6 @@
 // Take Action drawer (prototype takeDrawer, rxTakeBox, ChanSeg). Markup equals the prototype (golden: baseline/golden/take-action.json);
 // the form, the error / busy state and every change come in as props / callbacks.
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
@@ -13,7 +13,9 @@ import { durOf } from '../../domain/schedule/schedule.ts';
 import { Badge } from '../../design-system/components/Badge';
 import { badgeProps } from '../../domain/badgeIcons';
 import { StBadge } from '../../design-system/components/DomainBadges';
+import { DetailItem, DetailList } from '../../design-system/components/DetailList';
 import { Drawer } from '../../design-system/components/Drawer';
+import { Wizard } from '../../design-system/components/Wizard';
 import { FieldLabel, Input, Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
 import { AlertAction } from '../../design-system/components/States';
@@ -46,7 +48,7 @@ function RxTakeBox({ sel, opps, catalog }: { sel: RxSel; opps: readonly Opportun
 }
 
 export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, acts = [], doneAct, onChange, onClose, onConfirm, onRetry, onBackRecs, onView, onBack, briefMail, onMail }: TakeDrawerProps) {
-  const { t, prefs } = usePrefs(), lang = prefs.lang, dt = splitDt(T.dt);   // the date and the time of the follow-up are two fields (DS 2.81)
+  const { t, prefs } = usePrefs(), lang = prefs.lang, dt = splitDt(T.dt), [step, setStep] = useState(0);   // the step of the rail (rule DK-32); the date and the time of the follow-up are two fields (DS 2.81)
   if (T.done && doneAct) {
     const a = doneAct;
     return (
@@ -59,23 +61,49 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, act
   const E = takeErr(T), sh = T.touched, avail = flags.canTakeOpp && !flags.forbidden && flags.canTake;
   const msg = flags.forbidden ? 'tk.err.forbidden' : T.err ? 'tk.err.' + T.err : '';
   const extra = (T.err === 'timeout' || T.err === 'save') && !flags.forbidden ? <AlertAction k="state.retry" onClick={onRetry} /> : T.err === 'gone' ? <Button label={t('rx.backRecs')} type="transparent" intent="neutral" size="sm" onClick={onBackRecs} /> : '';
+  const LAST = 2, sx = (x: string) => fill(t('tk.edit'), { x });
+  const bad = (n: number) => (n === 0 ? !!E.action : n === 1 ? !!(E.dt || E.rm) : !!E.notes);
+  const firstBad = [0, 1, 2].find(bad) ?? -1;
+  const next = () => { if (bad(step)) onChange({ touched: true }); else setStep(step + 1); };
+  const confirm = () => { if (firstBad >= 0 && firstBad !== step) setStep(firstBad); onConfirm(); };
+  const edit = (n: number, what: string) => <Button icon="edit" type="transparent" intent="neutral" size="sm" aria={sx(what)} title={sx(what)} onClick={() => setStep(n)} />;
+  const steps = [{ label: t('tk.s1'), sub: t('ch.' + T.ch), err: sh && bad(0) }, { label: t('tk.s2'), sub: dfmt(dt.d, lang) + ' · ' + dt.tm, err: sh && bad(1) }, { label: t('tk.s3'), err: sh && bad(2) }];
+  const foot = <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} />{step > 0 ? <Button label={t('tk.prev')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(step - 1)} /> : null}{step < LAST ? <Button label={t('tk.next')} iconRight="arrow_forward" onClick={next} /> : <Button label={T.busy ? t('take.saving') : t('take.confirm')} disabled={T.busy || !avail} onClick={confirm} />}</>;
   return (
-    <Drawer title={t('take.title')} size="md" back={onBack ? t('hdr.back') : ''} onBack={onBack} onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={T.busy ? t('take.saving') : t('take.confirm')} disabled={T.busy || !avail} onClick={onConfirm} /></>}>
+    <Drawer title={t('take.title')} size="lg" back={onBack ? t('hdr.back') : ''} onBack={onBack} onClose={onClose} footer={foot}>
       <p className="mut"><CustomerName name={customer.name} id={customer.id} /> · {oTitle(o, lang)}</p>
       {msg ? <Alert intent="danger" text={fill(t(msg), { rm: T.rm })} extra={extra} /> : null}
       {!flags.canTakeOpp ? <Alert intent="warning" text={t('det.noAct')} /> : null}
       {gap.length ? <Alert intent="warning" text={fill(t('tk.cert.gap'), { rm: T.rm, c: gap.map((c) => certName(c.id, lang)).join(', '), s: who.length ? fill(t('tk.cert.who'), { l: who.slice(0, 3).join(', ') }) : '' })} /> : null}
-      {T.recIds && sel ? <RxTakeBox sel={sel} opps={opps} catalog={catalog} />
-        : <div className="pv box"><span className="fw6 mut">{t('take.rec')}</span><DetailRow label={t('det.what')}>{oWhat(o, lang)}</DetailRow><DetailRow label={t('det.when')}>{dueLabel(o.due, lang)}</DetailRow><DetailRow label={t('det.channel')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailRow></div>}
-      <Input id="tk-action" req label={t('take.action')} val={T.action} err={sh && E.action ? fill(t(E.action), { n: 300 }) : ''} onChange={(v) => onChange({ action: v })} />
-      <Fld label={t('take.chan')}><div className="seg">{TAKE_CH.map((k) => <Button key={k} label={t('ch.' + k)} icon={CHI[k]} type={T.ch === k ? 'soft' : 'outlined'} intent={T.ch === k ? 'brand' : 'neutral'} pressed={T.ch === k} onClick={() => onChange({ ch: k })} />)}</div></Fld>
-      {T.sug ? <p className="mut">{fill(t('take.sug'), { ch: T.sug.ch ? t('ch.' + T.sug.ch) : t('ch.' + T.ch), at: T.sug.at || dt.tm })}</p> : null}
-      <div className="g2">
-        <DateField id="tk-dt" req hint={t('hint.dt')} label={t('take.dt')} from={dt.d} min={TODAY} err={sh && E.dt ? t(E.dt) : ''} onChange={(f) => onChange({ dt: joinDt(f, dt.tm) })} />
-        <Select id="tk-tm" label={t('ff.time')} req opts={startOpts(TIME_OPTS, { date: dt.d, dur: durOf(T.ch, T.dur), rm: T.rm, cid: o.cid, acts, opps }, t)} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />
+      <div className="tkw">
+        <Wizard id="tk-steps" variant="vertical" aria={t('tk.rail')} steps={steps} cur={step} onStep={setStep} />
+        <div className="tkc">
+          {step === 0 ? <>
+            {T.recIds && sel ? <RxTakeBox sel={sel} opps={opps} catalog={catalog} />
+              : <div className="pv box"><span className="fw6 mut">{t('take.rec')}</span><DetailRow label={t('det.what')}>{oWhat(o, lang)}</DetailRow><DetailRow label={t('det.when')}>{dueLabel(o.due, lang)}</DetailRow><DetailRow label={t('det.channel')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailRow></div>}
+            <Input id="tk-action" req label={t('take.action')} val={T.action} err={sh && E.action ? fill(t(E.action), { n: 300 }) : ''} onChange={(v) => onChange({ action: v })} />
+            <Fld label={t('take.chan')}><div className="seg">{TAKE_CH.map((k) => <Button key={k} label={t('ch.' + k)} icon={CHI[k]} type={T.ch === k ? 'soft' : 'outlined'} intent={T.ch === k ? 'brand' : 'neutral'} pressed={T.ch === k} onClick={() => onChange({ ch: k })} />)}</div></Fld>
+          </> : null}
+          {step === 1 ? <>
+            {T.sug ? <p className="mut">{fill(t('take.sug'), { ch: T.sug.ch ? t('ch.' + T.sug.ch) : t('ch.' + T.ch), at: T.sug.at || dt.tm })}</p> : null}
+            <div className="g2">
+              <DateField id="tk-dt" req hint={t('hint.dt')} label={t('take.dt')} from={dt.d} min={TODAY} err={sh && E.dt ? t(E.dt) : ''} onChange={(f) => onChange({ dt: joinDt(f, dt.tm) })} />
+              <Select id="tk-tm" label={t('ff.time')} req opts={startOpts(TIME_OPTS, { date: dt.d, dur: durOf(T.ch, T.dur), rm: T.rm, cid: o.cid, acts, opps }, t)} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />
+            </div>
+            <SchedulePanel date={dt.d} at={dt.tm} dur={durOf(T.ch, T.dur)} rm={T.rm} cid={o.cid} acts={acts} opps={opps} onDur={(n) => onChange({ dur: n })} onPick={(at) => onChange({ dt: joinDt(dt.d, at) })} />
+            <Fld label={t('take.rm')} err={sh ? E.rm : undefined} hint={t('hint.rm')}><Select opts={rms.map((r) => [r, r] as const)} val={T.rm} size="md" aria={t('take.rm')} dis={!flags.canAssign} onChange={(v) => onChange({ rm: v })} /></Fld>
+          </> : null}
+          {step === 2 ? <>
+            <p className="fw6">{t('tk.rev')}</p>
+            <DetailList layout="rows" aria={t('tk.rev')}>
+              <DetailItem label={t('take.action')}>{T.action || '—'} {edit(0, t('take.action'))}</DetailItem>
+              <DetailItem label={t('take.chan')}><Badge label={t('ch.' + T.ch)} {...badgeProps('channel', T.ch)} /> {edit(0, t('take.chan'))}</DetailItem>
+              <DetailItem label={t('take.dt')}>{dfmt(dt.d, lang) + ' · ' + dt.tm} {edit(1, t('take.dt'))}</DetailItem>
+              <DetailItem label={t('take.rm')}>{T.rm || '—'} {edit(1, t('take.rm'))}</DetailItem>
+            </DetailList>
+            <Textarea id="tk-notes" opt label={t('take.notes') + ' (' + T.notes.length + '/300)'} val={T.notes} err={sh && E.notes ? 'v.max' : ''} max={300} onChange={(v) => onChange({ notes: v })} />
+          </> : null}
+        </div>
       </div>
-      <SchedulePanel date={dt.d} at={dt.tm} dur={durOf(T.ch, T.dur)} rm={T.rm} cid={o.cid} acts={acts} opps={opps} onDur={(n) => onChange({ dur: n })} onPick={(at) => onChange({ dt: joinDt(dt.d, at) })} />
-      <Fld label={t('take.rm')} err={sh ? E.rm : undefined} hint={t('hint.rm')}><Select opts={rms.map((r) => [r, r] as const)} val={T.rm} size="md" aria={t('take.rm')} dis={!flags.canAssign} onChange={(v) => onChange({ rm: v })} /></Fld>
-      <Textarea id="tk-notes" opt label={t('take.notes') + ' (' + T.notes.length + '/300)'} val={T.notes} err={sh && E.notes ? 'v.max' : ''} max={300} onChange={(v) => onChange({ notes: v })} />
     </Drawer>);
 }
