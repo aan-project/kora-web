@@ -316,6 +316,12 @@ function maskActCells(root: ParentNode): void {
     if (a) { a.removeAttribute('title'); a.textContent = full; w.replaceWith(a); } else { const d = document.createElement('div'); d.textContent = full; const cell = w.closest('td'); const bdg = cell?.querySelector('.mut [class*="bdg"]'); if (bdg) { const m = bdg.parentElement!; d.textContent = full + ' '; d.append(bdg); const last = m.lastChild; if (last && last.nodeType === 3) last.textContent = last.textContent!.replace(/\s+$/, ''); } w.replaceWith(d); }
   });
 }
+/** SM-01 to SM-04 (2026-11-24): the schedule panel of the drawers that pick a time (duration, the day of the RM, the warnings) and the notes in the start times; the oracle has none, so they are left out on both sides. */
+function maskSchedule(root: ParentNode): void {
+  root.querySelectorAll('[data-sm]').forEach((e) => e.remove());
+  const HINT: [string, string][] = [['Must be today or later. If the time overlaps another activity, a warning shows it.', 'Must be today or later. A time slot already taken by the assignee is rejected.'], ['Harus hari ini atau setelahnya. Bila waktunya bertabrakan dengan aktivitas lain, sebuah peringatan menunjukkannya.', 'Harus hari ini atau setelahnya. Slot waktu yang sudah dipakai penerima tugas akan ditolak.']];   // hint.dt: a conflict is a warning now (SM-02)
+  root.querySelectorAll('[data-tip], [aria-label]').forEach((e) => { for (const [n, o] of HINT) for (const at of ['data-tip', 'aria-label']) if (e.getAttribute(at) === n) e.setAttribute(at, o); });
+}
 function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero').forEach((e) => e.remove()); }
 
 export function canon(html: string): string {
@@ -339,6 +345,7 @@ export function canon(html: string): string {
   foldButtonCounts(t.content);
   maskHoldings(t.content);
   maskHeroCard(t.content);
+  maskSchedule(t.content);
   maskActCells(t.content);
   maskRecSwitches(t.content);
   return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text

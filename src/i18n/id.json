@@ -844,7 +844,7 @@
  "hh.sup": "Beban kerja tim, aktivitas terlambat, dan konversi di seluruh RM Anda.",
  "hint.amt": "Masukkan nominal dalam miliar rupiah, misalnya 1,5 untuk Rp 1,5 M.",
  "hint.cs": "Menunggu berarti customer belum menyelesaikan pembelian. Pilih Terkonversi hanya jika produk sudah dibeli.",
- "hint.dt": "Harus hari ini atau setelahnya. Slot waktu yang sudah dipakai penerima tugas akan ditolak.",
+ "hint.dt": "Harus hari ini atau setelahnya. Bila waktunya bertabrakan dengan aktivitas lain, sebuah peringatan menunjukkannya.",
  "hint.fu": "Wajib jika hasilnya Perlu Tindak Lanjut. Aktivitas tindak lanjut dibuat pada tanggal ini.",
  "hint.rm": "RM yang akan menjalankan aksi ini. Memilih RM lain memindahkan peluang ke RM tersebut.",
  "hm.chartErr": "Data grafik tidak tersedia",
@@ -5519,5 +5519,14 @@
  "pd.t.overview": "Ringkasan",
  "pd.t.perf": "Kinerja",
  "pd.t.comp": "Komposisi",
- "pd.t.holders": "Pemegang"
+ "pd.t.holders": "Pemegang",
+ "sm.dur": "Durasi",
+ "sm.min": "{n} mnt",
+ "sm.busy": "Sibuk",
+ "sm.booked": "Nasabah terjadwal",
+ "sm.new": "Baru",
+ "sm.day": "Jadwal {rm} · {d}",
+ "sm.use": "Pakai {at}",
+ "sm.warn.rm": "{rm} sudah memiliki aktivitas pada waktu ini: {l}. Anda tetap dapat menyimpan.",
+ "sm.warn.cu": "Nasabah ini sudah terjadwal pada waktu ini: {l}. Anda tetap dapat menyimpan."
 }

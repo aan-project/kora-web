@@ -109,7 +109,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
     if (!take || !back) return; const b = back; mutate((d) => { const n = { ...d.rxsel }; delete n[b.oid]; d.rxsel = n; }); setTake(null); setPick({ ...b, err: '' });
   };
   const tkO = take ? D.OPPS.find((z) => z.id === take.oid) : undefined, tkC = tkO ? D.CUS.find((z) => z.id === tkO.cid) : undefined;
-  const drawer: ReactNode = take && tkO && tkC ? <TakeDrawer o={tkO} customer={tkC} T={take} opps={D.OPPS} catalog={HD.catalog} sel={take.recIds ? HD.rxsel[take.oid] : undefined} doneAct={take.done ? D.ACTS.find((a) => a.id === take.done) : undefined}
+  const drawer: ReactNode = take && tkO && tkC ? <TakeDrawer o={tkO} customer={tkC} T={take} opps={D.OPPS} acts={D.ACTS} catalog={HD.catalog} sel={take.recIds ? HD.rxsel[take.oid] : undefined} doneAct={take.done ? D.ACTS.find((a) => a.id === take.done) : undefined}
     rms={RMS.filter((r) => r === take.rm || inScope(c.role, r, c.sessName, { noteam: c.noteam }))} flags={{ forbidden: !!isOn?.('take-action', 'forbidden'), canTakeOpp: c.canTakeOpp(tkO), canTake: c.canTake, canAssign: c.canAssign }}
     onChange={(pp) => setTake((x) => (x ? { ...x, ...pp } : x))} onClose={() => setTake(null)} onConfirm={confirmTake} onRetry={retryTake} onBackRecs={backToRecs} onBack={back && back.oid === take.oid && !take.done ? backToPick : undefined} onView={() => { setTake(null); window.location.hash = '#/activities'; }} briefMail={take.done ? bmail : null} onMail={() => setBview(true)} /> : null;
   // the pick drawer (OP-03): recommendations from the rx engine of the opportunity; Continue records the selection and opens the Take drawer with it

@@ -79,6 +79,9 @@ describe('page equals custPage() for loading, error, restricted branches and the
 ## 2.168.0 (2026-11-23): tab Key information menggulir ke samping
 - Aturan CSS pembungkus dua baris (2.167.0) dibuang; strip tab memakai `overflow-x:auto` dasar. Tidak ada golden prototipe yang terlibat.
 
+## 2.171.0 (2026-11-24): manajemen jadwal (SM-01 sampai SM-05), DayTimeline
+Golden Take Action: panel jadwal (`[data-sm]`) dan teks hint.dt dilipat kembali di helper canon (`maskSchedule`); penolakan slot yang persis sama (takeCheck, rscClash di Reschedule) diganti peringatan, fungsi rscClash tetap untuk tes golden dialog. Hash CSS golden dan daftar file (71-day-timeline.css) diperbarui.
+
 ## 2.170.0 (2026-11-23): kartu KPI gap 8px, catatan terpotong, ikon di bawah 180px di atas (WG-16), status RM di kartu profil (PC-06)
 Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direkam ulang (lihat visual-baseline-review).
 

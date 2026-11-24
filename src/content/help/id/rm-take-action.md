@@ -5,13 +5,13 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.170.0
+checked: 2.171.0
 ---
 **Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
 
 1. Periksa tindakan yang direkomendasikan.
 2. Pilih **channel** (cara Anda menghubungi nasabah).
-3. Pilih **tanggal dan jam**. Harus hari ini atau sesudahnya, dan jam yang sudah Anda pakai ditolak.
+3. Pilih **tanggal dan jam** (harus hari ini atau sesudahnya) dan **durasi** (30 menit untuk telepon, 60 untuk pertemuan; ubah bila perlu). Di bawah kolom itu Anda melihat hari Anda: aktivitas yang sudah ada dan, bila nasabah sudah punya jadwal, jadwal itu juga. Bila waktunya bertabrakan, peringatan menyebut apa yang bertabrakan dan menawarkan jam kosong berikutnya. Itu hanya peringatan: Anda tetap dapat menyimpan.
 4. Tambahkan **catatan** bila perlu.
 5. Tekan **Confirm Action**.
 

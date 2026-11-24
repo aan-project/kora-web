@@ -10,7 +10,7 @@ import { useSession } from '../../app/providers/SessionProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { clearActSeed, peekActSeed } from '../../domain/listSeeds.ts';
-import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscClash, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
+import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
 import { createHomeData, type HomeData } from '../../domain/home/data.ts';
 import { heldIn, portfolioOf } from '../../domain/products/portfolio.ts';
 import { availableProducts, loadRoutes, riskCheck, xInit, xrCreate, xrDeliver, recSnapsOf, xrAwaiting, xrFromRec } from '../../domain/execution';
@@ -106,8 +106,6 @@ export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExpor
     if (!rsc || !guard('act.manage')) return;
     const R = { ...rsc, touched: true, err: '' };
     if (rscErr(R)) { setRsc(R); return; }
-    const clash = rscClash(R, Dref.current.ACTS);
-    if (clash) { setRsc({ ...R, err: clash }); return; }
     const d = R.dt.slice(0, 10), at = R.dt.slice(11);
     const was = Dref.current.ACTS.filter((a) => R.ids.includes(a.id));
     mutate((x) => { x.seed = { ...x.seed, ACTS: x.seed.ACTS.map((a) => (R.ids.includes(a.id) ? { ...a, due: d, at } : a)) }; });

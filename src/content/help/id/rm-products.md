@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 60
 related: [rm-execution, help-glossary-invest]
-checked: 2.170.0
+checked: 2.171.0
 ---
 **Products & rates** berisi produk dari sistem bank, dalam delapan kategori: Mutual fund, Bonds, CASA, Time deposit, FX, Stocks, Bancassurance, dan Credit.
 

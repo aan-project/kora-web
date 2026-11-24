@@ -844,7 +844,7 @@
  "hh.sup": "Team workload, overdue activities and conversion across your RMs.",
  "hint.amt": "Enter the amount in Rp billions, for example 1.5 for Rp1.5B.",
  "hint.cs": "Pending means the customer has not completed the purchase yet. Choose Converted only when a product was bought.",
- "hint.dt": "Must be today or later. A time slot already taken by the assignee is rejected.",
+ "hint.dt": "Must be today or later. If the time overlaps another activity, a warning shows it.",
  "hint.fu": "Required when the outcome is Follow-up Required. A follow-up activity is created for this date.",
  "hint.rm": "The RM who will carry out this action. Choosing another RM transfers the opportunity to that RM.",
  "hm.chartErr": "Chart data unavailable",
@@ -5519,5 +5519,14 @@
  "pd.t.overview": "Overview",
  "pd.t.perf": "Performance",
  "pd.t.comp": "Composition",
- "pd.t.holders": "Holders"
+ "pd.t.holders": "Holders",
+ "sm.dur": "Duration",
+ "sm.min": "{n} min",
+ "sm.busy": "Busy",
+ "sm.booked": "Customer booked",
+ "sm.new": "New",
+ "sm.day": "Schedule of {rm} · {d}",
+ "sm.use": "Use {at}",
+ "sm.warn.rm": "{rm} already has an activity at this time: {l}. You can still save.",
+ "sm.warn.cu": "This customer is already booked at this time: {l}. You can still save."
 }

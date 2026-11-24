@@ -29,10 +29,10 @@ beforeEach(() => { localStorage.clear(); sessionStorage.clear(); window.scrollTo
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('design route', () => {
-  it('adm sees the Design System page in the shell: the 64 pages one under the other and the menu', () => {
+  it('adm sees the Design System page in the shell: the 65 pages one under the other and the menu', () => {
     signIn('adm', 'Fikri Ramadhan'); const { container } = render(<Shell at="/design" />);
     expect(container.querySelector('.ds')).not.toBeNull();
-    expect(container.querySelectorAll('.ds section.dss').length).toBe(64);
+    expect(container.querySelectorAll('.ds section.dss').length).toBe(65);
     expect(container.querySelector('.dstoc')).not.toBeNull();
     expect(screen.queryByTestId('title')).toBeNull(); // not the M1 placeholder
   });

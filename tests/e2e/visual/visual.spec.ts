@@ -274,7 +274,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   });
 
   // F6 (1.79): all 31 sections except `changes` ("What's new" grows with every changelog entry and is hidden for the snapshots).
-  for (const sec of ['start', 'principles', 'colors', 'type', 'space', 'grid4', 'icons', 'motion', 'buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'layouts', 'nav', 'mobile', 'content', 'scenarios']) {
+  for (const sec of ['start', 'principles', 'colors', 'type', 'space', 'grid4', 'icons', 'motion', 'buttons', 'badges', 'chips', 'alerts', 'forms', 'selection', 'tabs', 'cards', 'lists', 'alog', 'sigrules', 'tables', 'widgets', 'timeline', 'kanban', 'tooltip', 'feedback', 'overlays', 'pagehead', 'layouts', 'nav', 'mobile', 'content', 'scenarios']) {
     test(`design ${sec} ${tag}`, async ({ page }) => {
       await open(page, 'adm', '#/design/all', vp, theme); await page.addStyleTag({ content: '#ds-changes{display:none} .dshero.mini,.dshero.hide{display:none} .topbar{display:none}' });   // the small hero is fixed: it would be drawn over the top of a tall section by the element screenshot (it has its own snapshots: design-hero-*)   // "What's new" grows with every changelog entry and shifts every section below it by a sub-pixel amount; hidden so a changelog line never breaks a baseline
       const s = page.locator('#ds-' + sec); await s.scrollIntoViewIfNeeded(); await page.waitForTimeout(250); await stable(page, '#ds-' + sec);

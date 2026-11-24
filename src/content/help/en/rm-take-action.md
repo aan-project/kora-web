@@ -5,13 +5,13 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.170.0
+checked: 2.171.0
 ---
 **Take Action** turns an opportunity into a planned contact.
 
 1. Check the recommended action.
 2. Choose the **channel** (how you will reach the customer).
-3. Choose the **date and time**. It must be today or later, and a time slot you already have is refused.
+3. Choose the **date and time** (it must be today or later) and the **duration** (30 minutes for a call, 60 for a meeting; change it if you need). Under the fields you see your day: the activities you already have and, if the customer already has one, that too. If the time overlaps, a warning tells you what it overlaps and offers the next free time. It is only a warning: you can still save.
 4. Add **notes** if you wish.
 5. Press **Confirm Action**.
 

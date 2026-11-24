@@ -12,6 +12,7 @@ import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Chip } from '../../design-system/components/Chip';
 import { CopyButton } from '../../design-system/components/CopyButton';
+import { DayTimeline, type TimelineBlock } from '../../design-system/components/DayTimeline';
 import { DsApi, DsDemo, DsDo, DsH, DsSec, DsTo, sty, useB } from './ds';
 
 const SIZES = ['sm', 'md', 'lg'] as const;
@@ -295,6 +296,27 @@ export function CopySection() {
       <ul className="dsrules">{rules.map((x) => <li key={x}>{x}</li>)}</ul>
       <DsApi rows={[
         ['CopyButton({value, label, size, onCopied})', 'string · string · sm | md · handler', 'size sm', B('An icon-only link Button (type link, intent neutral: soft text colour) with the icon content_copy; a click copies `value`, the icon is a check for 2 s, a toast confirms (cp.done) or reports a refusal (cp.fail). `label` names the value for the aria-label and the tooltip (cp.aria). `onCopied` lets a page record the copy.', 'Button link ikon saja (type link, intent neutral: warna teks lembut) berikon content_copy; klik menyalin `value`, ikon menjadi centang 2 dtk, toast mengonfirmasi (cp.done) atau melaporkan penolakan (cp.fail). `label` menamai nilai untuk aria-label dan tooltip (cp.aria). `onCopied` agar halaman dapat mencatat penyalinan.')],
+      ]} />
+    </DsSec>);
+}
+
+/** The day timeline (rule SM-03): a live example with the real component. */
+export function TimelineSection() {
+  const B = useB(), m = (h: number, n = 0) => h * 60 + n;
+  const rules = [
+    B('Use the DayTimeline where the user picks a time and needs to see the day first: the Take Action drawer and the reschedule drawer show the day of the RM. It only shows; choosing the time stays in the Start field.', 'Pakai DayTimeline saat pengguna memilih waktu dan perlu melihat harinya lebih dulu: drawer Take Action dan drawer reschedule menampilkan hari sang RM. Komponen ini hanya menampilkan; memilih waktu tetap di field Start.'),
+    B('Four tones: busy (an activity of the RM), customer (an activity of the same customer), new (the one being planned) and conflict (a block that overlaps the new one, warning colours). Blocks that overlap are drawn side by side, never on top of each other.', 'Empat tone: busy (aktivitas sang RM), customer (aktivitas nasabah yang sama), new (yang sedang direncanakan) dan conflict (blok yang bertabrakan dengan yang baru, warna peringatan). Blok yang bertabrakan digambar berdampingan, tidak bertumpuk.'),
+    B('One hour is 48px, so a step of 15 minutes is 12px (grid 4px). The axis shows 07:00 to 19:00 and grows to show every block. A block is at least 20px high so a short activity still shows its title.', 'Satu jam 48px, sehingga langkah 15 menit 12px (grid 4px). Sumbu menampilkan 07:00 sampai 19:00 dan melebar agar setiap blok terlihat. Tinggi blok minimal 20px agar aktivitas singkat tetap menampilkan judulnya.'),
+  ];
+  const free: TimelineBlock[] = [{ id: 'a', start: m(9), end: m(9, 30), title: 'Call · Lina Wijaya', tone: 'busy' }, { id: 'b', start: m(11), end: m(12), title: 'Meeting · Eko Prasetyo', tone: 'busy' }, { id: 'n', start: m(9, 30), end: m(10), title: 'New', tone: 'new' }];
+  const clash: TimelineBlock[] = [{ id: 'a', start: m(9), end: m(9, 30), title: 'Call · Lina Wijaya', tone: 'conflict' }, { id: 'c', start: m(9, 15), end: m(10), title: 'WhatsApp · Lina Wijaya', tone: 'customer' }, { id: 'n', start: m(9, 15), end: m(9, 45), title: 'New', tone: 'new' }];
+  return (
+    <DsSec id="timeline" title={B('Day timeline', 'Timeline hari')} lead={B('One day as a vertical time axis with the activities as blocks.', 'Satu hari sebagai sumbu waktu vertikal dengan aktivitas sebagai blok.')}>
+      <DsDemo label={B('A free slot', 'Slot kosong') + ' · DayTimeline'}><div style={{ width: '100%', maxWidth: 440 }}><DayTimeline blocks={free} from={m(8)} to={m(12)} label={B('Schedule of Andi Wijaya', 'Jadwal Andi Wijaya')} /></div></DsDemo>
+      <DsDemo label={B('A conflict', 'Bentrok') + ' · DayTimeline'}><div style={{ width: '100%', maxWidth: 440 }}><DayTimeline blocks={clash} from={m(8)} to={m(12)} label={B('Schedule of Andi Wijaya', 'Jadwal Andi Wijaya')} /></div></DsDemo>
+      <ul className="dsrules">{rules.map((x) => <li key={x}>{x}</li>)}</ul>
+      <DsApi rows={[
+        ['DayTimeline({blocks, from, to, label})', 'TimelineBlock[] · minutes · minutes · string', 'from 420, to 1140', B('One day. `blocks` are {id, start, end, title, tone} with the times in minutes from midnight and the tone busy, customer, new or conflict. `from` and `to` are the first and the last visible minute; the axis grows to show every block. `label` names the group for assistive technology.', 'Satu hari. `blocks` berisi {id, start, end, title, tone} dengan waktu dalam menit dari tengah malam dan tone busy, customer, new atau conflict. `from` dan `to` adalah menit pertama dan terakhir yang terlihat; sumbu melebar agar setiap blok terlihat. `label` menamai grup untuk teknologi bantu.')],
       ]} />
     </DsSec>);
 }
