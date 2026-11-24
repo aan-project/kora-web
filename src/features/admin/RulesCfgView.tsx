@@ -110,7 +110,7 @@ export function LogPolicyView() {
   return (
     <>
       <AnchorNav k="lgp" groups={[
-        [t('lg.p.what'), <Card key="what" title={t('lg.p.what')} body={<><p className="mut">{t('lg.p.fields')}</p>{T1}</>} />],
+        [t('lg.p.what'), <Card key="what" title={t('lg.p.what')} body={<><Alert intent="info" role="status" text={t('lg.p.fields')} />{T1}</>} />],
         [t('lg.p.who'), <Card key="who" title={t('lg.p.who')} body={T2} />],
         [t('lg.p.where'), <Card key="where" title={t('lg.p.where')} body={<>
           <div className="sec"><GroupTitle text={t('lg.p.whereT')} /><Bul items={['lg.p.w1', 'lg.p.w2', 'lg.p.w3'].map((k) => t(k))} /></div>

@@ -1,6 +1,7 @@
 // Data & Integration, external signals (rules XS-01 to XS-15, owner decision 2026-10-28, P5): the events from the source systems, the signal mapping, the queue "Unmapped", the order of the sources,
 // the freshness and the outbound log. Presentational: the state, the permission and the commands come from the page. Built from the design-system Card, Badge, Button, EmptyState, DR and the simple table.
 import { usePrefs } from '../../app/providers/PrefsProvider';
+import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
 import { Card, DetailRow } from '../../design-system/components/Card';
@@ -44,21 +45,21 @@ export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: {
     <>
       {part === 'signals' ? <AnchorNav k="xs" groups={[
       [t('xs.t'), <Card key="xs.t" title={t('xs.t')} actions={actions} body={<>
-        <p className="mut">{t('xs.d')}</p>
+        <Alert intent="info" role="status" text={t('xs.d')} />
         <p data-testid="xs-sum" className={n ? undefined : 'mut'}>{n ? fill(t('xs.sum'), { n, w, c }) : t('xs.none')}</p>
         {canAct ? <p className="mut">{t('xs.procH')}</p> : <p className="mut">{t('xs.ro')}</p>}</>} />],
       [t('xs.map.t'), <Card key="xs.map.t" title={t('xs.map.t')} actions={canAct ? <Button label={t('xs.map.add')} icon="add" type="outlined" intent="neutral" size="md" testid="xs-add" onClick={A.onAdd} /> : undefined} body={<>
-        <p className="mut">{t('xs.map.d')}</p>
+        <Alert intent="info" role="status" text={t('xs.map.d')} />
         {st.maps.length
           ? <Table minW={canAct ? 880 : 640} head={<><th>{t('xs.map.src')} / {t('xs.map.code')}</th><th>{t('xs.map.st')}</th><th>{t('xs.map.sig')}</th><th>{t('xs.map.opp')}</th><th>{t('xs.map.sev')}</th>{canAct ? <th>{t('xs.map.act')}</th> : null}</>} rows={<>{mrows}</>} />
           : <p className="mut">{t('xs.map.none')}</p>}</>} />],
       [t('xs.q.t'), <Card key="xs.q.t" title={t('xs.q.t')} body={<>
-        <p className="mut">{t('xs.q.d')}</p>
+        <Alert intent="info" role="status" text={t('xs.q.d')} />
         {queue.length
           ? <Table minW={canAct ? 840 : 740} head={<><th>{t('xs.q.ev')}</th><th>{t('xs.q.why')}</th><th>{t('xs.map.src')} / {t('xs.map.code')}</th><th>{t('xs.q.cus')}</th><th>{t('xs.q.rec')}</th>{canAct ? <th><span className="sr-only">{t('xs.map.act')}</span></th> : null}</>} rows={<>{qrows}</>} />
           : <EmptyState size="sm" icon="inbox" title={t('xs.q.none.t')} desc={t('xs.q.none.d')} />}</>} />],
       [t('xs.p.t'), <Card key="xs.p.t" title={t('xs.p.t')} body={<>
-        <p className="mut">{t('xs.p.d')}</p>
+        <Alert intent="info" role="status" text={t('xs.p.d')} />
         <DetailRow label={t('xs.p.ord')}><div data-testid="xs-prio">{st.prio.map((o, i) => <div className="rw" key={o} data-xs-prio={o}>
           <span className="fw6" style={{ minWidth: 168 }}>{i + 1}. {label(o)}</span>
           {canAct ? <>

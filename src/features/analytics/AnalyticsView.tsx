@@ -64,7 +64,7 @@ function AnTabs({ groups }: { groups: readonly (readonly [string, string, ReactN
   const { t } = usePrefs(), [cur, setCur] = useState(0), i = Math.min(cur, groups.length - 1), g = groups[i]!;
   return (<>
     <div className="srtabs" data-testid="an-tabs"><Tabs items={groups.map(([h], n) => [String(n), t(h)] as const)} active={String(i)} size="md" onChange={(v) => setCur(Number(v))} /></div>
-    <div id={`an-g${i + 1}`} key={i} className="anv-g" role="tabpanel"><p className="mut">{t(g[1])}</p>{g[2]}</div>
+    <div id={`an-g${i + 1}`} key={i} className="anv-g" role="tabpanel"><Alert intent="info" role="status" text={t(g[1])} />{g[2]}</div>
   </>);
 }
 
