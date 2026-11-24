@@ -1,26 +1,10 @@
 // DayTimeline (DS 2.171, rules SM-03, owner permission 2026-11-24): one day as a vertical time axis with the activities as blocks, so the user sees what is free before choosing a time.
 // Blocks that overlap are drawn side by side (never on top of each other). Pure display: the page decides the blocks and their tone (busy = of the RM, customer = of the same customer, new = the one being planned, conflict = a block that overlaps the new one).
 import { fromMin } from '../../domain/schedule/schedule';
+import { HOUR, lanes } from '../../domain/schedule/lanes';
 
 export interface TimelineBlock { id: string; /** minutes from midnight */ start: number; end: number; title: string; tone: 'busy' | 'customer' | 'new' | 'conflict' }
 export interface DayTimelineProps { blocks: readonly TimelineBlock[]; /** first and last visible minute (default 07:00 to 19:00); the axis grows to show every block */ from?: number; to?: number; label: string }
-const HOUR = 48;   // px of one hour: 12px per step of 15 minutes (grid 4px)
-
-/** Side-by-side lanes: blocks that overlap (also through a chain) share the width of their cluster. */
-function lanes(blocks: readonly TimelineBlock[]): Map<string, { lane: number; n: number }> {
-  const out = new Map<string, { lane: number; n: number }>(), sorted = [...blocks].sort((a, b) => a.start - b.start || a.end - b.end);
-  let cluster: TimelineBlock[] = [], end = -1;
-  const flush = () => {
-    const ends: number[] = [], pos = new Map<string, number>();
-    for (const b of cluster) { let l = ends.findIndex((e) => e <= b.start); if (l < 0) { l = ends.length; ends.push(0); } ends[l] = b.end; pos.set(b.id, l); }
-    for (const b of cluster) out.set(b.id, { lane: pos.get(b.id)!, n: ends.length });
-    cluster = [];
-  };
-  for (const b of sorted) { if (cluster.length && b.start >= end) { flush(); end = -1; } cluster.push(b); end = Math.max(end, b.end); }
-  if (cluster.length) flush();
-  return out;
-}
-
 export function DayTimeline({ blocks, from = 7 * 60, to = 19 * 60, label }: DayTimelineProps) {
   const lo = Math.floor(Math.min(from, ...blocks.map((b) => b.start)) / 60) * 60, hi = Math.ceil(Math.max(to, ...blocks.map((b) => b.end)) / 60) * 60;
   const hours = Array.from({ length: (hi - lo) / 60 }, (_, i) => lo + i * 60), ln = lanes(blocks), px = (m: number) => ((m - lo) / 60) * HOUR;

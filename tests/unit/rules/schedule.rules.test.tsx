@@ -6,6 +6,7 @@ import { DayTimeline, type TimelineBlock } from '../../../src/design-system/comp
 import type { Activity, Opportunity } from '../../../src/domain/data/types';
 import { initTake, takeCheck, takeEffect } from '../../../src/domain/opportunities';
 import { actSpan, dayBlocks, durOf, nextFree, overlap, scheduleConflicts } from '../../../src/domain/schedule/schedule';
+import { WeekTimeline } from '../../../src/design-system/components/WeekTimeline';
 import { SchedulePanel, startOpts } from '../../../src/features/shared/SchedulePanel';
 import { TIME_OPTS } from '../../../src/features/shared/dateTime';
 import { src } from './helpers';
@@ -82,5 +83,20 @@ describe('DayTimeline (SM-05)', () => {
   });
   it('[SM-05] the Design page has the page Day timeline with live examples', () => {
     expect(src('src/features/design/dsPages.ts')).toContain("P('day-timeline'"); expect(src('src/features/design/ComponentSections.tsx')).toContain('export function TimelineSection');
+  });
+});
+
+describe('WeekTimeline (SM-06)', () => {
+  const days = [{ date: '2026-10-05', label: 'Mon 5' }, { date: '2026-10-06', label: 'Tue 6', today: true }];
+  it('[SM-06] one column per day, blocks in their day, overlapping ones side by side, a link when it has an href', () => {
+    const c = render(<WeekTimeline days={days} label="Week" blocks={[{ id: 'a', date: '2026-10-06', start: 540, end: 570, title: 'a', tone: 'conflict', href: '#/x' }, { id: 'b', date: '2026-10-06', start: 555, end: 600, title: 'b', tone: 'conflict' }, { id: 'c', date: '2026-10-05', start: 540, end: 570, title: 'c', tone: 'busy' }]} />).container;
+    expect(c.querySelector('.wtl')!.getAttribute('role')).toBe('group'); expect(c.querySelectorAll('.wtl-c')).toHaveLength(2);
+    const tue = c.querySelector('[data-date="2026-10-06"]')!; expect([...tue.querySelectorAll<HTMLElement>('.wtl-b')].map((x) => x.style.width)).toEqual(['50%', '50%']); expect(tue.querySelector('a.wtl-b')!.getAttribute('href')).toBe('#/x');
+    expect(c.querySelector('[data-date="2026-10-05"]')!.querySelectorAll('.wtl-b')).toHaveLength(1);
+  });
+  it('[SM-06] the Activities week view shows only the RM who is signed in, never blocks, and the Design page documents it', () => {
+    const v = src('src/features/activities/ActListView.tsx'); expect(v).toContain('a.rm === p.me'); expect(v).toContain("a.state !== 'done'"); expect(v).toContain('<WeekTimeline');
+    expect(src('src/features/activities/ActListRoute.tsx')).toContain('actions={toggle}'); expect(src('src/features/activities/ActListRoute.tsx')).toContain("'calendar_view_week'");
+    expect(src('src/features/design/ComponentSections.tsx')).toContain('<WeekTimeline'); expect(src('src/design-system/styles/72-week-timeline.css')).toContain('min-width:calc(56px + var(--wn,7) * 112px)');
   });
 });

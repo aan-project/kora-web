@@ -33,13 +33,13 @@ import { ActListView, type ActListActions, type ActStatus } from './ActListView'
 import { useLogOptional } from '../log/LogProvider';
 
 export interface ActListPageProps {
-  homeData?: HomeData; dtLib?: DtLib | null;
+  homeData?: HomeData; dtLib?: DtLib | null; view?: 'table' | 'week';
   onComplete?: (id: string) => void; onReschedule?: (ids: string[]) => void; onExport?: (ids: string[]) => void; onExportAll?: () => void;
 }
 type Drawer = null | 'filter' | 'cols';
 const SCR = 'activities';
 
-export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExport, onExportAll }: ActListPageProps) {
+export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, onExport, onExportAll }: ActListPageProps) {
   const { prefs, t } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const app = useAppDataOptional();
   const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
@@ -176,7 +176,7 @@ export function ActListPage({ homeData, dtLib, onComplete, onReschedule, onExpor
   const xr: XrKit | undefined = outCu ? { held: (cat) => heldIn(portfolioOf(outCu, { opps: D.OPPS, reqs: HD.exec.reqs }), cat), products: (cat) => availableProducts(cat, HD.catalog, lang), route: (cat) => loadRoutes()[cat], account: kyc(outIx).acct, profile: { level: outCu.risk, valid: kyc(outIx).valid }, risk: (_c, code) => riskCheck(outCu.risk, kyc(outIx).valid, infoOf(code)?.risk ?? 0, TODAY), rec: xrFromRec(recSnapsOf(outA, outO ? HD.rxsel[outO.id] : undefined)) } : undefined;
   return (
     <>
-      <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
+      <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} me={sess?.name} view={view} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
       {drawer === 'filter' ? <ActFilterDrawer f={A.f} onChange={(k: keyof ActFilters, v) => setA((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => set({ f: emptyActFilters(), page: 1 })} onClose={() => setDrawer(null)} /> : null}
       {drawer === 'cols' ? <ActColsDrawer cols={A.cols} onToggle={(k, on) => setA((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => set({ cols: defaultActCols() })} onClose={() => setDrawer(null)} /> : null}
       {rsc ? <RescheduleDrawer R={rsc} acts={D.ACTS} opps={D.OPPS} customers={D.CUS} canManage={perms.canManage} onChange={(p) => setRsc((c) => (c ? { ...c, ...p } : c))} onClose={() => setRsc(null)} onSave={saveRsc} /> : null}

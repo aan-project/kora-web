@@ -5528,5 +5528,12 @@
  "sm.day": "Jadwal {rm} · {d}",
  "sm.use": "Pakai {at}",
  "sm.warn.rm": "{rm} sudah memiliki aktivitas pada waktu ini: {l}. Anda tetap dapat menyimpan.",
- "sm.warn.cu": "Nasabah ini sudah terjadwal pada waktu ini: {l}. Anda tetap dapat menyimpan."
+ "sm.warn.cu": "Nasabah ini sudah terjadwal pada waktu ini: {l}. Anda tetap dapat menyimpan.",
+ "act.view": "Tampilan",
+ "act.view.table": "Tabel",
+ "act.view.week": "Minggu",
+ "act.wk.prev": "Minggu sebelumnya",
+ "act.wk.next": "Minggu berikutnya",
+ "act.wk.now": "Minggu ini",
+ "act.wk.none": "Anda tidak punya aktivitas terjadwal minggu ini."
 }

@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.171.0
+checked: 2.172.0
 ---
 **Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
 
@@ -24,3 +24,5 @@ Bila nasabah sudah menanggapi Anda minimal tiga kali dalam 12 bulan terakhir, Ko
 **Briefing untuk pertemuan dengan nasabah**: setelah Anda mengonfirmasi sebuah action, Kora mengirim satu email ke Anda dan ke Branch Manager Anda (cc) berisi consolidated statement nasabah (periode terakhir di WMS), berkas peluang (alasan, rekomendasi, bahan pembicaraan, profil, portofolio, kontak terakhir, data kontak) dan formulir yang Anda isi. Berkas berupa PDF yang ditandai rahasia dan dilindungi kata sandi; kata sandi selalu ditulis di badan email. Pada hari kontak Anda menerima email yang sama lagi sebagai pengingat. Anda juga dapat membuat berkasnya sendiri: di halaman nasabah, **Export** membuka menu berisi **Consolidated statement**, **Peluang** dan **Ekspor semua**; pilih satu, lalu unduh berkas atau kirim lewat email. Di demo ini email hanya simulasi: tidak ada yang keluar dari perangkat Anda, dan statement dibuat dari data demo (di produksi datang dari WMS).
 
 **Sertifikasi**: Anda hanya boleh menawarkan produk yang sertifikasinya Anda miliki. Sertifikasi Anda berasal dari data staf Core Banking dan tampil di kartu profil Anda. Bila RM yang dipilih di Take Action tidak memegang sertifikasi produknya, Kora memperingatkan dan menyarankan RM yang memilikinya. Anda tetap bisa menyimpan, tetapi lebih baik peluangnya diserahkan.
+
+**Tampilan minggu**: di Activities, tombol di kanan atas halaman berpindah antara tabel dan minggu Anda. Minggu hanya menampilkan aktivitas terjadwal Anda sendiri, Senin sampai Minggu, pada satu sumbu waktu; dua aktivitas yang bertumpuk digambar berdampingan dengan warna peringatan. Pakai panah untuk minggu lain dan klik aktivitas untuk membuka peluangnya.

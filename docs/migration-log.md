@@ -88,3 +88,7 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 ## 2.169.0 (2026-11-23): tabel detail produk beku, warna komposisi, ikon KPI kiri atas, tab bisa digeser (TB-34)
 - Komponen `Tabs` mendapat roda dan drag mouse; tabel detail produk memakai `fl` dan `fr`; `stackOptions` memakai palet; ikon KPI kecil di kiri atas. Golden prototipe tidak terlibat (tidak ada perubahan markup tab pada oracle: kelas `drag` hanya ada saat drag).
 - Visual baselines updated (2026-11-23): ikon KPI kiri atas, warna komposisi, tabel Holders beku (51 snapshot; design alog dikecualikan).
+
+## 2.172.0 (2026-11-24): tampilan minggu di Activities (SM-06)
+- Komponen `WeekTimeline`, toggle Tabel/Minggu di toolbar Activities (hanya aktivitas RM yang login), contoh ketiga di halaman Day timeline. Golden: css-source (file `72-week-timeline.css`); canon `maskSchedule` menyembunyikan `#aview` sehingga golden markup Activities tetap hijau; jumlah kunci i18n 5537.
+- Visual baselines updated (2026-11-24): hanya 4 snapshot design-timeline-* (contoh minggu ditambah); dibuka dua. design badges/cards/hero/mobile phone, design alog dan perf-score-history berubah karena noise antialiasing yang sudah ada sebelumnya, tidak direkam ulang.

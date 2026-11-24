@@ -318,7 +318,7 @@ function maskActCells(root: ParentNode): void {
 }
 /** SM-01 to SM-04 (2026-11-24): the schedule panel of the drawers that pick a time (duration, the day of the RM, the warnings) and the notes in the start times; the oracle has none, so they are left out on both sides. */
 function maskSchedule(root: ParentNode): void {
-  root.querySelectorAll('[data-sm]').forEach((e) => e.remove());
+  root.querySelectorAll('[data-sm], #aview').forEach((e) => e.remove());   // SM-06: the view toggle (table, week) of the Activities toolbar is new
   const HINT: [string, string][] = [['Must be today or later. If the time overlaps another activity, a warning shows it.', 'Must be today or later. A time slot already taken by the assignee is rejected.'], ['Harus hari ini atau setelahnya. Bila waktunya bertabrakan dengan aktivitas lain, sebuah peringatan menunjukkannya.', 'Harus hari ini atau setelahnya. Slot waktu yang sudah dipakai penerima tugas akan ditolak.']];   // hint.dt: a conflict is a warning now (SM-02)
   root.querySelectorAll('[data-tip], [aria-label]').forEach((e) => { for (const [n, o] of HINT) for (const at of ['data-tip', 'aria-label']) if (e.getAttribute(at) === n) e.setAttribute(at, o); });
 }

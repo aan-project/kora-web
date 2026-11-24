@@ -5528,5 +5528,12 @@
  "sm.day": "Schedule of {rm} · {d}",
  "sm.use": "Use {at}",
  "sm.warn.rm": "{rm} already has an activity at this time: {l}. You can still save.",
- "sm.warn.cu": "This customer is already booked at this time: {l}. You can still save."
+ "sm.warn.cu": "This customer is already booked at this time: {l}. You can still save.",
+ "act.view": "View",
+ "act.view.table": "Table",
+ "act.view.week": "Week",
+ "act.wk.prev": "Previous week",
+ "act.wk.next": "Next week",
+ "act.wk.now": "This week",
+ "act.wk.none": "You have no scheduled activity this week."
 }
