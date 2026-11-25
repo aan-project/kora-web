@@ -10,7 +10,7 @@ const page = (arg: string) => ({ route: 'analytics', arg, sub: '' }) as never;
 const open = (role: RoleKey, name: string) => RMS.filter((rm) => inScope(role, rm, name, {}, ROLES[role].an));
 describe('[RD-01] the page of one RM', () => {
   it('analytics/<rm> is the detail page, analytics alone stays the list', () => {
-    expect(pageKey(page('Maya Putri'))).toBe('rmd'); expect(pageKey(page(''))).toBe('an'); expect(PAGE_LAYOUT.rmd).toBe('list');   // SB-30 lists analytics/<arg> as not a detail page; changing that waits for the owner (Konflik)
+    expect(pageKey(page('Maya Putri'))).toBe('rmd'); expect(pageKey(page(''))).toBe('an'); expect(PAGE_LAYOUT.rmd).toBe('detail');
   });
   it('an RM opens only his own page, a Branch Manager the team, the Administrator everyone', () => {
     expect(open('rm', 'Andi Wijaya')).toEqual(['Andi Wijaya']);

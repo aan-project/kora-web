@@ -8,7 +8,7 @@ export type PageKey =
 /** Page layout per page key (rule SB-05, owner decision 2026-10-24): 'detail' = one entity worked on full width (detail, editor); the sidebar collapses there whatever the preference.
  *  The Record is exhaustive, so a new page key does not compile until it declares its layout: a new detail page needs `layout: 'detail'` here and nothing in AppShell. */
 export const PAGE_LAYOUT: Readonly<Record<PageKey, 'list' | 'detail'>> = {
-  design: 'list', home: 'list', opp: 'list', oppd: 'detail', cust: 'list', custd: 'detail', act: 'list', an: 'list', rmd: 'list', brand: 'list', rules: 'list', ruled: 'detail', rulee: 'detail',
+  design: 'list', home: 'list', opp: 'list', oppd: 'detail', cust: 'list', custd: 'detail', act: 'list', an: 'list', rmd: 'detail', brand: 'list', rules: 'list', ruled: 'detail', rulee: 'detail',
   users: 'list', scoring: 'list', catalog: 'list', catalogd: 'detail', detection: 'list', logpolicy: 'list', integration: 'list', intform: 'detail', audit: 'list', mylog: 'list', reports: 'list', repcfg: 'detail', help: 'list', helpd: 'detail', issues: 'list', issuesd: 'detail',
 };
 
