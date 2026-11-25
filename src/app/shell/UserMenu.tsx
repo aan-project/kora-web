@@ -15,12 +15,12 @@ import { ProfStatsBlock } from '../../features/profile/ProfStatsView';
 import { RoleMenu, useRoleSwitch } from './RoleSwitcher';
 
 export interface UserMenuProps {
-  page: PageInfo; onSwitched: () => void; onPrefs: () => void; onMyLog: () => void; onLogout: () => void; noteam?: boolean;
+  page: PageInfo; onSwitched: () => void; onProfile: () => void; onPrefs: () => void; onMyLog: () => void; onLogout: () => void; noteam?: boolean;
   /** `top`: the avatar of the topbar of a tablet or a phone (rule SB-33); the menu opens under it. Default: the button of the sidebar footer. */
   variant?: 'side' | 'top';
 }
 
-export function UserMenu({ page, onSwitched, onPrefs, onMyLog, onLogout, noteam, variant = 'side' }: UserMenuProps) {
+export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogout, noteam, variant = 'side' }: UserMenuProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
   const { sess, role } = useSession();
   const [open, setOpen] = useState(false);
@@ -62,6 +62,7 @@ export function UserMenu({ page, onSwitched, onPrefs, onMyLog, onLogout, noteam,
               {certs.length ? <div className="chips" data-testid="user-certs" aria-label={t('pc.cert')}>{certs.map((c) => <Chip key={c.id} label={c.title} title={`${c.title} · ${c.sub} · ${t('pc.certU')} ${dfmt(c.until, lang)}`} />)}</div> : null}
               <ProfStatsBlock noteam={noteam} inline />
             </div>
+            <button type="button" className={item} role="menuitem" data-testid="profile-open" onClick={act(onProfile)}><Icon name="badge" />{t('hdr.profile')}</button>
             <button type="button" className={item} role="menuitem" data-testid="prefs-open" onClick={act(onPrefs)}><Icon name="tune" />{t('hdr.prefs')}</button>
             {roleHas(role, 'log.view.own') && <button type="button" className={item} role="menuitem" data-testid="mylog" onClick={act(onMyLog)}><Icon name="history" />{t('nav.mylog')}</button>}
             {profileNav(role).length ? <hr /> : null}

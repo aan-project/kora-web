@@ -109,3 +109,7 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - 2026-11-25, DS 2.182.0: `baseline/golden/cust360.json` (page of the History tab), `cust360tabs.json` (tab bodies), `opp-detail.json` (detail html) and `rules-detail.json` (res.html) re-recorded from the app because the title of a card of a tab is above the card on the detail pages (CD-32, owner decision, option A). Rule tests DT-02, DT-06, DT-07, DT-09, DT-15, PD-12, DA-05 read the title from `.sect > .secth`.
 
 - Visual baselines updated (2026-11-25): 152 snapshots re-recorded for TB-21, `.sec` gap, TK-01 and CD-32 (owner decisions), see docs/visual-baseline-review.md (480 snapshots in tests/e2e/__screenshots__).
+
+- 2026-11-26, DS 2.183.0: `baseline/golden/css-source.json` recomputed (`.sect` gap 8px, `.sect-d` margin); the avatar menu has the item My profile (AV-06), so the rule tests AV-01, AV-02 and the sidebarShell menu test list it (owner decision).
+
+- Visual baselines updated (2026-11-26): 63 snapshots re-recorded for `.sect` gap 8px and AV-06 (owner decisions), see docs/visual-baseline-review.md.

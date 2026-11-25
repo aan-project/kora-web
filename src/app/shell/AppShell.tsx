@@ -4,6 +4,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PrefsDrawer } from '../../features/profile/ProfileDrawers';
+import { MyProfileDrawer } from '../../features/profile/MyProfileDrawer';
 import { QaButton } from '../../scenarios/QaPanel';
 import { Topbar, useMediaQuery } from './Topbar';
 import { UserMenu } from './UserMenu';
@@ -124,7 +125,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const { t, prefs, setPref } = usePrefs();
   const { role, roleNote, clearRoleNote } = useSession();
   const [mnav, setMnav] = useState(false);
-  const [drawer, setDrawer] = useState<null | 'prefs'>(null);
+  const [drawer, setDrawer] = useState<null | 'prefs' | 'profile'>(null);
   const { signOut } = useSession(), log = useLogOptional();
   const veil = useVeil();
   const navigate = useNavigate();
@@ -180,7 +181,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const qaItem = sc ? <button type="button" role="menuitem" className="btn b-transparent i-neutral s-md" data-testid="qa-open-hd" aria-label={t('qa.btn') + (sc.active.size ? ' (' + sc.active.size + ')' : '')} onClick={sc.openPanel}><Icon name="bug_report" />{t('qa.btn')}{sc.active.size ? <Chip label={sc.active.size > 9 ? '9+' : String(sc.active.size)} selected hidden /> : null}</button> : null;
   const utilAll: [PanelItem, ReactNode][] = [['lang', langNode], ['theme', themeNode], ['notif', notifNode], ['qa', qaNode]];
   const sbUtil = utilAll.filter(([k, n]) => !inTb(k) && n), vis = sbUtil.slice(0, 3), more = sbUtil.slice(3);   // more than three items: the first three stay, the rest are in the more menu (rule PP-02)
-  const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} page={page} noteam={noteam} onSwitched={() => setDrawer(null)} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
+  const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} page={page} noteam={noteam} onSwitched={() => setDrawer(null)} onProfile={() => setDrawer('profile')} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
     onLogout={() => { veil.run('veil.out', () => { log?.write({ cat: 'auth', a: 'logout' }); signOut(); }); }} />;
   return (
     <div className={`shell${coll ? ' coll' : ''}${still && coll ? ' nohov' : ''}${mnav ? ' mnav' : ''}`}>
@@ -199,6 +200,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
         </div>
       </aside>
       {drawer === 'prefs' && <PrefsDrawer onClose={() => setDrawer(null)} />}
+      {drawer === 'profile' && <MyProfileDrawer onClose={() => setDrawer(null)} />}
       <MobileNav role={role} cur={page.route} open={mnav} setOpen={setMnav} />
       <div className="mn">
         {below ? (

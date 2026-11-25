@@ -90,7 +90,7 @@ test('[AV-05] the avatar menu: stat cards use the card radius (8px), buttons are
   expect(await m.locator('.pfs').first().evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('8px');
   for (const b of await m.locator(':scope > button.btn').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(36);
   const ids = await m.locator(':scope > *').evaluateAll((els) => els.map((e) => e.tagName === 'HR' ? 'hr' : e.classList.contains('uhb') ? 'head' : e.getAttribute('data-testid') ?? e.className));
-  expect(ids.slice(0, 8)).toEqual(['head', 'prefs-open', 'mylog', 'hr', 'user-help', 'hr', 'logout', 'hr']);   // NV-13: Help (and Branding / Design System for the roles that have them) sit between dividers
+  expect(ids.slice(0, 9)).toEqual(['head', 'profile-open', 'prefs-open', 'mylog', 'hr', 'user-help', 'hr', 'logout', 'hr']);   // NV-13: Help (and Branding / Design System for the roles that have them) sit between dividers
   await expect(m.getByTestId('user-head').locator('button, a')).toHaveCount(0); await m.getByTestId('user-head').click(); await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
