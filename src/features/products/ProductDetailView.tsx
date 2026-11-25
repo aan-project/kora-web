@@ -102,7 +102,7 @@ export function ProductDetailView(a: ProductDetailProps) {
     const c = composition(p), L = (k: string) => t('pd.cmp.' + k);
     cmp.push(<Card key="comp" title={t('pd.ch.comp')} flush body={<>
       <div className="pc2">
-        <div><span className="fw6">{t('pd.ch.byAsset')}</span><ApexChart id="pd-comp-a" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.a, L)} /></div>
+        <div><span className="fw6">{t('pd.ch.byAsset')}</span><ApexChart id="pd-comp-a" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.a, L, true)} /></div>
         <div><span className="fw6">{t(p.sub === 'equity' || p.sub === 'sharia' ? 'pd.ch.bySector' : 'pd.ch.byMat')}</span><ApexChart id="pd-comp-b" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.b, L)} /></div></div>
       <div className="pdtop"><GroupTitle text={t('pd.ch.top')} />
         <Table minW={480} head={<>{H_('top', t('pd.th.holding'), 'name', 'fl')}{H_('top', t('pd.th.type'), 'type')}{H_('top', t('pd.th.weight'), 'w', 'num')}</>} rows={sortBy(c.top, S('top'), (r, k) => (k === 'w' ? r.w : k === 'type' ? L(r.type) : r.name), lang).map((x) => <tr key={x.name}><td className="fl">{x.name}</td><td>{L(x.type)}</td><td className="num">{num(x.w, 2, lang)}%</td></tr>)} /></div>

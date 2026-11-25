@@ -47,8 +47,10 @@ export function candleOptions(base: Base, cv: Cv, c: readonly Candle[], names: [
     yaxis: [{ seriesName: names[0], labels: { formatter: (v: number) => v.toFixed(2) } }, { seriesName: names[1], opposite: true, show: false, min: 0, max: vmax * 4 }], ...phone() });
 }
 /** One composition as ONE stacked bar that adds up to 100% (a donut is never used for four parts or more). */
-export function stackOptions(base: Base, cv: Cv, parts: readonly Part[], label: (k: string) => string): ChartOptions {
-  const tones = partColors(cv, parts.length);
+/** The colour of an asset class in the composition "By asset" (rule PD-08, amended 2026-11-25): the same intents as the asset classes of Customer 360 (DA-06: Stocks warning, Bonds brand, CASA cyan, Time deposit success); a corporate bond takes secondary (violet; info is too close to the blue of a government bond). */
+export const ASSET_INT: Readonly<Record<string, string>> = { equity: 'warning', moneymarket: 'success', govbond: 'brand', corpbond: 'secondary', cash: 'cyan' };
+export function stackOptions(base: Base, cv: Cv, parts: readonly Part[], label: (k: string) => string, asset = false): ChartOptions {
+  const tones = asset && parts.every((x) => ASSET_INT[x.k]) ? parts.map((x) => cv('--color-surface-' + ASSET_INT[x.k] + '-default')) : partColors(cv, parts.length);
   return withChart(base, { type: 'bar', height: 140, stacked: true, stackType: '100%' }, { series: parts.map((x) => ({ name: label(x.k), data: [x.pct] })), xaxis: { categories: [''], labels: { show: false }, axisBorder: { show: false }, axisTicks: { show: false } }, yaxis: { labels: { show: false } }, grid: { show: false }, colors: tones, plotOptions: { bar: { horizontal: true, barHeight: '60%' } }, dataLabels: { enabled: true, formatter: (v: number) => (v < 10 ? '' : v.toFixed(2) + '%'), style: { fontSize: cv('--fs-xs'), colors: tones.map((c) => onColor(c)) } }, legend: { position: 'bottom' }, stroke: { width: 1, colors: [cv('--color-surface-neutral-primary')] } });
 }
 /** A rate by tenor (time deposit) or a yield curve (bond): bars with the number on top. */
