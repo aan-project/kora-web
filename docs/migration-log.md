@@ -113,3 +113,5 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - 2026-11-26, DS 2.183.0: `baseline/golden/css-source.json` recomputed (`.sect` gap 8px, `.sect-d` margin); the avatar menu has the item My profile (AV-06), so the rule tests AV-01, AV-02 and the sidebarShell menu test list it (owner decision).
 
 - Visual baselines updated (2026-11-26): 63 snapshots re-recorded for `.sect` gap 8px and AV-06 (owner decisions), see docs/visual-baseline-review.md.
+
+- 2026-11-26, DS 2.184.0: `baseline/golden/css-source.json` recomputed (profile card at 390px). Visual baselines updated: 14 snapshots re-recorded (design alog phone, design timeline, and some that differ by anti-aliasing); design-alog-phone-light opened and the RM card now fits its section. VR-02 at 390 passes again.
