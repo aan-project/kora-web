@@ -98,7 +98,7 @@ export function RepCfgsDrawer({ env, cfgs, actions: A }: { env: PerfEnv; cfgs: r
   return (
     <Drawer title={t('rp.cfgsT')} size="md" closeLabel="Close" onClose={A.onClose}
       footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={A.onClose} /><Button label={t('rp.configure')} icon="tune" disabled={!can(env.role, 'rep.view', env.flags)} onClick={A.onOpen} /></>}>
-      <p className="mut">{t('rp.cfgsD')}</p>
+      <Alert intent="info" role="status" text={t('rp.cfgsD')} />
       {cfgs.length ? <div className="rplist">{cfgs.map((c) => <CfgRow key={c.id} env={env} c={c} A={A} />)}</div> : <EmptyState size="md" icon="bookmark_border" title={t('rp.noCfgT')} desc={t('rp.noCfgD')} />}
     </Drawer>);
 }
@@ -106,7 +106,7 @@ export function RepRunsDrawer({ runs, onClose }: { runs: readonly RepRun[]; onCl
   const { t } = usePrefs();
   return (
     <Drawer title={t('rp.runsT')} size="md" closeLabel="Close" onClose={onClose} footer={<Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} />}>
-      <p className="mut">{t('rp.runsD')}</p>
+      <Alert intent="info" role="status" text={t('rp.runsD')} />
       {runs.length ? <div className="rplist">{runs.map((r) => <RunRow key={r.id} r={r} />)}</div> : <EmptyState size="md" icon="history" title={t('rp.noRunT')} desc={t('rp.noRunD')} />}
     </Drawer>);
 }

@@ -69,7 +69,7 @@ function ThDrawer({ onClose }: { onClose: () => void }) {
   return (
     <Drawer title={t('pt.t')} size="md" id="pfthresholds" layer="l2" onClose={onClose}
       footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('pt.reset')} icon="restart_alt" type="outlined" intent="neutral" testid="pt-reset" onClick={() => { setRaw(str(PERF_DEFAULTS)); setSeen(new Set(PERF_TH_KEYS)); }} /><Button label={t('pt.apply')} testid="pt-apply" disabled={!th || !changed} onClick={go} /></>}>
-      <p className="mut">{t('pt.d')}</p>
+      <Alert intent="info" role="status" text={t('pt.d')} />
       {conflict ? <Alert intent="warning" text={t('pt.conf')} extra={<Button label={t('pf.ig.refresh')} size="sm" type="outlined" intent="neutral" testid="pt-refresh" onClick={refresh} />} /> : null}
       {PERF_TH_KEYS.map((k) => <Input key={k} id={'pt-' + k} label={t('pt.f.' + k)} req val={raw[k]} err={seen.has(k) && errs[k] ? t(errs[k] as string) : ''} hint={fill(t('pt.h'), { v: PERF_DEFAULTS[k] })} onChange={(v) => edit(k, v)} inputProps={{ inputMode: 'numeric' }} />)}
       <div className="sec"><GroupTitle text={t('pt.pv.t')} />
@@ -173,7 +173,7 @@ export function ExtPerfCard() {
       <td className="num">{cell(v.sample.expired, v.sample.hit, show)}</td><td className="num">{cell(v.sample.noResponse, v.sample.hit, show)}</td></tr>;
   });
   return <Card title={t('xs.pf.t')} body={<>
-    <p className="mut">{t('xs.pf.d')}</p>
+    <Alert intent="info" role="status" text={t('xs.pf.d')} />
     <Table minW={980} head={<><th>{t('xs.pf.map')}</th><th>{t('pf.c.st')}</th><th>{t('sr.th.ver')}</th><th className="num">{t('pf.c.hit')}</th><th className="num">{t('pf.c.n')}</th><th className="num">{t('pf.c.eng')}</th><th className="num">{t('pf.c.conv')}</th><th className="num">{t('pf.c.dis')}</th><th className="num">{t('pf.c.exp')}</th><th className="num">{t('pf.c.nr')}</th></>} rows={<>{rows}</>} />
   </>} />;
 }

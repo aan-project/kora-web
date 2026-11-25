@@ -101,7 +101,7 @@ export function BrandingView(p: BrandingViewProps) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div className="admg">
         <Card title={t('adm.brandT')} body={form} footer={foot} />
-        <Card title={t('adm.pv.t')} body={<><p className="mut">{t('adm.pv.d')}</p><div id="bpwrap" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}><BrandPreview A={A} brand={p.brand} onMode={p.onPmode} /></div></>} />
+        <Card title={t('adm.pv.t')} body={<><Alert intent="info" role="status" text={t('adm.pv.d')} /><div id="bpwrap" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}><BrandPreview A={A} brand={p.brand} onMode={p.onPmode} /></div></>} />
       </div>
       <Disclaimers items={[t('adm.global')]} />   {/* rule DC-01 */}
     </div>);

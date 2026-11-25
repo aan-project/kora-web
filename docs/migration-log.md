@@ -99,3 +99,5 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - Visual baselines updated (2026-11-25, DS 2.176.0): the 4 snapshots "design principles" (desktop and phone, light and dark) re-recorded because the rules log grew (AN-01 and the rules of 2.173.0 to 2.175.0); opened design-principles-desktop-light. The other visual failures of the suite (design alog, design mobile, design hero, performance score history, VR-02 at 390) fail the same way at the commit before this work (dd6f0eb), so they are pre-existing and were not touched.
 
 - 2026-11-25, DS 2.177.0: `baseline/golden/analytics.json` (field `view`) and `baseline/golden/rules-cfg.json` (field `res.html` of the Activity log policy cases) re-recorded from the app because tab and section descriptions became info Alerts (CD-31, owner decision).
+
+- 2026-11-25, DS 2.178.0: `baseline/golden/brand.json`, `reports-view.json` and `rules-editor-view.json` re-recorded from the app (only the markup that changed) because the descriptions of sections became info Alerts on every page (CD-31, owner decision).

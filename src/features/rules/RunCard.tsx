@@ -36,7 +36,7 @@ export function RunCard() {
     <td className="num">{r.hits}</td><td className="num">{r.created}</td><td className="num">{r.skippedActive + r.skippedCooldown}</td><td className="num">{r.deferred}</td><td className="num">{r.stale + r.missing + (r.badOp ?? 0)}</td>
     <td>{r.held ? <Badge label={t('rn.st.held')} intent="warning" what={t('bdg.w.runSt')} /> : null}</td></tr>) : [];
   const body = <>
-    <p className="mut">{t('rn.desc')}</p>
+    <Alert intent="info" role="status" text={t('rn.desc')} />
     <div className="rw"><span className="mut">{t('rn.date')}</span><span className="fw6" data-testid="rn-date">{dfmt(today, lang)}</span>{status}{last && !ran ? <span className="mut">{fill(t('rn.last'), { d: dfmt(last.date, lang) })}</span> : null}</div>
     {rcFind.map((f) => <Alert key={f.rule + f.item} intent="warning" text={fill(t('rc.mon.' + f.kind), { rule: f.rule, code: f.code })} />)}
     {last?.rcSkipped?.length ? <Alert intent="info" text={fill(t('rc.mon.skipped'), { n: last.rcSkipped.length })} /> : null}

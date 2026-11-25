@@ -14,6 +14,7 @@ import { xsRunIn } from '../../domain/integration/external.ts';
 import { useExternal } from '../integration/useExternal';
 import { fill } from '../../i18n/fill.ts';
 import { useRulesOptional } from './RulesProvider';
+import { Alert } from '../../design-system/components/Alert';
 
 export function DataImpactCard() {
   const { t } = usePrefs(), R = useRulesOptional(), INT = useIntegration(), XS = useExternal();
@@ -24,7 +25,7 @@ export function DataImpactCard() {
     <td style={{ whiteSpace: 'normal', minWidth: 140 }}>{i.ext ? <span className="fw6">{t('xs.mon.ev')}</span> : <a className="srlk" href={'#/rules/' + i.rule}>{i.name}</a>}{i.ext ? null : <div className="mut">{i.rule}</div>}</td>
     <td className="num">{i.ext ? fill(t('xs.mon.n'), { n: i.customers }) : i.customers}</td><td style={{ whiteSpace: 'normal' }}>{i.source}</td><td style={{ whiteSpace: 'normal' }}>{t('di.mon.cd.' + i.cause)}</td></tr>);
   const body = <>
-    <p className="mut">{t('di.mon.d')}</p>
+    <Alert intent="info" role="status" text={t('di.mon.d')} />
     <div className="rw">{bad.map((r) => <span key={r.name} className="rw"><span className="fw6">{r.name}</span><IntStatus data={r.data} /></span>)}</div>
     {imp.length ? <Table minW={320} head={<><th>{t('sr.th.rule')}</th><th className="num">{t('di.mon.cust')}</th><th>{t('di.mon.src')}</th><th>{t('di.mon.cause')}</th></>} rows={<>{rows}</>} />
       : <p className="mut">{t('di.mon.none')}</p>}

@@ -275,14 +275,14 @@ export function RuleEditorView(p: RuleEditorProps) {
     {A.rc && typeof A.rc === 'object' ? <RcSection rc={S.rc} E={E.rc as RcError[] | undefined} sh={sh} R={A.rc} /> : null}</>;
   const wRows = RX_F.map((k) => <tr key={k}><td><span className="fw6">{t('rx.f.' + k)}</span></td><td className="num" style={{ width: 112 }}><div className={`inp s-sm${E.w && sh ? ' err' : ''}`}>
     <input type="number" min={0} max={100} step={1} value={String(S.wv[k])} aria-label={t('rx.f.' + k)} onChange={(e) => A.onW(k, e.target.value)} /></div></td><td className="num">{(p.weights as any)[k]}%</td></tr>);
-  const c5 = <Card title={t('sr.s5')} body={<><p className="mut">{t('sr.s5d')}</p>
+  const c5 = <Card title={t('sr.s5')} body={<><Alert intent="info" role="status" text={t('sr.s5d')} />
     <Switch id="srd-won" label={t('sr.w.use')} checked={S.wOn} onChange={() => A.onWon()} />
     {S.wOn ? <><div className="rw">{wChanged ? <SrScoreBadge size="sm" /> : <Badge label={t('sr.w.same')} {...badgeProps('fixed', 'sr.w.same')} />}<Button label={t('sr.w.reset')} type="transparent" intent="neutral" size="sm" onClick={A.onWReset} /></div>
       <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('sr.w.rule')}</th><th className="num">{t('sr.w.master')}</th></>}
         rows={<>{wRows}<tr><td><span className="fw6">{t('rx.th.tot')}</span></td><td className="num"><span className="fw6" id="srw-sum">{wsum}%</span></td><td className="num">100%</td></tr></>} minW={420} />
       {ek('w') ? <Alert intent="danger" text={fill(t('sr.v.w'), { n: wsum })} /> : null}</>
       : <span className="mut">{t('sr.w.masterD')}: {wTxt(t, p.weights)}</span>}</>} />;
-  const c6 = <Card title={t('sr.s6')} body={<><p className="mut">{t('sr.s6d')}</p>
+  const c6 = <Card title={t('sr.s6')} body={<><Alert intent="info" role="status" text={t('sr.s6d')} />
     <div className="g3"><Input id="srd-cool" req label={t('sr.f.cool')} val={S.cool} err={et('cool')} suf={t('sr.u.d')} onChange={(v) => A.onForm('cool', v)} inputProps={{ inputMode: 'numeric' }} />
       <Input id="srd-stale" req label={t('sr.f.stale')} val={S.stale} err={et('stale')} suf={t('sr.u.d')} onChange={(v) => A.onForm('stale', v)} inputProps={{ inputMode: 'numeric' }} />
       <Input id="srd-cap" req label={t('sr.f.cap')} val={S.cap} err={et('cap')} onChange={(v) => A.onForm('cap', v)} inputProps={{ inputMode: 'numeric' }} /></div>

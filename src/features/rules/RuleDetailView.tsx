@@ -204,7 +204,7 @@ function TabLg(p: Sub & { cur: SrRule }) {
     <DetailRow label={t('sr.f.recs')}>{cur.recs ? cur.recs.map((k: string) => t('sr.cand.' + k)).join(', ') : t('sr.rec.all')}</DetailRow>
     {w ? <div className="rxi-tg" style={{ margin: '8px 0' }}><SrScoreBadge size="md" /><span className="mut">{fill(t('sr.res.wN'), { w: wTxt(t, w) })}</span></div> : <p className="mut">{t('sr.w.masterD')}: {wTxt(t, p.weights)}</p>}
     <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('sr.w.rule')}</th><th className="num">{t('sr.w.master')}</th></>} rows={rows} minW={420} /></>} />;
-  const rcd = cur.rc ? <Card title={t('rc.sum.t')} body={<><p className="mut">{t('rc.sum.d')}</p>{cur.rc.items.map((it, i) => {
+  const rcd = cur.rc ? <Card title={t('rc.sum.t')} body={<><Alert intent="info" role="status" text={t('rc.sum.d')} />{cur.rc.items.map((it, i) => {
     const a = it.amt, nm = it.ref.kind === 'product' ? it.ref.code : it.ref.kind === 'class' ? t('pd.cat.' + it.ref.cls) : t('rc.cat.' + it.ref.cat);
     const am = a ? t('rc.basis.' + a.basis) + ' ' + (a.basis === 'fixed' ? a.fixed + ' ' + t('rc.bn') : a.pct + '%') + (a.min != null ? ' · ' + t('rc.min') + ' ' + a.min : '') + (a.max != null ? ' · ' + t('rc.max') + ' ' + a.max : '') : t('rc.sum.none');
     return <DetailRow key={it.id + i} label={fill(t('rc.n'), { n: i + 1 })}>{nm + ' · ' + t('rc.sum.ch') + ': ' + it.ch.map((c) => t('ch.' + c)).join(' > ') + ' · ' + am}</DetailRow>;

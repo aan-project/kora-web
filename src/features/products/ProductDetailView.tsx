@@ -44,6 +44,7 @@ import { candleOptions, lineOptions, returnOptions, returnSplineOptions, stackOp
 import { fmtVal, money, moneyCompact, num } from './format';
 import { productLogo } from './issuerLogo';
 import { sortBy, sortTh, toggleSort, type Sort } from './sort';
+import { Alert } from '../../design-system/components/Alert';
 
 export interface HolderListState { q: string; page: number; rpp: number }
 export interface ProductDetailProps {
@@ -122,7 +123,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   if (cat === 'casa') ov.push(<Card key="tiers" title={t('pd.ch.tiers')} body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b', 'fl')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td className="fl">{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />);
   if (cat === 'bancas') {
     const prem = Number(p.m.premiumFrom);
-    ov.push(<Card key="ben" title={t('pd.ch.ben')} body={<><p className="mut">{t('pd.ch.benD')}</p>
+    ov.push(<Card key="ben" title={t('pd.ch.ben')} body={<><Alert intent="info" role="status" text={t('pd.ch.benD')} />
       <Table minW={480} head={<>{H_('ben', t('pd.th.age'), 'a', 'fl')}{H_('ben', t('pd.col.premiumFrom'), 'p', 'num')}{H_('ben', t('pd.col.benefitMax'), 'm', 'num')}</>}
         rows={sortBy([[18, 1], [35, 1.4], [50, 2.1]] as [number, number][], S('ben'), (r, k) => (k === 'p' ? r[1] : r[0]), lang).map(([age, m]) => <tr key={age}><td className="fl">{age + '–' + (age! + 14)}</td><td className="num">{money(Math.round(prem * m!), lang)}</td><td className="num">{moneyCompact(Number(p.m.benefitMax), lang)}</td></tr>)} /></>} />);
   }
