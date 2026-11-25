@@ -5,7 +5,7 @@ roles: [adm]
 topic: start
 order: 10
 related: [adm-issues]
-checked: 2.180.0
+checked: 2.181.0
 ---
 As an Administrator you keep Kora running: users and roles, signal rules, data sources, branding and the activity log. You see no customer names (scope: none).
 

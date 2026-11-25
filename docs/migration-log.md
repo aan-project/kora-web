@@ -103,3 +103,5 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - 2026-11-25, DS 2.178.0: `baseline/golden/brand.json`, `reports-view.json` and `rules-editor-view.json` re-recorded from the app (only the markup that changed) because the descriptions of sections became info Alerts on every page (CD-31, owner decision).
 
 - 2026-11-25, DS 2.179.0: new page `analytics/<rm>` (RD-01) and the View Detail button on the profile card of an RM (PC-07); no golden changed (the new key `rmd` and the route `analytics/<arg>` are outside the prototype goldens).
+
+- 2026-11-25, DS 2.181.0: `baseline/golden/css-source.json` (hash and length) recomputed after the CSS edits of TB-21 (`.srtabs` margin), `.sec` gap and TK-01 (no hardcoded colour or shadow).

@@ -64,8 +64,8 @@ describe('second revision 2026-11-09', () => {
   it('[TB-20] the last word is not cut while the box has room: its cap is the whole box, not half of it (a name that fits is shown whole)', () => {
     expect(css).toMatch(/\.mid-e\{flex:none;max-width:100%;/); expect(css).not.toMatch(/\.mid-e\{[^}]*max-width:50%/);
   });
-  it('[TB-21] the tabs of every list page are in .srtabs, 8px under; the tabs of Key information are segmented', () => {
-    expect(css).toContain('.srtabs{margin-bottom:8px}');
+  it('[TB-21] the tabs of every list page are in .srtabs, with no margin under them (owner 2026-11-25); the tabs of Key information are segmented', () => {
+    expect(css).not.toMatch(/\.srtabs\{[^}]*margin-bottom/);
     for (const f of ['admin/UsersView', 'rules/RulesListView', 'products/ProductsView']) expect(readFileSync('src/features/' + f + '.tsx', 'utf8')).toContain('className="srtabs"');
     expect(readFileSync('src/features/activities/ActListView.tsx', 'utf8')).not.toContain('<Tabs');   // Activities has no tabs since 2.46: one list, the status cards narrow it
     expect(readFileSync('src/features/products/ProductDetailView.tsx', 'utf8')).toContain('variant="seg" size="sm" onChange={setKt}');

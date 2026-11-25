@@ -14,9 +14,9 @@ function rgbOf(v: string): [number, number, number] {
   return h ? [0, 2, 4].map((i) => parseInt(h[1]!.slice(i, i + 2), 16)) as [number, number, number] : c ? [+c[1]!, +c[2]!, +c[3]!] : [0, 0, 0];
 }
 /** Black or white text for a segment colour, so that a number written on a segment is readable in both themes. */
-function onColor(bg: string): string {
+function onColor(bg: string, cv: Cv): string {
   const [r, g, b] = rgbOf(bg);
-  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? '#121212' : '#ffffff';
+  return cv((0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6 ? '--color-text-black' : '--color-text-white');   // the tokens, not two hex values (owner 2026-11-25)
 }
 /** A phone: fewer ticks and no numbers on the bars (they overlap). */
 const phone = (): ChartOptions => ({ responsive: [{ breakpoint: 600, options: { xaxis: { tickAmount: 3 }, dataLabels: { enabled: false } } }] });
@@ -51,7 +51,7 @@ export function candleOptions(base: Base, cv: Cv, c: readonly Candle[], names: [
 export const ASSET_INT: Readonly<Record<string, string>> = { equity: 'warning', moneymarket: 'success', govbond: 'brand', corpbond: 'secondary', cash: 'cyan' };
 export function stackOptions(base: Base, cv: Cv, parts: readonly Part[], label: (k: string) => string, asset = false): ChartOptions {
   const tones = asset && parts.every((x) => ASSET_INT[x.k]) ? parts.map((x) => cv('--color-surface-' + ASSET_INT[x.k] + '-default')) : partColors(cv, parts.length);
-  return withChart(base, { type: 'bar', height: 140, stacked: true, stackType: '100%' }, { series: parts.map((x) => ({ name: label(x.k), data: [x.pct] })), xaxis: { categories: [''], labels: { show: false }, axisBorder: { show: false }, axisTicks: { show: false } }, yaxis: { labels: { show: false } }, grid: { show: false }, colors: tones, plotOptions: { bar: { horizontal: true, barHeight: '60%' } }, dataLabels: { enabled: true, formatter: (v: number) => (v < 10 ? '' : v.toFixed(2) + '%'), style: { fontSize: cv('--fs-xs'), colors: tones.map((c) => onColor(c)) } }, legend: { position: 'bottom' }, stroke: { width: 1, colors: [cv('--color-surface-neutral-primary')] } });
+  return withChart(base, { type: 'bar', height: 140, stacked: true, stackType: '100%' }, { series: parts.map((x) => ({ name: label(x.k), data: [x.pct] })), xaxis: { categories: [''], labels: { show: false }, axisBorder: { show: false }, axisTicks: { show: false } }, yaxis: { labels: { show: false } }, grid: { show: false }, colors: tones, plotOptions: { bar: { horizontal: true, barHeight: '60%' } }, dataLabels: { enabled: true, formatter: (v: number) => (v < 10 ? '' : v.toFixed(2) + '%'), style: { fontSize: cv('--fs-xs'), colors: tones.map((c) => onColor(c, cv)) } }, legend: { position: 'bottom' }, stroke: { width: 1, colors: [cv('--color-surface-neutral-primary')] } });
 }
 /** A rate by tenor (time deposit) or a yield curve (bond): bars with the number on top. */
 export function tenorOptions(base: Base, cv: Cv, rows: readonly { k: string; rate: number }[], name: string): ChartOptions {
