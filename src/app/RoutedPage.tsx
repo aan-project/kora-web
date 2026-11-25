@@ -20,6 +20,7 @@ const BODY: Record<PageKey, ComponentType<P>> = {
   custd: L(() => import('../features/customers/Cust360Page'), (m) => m.Cust360Page),
   act: L(() => import('../features/activities/ActListRoute'), (m) => noId(m.ActListRoute)),
   an: L(() => import('../features/analytics/AnalyticsPage'), (m) => noId(m.AnalyticsRoute)),
+  rmd: L(() => import('../features/analytics/RmDetailPage'), (m) => m.RmDetailPage),
   brand: L(() => import('../features/admin/BrandingPage'), (m) => noId(m.BrandingRoute)),
   rules: L(() => import('../features/rules/RulesListPage'), (m) => noId(m.RulesRoute)),
   ruled: L(() => import('../features/rules/RuleDetailPage'), (m) => m.RuleDetailPage),

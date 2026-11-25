@@ -1,0 +1,98 @@
+// The `analytics/:rm` route: the detail page of one Relationship Manager (rule RD-01, owner decision 2026-11-25): three panels like Customer 360 (DK-18): the person on the left, tabs in the middle, AUM and
+// revenue on the right. A Branch Manager opens the RMs of the team, the Administrator everyone, an RM only himself (the scope of Analytics, `ROLES[role].an`). The figures are the ones of the team table
+// of Analytics (the same functions), for the period of the last 30 days.
+import { useMemo, useState } from 'react';
+import { goBack } from '../../app/routing/navHistory';
+import { useAppDataOptional } from '../../app/providers/AppDataProvider';
+import { usePrefs } from '../../app/providers/PrefsProvider';
+import { useSession } from '../../app/providers/SessionProvider';
+import { PageHeader } from '../../app/shell/PageHeader';
+import { Alert } from '../../design-system/components/Alert';
+import { Badge } from '../../design-system/components/Badge';
+import { Card } from '../../design-system/components/Card';
+import { DetailItem, DetailList } from '../../design-system/components/DetailList';
+import { DetailLayout, DetailPanel } from '../../design-system/components/DetailLayout';
+import { IconTile } from '../../design-system/components/Hints';
+import { Tabs, type TabItem } from '../../design-system/components/Tabs';
+import { RM_HEAD, initialAn, initialRmTable, rmRows } from '../../domain/analytics/anState.ts';
+import type { PerfEnv } from '../../domain/analytics/perf.ts';
+import { badgeProps } from '../../domain/badgeIcons';
+import { certItems } from '../../domain/certs/certs.ts';
+import { isActive } from '../../domain/data/derive.ts';
+import { idr, oTitle } from '../../domain/data/format.ts';
+import { RMS } from '../../domain/data/seed.ts';
+import { createHomeData, rxPerf, type HomeData } from '../../domain/home/data.ts';
+import { inScope } from '../../domain/roles/access.ts';
+import { ROLES } from '../../domain/roles/roles.ts';
+import type { RxEnv } from '../../domain/rx';
+import { sheetMoney } from '../../domain/sheet/sheet.ts';
+import { dfmt } from '../../lib/dateFormat';
+import { initials } from '../../lib/text';
+import { C3Sec, OppMiniList } from '../customers/Cust360Parts';
+import { ActRow } from '../customers/CustPanel';
+import { RestrictedBox } from '../opportunities/OppDetailPage';
+import { CustomerName, useUserCard } from '../shared/UserName';
+import { useLoadMore } from '../shared/useLoadMore';
+import { Table } from '../home/HomeCards';
+
+type Tab = 'overview' | 'opportunities' | 'customers' | 'activities';
+const TABS: readonly Tab[] = ['overview', 'opportunities', 'customers', 'activities'];
+
+export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData }) {
+  const { t, prefs } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), app = useAppDataOptional();
+  const fallback = useMemo(() => (homeData || app ? null : createHomeData()), [homeData, app]);
+  const HD = homeData ?? app?.data ?? (fallback as HomeData), D = HD.seed;
+  const [tab, setTab] = useState<Tab>('overview'), [lt, setLt] = useState('profile');
+  const card = useUserCard(RMS.includes(id) ? id : '');
+  const sessName = sess?.name ?? null;
+  const shown = RMS.includes(id) && inScope(role, id, sessName, {}, ROLES[role].an);
+  const env = useMemo<PerfEnv>(() => {
+    const rxEnv: RxEnv = { lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, perf: rxPerf(HD) };
+    return { lang, role, sessName: sessName ?? '', flags: {}, active: new Set<string>(), seed: D, rxsel: HD.rxsel, rxdec: HD.rxdec, rxEnv, now: new Date() };
+  }, [lang, role, sessName, HD, D]);
+  const row = useMemo(() => (shown ? rmRows(env, initialAn(), initialRmTable()).find((r) => r.rm === id) : undefined), [env, shown, id]);
+  const opps = useMemo(() => D.OPPS.filter((o) => o.rm === id).sort((a, b) => b.score - a.score), [D, id]);
+  const active = opps.filter((o) => isActive(o)), custs = D.CUS.filter((c) => c.rm === id);
+  const acts = useMemo(() => D.ACTS.filter((a) => D.OPPS[a.oi]?.rm === id && a.state !== 'done').sort((x, y) => (x.due + x.at).localeCompare(y.due + y.at)), [D, id]);
+  const certs = shown ? certItems(id, lang) : [];
+  const actList = useLoadMore(acts), oppList = useLoadMore(active);
+  const head = <PageHeader crumbs={[['#/home', t('nav.home')], ['#/analytics', t('nav.analytics')], ['#/analytics/' + encodeURIComponent(id), id]]} title={shown ? t('rm.title') : id} sub={t('rm.sub')} onBack={() => goBack('#/analytics')} backLabel={t('hdr.back')} />;
+  if (!shown) return <>{head}<RestrictedBox k="rs.rec" role={role} /></>;
+
+  const P = (k: keyof typeof RM_HEAD) => t(RM_HEAD[k]);
+  const cnt: Record<Tab, number | undefined> = { overview: undefined, opportunities: active.length, customers: custs.length, activities: acts.length };
+  const items = TABS.map((k): TabItem => (cnt[k] === undefined ? [k, t('rm.t.' + k)] : [k, t('rm.t.' + k), cnt[k] as number]));
+  const profile = (<>
+    {(card?.rows ?? []).map(([k, v]) => <DetailItem key={k} label={k}>{v}</DetailItem>)}
+    <DetailItem label={t('nav.customers')}>{custs.length}</DetailItem>
+    <DetailItem label={t('rm.activeOpps')}>{active.length}</DetailItem>
+  </>);
+  const certBody = certs.length ? certs.map((c) => (
+    <div key={c.id} className="c3a"><IconTile icon="workspace_premium" /><span className="m"><span className="fw6">{c.title}</span><span className="mut">{c.sub}</span><span className="mut">{t('pc.certU')} {dfmt(c.until, lang)}</span></span>
+      <Badge label={t(c.valid ? 'pc.cert.on' : 'pc.cert.off')} {...badgeProps('fixed', c.valid ? 'pc.cert.on' : 'pc.cert.off')} /></div>)) : <p className="mut">{t('rm.noCert')}</p>;
+  const panel = (
+    <DetailPanel label={t('rm.left')}
+      head={<div className="c3id"><div className="c3av">{initials(id)}</div><h2>{id}</h2><span className="c3sub">{card?.subtitle ?? t('role.rm.name')}</span></div>}
+      tabs={<Tabs items={[['profile', t('c3.lt.profile')], ['cert', t('pc.cert'), certs.length]]} active={lt} size="md" onChange={setLt} />}
+      body={lt === 'cert' ? certBody : profile} />);
+  const kpi = row ? (['opps', 'high', 'acts', 'done', 'over', 'eng', 'conv'] as const).map((k) => <DetailItem key={k} label={P(k)}>{row[k]}</DetailItem>) : null;
+  const body = tab === 'overview'
+    ? <Card title={t('rm.perf')} body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{kpi}{row ? <DetailItem label={P('rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />
+    : tab === 'opportunities'
+      ? <Card title={t('nav.opportunities')} body={<><OppMiniList list={oppList.shown} empty={t('rm.noOpps')} />{oppList.tail}</>} />
+      : tab === 'customers'
+        ? <Card title={t('nav.customers')} flush body={custs.length ? <Table minW={560} head={<><th>{t('tbl.customer')}</th><th>{t('det.seg')}</th><th className="num">{t('det.aum')}</th><th>{t('det.risk')}</th></>}
+          rows={<>{custs.map((c) => <tr key={c.id}><td><CustomerName name={c.name} id={c.id} /></td><td>{c.seg}</td><td className="num">{idr(c.aum, lang)}</td><td>{t('risk.' + c.risk)}</td></tr>)}</>} /> : <p className="mut">{t('rm.noCust')}</p>} />
+        : <Card title={t('nav.activities')} body={<>{actList.shown.length ? actList.shown.map((a) => <ActRow key={a.id} a={a} kicker={oTitle(D.OPPS[a.oi]!, lang)} />) : <p className="mut">{t('c3.noActs')}</p>}{actList.tail}</>} />;
+  const third = row ? (
+    <div className="card" aria-label={t('rm.right')}>
+      <C3Sec title={t('rm.money')}>
+        <div className="c3aum"><span className="fw6">{idr(row.aum, lang)}</span></div>
+        <DetailList layout="rows"><DetailItem label={P('est')}>{sheetMoney(row.est, lang)}</DetailItem><DetailItem label={P('bank')}>{sheetMoney(row.bank, lang)}</DetailItem></DetailList>
+        <div className="c3bar" role="img" aria-label={P('kora') + ' ' + row.kora + '%, ' + P('other') + ' ' + row.other + '%'}><i className="i-brand" style={{ flex: Math.max(row.kora, 0.0001) }} /><i className="i-neutral" style={{ flex: Math.max(row.other, 0.0001) }} /></div>
+        <div className="c3leg"><span><i className="i-brand" />{P('kora')}<span className="fw6">{row.kora}%</span></span><span><i className="i-neutral" />{P('other')}<span className="fw6">{row.other}%</span></span></div>
+      </C3Sec>
+      <C3Sec title={t('rm.upcoming')} n={acts.length}>{acts.length ? acts.slice(0, 3).map((a) => <ActRow key={a.id} a={a} />) : <p className="mut">{t('c3.noActs')}</p>}</C3Sec>
+    </div>) : null;
+  return <>{head}<DetailLayout panel={panel} third={third}><div className="c3tabs"><Tabs items={items} active={tab} size="md" variant="seg" onChange={(v) => setTab(v as Tab)} /></div>{body}</DetailLayout></>;
+}
