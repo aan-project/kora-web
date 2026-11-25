@@ -6,7 +6,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
-import { Card, DetailRow, GroupTitle } from '../../design-system/components/Card';
+import { Card, DetailRow, GroupTitle, PlainSection } from '../../design-system/components/Card';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Input, Textarea } from '../../design-system/components/Field';
 import { EmptyState, ErrorState, RetryButton } from '../../design-system/components/States';
@@ -69,7 +69,7 @@ function ThDrawer({ onClose }: { onClose: () => void }) {
   return (
     <Drawer title={t('pt.t')} size="md" id="pfthresholds" layer="l2" onClose={onClose}
       footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('pt.reset')} icon="restart_alt" type="outlined" intent="neutral" testid="pt-reset" onClick={() => { setRaw(str(PERF_DEFAULTS)); setSeen(new Set(PERF_TH_KEYS)); }} /><Button label={t('pt.apply')} testid="pt-apply" disabled={!th || !changed} onClick={go} /></>}>
-      <p className="mut">{t('pt.d')}</p>
+      <Alert intent="info" role="status" text={t('pt.d')} />
       {conflict ? <Alert intent="warning" text={t('pt.conf')} extra={<Button label={t('pf.ig.refresh')} size="sm" type="outlined" intent="neutral" testid="pt-refresh" onClick={refresh} />} /> : null}
       {PERF_TH_KEYS.map((k) => <Input key={k} id={'pt-' + k} label={t('pt.f.' + k)} req val={raw[k]} err={seen.has(k) && errs[k] ? t(errs[k] as string) : ''} hint={fill(t('pt.h'), { v: PERF_DEFAULTS[k] })} onChange={(v) => edit(k, v)} inputProps={{ inputMode: 'numeric' }} />)}
       <div className="sec"><GroupTitle text={t('pt.pv.t')} />
@@ -145,14 +145,14 @@ export function PerfSimHeading() {
 export function PerfRuleCard({ rule }: { rule: string }) {
   const { t } = usePrefs(), R = useRulesOptional(); if (!R || R.perf.unavailable) return null;
   const vs = R.perf.views.filter((v) => v.rule === rule); if (!vs.length) return null;
-  return <Card title={t('pf.rd.t')} body={<>
+  return <PlainSection title={t('pf.rd.t')} body={<Card title="" body={<>
     <p className="mut">{fill(t('pf.rd.d'), { m: R.perf.cfg.matureDays, n: R.perf.cfg.minSample })}</p>
     {vs.map((v) => <div className="sec" key={v.ver} data-testid={'pf-rd-' + rule + '-' + v.ver}>
       <DetailRow label={fill(t('pf.rd.v'), { v: v.ver })}><PerfBadge state={v.state} /> <span className="mut">{fill(t('pf.rd.n'), { h: v.window.hit, n: v.sample.hit })}</span></DetailRow>
       {v.enough ? <DetailRow label={t('pf.rd.m')}>{t('pf.c.eng')} {pct(v.ratio.engaged)} · {t('pf.c.conv')} {pct(v.ratio.converted)} · {t('pf.c.dis')} {pct(v.ratio.dismissed)}</DetailRow> : <DetailRow label={t('pf.rd.m')}><span className="mut">{t('pf.st.insufficient')}</span></DetailRow>}
       {v.state === 'review' ? <DetailRow label={t('pf.ig.why')}><ul className="cl">{crits(v, t).map((x) => <li key={x}>{x}</li>)}</ul></DetailRow> : null}
       <PerfIgnoreButton v={v} size="md" /></div>)}
-  </>} />;
+  </>} />} />;
 }
 
 /** Rule XS-09: the performance of the external mappings, with the same funnel, sample and flag as a rule. Renders nothing until an opportunity with an external signal is in the window. "Pause" switches the mapping off in Kora only. */
@@ -173,7 +173,7 @@ export function ExtPerfCard() {
       <td className="num">{cell(v.sample.expired, v.sample.hit, show)}</td><td className="num">{cell(v.sample.noResponse, v.sample.hit, show)}</td></tr>;
   });
   return <Card title={t('xs.pf.t')} body={<>
-    <p className="mut">{t('xs.pf.d')}</p>
+    <Alert intent="info" role="status" text={t('xs.pf.d')} />
     <Table minW={980} head={<><th>{t('xs.pf.map')}</th><th>{t('pf.c.st')}</th><th>{t('sr.th.ver')}</th><th className="num">{t('pf.c.hit')}</th><th className="num">{t('pf.c.n')}</th><th className="num">{t('pf.c.eng')}</th><th className="num">{t('pf.c.conv')}</th><th className="num">{t('pf.c.dis')}</th><th className="num">{t('pf.c.exp')}</th><th className="num">{t('pf.c.nr')}</th></>} rows={<>{rows}</>} />
   </>} />;
 }

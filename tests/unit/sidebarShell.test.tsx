@@ -62,7 +62,7 @@ describe('no topbar; the footer of the sidebar holds the global actions', () => 
 });
 
 describe('user menu', () => {
-  it('opens to the right of the sidebar and lists header with the 3 stats, My preferences, Activity history, the 4 roles and Sign out (no Profile entry)', () => {
+  it('opens to the right of the sidebar and lists header with the 3 stats, My profile (AV-06), My preferences, Activity history, the 4 roles and Sign out', () => {
     signIn('rm'); render(<Shell at="/home" />);
     expect(screen.queryByRole('menu', { name: 'User menu' })).toBeNull();
     fireEvent.click(screen.getByTestId('user'));
@@ -70,9 +70,9 @@ describe('user menu', () => {
     expect(m.className).toContain('upop'); expect(screen.getByTestId('user').getAttribute('aria-expanded')).toBe('true');
     expect(m.querySelector('.uh')!.textContent).toContain('Andi Wijaya'); expect(m.querySelector('.uh')!.textContent).toContain('andi.wijaya@kora-demo.id');
     expect(m.querySelectorAll('hr').length).toBe(3);   // Activity history | Help Center | Sign out | role switcher (NV-13)
-    for (const id of ['prefs-open', 'mylog', 'logout']) expect(within(m).getByTestId(id)).toBeTruthy();
-    expect(within(m).queryByTestId('profile-open')).toBeNull(); expect(within(m).queryByText(/^Profile$/)).toBeNull();      // the Profile button is gone
-    expect(Array.from(m.children).map((c) => c.className || c.tagName).slice(0, 7)).toEqual(['uhb', 'btn b-transparent i-neutral s-md', 'btn b-transparent i-neutral s-md', 'HR', 'btn b-transparent i-neutral s-md', 'HR', 'btn b-transparent i-neutral s-md danger']);   // NV-13: the divider, Help Center, the divider, Sign out come after the history   // header+stats, My preferences (directly, no divider), Activity history, divider, Sign out
+    for (const id of ['profile-open', 'prefs-open', 'mylog', 'logout']) expect(within(m).getByTestId(id)).toBeTruthy();
+    expect(within(m).queryByText(/^Profile$/)).toBeNull();   // the entry is called My profile (AV-06, owner 2026-11-26), and the header is not a button
+    expect(Array.from(m.children).map((c) => c.className || c.tagName).slice(0, 8)).toEqual(['uhb', 'btn b-transparent i-neutral s-md', 'btn b-transparent i-neutral s-md', 'btn b-transparent i-neutral s-md', 'HR', 'btn b-transparent i-neutral s-md', 'HR', 'btn b-transparent i-neutral s-md danger']);   // NV-13: the divider, Help Center, the divider, Sign out come after the history   // header+stats, My preferences (directly, no divider), Activity history, divider, Sign out
     const head = within(m).getByTestId('user-head');
     expect(head.tagName).toBe('DIV'); expect(head.getAttribute('role')).toBeNull(); expect(head.getAttribute('tabindex')).toBeNull(); expect(head.querySelector('.uh .ic')).toBeNull(); expect(head.querySelectorAll('.pfst .pfs').length).toBe(3);
     expect(within(m).queryByTestId('user-profile')).toBeNull(); expect(within(m).queryByRole('button', { name: 'Profile' })).toBeNull(); expect(within(m).queryByRole('menuitem', { name: 'Profile' })).toBeNull();

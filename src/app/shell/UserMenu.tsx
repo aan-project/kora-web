@@ -2,6 +2,10 @@
 // the demo role switcher, Sign out. Replaces the topbar's user button and role switcher. Prototype demonstration only: the role switcher is NOT production access control.
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../../design-system/components/Icon';
+import { Chip } from '../../design-system/components/Chip';
+import { certItems } from '../../domain/certs/certs.ts';
+import { useViewer } from '../../features/shared/UserName';
+import { dfmt } from '../../domain/data/format.ts';
 import { roleHas } from '../../domain/roles/access';
 import { profileNav } from '../../domain/roles/nav';
 import { usePrefs } from '../providers/PrefsProvider';
@@ -11,19 +15,21 @@ import { ProfStatsBlock } from '../../features/profile/ProfStatsView';
 import { RoleMenu, useRoleSwitch } from './RoleSwitcher';
 
 export interface UserMenuProps {
-  page: PageInfo; onSwitched: () => void; onPrefs: () => void; onMyLog: () => void; onLogout: () => void; noteam?: boolean;
+  page: PageInfo; onSwitched: () => void; onProfile: () => void; onPrefs: () => void; onMyLog: () => void; onLogout: () => void; noteam?: boolean;
   /** `top`: the avatar of the topbar of a tablet or a phone (rule SB-33); the menu opens under it. Default: the button of the sidebar footer. */
   variant?: 'side' | 'top';
 }
 
-export function UserMenu({ page, onSwitched, onPrefs, onMyLog, onLogout, noteam, variant = 'side' }: UserMenuProps) {
-  const { t } = usePrefs();
+export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogout, noteam, variant = 'side' }: UserMenuProps) {
+  const { t, prefs } = usePrefs(), lang = prefs.lang;
   const { sess, role } = useSession();
   const [open, setOpen] = useState(false);
   const [left, setLeft] = useState(0);
   const btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null);
   const rs = useRoleSwitch({ page, onSwitched, setOpen });
   const top = variant === 'top', name = sess?.name ?? '', ini = name.split(' ').map((w) => w[0]).join('');
+  const viewer = useViewer();
+  const certs = role === 'rm' ? certItems(viewer.name, lang).filter((c) => c.valid) : [];   // the active certifications of an RM (owner decision 2026-11-24); the other roles hold none
   const close = () => { setOpen(false); rs.clearErr(); };
   const toggle = () => {
     if (open) { close(); return; }
@@ -53,8 +59,10 @@ export function UserMenu({ page, onSwitched, onPrefs, onMyLog, onLogout, noteam,
           <div ref={pop} className={`pop upop${top ? ' upop-top' : ''}`} role="menu" aria-label={t('hdr.user')} style={top ? undefined : { left }}>
             <div className="uhb" data-testid="user-head">
               <span className="uh"><span className="av">{ini}</span><span className="uname"><span className="fw6">{name}</span><span className="sub">{sess?.email ?? ''}</span></span></span>
+              {certs.length ? <div className="chips" data-testid="user-certs" aria-label={t('pc.cert')}>{certs.map((c) => <Chip key={c.id} label={c.title} title={`${c.title} · ${c.sub} · ${t('pc.certU')} ${dfmt(c.until, lang)}`} />)}</div> : null}
               <ProfStatsBlock noteam={noteam} inline />
             </div>
+            <button type="button" className={item} role="menuitem" data-testid="profile-open" onClick={act(onProfile)}><Icon name="badge" />{t('hdr.profile')}</button>
             <button type="button" className={item} role="menuitem" data-testid="prefs-open" onClick={act(onPrefs)}><Icon name="tune" />{t('hdr.prefs')}</button>
             {roleHas(role, 'log.view.own') && <button type="button" className={item} role="menuitem" data-testid="mylog" onClick={act(onMyLog)}><Icon name="history" />{t('nav.mylog')}</button>}
             {profileNav(role).length ? <hr /> : null}

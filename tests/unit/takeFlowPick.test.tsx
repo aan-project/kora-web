@@ -30,7 +30,8 @@ const btns = (c: HTMLElement | Document, label: string) => qa<HTMLButtonElement>
 const takeBtn = (c: HTMLElement) => qa<HTMLButtonElement>(c, '.odcta button').find((b) => b.getAttribute('aria-label') === T('det.take'))!;
 const drawer = () => q(document, 'aside.drawer');
 // DS 1.69 (OP-03): Take Action first asks for a recommendation when none is selected. The old tests only need the Take drawer, so their opening step now also picks the first one and continues.
-const setDtv = (v: string) => setDt(document, 'tk-dt', v);
+const goStep = (n: number) => { fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#tk-steps .wz-b'))[n]!); };   // DK-32
+const setDtv = (v: string) => { goStep(1); setDt(document, 'tk-dt', v); };
 const hasPick = () => !!q(document, '#rp-drawer');
 const cont = () => btns(document, T('rpk.continue'))[0] ?? qa<HTMLButtonElement>(document, '#rp-drawer button').find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!;
 const cards = () => qa<HTMLButtonElement>(document, '#rp-drawer .rdc');
@@ -49,7 +50,7 @@ describe('Take Action without a selected recommendation', () => {
     expect(hasPick()).toBe(false); expect(drawer()?.getAttribute('aria-label')).toBe(T('take.title')); expect(q<HTMLInputElement>(document, '#tk-action').value.length).toBeGreaterThan(0); expect(drawer()?.textContent).toContain(T('rx.take.box')); expect(backBtn()).toBeTruthy();
     fireEvent.click(backBtn()!); await settle(0);
     expect(hasPick()).toBe(true); expect(cards()[chosen]!.getAttribute('aria-pressed')).toBe('true'); expect(cont().disabled).toBe(false);
-    fireEvent.click(cont()); await settle(0); setDtv('2099-01-01T08:00'); fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle();
+    fireEvent.click(cont()); await settle(0); setDtv('2099-01-01T08:00'); goStep(2); fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle();
     expect(drawer()?.textContent).toContain(T('take.doneT')); expect(drawer()?.textContent).toMatch(/ACT-\d{4}/);
   });
   it('Esc closes only the top drawer and cancelling after Back leaves no recommendation selected (the next Take Action asks again)', async () => {

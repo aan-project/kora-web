@@ -92,3 +92,24 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 ## 2.172.0 (2026-11-24): tampilan minggu di Activities (SM-06)
 - Komponen `WeekTimeline`, toggle Tabel/Minggu di toolbar Activities (hanya aktivitas RM yang login), contoh ketiga di halaman Day timeline. Golden: css-source (file `72-week-timeline.css`); canon `maskSchedule` menyembunyikan `#aview` sehingga golden markup Activities tetap hijau; jumlah kunci i18n 5537.
 - Visual baselines updated (2026-11-24): hanya 4 snapshot design-timeline-* (contoh minggu ditambah); dibuka dua. design badges/cards/hero/mobile phone, design alog dan perf-score-history berubah karena noise antialiasing yang sudah ada sebelumnya, tidak direkam ulang.
+- Drawer Take Action tiga langkah (2.174.0, DK-32, keputusan owner 2026-11-24, pengecualian atas DK-02 dan DK-04). Golden: `baseline/golden/take-action.json` diregenerasi dari komponen React (109 kasus, markup langkah pertama; sebelumnya dari oracle prototipe) dan `css-source.json` (hash baru: `07-layout.css`, `08-drawer.css`, `10-customer-360-three-panels.css`); jumlah kunci i18n 5545. Tes perilaku (unit dan e2e) memakai langkah lewat `#tk-steps` (`takeStep`, `takeConfirm`); `takeAction.spec` tidak lagi membandingkan tanggal awal dengan golden (hanya formatnya). Snapshot visual: tidak ada tangkapan Take Action di suite, tidak dijalankan.
+
+- 2026-11-25, DS 2.176.0: `baseline/golden/analytics.json`, field `view` of the cases that changed, re-recorded from the app because the jump rail of Analytics became tabs (AN-01, owner decision). Charts, head, drawer and chart options are untouched.
+
+- Visual baselines updated (2026-11-25, DS 2.176.0): the 4 snapshots "design principles" (desktop and phone, light and dark) re-recorded because the rules log grew (AN-01 and the rules of 2.173.0 to 2.175.0); opened design-principles-desktop-light. The other visual failures of the suite (design alog, design mobile, design hero, performance score history, VR-02 at 390) fail the same way at the commit before this work (dd6f0eb), so they are pre-existing and were not touched.
+
+- 2026-11-25, DS 2.177.0: `baseline/golden/analytics.json` (field `view`) and `baseline/golden/rules-cfg.json` (field `res.html` of the Activity log policy cases) re-recorded from the app because tab and section descriptions became info Alerts (CD-31, owner decision).
+
+- 2026-11-25, DS 2.178.0: `baseline/golden/brand.json`, `reports-view.json` and `rules-editor-view.json` re-recorded from the app (only the markup that changed) because the descriptions of sections became info Alerts on every page (CD-31, owner decision).
+
+- 2026-11-25, DS 2.179.0: new page `analytics/<rm>` (RD-01) and the View Detail button on the profile card of an RM (PC-07); no golden changed (the new key `rmd` and the route `analytics/<arg>` are outside the prototype goldens).
+
+- 2026-11-25, DS 2.181.0: `baseline/golden/css-source.json` (hash and length) recomputed after the CSS edits of TB-21 (`.srtabs` margin), `.sec` gap and TK-01 (no hardcoded colour or shadow).
+
+- 2026-11-25, DS 2.182.0: `baseline/golden/cust360.json` (page of the History tab), `cust360tabs.json` (tab bodies), `opp-detail.json` (detail html) and `rules-detail.json` (res.html) re-recorded from the app because the title of a card of a tab is above the card on the detail pages (CD-32, owner decision, option A). Rule tests DT-02, DT-06, DT-07, DT-09, DT-15, PD-12, DA-05 read the title from `.sect > .secth`.
+
+- Visual baselines updated (2026-11-25): 152 snapshots re-recorded for TB-21, `.sec` gap, TK-01 and CD-32 (owner decisions), see docs/visual-baseline-review.md (480 snapshots in tests/e2e/__screenshots__).
+
+- 2026-11-26, DS 2.183.0: `baseline/golden/css-source.json` recomputed (`.sect` gap 8px, `.sect-d` margin); the avatar menu has the item My profile (AV-06), so the rule tests AV-01, AV-02 and the sidebarShell menu test list it (owner decision).
+
+- Visual baselines updated (2026-11-26): 63 snapshots re-recorded for `.sect` gap 8px and AV-06 (owner decisions), see docs/visual-baseline-review.md.

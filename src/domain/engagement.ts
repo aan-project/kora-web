@@ -18,3 +18,13 @@ export function engOf(cid: string, D: SeedData, lang: Lang): EngRow[] {
   return out.sort((x, y) => y.date.localeCompare(x.date));
 }
 export const lastEng = (cid: string, D: SeedData, lang: Lang): string => { const e = engOf(cid, D, lang).filter((x) => !x.sched && x.date <= TODAY)[0]; return e ? e.date : ''; };
+
+// Demo only (owner 2026-11-24, LS-02): a long, older engagement history for three customers so the load-more of the Engagement tab can be shown. It lives outside the seed (the seed equals the prototype oracle) and outside engOf, so analytics, exports and the golden files do not move.
+const LONG = new Set(['CUS-0005', 'CUS-0008', 'CUS-0010']);
+const CH4 = ['phone', 'whatsapp', 'email', 'meeting'], ACT4 = ['eng.review', 'eng.checkin', 'eng.product', 'eng.service'], SUBJ4 = ['subj.rebalance', 'subj.maturity', 'subj.newprod', 'subj.service'], OUT5 = ['interested', 'need_info', 'no_response', 'follow_up', 'not_interested'];
+export function engLong(cid: string, lang: Lang): EngRow[] {
+  if (!LONG.has(cid)) return [];
+  const t = (k: string) => translate(lang, k), i = Number(cid.slice(-2)) % 7, base = Date.parse(TODAY + 'T00:00:00Z');
+  return Array.from({ length: 24 }, (_, k) => ({ date: new Date(base - (130 + k * 11 + i * 3) * 864e5).toISOString().slice(0, 10), ch: CH4[(k + i) % 4], act: t(ACT4[(k * 3 + i) % 4]), subj: t(SUBJ4[(k + i * 2) % 4]), out: OUT5[(k * 2 + i) % 5], fu: '', sched: false }));
+}
+export const engAll = (cid: string, D: SeedData, lang: Lang): EngRow[] => [...engOf(cid, D, lang), ...engLong(cid, lang)];

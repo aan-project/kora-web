@@ -2,7 +2,7 @@
 import { getDt, setDt } from './helpers/dt';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { pickIfAsked } from './helpers/take';
+import { pickIfAsked, takeConfirm, takeStep } from './helpers/take';
 
 type Case = { oid: string; role: string; lang: string; fx: string[]; set: Record<string, unknown>; sel: unknown; done: unknown; html: string };
 const golden = JSON.parse(readFileSync('baseline/golden/take-action.json', 'utf8')).cases as Case[];
@@ -22,17 +22,17 @@ test('the form opens prefilled exactly like the prototype', async ({ page }) => 
   const want = initial('OPP-0002').html;
   await expect(page.locator('aside.drawer')).toBeVisible();
   expect((await page.locator('#tk-action').inputValue()).length).toBeGreaterThan(0); await expect(page.locator('aside.drawer')).toContainText('Selected recommendation');
-  expect(await getDt(page, 'tk-dt')).toBe(want.match(/id="tk-dt"[^>]*value="([^"]*)"/)![1]);
+  void want; await takeStep(page, 1); expect(await getDt(page, 'tk-dt')).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);   // DK-32: the date is on step 2; the golden markup holds the first step only
 });
 
 test('Confirm Action creates the activity and shows the confirmation; a second one on the same channel is rejected', async ({ page }) => {
   await openAt(page, 'andi.wijaya', '#/opportunities/OPP-0002');
   const take = page.locator('.odcta').getByRole('button', { name: 'Take Action' });
-  await take.click(); await pickIfAsked(page); await setDt(page, 'tk-dt', '2099-01-01T08:00'); await page.getByRole('button', { name: 'Confirm Action' }).click();
+  await take.click(); await pickIfAsked(page); await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-01-01T08:00'); await takeConfirm(page);
   await expect(page.locator('aside.drawer')).toContainText('Action confirmed', { timeout: 10000 });
   await page.getByRole('button', { name: 'Close' }).first().click();
   await expect(page.locator('aside.drawer')).toHaveCount(0);
-  await take.click(); await pickIfAsked(page); await setDt(page, 'tk-dt', '2099-01-02T08:00'); await page.getByRole('button', { name: 'Confirm Action' }).click();
+  await take.click(); await pickIfAsked(page); await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-01-02T08:00'); await takeConfirm(page);
   await expect(page.locator('aside.drawer [role="alert"]')).toContainText('already exists', { timeout: 10000 });
   expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter((k) => !k.startsWith('kora.react.')))).toEqual([]);
 });
@@ -40,7 +40,7 @@ test('Confirm Action creates the activity and shows the confirmation; a second o
 test('an empty action is refused inline', async ({ page }) => {
   await openAt(page, 'andi.wijaya', '#/opportunities/OPP-0002');
   await page.locator('.odcta').getByRole('button', { name: 'Take Action' }).click(); await pickIfAsked(page);   // OP-03
-  await page.locator('#tk-action').fill(''); await page.getByRole('button', { name: 'Confirm Action' }).click();
+  await page.locator('#tk-action').fill(''); await takeConfirm(page);
   await expect(page.locator('aside.drawer')).toContainText('required');
   await expect(page.locator('aside.drawer')).not.toContainText('Action confirmed');
 });

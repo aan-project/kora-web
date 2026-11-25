@@ -137,7 +137,7 @@ describe('The candidates of a rule are a table with a drawer (DK-31)', () => {
 describe('Columns of the tab Products and the colours of the portfolio (DA-05, DA-06)', () => {
   const c = D.CUS.find((x) => new Set(portfolioOf(x, ctxOf()).map((h) => h.cat)).size >= 5 && heldIn(portfolioOf(x, ctxOf()), 'casa').length)!;
   const html = renderTab({ tab: 'products', name: 'products', role: 'sup', lang: 'en', id: c.id, fx: [], st: 'ok' } as never);
-  const headOf = (cat: ProductCat) => { const d = document.createElement('div'); d.innerHTML = html; const card = [...d.querySelectorAll('section.card')].find((x) => x.querySelector('h2')?.textContent === translate('en', 'pd.cat.' + cat)); return [...(card?.querySelectorAll('thead th') ?? [])].map((h) => h.textContent); };
+  const headOf = (cat: ProductCat) => { const d = document.createElement('div'); d.innerHTML = html; const card = [...d.querySelectorAll('section.sect')].find((x) => x.querySelector('.secth h2')?.textContent === translate('en', 'pd.cat.' + cat)); /* CD-32: the title is above the card */ return [...(card?.querySelectorAll('thead th') ?? [])].map((h) => h.textContent); };
   it('[DA-05] the classes with a market price have gain and loss columns, cash and deposits do not, and the date since is only where it says something', () => {
     const t = (k: string) => translate('en', k), cats = PRODUCT_CATS.filter((k) => heldIn(portfolioOf(c, ctxOf()), k).length);
     for (const k of cats) {

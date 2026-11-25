@@ -1,6 +1,7 @@
 // Data & Integration (rules DI-06, DI-07, owner decision 2026-10-27, P4): the five source systems with their status, last load, data age and freshness threshold, the controls of an Administrator,
 // and the read-only field mapping. Presentational: the state, the permission and the commands come from the page. Built from the design-system Card, Badge, Button and the simple table.
 import { useMemo } from 'react';
+import { Alert } from '../../design-system/components/Alert';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
@@ -60,9 +61,9 @@ export function IntegrationView({ rows, map, canAct, A, risk }: { rows: readonly
     <>
       <AnchorNav k="di" groups={[
       [t('di.t'), <Card key="di" title={t('di.t')} flush body={<Table minW={canAct ? 1040 : 640} head={head} rows={<>{body}</>} />} />],
-      [t('di.map.t'), <Card key="map" title={t('di.map.t')} body={<><p className="mut">{t('di.map.d')}</p><Table minW={640} head={<><th>{t('di.map.field')}</th><th>{t('di.data')}</th><th>{t('di.map.sf')}</th><th>{t('di.map.sys')}</th></>} rows={<>{mrows}</>} /></>} />],
+      [t('di.map.t'), <Card key="map" title={t('di.map.t')} body={<><Alert intent="info" role="status" text={t('di.map.d')} /><Table minW={640} head={<><th>{t('di.map.field')}</th><th>{t('di.data')}</th><th>{t('di.map.sf')}</th><th>{t('di.map.sys')}</th></>} rows={<>{mrows}</>} /></>} />],
       ...(risk ? [[t('di.rk.t'), <Card key="rk" title={t('di.rk.t')} body={<>
-        <p className="mut">{t('di.rk.d')}</p>
+        <Alert intent="info" role="status" text={t('di.rk.d')} />
         <Table minW={480} head={<><th>{t('di.rk.code')}</th><th>{t('di.rk.sys')}</th><th>{t('di.rk.level')}</th></>} rows={<>{risk.rows.map((r) => (
           <tr key={r.code} data-int-risk={r.code}>
             <td><span className="fw6">{r.code}</span></td>

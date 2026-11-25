@@ -5,15 +5,15 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.172.0
+checked: 2.183.0
 ---
 **Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
 
-1. Periksa tindakan yang direkomendasikan.
-2. Pilih **channel** (cara Anda menghubungi nasabah).
-3. Pilih **tanggal dan jam** (harus hari ini atau sesudahnya) dan **durasi** (30 menit untuk telepon, 60 untuk pertemuan; ubah bila perlu). Di bawah kolom itu Anda melihat hari Anda: aktivitas yang sudah ada dan, bila nasabah sudah punya jadwal, jadwal itu juga. Bila waktunya bertabrakan, peringatan menyebut apa yang bertabrakan dan menawarkan jam kosong berikutnya. Itu hanya peringatan: Anda tetap dapat menyimpan.
-4. Tambahkan **catatan** bila perlu.
-5. Tekan **Confirm Action**.
+Take Action adalah drawer dengan **tiga langkah**; langkahnya ada di kiri dan Anda dapat pindah ke langkah mana pun. **Lanjut** berpindah ke langkah berikutnya, **Kembali** mundur, dan **Confirm Action** ada di langkah terakhir. Langkah yang bermasalah menjadi merah.
+
+1. **Aksi**: periksa tindakan yang direkomendasikan, tulis apa yang akan Anda lakukan dan pilih **channel** (cara Anda menghubungi nasabah).
+2. **Jadwal**: pilih **tanggal dan jam** (harus hari ini atau sesudahnya) dan **durasi** (30 menit untuk telepon, 60 untuk pertemuan; ubah bila perlu). Di bawah kolom itu Anda melihat hari Anda: aktivitas yang sudah ada dan, bila nasabah sudah punya jadwal, jadwal itu juga. Bila waktunya bertabrakan, peringatan menyebut apa yang bertabrakan dan menawarkan jam kosong berikutnya. Itu hanya peringatan: Anda tetap dapat menyimpan. Di sini Anda juga memilih **ditugaskan kepada** siapa.
+3. **Tinjau**: periksa aksi, channel, waktu, dan orangnya; pensil di samping sebuah baris membawa Anda kembali ke langkahnya. Tambahkan **catatan** bila perlu, lalu tekan **Confirm Action**.
 
 Kora membuat sebuah **aktivitas** dan opportunity menjadi **In Progress**. Aktivitasnya ada di **Activities**.
 

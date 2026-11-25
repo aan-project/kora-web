@@ -75,7 +75,7 @@ test('theme, language, the stats header and My preferences work from the sidebar
   await expect(page.locator('.lgt button[lang="id"]')).toHaveAttribute('aria-pressed', 'true');
   await openUserMenu(page);
   await expect(page.locator('.upop .pfs')).toHaveCount(3);                       // the three role stats under the account name
-  await expect(page.getByTestId('profile-open')).toHaveCount(0);                  // no separate Profile button: the header is the way in
+  await expect(page.getByTestId('profile-open')).toHaveCount(1);                  // AV-06 (owner 2026-11-26): My profile is a menu item above My preferences; the header stays static
   await expect(page.locator('.upop div.uhb .uh')).toHaveCount(1); await expect(page.locator('.upop div.uhb .pfst')).toHaveCount(1);
   await page.keyboard.press('Escape');
   await openUserMenu(page);
@@ -118,7 +118,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { 
         overflowY: getComputedStyle(pop).overflowY, over: pop.scrollHeight - pop.clientHeight, popTop: pop.getBoundingClientRect().top, popBottom: pop.getBoundingClientRect().bottom,
       };
     });
-    expect(m.btns).toHaveLength(3);                                                    // My preferences, Activity history, Sign out
+    expect(m.btns).toHaveLength(4);                                                    // My profile (AV-06), My preferences, Activity history, Sign out
     for (const b of m.btns) expect(b).toBeGreaterThanOrEqual(36);                     // v1.65: no min-height any more (owner), so a button is its own s-md height (36px) and never squeezed (it was 20px at 720)
     expect(m.padL).toBe(m.roptPad);                                                    // same left padding as .ropt
     expect(m.pfst).toBeLessThanOrEqual(68.5);                                          // before: 93.4px (drawer); compact was about 60-65% (<= 65.4px); grid 4px (owner 2026-10-23): padding 8, lines 16 / 16 / 16 give 68px
@@ -134,14 +134,14 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { 
   });
 }
 
-test('the stats in the user menu are compact with an 8px radius (token), and the menu order is stats, prefs, history, sign out, role switcher', async ({ page }) => {
+test('the stats in the user menu are compact with an 8px radius (token), and the menu order is stats, profile, prefs, history, sign out, role switcher', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await start(page, 'rm');
   await openUserMenu(page);
   const st = await page.locator('.upop .pfs').first().evaluate((e) => ({ h: e.getBoundingClientRect().height, r: getComputedStyle(e).borderTopLeftRadius }));
   expect(st.h).toBeLessThan(80); expect(st.r).toBe('8px');
   const ids = await page.locator('.upop > *').evaluateAll((els) => els.map((e) => e.tagName === 'HR' ? 'hr' : e.classList.contains('uhb') ? 'head' : e.getAttribute('data-testid') ?? e.className));
-  expect(ids.slice(0, 8)).toEqual(['head', 'prefs-open', 'mylog', 'hr', 'user-help', 'hr', 'logout', 'hr']);   // NV-13
+  expect(ids.slice(0, 9)).toEqual(['head', 'profile-open', 'prefs-open', 'mylog', 'hr', 'user-help', 'hr', 'logout', 'hr']);   // NV-13
 });
 
 test('the user menu opens next to the sidebar and stays inside the viewport', async ({ page }) => {

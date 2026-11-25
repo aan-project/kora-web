@@ -39,7 +39,7 @@ describe('second revision 2026-11-09', () => {
   });
   it('[PD-12] the detail: title Product detail, name next to the logo, Availability card first in the right column, no select in Documents, Key information as split rows, the note under it, the period under the chart', () => {
     const c = detail('RDPT-D02', true);
-    expect(c.querySelector('h1')!.textContent).toBe('Product detail'); expect(c.querySelector('.c3m > .card.odp:first-child .odh h2')!.textContent).toBe('Fixed Income Fund D02'); expect(c.querySelector('.c3m > .card.odp .odh > .plg')).toBeTruthy(); expect(c.querySelector('.c3m > .card.odp .odh .odav')).toBeNull(); expect(c.querySelector('.c3m > .card.odp .odh .c3sub')!.textContent).toBe('RDPT-D02 · Manulife AM'); expect(c.querySelectorAll('.c3m > .card.odp .odbdg > *').length).toBe(3); expect([...c.querySelectorAll('.c3m > .card')].map((x) => x.querySelector('h2')?.textContent)).toContain('NAV per unit');   // PD-16: the cards are in the tab Overview, under the head and the tabs
+    expect(c.querySelector('h1')!.textContent).toBe('Product detail'); expect(c.querySelector('.c3m > .card.odp:first-child .odh h2')!.textContent).toBe('Fixed Income Fund D02'); expect(c.querySelector('.c3m > .card.odp .odh > .plg')).toBeTruthy(); expect(c.querySelector('.c3m > .card.odp .odh .odav')).toBeNull(); expect(c.querySelector('.c3m > .card.odp .odh .c3sub')!.textContent).toBe('RDPT-D02 · Manulife AM'); expect(c.querySelectorAll('.c3m > .card.odp .odbdg > *').length).toBe(3); expect([...c.querySelectorAll('.c3m .sect > .secth')].map((x) => x.querySelector('h2')?.textContent)).toContain('NAV per unit');   // CD-32: the title is above the card;   // PD-16: the cards are in the tab Overview, under the head and the tabs
     const cards = [...c.querySelectorAll('.odside > .card')].map((x) => x.querySelector('h2')!.textContent); expect(cards).toEqual(['Availability', 'Documents', 'Disclaimers']); expect(c.querySelector('.c3l .card h2')!.textContent).toBe('Key information');   // PD-16 (owner 2026-11-23): Key information is the left column; PD-14: Documents
     const av = c.querySelector('.odside > .card')!; expect(av.querySelector('.dl-row')!.textContent).toContain('Available for recommendation'); expect(av.querySelector('input[role="switch"]#pd-avail')).toBeTruthy();
     const docs = c.querySelectorAll('.odside > .card')[1]!; expect(docs.querySelectorAll('select').length).toBe(0); expect(docs.querySelectorAll('.li').length).toBe(4); expect(docs.querySelectorAll('.li button[aria-expanded="false"]').length).toBeGreaterThan(0);
@@ -48,9 +48,10 @@ describe('second revision 2026-11-09', () => {
     expect(key.textContent).toContain('Early redemption fee'); expect(key.textContent).toContain('Subscription fee'); expect(key.textContent).not.toContain('Issuer');
     const hd = c.querySelector('.c3m > .card.odp')!; expect(hd.lastElementChild!.className).toBe('odnx none'); expect(hd.lastElementChild!.querySelector('.mut')!.textContent).toMatch(/^Synced 03 Oct 2026 from the /); expect(hd.querySelector('.odh .m')!.textContent).not.toContain('Synced');
     expect(css).toContain('.odh .m{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}'); expect(css).toContain('.odh .c3sub{overflow-wrap:anywhere}'); expect(css).toMatch(/\.dl-row>div\{min-width:0;overflow-wrap:anywhere;/);
-    const trend = [...c.querySelectorAll('.card')].find((x) => x.querySelector('h2')!.textContent === 'NAV per unit')!; expect(trend.querySelector('.ch [role="radiogroup"], .ch .seg')).toBeNull(); expect(trend.querySelector('.cb [aria-label="Period"], .cb .segt, .cb [role="radiogroup"]')).toBeTruthy();
+    const trend = [...c.querySelectorAll('.sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'NAV per unit')!;   // CD-32: the title is above the card
+     expect(trend.querySelector('.ch [role="radiogroup"], .ch .seg')).toBeNull(); expect(trend.querySelector('.cb [aria-label="Period"], .cb .segt, .cb [role="radiogroup"]')).toBeTruthy();
     fireEvent.click([...c.querySelectorAll('.c3m [role="tab"]')].find((x) => x.textContent!.startsWith('Composition'))!);   // PD-16: the composition is on its own tab
-    const comp = [...c.querySelectorAll('.card')].find((x) => x.querySelector('h2')!.textContent === 'Portfolio composition')!; expect(comp.querySelector('.cb.flush .pc2')!.children.length).toBe(2); expect(comp.querySelector('.pdtop table')).toBeTruthy(); expect(comp.querySelector('.pcf')!.textContent).toContain('As of');
+    const comp = [...c.querySelectorAll('.sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Portfolio composition')!; /* CD-32 */ expect(comp.querySelector('.cb.flush .pc2')!.children.length).toBe(2); expect(comp.querySelector('.pdtop table')).toBeTruthy(); expect(comp.querySelector('.pcf')!.textContent).toContain('As of');
     cleanup(); const o = detail('RDPT-D02', false); expect(o.querySelector('#pd-avail')).toBeNull(); expect(o.querySelector('.odside > .card .bdg')).toBeTruthy();
   });
   it('[WG-02] the header of a card has 16px padding', () => {
@@ -64,8 +65,8 @@ describe('second revision 2026-11-09', () => {
   it('[TB-20] the last word is not cut while the box has room: its cap is the whole box, not half of it (a name that fits is shown whole)', () => {
     expect(css).toMatch(/\.mid-e\{flex:none;max-width:100%;/); expect(css).not.toMatch(/\.mid-e\{[^}]*max-width:50%/);
   });
-  it('[TB-21] the tabs of every list page are in .srtabs, 8px under; the tabs of Key information are segmented', () => {
-    expect(css).toContain('.srtabs{margin-bottom:8px}');
+  it('[TB-21] the tabs of every list page are in .srtabs, with no margin under them (owner 2026-11-25); the tabs of Key information are segmented', () => {
+    expect(css).not.toMatch(/\.srtabs\{[^}]*margin-bottom/);
     for (const f of ['admin/UsersView', 'rules/RulesListView', 'products/ProductsView']) expect(readFileSync('src/features/' + f + '.tsx', 'utf8')).toContain('className="srtabs"');
     expect(readFileSync('src/features/activities/ActListView.tsx', 'utf8')).not.toContain('<Tabs');   // Activities has no tabs since 2.46: one list, the status cards narrow it
     expect(readFileSync('src/features/products/ProductDetailView.tsx', 'utf8')).toContain('variant="seg" size="sm" onChange={setKt}');

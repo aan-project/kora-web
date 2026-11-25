@@ -181,3 +181,14 @@ describe('third text of a card [DR-11]', () => {
     expect(css).toMatch(/\.pv>\.li>\.x \.mut\{color:var\(--color-text-tertiary\)\}/);
   });
 });
+
+describe('[PD-08] the composition by asset uses the colours of the asset classes of Customer 360 (owner 2026-11-25)', () => {
+  it('equity is warning, government bond brand, cash cyan, money market success, corporate bond secondary, and no two parts of a bar share a colour', async () => {
+    const { ASSET_INT } = await import('../../../src/features/products/charts');
+    expect(ASSET_INT).toEqual({ equity: 'warning', moneymarket: 'success', govbond: 'brand', corpbond: 'secondary', cash: 'cyan' });
+    const parts = [{ k: 'govbond', pct: 40 }, { k: 'equity', pct: 35 }, { k: 'corpbond', pct: 20 }, { k: 'cash', pct: 5 }] as never;
+    const o = stackOptions({} as never, (n: string) => n, parts, (k) => k, true) as { colors: string[] };
+    expect(o.colors).toEqual(['--color-surface-brand-default', '--color-surface-warning-default', '--color-surface-secondary-default', '--color-surface-cyan-default']);
+    expect(new Set(o.colors).size).toBe(o.colors.length);
+  });
+});

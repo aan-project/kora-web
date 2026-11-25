@@ -63,11 +63,11 @@ describe('shell and sidebar', () => {
 
 describe('avatar menu', () => {
   const open = () => { signIn('rm'); render(<Shell at="/home" />); fireEvent.click(screen.getByTestId('user')); return screen.getByRole('menu', { name: 'User menu' }); };
-  it('[AV-01] [NV-13] order: header with the three stats, My preferences, Activity history, divider, Help Center, divider, Sign out, divider, role switcher', () => {
+  it('[AV-01] [NV-13] order: header with the three stats, My profile (AV-06), My preferences, Activity history, divider, Help Center, divider, Sign out, divider, role switcher', () => {
     const m = open(); const kids = Array.from(m.children);
     expect(kids[0]!.classList.contains('uhb')).toBe(true);
-    expect(kids.slice(1, 3).map((c) => c.getAttribute('data-testid'))).toEqual(['prefs-open', 'mylog']);
-    expect(kids[3]!.tagName).toBe('HR'); expect(kids[4]!.getAttribute('data-testid')).toBe('user-help'); expect(kids[5]!.tagName).toBe('HR'); expect(kids[6]!.getAttribute('data-testid')).toBe('logout'); expect(kids[7]!.tagName).toBe('HR'); expect(kids[8]!.classList.contains('rh')).toBe(true);
+    expect(kids.slice(1, 4).map((c) => c.getAttribute('data-testid'))).toEqual(['profile-open', 'prefs-open', 'mylog']);
+    expect(kids[4]!.tagName).toBe('HR'); expect(kids[5]!.getAttribute('data-testid')).toBe('user-help'); expect(kids[6]!.tagName).toBe('HR'); expect(kids[7]!.getAttribute('data-testid')).toBe('logout'); expect(kids[8]!.tagName).toBe('HR'); expect(kids[9]!.classList.contains('rh')).toBe(true);
     expect(m.querySelectorAll('hr').length).toBe(3);
   });
   it('[AV-02] the header (avatar, name, email, three stats) is a static block: no button, role, tabindex, chevron or handler, and no Profile entry exists', () => {
@@ -75,6 +75,11 @@ describe('avatar menu', () => {
     expect(h.tagName).toBe('DIV'); expect(h.getAttribute('role')).toBeNull(); expect(h.getAttribute('tabindex')).toBeNull(); expect(h.querySelector('button, a, .ic')).toBeNull();
     expect(h.querySelectorAll('.pfst .pfs').length).toBe(3); fireEvent.click(h); expect(screen.queryByRole('dialog')).toBeNull();
     expect(within(m).queryByTestId('user-profile')).toBeNull(); expect(within(m).queryByText(/^Profile$/)).toBeNull();
+  });
+  it('[AV-06] My profile is above My preferences and opens a drawer with the detail of the signed-in person', () => {
+    const m = open(); const ids = Array.from(m.children).map((c) => c.getAttribute('data-testid'));
+    expect(ids.indexOf('profile-open')).toBeGreaterThan(0); expect(ids.indexOf('profile-open')).toBe(ids.indexOf('prefs-open') - 1);
+    fireEvent.click(within(m).getByTestId('profile-open')); expect(screen.getByTestId('mp-head')).toBeTruthy(); expect(screen.getByRole('dialog', { name: 'My profile' })).toBeTruthy();
   });
   it('[AV-03] the menu buttons have no min-height override and the stat cards use the card radius token', () => {
     expect(rules(css, '.pop.upop>.btn').join(';')).not.toContain('min-height'); expect(css).not.toContain('--row-h');

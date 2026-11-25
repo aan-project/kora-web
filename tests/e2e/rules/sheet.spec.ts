@@ -1,7 +1,7 @@
 // Rule guards (browser): the customer briefing (SH-01; owner decision 2026-11-23). 1440 and 390. A failing test is a broken rule: do not weaken it.
 import { expect, test, type Page } from '@playwright/test';
 import { setDt } from '../helpers/dt';
-import { pickIfAsked } from '../helpers/take';
+import { pickIfAsked, takeConfirm, takeStep } from '../helpers/take';
 
 async function open(page: Page, vp: { width: number; height: number }, hash: string) {
   const errs: string[] = []; page.on('pageerror', (e) => errs.push(String(e)));
@@ -26,7 +26,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
 test('[SH-01] Confirm Action makes the briefing email to the RM and the Branch Manager, with the password in the body', async ({ page }) => {
   const errs = await open(page, { width: 1440, height: 900 }, '#/opportunities/OPP-0002');
   await expect(page.locator('.odcta').getByRole('button', { name: 'Take Action' })).toBeVisible({ timeout: 20000 });
-  await page.locator('.odcta').getByRole('button', { name: 'Take Action' }).click(); await pickIfAsked(page); await setDt(page, 'tk-dt', '2099-03-01T08:00'); await page.getByRole('button', { name: 'Confirm Action' }).click();
+  await page.locator('.odcta').getByRole('button', { name: 'Take Action' }).click(); await pickIfAsked(page); await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-03-01T08:00'); await takeConfirm(page);
   const dr = page.locator('aside.drawer'); await expect(dr).toContainText('Action confirmed', { timeout: 15000 }); await expect(dr).toContainText('Briefing sent to');
   await dr.getByRole('button', { name: 'View email' }).click();
   const mail = page.locator('aside.drawer').last(); await expect(mail).toContainText('[CONFIDENTIAL]'); await expect(mail).toContainText('The password of the files is:'); await expect(mail).toContainText('Cc'); await expect(mail).toContainText('.pdf');

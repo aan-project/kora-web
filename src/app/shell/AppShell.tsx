@@ -1,9 +1,10 @@
 // Signed-in shell (prototype shellView/SideNav/mobileNav/restrictedView/roleNoteView/tipCard). Since DS 1.58 there is no topbar: the sidebar footer holds quick access, language, theme
 // and the user menu (profile, preferences, activity history, demo role switcher, sign out); brand logos come from Branding (Logo components).
 // Prototype demonstration only: NOT production access control.
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { PrefsDrawer } from '../../features/profile/ProfileDrawers';
+import { MyProfileDrawer } from '../../features/profile/MyProfileDrawer';
 import { QaButton } from '../../scenarios/QaPanel';
 import { Topbar, useMediaQuery } from './Topbar';
 import { UserMenu } from './UserMenu';
@@ -124,7 +125,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const { t, prefs, setPref } = usePrefs();
   const { role, roleNote, clearRoleNote } = useSession();
   const [mnav, setMnav] = useState(false);
-  const [drawer, setDrawer] = useState<null | 'prefs'>(null);
+  const [drawer, setDrawer] = useState<null | 'prefs' | 'profile'>(null);
   const { signOut } = useSession(), log = useLogOptional();
   const veil = useVeil();
   const navigate = useNavigate();
@@ -140,6 +141,8 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const [still, setStill] = useState<'ptr' | 'kbd' | false>(false);   // right after the edge button collapsed it, the hover / focus-within rule must not expand it again: until the pointer (mouse) or the focus (keyboard) leaves it
   const { sidebarMode } = usePrefs();
   const detail = isDetailPage(page), here0 = pageRouteId(page), narrow = typeof innerWidth === 'number' && innerWidth < 1100;
+  // NV-04 (owner decision 2026-11-24): every page, reached by a link or by Back, opens at the top. Scroll restoration is manual (navHistory.ts), the route change does the scroll.
+  useLayoutEffect(() => { window.scrollTo?.(0, 0); }, [here0]);
   const [ov, setOv] = useState<{ at: string; coll: boolean } | null>(null);
   const coll = detail ? (ov?.at === here0 ? ov.coll : true) : sidebarMode === 'collapsed' ? true : sidebarMode === 'expanded' ? false : narrow;
   useEffect(() => { setStill(false); setOv(null); }, [here0]);   // the override ends with the route (the key check above already hides a stale one in the first render)
@@ -178,7 +181,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const qaItem = sc ? <button type="button" role="menuitem" className="btn b-transparent i-neutral s-md" data-testid="qa-open-hd" aria-label={t('qa.btn') + (sc.active.size ? ' (' + sc.active.size + ')' : '')} onClick={sc.openPanel}><Icon name="bug_report" />{t('qa.btn')}{sc.active.size ? <Chip label={sc.active.size > 9 ? '9+' : String(sc.active.size)} selected hidden /> : null}</button> : null;
   const utilAll: [PanelItem, ReactNode][] = [['lang', langNode], ['theme', themeNode], ['notif', notifNode], ['qa', qaNode]];
   const sbUtil = utilAll.filter(([k, n]) => !inTb(k) && n), vis = sbUtil.slice(0, 3), more = sbUtil.slice(3);   // more than three items: the first three stay, the rest are in the more menu (rule PP-02)
-  const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} page={page} noteam={noteam} onSwitched={() => setDrawer(null)} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
+  const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} page={page} noteam={noteam} onSwitched={() => setDrawer(null)} onProfile={() => setDrawer('profile')} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
     onLogout={() => { veil.run('veil.out', () => { log?.write({ cat: 'auth', a: 'logout' }); signOut(); }); }} />;
   return (
     <div className={`shell${coll ? ' coll' : ''}${still && coll ? ' nohov' : ''}${mnav ? ' mnav' : ''}`}>
@@ -197,6 +200,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
         </div>
       </aside>
       {drawer === 'prefs' && <PrefsDrawer onClose={() => setDrawer(null)} />}
+      {drawer === 'profile' && <MyProfileDrawer onClose={() => setDrawer(null)} />}
       <MobileNav role={role} cur={page.route} open={mnav} setOpen={setMnav} />
       <div className="mn">
         {below ? (

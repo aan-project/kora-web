@@ -80,12 +80,14 @@ describe('filters and hand-offs', () => {
   });
   it('team table "Opportunities" hands the RM to the Opportunities list', async () => {
     const { container } = await mount('sup');
+    fireEvent.click(qa<HTMLButtonElement>(container, '[role="tab"]').find((x) => (x.textContent || '').trim() === T('an.tbl'))!);   // AN-01: the team table is the last tab
     const b = qa<HTMLButtonElement>(container, 'tbody button').find((x) => (x.textContent || '').trim() === T('nav.opportunities'));
     expect(b).toBeTruthy(); fireEvent.click(b!);
     expect(location.hash).toBe('#/opportunities'); expect(peekOppSeed()!.f!.rm).toBeTruthy();
   });
   it('team table "Customers" hands the RM to the Customers list', async () => {
     const { container } = await mount('sup');
+    fireEvent.click(qa<HTMLButtonElement>(container, '[role="tab"]').find((x) => (x.textContent || '').trim() === T('an.tbl'))!);   // AN-01: the team table is the last tab
     const b = qa<HTMLButtonElement>(container, 'tbody button').find((x) => (x.textContent || '').trim() === T('nav.customers'));
     fireEvent.click(b!);
     expect(location.hash).toBe('#/customers'); expect(peekCustSeed()!.f!.rm).toBeTruthy(); expect(peekActSeed()).toBeNull();

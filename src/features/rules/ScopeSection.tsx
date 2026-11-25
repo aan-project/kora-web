@@ -17,6 +17,7 @@ import { SR_ENUM, SR_MAXA, SR_MAXB, srBillion, srCatalog, srDV, srFld, srFmtCur,
 import { fill } from '../../i18n/fill.ts';
 import { useIntegration } from '../integration/useIntegration';
 import { Fld } from '../shared/Fld';
+import { Alert } from '../../design-system/components/Alert';
 
 export interface ScopeActions {
   onKind(k: string): void; onAdd(tg: SrTg): void; onDel(tg: SrTg, id: string): void; onField(tg: SrTg, id: string, f: string): void; onOp(tg: SrTg, id: string, op: string): void; onVal(tg: SrTg, id: string, key: 'v' | 'v2', raw: string): void;
@@ -108,21 +109,21 @@ export function ScopeSection({ S, E, sh, A }: { S: SrEditorState; E: Errs; sh: b
   const em = (k: string | undefined): ReactNode => (sh && k ? <span className="hlp">{t(k)}</span> : null);
   const kinds: (readonly [string, string])[] = [['', t('sr.sc.perC')], ...SCOPE_KINDS.map((k) => [k, t('sr.sc.k.' + k)] as const)];
   const per = <Card title={t('sr.sc.t')} body={<>
-    <p className="mut">{t('sr.sc.d')}</p>
+    <Alert intent="info" role="status" text={t('sr.sc.d')} />
     <Fld label={t('sr.sc.per')} err={sh && E.scope && !E.scope.startsWith('sr.v.any') ? E.scope : ''} req><Select opts={kinds} val={sc ? sc.kind : ''} size="md" aria={t('sr.sc.per')} onChange={A.onKind} /></Fld>
     <p className="mut">{t('sr.sc.warn')}</p>
     {sc ? <><div className="sec"><span className="fw6">{t('sr.sc.ent.t')}</span><span className="mut">{t('sr.sc.ent.d')}</span></div><Conds C={C} tg={{ w: 'scope' }} tree={sc.tree} /></> : null}</>} />;
   if (!sc) return per;
   const rels = Object.keys(ENT_RELS[sc.kind as keyof typeof ENT_RELS] ?? {});
   const relCard = <Card title={t('sr.sc.rel.t')} actions={<Button label={t('sr.sc.rel.add')} icon="add" type="outlined" intent="neutral" size="sm" disabled={blocks.length >= SR_MAXB || !rels.length} onClick={A.onBlockAdd} />} body={<>
-    <p className="mut">{t('sr.sc.rel.d')}</p>{em(E.rb?.['*'])}
+    <Alert intent="info" role="status" text={t('sr.sc.rel.d')} />{em(E.rb?.['*'])}
     {blocks.length ? blocks.map((b, i) => <div className="sec" key={b.id} data-block={b.id}><div className="rw"><span className="fw6">{fill(t('sr.sc.rel.n'), { n: i + 1 })}</span>
       <Select opts={rels.map((r) => [r, t('sr.sc.r.' + r)] as const)} val={b.rel} size="md" aria={t('sr.sc.rel.pick')} onChange={(v) => A.onBlockRel(b.id, v)} /><span className="sp" />
       <Button icon="delete_outline" type="transparent" intent="danger" size="sm" aria={fill(t('sr.sc.rel.rm'), { n: i + 1 })} onClick={() => A.onBlockDel(b.id)} /></div>
       {em(E.rb?.[b.id])}<Conds C={C} tg={{ w: 'block', id: b.id }} tree={b.tree} /></div>) : <p className="mut">{t('sr.sc.rel.none')}</p>}</>} />;
   const lvOpts = (): (readonly [string, string])[] => [['customer', t('sr.sc.l.customer')], ['scope', t('sr.sc.l.scope')], ...rels.map((r) => ['block:' + r, t('sr.sc.l.block') + ' · ' + t('sr.sc.r.' + r)] as const)];
   const anyCard = <Card title={t('sr.sc.any.t')} actions={<Button label={t('sr.sc.any.add')} icon="add" type="outlined" intent="neutral" size="sm" disabled={any.length >= SR_MAXA} onClick={A.onAnyAdd} />} body={<>
-    <p className="mut">{t('sr.sc.any.d')}</p>{em(E.any?.['*'])}
+    <Alert intent="info" role="status" text={t('sr.sc.any.d')} />{em(E.any?.['*'])}
     {any.length ? any.map((a, i) => <div className="sec" key={a.id} data-branch={a.id}><div className="rw"><span className="fw6">{fill(t('sr.sc.any.n'), { n: i + 1 })}</span>
       <Select opts={lvOpts()} val={a.lv === 'block' ? 'block:' + (a.rel ?? '') : a.lv} size="md" aria={t('sr.sc.any.lv')} onChange={(v) => (v.startsWith('block:') ? A.onAnyLv(a.id, 'block', v.slice(6)) : A.onAnyLv(a.id, v))} /><span className="sp" />
       <Button icon="delete_outline" type="transparent" intent="danger" size="sm" aria={fill(t('sr.sc.any.rm'), { n: i + 1 })} onClick={() => A.onAnyDel(a.id)} /></div>

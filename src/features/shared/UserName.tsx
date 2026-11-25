@@ -17,6 +17,7 @@ import { certItems } from '../../domain/certs/certs.ts';
 import { dfmt } from '../../domain/data/format.ts';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
 import { productLogo } from '../products/issuerLogo';
+import { inScope } from '../../domain/roles/access.ts';
 import { ROLES } from '../../domain/roles/roles.ts';
 import { srActor } from '../../domain/rules/workflow.ts';
 import { translate, type Lang } from '../../i18n';
@@ -47,7 +48,8 @@ export function useUserCard(name: string, role?: string): ProfileCardData | null
   const side = f.certs ? { title: t('pc.cert'), items: certItems(f.name, lang).map((c) => ({ icon: 'workspace_premium', title: c.title, sub: c.sub, rows: [
     [t('users.status'), <Badge key="s" label={t(c.valid ? 'pc.cert.on' : 'pc.cert.off')} {...badgeProps('fixed', c.valid ? 'pc.cert.on' : 'pc.cert.off')} />] as Row,
     [t('pc.certU'), dfmt(c.until, lang)] as Row] })) } : undefined;
-  return { name: f.name, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows, ...(side ? { side } : {}) };
+  const toPage = f.roleKey === 'rm' && !!side && inScope(viewer.role, f.name, viewer.name, {}, ROLES[viewer.role].an);   // rule PC-07: the card of an RM has the button View Detail for the viewers who may open the page of that RM (RD-01)
+  return { name: f.name, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows, ...(side ? { side } : {}), ...(toPage ? { action: { label: t('pc.view'), href: '#/analytics/' + encodeURIComponent(f.name) } } : {}) };
 }
 
 /** `role`: the role written next to the name when it is known (a role key); the directory wins. A name that is not a user (a dash, "unassigned", a customer) stays plain text. */

@@ -32,9 +32,11 @@ const takeBtn = (c: HTMLElement) => qa<HTMLButtonElement>(c, '.odcta button').fi
 const drawer = () => q(document, 'aside.drawer');
 // DS 1.69 (OP-03): Take Action first asks for a recommendation when none is selected. The old tests only need the Take drawer, so their opening step now also picks the first one and continues.
 const openTake = async (c: HTMLElement) => { fireEvent.click(takeBtn(c)); await settle(0); if (q(document, '#rp-drawer')) { fireEvent.click(qa(document, '#rp-drawer .rdc')[0]!); fireEvent.click(btns(document, T('rpk.continue'))[0]!); await settle(0); } };
-const confirm = async () => { fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle(); };
+// DK-32: Take Action is a drawer of three steps; a field is on its step and Confirm is on the last one
+const goStep = (n: number) => { fireEvent.click(qa<HTMLButtonElement>(document, '#tk-steps .wz-b')[n]!); };
+const confirm = async () => { goStep(2); fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle(); };
 // a time slot nobody holds, so the save is not rejected as a conflict
-const setDtv = (v: string) => setDt(document, 'tk-dt', v);
+const setDtv = (v: string) => { goStep(1); setDt(document, 'tk-dt', v); };
 
 describe('open and validate', () => {
   it('Take Action opens the drawer prefilled from the opportunity; Cancel closes it', async () => {
@@ -80,25 +82,24 @@ describe('save', () => {
 describe('scenarios', () => {
   for (const [sc, key] of [['t-conflict', 'tk.err.conflict'], ['t-assign', 'tk.err.assign'], ['t-duplicate', 'tk.err.duplicate']] as const) {
     it(`${sc}: the error alert shows and the input is kept`, async () => {
-      const { container } = await mount('rm', { id: 'OPP-0002', active: [sc] }); await openTake(container); setDtv('2099-01-03T08:00');
-      const before = q<HTMLInputElement>(document, '#tk-action').value; await confirm();
-      expect(drawer()?.textContent).toContain(translate('en', key).split('{')[0]!); expect(q<HTMLInputElement>(document, '#tk-action').value).toBe(before);
+      const { container } = await mount('rm', { id: 'OPP-0002', active: [sc] }); await openTake(container); const before = q<HTMLInputElement>(document, '#tk-action').value; setDtv('2099-01-03T08:00'); await confirm();
+      expect(drawer()?.textContent).toContain(translate('en', key).split('{')[0]!); goStep(0); expect(q<HTMLInputElement>(document, '#tk-action').value).toBe(before);
     });
   }
   it('t-timeout: error with Retry; Retry heals the scenario and saves', async () => {
     const { container } = await mount('rm', { id: 'OPP-0002', active: ['t-timeout'] }); await openTake(container); setDtv('2099-01-04T08:00');
-    fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle(4000);
+    goStep(2); fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle(4000);
     expect(drawer()?.textContent).toContain(T('tk.err.timeout')); fireEvent.click(btns(document, T('state.retry'))[0]!); await settle(4000);
     expect(drawer()?.textContent).toContain(T('take.doneT'));
   });
   it('t-forbidden: the alert shows and Confirm is disabled', async () => {
-    const { container } = await mount('rm', { id: 'OPP-0002', active: ['t-forbidden'] }); await openTake(container);
+    const { container } = await mount('rm', { id: 'OPP-0002', active: ['t-forbidden'] }); await openTake(container); goStep(2);
     expect(drawer()?.textContent).toContain(T('tk.err.forbidden')); expect(btns(document, T('take.confirm'))[0]!.disabled).toBe(true);
   });
   it('t-missing / t-date applied while the drawer is open mark the field invalid', async () => {
     const { container } = await mount('rm', { id: 'OPP-0002' }); await openTake(container);
     await act(async () => { activate!('t-missing'); }); await settle(); expect(drawer()?.textContent).toContain(T('v.req'));
-    await act(async () => { activate!('t-date'); }); await settle(); expect(drawer()?.textContent).toContain(T('v.date'));
+    await act(async () => { activate!('t-date'); }); await settle(); goStep(1); expect(drawer()?.textContent).toContain(T('v.date'));
   });
 });
 
@@ -121,9 +122,9 @@ describe('recommendation flow', () => {
 
 describe('who can take action', () => {
   it('a supervisor can choose the assignee among the team; an RM cannot change it', async () => {
-    const a = await mount('sup', { id: 'OPP-0003' }); await openTake(a.container);
+    const a = await mount('sup', { id: 'OPP-0003' }); await openTake(a.container); goStep(1);
     const sel = q<HTMLSelectElement>(document, 'select[aria-label="' + T('take.rm') + '"]'); expect(sel.disabled).toBe(false); expect(sel.options.length).toBeGreaterThan(1); cleanup();
-    const b = await mount('rm', { id: 'OPP-0002' }); await openTake(b.container);
+    const b = await mount('rm', { id: 'OPP-0002' }); await openTake(b.container); goStep(1);
     expect(q<HTMLSelectElement>(document, 'select[aria-label="' + T('take.rm') + '"]').disabled).toBe(true);
   });
   it('an expired opportunity cannot be taken', async () => { const { container } = await mount('rm', { id: 'OPP-0002', active: ['d-expired'] }); expect(takeBtn(container).disabled).toBe(true); });

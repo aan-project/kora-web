@@ -1,6 +1,6 @@
 // Analytics (prototype anView / AChart / pageHead('analytics')). Presentational: state and actions come in as props.
 // Markup equals the prototype (golden: baseline/golden/analytics.json); charts are the ApexChart adapter, so the library is created in an effect.
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { ApexChart } from '../../design-system/adapters/ApexChart';
@@ -10,7 +10,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { Select } from '../../design-system/components/Controls';
-import { AnchorNav } from '../../design-system/components/AnchorNav';
+import { Tabs } from '../../design-system/components/Tabs';
 import { AlertAction, EmptyState, ErrorState, LoadingState, RetryButton } from '../../design-system/components/States';
 import { anBad, anChartOptions, anData, anFc, anFilt, anPeriod, type AnState, type RmRow, type RmTableState } from '../../domain/analytics/anState.ts';
 import { PRESETS } from '../../domain/analytics/period.ts';
@@ -59,7 +59,14 @@ function AChart({ id, title, q, nodata, partial, h = 260, p }: { id: string; tit
 }
 import { cv as cvRead } from '../../lib/cssVar';
 
-const Sech = ({ h, d }: { h: string; d: string }) => { const { t } = usePrefs(); return <div className="sech"><h2>{t(h)}</h2><p className="mut">{t(d)}</p></div>; };
+// Analytics sections are tabs (owner 2026-11-25, AN-01): one section at a time; the tab names it, so the section keeps only its one-line description.
+function AnTabs({ groups }: { groups: readonly (readonly [string, string, ReactNode])[] }) {
+  const { t } = usePrefs(), [cur, setCur] = useState(0), i = Math.min(cur, groups.length - 1), g = groups[i]!;
+  return (<>
+    <div className="srtabs" data-testid="an-tabs"><Tabs items={groups.map(([h], n) => [String(n), t(h)] as const)} active={String(i)} size="md" onChange={(v) => setCur(Number(v))} /></div>
+    <div id={`an-g${i + 1}`} key={i} className="anv-g" role="tabpanel"><Alert intent="info" role="status" text={t(g[1])} />{g[2]}</div>
+  </>);
+}
 
 export function AnalyticsView(p: AnViewProps) {
   const { t } = usePrefs(), { env, A } = p, ttl = t('nav.analytics'), role = env.role;
@@ -85,6 +92,6 @@ export function AnalyticsView(p: AnViewProps) {
       {ROLES[role].an === 'team' && p.noteamScn ? <Alert intent="warning" text={t('team.alert')} /> : null}
       {part ? <Alert intent="warning" text={t('an.partial')} extra={<AlertAction k="det.refresh" onClick={p.onRetry as never} />} /> : null}
       <PerfAlerts M={M} env={env} A={p.perf} />
-      <AnchorNav k="an" groups={G.map(([h, d, body]) => [t(h), <><Sech h={h} d={d} />{body}</>] as const)} />
+      <AnTabs groups={G} />
     </>);
 }

@@ -22,17 +22,18 @@ describe('detail layout is declared per page key [SB-30]', () => {
   it('[SB-30] exactly these routes have the detail layout: Help Center topic, article and report, problem report, product detail, opportunity detail, Customer 360, Signal rule detail, Signal rule editor (new and edit)', () => {
     const detail: string[] = [];
     for (const r of ROUTES) for (const [arg, sub] of [['', ''], ['X-1', ''], ['X-1', 'edit'], ['new', '']]) if (isDetailPage(page(r, arg, sub))) detail.push(`${r}/${arg}${sub ? '/' + sub : ''}`);
-    expect(detail.sort()).toEqual(['catalog/X-1', 'catalog/X-1/edit', 'catalog/new', 'customers/X-1', 'customers/X-1/edit', 'customers/new', 'help/X-1', 'help/X-1/edit', 'help/new', 'issues/X-1', 'issues/X-1/edit', 'issues/new', 'opportunities/X-1', 'opportunities/X-1/edit', 'opportunities/new', 'rules/X-1', 'rules/X-1/edit', 'rules/new'].sort());
+    expect(detail.sort()).toEqual(['analytics/X-1', 'analytics/X-1/edit', 'analytics/new', 'catalog/X-1', 'catalog/X-1/edit', 'catalog/new', 'customers/X-1', 'customers/X-1/edit', 'customers/new', 'help/X-1', 'help/X-1/edit', 'help/new', 'issues/X-1', 'issues/X-1/edit', 'issues/new', 'opportunities/X-1', 'opportunities/X-1/edit', 'opportunities/new', 'rules/X-1', 'rules/X-1/edit', 'rules/new'].sort());
   });
   it('[SB-30] list, overview and admin pages are not detail pages, with or without an argument', () => {
-    for (const r of ['home', 'analytics', 'reports', 'activities', 'users', 'audit', 'mylog', 'branding', 'design', 'integration', 'scoring', 'detection', 'logpolicy']) { expect(isDetailPage(page(r)), r).toBe(false); expect(isDetailPage(page(r, 'X-1')), r).toBe(false); }
+    for (const r of ['home', 'reports', 'activities', 'users', 'audit', 'mylog', 'branding', 'design', 'integration', 'scoring', 'detection', 'logpolicy']) { expect(isDetailPage(page(r)), r).toBe(false); expect(isDetailPage(page(r, 'X-1')), r).toBe(false); }
     expect(isDetailPage(page('catalog')), 'catalog').toBe(false); expect(isDetailPage(page('catalog', 'RDPT-D02')), 'catalog/:code').toBe(true);   // SB-30 amended 2026-11-09: the product detail
+    expect(isDetailPage(page('analytics')), 'analytics').toBe(false); expect(isDetailPage(page('analytics', 'Maya Putri')), 'analytics/:rm').toBe(true);   // SB-30 amended 2026-11-25 (owner: "Ya, ubah SB-30"): the page of one RM (RD-01)
     for (const r of ['opportunities', 'customers', 'rules']) expect(isDetailPage(page(r)), r).toBe(false);
   });
   it('[SB-30] every page key declares its layout (the table is exhaustive) and a new key with layout detail is a detail page', () => {
     const keys = Object.keys(PAGE_LAYOUT) as PageKey[]; expect(keys.length).toBeGreaterThanOrEqual(22);
     for (const r of ROUTES) for (const arg of ['', 'X-1', 'new']) { const k = pageKey(page(r, arg)); if (k) expect(PAGE_LAYOUT[k], `${r}/${arg}`).toMatch(/^(list|detail)$/); }
-    expect(keys.filter((k) => PAGE_LAYOUT[k] === 'detail').sort()).toEqual(['catalogd', 'custd', 'helpd', 'intform', 'issuesd', 'oppd', 'repcfg', 'ruled', 'rulee']);
+    expect(keys.filter((k) => PAGE_LAYOUT[k] === 'detail').sort()).toEqual(['catalogd', 'custd', 'helpd', 'intform', 'issuesd', 'oppd', 'repcfg', 'rmd', 'ruled', 'rulee']);
   });
 });
 

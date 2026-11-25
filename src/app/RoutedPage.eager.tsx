@@ -19,6 +19,7 @@ import { HelpRoute } from '../features/help/HelpPage';
 import { IssuesRoute } from '../features/issues/IssuesPage';
 import { ActListRoute } from '../features/activities/ActListRoute';
 import { OppDetailPage } from '../features/opportunities/OppDetailPage';
+import { RmDetailPage } from '../features/analytics/RmDetailPage';
 import { Cust360Page } from '../features/customers/Cust360Page';
 import { CustListRoute } from '../features/customers/CustListRoute';
 import { OppListRoute } from '../features/opportunities/OppListRoute';
@@ -29,7 +30,7 @@ import type { PageInfo } from './routing/RouteGate';
 
 const BODY: Record<PageKey, (id: string) => ReactNode> = {
   design: (id) => <DesignRoute id={id} />, home: () => <HomePage />, opp: () => <OppListRoute />, oppd: (id) => <OppDetailPage id={id} />, cust: () => <CustListRoute />, custd: (id) => <Cust360Page id={id} />,
-  act: () => <ActListRoute />, an: () => <AnalyticsRoute />, brand: () => <BrandingRoute />, rules: () => <RulesRoute />, ruled: (id) => <RuleDetailPage id={id} />,
+  act: () => <ActListRoute />, an: () => <AnalyticsRoute />, rmd: (id) => <RmDetailPage id={id} />, brand: () => <BrandingRoute />, rules: () => <RulesRoute />, ruled: (id) => <RuleDetailPage id={id} />,
   rulee: (id) => <RuleEditorPage id={id} />, users: () => <UsersRoute />, scoring: () => <ScoringRoute />, catalog: () => <ProductsRoute />, catalogd: (id) => <ProductDetailPage id={id} />, detection: () => <DetectionRoute />,
   logpolicy: () => <LogPolicyRoute />, integration: (id) => <IntegrationRoute id={id} />, intform: (id) => <IntegrationRoute id={id} />, audit: () => <AuditRoute />, mylog: () => <MyLogRoute />, reports: () => <ReportsRoute />, repcfg: (id) => <ReportsRoute id={id} />, help: (id) => <HelpRoute id={id} />, helpd: (id) => <HelpRoute id={id} />, issues: (id) => <IssuesRoute id={id} />, issuesd: (id) => <IssuesRoute id={id} />,
 };

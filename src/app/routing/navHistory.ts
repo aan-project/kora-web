@@ -10,6 +10,7 @@ const stamp = (idx: number) => { last = idx; try { window.history.replaceState({
 /** Call once at start: stamps the first entry and the entries the person adds (hashchange: a pushed entry has no stamp, a back / forward move to a stamped entry has). */
 export function startNavHistory(): void {
   if (started) return; started = true;
+  try { window.history.scrollRestoration = 'manual'; } catch { /* NV-04: the browser must not put the old scroll back on Back; AppShell scrolls to the top on every route change */ }
   const s = stateOf();
   if (s && typeof s.idx === 'number') last = s.idx; else stamp(0);
   window.addEventListener('hashchange', () => {

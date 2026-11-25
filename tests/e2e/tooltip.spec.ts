@@ -118,9 +118,9 @@ test('a card-header InfoTooltip (Reports) opens the dark Tooltip on hover and ke
   await expect(page.locator('.hint')).toHaveCount(0);
 });
 
-test('the jump rail shows the group name in a Tooltip to the right of the number (Analytics page)', async ({ page }) => {   // the Users page left the jump rail in 2.32 (TB-17); Analytics keeps it
+test('the jump rail shows the group name in a Tooltip to the right of the number (Data & Integration page)', async ({ page }) => {   // the Users page left the jump rail in 2.32 (TB-17) and Analytics in 2.176 (AN-01); Data & Integration keeps it
   await page.setViewportSize({ width: 1280, height: 720 });
-  await openAs(page, 'rm', 'Andi Wijaya', '#/analytics');
+  await openAs(page, 'adm', 'Fikri Ramadhan', '#/integration');
   const jb = page.locator('.anv-nav .anv-list .anv-b').first();
   await expect(jb).toBeVisible({ timeout: 15000 });
   const name = ((await jb.getAttribute('aria-label')) ?? '').replace(/^\d+\.\s*/, '');
@@ -144,7 +144,7 @@ test('the context tools of the rule editor show their name in a Tooltip', async 
 
 test('on a phone the jump rail shows its labels itself and the Tooltip stays hidden', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await openAs(page, 'rm', 'Andi Wijaya', '#/analytics');
+  await openAs(page, 'adm', 'Fikri Ramadhan', '#/integration');
   const jb = page.locator('.anv-nav .anv-list .anv-b').first(); await expect(jb).toBeVisible({ timeout: 15000 });
   await expect(jb.locator('.anv-t')).toBeVisible();
   await jb.focus(); expect(await page.locator('.anv-nav [role="tooltip"]').first().evaluate((e) => getComputedStyle(e).display)).toBe('none');
