@@ -8,7 +8,7 @@ import { Badge } from '../../design-system/components/Badge';
 import { badgeProps } from '../../domain/badgeIcons';
 import { OutBadge, AStBadge } from '../../design-system/components/DomainBadges';
 import { DetailLayout } from '../../design-system/components/DetailLayout';
-import { Card } from '../../design-system/components/Card';
+import { Card, PlainSection } from '../../design-system/components/Card';
 import { Meter, AlertAction, EmptyState } from '../../design-system/components/States';
 import { Tabs, type TabItem } from '../../design-system/components/Tabs';
 import { can, navOk, roleHas } from '../../domain/roles/access.ts';
@@ -68,7 +68,7 @@ export function OppDetailView(p: OppDetailViewProps) {
   const body = tab === 'hist' ? <HistCard entries={p.hist} env={p.logEnv} onOpen={A.onLog} />
     : tab === 'rec' ? p.recBody ?? null
     : tab === 'why' ? <><RunSource o={o} canRule={!!P.ruleView} /><RxExplain o={o} x={x} /><RxSummary o={o} x={x} nosignal={fx.nosignal} riskexpFlag={!!fx.rx.riskexp} source={P.custSource} onRetry={A.onRetry} onHeal={A.onHeal} /></>
-    : <Card title={tab === 'tx' ? t('det.tx') : tab === 'pf' ? t('det.pf') : t('ct.engagement')} flush body={tab === 'tx' ? txT : tab === 'pf' ? pfT : enT} />;
+    : <PlainSection title={tab === 'tx' ? t('det.tx') : tab === 'pf' ? t('det.pf') : t('ct.engagement')} body={<Card title="" flush body={tab === 'tx' ? txT : tab === 'pf' ? pfT : enT} />} />;
   return (
     <DetailLayout panel={<CustPanel c={c} data={D} lt={p.lt} onLt={A.onLt} quick={P.take} source={P.custSource} qId={o.id} qDis={!ok} qWhy={why} onQuick={A.onQuick} unavail={fx.missing} link={P.navCustomers ? '#/customers/' + o.cid : ''} stale={fx.stale} label={t('od.left')} onRetry={A.onRetry} />}>
       <>

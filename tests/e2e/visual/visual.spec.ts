@@ -194,7 +194,7 @@ for (const vp of VIEWPORTS) for (const theme of THEMES) {
   const seedInt = (page: Page, o: Record<string, object>) => page.addInitScript((st) => { if (!sessionStorage.getItem('kora.react.sess')) localStorage.setItem('kora.react.integration', JSON.stringify(st)); }, intState(o));
   const diShot = async (page: Page, heading: string, name: string) => {
     await page.addStyleTag({ content: '.toast{display:none} nav.bn{display:none} .topbar{display:none} .odbar{display:none}' }); await page.mouse.move(vp.width - 2, vp.height - 2);
-    const c = page.locator('section.card', { has: page.getByRole('heading', { name: heading }) }).first(); await expect(c).toBeVisible(); await c.scrollIntoViewIfNeeded(); await stable(page); await expect(c).toHaveScreenshot(name + '.png', { animations: 'disabled', caret: 'hide', ...tol(name) });
+    const c = page.locator('section.card, section.sect', { has: page.getByRole('heading', { name: heading }) }).first(); /* CD-32: on a detail page the title is above the card (section.sect) */ await expect(c).toBeVisible(); await c.scrollIntoViewIfNeeded(); await stable(page); await expect(c).toHaveScreenshot(name + '.png', { animations: 'disabled', caret: 'hide', ...tol(name) });
   };
   test(`data integration healthy ${tag}`, async ({ page }) => { await open(page, 'adm', '#/integration/sources', vp, theme); await diShot(page, 'Source systems', `di-sources-healthy-${tag}`); });
   test(`data integration mapping ${tag}`, async ({ page }) => { await open(page, 'adm', '#/integration/sources', vp, theme); await diShot(page, 'Field mapping', `di-mapping-${tag}`); });

@@ -8,7 +8,7 @@ import { useToast } from '../../app/providers/ToastProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
-import { Card, DetailRow, Disclaimers } from '../../design-system/components/Card';
+import { Card, DetailRow, Disclaimers, PlainSection } from '../../design-system/components/Card';
 import { DetailLayout, DetailPanel } from '../../design-system/components/DetailLayout';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Icon } from '../../design-system/components/Icon';
@@ -119,8 +119,8 @@ function ReportPage({ id }: { id: string }) {
     <>
       <PageHeader crumbs={crumbs} title={t('ir.d.title')} sub={fill(t('ir.d.sub'), { id: r.id, d: dfmt(day(r.at), lang) })} onBack={back} backLabel={t('hdr.back')} />
       <DetailLayout panel={info} third={hold}>
-        <Card title={t('ir.d.det')} body={<>{f(t('ir.a.text'), r.what)}{f(t('ir.a.expected'), r.expected)}{f(t('ir.a.error'), r.lastError)}</>} />
-        <Card title={t('ir.a.hist')} flush body={<Table minW={0} head={<><th>{t('ir.th.time')}</th><th>{t('ir.th.st')}</th><th>{t('ir.th.name')}</th><th>{t('ir.a.reason')}</th></>} rows={<>{r.events.map((e, i) => <tr key={i}><td>{dfmt(day(e.at), lang)}</td><td>{t('ir.ev.' + e.type)}</td><td>{e.by}</td><td style={{ whiteSpace: 'normal' }}>{e.reason ?? (e.batch ?? '—')}</td></tr>)}</>} />} />
+        <PlainSection title={t('ir.d.det')} body={<Card title="" body={<>{f(t('ir.a.text'), r.what)}{f(t('ir.a.expected'), r.expected)}{f(t('ir.a.error'), r.lastError)}</>} />} />
+        <PlainSection title={t('ir.a.hist')} body={<Card title="" flush body={<Table minW={0} head={<><th>{t('ir.th.time')}</th><th>{t('ir.th.st')}</th><th>{t('ir.th.name')}</th><th>{t('ir.a.reason')}</th></>} rows={<>{r.events.map((e, i) => <tr key={i}><td>{dfmt(day(e.at), lang)}</td><td>{t('ir.ev.' + e.type)}</td><td>{e.by}</td><td style={{ whiteSpace: 'normal' }}>{e.reason ?? (e.batch ?? '—')}</td></tr>)}</>} />} />} />
       </DetailLayout>
     </>);
 }

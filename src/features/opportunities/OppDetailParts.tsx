@@ -5,7 +5,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
-import { Card, DetailRow, GroupTitle } from '../../design-system/components/Card';
+import { Card, DetailRow, GroupTitle, PlainSection } from '../../design-system/components/Card';
 import { Icon } from '../../design-system/components/Icon';
 import { AlertAction, ErrorState, Meter, RetryButton } from '../../design-system/components/States';
 import { AStBadge, OutBadge, PriBadge, StBadge } from '../../design-system/components/DomainBadges';
@@ -102,7 +102,7 @@ export function RunSource({ o, canRule }: { o: Opportunity; canRule: boolean }) 
   if (!src) return null;
   const ruleSig = src.signals.find((g) => g.origin !== 'external');   // the link goes to the first rule; an external signal has no rule page
   return (
-    <Card title={t('rn.src.t')} body={<>
+    <PlainSection title={t('rn.src.t')} body={<Card title="" body={<>
       <p className="mut">{t(src.signals.some((g) => g.origin === 'external') ? 'xs.src.d' : 'rn.src.d')}</p>
       <DetailRow label={t('rn.src.runL')}>{dfmt(src.date, lang)} <span className="mut">· {src.run}</span></DetailRow>
       {src.signals.map((g) => g.origin === 'external'
@@ -119,7 +119,7 @@ export function RunSource({ o, canRule }: { o: Opportunity; canRule: boolean }) 
         {g.ent ? <EntEvidence ev={g.ent as never} /> : null}
       </div>)}
       {canRule && ruleSig ? <LinkButton label={t('rn.src.view')} href={'#/rules/' + ruleSig.rule} type="transparent" intent="neutral" size="md" icon="open_in_new" /> : null}
-    </>} />);
+    </>} />} />);
 }
 export interface RxTextProps { o: Opportunity; x: RxCtx }
 /** "Why this opportunity" card (prototype rxExplain). */
@@ -129,12 +129,12 @@ export function RxExplain({ o, x }: RxTextProps) {
   const unk = x.missing.length ? x.missing.map((k) => t('rx.ms.' + k)).join('; ') : t('rx.x.noneUnk');
   const sup = [fill(t(nk(o, 'ev.' + o.type + '.1')), P), fill(t(nk(o, 'ev.' + o.type + '.2')), P), fill(t('rx.x.rp'), { r: risk })];
   return (
-    <Card title={t('det.why')} body={<>
+    <PlainSection title={t('det.why')} body={<Card title="" body={<>
       <p>{fill(t(nk(o, 'rx.x.' + o.type)), v)}{x.missing.length ? ' ' + t('rx.x.confirm') : ''}</p>
       <DetailRow label={t('rx.x.l.det')}>{fill(t(nk(o, 'rx.d.' + o.type)), v)}</DetailRow><DetailRow label={t('rx.x.l.why')}>{t('rx.m.' + o.type)}</DetailRow><DetailRow label={t('rx.x.l.need')}>{fill(t('rx.n.' + o.type), v)}</DetailRow>
       <DetailRow label={t('rx.x.l.data')}><Bul items={sup} /></DetailRow><DetailRow label={t('rx.x.l.unk')}>{unk}</DetailRow><DetailRow label={t('rx.x.l.now')}>{fill(t(nk(o, 'rx.w.' + o.type)), v)}</DetailRow>
       <p className="mut">{t('rx.x.note')} {t('det.disc')}</p>
-    </>} />);
+    </>} />} />);
 }
 export interface RxSummaryProps extends RxTextProps { nosignal: boolean; riskexpFlag: boolean; source: boolean; onRetry?: Click; onHeal?: (flag: string) => void }
 /** "Signal summary" card (prototype rxSummary). */
@@ -150,7 +150,7 @@ export function RxSummary({ o, x, nosignal, source, onRetry, onHeal }: RxSummary
   const ev = nosignal ? <ErrorState size="sm" icon="error_outline" title={t('err.error.t')} desc={t('err.error.d')} cta={<RetryButton onClick={onRetry} />} />
     : <ul className="ev">{[1, 2, 3].map((i) => <li key={i}><Icon name="check_circle" /><span>{fill(t(nk(o, 'ev.' + o.type + '.' + i)), P)}</span></li>)}</ul>;
   return (
-    <Card title={t('rx.s.sigT')} body={<>
+    <PlainSection title={t('rx.s.sigT')} body={<Card title="" body={<>
       {x.stale ? <Alert intent="warning" text={fill(t('rx.al.stale'), { a: idr(x.base, lang), b: idr(fl10(x.base * 0.8), lang), d: dfmt(dAdd(-7), lang) })} extra={<Button label={t('rx.refreshBal')} type="transparent" intent="neutral" size="sm" onClick={() => onHeal?.('rc-stale')} />} /> : null}
       {x.ins ? <Alert intent="warning" text={t('rx.al.insuff')} extra={<AlertAction k="det.refresh" onClick={() => onHeal?.('rc-insuff')} />} /> : null}
       {(m[o.type] || []).map((z, i) => <DetailRow key={i} label={z[0]}>{z[1]}{tag(z[2])}</DetailRow>)}
@@ -160,6 +160,6 @@ export function RxSummary({ o, x, nosignal, source, onRetry, onHeal }: RxSummary
       <div className="sec"><GroupTitle text={t('det.evid')} />{ev}</div>
       {x.missing.length ? <div className="pv box"><span className="fw6">{t('rx.s.verify')}</span><ul className="cl">{x.missing.map((z) => <li key={z} className="w"><Icon name="warning_amber" /><span>{t('rx.ms.' + z)}</span></li>)}</ul></div> : null}
       <p className="mut">{t('rx.pv.legend')} <Prov k="ver" /> <Prov k="der" /> <Prov k="miss" /></p>
-    </>} />);
+    </>} />} />);
 }
 export { aTitle };

@@ -105,3 +105,7 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - 2026-11-25, DS 2.179.0: new page `analytics/<rm>` (RD-01) and the View Detail button on the profile card of an RM (PC-07); no golden changed (the new key `rmd` and the route `analytics/<arg>` are outside the prototype goldens).
 
 - 2026-11-25, DS 2.181.0: `baseline/golden/css-source.json` (hash and length) recomputed after the CSS edits of TB-21 (`.srtabs` margin), `.sec` gap and TK-01 (no hardcoded colour or shadow).
+
+- 2026-11-25, DS 2.182.0: `baseline/golden/cust360.json` (page of the History tab), `cust360tabs.json` (tab bodies), `opp-detail.json` (detail html) and `rules-detail.json` (res.html) re-recorded from the app because the title of a card of a tab is above the card on the detail pages (CD-32, owner decision, option A). Rule tests DT-02, DT-06, DT-07, DT-09, DT-15, PD-12, DA-05 read the title from `.sect > .secth`.
+
+- Visual baselines updated (2026-11-25): 152 snapshots re-recorded for TB-21, `.sec` gap, TK-01 and CD-32 (owner decisions), see docs/visual-baseline-review.md (480 snapshots in tests/e2e/__screenshots__).

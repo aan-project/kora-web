@@ -8,7 +8,7 @@ import { ApexChart } from '../../design-system/adapters/ApexChart';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
-import { Card, DetailRow } from '../../design-system/components/Card';
+import { Card, DetailRow, PlainSection } from '../../design-system/components/Card';
 import { AStBadge, OutBadge, PriBadge, StBadge } from '../../design-system/components/DomainBadges';
 import { IconTile } from '../../design-system/components/Hints';
 import { Icon } from '../../design-system/components/Icon';
@@ -50,8 +50,8 @@ export interface TabCtx {
 /** Prototype tabState: the loading or error card of a lazily loaded tab, or null once it is loaded. */
 export function TabState({ tab, st, onRetry }: { tab: string; st: TabLoad; onRetry(): void }): ReactNode {
   const { t } = usePrefs();
-  if (!st || st.status === 'loading') return <Card title={t('ct.' + tab)} body={<LoadingState size="lg" />} />;
-  if (st.status === 'error') return <Card title={t('ct.' + tab)} body={<StateErr code={st.err} back={['#/customers', t('err.backC')]} onAction={onRetry as never} />} />;
+  if (!st || st.status === 'loading') return <PlainSection title={t('ct.' + tab)} body={<Card title="" body={<LoadingState size="lg" />} />} />;
+  if (st.status === 'error') return <PlainSection title={t('ct.' + tab)} body={<Card title="" body={<StateErr code={st.err} back={['#/customers', t('err.backC')]} onAction={onRetry as never} />} />} />;
   return null;
 }
 
@@ -59,11 +59,11 @@ export function TabState({ tab, st, onRetry }: { tab: string; st: TabLoad; onRet
 export function CChart({ id, title, q, fail, build, dataKey, lib, onRetry }: { id: string; title: string; q: string; fail: boolean; build: Parameters<typeof ApexChart>[0]['build']; dataKey: string; lib?: ChartCtor; onRetry(): void }) {
   const { t } = usePrefs();
   return (
-    <Card title={title} body={<>
+    <PlainSection title={title} body={<Card title="" body={<>
       <p className="mut">{q}</p>
       {fail ? <ErrorState size="md" icon="bar_chart" title={t('chart.fail')} desc={t('chart.failD')} cta={<RetryButton onClick={onRetry as never} />} />
         : <ApexChart id={id} build={build} dataKey={dataKey} lib={lib} minHeight={260} fallback={<EmptyState size="sm" icon="bar_chart" title={t('chart.na')} desc={t('chart.naD')} />} />}
-    </>} />);
+    </>} />} />);
 }
 function TrendChart({ x, fail, title }: { x: TabCtx; fail: boolean; title: string }) {
   const { t } = usePrefs(), { c, data: D, lang } = x;
@@ -124,12 +124,11 @@ export function OverviewTab({ x }: { x: TabCtx }) {
       {/* AL-03: the insight under the tabs is an Alert, not a plain line: info when the AUM is stable or rises (a note, CD-08), danger when it falls (a real condition) */}
       <Alert intent={intent === 'danger' ? 'danger' : 'info'} text={txt + (rel ? ' ' + rel : '')} extra={ch <= -5 && ao ? <LinkButton label={t('ov.viewOpp')} href={'#/opportunities/' + ao.id} type="transparent" intent="neutral" size="sm" /> : undefined} />
       <TrendChart x={x} fail={flags.chart} title={t('ov.trend')} />
-      <Card title={t('c3.recent')} flush={eg.length > 0} actions={eg.length ? <Button label={t('home.viewAll')} type="link" size="sm" onClick={() => x.onTab('engagement')} /> : undefined}
-        body={eg.length ? eg.map((e, i) => (
+      <PlainSection title={t('c3.recent')} actions={eg.length ? <Button label={t('home.viewAll')} type="link" size="sm" onClick={() => x.onTab('engagement')} /> : undefined} body={<Card title="" flush body={eg.length ? eg.map((e, i) => (
           <div className="c3e" key={i}><span className="ci"><Icon name={CHI[e.ch]!} /></span><span className="m"><span className="fw6">{e.act}</span><span className="mut">{t('ch.' + e.ch)} · {agoLabel(e.date, lang)}</span></span>{e.out ? <OutBadge k={e.out} size="sm" /> : null}</div>))
-          : <EmptyState size="sm" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />
+          : <EmptyState size="sm" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />} />
       {/* RS-06 to RS-08: what the recorded outcomes say about how and when to contact him; structured fields only, a suggestion and not a rating */}
-      <Card title={t('rs.title')} actions={off || shows ? <Button label={t(off ? 'rs.turnOn' : 'rs.turnOff')} type="link" size="sm" onClick={flip} /> : undefined} body={<>
+      <PlainSection title={t('rs.title')} actions={off || shows ? <Button label={t(off ? 'rs.turnOn' : 'rs.turnOff')} type="link" size="sm" onClick={flip} /> : undefined} body={<Card title="" body={<>
         <DetailRow label={t('rs.n')}>{rs.n}</DetailRow>
         {off ? <p className="mut">{t('rs.off')}</p> : shows ? <>
           {rs.why ? <DetailRow label={t('rs.why')}>{t('out.why.' + rs.why)}</DetailRow> : null}
@@ -137,29 +136,29 @@ export function OverviewTab({ x }: { x: TabCtx }) {
           {rs.time ? <DetailRow label={t('rs.time')}>{rs.time}</DetailRow> : null}
         </> : <p className="mut">{rs.enough ? t('rs.none') : fill(t('rs.wait'), { n: rs.n })}</p>}
         <p className="mut">{t('rs.note')}</p>
-      </>} />
+      </>} />} />
     </>);
 }
 
 export function PortfolioTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; onTabRetry(): void }) {
   const { t } = usePrefs(), { c, data: D, flags, lang } = x, s0 = TabState({ tab: 'portfolio', st, onRetry: onTabRetry });
   if (s0) return <>{s0}</>;
-  if (flags.pfEmpty) return <Card title={t('det.pf')} body={<EmptyState size="lg" icon="account_balance_wallet" title={t('pf.empty')} desc={t('pf.emptyD')} />} />;
+  if (flags.pfEmpty) return <PlainSection title={t('det.pf')} body={<Card title="" body={<EmptyState size="lg" icon="account_balance_wallet" title={t('pf.empty')} desc={t('pf.emptyD')} />} />} />;
   const ch = trend(c, D.CUS, D.OPPS).ch30, held = portfolioOf(c, { opps: D.OPPS, reqs: x.reqs }), fail = flags.chart;
   const rows: HoldRow[] = PRODUCT_CATS.filter((k) => heldIn(held, k).length).map((k) => ({ k, label: t('pd.cat.' + k), value: worth(heldIn(held, k)) }));
   return (
     <>
-      <Card title={t('pf.total')} body={
+      <PlainSection title={t('pf.total')} body={<Card title="" body={
         <div className="rw" style={{ gap: 16, alignItems: 'baseline' }}>
           <span className="big">{idr(c.aum, lang)}</span>
           <Badge label={(ch > 0 ? '+' : '') + ch + '%'} {...badgeProps('fixed', ch <= -5 ? 'pm.cnt.worse' : ch >= 5 ? 'pm.cnt.better' : 'pm.cnt.stable')} />
           <span className="mut">{fill(t('pf.asof'), { d: dfmt(pfAsOf(flags.stale, TODAY), lang) })}</span>
-        </div>} />
+        </div>} />} />
       <div className="grid2">
         <CChart id="calloc" title={t('pf.allocT')} q={t('pf.allocQ')} fail={fail} lib={x.chartLib} onRetry={x.onChartRetry} dataKey={'a|' + lang + '|' + c.id + '|' + c.aum + '|' + held.map((h) => h.code + h.value).join(',')} build={(b) => callocOptions(b, cv, held, lang)} />
         <TrendChart x={x} fail={fail} title={t('ov.trend')} />
       </div>
-      <Card title={t('pf.hold')} body={<HoldTable c={c} rows={rows} lang={lang} />} />
+      <PlainSection title={t('pf.hold')} body={<Card title="" body={<HoldTable c={c} rows={rows} lang={lang} />} />} />
     </>);
 }
 
@@ -168,12 +167,12 @@ export function ProductsTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; onT
   const { t } = usePrefs(), { c, data: D, flags, lang } = x, s0 = TabState({ tab: 'products', st, onRetry: onTabRetry });
   if (s0) return <>{s0}</>;
   const held = flags.pfEmpty ? [] : portfolioOf(c, { opps: D.OPPS, reqs: x.reqs });
-  if (!held.length) return <Card title={t('pr.title')} body={<EmptyState size="lg" icon="inventory_2" title={t('pf.empty')} desc={t('pf.emptyD')} />} />;
+  if (!held.length) return <PlainSection title={t('pr.title')} body={<Card title="" body={<EmptyState size="lg" icon="inventory_2" title={t('pf.empty')} desc={t('pf.emptyD')} />} />} />;
   return (
     <>
       {PRODUCT_CATS.filter((k) => heldIn(held, k).length).map((k) => {
         const l = heldIn(held, k), sum = worth(l);
-        return <Card key={k} title={t('pd.cat.' + k)} actions={<span className="mut">{fill(t('pr.catSum'), { n: l.length, v: moneyCompact(sum, lang), p: Math.round(sum / (c.aum * 1e9) * 100) })}</span>} body={<HoldTable c={c} rows={l.map((h) => ({ k: h.code, value: h.value, h }))} cat={k} lang={lang} />} />;
+        return <PlainSection key={k} title={t('pd.cat.' + k)} actions={<span className="mut">{fill(t('pr.catSum'), { n: l.length, v: moneyCompact(sum, lang), p: Math.round(sum / (c.aum * 1e9) * 100) })}</span>} body={<Card title="" body={<HoldTable c={c} rows={l.map((h) => ({ k: h.code, value: h.value, h }))} cat={k} lang={lang} />} />} />;
       })}
     </>);
 }
@@ -184,7 +183,7 @@ export function RiskTab({ x }: { x: TabCtx }) {
   return (
     <>
       {miss ? <Alert intent="warning" text={t('ov.partial')} /> : null}
-      <Card title={t('rk.title')} body={<>
+      <PlainSection title={t('rk.title')} body={<Card title="" body={<>
         <DetailRow label={t('det.risk')}>{miss ? dash : <Badge label={t('risk.' + c.risk)} {...badgeProps('risk', c.risk)} />}</DetailRow>
         <DetailRow label={t('rk.score')}>{miss ? dash : <div className="rw" style={{ flexWrap: 'nowrap' }}><span className="fw6">{sc}</span><Meter v={sc} /></div>}</DetailRow>
         <DetailRow label={t('rk.assess')}>{miss ? dash : dfmt(d, lang)}</DetailRow>
@@ -192,7 +191,7 @@ export function RiskTab({ x }: { x: TabCtx }) {
         <DetailRow label={t('rk.elig')}><div className="rw" data-elig="yes">{ok.map((k) => <Badge key={k} label={t(k)} intent="success" what={t('bdg.w.elig')} />)}</div></DetailRow>
         <DetailRow label={t('rk.not')}><div className="rw" data-elig="no">{no.length ? no.map((k) => <Badge key={k} label={t(k)} intent="neutral" what={t('bdg.w.notElig')} />) : dash}</div></DetailRow>
         <p className="mut">{t('rk.note')}</p>
-      </>} />
+      </>} />} />
     </>);
 }
 
@@ -200,16 +199,16 @@ export function EngagementTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; o
   const { t } = usePrefs(), { c, data: D, flags, lang } = x, s0 = TabState({ tab: 'engagement', st, onRetry: onTabRetry });
   const all = s0 || flags.enEmpty ? [] : engAll(c.id, D, lang), { shown: list, tail } = useLoadMore(all);   // LS-02: 10 at a time
   if (s0) return <>{s0}</>;
-  if (!all.length) return <Card title={t('en.title')} body={<EmptyState size="lg" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />;
+  if (!all.length) return <PlainSection title={t('en.title')} body={<Card title="" body={<EmptyState size="lg" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />} />;
   return (
-    <Card title={t('en.title')} flush body={<><div className="tl">{list.map((e, i) => (
+    <PlainSection title={t('en.title')} body={<Card title="" flush body={<><div className="tl">{list.map((e, i) => (
       <div className="ti" key={i}>
         <div className="tc"><span className="fw6">{dfmt(e.date, lang)}</span>{e.sched ? <AStBadge st={e.ast!} size="sm" /> : <span className="mut">{agoLabel(e.date, lang)}</span>}</div>
         <span className="tdot"><Icon name={CHI[e.ch]!} /></span>
         <div className="tc"><div className="t" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{e.act}</div><div className="mut">{e.subj}</div>
           <div className="rw"><Badge label={t('ch.' + e.ch)} {...badgeProps('channel', e.ch)} />{!e.out ? <span className="mut">{t('en.out')}: —</span> : <OutBadge k={e.out} size="sm" />}<span className="mut">{t('en.fu')}: {!e.fu ? '—' : dfmt(e.fu, lang)}</span></div>
         </div>
-      </div>))}</div>{tail}</>} />);
+      </div>))}</div>{tail}</>} />} />);
 }
 
 /** Prototype rxMini: the number of recommended options and the top one. */
@@ -227,7 +226,7 @@ export function SignalsTab({ x, st, onTabRetry, rxEnv, perms, onTake }: { x: Tab
   const { t } = usePrefs(), { c, data: D, flags, lang } = x, s0 = TabState({ tab: 'signals', st, onRetry: onTabRetry }), [flt, setFlt] = useState('all');
   if (s0) return <>{s0}</>;
   const sigs = flags.sgEmpty ? [] : sigsOf(c, D.CUS, D.OPPS);
-  if (!sigs.length) return <Card title={t('ct.signals')} body={<EmptyState size="lg" icon="sensors" title={t('sg.none')} desc={t('sg.noneD')} cta={perms.rules ? <LinkButton label={t('sg.noneRule')} href="#/rules" type="outlined" intent="neutral" /> : undefined} />} />;
+  if (!sigs.length) return <PlainSection title={t('ct.signals')} body={<Card title="" body={<EmptyState size="lg" icon="sensors" title={t('sg.none')} desc={t('sg.noneD')} cta={perms.rules ? <LinkButton label={t('sg.noneRule')} href="#/rules" type="outlined" intent="neutral" /> : undefined} />} />} />;
   const rows = sigs.map((s) => { const o = s.oid ? D.OPPS.find((y) => y.id === s.oid) : undefined; return { s, o, act: !!o && isActive(o) }; });
   // most relevant first: an active opportunity before a closed one before a signal without one; then priority, then the newest signal
   const order = (r: (typeof rows)[number]) => (r.act ? 2 : r.o ? 1 : 0);
@@ -254,9 +253,9 @@ export function SignalsTab({ x, st, onTabRetry, rxEnv, perms, onTake }: { x: Tab
     <>
       {anyActive ? null : <p className="mut">{t('sg.noActive')}</p>}
       {kpi}
-      <Card title={t('sg.list')} flush body={<>
+      <PlainSection title={t('sg.list')} body={<Card title="" flush body={<>
         {many ? <div className="sgf"><SegmentedControl id="sgflt" items={[['all', t('sg.f.all')], ['act', t('sg.f.act')], ['none', t('sg.f.none')]]} val={flt} aria={t('sg.list')} onChange={setFlt} /></div> : null}
         {list.length ? list : <EmptyState size="sm" icon="filter_list_off" title={t('sg.filtNone')} />}
-      </>} />
+      </>} />} />
     </>);
 }

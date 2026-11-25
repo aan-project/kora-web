@@ -9,7 +9,7 @@ import { useSession } from '../../app/providers/SessionProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
-import { Card } from '../../design-system/components/Card';
+import { Card, PlainSection } from '../../design-system/components/Card';
 import { DetailItem, DetailList } from '../../design-system/components/DetailList';
 import { DetailLayout, DetailPanel } from '../../design-system/components/DetailLayout';
 import { IconTile } from '../../design-system/components/Hints';
@@ -77,13 +77,13 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
       body={lt === 'cert' ? certBody : profile} />);
   const kpi = row ? (['opps', 'high', 'acts', 'done', 'over', 'eng', 'conv'] as const).map((k) => <DetailItem key={k} label={P(k)}>{row[k]}</DetailItem>) : null;
   const body = tab === 'overview'
-    ? <Card title={t('rm.perf')} body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{kpi}{row ? <DetailItem label={P('rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />
+    ? <PlainSection title={t('rm.perf')} body={<Card title="" body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{kpi}{row ? <DetailItem label={P('rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />} />
     : tab === 'opportunities'
-      ? <Card title={t('nav.opportunities')} body={<><OppMiniList list={oppList.shown} empty={t('rm.noOpps')} />{oppList.tail}</>} />
+      ? <PlainSection title={t('nav.opportunities')} body={<Card title="" body={<><OppMiniList list={oppList.shown} empty={t('rm.noOpps')} />{oppList.tail}</>} />} />
       : tab === 'customers'
-        ? <Card title={t('nav.customers')} flush body={custs.length ? <Table minW={560} head={<><th>{t('tbl.customer')}</th><th>{t('det.seg')}</th><th className="num">{t('det.aum')}</th><th>{t('det.risk')}</th></>}
-          rows={<>{custs.map((c) => <tr key={c.id}><td><CustomerName name={c.name} id={c.id} /></td><td>{c.seg}</td><td className="num">{idr(c.aum, lang)}</td><td>{t('risk.' + c.risk)}</td></tr>)}</>} /> : <p className="mut">{t('rm.noCust')}</p>} />
-        : <Card title={t('nav.activities')} body={<>{actList.shown.length ? actList.shown.map((a) => <ActRow key={a.id} a={a} kicker={oTitle(D.OPPS[a.oi]!, lang)} />) : <p className="mut">{t('c3.noActs')}</p>}{actList.tail}</>} />;
+        ? <PlainSection title={t('nav.customers')} body={<Card title="" flush body={custs.length ? <Table minW={560} head={<><th>{t('tbl.customer')}</th><th>{t('det.seg')}</th><th className="num">{t('det.aum')}</th><th>{t('det.risk')}</th></>}
+          rows={<>{custs.map((c) => <tr key={c.id}><td><CustomerName name={c.name} id={c.id} /></td><td>{c.seg}</td><td className="num">{idr(c.aum, lang)}</td><td>{t('risk.' + c.risk)}</td></tr>)}</>} /> : <p className="mut">{t('rm.noCust')}</p>} />} />
+        : <PlainSection title={t('nav.activities')} body={<Card title="" body={<>{actList.shown.length ? actList.shown.map((a) => <ActRow key={a.id} a={a} kicker={oTitle(D.OPPS[a.oi]!, lang)} />) : <p className="mut">{t('c3.noActs')}</p>}{actList.tail}</>} />} />;
   const third = row ? (
     <div className="card" aria-label={t('rm.right')}>
       <C3Sec title={t('rm.money')}>

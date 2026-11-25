@@ -43,8 +43,8 @@ describe('signal rule detail [DT]', () => {
     expect(tabs(c)).toEqual(['Overview', 'Logic', 'Proposal', 'Versions', 'Activity log']); expect(tabs(view('adm', 'SRL-001'))).toEqual(['Overview', 'Logic', 'Versions', 'Activity log']);   // 1.84: tab renamed (keputusan owner 2026-10-25), id `ac` unchanged
     cleanup(); const o = view('adm', 'SRL-005'), kids = [...o.querySelector('.c3m')!.children].map((x) => x.className.split(' ')[0]);
     expect(kids).toEqual(['al', 'card', 'c3tabs', 'odbody']);   // alert (paused), summary, tabs, body
-    expect([...o.querySelectorAll('.odbody .card .ch')].map((x) => (x.querySelector('h2') ?? x).textContent)).toEqual(['Latest result']);
-    cleanup(); const l = view('adm', 'SRL-001', { tab: 'lg' }); expect([...l.querySelectorAll('.odbody .card .ch')].map((x) => (x.querySelector('h2') ?? x).textContent)).toEqual(['Conditions', 'Message to the RM', 'Recommendations and scoring', 'Safeguards']);
+    expect([...o.querySelectorAll('.odbody .sect > .secth')].map((x) => (x.querySelector('h2') ?? x).textContent)).toEqual(['Latest result']);
+    cleanup(); const l = view('adm', 'SRL-001', { tab: 'lg' }); expect([...l.querySelectorAll('.odbody .sect > .secth')].map((x) => (x.querySelector('h2') ?? x).textContent)).toEqual(['Conditions', 'Message to the RM', 'Recommendations and scoring', 'Safeguards']);
     expect(l.querySelector('.srlead')!.textContent).toMatch(/must be true/);
   });
   it('[DT-03] an Alert only for real conditions (paused, rejected, last run failed); draft, proposed, live, archived: status headline, badges and one next-step line, no Alert', () => {
@@ -56,17 +56,17 @@ describe('signal rule detail [DT]', () => {
     expect(view('adm', 'SRL-007').querySelector('[data-testid="sr-summary-next"]')!.textContent).toMatch(/send it for approval/);   // nobody publishes a draft (RL-02)
   });
   it('[DT-06] the conditions are one card in the Logic tab and in the Proposal tab: lead sentence, numbered conditions, a foot with the effective logic and (Logic tab) the sources as soft Chips; side="right" does not change the default layout', () => {
-    const l = view('adm', 'SRL-001', { tab: 'lg' }), cond = [...l.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Conditions')!;
+    const l = view('adm', 'SRL-001', { tab: 'lg' }), cond = [...l.querySelectorAll('.odbody .sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Conditions')!;
     expect(cond.querySelector('.srcn .srlead.mut')!.textContent).toMatch(/must be true/); expect(cond.querySelectorAll('.srcn .sbsl .srnm').length).toBeGreaterThanOrEqual(2);
     const foot = cond.querySelector('.cf .srcf')!; expect(foot.querySelector('.sbexp > .mut')!.textContent).toBe('Effective logic'); expect(foot.querySelectorAll('.sbexp .chp.chp-sf.on').length).toBe(1);
     expect(foot.querySelector('.srcf-r > .mut')!.textContent).toBe('Needs data from'); expect(foot.querySelectorAll('.srcf-r .chp.chp-sf.on').length).toBeGreaterThanOrEqual(1);
-    cleanup(); const r = view('adm', 'SRL-004', { tab: 'rv' }), lg = [...r.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Rule logic')!;
+    cleanup(); const r = view('adm', 'SRL-004', { tab: 'rv' }), lg = [...r.querySelectorAll('.odbody .sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Rule logic')!;
     expect(lg.querySelector('.srcn .sbsl')).not.toBeNull(); expect(lg.querySelector('.cf .srcf .sbexp .chp')).not.toBeNull(); expect(lg.querySelector('.srcf-r')).not.toBeNull();   // the very same card as in the Logic tab: one component, one set of classes (DT-06)
     const shape = (e: Element) => [...new Set([...e.querySelectorAll('.srcn, .srcn *, .cf, .cf *')].map((x) => x.className).filter((c) => typeof c === 'string' && c && !/\bnum\b/.test(c)))].sort().join('|'); expect(shape(lg)).toBe(shape(cond));
     expect(readFileSync('src/design-system/components/DetailLayout.tsx', 'utf8')).toMatch(/side = 'left'/);
   });
   it('[DT-07] the Proposal card: a read-only Wizard (status variant, no buttons) and the rows under a divider; no .sbstep list', () => {
-    const r = view('adm', 'SRL-004', { tab: 'rv' }), card = [...r.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Proposal')!;
+    const r = view('adm', 'SRL-004', { tab: 'rv' }), card = [...r.querySelectorAll('.odbody .sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Proposal')!;
     expect(card.querySelector('.srps nav.wz.wz-status')).not.toBeNull(); expect(card.querySelectorAll('.srps .wz-s').length).toBe(4);   // Draft, Proposed, Approved, Published (RL-02) expect(card.querySelectorAll('.srps button').length).toBe(0); expect(card.querySelectorAll('.srps .wz-s[class*="cur"], .srps .wz-s.cur').length).toBe(1);
     expect(card.querySelector('.srpb .dr')).not.toBeNull(); expect(card.querySelector('.sbstep')).toBeNull();
   });
@@ -79,7 +79,7 @@ describe('signal rule detail [DT]', () => {
     expect(pn.querySelector('.c3sub')!.textContent).toBe('Rule status'); expect(c.textContent).not.toMatch(/Lifecycle/);   // the kicker of the status panel is Rule status, never Lifecycle (2.25)
   });
   it('[DT-09] Compare versions: the two versions on top, the changes as a table Object / Before / After under a divider, with the heading Changes', () => {
-    const c = view('adm', 'SRL-004', { tab: 'vr', cmp: { a: 'v1', b: 'rev' } }), card = [...c.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Compare versions')!;
+    const c = view('adm', 'SRL-004', { tab: 'vr', cmp: { a: 'v1', b: 'rev' } }), card = [...c.querySelectorAll('.odbody .sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Compare versions')!;
     expect(card.querySelectorAll('.srcm .sec select').length).toBe(2); expect(card.querySelector('.srcm-d h3.grpt')!.textContent).toBe('Changes');   // the group caption (GroupTitle), 2.29
     expect(card.querySelector('[data-testid="sr-diff-imp"]')!.textContent).toMatch(/^Customers matched today\d+\d+ \([+-]\d+\)$/);   // the last row: the customers each version matches today
     expect([...card.querySelectorAll('.srcm-d table th')].map((x) => x.textContent)).toEqual(['Object', 'Before', 'After']); expect(card.querySelectorAll('.srcm-d tbody tr').length).toBeGreaterThan(0);
@@ -87,7 +87,7 @@ describe('signal rule detail [DT]', () => {
     cleanup(); const same = view('adm', 'SRL-004', { tab: 'vr', cmp: { a: 'v1', b: 'v1' } }); expect([...same.querySelectorAll('.srcm-d p')].map((x) => x.textContent)).toEqual(['Choose two different versions.']);
   });
   it('[DT-15] the changes of a proposal (Proposal tab) are the table of Compare versions: Object, Before, After, and the customers each version matches today', () => {
-    const c = view('adm', 'SRL-004', { tab: 'rv' }), card = [...c.querySelectorAll('.odbody .card')].find((x) => x.querySelector('h2')?.textContent === 'Changes in this version')!;
+    const c = view('adm', 'SRL-004', { tab: 'rv' }), card = [...c.querySelectorAll('.odbody .sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Changes in this version')!;
     expect(card).toBeTruthy(); expect(card.querySelector('.sbdl, ul')).toBeNull();   // no list any more
     expect(card.querySelector('.srcm-d > p.mut')!.textContent).toBe('Changes from v1 to v2');
     expect([...card.querySelectorAll('table th')].map((x) => x.textContent)).toEqual(['Object', 'Before', 'After']);
