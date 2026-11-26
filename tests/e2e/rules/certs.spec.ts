@@ -6,7 +6,7 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const errs: string[] = []; page.on('pageerror', (e) => errs.push(String(e))); await page.setViewportSize(vp);
     await page.addInitScript(() => { if (!sessionStorage.getItem('kora.react.sess')) { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: 'Maya Putri', role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('rm')); } });
     await page.goto('/#/opportunities/OPP-0043'); await page.getByRole('button', { name: /Take action/i }).first().click({ timeout: 30000 });
-    await page.locator('button.rdc', { hasText: 'Offer Protection Plan D01' }).click(); await page.getByRole('button', { name: 'Continue' }).click();   // the recommendation: a protection plan, which needs the insurance certification
+    await page.locator('button.plc', { hasText: 'Offer Protection Plan D01' }).click(); await page.getByRole('button', { name: 'Continue' }).click();   // the recommendation: a protection plan, which needs the insurance certification
     const dr = page.locator('.drawer').last(); await expect(dr).toBeVisible();
     await expect(dr.locator('.al.i-warning', { hasText: 'does not hold the certification' })).toBeVisible();   // OPP-0043: Protection Plan (insurance) of Maya Putri, who has no AAJI
     await dr.locator('#tk-steps .wz-b').nth(2).click();   // DK-32: Confirm is on the last step, the warning stays above the steps

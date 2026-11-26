@@ -133,7 +133,7 @@ describe('Reschedule drawer', () => {
   it('bulk Reschedule shows the multi-activity hint and applies to all', async () => {
     const { container } = await mountActs('rm'); const boxes = qa<HTMLInputElement>(container, '#atbl tbody input[type="checkbox"]');
     fireEvent.click(boxes[0]!); fireEvent.click(boxes[1]!); fireEvent.click(qa<HTMLButtonElement>(container, '.bulk button').find((b) => (b.textContent ?? '').includes(T('tbl.reschedule')))!);
-    expect(drawer().textContent).toContain(T('rsc.hint')); expect(qa(drawer(), '.pv .li').length).toBeGreaterThan(1);
+    expect(drawer().textContent).toContain(T('rsc.hint')); expect(qa(drawer(), '.dsum').length).toBeGreaterThan(1);   // one DrawerSummary for each activity (DR-14)
   });
   it('a permission-denied scenario applied while open disables Reschedule and the guard toast appears on save', async () => {
     const { container } = await mountActs('rm'); openResched(container); act(() => sc.activate('r-a-perm'));

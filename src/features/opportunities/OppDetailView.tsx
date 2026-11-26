@@ -6,10 +6,10 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { badgeProps } from '../../domain/badgeIcons';
-import { OutBadge, AStBadge } from '../../design-system/components/DomainBadges';
 import { DetailLayout } from '../../design-system/components/DetailLayout';
-import { Card, PlainSection } from '../../design-system/components/Card';
-import { Meter, AlertAction, EmptyState } from '../../design-system/components/States';
+import { PlainSection } from '../../design-system/components/Card';
+import { Meter, AlertAction } from '../../design-system/components/States';
+import { StatCards } from '../../design-system/components/Widgets';
 import { Tabs, type TabItem } from '../../design-system/components/Tabs';
 import { can, navOk, roleHas } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles';
@@ -18,15 +18,19 @@ import { idr } from '../../domain/data/format.ts';
 import { txOf } from '../../domain/data/seed.ts';
 import { classesOf, portfolioOf } from '../../domain/products/portfolio.ts';
 import type { Opportunity, SeedData } from '../../domain/data/types.ts';
-import { engOf } from '../../domain/engagement.ts';
+import { c360Flags } from '../../domain/cust360.ts';
+import { engAll } from '../../domain/engagement.ts';
+import { initialTx, txStatItems } from '../../domain/cust360Tabs.ts';
 import type { LogEntry, LogLabelEnv } from '../../domain/log';
 import type { RxResult, Product, RxSel } from '../../domain/rx';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { CustPanel } from '../customers/CustPanel';
+import { EngagementTab } from '../customers/Cust360Tabs';
+import { ListTable, type LtCol } from '../shared/ListTable';
 import { HistCard } from '../log/LogList';
 import { XrRequests, type XrRequestsProps } from './XrRequestCard';
-import { DecisionBar, OdOpp, RunSource, RxExplain, RxSummary, Table, TakeBlock } from './OppDetailParts';
+import { DecisionBar, OdOpp, RunSource, RxExplain, RxSummary, TakeBlock } from './OppDetailParts';
 
 export interface OppDetailPerms {
   take: boolean; canTake: boolean; rxView: boolean; actView: boolean; custSource: boolean; navCustomers: boolean; rxSelect: boolean; canRxSelect: boolean; roleName: string;
@@ -55,20 +59,33 @@ export interface OppDetailViewProps {
 }
 export function OppDetailView(p: OppDetailViewProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, { o, data: D, fx, perms: P, actions: A, R } = p, x = R.x, c = x.c;
-  const tsz = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md';
   const st = fx.expired ? 'expired' : o.status, owner = fx.assigned ? ASSIGNED_OWNER : o.rm, canTakeIt = canTakeOpp(o, fx), ok = canTakeIt && P.canTake;
   const why = !canTakeIt ? t(fx.awaiting ? 'xr.noTake' : 'det.noAct') : !P.canTake ? t('perm.action') : '';
   const tab = detailTab(p.tab, P.rxView), sel = p.rxsel[o.id];
-  const tx = txOf(D.TXN, c.id), hold = classesOf(portfolioOf(c, { opps: D.OPPS, reqs: p.reqs ?? [] })), eg = engOf(c.id, D, lang).slice(0, 5);
-  const items: TabItem[] = [...(P.rxView ? [['rec', t('od.t.rec'), R.ranked.length] as TabItem] : []), ['why', t('od.t.why')], ['tx', t('det.tx'), tx.length], ['pf', t('det.pf'), hold.length], ['en', t('ct.engagement'), eg.length], ['hist', t('lg.hist'), p.hist.length]];
-  const th = (k: string, num?: boolean) => <th className={num ? 'num' : undefined}>{t(k)}</th>;
-  const txT = <Table tsz={tsz} head={<>{th('tx.date')}{th('tx.type')}{th('tx.product')}{th('tx.amount', true)}</>}>{tx.slice(0, 5).map((z) => <tr key={z.id}><td>{dfmt(z.date, lang)}</td><td>{t('txn.' + z.type)}</td><td>{z.product}</td><td className="num">{idr(z.amt, lang)}</td></tr>)}</Table>;
-  const pfT = <Table tsz={tsz} head={<>{th('tx.product')}{th('pf.value', true)}{th('pf.alloc')}</>}>{hold.map((h) => { const pc = Math.round(h.value / (c.aum * 1e9) * 100); return <tr key={h.cat}><td>{t('pd.cat.' + h.cat)}</td><td className="num">{idr(h.value / 1e9, lang)}</td><td><div className="rw" style={{ flexWrap: 'nowrap' }}><Meter v={pc} /><span className="mut">{pc}%</span></div></td></tr>; })}</Table>;
-  const enT = eg.length ? <Table tsz={tsz} head={<>{th('tx.date')}{th('col.ch')}{th('col.act')}{th('out.outcome')}</>}>{eg.map((e, i) => <tr key={i}><td>{dfmt(e.date, lang)}</td><td><Badge label={t('ch.' + e.ch)} {...badgeProps('channel', e.ch)} /></td><td style={{ whiteSpace: 'normal' }}>{e.act}</td><td>{e.out ? <OutBadge k={e.out} size="sm" /> : e.sched ? <AStBadge st={e.ast as string} size="sm" /> : '—'}</td></tr>)}</Table> : <EmptyState size="sm" icon="forum" title={t('en.none')} />;
+  const tx = txOf(D.TXN, c.id), hold = classesOf(portfolioOf(c, { opps: D.OPPS, reqs: p.reqs ?? [] })), egN = engAll(c.id, D, lang).length;
+  const items: TabItem[] = [...(P.rxView ? [['rec', t('od.t.rec'), R.ranked.length] as TabItem] : []), ['why', t('od.t.why')], ['tx', t('det.tx'), tx.length], ['pf', t('det.pf'), hold.length], ['en', t('ct.engagement'), egN], ['hist', t('lg.hist'), p.hist.length]];
+  // DT-25 (owner decision 2026-11-26): the tables of the Opportunity detail are those of Customer 360: stat cards, the toolbar, the table and the pagination as blocks; the Engagement tab IS the timeline of Customer 360
+  const txCols: LtCol<(typeof tx)[number]>[] = [
+    { k: 'product', h: t('tx.product'), cell: (z) => z.product, text: (z) => z.product },
+    { k: 'cat', h: t('tx.cat'), cell: (z) => t(z.cat), text: (z) => t(z.cat) },
+    { k: 'type', h: t('tx.type'), cell: (z) => t('txn.' + z.type), text: (z) => t('txn.' + z.type) },
+    { k: 'amt', h: t('tx.amount'), num: true, cell: (z) => idr(z.amt, lang), text: (z) => String(z.amt) },
+    { k: 'st', h: t('tbl.status'), cell: (z) => <Badge label={t('txs.' + z.st)} {...badgeProps('txStatus', z.st)} />, text: (z) => t('txs.' + z.st) },
+  ];
+  const txFirst: LtCol<(typeof tx)[number]> = { k: 'date', h: t('tx.date'), cell: (z) => <><div>{dfmt(z.date, lang)}</div><div className="mut">{z.id}</div></>, text: (z) => dfmt(z.date, lang) + ' ' + z.id, sort: (z) => z.date };
+  const txT = <><StatCards slot="statDetail" items={txStatItems(tx, initialTx()).map((z) => ({ k: z.k, icon: z.icon, intent: z.intent, n: z.n, label: t(z.labelKey), pct: z.pct }))} /><ListTable id="opp-tx" rows={tx} rowKey={(z) => z.id} first={txFirst} cols={txCols} minW={560} rpp={5} /></>;
+  type HoldR = (typeof hold)[number];
+  const pcOf = (h: HoldR) => Math.round(h.value / (c.aum * 1e9) * 100);
+  const pfT = <ListTable id="opp-pf" rows={hold} rowKey={(h) => h.cat} first={{ k: 'cat', h: t('tx.product'), cell: (h: HoldR) => t('pd.cat.' + h.cat), text: (h: HoldR) => t('pd.cat.' + h.cat) }} cols={[
+    { k: 'value', h: t('pf.value'), num: true, cell: (h: HoldR) => idr(h.value / 1e9, lang), text: (h: HoldR) => String(h.value) },
+    { k: 'alloc', h: t('pf.alloc'), cell: (h: HoldR) => <div className="rw" style={{ flexWrap: 'nowrap' }}><Meter v={pcOf(h)} /><span className="mut">{pcOf(h)}%</span></div>, text: (h: HoldR) => String(pcOf(h)), sort: (h: HoldR) => h.value },
+  ]} minW={480} rpp={5} />;
+  const enX = { c, data: D, reqs: p.reqs ?? [], flags: c360Flags(() => false), lang, onTab: () => undefined, onChartRetry: () => undefined };
   const body = tab === 'hist' ? <HistCard entries={p.hist} env={p.logEnv} onOpen={A.onLog} />
     : tab === 'rec' ? p.recBody ?? null
     : tab === 'why' ? <><RunSource o={o} canRule={!!P.ruleView} /><RxExplain o={o} x={x} /><RxSummary o={o} x={x} nosignal={fx.nosignal} riskexpFlag={!!fx.rx.riskexp} source={P.custSource} onRetry={A.onRetry} onHeal={A.onHeal} /></>
-    : <PlainSection title={tab === 'tx' ? t('det.tx') : tab === 'pf' ? t('det.pf') : t('ct.engagement')} body={<Card title="" flush body={tab === 'tx' ? txT : tab === 'pf' ? pfT : enT} />} />;
+    : tab === 'en' ? <EngagementTab x={enX} st={{ status: 'ok', err: '' }} onTabRetry={() => undefined} />
+    : <PlainSection title={tab === 'tx' ? t('det.tx') : t('det.pf')} body={tab === 'tx' ? txT : pfT} />;
   return (
     <DetailLayout panel={<CustPanel c={c} data={D} lt={p.lt} onLt={A.onLt} quick={P.take} source={P.custSource} qId={o.id} qDis={!ok} qWhy={why} onQuick={A.onQuick} unavail={fx.missing} link={P.navCustomers ? '#/customers/' + o.cid : ''} stale={fx.stale} label={t('od.left')} onRetry={A.onRetry} />}>
       <>

@@ -23,6 +23,7 @@ import { dfmt } from '../../lib/dateFormat';
 import { UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
 import { keepScrollX } from '../shared/keepScrollX';
+import { Fld } from '../shared/Fld';
 
 /** Minimum widths (px) of the columns of the library, so the status, the data readiness and the counts are not squeezed (the table scrolls sideways on a narrow screen). */
 const COL_MIN: Record<string, number> = { type: 220, status: 200, ver: 80, ready: 144, hit: 96, upd: 136 };
@@ -106,7 +107,7 @@ export function RulesFilterDrawer({ pre, state: O, onFilter, onReset, onClose }:
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
-      {spec.filters.map((f) => <div className="sec" key={f[0]}><span className="fw6">{t(f[1])}</span><Select opts={[['', t('tbl.all')], ...f[2]]} val={O.f[f[0]] ?? ''} size="md" aria={t(f[1])} onChange={(v) => onFilter(f[0], v)} /></div>)}
+      {spec.filters.map((f) => <Fld key={f[0]} label={t(f[1])} req={false}><Select opts={[['', t('tbl.all')], ...f[2]]} val={O.f[f[0]] ?? ''} size="md" aria={t(f[1])} onChange={(v) => onFilter(f[0], v)} /></Fld>)}
     </Drawer>);
 }
 /** kitDrawer('kcols', 'sr' | 'srq'). */

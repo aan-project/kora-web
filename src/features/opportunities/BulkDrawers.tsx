@@ -10,6 +10,8 @@ import type { Customer, Opportunity } from '../../domain/data/types.ts';
 import { DIS_REASONS, type AsgForm, type DisForm } from '../../domain/opportunities';
 import { fill } from '../../i18n/fill.ts';
 import { Fld } from '../shared/Fld';
+import { DrawerSummary } from '../../design-system/components/DrawerSummary';
+import { CustomerName } from '../shared/UserName';
 
 const nameOf = (cus: readonly Customer[], cid: string) => cus.find((c) => c.id === cid)?.name ?? '';
 
@@ -35,8 +37,7 @@ export function DismissDrawer({ D, opps, customers, canDismiss, onChange, onClos
   return (
     <Drawer title={t('dis.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('dis.save')} icon="block" intent="danger" disabled={!canDismiss} onClick={onSave} /></>}>
       <Alert intent="info" text={t('dis.hint')} />
-      <div className="pv">{os.map((o) => (
-        <div className="li" key={o.id}><div className="m"><span className="t">{nameOf(customers, o.cid)} <span className="mut">· {o.id}</span></span><span className="mut">{oTitle(o, lang)}</span></div><StBadge st={o.status} size="sm" /></div>))}</div>
+      {os.map((o) => <DrawerSummary key={o.id} icon="lightbulb" title={<CustomerName name={nameOf(customers, o.cid)} id={o.cid} />} sub={oTitle(o, lang)} meta={o.id} badge={<StBadge st={o.status} size="sm" />} />)}
       <Fld label={t('dis.reason')} err={D.touched && !D.reason ? 'v.req' : undefined}><Select opts={[['', t('brf.sel')], ...DIS_REASONS.map((k) => [k, t('dis.r.' + k)] as const)]} val={D.reason} size="md" aria={t('dis.reason')} onChange={(v) => onChange({ reason: v })} /></Fld>
     </Drawer>);
 }

@@ -9,7 +9,7 @@ import { DetailRow, GroupTitle, PlainSection } from '../../design-system/compone
 import { Select } from '../../design-system/components/Controls';
 import { DateField } from '../../design-system/components/Pickers';
 import { Drawer } from '../../design-system/components/Drawer';
-import { FieldLabel, Textarea } from '../../design-system/components/Field';
+import { Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
 import { AlertAction, EmptyState } from '../../design-system/components/States';
 import { DrawerTabs } from '../../design-system/components/Tabs';
@@ -24,6 +24,7 @@ import { DetailItem } from '../../design-system/components/DetailList';
 import { Prov, Stars } from './RxParts';
 import { CustomerName } from '../shared/UserName';
 import { badgeFor } from '../../domain/badgeIcons';
+import { Fld } from '../shared/Fld';
 
 const CKI: Record<string, readonly [string, string]> = { pass: ['check_circle', 'p'], warn: ['warning_amber', 'w'], fail: ['highlight_off', 'f'] };
 
@@ -192,10 +193,6 @@ export function RxCompareDrawer({ o, R, sel, ids, data, perms, onToggle, onClose
       <div className="tw t-sm"><table style={{ minWidth: `${180 + L.length * 210}px` }}><thead><tr><th></th>{L.map((r) => <th key={r.id} style={{ verticalAlign: 'top', whiteSpace: 'normal' }}>#{r.rank} {ttl(r)}</th>)}</tr></thead><tbody>{rows}</tbody></table></div>
       {plan}
     </Drawer>);
-}
-function Fld({ label, err, children }: { label: string; err: string; children: ReactNode }) {
-  const { t } = usePrefs();
-  return <div className="sec"><span className="fw6"><FieldLabel label={label} req /></span>{children}{err ? <span className="hlp">{fill(t(err), { n: 0 })}</span> : null}</div>;
 }
 export interface RxNoProps { o: Opportunity; customer: Customer | undefined; N: NoRecForm; canSelect: boolean; onChange: (p: Partial<NoRecForm>) => void; onClose: () => void; onSave: () => void }
 /** "No recommendation" decision drawer (prototype rxNoDrawer). */

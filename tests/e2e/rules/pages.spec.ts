@@ -106,9 +106,9 @@ test('[DR-06] leaving the rule editor with unsaved changes asks in a centred dia
 async function pickFlow(page: Page, trigger: ReturnType<Page['locator']>) {
   await trigger.click(); const pick = page.locator('#rp-drawer'); await expect(pick).toBeVisible();
   const cont = pick.getByRole('button', { name: /^Continue/ }); await expect(cont).toBeDisabled();
-  const cards = pick.locator('.rdc'); expect(await cards.count()).toBeGreaterThan(0); await cards.first().click(); await expect(cards.first()).toHaveAttribute('aria-pressed', 'true'); await expect(cont).toBeEnabled(); await cont.click();
+  const cards = pick.locator('.plc'); expect(await cards.count()).toBeGreaterThan(0); await cards.first().click(); await expect(cards.first()).toHaveAttribute('aria-checked', 'true'); await expect(cont).toBeEnabled(); await cont.click();
   await expect(page.locator('#tk-action')).toBeVisible(); await expect(page.locator('aside.drawer')).toHaveCount(1); await expect(page.locator('aside.drawer')).toContainText('Selected recommendation');
-  await page.locator('aside.drawer').getByRole('button', { name: 'Back' }).first().click(); await expect(pick).toBeVisible(); await expect(cards.first()).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('aside.drawer').getByRole('button', { name: 'Back' }).first().click(); await expect(pick).toBeVisible(); await expect(cards.first()).toHaveAttribute('aria-checked', 'true');
   await pick.getByRole('button', { name: /^Continue/ }).click(); await expect(page.locator('#tk-action')).toBeVisible();
   await page.keyboard.press('Escape'); await expect(page.locator('aside.drawer')).toHaveCount(0);
   await expect(trigger).toBeFocused();   // focus returns to the trigger once the flow is closed

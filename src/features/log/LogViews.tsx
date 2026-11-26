@@ -21,6 +21,7 @@ import { LogList, LogResult } from './LogList';
 import { useTableSort, type SortKeys } from '../shared/tableSort';
 import { UserName } from '../shared/UserName';
 import { CustomerName } from '../shared/UserName';
+import { Fld } from '../shared/Fld';
 
 /** The object of an entry: `ID · customer` with the customer as a name trigger (rule UN-02), or the plain label. */
 const objNode = (e: LogEntry, env: LogLabelEnv): import('react').ReactNode => { const c = lgObjCust(e, env); return c && e.o ? <>{e.o.id} · <CustomerName name={c.name} id={c.id} /></> : lgObj(e, env); };
@@ -106,7 +107,7 @@ export interface AuditFilterDrawerProps {
 export function AuditFilterDrawer({ state: G, users, onField, onReset, onClose }: AuditFilterDrawerProps) {
   const { t } = usePrefs(), o = useLgOpts();
   const userOpts: SelOpts = [['', t('lg.allUser')], ...users.map((u) => [u, u] as const), ['__sys', t('lg.system')]];
-  const sec = (label: string, sel: ReactNode) => <div className="sec"><span className="fw6">{label}</span>{sel}</div>;
+  const sec = (label: string, sel: ReactNode) => <Fld label={label} req={false}>{sel}</Fld>;
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>

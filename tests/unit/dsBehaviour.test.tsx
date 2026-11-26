@@ -41,7 +41,7 @@ describe('menu and search by name', () => {
   });
   it('every page is a card one under the other and every one has its entry in the menu, all open', () => {
     const { container } = page();
-    expect(container.querySelectorAll('section.dss').length).toBe(65); expect(container.querySelectorAll('.dstoc [data-act="dsgo"]').length).toBe(65);
+    expect(container.querySelectorAll('section.dss').length).toBe(67); expect(container.querySelectorAll('.dstoc [data-act="dsgo"]').length).toBe(67);
     expect(container.querySelector('section.dss h2')!.textContent).toBe('Getting started');
   });
   it('the page in view is the one entry marked (aria-current=location); a click marks the page and goes to its address', () => {

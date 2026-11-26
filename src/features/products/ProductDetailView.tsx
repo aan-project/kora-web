@@ -132,7 +132,7 @@ export function ProductDetailView(a: ProductDetailProps) {
 
   /* ---- holders ---- */
   const H = a.holders, hq = a.hl.q.trim().toLowerCase(), hrows = sortBy(H.rows.filter((h) => !hq || h.name.toLowerCase().includes(hq) || h.cid.toLowerCase().includes(hq)), S('h'), (h, k) => (k === 'units' ? h.units : k === 'value' ? h.value : k === 'since' ? h.since : k === 'seg' ? h.seg : k === 'rm' ? h.rm : h.name), lang), hp = pageOf(hrows, a.hl.page, a.hl.rpp);
-  hol.push(<PlainSection key="holders" title={t('pd.h.t')} body={<Card title="" body={<>
+  hol.push(<PlainSection key="holders" title={t('pd.h.t')} body={<>   {/* DT-20: the search row, the table and the pagination are three blocks, not one card */}
     <p className="mut">{H.names ? fill(t('pd.h.scope'), { n: H.scoped, v: moneyCompact(H.scopedTotal, lang) }) : fill(t('pd.h.adm'), { n: H.count, v: moneyCompact(H.total, lang) })}</p>
     {H.names ? (H.rows.length ? <>
       <SearchBar fields={[['name', t('pd.h.cust')]]} size="md" fv="name" q={a.hl.q} id="pdhq" onField={() => undefined} onQuery={a.onHQuery} onClear={() => a.onHQuery('')} />
@@ -140,7 +140,7 @@ export function ProductDetailView(a: ProductDetailProps) {
         rows={hp.rows.map((h) => <tr key={h.cid}><td className="fl"><CustomerName name={h.name} id={h.cid} /></td><td><SegBadge seg={h.seg} /></td><td><UserName name={h.rm} role="rm" /></td><td className="num">{h.units == null ? '—' : num(h.units, 0, lang)}</td><td className="num">{moneyCompact(h.value, lang)}</td>{showsSince(cat) ? <td>{dfmt(h.since, lang)}</td> : null}<td className="fr"><div className="acts"><LinkButton label={t('tbl.view')} href={'#/customers/' + h.cid} type="transparent" size="sm" /></div></td></tr>)} />
       <Pagination total={hrows.length} start={hp.start} shown={hp.rows.length} pages={hp.pages} page={hp.page} rpp={a.hl.rpp} size="md" onPage={a.onHPage} onRpp={a.onHRpp} />
     </> : <EmptyState size="md" icon="groups" title={t('pd.h.none')} desc={t('pd.h.noneD')} />) : null}
-  </>} />} />);
+  </>} />);
 
   /* ---- right column ---- */
   const avc = <Card key="av" title={t('pd.av.t')} body={<DetailList layout="rows"><DetailItem label={t('pd.det.availL')}>{avail}</DetailItem></DetailList>} />;

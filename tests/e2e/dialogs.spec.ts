@@ -25,7 +25,7 @@ test('Reschedule: the drawer opens with the prototype default slot; a real save 
   const v = await getDt(page, 'rsc-dt');
   expect(v).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);
   const want = plain('rsc', 'rm').html!;
-  expect(want).toContain('id="rsc-dt"'); expect((want.match(/class="li"/g) ?? []).length).toBe(1);
+  expect(want).toContain('id="rsc-dt"'); expect((want.match(/class="dsum"/g) ?? []).length).toBe(1);   // DR-14: one DrawerSummary for the activity
   await setDt(page, 'rsc-dt', '2099-02-03T10:30'); await page.getByRole('button', { name: 'Reschedule', exact: true }).click();
   await expect(page.locator('.toast')).toContainText('rescheduled to 03 Feb 2099 · 10:30'); await expect(page.locator('aside.drawer')).toHaveCount(0);
 });

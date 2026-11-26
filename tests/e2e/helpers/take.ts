@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 export async function pickIfAsked(page: Page) {
   const pick = page.locator('#rp-drawer');
   if (await pick.waitFor({ state: 'visible', timeout: 4000 }).then(() => true, () => false)) {
-    await pick.locator('.rdc').first().click(); await pick.getByRole('button', { name: /^Continue/ }).click(); await page.locator('#tk-action').waitFor({ timeout: 10000 });
+    await pick.locator('.plc').first().click(); await pick.getByRole('button', { name: /^Continue/ }).click(); await page.locator('#tk-action').waitFor({ timeout: 10000 });
   }
 }
 

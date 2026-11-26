@@ -28,7 +28,7 @@ export interface TxFilters { type: string; cat: string; status: string }
 export interface TxState { sf: string; q: string; field: XField; f: TxFilters; cols: Record<XCol, boolean>; sel: ReadonlySet<string>; page: number; rpp: number; order: readonly [string, 'asc' | 'desc'] }
 export const emptyTxFilters = (): TxFilters => ({ type: '', cat: '', status: '' });
 export const defaultTxCols = (): Record<XCol, boolean> => ({ product: true, cat: true, type: true, amt: true, cur: true, st: true });
-export const initialTx = (): TxState => ({ sf: '', q: '', field: 'product', f: emptyTxFilters(), cols: defaultTxCols(), sel: new Set(), page: 1, rpp: 10, order: ['date', 'desc'] });
+export const initialTx = (): TxState => ({ sf: '', q: '', field: 'product', f: emptyTxFilters(), cols: defaultTxCols(), sel: new Set(), page: 1, rpp: 5, order: ['date', 'desc'] });   // DT-24: 5 rows a page on a detail page
 export interface TxFx { noresult?: boolean; empty?: boolean }
 /** Filtered rows (prototype KT.x.list). `rows` are the customer's transactions, newest first. */
 export function txList(rows: readonly Transaction[], O: TxState, lang: Lang, fx: TxFx = {}): Transaction[] {

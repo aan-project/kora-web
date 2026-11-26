@@ -5,11 +5,12 @@ import { Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { ACH, ACOLS, type ActFilters, type ActListState } from '../../domain/activities';
 import { TYPES } from '../../domain/home/rmHome.ts';
+import { Fld } from '../shared/Fld';
 
 export function ActFilterDrawer({ f, onChange, onReset, onClose }: { f: ActFilters; onChange: (k: keyof ActFilters, v: string) => void; onReset: () => void; onClose: () => void }) {
   const { t } = usePrefs();
   const fs = (k: keyof ActFilters, label: string, opts: readonly (readonly [string, string])[]) => (
-    <div className="sec" key={k}><span className="fw6">{label}</span><Select opts={[['', t('tbl.all')], ...opts]} val={f[k]} size="md" aria={label} onChange={(v) => onChange(k, v)} /></div>);
+    <Fld key={k} label={label} req={false}><Select opts={[['', t('tbl.all')], ...opts]} val={f[k]} size="md" aria={label} onChange={(v) => onChange(k, v)} /></Fld>);
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>

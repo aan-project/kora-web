@@ -126,7 +126,7 @@ describe('Transactions table', () => {
     await open(container, 'transactions');
     fireEvent.click(qa(body(container), 'button').find((b) => b.textContent!.includes(T('tbl.adv')))!); await settle(0);
     const dr = document.querySelector('aside.drawer') as HTMLElement; expect(dr).toBeTruthy();
-    expect(qa(dr, '.sec')).toHaveLength(3);
+    expect(qa(dr, '.fld')).toHaveLength(3);
   });
   it('the columns drawer hides a column', async () => {
     const { container } = await mount('sup');
@@ -174,7 +174,7 @@ describe('Signals', () => {
     expect(qa(body(container), '.sgr').length).toBeGreaterThan(0);   // 1.80: rows (.li.sgr) replace the three-column flow (.flow)
     const take = qa<HTMLButtonElement>(body(container), '.sgr .x button').find((b) => b.textContent === T('det.take'))!;
     expect(take).toBeTruthy(); fireEvent.click(take); await settle(0);
-    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .rdc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
+    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .plc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
     expect((document.querySelector('aside.drawer') as HTMLElement).textContent).toContain(T('take.title'));
   });
   // The only role that saw a customer without the take permission was Marketing (removed on 2026-11-20).

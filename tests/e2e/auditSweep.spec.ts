@@ -92,7 +92,7 @@ for (const role of Object.keys(gold)) {
     await openUserMenu(page);
     const stats = await page.$$eval('.upop .pfs .fw6', (e) => e.map((x) => x.textContent));
     if (stats.length !== 3 || stats.some((s) => !/^\d+$/.test(s ?? ''))) found.push(`[user menu] stats ${JSON.stringify(stats)}`);
-    if (await page.getByTestId('profile-open').count()) found.push('[user menu] has a Profile button');
+    if (!(await page.getByTestId('profile-open').count())) found.push('[user menu] has no Profile button');   // AV-06 (owner decision 2026-11-26): My profile is above My preferences
     await page.keyboard.press('Escape');
 
     L('usermenu');

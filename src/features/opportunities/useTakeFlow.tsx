@@ -4,6 +4,9 @@ import { rxPerf } from '../../domain/home/data.ts';
 import { useEffect, useRef, useState, type MutableRefObject, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { RecommendationPickDrawer, type PickItem } from '../../design-system/components/RecommendationPickDrawer';
+import { DrawerSummary } from '../../design-system/components/DrawerSummary';
+import { StBadge } from '../../design-system/components/DomainBadges';
+import { oTitle } from '../../domain/data/format.ts';
 import { RMS } from '../../domain/data/seed.ts';
 import type { Opportunity } from '../../domain/data/types.ts';
 import type { HomeData } from '../../domain/home/data.ts';
@@ -116,7 +119,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
   let pickR: RxResult | null = null, pickFailed = false;
   const pickO = pick ? D.OPPS.find((z) => z.id === pick.oid) : undefined;
   if (pick && pickO) { try { pickR = rxFor(pickO, rxEnv()); } catch { pickFailed = true; } }
-  const items: PickItem[] = pickR && pickO ? pickR.ranked.map((r) => ({ id: r.id, title: rxTitle(rxSnap(r), D.OPPS, HD.catalog, lang), desc: [r.amt != null ? rpv(r.amt, lang) : '', fill(t('rpk.score'), { n: String(Math.round(r.score ?? 0)) })].filter(Boolean).join(' · '), tags: [`#${r.rank}`] })) : [];
+  const items: PickItem[] = pickR && pickO ? pickR.ranked.map((r) => ({ id: r.id, title: rxTitle(rxSnap(r), D.OPPS, HD.catalog, lang), desc: [r.amt != null ? rpv(r.amt, lang) : '', fill(t('rpk.score'), { n: String(Math.round(r.score ?? 0)) })].filter(Boolean).join(' · '), tags: [], rank: r.rank, stars: r.stars, score: r.score == null ? null : Math.round(r.score) })) : [];
   const pickContinue = () => {
     if (!pick || !pickO || !pickR || !pick.ids.length) return;
     const r = rxSelectPlan(pick.ids, pickR, { canSelect: roleHas(c.role, 'rx.select'), rxdeny: !!c.rxdeny, canTake: c.canTake && c.canTakeOpp(pickO), by: c.sessName ?? '' });
@@ -125,7 +128,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
     const T = takeFromSel(pickO, r.sel, pickR, D.OPPS, HD.catalog, lang, t); if (pick.ch && ['phone', 'whatsapp', 'email'].includes(pick.ch)) T.ch = pick.ch;
     setBack(pick); setPick(null); setTake(T);
   };
-  const pickDrawer: ReactNode = pick && pickO ? <RecommendationPickDrawer items={items} chosen={pick.ids[0] ?? null} error={pick.err ? t('rx.err.' + pick.err) : undefined} failed={pickFailed} subtitle={(() => { const z = D.CUS.find((x) => x.id === pickO.cid); return z ? <CustomerName name={z.name} id={z.id} /> : undefined; })()}
+  const pickDrawer: ReactNode = pick && pickO ? <RecommendationPickDrawer items={items} chosen={pick.ids[0] ?? null} error={pick.err ? t('rx.err.' + pick.err) : undefined} failed={pickFailed} summary={(() => { const z = D.CUS.find((x) => x.id === pickO.cid); return z ? <DrawerSummary icon="lightbulb" title={<CustomerName name={z.name} id={z.id} />} sub={oTitle(pickO, lang)} meta={pickO.id} badge={<StBadge st={pickO.status} size="sm" />} /> : undefined; })()}
     onChoose={(id) => setPick({ ...pick, ids: [id], err: '' })} onContinue={pickContinue} onCancel={() => setPick(null)} onRetry={() => setPick({ ...pick })} /> : null;
   const closeAll = () => { setTake(null); setPick(null); setBack(null); setBmail(null); setBview(false); };
   const mailDrawer: ReactNode = bview && bmail ? <BriefMailDrawer mail={bmail} ctx={{ lang, seed: Dref.current, catalog: HD.catalog, rxEnv: rxEnv(), today: TODAY }} onClose={() => setBview(false)} /> : null;

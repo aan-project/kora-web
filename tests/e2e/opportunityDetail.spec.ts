@@ -46,6 +46,7 @@ test('tabs: Why, Transactions, Portfolio, Engagement and History render; History
   // The golden is the seeded history (5 entries). Opening the detail also writes the session's own "System showed recommendations" entry, exactly as the prototype does
   // (logA('sys','rxshow') once per opportunity, line 3599), so the tab lists one more, and that one is the newest.
   const want = (g('tab-hist', 'OPP-0001', 'rm', 'hist').match(/class="ti alog-i"/g) ?? []).length + 1;
+  for (let i = 0; i < 4 && (await page.getByTestId('load-more').count()); i++) { await page.getByTestId('load-more').scrollIntoViewIfNeeded(); await page.waitForTimeout(800); }   // LS-02: 5 rows at first, 5 more at the end of the list
   const got = await page.locator('.odbody .alog-i').allTextContents(), flat = got.map((x) => x.replace(/\s+/g, ' ').trim());
   expect(got.length, 'entries: ' + flat.join(' || ')).toBe(want);
   expect(flat.filter((x) => x.includes('System showed recommendations')).length).toBe(2);   // the seeded 16:38 one and the one written now

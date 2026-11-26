@@ -25,6 +25,7 @@ import { badgeProps } from '../../domain/badgeIcons';
 import { Chip } from '../../design-system/components/Chip';
 import { useTableSort, type SortKeys } from '../shared/tableSort';
 import { ListTable, type LtCol } from '../shared/ListTable';
+import { Fld } from '../shared/Fld';
 
 export function UsersHead() {
   const { t } = usePrefs();
@@ -180,7 +181,7 @@ export interface UsersFilterDrawerProps { state: UsersListState; rows: readonly 
 export function UsersFilterDrawer({ state: s, rows, onFilter, onReset, onClose }: UsersFilterDrawerProps) {
   const { t } = usePrefs();
   const managers = [...new Set(rows.map((u) => u.manager).filter(Boolean))];
-  const sec = (label: string, sel: ReactNode) => <div className="sec"><span className="fw6">{label}</span>{sel}</div>;
+  const sec = (label: string, sel: ReactNode) => <Fld label={label} req={false}>{sel}</Fld>;
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>

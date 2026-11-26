@@ -145,7 +145,7 @@ async function publishRunAsRm(context: BrowserContext, page: Page, tp: string) {
 }
 async function takeFromCandidate(page: Page) {
   await page.locator('.odcta').getByRole('button', { name: 'Take Action' }).click(); const pick = page.locator('#rp-drawer'); await expect(pick).toBeVisible({ timeout: 10000 });
-  await pick.locator('.rdc', { hasText: 'Time Deposit' }).first().click(); await pick.getByRole('button', { name: /^Continue/ }).click(); await page.locator('#tk-action').waitFor({ timeout: 10000 }); await page.locator('#tk-steps .wz-b').nth(2).click(); await page.locator('#tk-notes').waitFor({ timeout: 10000 });   // DK-32: the notes are on the Review step
+  await pick.locator('.plc', { hasText: 'Time Deposit' }).first().click(); await pick.getByRole('button', { name: /^Continue/ }).click(); await page.locator('#tk-action').waitFor({ timeout: 10000 }); await page.locator('#tk-steps .wz-b').nth(2).click(); await page.locator('#tk-notes').waitFor({ timeout: 10000 });   // DK-32: the notes are on the Review step
 }
 for (const vp of VPS) for (const theme of THEMES) {
   test(`[RC-12] rm ${vp.width} ${theme}: Take Action opens with the talking points of the candidate in the notes, the RM can edit them, the page fits and has no error`, async ({ context }) => {
