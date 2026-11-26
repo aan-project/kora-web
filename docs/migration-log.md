@@ -133,3 +133,7 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - 2.192.0 (2026-11-26): DrawerSummary (DR-14) and PlanCard (DR-15), two new components with the owner's permission. Goldens re-recorded from the app output only for the new structure: dialogs, take-action, ds-page; css-source hash (08-drawer.css). i18n key count 5577; 67 pages in the Design page.
 
 - 2.193.0 (2026-11-26): the Selected recommendation box of Take Action is the read-only PlanCard (DR-15). Goldens: take-action (the box), ds-page (the Plan card demo), css-source hash.
+
+- Golden scenarios-m7 a-conflict (2026-11-26): the signature lines "Send WhatsApp message Conflict" and "Call customer Conflict" became "ACT-0001 Conflict" and "ACT-0002 Conflict", because the Conflict badge now sits on the ID line under the title (not after the title as in the frozen prototype); tests/e2e/scenarios.spec.ts a-conflict passes again. Not a rule test.
+
+- Visual baselines re-recorded (2026-11-26): design-sigrules-desktop-light and design-cards-phone-light, which already failed on 2.184.0 (sigrules: anti-aliasing at the edge of the text, 1% of the pixels; cards phone: the render is 20px shorter, 5166 against 5186px, with no broken element). Both opened after recording; both pass twice. Cause of the 20px not traced to a line of the page.

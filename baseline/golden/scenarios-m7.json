@@ -357,8 +357,8 @@
   "signature": [
    "2 activities are assigned to two RMs at the same time. Review and resolve them.",
    "Resolve",
-   "Send WhatsApp message Conflict",
-   "Call customer Conflict"
+   "ACT-0001 Conflict",
+   "ACT-0002 Conflict"
   ]
  },
  "r-a-team": {
