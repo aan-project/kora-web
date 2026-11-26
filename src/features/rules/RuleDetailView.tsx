@@ -38,6 +38,7 @@ import { Chip } from '../../design-system/components/Chip';
 import { Wizard } from '../../design-system/components/Wizard';
 import type { RxEnv } from '../../domain/rx/engine.ts';
 import { SrResInline, srResBaseOf, type SrResActions, type SrResState } from './RulesDrawers';
+import { Fld } from '../shared/Fld';
 
 
 export interface RuleDetailActions {
@@ -295,8 +296,8 @@ function TabVr(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
     const D = a === b ? null : p.diff(get(a), get(b));
     cmp = <PlainSection title={t('sr.vr.cmp')} body={<Card title="" flush body={<>
       <div className="srcm g2">
-        <div className="sec"><span className="fw6">{t('sr.vr.from')}</span><Select opts={opts} val={a} size="md" aria={t('sr.vr.from')} onChange={(v) => A.onCmp('a', v)} /></div>
-        <div className="sec"><span className="fw6">{t('sr.vr.to')}</span><Select opts={opts} val={b} size="md" aria={t('sr.vr.to')} onChange={(v) => A.onCmp('b', v)} /></div></div>
+        <Fld label={t('sr.vr.from')} req={false}><Select opts={opts} val={a} size="md" aria={t('sr.vr.from')} onChange={(v) => A.onCmp('a', v)} /></Fld>
+        <Fld label={t('sr.vr.to')} req={false}><Select opts={opts} val={b} size="md" aria={t('sr.vr.to')} onChange={(v) => A.onCmp('b', v)} /></Fld></div>
       <div className="srcm-d">
         {D === null ? <p className="mut">{t('sr.vr.same')}</p> : D.length
           ? <><GroupTitle text={t('sr.th.chg')} />   {/* rule DT-09: the changes as a table, Object, Before, After; the heading is the group caption (GroupTitle) */}

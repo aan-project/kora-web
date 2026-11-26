@@ -115,3 +115,21 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - Visual baselines updated (2026-11-26): 63 snapshots re-recorded for `.sect` gap 8px and AV-06 (owner decisions), see docs/visual-baseline-review.md.
 
 - 2026-11-26, DS 2.184.0: `baseline/golden/css-source.json` recomputed (profile card at 390px). Visual baselines updated: 14 snapshots re-recorded (design alog phone, design timeline, and some that differ by anti-aliasing); design-alog-phone-light opened and the RM card now fits its section. VR-02 at 390 passes again.
+
+- Visual baselines updated (2026-11-26): CL-05, softer neutral borders in dark mode (owner decision, option A); only the two snapshots that failed were re-recorded (rules-monitoring-before-desktop-dark, perf-score-history-phone-dark), the other 478 stay within the tolerance. Goldens tokens, brand, ds-page and ds-scenarios changed only in the four values (border default, subtle, strong and the grey surface tertiary). `design sigrules desktop-light` and `design cards phone-light` also fail on the clean commit (not caused by this change) and were not re-recorded.
+
+- 2.186.0 (2026-11-26): FM-25 (the label of a field is the `.fld` of the DS, `Fld` rewritten, 11 filter screens moved to it) and CL-06 (field fill token for dark mode). The goldens that hold the DOM of these forms were re-recorded from the app output (only the `.sec` to `.fld` structure and the new token changed): rules-detail, rules-editor-view, rules-list, analytics, dialogs, rx-panel, take-action, brand, tokens, ds-page, ds-scenarios, css-source. Selectors of two tests (DT-09, Customer 360 Transactions) follow the class.
+
+- 2.187.0 (2026-11-26): CL-05 option B (borders), CL-06 on the checkbox and the file drop zone, IC-02 (icon contrast, new tokens `--color-icon-*` and `--int-ic`), RD-01 (the tabs of the RM page are stat cards plus the List pattern). Goldens re-recorded only for those values: tokens (the new tokens and the six border and surface values), brand (the same, from the app output), ds-page and ds-scenarios (the Border swatch), css-source (hash).
+
+- 2.188.0 (2026-11-26): DT-20 (the table of a detail page is three blocks), DT-21 (stat cards of a detail page scroll, 220px by 80px minimum), DT-22 (activities as the Engagement timeline). Only the css-source hash golden changed (three lines in `10-customer-360-three-panels.css`).
+
+- 2.189.0 (2026-11-26): DT-21 (stat cards exactly 220px), DT-23 (one-row toolbar, icon-only Advanced filter, More actions), DT-24 (5 rows a page and 5 more at a time), RM Overview with widgets. Only the css-source hash golden changed (the CSS of `10-customer-360-three-panels.css`); the i18n key count is 5572.
+
+- 2.190.0 (2026-11-26): correction of DT-23 (the compact toolbar from 760px, the search at its usual size, the Advanced filter as an icon, Export and columns in More at the far right). Only the css-source hash golden changed.
+
+- 2.191.0 (2026-11-26): DT-14 (View result drawer size xl), AN-02 (Analytics Advanced filter), DT-25 (the tables of the Opportunity detail are those of Customer 360). Goldens re-recorded from the app output only where the structure changed: analytics (the filter drawer), opp-detail (the Transactions, Portfolio and Engagement tabs), rules-drawers (the size class of the View result drawer). i18n key count 5575.
+
+- 2.192.0 (2026-11-26): DrawerSummary (DR-14) and PlanCard (DR-15), two new components with the owner's permission. Goldens re-recorded from the app output only for the new structure: dialogs, take-action, ds-page; css-source hash (08-drawer.css). i18n key count 5577; 67 pages in the Design page.
+
+- 2.193.0 (2026-11-26): the Selected recommendation box of Take Action is the read-only PlanCard (DR-15). Goldens: take-action (the box), ds-page (the Plan card demo), css-source hash.

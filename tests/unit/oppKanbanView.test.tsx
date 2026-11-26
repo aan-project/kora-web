@@ -89,7 +89,7 @@ describe('board', () => {
     const id = card.getAttribute('data-id')!, col0 = card.closest('section')!.getAttribute('data-col');
     expect(document.querySelector('aside.drawer')).toBeNull();
     fireEvent.click(qa<HTMLButtonElement>(card, 'button').find((b) => b.textContent === T('tbl.take'))!); await settle(0);
-    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .rdc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
+    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .plc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
     const dr = document.querySelector('aside.drawer') as HTMLElement;
     expect(dr).toBeTruthy(); expect(dr.textContent).toContain(card.querySelector('.kbt')!.textContent!); // the customer of the card
     fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#tk-steps .wz-b'))[1]!); setDt(document, 'tk-dt', '2099-01-01T08:00');

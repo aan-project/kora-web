@@ -1,6 +1,6 @@
 {
  "role": "rm",
- "total": 51,
+ "total": 49,
  "rows": [
   {
    "route": "home",
@@ -14,10 +14,10 @@
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Relationship Manager</span>]",
     ".b-fill [<a href=\"#/opportunities\" class=\"btn b-fill i-brand s-md\"><span class=\"material-icons-outl]",
-    ".kpi.s-md:nth-child(1) > .mut [<span class=\"mut\">0 created since yesterday</span>]",
-    ".kpi.s-md:nth-child(2) > .mut [<span class=\"mut\">Needs attention first</span>]",
-    ".kpi.s-md:nth-child(3) > .mut [<span class=\"mut\">Due today or overdue</span>]",
-    ".kpi.s-md:nth-child(4) > .mut [<span class=\"mut\">Waiting for customer response</span>]",
+    "span[title=\"0 created since yesterday\"] [<span class=\"mut wg-t1\" title=\"0 created since yesterday\">0 created since yesterday</span>]",
+    "span[title=\"Needs attention first\"] [<span class=\"mut wg-t1\" title=\"Needs attention first\">Needs attention first</span>]",
+    "span[title=\"Due today or overdue\"] [<span class=\"mut wg-t1\" title=\"Due today or overdue\">Due today or overdue</span>]",
+    "span[title=\"Waiting for customer response\"] [<span class=\"mut wg-t1\" title=\"Waiting for customer response\">Waiting for customer respons]",
     "button[aria-label=\"27 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"27 Sept 2026\">27</b]",
     "button[aria-label=\"28 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"28 Sept 2026\">28</b]",
     "button[aria-label=\"29 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"29 Sept 2026\">29</b]",
@@ -368,11 +368,11 @@
    "all": [
     ".dl-item:nth-child(1) > span:nth-child(1) [<span>Business objective</span>]",
     ".odf > .dl-item:nth-child(2) > span:nth-child(1) [<span>Tags</span>]",
-    ".kpi.s-md:nth-child(1) > .mut [<span class=\"mut\">90 customers</span>]",
-    ".kpi.s-md:nth-child(2) > .mut [<span class=\"mut\">6% of 90 checked</span>]",
-    ".kpi.s-md:nth-child(3) > .mut [<span class=\"mut\">Conditions failed</span>]",
-    ".kpi.s-md:nth-child(4) > .mut [<span class=\"mut\">0 missing · 0 stale</span>]",
-    ".kpi.s-md:nth-child(5) > .mut [<span class=\"mut\">10% of evaluated</span>]",
+    "span[title=\"90 customers\"] [<span class=\"mut wg-t1\" title=\"90 customers\">90 customers</span>]",
+    "span[title=\"6% of 90 checked\"] [<span class=\"mut wg-t1\" title=\"6% of 90 checked\">6% of 90 checked</span>]",
+    "span[title=\"Conditions failed\"] [<span class=\"mut wg-t1\" title=\"Conditions failed\">Conditions failed</span>]",
+    "span[title=\"0 missing · 0 stale\"] [<span class=\"mut wg-t1\" title=\"0 missing · 0 stale\">0 missing · 0 stale</span>]",
+    "span[title=\"10% of evaluated\"] [<span class=\"mut wg-t1\" title=\"10% of evaluated\">10% of evaluated</span>]",
     ".b-fill [<button type=\"button\" class=\"btn b-fill i-brand s-md\" aria-label=\"Propose a change\"><span ]",
     ".dl-grid > .dl-item:nth-child(2) > span:nth-child(1) [<span>Version</span>]",
     ".dl-item:nth-child(3) > span:nth-child(1) [<span>Owner</span>]",
@@ -453,48 +453,6 @@
    "all": [
     ".lgt1 [<button type=\"button\" class=\"btn b-transparent i-neutral s-md io lgt1\" data-testid=\"lang-f]",
     ".user [<button class=\"user\" type=\"button\" data-testid=\"user\" aria-haspopup=\"menu\" aria-expanded=\"]"
-   ]
-  },
-  {
-   "route": "marketing",
-   "rule": "color-contrast",
-   "impact": "serious",
-   "nodes": 12,
-   "help": "Elements must meet minimum color contrast ratio thresholds",
-   "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
-   "all": [
-    "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
-    ".sub [<span class=\"sub\">Relationship Manager</span>]",
-    ".b-fill [<a href=\"#/opportunities\" class=\"btn b-fill i-brand s-md\"><span class=\"material-icons-outl]",
-    ".kpi.s-md:nth-child(1) > .mut [<span class=\"mut\">0 created since yesterday</span>]",
-    ".kpi.s-md:nth-child(2) > .mut [<span class=\"mut\">Needs attention first</span>]",
-    ".kpi.s-md:nth-child(3) > .mut [<span class=\"mut\">Due today or overdue</span>]",
-    ".kpi.s-md:nth-child(4) > .mut [<span class=\"mut\">Waiting for customer response</span>]",
-    "button[aria-label=\"27 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"27 Sept 2026\">27</b]",
-    "button[aria-label=\"28 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"28 Sept 2026\">28</b]",
-    "button[aria-label=\"29 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"29 Sept 2026\">29</b]",
-    "button[aria-label=\"30 Sept 2026\"] [<button type=\"button\" class=\"cal-d o\" aria-pressed=\"false\" aria-label=\"30 Sept 2026\">30</b]"
-   ]
-  },
-  {
-   "route": "marketing",
-   "rule": "label-content-name-mismatch",
-   "impact": "serious",
-   "nodes": 10,
-   "help": "Elements must have their visible text as part of their accessible name",
-   "sample": ".user",
-   "all": [
-    ".user [<button class=\"user\" type=\"button\" data-testid=\"user\" aria-haspopup=\"menu\" aria-expanded=\"]",
-    "button[aria-label=\"01 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"01 Oct 2026\">1</butto]",
-    "button[aria-label=\"02 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"02 Oct 2026\">2</butto]",
-    ".today [<button type=\"button\" class=\"cal-d today is-sel\" aria-pressed=\"true\" aria-label=\"03 Oct 20]",
-    "button[aria-label=\"04 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"04 Oct 2026\">4</butto]",
-    "button[aria-label=\"05 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"05 Oct 2026\">5</butto]",
-    "button[aria-label=\"06 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"06 Oct 2026\">6</butto]",
-    "button[aria-label=\"07 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"07 Oct 2026\">7</butto]",
-    "button[aria-label=\"08 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"08 Oct 2026\">8</butto]",
-    "button[aria-label=\"09 Oct 2026\"] [<button type=\"button\" class=\"cal-d\" aria-pressed=\"false\" aria-label=\"09 Oct 2026\">9</butto]"
    ]
   },
   {

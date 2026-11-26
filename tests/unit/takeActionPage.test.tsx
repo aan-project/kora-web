@@ -31,7 +31,7 @@ const btns = (c: HTMLElement | Document, label: string) => qa<HTMLButtonElement>
 const takeBtn = (c: HTMLElement) => qa<HTMLButtonElement>(c, '.odcta button').find((b) => b.getAttribute('aria-label') === T('det.take'))!;
 const drawer = () => q(document, 'aside.drawer');
 // DS 1.69 (OP-03): Take Action first asks for a recommendation when none is selected. The old tests only need the Take drawer, so their opening step now also picks the first one and continues.
-const openTake = async (c: HTMLElement) => { fireEvent.click(takeBtn(c)); await settle(0); if (q(document, '#rp-drawer')) { fireEvent.click(qa(document, '#rp-drawer .rdc')[0]!); fireEvent.click(btns(document, T('rpk.continue'))[0]!); await settle(0); } };
+const openTake = async (c: HTMLElement) => { fireEvent.click(takeBtn(c)); await settle(0); if (q(document, '#rp-drawer')) { fireEvent.click(qa(document, '#rp-drawer .plc')[0]!); fireEvent.click(btns(document, T('rpk.continue'))[0]!); await settle(0); } };
 // DK-32: Take Action is a drawer of three steps; a field is on its step and Confirm is on the last one
 const goStep = (n: number) => { fireEvent.click(qa<HTMLButtonElement>(document, '#tk-steps .wz-b')[n]!); };
 const confirm = async () => { goStep(2); fireEvent.click(btns(document, T('take.confirm'))[0]!); await settle(); };

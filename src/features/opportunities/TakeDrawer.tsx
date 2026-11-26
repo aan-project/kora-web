@@ -1,6 +1,6 @@
 // Take Action drawer (prototype takeDrawer, rxTakeBox, ChanSeg). Markup equals the prototype (golden: baseline/golden/take-action.json);
 // the form, the error / busy state and every change come in as props / callbacks.
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
@@ -16,7 +16,7 @@ import { StBadge } from '../../design-system/components/DomainBadges';
 import { DetailItem, DetailList } from '../../design-system/components/DetailList';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Wizard } from '../../design-system/components/Wizard';
-import { FieldLabel, Input, Textarea } from '../../design-system/components/Field';
+import { Input, Textarea } from '../../design-system/components/Field';
 import { Icon } from '../../design-system/components/Icon';
 import { AlertAction } from '../../design-system/components/States';
 import { CHI } from '../../domain/badgeMaps';
@@ -31,20 +31,21 @@ import { certGap, certHolders, certName } from '../../domain/certs/certs.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { CustomerName } from '../shared/UserName';
 import type { BriefMail } from '../../domain/briefing';
+import { Fld } from '../shared/Fld';
+import { DrawerSummary } from '../../design-system/components/DrawerSummary';
+import { PlanCard } from '../../design-system/components/PlanCard';
+import { starsOf } from '../../domain/rx/weights.ts';
 export interface TakeFlags { forbidden: boolean; canTakeOpp: boolean; canTake: boolean; canAssign: boolean }
 export interface TakeDrawerProps {
   o: Opportunity; customer: Customer; T: TakeForm; flags: TakeFlags; rms: readonly string[]; opps: readonly Opportunity[]; catalog: readonly Product[];
   sel?: RxSel; /** the activities of the data (rule SM-02: the day of the RM and the warnings of a conflict) */ acts?: readonly Activity[]; doneAct?: Activity; onChange: (p: Partial<TakeForm>) => void; onClose: () => void; onConfirm: () => void; onRetry: () => void; onBackRecs: () => void; onView: () => void; briefMail?: BriefMail | null; onMail?: () => void;
   /** set when the drawer was opened from the recommendation pick drawer: shows Back and returns there */ onBack?: () => void;
 }
-function Fld({ label, err, hint, children }: { label: string; err?: string; hint?: string; children: ReactNode }) {
-  const { t } = usePrefs();
-  return <div className="sec"><span className="fw6"><FieldLabel label={label} req hint={hint} /></span>{children}{err ? <span className="hlp">{fill(t(err), { n: 0 })}</span> : null}</div>;
-}
 /** Selected-recommendation box (prototype rxTakeBox). */
 function RxTakeBox({ sel, opps, catalog }: { sel: RxSel; opps: readonly Opportunity[]; catalog: readonly Product[] }) {
   const { t, prefs } = usePrefs();
-  return <><div className="pv box"><span className="fw6 mut">{t('rx.take.box')}</span>{sel.snap.map((s, i) => <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{rxTitle(s, opps, catalog, prefs.lang)}{s.amt != null ? <> <span className="mut">· {rpv(s.amt, prefs.lang)}</span></> : null}</DetailRow>)}</div><Alert intent="info" text={t('rx.take.safe')} /></>;
+  // DR-15 (owner decision 2026-11-26): the recommendation already chosen is the PlanCard in its read-only look, not a box of label and value rows
+  return <>{sel.snap.map((s, i) => <PlanCard key={i} fixed selected label={t('rx.take.box') + (sel.snap.length > 1 && s.rank ? ' · #' + s.rank : '')} stars={s.score == null ? null : starsOf(s.score)} title={rxTitle(s, opps, catalog, prefs.lang)} desc={[s.amt != null ? rpv(s.amt, prefs.lang) : '', s.score != null ? fill(t('rpk.score'), { n: String(Math.round(s.score)) }) : ''].filter(Boolean).join(' · ') || '—'} score={s.score == null ? null : Math.round(s.score)} />)}<Alert intent="info" text={t('rx.take.safe')} /></>;
 }
 
 export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, acts = [], doneAct, onChange, onClose, onConfirm, onRetry, onBackRecs, onView, onBack, briefMail, onMail }: TakeDrawerProps) {
@@ -71,7 +72,7 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, act
   const foot = <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} />{step > 0 ? <Button label={t('tk.prev')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(step - 1)} /> : null}{step < LAST ? <Button label={t('tk.next')} iconRight="arrow_forward" onClick={next} /> : <Button label={T.busy ? t('take.saving') : t('take.confirm')} disabled={T.busy || !avail} onClick={confirm} />}</>;
   return (
     <Drawer title={t('take.title')} size="lg" back={onBack ? t('hdr.back') : ''} onBack={onBack} onClose={onClose} footer={foot}>
-      <p className="mut"><CustomerName name={customer.name} id={customer.id} /> · {oTitle(o, lang)}</p>
+      <DrawerSummary icon="lightbulb" title={<CustomerName name={customer.name} id={customer.id} />} sub={oTitle(o, lang)} meta={o.id} badge={<StBadge st={o.status} size="sm" />} />
       {msg ? <Alert intent="danger" text={fill(t(msg), { rm: T.rm })} extra={extra} /> : null}
       {!flags.canTakeOpp ? <Alert intent="warning" text={t('det.noAct')} /> : null}
       {gap.length ? <Alert intent="warning" text={fill(t('tk.cert.gap'), { rm: T.rm, c: gap.map((c) => certName(c.id, lang)).join(', '), s: who.length ? fill(t('tk.cert.who'), { l: who.slice(0, 3).join(', ') }) : '' })} /> : null}

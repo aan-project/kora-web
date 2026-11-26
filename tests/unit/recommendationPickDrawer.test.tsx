@@ -11,10 +11,10 @@ const draw = (p: Partial<Parameters<typeof RecommendationPickDrawer>[0]> = {}) =
 describe('RecommendationPickDrawer', () => {
   it('lists the recommendations as option cards; Continue is disabled until one is chosen', () => {
     const onChoose = vi.fn(); const { rerender } = draw({ onChoose }); const cont = () => screen.getByRole('button', { name: /^Continue/ }) as HTMLButtonElement;
-    expect(screen.getAllByRole('button', { pressed: false })).toHaveLength(2); expect(cont().disabled).toBe(true);
+    expect(screen.getAllByRole('radio', { checked: false })).toHaveLength(2); expect(cont().disabled).toBe(true);
     fireEvent.click(screen.getByText('Mutual Fund')); expect(onChoose).toHaveBeenCalledWith('b');
     rerender(<PrefsProvider><RecommendationPickDrawer items={items} chosen="b" onChoose={onChoose} onContinue={() => undefined} onCancel={() => undefined} /></PrefsProvider>);
-    expect(cont().disabled).toBe(false); expect(screen.getByText('Mutual Fund').closest('button')!.getAttribute('aria-pressed')).toBe('true');
+    expect(cont().disabled).toBe(false); expect(screen.getByText('Mutual Fund').closest('button')!.getAttribute('aria-checked')).toBe('true');
   });
   it('Continue and Cancel call their handlers', () => {
     const onContinue = vi.fn(), onCancel = vi.fn(); draw({ chosen: 'a', onContinue, onCancel });

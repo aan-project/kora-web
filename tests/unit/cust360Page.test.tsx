@@ -94,7 +94,7 @@ describe('quick actions and Take Action', () => {
     const { container } = await mount('rm');
     const call = qa<HTMLButtonElement>(q(container, '.c3qa'), 'button')[0]!; expect(call.disabled).toBe(false);
     fireEvent.click(call); await settle(0);
-    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .rdc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
+    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .plc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
     const dr = document.querySelector('aside.drawer') as HTMLElement; expect(dr).toBeTruthy();
     expect(dr.textContent).toContain(T('take.title'));
   });

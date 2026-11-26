@@ -5,7 +5,7 @@ roles: [rm]
 topic: trouble
 order: 10
 related: [rm-execution, help-report]
-checked: 2.184.0
+checked: 2.193.0
 ---
 Tombol yang tidak aktif hampir selalu punya alasan. Cari teks di sebelahnya atau arahkan kursor ke tombolnya. Alasan yang umum:
 

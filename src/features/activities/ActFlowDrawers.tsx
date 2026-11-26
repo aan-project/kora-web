@@ -3,6 +3,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { DetailRow } from '../../design-system/components/Card';
+import { DrawerSummary } from '../../design-system/components/DrawerSummary';
 import { DateField, RichSelect } from '../../design-system/components/Pickers';
 import { DEFAULT_TIME, joinDt, splitDt, TIME_OPTS } from '../shared/dateTime';
 import { SchedulePanel, startOpts } from '../shared/SchedulePanel';
@@ -13,7 +14,6 @@ import { OutBadge, StBadge } from '../../design-system/components/DomainBadges';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Select } from '../../design-system/components/Controls';
 import { Textarea } from '../../design-system/components/Field';
-import { IconTile } from '../../design-system/components/Hints';
 import { Icon } from '../../design-system/components/Icon';
 import { AlertAction } from '../../design-system/components/States';
 import { CHI } from '../../domain/badgeMaps';
@@ -22,7 +22,6 @@ import { TODAY } from '../../domain/data/dates.ts';
 import { rpv } from '../../domain/data/format.ts';
 import type { Activity, Customer, Opportunity, Outcome } from '../../domain/data/types.ts';
 import { aTitle } from '../../domain/home/util.ts';
-import { CHINT } from '../../domain/home/schedule.ts';
 import { estShort, estText, rxTitle, type Product, type RxSel } from '../../domain/rx';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
@@ -40,11 +39,7 @@ export function RescheduleDrawer({ R, acts, opps, customers, canManage, onChange
     <Drawer title={t('rsc.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('rsc.save')} icon="event" disabled={!canManage} onClick={onSave} /></>}>
       {as.length > 1 ? <Alert intent="info" text={t('rsc.hint')} /> : null}
       {R.err ? <Alert intent="danger" text={fill(t('rsc.conflict'), { rm: R.err })} /> : null}
-      <div className="pv">{as.map((a) => {
-        const o = opps[a.oi]!;
-        return (
-          <div className="li" key={a.id}><IconTile icon={CHI[a.ch]!} intent={CHINT[a.ch] || 'info'} /><div className="m"><span className="t">{aTitle(a, lang)} <span className="mut">· {a.id}</span></span><span className="mut">{nameOf(customers, o.cid)} · {a.rm}</span></div><div className="x"><span className="mut">{dfmt(a.due, lang)} · {a.at || ''}</span></div></div>);
-      })}</div>
+      {as.map((a) => <DrawerSummary key={a.id} icon={CHI[a.ch]!} title={<CustomerName name={nameOf(customers, opps[a.oi]!.cid)} id={opps[a.oi]!.cid} />} sub={aTitle(a, lang)} meta={a.id + ' · ' + dfmt(a.due, lang) + ' · ' + (a.at || '—') + ' · ' + a.rm} badge={<Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} />} />)}
       <div className="g2">
         <DateField id="rsc-dt" req label={t('rsc.dt')} from={dt.d} min={TODAY} err={e ? t(e) : ''} onChange={(f) => onChange({ dt: joinDt(f, dt.tm) })} />
         <Select id="rsc-tm" label={t('ff.time')} req opts={one ? startOpts(TIME_OPTS, { date: dt.d, dur: durOf(one.ch, one.dur), rm: one.rm, cid: opps[one.oi]?.cid, acts, opps, ignoreId: one.id }, t) : TIME_OPTS} val={dt.tm} size="md" onChange={(v) => onChange({ dt: joinDt(dt.d, v) })} />
@@ -86,7 +81,7 @@ export function OutcomeDrawer({ O, A, o, customer, opps, acts, outs, catalog, on
     <Drawer title={t('out.title')} size="md" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={O.busy ? t('take.saving') : t(O.outcome === 'agreed' ? 'xr.save' : 'out.complete')} disabled={O.busy} onClick={onConfirm} /></>}>
       {msg ? <Alert intent="danger" text={t(msg)} extra={O.err === 'save' ? <AlertAction k="state.retry" onClick={onRetry} /> : ''} /> : null}
       {A.exp ? <RxExpBox exp={A.exp as RxSel['snap']} opps={opps} catalog={catalog} /> : null}
-      <div className="pv box"><DetailRow label={t('out.cust')}><span className="fw6"><CustomerName name={customer.name} id={customer.id} /></span></DetailRow><DetailRow label={t('out.action')}>{aTitle(A, lang)}</DetailRow><DetailRow label={t('out.chan')}><Badge label={t('ch.' + A.ch)} {...badgeProps('channel', A.ch)} /></DetailRow></div>
+      <DrawerSummary icon={CHI[A.ch]!} title={<CustomerName name={customer.name} id={customer.id} />} sub={aTitle(A, lang)} badge={<Badge label={t('ch.' + A.ch)} {...badgeProps('channel', A.ch)} />} />
       <Fld label={t('out.outcome')} err={sh ? E.outcome : undefined}><RichSelect id="ou-outcome" ph={t('out.sel')} opts={OUT_PICK.map((k) => ({ v: k, label: t('out.' + k), desc: t(k === 'agreed' && xrOpen ? 'xr.agreedBlocked' : 'out.d.' + k), disabled: k === 'agreed' && !!xrOpen && O.outcome !== 'agreed', ...OUT_FACE[k] }))} val={O.outcome} size="md" aria={t('out.outcome')} onChange={onPick} /></Fld>
       {O.outcome === 'agreed' && xr ? <XrForm O={O} kit={xr} onChange={onChange} /> : null}
       {whyApplies(O.outcome) ? <Select id="ou-why" opt label={t('out.why')} hint={t('hint.why')} opts={[['', t('out.why.none')], ...OUT_WHY.map((k) => [k, t('out.why.' + k)] as const)]} val={O.why} size="md" onChange={(v) => onChange({ why: v })} /> : null}

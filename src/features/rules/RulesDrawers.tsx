@@ -78,7 +78,7 @@ export interface SrResProps { B: SrResBase | null; X: SrResState; ctx: SrListCtx
 export function SrResDrawer(p: SrResProps) {
   const { t } = usePrefs(), { body, footer, extra } = srResParts({ ...p, inDrawer: true }), title = t('sr.res.title');
   if (extra) return <>{extra}</>;
-  return <Drawer title={p.B && p.B.R.name ? title + ' · ' + p.B.R.name : title} size="lg" layer="l2" id="srresdrawer" onClose={p.actions.onClose} footer={footer || <Button label={t('take.close')} onClick={p.actions.onClose} />}>{body}</Drawer>;
+  return <Drawer title={p.B && p.B.R.name ? title + ' · ' + p.B.R.name : title} size="xl" layer="l2" id="srresdrawer" onClose={p.actions.onClose} footer={footer || <Button label={t('take.close')} onClick={p.actions.onClose} />}>{body}</Drawer>;
 }
 
 /** The same result on the page, not in a drawer (rule DT-10: the Overview tab of the Signal rule detail): the body of the drawer in a column. */

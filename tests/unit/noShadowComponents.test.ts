@@ -49,6 +49,8 @@ const KNOWN: Record<string, string> = {
   'Pickers.tsx': 'DateField,MultiSelect,RichSelect',
   'ProfileCard.tsx': 'ProfileCardBody,ProfileCard',
   'RecommendationPickDrawer.tsx': 'RecommendationPickDrawer',
+  'DrawerSummary.tsx': 'DrawerSummary',   // owner decision 2026-11-26 (DR-14)
+  'PlanCard.tsx': 'PlanCard',   // owner decision 2026-11-26 (DR-15)
   'SegmentedControl.tsx': 'SegmentedControl',
   'GlobalSearch.tsx': 'marked,GlobalSearch',   // approved by the owner 2026-11-12 (search of the sidebar; rules SQ-01..SQ-04); `marked` is a helper that wraps the matches in <mark>
   'States.tsx': 'EmptyState,RetryButton,AlertAction,LoadingState,ErrorState,Meter',

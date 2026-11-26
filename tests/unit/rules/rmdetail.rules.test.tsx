@@ -21,6 +21,11 @@ describe('[RD-01] the page of one RM', () => {
     const s = readFileSync('src/features/analytics/RmDetailPage.tsx', 'utf8');
     expect(s).toContain('<DetailLayout panel={panel} third={third}>'); expect(s).toContain('rmRows(env');
   });
+  it('every tab starts with the stat cards the two tables are the List pattern (ListTable) and the activities the timeline, not the mini lists of the side panels', () => {
+    const s = readFileSync('src/features/analytics/RmDetailPage.tsx', 'utf8');
+    expect(s).toContain('<StatCards slot="statDetail"'); expect((s.match(/<ListTable /g) ?? []).length).toBe(2); expect(s).toContain('className="tl"');
+    for (const old of ['OppMiniList', 'HomeCards']) expect(s, old).not.toContain(old);
+  });
 });
 describe('[PC-07] the card of an RM has the button View Detail for the viewers who may open the page', () => {
   it('the card data carries an action to #/analytics/<rm> only for an RM the viewer may open', () => {

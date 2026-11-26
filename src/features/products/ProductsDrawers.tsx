@@ -12,11 +12,12 @@ import { ISSUERS, isUnmapped, type ProductInfo } from '../../domain/products/dir
 import { BUILTIN_SUBS, subLabel, type CustomSub, type ProductCat } from '../../domain/products/taxonomy.ts';
 import { fill } from '../../i18n/fill.ts';
 import type { ProductFilters } from './ProductsView';
+import { Fld } from '../shared/Fld';
 
 export function ProductsFilterDrawer({ f, all, cat, onFilter, onReset, onClose }: { f: ProductFilters; all: readonly ProductInfo[]; cat: ProductCat; onFilter(k: keyof ProductFilters, v: string): void; onReset(): void; onClose(): void }) {
   const { t } = usePrefs();
   const issuers = [...new Set(all.filter((p) => p.category === cat).map((p) => p.issuer))];
-  const sec = (label: string, el: React.ReactNode) => <div className="sec"><span className="fw6">{label}</span>{el}</div>;
+  const sec = (label: string, el: React.ReactNode) => <Fld label={label} req={false}>{el}</Fld>;
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose} footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
       {sec(t('pd.col.risk'), <Select opts={[['', t('tbl.all')], ...RISK_SCALE.map((r) => [String(r.level), t('risk.' + r.key)] as const)]} val={f.risk} size="md" aria={t('pd.col.risk')} onChange={(v) => onFilter('risk', v)} />)}

@@ -1,4 +1,4 @@
-// [LS-02] The long lists of a detail page (History, Engagement) show 10 rows; at the end of the list a loading state shows and the next 10 come by themselves.
+// [LS-02] The long lists of a detail page (History, Engagement, Activities) show 5 rows (DT-24, owner decision 2026-11-26; 10 before); at the end of the list a loading state shows and the next 5 come by themselves.
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
@@ -12,13 +12,13 @@ beforeEach(() => { vi.useFakeTimers(); vi.stubGlobal('IntersectionObserver', IO)
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); cb = null; });
 
 describe('load more on scroll', () => {
-  it('[LS-02] shows 10 rows, then a loading state, then 10 more, until the end; no tail at the end', async () => {
-    const { container } = render(<List />);
-    expect(container.querySelectorAll('li').length).toBe(10); expect(container.querySelector('[role="status"]')).toBeNull();
-    act(() => { cb!([{ isIntersecting: true }]); }); expect(container.querySelector('[role="status"]')).not.toBeNull(); expect(container.querySelectorAll('li').length).toBe(10);
-    await act(async () => { vi.advanceTimersByTime(600); }); expect(container.querySelectorAll('li').length).toBe(20); expect(container.querySelector('[role="status"]')).toBeNull();
-    act(() => { cb!([{ isIntersecting: true }]); }); await act(async () => { vi.advanceTimersByTime(600); });
-    expect(container.querySelectorAll('li').length).toBe(25); expect(container.querySelector('[data-testid="load-more"]')).toBeNull();
+  it('[LS-02] shows 5 rows, then a loading state, then 5 more, until the end; no tail at the end', async () => {
+    const { container } = render(<List />), li = () => container.querySelectorAll('li').length;
+    expect(li()).toBe(5); expect(container.querySelector('[role="status"]')).toBeNull();
+    act(() => { cb!([{ isIntersecting: true }]); }); expect(container.querySelector('[role="status"]')).not.toBeNull(); expect(li()).toBe(5);
+    await act(async () => { vi.advanceTimersByTime(600); }); expect(li()).toBe(10); expect(container.querySelector('[role="status"]')).toBeNull();
+    for (const n of [15, 20, 25]) { act(() => { cb!([{ isIntersecting: true }]); }); await act(async () => { vi.advanceTimersByTime(600); }); expect(li()).toBe(n); }
+    expect(container.querySelector('[data-testid="load-more"]')).toBeNull();
   });
   it('[LS-02] without IntersectionObserver every row shows', () => {
     vi.unstubAllGlobals(); delete (globalThis as { IntersectionObserver?: unknown }).IntersectionObserver;

@@ -80,7 +80,7 @@ describe('signal rule detail [DT]', () => {
   });
   it('[DT-09] Compare versions: the two versions on top, the changes as a table Object / Before / After under a divider, with the heading Changes', () => {
     const c = view('adm', 'SRL-004', { tab: 'vr', cmp: { a: 'v1', b: 'rev' } }), card = [...c.querySelectorAll('.odbody .sect')].find((x) => x.querySelector('.secth h2')?.textContent === 'Compare versions')!;
-    expect(card.querySelectorAll('.srcm .sec select').length).toBe(2); expect(card.querySelector('.srcm-d h3.grpt')!.textContent).toBe('Changes');   // the group caption (GroupTitle), 2.29
+    expect(card.querySelectorAll('.srcm .fld select').length).toBe(2); expect(card.querySelector('.srcm-d h3.grpt')!.textContent).toBe('Changes');   // the group caption (GroupTitle), 2.29
     expect(card.querySelector('[data-testid="sr-diff-imp"]')!.textContent).toMatch(/^Customers matched today\d+\d+ \([+-]\d+\)$/);   // the last row: the customers each version matches today
     expect([...card.querySelectorAll('.srcm-d table th')].map((x) => x.textContent)).toEqual(['Object', 'Before', 'After']); expect(card.querySelectorAll('.srcm-d tbody tr').length).toBeGreaterThan(0);
     expect(card.querySelector('.sbdl')).toBeNull();   // the old list of changes is gone

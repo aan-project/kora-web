@@ -11,9 +11,10 @@ async function open(page: Page, hash: string, ready: string) {
   if (hash === '#/opportunities') await showTable(page);
   await expect(page.locator(ready)).toBeVisible({ timeout: 15000 });
 }
-const inset = async (page: Page) => page.locator('aside.drawer .pv > .li').first().evaluate((el) => {
-  const r = el.getBoundingClientRect(), p = (el.parentElement as HTMLElement).getBoundingClientRect(), t = el.querySelector('*')!.getBoundingClientRect();
-  return { box: r.left - p.left, text: t.left - p.left };
+// 2.192.0 (DR-14): the rows of the bordered box are the DrawerSummary cards; the inset is that of its content from the edge of the card (16px)
+const inset = async (page: Page) => page.locator('aside.drawer .dsum').first().evaluate((el) => {
+  const r = el.getBoundingClientRect(), t = el.querySelector('*')!.getBoundingClientRect();
+  return { box: 0, text: t.left - r.left };
 });
 
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {

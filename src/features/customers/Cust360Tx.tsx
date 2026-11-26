@@ -20,6 +20,8 @@ import { pageOf } from '../../domain/opportunities';
 import { fill } from '../../i18n/fill.ts';
 import { badgeProps } from '../../domain/badgeIcons';
 import { keepScrollX } from '../shared/keepScrollX';
+import { Fld } from '../shared/Fld';
+import { useToolbarMore } from '../shared/useToolbarMore';
 
 export interface TxPerms { export: boolean; canExport: boolean }
 export interface TxActions {
@@ -48,13 +50,15 @@ export function TxTab(p: TxTabProps) {
       {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="transparent" size={size} disabled={!perms.canExport} onClick={() => A.onBulk('export')} /> : null}
       <Button icon="close" type="transparent" intent="neutral" size={size} aria={t('tbl.clear')} onClick={() => A.onBulk('clear')} />
     </div>) : null;
+  const mo = useToolbarMore(), moreItems: readonly (readonly [string, string])[] = [...(perms.export ? [['export', 'file_download'] as const] : []), ['colsT', 'view_column']];
   const tb = (
-    <div className="tb">
+    <div className="tb" ref={mo.ref}>
       <SearchBar fields={fields} size={size} fv={O.field} q={O.q} id="kq-x" onField={A.onField} onQuery={A.onQuery} onClear={A.onClearQuery} />
-      <Button label={t('tbl.adv')} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={A.onFilters} />
+      <Button label={mo.narrow ? '' : t('tbl.adv')} aria={mo.narrow ? t('tbl.adv') : undefined} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={A.onFilters} />
       <span className="sp"></span>
-      {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!perms.canExport} onClick={A.onExport} /> : null}
-      <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={A.onCols} />
+      {mo.narrow ? <><Button icon="more_vert" type="outlined" intent="neutral" size={size} aria={t('tbl.more')} onClick={(e) => mo.open(e, moreItems.length)} />{mo.menu(moreItems, (a) => (a === 'export' ? A.onExport() : A.onCols()), (a) => a !== 'export' || perms.canExport)}</> : <>
+        {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!perms.canExport} onClick={A.onExport} /> : null}
+        <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={A.onCols} /></>}
       {bulk}
     </div>);
   let kit;
@@ -101,7 +105,7 @@ export function TxTab(p: TxTabProps) {
 export function TxFilterDrawer({ f, onChange, onReset, onClose }: { f: TxFilters; onChange: (k: keyof TxFilters, v: string) => void; onReset: () => void; onClose: () => void }) {
   const { t } = usePrefs();
   const fs = (k: keyof TxFilters, labelKey: string, opts: readonly (readonly [string, string])[]) => (
-    <div className="sec" key={k}><span className="fw6">{t(labelKey)}</span><Select opts={[['', t('tbl.all')], ...opts]} val={f[k]} size="md" aria={t(labelKey)} onChange={(v) => onChange(k, v)} /></div>);
+    <Fld key={k} label={t(labelKey)} req={false}><Select opts={[['', t('tbl.all')], ...opts]} val={f[k]} size="md" aria={t(labelKey)} onChange={(v) => onChange(k, v)} /></Fld>);
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>

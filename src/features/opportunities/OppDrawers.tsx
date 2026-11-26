@@ -12,13 +12,14 @@ import { OCOLS, type OppFilters, type OppListState } from '../../domain/opportun
 import { TYPES } from '../../domain/home/rmHome.ts';
 import { inScope } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles.ts';
+import { Fld } from '../shared/Fld';
 
 const PRODUCTS = ['Fixed Income', 'Mutual Fund', 'Time Deposit', 'Equity Fund', 'Insurance'], SEGS = ['Priority', 'Affluent', 'Mass'];
 
 export function FilterDrawer({ f, role, sessName, onChange, onReset, onClose }: { f: OppFilters; role: RoleKey; sessName: string | null; onChange: (k: keyof OppFilters, v: string) => void; onReset: () => void; onClose: () => void }) {
   const { t } = usePrefs();
   const fs = (k: keyof OppFilters, label: string, opts: readonly (readonly [string, string])[]) => (
-    <div className="sec" key={k}><span className="fw6">{label}</span><Select opts={[['', t('tbl.all')], ...opts]} val={f[k]} size="md" aria={label} onChange={(v) => onChange(k, v)} /></div>);
+    <Fld key={k} label={label} req={false}><Select opts={[['', t('tbl.all')], ...opts]} val={f[k]} size="md" aria={label} onChange={(v) => onChange(k, v)} /></Fld>);
   return (
     <Drawer title={t('tbl.adv')} size="sm" closeLabel="Close" onClose={onClose}
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>

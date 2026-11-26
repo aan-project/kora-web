@@ -85,7 +85,7 @@ describe('opportunity detail and customer 360', () => {
   const takeBtn = (c: HTMLElement) => qa<HTMLButtonElement>(c, '.odcta button').find((b) => b.getAttribute('aria-label') === T('det.take'))!;
   it('Take Action records the take entry with the channel', async () => {
     const { container } = await mountDet('rm'); fireEvent.click(takeBtn(container)); await settle(0);
-    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .rdc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
+    if (document.querySelector('#rp-drawer')) { fireEvent.click(document.querySelector('#rp-drawer .plc')!); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#rp-drawer button')).find((b) => (b.textContent ?? '').startsWith(T('rpk.continue')))!); await settle(0); }   // OP-03: pick a recommendation first (opening step only)
     fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#tk-steps .wz-b'))[1]!); setDt(document, 'tk-dt', '2099-01-01T08:00'); fireEvent.click(Array.from(document.querySelectorAll<HTMLButtonElement>('#tk-steps .wz-b'))[2]!); fireEvent.click(qa<HTMLButtonElement>(document, 'button').filter((b) => b.getAttribute('aria-label') === T('take.confirm') || b.textContent === T('take.confirm'))[0]!); await settle();
     const e = written('take'); expect(e.length).toBe(1); expect(slim(e[0]!)).toMatchObject({ cat: 'biz', a: 'take', o: { t: 'opp', id: 'OPP-0002' }, ok: true, u: 'Andi Wijaya', r: 'rm' }); expect(typeof (e[0]!.m as { ch: string }).ch).toBe('string');
   });

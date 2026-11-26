@@ -3,12 +3,17 @@ import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Button } from '../../design-system/components/Button';
 import { RecommendationPickDrawer } from '../../design-system/components/RecommendationPickDrawer';
+import { DrawerSummary } from '../../design-system/components/DrawerSummary';
+import { PlanCard } from '../../design-system/components/PlanCard';
+import { Badge } from '../../design-system/components/Badge';
+import { badgeProps } from '../../domain/badgeIcons';
 import { DialogCard } from '../../design-system/components/Modal';
 import { Icon } from '../../design-system/components/Icon';
 import { NotificationBell, NotificationItem, NotificationPanel, NotificationPopover, type NotificationRow } from '../../design-system/components/Notification';
 import { fill } from '../../i18n/fill';
 import { MD_INT, MD_KINDS } from '../../domain/nav';
 import { DsApi, DsDemo, DsH, DsSec, sty, useB, DsTo } from './ds';
+import { CustomerName } from '../shared/UserName';
 
 export interface OverlayDemoHandlers {
   onDrawer?: (d: string, size: string) => void;
@@ -102,13 +107,29 @@ export function OverlaysSection({ onDrawer, onToast, onModal }: OverlayDemoHandl
       <DsApi rows={[
         ['profStats()', '—', '—', B('Returns the three [label, value] stats of the current role; a value that cannot be read shows —.', 'Mengembalikan tiga stat [label, nilai] untuk peran saat ini; nilai yang tidak terbaca tampil —.')],
       ]} />
+      <DsH>{B('Summary at the top of a drawer', 'Ringkasan di atas drawer')}</DsH>
+      {P(B('The record the drawer is about: the icon tile, three lines that get softer (the name, what it is, the code and the details) and one badge at the right. The code is always on its own line because a title can be long (rule DR-14).', 'Rekaman yang dibahas drawer: tile ikon, tiga baris yang makin lembut (nama, apa itu, kode dan rincian) dan satu badge di kanan. Kode selalu di baris sendiri karena judul bisa panjang (aturan DR-14).'))}
+      <DsDemo label={B('An activity and an opportunity', 'Sebuah activity dan opportunity') + ' · DrawerSummary'}><div style={sty('flex:1 1 100%;display:flex;flex-direction:column;gap:12px;max-width:520px')}>
+        <DrawerSummary icon="mail" title={<CustomerName name="Bambang Susilo" />} sub={B('Send email', 'Kirim email')} meta={'ACT-0003 · 02 Oct 2026 · 11:00 · Andi Wijaya'} badge={<Badge label="Email" {...badgeProps('channel', 'email')} />} />
+        <DrawerSummary icon="lightbulb" title={<CustomerName name="Tika Kurniawan" />} sub={B('Fixed Income Campaign Eligibility for the customers of the branch', 'Kelayakan kampanye Fixed Income untuk customer cabang')} meta="OPP-0039" badge={<Badge label={t('os.in_progress')} {...badgeProps('oppStatus', 'in_progress')} />} />
+      </div></DsDemo>
+      <DsApi rows={[['DrawerSummary({icon, intent, title, sub, meta, badge})', 'string · string · node · node · node · node', 'intent = brand', B('The summary card at the top of Activity Outcome, Reschedule activity, Dismiss opportunities, Take Action and Select a recommendation.', 'Kartu ringkasan di atas Activity Outcome, Reschedule activity, Dismiss opportunities, Take Action dan Select a recommendation.')]]} />
+      <DsH>{B('Plan card', 'Kartu rencana')}</DsH>
+      {P(B('A recommendation to choose: a header strip with the label (Best match, Alternative 2) and the stars, then the title, the amount and score, a thin score meter and the tags. The chosen card has a 2px brand border and a check (rule DR-15).', 'Rekomendasi yang dipilih: strip header berisi label (Paling cocok, Alternatif 2) dan bintang, lalu judul, nominal dan skor, meter skor tipis dan tag. Kartu terpilih berborder brand 2px dengan centang (aturan DR-15).'))}
+      <DsDemo label={B('Selected and not selected', 'Terpilih dan tidak terpilih') + ' · PlanCard'}><div role="radiogroup" aria-label={B('Plans', 'Rencana')} style={sty('flex:1 1 100%;display:flex;flex-direction:column;gap:12px;max-width:520px')}>
+        <PlanCard label={B('Best match', 'Paling cocok')} stars={4} title={B('Time Deposit 3 months, Rp1,000,000,000', 'Deposito 3 bulan, Rp1.000.000.000')} desc={B('Rp1.0B · Score 90/100', 'Rp1,0 M · Skor 90/100')} score={90} selected selLabel={B('Selected', 'Terpilih')} />
+        <PlanCard label={B('Alternative 2', 'Alternatif 2')} stars={3} title={B('Mutual Fund, Rp500,000,000', 'Reksa Dana, Rp500.000.000')} desc={B('Rp0.5B · Score 72/100', 'Rp0,5 M · Skor 72/100')} score={72} selected={false} />
+      </div></DsDemo>
+      <DsDemo label={B('Read only: the plan already chosen (Take Action)', 'Hanya baca: rencana yang sudah dipilih (Take Action)') + ' · PlanCard fixed'}><div style={sty('flex:1 1 100%;max-width:520px')}><PlanCard fixed selected label={B('Selected recommendation', 'Rekomendasi terpilih')} stars={4} title={B('Time Deposit 3 months, Rp1,000,000,000', 'Deposito 3 bulan, Rp1.000.000.000')} desc={B('Rp1.0B · Score 90/100', 'Rp1,0 M · Skor 90/100')} score={90} /></div></DsDemo>
+      <DsApi rows={[['PlanCard({fixed, label, stars, title, desc, score, tags, selected, selLabel, onSelect})', 'string · 0–5 · string · string · 0–100', '—', B('A radio card (role radio, aria-checked). RecommendationPickDrawer draws one for each plan of the engine, the first as Best match.', 'Kartu radio (role radio, aria-checked). RecommendationPickDrawer menggambar satu untuk tiap rencana mesin, yang pertama sebagai Paling cocok.')]]} />
       <DsTo p="recommendation" />
       <DsH>{B('Recommendation pick drawer', 'Drawer pilih rekomendasi')}</DsH>
       {P(B("The first step of Take Action when an opportunity has no selected recommendation: option cards with the recommendations (one choice), Continue disabled until one is chosen, Cancel. Continue opens Take Action with the recommendation filled in and a Back button that returns here with the choice kept. With a recommendation already selected, Take Action opens directly and has no Back. No recommendation: an empty state and Cancel only.", "Langkah pertama Take Action bila peluang belum punya rekomendasi terpilih: kartu pilihan berisi rekomendasi (satu pilihan), Lanjut nonaktif sampai ada yang dipilih, Batal. Lanjut membuka Take Action dengan rekomendasi terisi dan tombol Kembali yang kembali ke sini dengan pilihan tetap. Bila rekomendasi sudah terpilih, Take Action langsung terbuka tanpa Kembali. Tanpa rekomendasi: empty state dan hanya Batal."))}
       <DsDemo label={B('Open it', 'Buka') + ' · RecommendationPickDrawer'}><Button label={B('Open pick drawer', 'Buka drawer pilih')} type="outlined" intent="neutral" onClick={() => { setPickSel(null); setPickOpen(true); }} /></DsDemo>
-      {pickOpen ? <RecommendationPickDrawer subtitle="PT Sinar Abadi" chosen={pickSel} onChoose={setPickSel} onContinue={() => setPickOpen(false)} onCancel={() => setPickOpen(false)}
-        items={[{ id: 'a', title: B('Time Deposit 3 months, Rp1,000,000,000', 'Deposito 3 bulan, Rp1.000.000.000'), desc: B('Rp1.0B · Score 90/100', 'Rp1,0 M · Skor 90/100'), tags: ['#1'] }, { id: 'b', title: B('Mutual Fund, Rp500,000,000', 'Reksa Dana, Rp500.000.000'), desc: B('Rp0.5B · Score 72/100', 'Rp0,5 M · Skor 72/100'), tags: ['#2'] }]} /> : null}
-      <DsApi rows={[['RecommendationPickDrawer({items, chosen, onChoose, onContinue, onCancel, error, failed, onRetry, subtitle})', 'items: {id, title, desc, tags}[]', '—', B('Drawer (md) with OptionCards, Continue disabled until chosen; empty list = EmptyState + Cancel; failed = ErrorState + Retry; error = Alert above the cards. Used by Take Action (useTakeFlow).', 'Drawer (md) berisi RadioCard, Lanjut nonaktif sampai dipilih; daftar kosong = EmptyState + Batal; failed = ErrorState + Coba lagi; error = Alert di atas kartu. Dipakai Take Action (useTakeFlow).')]]} />
+      {pickOpen ? <RecommendationPickDrawer chosen={pickSel} onChoose={setPickSel} onContinue={() => setPickOpen(false)} onCancel={() => setPickOpen(false)}
+        summary={<DrawerSummary icon="lightbulb" title={<CustomerName name="PT Sinar Abadi" />} sub={B('Time Deposit Campaign Eligibility', 'Kelayakan kampanye Deposito')} meta="OPP-0012" badge={<Badge label={t('os.new')} {...badgeProps('oppStatus', 'new')} />} />}
+        items={[{ id: 'a', title: B('Time Deposit 3 months, Rp1,000,000,000', 'Deposito 3 bulan, Rp1.000.000.000'), desc: B('Rp1.0B · Score 90/100', 'Rp1,0 M · Skor 90/100'), rank: 1, stars: 4, score: 90 }, { id: 'b', title: B('Mutual Fund, Rp500,000,000', 'Reksa Dana, Rp500.000.000'), desc: B('Rp0.5B · Score 72/100', 'Rp0,5 M · Skor 72/100'), rank: 2, stars: 3, score: 72 }]} /> : null}
+      <DsApi rows={[['RecommendationPickDrawer({items, chosen, onChoose, onContinue, onCancel, error, failed, onRetry, subtitle, summary})', 'items: {id, title, desc, tags, rank, stars, score}[]', '—', B('Drawer (md) with OptionCards, Continue disabled until chosen; empty list = EmptyState + Cancel; failed = ErrorState + Retry; error = Alert above the cards. Used by Take Action (useTakeFlow).', 'Drawer (md) berisi RadioCard, Lanjut nonaktif sampai dipilih; daftar kosong = EmptyState + Batal; failed = ErrorState + Coba lagi; error = Alert di atas kartu. Dipakai Take Action (useTakeFlow).')]]} />
       <DsTo p="drawer" />
       <DsH>{B('Drawer with Back', 'Drawer dengan Kembali')}</DsH>
       {P(B("A drawer opened from another drawer shows an arrow Back button before its title and in the footer. Back returns to the previous drawer; Close closes everything. Example: Data readiness > Open data sources.", "Drawer yang dibuka dari drawer lain menampilkan tombol panah Kembali sebelum judul dan di footer. Kembali ke drawer sebelumnya; Tutup menutup semuanya. Contoh: Kesiapan data > Buka sumber data."))}
