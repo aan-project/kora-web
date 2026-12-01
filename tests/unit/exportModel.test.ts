@@ -45,6 +45,7 @@ describe('export model equals the prototype', () => {
       list.forEach((c, i) => {
         const r = c.res;
         if (!r.can) return;
+        if (c.kind === 'acts' && c.st.tab === 'fu') return;   // AS-01 (2026-12-01, owner): the tab Follow-ups is gone (it is My Tasks); the oracle's text of that tab is not compared, tests/unit/rules/mytasks.rules.test.tsx guards the new one
         const { env, ctx, E, filt } = run(c);
         const tag = `${i} ${c.name} ${c.role} ${c.lang} ${c.sc.join('+')}`;
         const chk = (what: string, a: unknown, b: unknown) => { if (stable(a) !== stable(b)) bad.push(`${tag} ${what}: ${stable(a).slice(0, 160)} != ${stable(b).slice(0, 160)}`); };

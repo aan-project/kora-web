@@ -27,16 +27,16 @@ const qa = <E extends HTMLElement = HTMLElement>(c: HTMLElement | Document, s: s
 const q = <E extends HTMLElement = HTMLElement>(c: HTMLElement | Document, s: string) => c.querySelector(s) as E;
 const btn = (c: HTMLElement | Document, label: string) => { const l = qa<HTMLButtonElement>(c, 'button'); return (l.find((b) => b.getAttribute('aria-label') === label || b.textContent === label) ?? l.find((b) => (b.textContent ?? '').includes(label)))!; };
 const rows = (c: HTMLElement) => qa(c, '#atbl tbody tr');
-const stat = (c: HTMLElement, i: number) => qa(c, '.stats button.stat')[i]!;   // 0 total, 1 tasks, 2 follow-ups, 3 completed, 4 overdue
+const stat = (c: HTMLElement, i: number) => qa(c, '.stats button.stat')[i]!;   // 0 total, 1 my tasks (open + follow-up, AS-01), 2 completed, 3 overdue
 
 describe('loading and tabs', () => {
   it('shows the loading state, then the tasks of the signed-in RM', async () => {
     signIn('rm'); const { container } = render(<Page />); expect(q(container, '.state')).toBeTruthy(); await settle();
-    expect(q(container, '#atbl')).toBeTruthy(); expect(qa(container, '[role="tab"]')).toHaveLength(0); expect(qa(container, '.stats .stat')).toHaveLength(5); expect(rows(container).length).toBe(Number(stat(container, 0).querySelector('.n')!.textContent));   // one list with every status
+    expect(q(container, '#atbl')).toBeTruthy(); expect(qa(container, '[role="tab"]')).toHaveLength(0); expect(qa(container, '.stats .stat')).toHaveLength(4); expect(rows(container).length).toBe(Number(stat(container, 0).querySelector('.n')!.textContent));   // one list with every status
   });
   it('a status card narrows the one list to its status and a second click shows every status again', async () => {
     const { container } = await mount('rm'); const all = rows(container).length;
-    for (const i of [1, 2, 3, 4]) { const n = Number(stat(container, i).querySelector('.n')!.textContent); fireEvent.click(stat(container, i)); expect(stat(container, i).getAttribute('aria-pressed')).toBe('true'); expect(rows(container).length).toBe(Math.min(n, 10)); fireEvent.click(stat(container, i)); expect(rows(container).length).toBe(Math.min(all, 10)); }
+    for (const i of [1, 2, 3]) { const n = Number(stat(container, i).querySelector('.n')!.textContent); fireEvent.click(stat(container, i)); expect(stat(container, i).getAttribute('aria-pressed')).toBe('true'); expect(rows(container).length).toBe(Math.min(n, 10)); fireEvent.click(stat(container, i)); expect(rows(container).length).toBe(Math.min(all, 10)); }
   });
   it('the total card clears the status, the search and the filters', async () => {
     const { container } = await mount('rm');

@@ -14,7 +14,8 @@ beforeEach(() => { localStorage.clear(); });
 describe('golden provenance', () => { it('oracle, no page errors, plain page slice (no table library)', () => { expect(golden.meta.pageErrors).toEqual([]); expect(golden.meta.dt).toBe(false); expect(golden.cases.length).toBe(83); }); });   // was 87 until 2026-10-30: the cases of the removed roles Approver and Auditor were deleted (RL-01, docs/removed-checks-2026-10-30.md)
 
 describe('list markup equals actView()', () => {
-  for (const c of golden.cases as unknown as ActCase[]) {
+  // AS-01 (2026-12-01, owner): the cases that open the oracle's tabs `tasks` (open only) or `fu` (Follow-ups) list other rows than My Tasks (open + follow-up) does; those cases test a behaviour that was changed on purpose and are replaced by tests/unit/rules/mytasks.rules.test.tsx.
+  for (const c of (golden.cases as unknown as ActCase[]).filter((x) => !['tasks', 'fu'].includes(String((x.a as { tab?: string } | undefined)?.tab ?? '')))) {
     it(`${c.name} [${c.role} ${c.lang} ${c.fx.join('+')} ${JSON.stringify(c.a)}]`.slice(0, 200), () => { expect(canon(renderActCase(c))).toBe(canon(c.html)); });
   }
 });

@@ -309,6 +309,10 @@ function foldRmMoney(root: ParentNode) {
 
 // DS 2.156 (HM-04, owner 2026-11-22): the hero of the RM Home is a white card with a chart where the oracle has the card with the mascot; that card is left out on both sides (the rest of the hero, the two cards on its right, is still compared; the card is guarded in tests/unit/rules/homechart.rules.test.tsx).
 /** HM-04 (2026-11-23): the hero of every role is a card with a chart and nothing beside it; the oracle's hero (mascot card plus side cards) is not compared. */
+/** AS-01 (2026-12-01): the cards My Tasks (open + follow-up) and Follow-ups of the Activities page are not the oracle's (open only, and a card for the follow-ups); both are left out on both sides, the other cards (Total, Completed, Overdue) are still compared. Guarded in tests/unit/rules/mytasks.rules.test.tsx. */
+function maskActStats(root: ParentNode): void {
+  root.querySelectorAll('.stats > button.stat, .stats > .stat').forEach((b) => { const l = b.querySelector('.l')?.textContent?.trim() ?? ''; if (['My Tasks', 'Follow-ups', 'Tugas Saya', 'Tindak Lanjut'].includes(l)) b.remove(); });
+}
 /** TB-33 (2026-11-23): the cells Activity and Opportunity of the Activities table are cut in the middle (a `.tcl` with the `.mid` markup); the oracle has the plain text, so the cut markup is folded back to the text, and the conflict badge back to the title line. */
 function maskActCells(root: ParentNode): void {
   root.querySelectorAll('table#atbl .tcl').forEach((w) => {
@@ -347,6 +351,7 @@ export function canon(html: string): string {
   maskHeroCard(t.content);
   maskSchedule(t.content);
   maskActCells(t.content);
+  maskActStats(t.content);
   maskRecSwitches(t.content);
   return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }

@@ -85,12 +85,12 @@ describe('Activity Outcome drawer', () => {
     setDt(drawer(), 'ou-fu', '2026-11-10'); fireEvent.click(btn(drawer(), T('out.complete'))); await settle(); expect(drawer().querySelector('.state.ok')).toBeTruthy();
   });
   it('Follow-up Required needs a date and creates a follow-up activity', async () => {
-    const { container } = await mountActs('rm'); const fu0 = count(container, T('act.tab.fu'));
+    const { container } = await mountActs('rm'); const tot0 = count(container, T('stat.total')), tasks0 = count(container, T('act.tab.tasks'));   // AS-01 (2026-12-01): follow-ups are part of My Tasks, so the new follow-up shows as one more activity (Total), and My Tasks stays the same (one open activity done, one follow-up added)
     openComplete(container); pick(T('out.outcome'), 'follow_up'); fireEvent.click(btn(drawer(), T('out.complete'))); await settle();
     expect(drawer().textContent).toContain(T('v.fu'));
     setDt(drawer(), 'ou-fu', '2026-09-01'); fireEvent.click(btn(drawer(), T('out.complete'))); await settle(); expect(drawer().textContent).toContain(T('v.fudate'));
     setDt(drawer(), 'ou-fu', '2026-11-10'); fireEvent.click(btn(drawer(), T('out.complete'))); await settle();
-    expect(drawer().querySelector('.state.ok')).toBeTruthy(); expect(count(container, T('act.tab.fu'))).toBe(fu0 + 1);
+    expect(drawer().querySelector('.state.ok')).toBeTruthy(); expect(count(container, T('stat.total'))).toBe(tot0 + 1); expect(count(container, T('act.tab.tasks'))).toBe(tasks0);
   });
   it('o-dup: the duplicate error is shown and nothing is saved', async () => {
     const { container } = await mountActs('rm', ['o-dup']); const done0 = count(container, T('act.tab.done'));

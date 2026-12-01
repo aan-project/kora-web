@@ -4,6 +4,7 @@ import { translate } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { scOn } from '../../scenarios/model';
 import { dataAsOf, nowStamp, type PerfEnv } from '../analytics/perf.ts';
+import { normTab } from '../activities/list.ts';
 import { aStatus } from '../data/derive.ts';
 import { dAdd } from '../data/dates.ts';
 import { nk, oWhat, pp } from '../data/format.ts';
@@ -161,7 +162,8 @@ export function expIssues(E: ExpReq, ctx: ExpCtx, rep?: RepSecs): ExpIssues {
 export function filtTextOf(env: PerfEnv, kind: 'opps' | 'acts' | 'cust', S: { q: string; f: Record<string, string>; sf?: string; tab?: string }): string {
   const t = tr(env), F = S.f;
   if (kind === 'opps') { const p = Object.keys(F).filter((k) => F[k]).map((k) => t('ex.ff.' + k) + ': ' + F[k]); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); if (S.sf) p.push(t('ex.ff.sf') + ': ' + S.sf); return p.join(' · ') || t('ex.ff.none'); }
-  if (kind === 'acts') { const p = (S.tab && S.tab !== 'all' ? [t('ex.ff.tab') + ': ' + t('act.tab.' + S.tab)] : [] as string[]).concat(Object.keys(F).filter((k) => F[k]).map((k) => k + ': ' + F[k])); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); return p.join(' · '); }
+  /* AS-01: a tab `fu` kept from before 2026-12-01 reads My Tasks */
+  if (kind === 'acts') { const p = (S.tab && S.tab !== 'all' ? [t('ex.ff.tab') + ': ' + t('act.tab.' + normTab(S.tab))] : [] as string[]).concat(Object.keys(F).filter((k) => F[k]).map((k) => k + ': ' + F[k])); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); return p.join(' · '); }
   const p = Object.keys(F).filter((k) => F[k]).map((k) => k + ': ' + F[k]); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); return p.join(' · ') || t('ex.ff.none');
 }
 
