@@ -1,4 +1,5 @@
 // M9 slice 9.3b: the export of one opportunity, one customer (360) and Analytics equals the prototype's (baseline/golden/export-detail.json, tools/m9_capture_exportdetail.py).
+import { normAs } from './helpers/canon';
 import { translate } from '../../src/i18n';
 import { describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/export-detail.json';
@@ -14,7 +15,7 @@ const HD = createHomeData();
 const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { kind: string; role: string; lang: string; sc: string[]; n: number; mode: 'summary' | 'detailed'; secs: string[] | null; per: string; f: Record<string, string>; res: any }
 const cases = golden.cases as unknown as Case[];
-const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
+const stable = (v: unknown): string => normAs(JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x)));
 const plain = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const snap = (E: ExpReq) => ({ kind: E.kind, scope: E.scope, mode: E.mode, fmt: E.fmt, cols: [...E.cols], secs: E.secs ? [...E.secs] : null, related: E.related, name: E.name, file: E.file });
 function envOf(c: Case): PerfEnv {

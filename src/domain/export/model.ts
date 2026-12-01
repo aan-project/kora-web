@@ -4,7 +4,7 @@ import { translate } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { scOn } from '../../scenarios/model';
 import { dataAsOf, nowStamp, type PerfEnv } from '../analytics/perf.ts';
-import { aStatus } from '../data/derive.ts';
+import { aBadge, normTab, tasksKey } from '../activities/list.ts';
 import { dAdd } from '../data/dates.ts';
 import { nk, oWhat, pp } from '../data/format.ts';
 import type { Activity, Customer, Opportunity } from '../data/types.ts';
@@ -72,9 +72,9 @@ export function xfOf(env: PerfEnv, kind: 'opps' | 'acts' | 'cust'): XFRow[] {
     ['rating', 'ex.f.rating', (o) => { const r = topRec(env, o); return r && r.score != null ? r.stars + '/5 (' + r.score + ')' : ''; }, { perm: 'rx.view' }],
     ['amount', 'ex.f.amount', (o) => { const r = topRec(env, o); return r && (r.amt ?? 0) > 0 ? r.amt : ''; }, { perm: 'rx.view' }], ['estimate', 'ex.f.estimate', (o) => { const r = topRec(env, o); return r ? estShort(r, lang) : ''; }, { perm: 'rx.view' }],
     ['created', 'ex.f.created', (o) => o.created], ['expiry', 'ex.f.expiry', (o) => o.expiry], ['updated', 'ex.f.updated', (o) => lastUpd(env, o)],
-    ['actst', 'ex.f.actst', (o) => { const a = lastAct(env, o); return a ? t('as.' + aStatus(a)) : ''; }, { perm: 'act.view' }], ['outcome', 'ex.f.outcome', (o) => { const a = lastAct(env, o), k = a ? aOut(env, a) : ''; return k ? t('out.' + k) : ''; }, { perm: 'act.view' }]];
+    ['actst', 'ex.f.actst', (o) => { const a = lastAct(env, o); return a ? t('as.' + aBadge(a)) : ''; }, { perm: 'act.view' }], ['outcome', 'ex.f.outcome', (o) => { const a = lastAct(env, o), k = a ? aOut(env, a) : ''; return k ? t('out.' + k) : ''; }, { perm: 'act.view' }]];
   if (kind === 'acts') return [['id', 'ex.f.aid', (a) => a.id], ['title', 'ex.f.atitle', (a) => aTitle(a, lang)], ['cid', 'ex.f.cid', (a) => OPPS[a.oi]!.cid, { perm: 'cust.view', pii: 1 }], ['cname', 'ex.f.cname', (a) => cusOf(env, OPPS[a.oi]!.cid).name, { perm: 'cust.view', pii: 1 }], ['oid', 'ex.f.oid', (a) => OPPS[a.oi]!.id], ['otype', 'ex.f.type', (a) => t('type.' + OPPS[a.oi]!.type)],
-    ['ch', 'ex.f.ch', (a) => t('ch.' + a.ch)], ['rm', 'ex.f.owner', (a) => a.rm], ['created', 'ex.f.created', (a) => a.created || ''], ['sched', 'ex.f.sched', (a) => a.due + (a.at ? ' ' + a.at : '')], ['done', 'ex.f.done', (a) => (a.state === 'done' ? (a.done || a.due) : '')], ['status', 'ex.f.status', (a) => t('as.' + aStatus(a))],
+    ['ch', 'ex.f.ch', (a) => t('ch.' + a.ch)], ['rm', 'ex.f.owner', (a) => a.rm], ['created', 'ex.f.created', (a) => a.created || ''], ['sched', 'ex.f.sched', (a) => a.due + (a.at ? ' ' + a.at : '')], ['done', 'ex.f.done', (a) => (a.state === 'done' ? (a.done || a.due) : '')], ['status', 'ex.f.status', (a) => t('as.' + aBadge(a))],
     ['outcome', 'ex.f.outcome', (a) => { const k = aOut(env, a); return k ? t('out.' + k) : ''; }], ['fu', 'ex.f.fu', (a) => { const x = env.seed.OUTS.find((z) => z.aid === a.id); return x && x.nextFu ? x.nextFu : ''; }], ['recs', 'ex.f.recs', (a) => (a.recIds || []).join(', '), { perm: 'rx.view' }], ['req', 'ex.f.req', (a) => a.reqId || ''], ['notes', 'ex.f.notes', (a) => (a as any).notes || '']];
   return [['id', 'ex.f.cid', (c) => c.id, { pii: 1 }], ['name', 'ex.f.cname', (c) => c.name, { pii: 1 }], ['seg', 'ex.f.seg', (c) => c.seg], ['risk', 'ex.f.risk', (c) => riskL(c.risk)], ['aum', 'ex.f.aum', (c) => c.aum], ['rm', 'ex.f.rm', (c) => c.rm], ['last', 'ex.f.last', (c) => c.last], ['status', 'ex.f.status', (c) => t('cst.' + c.status)],
     ['opps', 'ex.f.opps', (c) => cActive(c, OPPS).length], ['acct', 'ex.f.acct', (c) => kyc(env.seed.CUS.indexOf(c)).acct, { perm: 'cust.source', pii: 1 }]];
@@ -161,7 +161,8 @@ export function expIssues(E: ExpReq, ctx: ExpCtx, rep?: RepSecs): ExpIssues {
 export function filtTextOf(env: PerfEnv, kind: 'opps' | 'acts' | 'cust', S: { q: string; f: Record<string, string>; sf?: string; tab?: string }): string {
   const t = tr(env), F = S.f;
   if (kind === 'opps') { const p = Object.keys(F).filter((k) => F[k]).map((k) => t('ex.ff.' + k) + ': ' + F[k]); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); if (S.sf) p.push(t('ex.ff.sf') + ': ' + S.sf); return p.join(' · ') || t('ex.ff.none'); }
-  if (kind === 'acts') { const p = (S.tab && S.tab !== 'all' ? [t('ex.ff.tab') + ': ' + t('act.tab.' + S.tab)] : [] as string[]).concat(Object.keys(F).filter((k) => F[k]).map((k) => k + ': ' + F[k])); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); return p.join(' · '); }
+  /* AS-01: a tab `fu` or `over` kept from before 2026-12-01 reads My Tasks */
+  if (kind === 'acts') { const p = (S.tab && S.tab !== 'all' ? [t('ex.ff.tab') + ': ' + t(normTab(S.tab) === 'tasks' ? tasksKey(env.role) : 'act.tab.' + normTab(S.tab))] : [] as string[]).concat(Object.keys(F).filter((k) => F[k]).map((k) => k + ': ' + F[k])); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); return p.join(' · '); }
   const p = Object.keys(F).filter((k) => F[k]).map((k) => k + ': ' + F[k]); if (S.q.trim()) p.push(t('ex.ff.q') + ': ' + S.q.trim()); return p.join(' · ') || t('ex.ff.none');
 }
 

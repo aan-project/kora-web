@@ -22,6 +22,7 @@ export const BADGE_MAP: Readonly<Record<BadgeDomain, Readonly<Record<string, Bad
     'followup': { intent: 'warning' },
     'done': { intent: 'success' },
     'overdue': { intent: 'danger' },
+    'lateFollowup': { intent: 'danger' },
   },
   // Marketing brief / request status (bs.*)
   briefStatus: {

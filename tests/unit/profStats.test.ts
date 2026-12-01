@@ -2,10 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { PROF_STAT_KEYS, profStats, type ProfCtx } from '../../src/features/profile/profStats';
 import { createHomeData } from '../../src/domain/home/data';
-import { navCount } from '../../src/domain/roles/nav';
-import { teamMembers } from '../../src/domain/roles/access';
+import { inScope, teamMembers } from '../../src/domain/roles/access';
 import { aStatus } from '../../src/domain/activities/list';
-import { isActive } from '../../src/domain/data/derive';
+import { isActive, isDueNow } from '../../src/domain/data/derive';
 import { SR_NOFX } from '../../src/domain/rules/eval';
 import type { RoleKey } from '../../src/domain/roles/roles';
 import { srSeed } from '../../src/domain/rules/seed';
@@ -26,11 +25,11 @@ describe('profStats with data', () => {
       expect(r.every((x) => typeof x[1] === 'number')).toBe(true);
     }
   });
-  it('rm: own customers, own active opportunities, activities due now (the same number as the menu badge)', () => {
+  it('rm: own customers, own active opportunities, activities due now (not the menu badge since 2026-12-01: the badge counts My Tasks, AS-02)', () => {
     const v = val('rm');
     expect(v.cust).toBe(S.CUS.filter((c) => c.rm === NAMES.rm).length);
     expect(v.opp).toBe(S.OPPS.filter((o) => o.rm === NAMES.rm && isActive(o)).length);
-    expect(v.due).toBe(navCount('activities', 'rm', NAMES.rm!, S.OPPS, S.ACTS));
+    expect(v.due).toBe(S.ACTS.filter((a) => inScope('rm', a.rm, NAMES.rm!) && isDueNow(a)).length);
     expect(v.cust).toBeGreaterThan(0);
   });
   it('sup: team size, team active opportunities, team overdue activities', () => {

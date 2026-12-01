@@ -12,7 +12,7 @@ import { AStBadge, OutBadge, PriBadge, StBadge } from '../../design-system/compo
 import { TYI } from '../../domain/badgeMaps';
 import { riskLabel } from '../../domain/customers';
 import { dAdd, diff } from '../../domain/data/dates.ts';
-import { aStatus } from '../../domain/data/derive.ts';
+import { aBadge } from '../../domain/activities/list.ts';
 import { dueLabel, idr, nk, oTitle, pp, rpv } from '../../domain/data/format.ts';
 import type { Activity, Opportunity, Outcome } from '../../domain/data/types.ts';
 import { aTitle } from '../../domain/home/util.ts';
@@ -79,7 +79,7 @@ export function DecisionBar({ o, sel, acts, outs, opps, catalog, open, canTakeIt
         <div className="odbar-x">
           {sel.snap.map((s, i) => <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{ttl(s)}{s.amt != null ? <> <span className="mut">· {rpv(s.amt, lang)}</span></> : null}</DetailRow>)}
           <DetailRow label={t('rx.sel.by')}><UserName name={sel.by} /> · {dfmt(sel.at, lang)}</DetailRow>
-          {a ? <DetailRow label={t('rx.sel.act')}>{a.id} · <AStBadge st={aStatus(a)} size="sm" /></DetailRow> : null}
+          {a ? <DetailRow label={t('rx.sel.act')}>{a.id} · <AStBadge st={aBadge(a)} size="sm" /></DetailRow> : null}
           <DetailRow label={t('rx.exp')}>{exp} <Prov k="est" /></DetailRow>
           <DetailRow label={t('rx.act')}>{out ? <><OutBadge k={out.key} size="sm" />{out.amt ? <> <span>{idr(out.amt, lang)}</span></> : null} <span className="mut">· {dfmt(out.date, lang)}</span></> : <span className="mut">{t('rx.act.none')}</span>}</DetailRow>
         </div>) : null}

@@ -1,5 +1,6 @@
 // M9 slice 9.2: the performance model (period, data selection, KPI rows, status, funnel, findings, actions, breakdowns) and the eleven report sections equal the prototype
 // for role x language x period x filter x scenario combinations (baseline/golden/perf-model.json, captured from the frozen oracle with tools/m9_capture_perf.py).
+import { normAs } from './helpers/canon';
 import { describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/perf-model.json';
 import { createHomeData } from '../../src/domain/home/data';
@@ -13,6 +14,8 @@ const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan
 const SECS = ['exec', 'kpi', 'cmp', 'opp', 'eng', 'conv', 'rec', 'team', 'find', 'act', 'app'];
 const HD = createHomeData();
 const json = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
+/** AS-01, AS-03, AS-04 (2026-12-01): the links to the tabs of Activities (Overdue, Follow-ups, Team Tasks) read My Tasks; both sides are put in the same words. */
+const nj = <T,>(v: T): T => JSON.parse(normAs(JSON.stringify(v)));
 
 function envOf(c: Case): PerfEnv {
   const active = new Set<string>(c.sc), lang = c.lang as 'en' | 'id';
@@ -52,9 +55,9 @@ describe('performance model equals the prototype', () => {
     expect(json(M.P)).toEqual(g.P); expect(json(M.F)).toEqual(g.F);
     expect(json(M.rows)).toEqual(g.rows);
     expect(json({ st: M.st.st, up: M.st.up, dn: M.st.dn, stb: M.st.stb, S: M.st.S.map((x) => x.k) })).toEqual(g.st);
-    expect(json(M.fun)).toEqual(g.fun); expect(json(M.fnd)).toEqual(g.fnd); expect(json(M.acts)).toEqual(g.acts); expect(json(M.bk)).toEqual(g.bk);
+    expect(json(M.fun)).toEqual(g.fun); expect(nj(M.fnd)).toEqual(nj(g.fnd)); expect(nj(M.acts)).toEqual(nj(g.acts)); expect(json(M.bk)).toEqual(g.bk);
     expect(json(M.X)).toEqual(g.X); expect([M.empty, M.asof, M.gen]).toEqual([g.empty, g.asof, g.gen]);
     expect(sum(M.cur)).toEqual(g.cur); expect(M.prev ? sum(M.prev) : null).toEqual(g.prev);
-    if (g.secs) for (const k of SECS) { if (k === 'rec' && !(g.secs as Record<string, unknown>)[k]) continue; expect(json(perfSec(env, k, M))).toEqual(g.secs[k]); }
+    if (g.secs) for (const k of SECS) { if (k === 'rec' && !(g.secs as Record<string, unknown>)[k]) continue; expect(nj(perfSec(env, k, M))).toEqual(nj(g.secs[k])); }
   }));
 });

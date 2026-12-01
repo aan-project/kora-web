@@ -1,7 +1,7 @@
 /* Profile drawer statistics (prototype profStats). The prototype computes every value from its live data; here the caller passes that data in
    (`ProfCtx`), so nothing is read from storage in the domain. A value whose source is not available is null and renders as "—" (the prototype
-   also shows "—" when a stat cannot be computed). Definitions are the app's own: scope = inScope, active = isActive, due = isDueNow (the same as the
-   menu badge navCount), overdue = aStatus, rules = srSeedView. */
+   also shows "—" when a stat cannot be computed). Definitions are the app's own: scope = inScope, active = isActive, due = isDueNow (since 2026-12-01 not the same as the
+   menu badge navCount: the badge counts My Tasks, AS-02), overdue = aStatus, rules = srSeedView. */
 import { aStatus } from '../../domain/activities/list.ts';
 import type { Activity, Customer, Opportunity } from '../../domain/data/types.ts';
 import { isActive, isDueNow } from '../../domain/data/derive.ts';

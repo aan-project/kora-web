@@ -4,7 +4,7 @@ import { translate } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { AN_MAP, perfSec, whyTxt, type Sec } from '../analytics/content.ts';
 import { filtText, perText, type Model, type PerfEnv } from '../analytics/perf.ts';
-import { aStatus } from '../data/derive.ts';
+import { aBadge } from '../activities/list.ts';
 import { dAdd } from '../data/dates.ts';
 import { idr, nk, oReason, oTitle, pp } from '../data/format.ts';
 import { txOf } from '../data/seed.ts';
@@ -49,7 +49,7 @@ export function buildOpp(E: ExpReq, ctx: ExpCtx): ExpOut {
   }
   if (secOn(E, 'acts') && roleHas(env.role, 'act.view')) {
     const A = oActs(env, o), head = ['ex.f.oid', 'ex.f.aid', 'ex.f.atitle', 'ex.f.ch', 'ex.f.owner', 'ex.f.created', 'ex.f.sched', 'ex.f.done', 'ex.f.status', 'ex.f.outcome', 'ex.f.fu', 'ex.f.recs'].map(t);
-    const rows: Cell[][] = A.map((a) => { const ou = OUTS.find((z) => z.aid === a.id); return [o.id, a.id, aTitle(a, lang), t('ch.' + a.ch), a.rm, a.created || '', a.due + (a.at ? ' ' + a.at : ''), a.state === 'done' ? (a.done || a.due) : '', t('as.' + aStatus(a)), aOut(env, a) ? t('out.' + aOut(env, a)) : '', ou && ou.nextFu ? ou.nextFu : '', (a.recIds || []).join(', ')]; });
+    const rows: Cell[][] = A.map((a) => { const ou = OUTS.find((z) => z.aid === a.id); return [o.id, a.id, aTitle(a, lang), t('ch.' + a.ch), a.rm, a.created || '', a.due + (a.at ? ' ' + a.at : ''), a.state === 'done' ? (a.done || a.due) : '', t('as.' + aBadge(a)), aOut(env, a) ? t('out.' + aOut(env, a)) : '', ou && ou.nextFu ? ou.nextFu : '', (a.recIds || []).join(', ')]; });
     sheets.push({ name: t('ex.s.acts'), head, rows }); json.activities = rows.map((r) => headObj(head, r));
     blocks.push({ t: 'h', text: t('ex.s.acts') }, rows.length ? { t: 'table', head: head.slice(1), rows: rows.map((r) => r.slice(1)), sz: 7 } : { t: 'p', gray: true, text: t('ex.none') });
   }

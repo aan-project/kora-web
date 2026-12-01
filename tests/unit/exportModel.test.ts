@@ -1,5 +1,6 @@
 // M9 slice 9.3a: the export model of the list kinds equals the prototype's (baseline/golden/export-model.json, tools/m9_capture_exportmodel.py): drawer defaults, scopes, fields, issues and the built dataset
 // (sheets, JSON, PDF document) for Opportunities, Activities, Customers and the Transactions / RM tables.
+import { normAs } from './helpers/canon';
 import { describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/export-model.json';
 import { aboutRows, buildList, expFields, expFmtOff, expFmts, expIssues, expRecords, expScopes, expSecs, filtTextOf, openExport, type ExpCtx, type ExpFmt, type ExpKind, type ExpReq } from '../../src/domain/export/model';
@@ -18,7 +19,7 @@ const envOf = (c: Case): PerfEnv => {
   return { lang, role: c.role as RoleKey, sessName: NAMES[c.role]!, flags: {}, active: new Set(c.sc), seed: HD.seed, rxsel: HD.rxsel, rxdec: HD.rxdec, rxEnv, now: new Date(2026, 9, 3, 10, 15) };
 };
 const kindOf = (k: string): { kind: ExpKind; pre: string } => (k === 'kitx' ? { kind: 'kit', pre: 'x' } : k === 'kitr' ? { kind: 'kit', pre: 'r' } : { kind: k as ExpKind, pre: '' });
-const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
+const stable = (v: unknown): string => normAs(JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x)));
 const plain = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const filtKind = (k: string) => (k === 'opps' || k === 'acts' ? k : 'cust') as 'opps' | 'acts' | 'cust';
 const snap = (E: ExpReq) => ({ kind: E.kind, pre: E.pre, scope: E.scope, mode: E.mode, fmt: E.fmt, cols: [...E.cols], secs: E.secs ? [...E.secs] : null, related: E.related, name: E.name, file: E.file, ids: E.ids });
@@ -45,6 +46,7 @@ describe('export model equals the prototype', () => {
       list.forEach((c, i) => {
         const r = c.res;
         if (!r.can) return;
+        if (c.kind === 'acts' && (c.st.tab === 'fu' || c.st.tab === 'over')) return;   // AS-01 (2026-12-01, owner): the tab Follow-ups is gone (it is My Tasks); the oracle's text of that tab is not compared, tests/unit/rules/mytasks.rules.test.tsx guards the new one
         const { env, ctx, E, filt } = run(c);
         const tag = `${i} ${c.name} ${c.role} ${c.lang} ${c.sc.join('+')}`;
         const chk = (what: string, a: unknown, b: unknown) => { if (stable(a) !== stable(b)) bad.push(`${tag} ${what}: ${stable(a).slice(0, 160)} != ${stable(b).slice(0, 160)}`); };
