@@ -82,7 +82,7 @@ for (const role of Object.keys(gold)) {
     if (routes.includes('opportunities')) {
       await go(page, '#/opportunities');
       const lanes = await page.$$eval('section.kbl', (e) => e.map((s) => s.getAttribute('aria-label')));
-      if (lanes.length && lanes.join(',') !== 'New,Assigned,In Progress,Completed,Dismissed,Expired') found.push(`[opportunities] lane labels ${lanes.join(',')}`);
+      if (lanes.length && lanes.join(',') !== 'New,In Progress,Completed,Dismissed,Expired') found.push(`[opportunities] lane labels ${lanes.join(',')}`);
       const html = await page.locator('main.ct').innerText(); if (STATUS_WRONG.test(html)) found.push('[opportunities] status label not from os.*');
     }
 

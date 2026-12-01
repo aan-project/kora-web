@@ -20,7 +20,9 @@ export interface RmHomeSets {
 export function rmHomeSets(me: string, opps: readonly Opportunity[], acts: readonly Activity[], customers: readonly Customer[], f: RmHomeFlags): RmHomeSets {
   const mine = f.noopp ? [] : opps.filter((o) => o.rm === me), A = mine.filter(isActive), H = A.filter((o) => o.pri === 'high');
   const myActs = f.noact ? [] : acts.filter((x) => x.rm === me);
-  const top = A.slice().sort((x, y) => RANK[y.pri] - RANK[x.pri] || y.score - x.score).slice(0, 5);
+  // rule OS-03: an opportunity whose open activity is dated after today is waiting for it and is not in the list of what needs the RM now
+  const waiting = (o: Opportunity): boolean => { const oi = opps.indexOf(o); return acts.some((a) => a.oi === oi && a.state !== 'done' && diff(a.due) > 0); };
+  const top = A.filter((o) => !waiting(o)).sort((x, y) => RANK[y.pri] - RANK[x.pri] || y.score - x.score).slice(0, 5);
   const activeOf = (c: Customer) => opps.filter((o) => o.cid === c.id && isActive(o));
   const reengage = f.opp || f.noopp ? [] : customers.filter((c) => c.rm === me && activeOf(c).some((x) => x.type === 'inactivity' || x.type === 'retention'));
   return {

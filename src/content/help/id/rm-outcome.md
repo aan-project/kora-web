@@ -1,13 +1,13 @@
 ---
 id: rm-outcome
-title: Catat hasil sebuah aktivitas
+title: Catat hasil sebuah tugas
 roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.194.0
+checked: 2.199.0
 ---
-Setelah menghubungi nasabah, buka **Activities**, pilih aktivitasnya, lalu **Complete Activity**. Pilih hasilnya:
+Setelah menghubungi nasabah, buka **Tugas Saya**, pilih tugasnya, lalu **Complete Task**. Pilih hasilnya:
 
 | Hasil | Pakai bila |
 |---|---|
@@ -18,8 +18,8 @@ Setelah menghubungi nasabah, buka **Activities**, pilih aktivitasnya, lalu **Com
 | Customer agreed | Nasabah setuju dengan order (pembelian, penjualan, atau permintaan lain). Permintaan eksekusi menyusul. |
 | Follow-up Required | Perlu langkah berikutnya pada tanggal tertentu. |
 
-Untuk **Follow-up Required** Anda harus mengisi tanggalnya; Anda juga bisa memilih jam yang diminta nasabah, dan Kora membuat aktivitas tindak lanjut pada hari dan jam itu (pukul 09:00 bila Anda tidak mengisi jam).
+Untuk **Follow-up Required** Anda harus mengisi tanggalnya; Anda juga bisa memilih jam yang diminta nasabah, dan Kora membuat tugas tindak lanjut pada hari dan jam itu (pukul 09:00 bila Anda tidak mengisi jam).
 
 Bila nasabah belum setuju (Not Interested, Need More Information, No Response, Follow-up Required) Anda bisa memilih **alasan** yang disampaikan, misalnya "Waktu kurang tepat (sibuk)" atau "Belum butuh". Isian ini opsional dan cukup satu ketukan. Pilih hanya yang dikatakan nasabah; jangan menulis keadaan pribadi.
 
-Catat setiap hasil: Analytics menghitung aktivitas yang selesai, jadi kontak yang tidak dicatat membuat angka Anda keliru.
+Catat setiap hasil: Analytics menghitung tugas yang selesai, jadi kontak yang tidak dicatat membuat angka Anda keliru.

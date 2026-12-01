@@ -54,9 +54,9 @@ for (const [name, hash] of [['customers', '#/customers'], ['activities', '#/acti
 test('[KB-08] Opportunity: Kanban is the default, Table the alternative; no stat cards in either view', async ({ page }) => {
   await start(page, 'rm', '#/opportunities'); await expect(page.getByTestId('kanban')).toBeVisible({ timeout: 20000 }); await expect(page.locator('.stats')).toHaveCount(0); await showTable(page); await expect(page.locator('.stats')).toHaveCount(0); await showKanban(page);
 });
-test('[KB-09] Kanban columns: New, Assigned, In Progress, Completed, Dismissed, Expired; cards are not draggable and show no score', async ({ page }) => {
+test('[KB-09] Kanban columns: New, In Progress, Completed, Dismissed, Expired; cards are not draggable and show no score', async ({ page }) => {
   await start(page, 'rm', '#/opportunities'); await expect(page.getByTestId('kanban')).toBeVisible({ timeout: 20000 });
-  expect(await page.$$eval('section.kbl', (e) => e.map((x) => x.getAttribute('aria-label')))).toEqual(['New', 'Assigned', 'In Progress', 'Completed', 'Dismissed', 'Expired']);
+  expect(await page.$$eval('section.kbl', (e) => e.map((x) => x.getAttribute('aria-label')))).toEqual(['New', 'In Progress', 'Completed', 'Dismissed', 'Expired']);
   await expect(page.locator('[draggable="true"]')).toHaveCount(0); await expect(page.locator('.kbk', { hasText: /score|skor/i })).toHaveCount(0);
 });
 test('[KB-10] clicking a card opens the opportunity (View); there is no View button; the More menu has only Export and Dismiss', async ({ page }) => {

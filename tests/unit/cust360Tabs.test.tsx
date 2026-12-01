@@ -6,7 +6,7 @@ import golden from '../../baseline/golden/cust360tabs.json';
 import { ctrendOptions } from '../../src/domain/cust360Tabs';
 import { chartBase, chartLook } from '../../src/design-system/adapters/chartBase';
 import { createHomeData } from '../../src/domain/home/data';
-import { canon } from './helpers/canon';
+import { sameCanon } from './helpers/canon';
 import { renderTab, type TabCase } from './helpers/c360TabsFixture';
 
 beforeEach(() => { localStorage.clear(); });
@@ -16,7 +16,7 @@ const label = (c: TabCase) => `${c.tab} · ${c.name} [${c.role} ${c.lang} ${c.id
 describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect((golden.cases as unknown[]).length).toBe(70); expect(cases.length).toBe(56); }); });
 // DA-02 (owner 2026-11-19, 2.139.0): the Portfolio and Products tabs show the holdings of the catalogue (product by product, one card per category), no longer the six classes of the prototype; every other tab still equals the oracle.
 const NEW_TABS = ['portfolio', 'products'];
-describe('tab body equals the prototype', () => { for (const c of cases.filter((x) => !NEW_TABS.includes(x.tab))) it(label(c), () => { expect(canon(renderTab(c))).toBe(canon(c.body!)); }); });
+describe('tab body equals the prototype', () => { for (const c of cases.filter((x) => !NEW_TABS.includes(x.tab))) it(label(c), () => { sameCanon(renderTab(c), c.body!); }); });
 
 const SER = (o: unknown) => JSON.parse(JSON.stringify(o, (_k, v) => (typeof v === 'function' ? 'fn:' + JSON.stringify([0, 0.4, 1.5, 2.5].map((x) => { try { return (v as (n: number) => unknown)(x); } catch { return 'E'; } })) : v)));
 describe('chart options equal mkChart()', () => {

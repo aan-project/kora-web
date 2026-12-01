@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/home-sup.json';
 import { supSets, noActHi } from '../../src/domain/home/supHome';
 import { TEAM } from '../../src/domain/roles/roles';
-import { canon } from './helpers/canon';
+import { sameCanon, foldAsgChart } from './helpers/canon';
 import { renderSup, statusChart, supData, supFlagsOf } from './helpers/supFixture';
 
 beforeEach(() => { localStorage.clear(); });
@@ -14,7 +14,7 @@ describe('golden provenance', () => { it('oracle and no page errors', () => { ex
 
 describe('markup equals homeView()', () => {
   for (const c of golden.cases) {
-    it(`${c.name} (${c.lang})`, () => { expect(canon(renderSup(c.lang as 'en' | 'id', c.fx, c.name === 'rxdec'))).toBe(canon(c.html)); });
+    it(`${c.name} (${c.lang})`, () => { sameCanon(renderSup(c.lang as 'en' | 'id', c.fx, c.name === 'rxdec'), c.html); });
   }
 });
 
@@ -22,7 +22,7 @@ describe('chart options equal mkChart()', () => {
   for (const key of Object.keys(golden.charts)) {
     it(key, () => {
       const [lang, mode] = key.split('/');
-      expect(statusChart(lang as 'en' | 'id', mode === 'dark', modernVars(golden.cv as Record<string, string>))).toEqual((golden.charts as Record<string, unknown>)[key]);
+      expect(statusChart(lang as 'en' | 'id', mode === 'dark', modernVars(golden.cv as Record<string, string>))).toEqual(foldAsgChart((golden.charts as Record<string, unknown>)[key]));
     });
   }
 });

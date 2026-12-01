@@ -144,6 +144,6 @@ export function ActListView(p: ActListViewProps) {
         <Pagination total={all.length} start={pg.start} shown={pg.rows.length} pages={pg.pages} page={pg.page} rpp={A.rpp} size={size} onPage={X.onPage} onRpp={X.onRpp} />
       </>);
   }
-  const stats = ok && base.length ? <StatCards items={actStatItems(base, A, p.role).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => X.onStat(k.slice(2))} /> : null;
+  const stats = ok && base.length ? <StatCards items={actStatItems(base, A).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => X.onStat(k.slice(2))} /> : null;
   return <>{stats}<Card body={<>{tb}{alerts}{body}</>} /></>;
 }

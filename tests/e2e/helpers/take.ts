@@ -11,4 +11,4 @@ export async function pickIfAsked(page: Page) {
 
 // DK-32: Take Action is a drawer of three steps (Action, Schedule, Review). `takeStep` opens one by its rail; the date, time and Assigned To are on step 1, the notes and Confirm on step 2.
 export async function takeStep(page: Page, n: 0 | 1 | 2) { await page.locator('#tk-steps .wz-b').nth(n).click(); }
-export async function takeConfirm(page: Page) { await takeStep(page, 2); await page.getByRole('button', { name: 'Confirm Action' }).click(); }
+export async function takeConfirm(page: Page) { await takeStep(page, 2); await page.getByRole('button', { name: /^(Confirm Action|Save the new step)$/ }).click(); }   // OS-02: an opportunity with an open activity opens Change next step, whose button is Save the new step

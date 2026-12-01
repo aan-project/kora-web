@@ -32,7 +32,7 @@ const menuLabels = () => qa(document, '[role="menu"] button').map((b) => b.getAt
 const rmRows = loadOppRows(createHomeData().seed.OPPS, 'rm', NAME.rm!, {});
 
 describe('domain helpers', () => {
-  it('six columns in the specified order', () => { expect(KB_STATUSES).toEqual(['new', 'assigned', 'in_progress', 'completed', 'dismissed', 'expired']); });
+  it('five columns in the specified order (no Assigned since 2026-12-01, OS-01)', () => { expect(KB_STATUSES).toEqual(['new', 'in_progress', 'completed', 'dismissed', 'expired']); });
   it('orders by priority, then score descending, then due ascending', () => {
     const a = { pri: 'high', score: 80, due: '2026-10-05' }, b = { pri: 'high', score: 90, due: '2026-10-09' }, c = { pri: 'medium', score: 99, due: '2026-10-01' }, d = { pri: 'high', score: 80, due: '2026-10-01' };
     expect([a, b, c, d].sort(kbOrder)).toEqual([b, d, a, c]);
@@ -46,7 +46,7 @@ describe('domain helpers', () => {
 });
 
 describe('board', () => {
-  it('shows six lanes in order with a card per opportunity in its status column', async () => {
+  it('shows five lanes in order with a card per opportunity in its status column', async () => {
     const { container } = await mount('rm');
     expect(qa(container, 'section.kbl').map((l) => l.getAttribute('data-col'))).toEqual([...KB_STATUSES]);
     expect(container.querySelector('#otbl')).toBeNull();
@@ -76,7 +76,7 @@ describe('board', () => {
     fireEvent.click(card.querySelector('.kbt-b')!); expect(window.location.hash).toBe('#/opportunities/' + card.getAttribute('data-id'));
     const takeIn = (st: string) => qa(lane(container, st), 'button').filter((b) => b.textContent === T('tbl.take')).length;
     expect(takeIn('completed') + takeIn('dismissed') + takeIn('expired')).toBe(0);
-    expect(takeIn('new') + takeIn('assigned') + takeIn('in_progress')).toBeGreaterThan(0);
+    expect(takeIn('new') + takeIn('in_progress')).toBeGreaterThan(0);
   });
   it('Take Action calls onTake with the card id', async () => {
     const onTake = vi.fn(); const { container } = await mount('rm', { onTake });

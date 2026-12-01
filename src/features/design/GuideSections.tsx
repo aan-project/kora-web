@@ -58,7 +58,7 @@ const INTENTS = ['brand', 'secondary', 'success', 'warning', 'danger', 'info', '
 
 export function ColorsSection({ onCopy, down, onRetry }: { onCopy?: (hex: string) => void; down?: boolean; onRetry?: () => void }) {
   const B = useB();
-  const dark: [string, string, string][] = [['page', '#0b0e13', B('Page', 'Halaman')], ['card', '#151a21', B('Card / surface', 'Card / permukaan')], ['raised', '#1e242d', B('Raised / secondary', 'Naik / sekunder')], ['field', '#10141a', B('Field fill', 'Fill field')], ['line', '#222932', B('Border', 'Border')], ['text', '#e6e9ee', B('Text · 14.4:1', 'Teks · 14,4:1')], ['s4', '#aab1bd', B('Secondary text · 8.1:1', 'Teks sekunder · 8,1:1')], ['s3', '#8a93a1', B('Tertiary text · 5.6:1', 'Teks tersier · 5,6:1')]];
+  const dark: [string, string, string][] = [['page', '#0b0e13', B('Page', 'Halaman')], ['card', '#0f1318', B('Card / surface', 'Card / permukaan')], ['raised', '#161b22', B('Raised / secondary', 'Naik / sekunder')], ['field', '#0c1015', B('Field fill', 'Fill field')], ['line', '#1b2128', B('Border', 'Border')], ['text', '#e6e9ee', B('Text · 15.3:1', 'Teks · 15,3:1')], ['s4', '#aab1bd', B('Secondary text · 8.6:1', 'Teks sekunder · 8,6:1')], ['s3', '#8a93a1', B('Tertiary text · 6.0:1', 'Teks tersier · 6,0:1')]];
   return (
     <DsSec id="colors" title={B('Color', 'Warna')} lead={B('Colors are design tokens generated from the brand colors and fixed neutral and intent ramps, in a light and a dark theme.', 'Warna adalah design token yang dibuat dari warna brand serta ramp netral dan intent yang tetap, dalam tema terang dan gelap.')}>
       {down ? (
@@ -88,12 +88,12 @@ export function ColorsSection({ onCopy, down, onRetry }: { onCopy?: (hex: string
       <DsH>{B('Dark mode', 'Mode gelap')}</DsH>
       <div className="dsframe" style={sty('display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:8px')}>{dark.map(([k, h, l]) => (
         <div key={k} style={sty('display:flex;align-items:center;gap:8px')}>
-          <span style={sty(`width:28px;height:28px;border-radius:6px;border:1px solid #222932;background:${h};flex:none`)} />
+          <span style={sty(`width:28px;height:28px;border-radius:6px;border:1px solid #1b2128;background:${h};flex:none`)} />
           <span><span className="fw6" style={sty('font-size:var(--fs-sm)')}>{l}</span><br /><span className="mut" style={sty('font-size:var(--fs-xs)')}>{h}</span></span>
         </div>
       ))}</div>
       <ul className="dsrules">
-        <li>{B('Neutrals are blue-grey, never pure black or pure white: page #0b0e13, card #151a21, raised #1e242d, text #e6e9ee (about 14:1 — pure white on black glares).', 'Netral berwarna abu-abu kebiruan, tidak pernah hitam murni atau putih murni: halaman #0b0e13, card #151a21, naik #1e242d, teks #e6e9ee (sekitar 14:1 — putih murni di atas hitam menyilaukan).')}</li>
+        <li>{B('Neutrals are blue-grey, never pure black or pure white: page #0b0e13, card #0f1318, raised #161b22, text #e6e9ee (about 15:1 — pure white on black glares).', 'Netral berwarna abu-abu kebiruan, tidak pernah hitam murni atau putih murni: halaman #0b0e13, card #0f1318, naik #161b22, teks #e6e9ee (sekitar 15:1 — putih murni di atas hitam menyilaukan).')}</li>
         <li>{B('Elevation reads through lighter surfaces, not shadows.', 'Elevasi terbaca dari permukaan yang lebih terang, bukan bayangan.')}</li>
         <li>{B('Intent colours (including the client brand and secondary colours) are generated, so any client colour works: subtle background = 18% of the hue over the card; text = the hue lightened until it reaches 4.5:1 on the card; strong text = hue + 58% white; a fill that carries white text is darkened until white reaches 4.5:1 (WCAG AA).', 'Warna intent (termasuk warna brand dan sekunder klien) dibangkitkan, sehingga warna klien apa pun tetap aman: latar subtle = 18% hue di atas card; teks = hue dicerahkan hingga 4,5:1 terhadap card; teks strong = hue + 58% putih; isian yang membawa teks putih digelapkan hingga putih mencapai 4,5:1 (WCAG AA).')}</li>
       </ul>

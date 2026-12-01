@@ -1,6 +1,7 @@
 // Shared report / analytics content (prototype "shared report/analytics content"): the same structured parts feed the HTML preview, PDF, XLSX, CSV and JSON.
 import { fill } from '../../i18n/fill.ts';
-import { normTab, tasksKey } from '../activities/list.ts';
+import { normTab } from '../activities/list.ts';
+import { navKey } from '../roles/nav.ts';
 import { aStatus } from '../data/derive.ts';
 import { scAny } from '../../scenarios/model';
 import { PERF_CFG } from './period.ts';
@@ -39,7 +40,7 @@ export function linkTxt(env: PerfEnv, l: FLink | null): string {
   const t = tOf(env);
   if (!l) return '';
   return l.to === 'opps' ? t('nav.opportunities') + (l.sf ? ' › ' + t('pm.sf.' + l.sf + 'S') : l.type ? ' › ' + t('type.' + l.type) : '')
-    : l.to === 'acts' ? t('nav.activities') + ' › ' + t(normTab(l.tab || 'tasks') === 'tasks' ? tasksKey(env.role) : 'act.tab.' + normTab(l.tab || 'tasks'))
+    : l.to === 'acts' ? t(navKey('activities', env.role)) + ' › ' + t('act.tab.' + normTab(l.tab || 'tasks'))
     : l.to === 'cust' ? t('nav.customers') + ' › ' + l.seg
     : t('nav.analytics') + (l.ch ? ' › ' + t('ch.' + l.ch) : '');
 }
@@ -69,7 +70,7 @@ export function perfSec(env: PerfEnv, k: string, M: Model): Sec {
     { t: 'kv', rows: [[t('pm.k.actsDone'), fv(kRow('actsDone'), 'cur')], [t('pm.k.overdue'), fv(kRow('overdue'), 'cur')], [t('pm.k.uniq'), fv(kRow('uniq'), 'cur')]] }, { t: 'bars', items: B.outs.map((x) => [x.lbl, x.n, String(x.n)] as [string, number, string]) });
   if (k === 'conv') {
     const f = M.fun;
-    parts.push({ t: 'table', head: ['pm.h.stage', 'pm.h.count', 'pm.h.from', 'pm.h.drop', 'pm.h.avg'].map(t), rows: f.keys.map((s, i) => [s === 'asg' ? t('os.assigned') : t('pm.fs.' + s), f.n[i]!, i ? (f.n[i - 1] ? Math.round((f.n[i]! / f.n[i - 1]!) * 100) + '%' : '—') : '—', i ? Math.max(0, f.n[i - 1]! - f.n[i]!) : '—', f.avg[i] != null ? f.avg[i] + ' ' + t('pm.days') : i === 1 || i === 3 ? t('pm.fun.noTime') : '—']), w: [2, 1, 1.2, 1, 1.6] },
+    parts.push({ t: 'table', head: ['pm.h.stage', 'pm.h.count', 'pm.h.from', 'pm.h.drop', 'pm.h.avg'].map(t), rows: f.keys.map((s, i) => [t('pm.fs.' + s), f.n[i]!, i ? (f.n[i - 1] ? Math.round((f.n[i]! / f.n[i - 1]!) * 100) + '%' : '—') : '—', i ? Math.max(0, f.n[i - 1]! - f.n[i]!) : '—', f.avg[i] != null ? f.avg[i] + ' ' + t('pm.days') : i === 1 || i === 3 ? t('pm.fun.noTime') : '—']), w: [2, 1, 1.2, 1, 1.6] },
       { t: 'kv', rows: [[t('pm.fun.overall'), f.n[0] ? Math.round((f.n[4]! / f.n[0]) * 100) + '% (' + f.n[4] + '/' + f.n[0] + ')' : '—'], [t('pm.fun.events'), String(f.events)], [t('pm.k.value'), fv(kRow('value'), 'cur')]] }, { t: 'p', gray: true, text: t('pm.fun.note') });
     if (f.bad) parts.push({ t: 'p', b: true, text: t('pm.fun.bad') });
     parts.push({ t: 'p', gray: true, text: t('pm.fun.lim') });

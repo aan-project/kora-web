@@ -139,7 +139,7 @@ describe('drawers and dialogs', () => {
 });
 
 describe('Kanban and opportunities', () => {
-  it('[KB-01] columns: New, Assigned, In Progress, Completed, then Dismissed and Expired as their own columns next to Completed', () => { expect([...KB_STATUSES]).toEqual(['new', 'assigned', 'in_progress', 'completed', 'dismissed', 'expired']); expect(KB_CLOSED.has('dismissed')).toBe(true); });
+  it('[KB-01] columns: New, In Progress, Completed, then Dismissed and Expired as their own columns next to Completed (no Assigned, OS-01)', () => { expect([...KB_STATUSES]).toEqual(['new', 'in_progress', 'completed', 'dismissed', 'expired']); expect(KB_CLOSED.has('dismissed')).toBe(true); });
   it('[KB-02] cards cannot be dragged (no draggable, no drag handlers, no move-to-stage action)', () => {
     const k = src('src/design-system/components/KanbanCard.tsx') + src('src/design-system/components/KanbanBoard.tsx') + src('src/features/opportunities/OppKanbanView.tsx'); expect(k).not.toMatch(/draggable|onDrag|onDrop/);
   });

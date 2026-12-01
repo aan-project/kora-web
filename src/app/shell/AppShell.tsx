@@ -23,7 +23,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { Icon } from '../../design-system/components/Icon';
-import { mobileSplit, navCount, navCur, navGroups, navHas, type NavItem } from '../../domain/roles/nav';
+import { mobileSplit, navCount, navCur, navGroups, navHas, navKey, type NavItem } from '../../domain/roles/nav';
 import { pageAllowed } from '../../domain/roles/access';
 import type { RoleKey } from '../../domain/roles/roles';
 import { useAppDataOptional } from '../providers/AppDataProvider';
@@ -153,7 +153,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   };
   const brandName = usePrefs().brand.appName, logo = useLogo();
   const below = useMediaQuery('(max-width: 1099px)'), phone = useMediaQuery('(max-width: 640px)');   // the topbar of a tablet or a phone (rule SB-33)
-  const pageTitle = t('nav.' + page.route) !== 'nav.' + page.route ? t('nav.' + page.route) : brandName;
+  const navK = navKey(page.route, role), pageTitle = t(navK) !== navK ? t(navK) : brandName;
   // The items of the panel (rule PP-01): each one is in the sidebar or, on a desktop, in the toolbar at the top of the page (My Preferences); on a tablet or a phone they stay where they are (SB-33).
   const inTb = (k: PanelItem) => !below && prefs.items[k] === 'toolbar';
   // PP-09: the toolbar goes away with the page when the person scrolls down and comes back at once when they scroll up a little (headroom), wherever they are on the page. `data-pin` is `hide` or `show`; at the top of the page it is empty.

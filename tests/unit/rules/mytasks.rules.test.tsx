@@ -1,18 +1,18 @@
 // Rule guards (owner 2026-12-01): open, follow-up and overdue are ONE count, My Tasks (AS-01, AS-02). A failing test here means a rule is broken: do not weaken it.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ABORD, aBadge, actCounts, actStatItems, aBase, applyActStat, ATABS, aStatus, initialActList, inTab, tasksKey } from '../../../src/domain/activities';
+import { ABORD, aBadge, actCounts, actStatItems, aBase, applyActStat, ATABS, aStatus, initialActList, inTab } from '../../../src/domain/activities';
 import { createSeed } from '../../../src/domain/data/seed';
 import { BADGE_MAP } from '../../../src/domain/badgeIcons';
-import { translate } from '../../../src/i18n';
-import { navCount } from '../../../src/domain/roles/nav';
+import { dictionaries, translate } from '../../../src/i18n';
+import { navCount, navGroups, navKey } from '../../../src/domain/roles/nav';
 
 const D = createSeed(), RMS = [...new Set(D.ACTS.map((a) => a.rm))];
 const rm = RMS.find((n) => D.ACTS.some((a) => a.rm === n && a.state === 'followup' && aStatus(a) === 'followup')) ?? RMS[0]!;
 const base = aBase(D.ACTS, 'rm', rm, {});
 
-describe('My Tasks (AS-01)', () => {
-  it('[AS-01] the cards are Total, My Tasks and Completed; My Tasks is everything not done (open, follow-up and overdue) and My Tasks + Completed = Total', () => {
+describe('To do (AS-01)', () => {
+  it('[AS-01] the cards are Total, To do and Completed; To do is everything not done (open, follow-up and overdue) and To do + Completed = Total', () => {
     const items = actStatItems(base, initialActList()), by = Object.fromEntries(items.map((s) => [s.k, s]));
     expect(items.map((s) => s.k)).toEqual(['a:all', 'a:tasks', 'a:done']); expect(ATABS).toEqual(['tasks', 'done']);
     const left = (k: string) => base.filter((a) => aStatus(a) === k).length, notDone = left('open') + left('followup') + left('overdue');
@@ -50,11 +50,24 @@ describe('Late follow-up (AS-03)', () => {
     expect([translate('en', 'as.overdue'), translate('en', 'as.lateFollowup'), translate('id', 'as.overdue'), translate('id', 'as.lateFollowup')]).toEqual(['Overdue', 'Late follow-up', 'Terlambat', 'Tindak lanjut terlambat']);
   });
 });
-describe('Team Tasks (AS-04)', () => {
-  it('[AS-04] the group is Team Tasks for the Branch Manager and My Tasks for the others, in both languages; the count is the same', () => {
-    expect(tasksKey('sup')).toBe('act.tab.tasksTeam'); expect(tasksKey('rm')).toBe('act.tab.tasks'); expect(tasksKey('adm')).toBe('act.tab.tasks'); expect(tasksKey()).toBe('act.tab.tasks');
-    expect([translate('en', 'act.tab.tasksTeam'), translate('id', 'act.tab.tasksTeam'), translate('en', 'act.tab.tasks'), translate('id', 'act.tab.tasks')]).toEqual(['Team Tasks', 'Tugas Tim', 'My Tasks', 'Tugas Saya']);
-    const sb = aBase(D.ACTS, 'sup', 'Yohanes Setiawan', {}), team = actStatItems(sb, initialActList(), 'sup')[1]!, mine = actStatItems(sb, initialActList(), 'rm')[1]!;
-    expect(team.k).toBe('a:tasks'); expect(team.labelKey).toBe('act.tab.tasksTeam'); expect(mine.labelKey).toBe('act.tab.tasks'); expect(team.n).toBe(mine.n);
+describe('The menu is My Tasks (AS-04)', () => {
+  it('[AS-04] the menu Activities is My Tasks, Team Tasks for the Branch Manager, and the card inside is To do; the route stays and the item is a Task (AS-05)', () => {
+    expect([navKey('activities', 'rm'), navKey('activities', 'adm'), navKey('activities', 'sup'), navKey('activities'), navKey('opportunities', 'sup')]).toEqual(['nav.activities', 'nav.activities', 'nav.activitiesTeam', 'nav.activities', 'nav.opportunities']);
+    expect([translate('en', 'nav.activities'), translate('id', 'nav.activities'), translate('en', 'nav.activitiesTeam'), translate('id', 'nav.activitiesTeam')]).toEqual(['My Tasks', 'Tugas Saya', 'Team Tasks', 'Tugas Tim']);
+    expect([translate('en', 'act.tab.tasks'), translate('id', 'act.tab.tasks'), translate('en', 'as.open'), translate('en', 'act.entity')]).toEqual(['To do', 'Perlu dikerjakan', 'Open', 'Tasks']);
+    const sb = aBase(D.ACTS, 'sup', 'Yohanes Setiawan', {}), card = actStatItems(sb, initialActList())[1]!; expect([card.k, card.labelKey]).toEqual(['a:tasks', 'act.tab.tasks']);
+    const items = navGroups('sup').flatMap((g) => g.items).find((i) => i.k === 'activities')!, mine = navGroups('rm').flatMap((g) => g.items).find((i) => i.k === 'activities')!; expect([items.labelKey, items.href, mine.labelKey]).toEqual(['nav.activitiesTeam', '#/activities', 'nav.activities']);
+  });
+});
+
+describe('The item is a Task (AS-05)', () => {
+  it('[AS-05] the words of the scheduled action are Task and Tugas in the dictionary; the audit trail keeps Activity log, Activity history and My activity', () => {
+    const en = dictionaries.en as Record<string, string>, id = dictionaries.id as Record<string, string>;
+    const kept = (k: string) => /^(lg\.|pl\.log|sr\.|bdg\.fx\.lg|rx\.fr|rx\.w|rx\.m|type\.)/.test(k) || ['c.mylog', 'nav.logpolicy', 'nav.mylog', 'scr.logpolicy', 'scr.mylog', 'usr.tLog', 'sub.audit', 'sub.logpolicy', 'tip.aud.d', 'sig.digital', 'ft.act', 'pm.al.stale', 'ex.h.msgHint', 'ex.h.sentNote', 'pd.doc.note', 'xr.rt.note', 'bf.d.hint', 're.d'].includes(k);
+    const left = Object.entries(en).filter(([k, v]) => typeof v === 'string' && /\bactivit(y|ies)\b/i.test(v) && !kept(k)).map(([k]) => k), leftId = Object.entries(id).filter(([k, v]) => typeof v === 'string' && /\baktivitas\b/i.test(v) && !kept(k)).map(([k]) => k);
+    expect(left).toEqual([]); expect(leftId).toEqual([]);
+    expect([en['out.title'], en['out.complete'], en['rsc.title'], en['take.view'], en['col.act'], en['bdg.d.actStatus']]).toEqual(['Task Outcome', 'Complete Task', 'Reschedule task', 'View task', 'Task', 'Task status']);
+    expect([id['out.title'], id['out.complete'], id['rsc.title'], id['col.act']]).toEqual(['Hasil Tugas', 'Selesaikan Tugas', 'Jadwalkan ulang tugas', 'Tugas']);
+    expect([en['nav.mylog'], en['lg.myT'], en['nav.logpolicy']]).toEqual(['Activity history', 'My activity', 'Activity log policy']);
   });
 });

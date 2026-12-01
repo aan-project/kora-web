@@ -2,7 +2,7 @@
 // head, customer panel, side panel, tab bar and stale alert, and the whole page for the loading / error / restricted branches and the History tab. The tab bodies are 8.3.
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/cust360.json';
-import { canon } from './helpers/canon';
+import { sameCanon } from './helpers/canon';
 import { renderHead, renderPage, renderView, type C360Case } from './helpers/c360Fixture';
 
 beforeEach(() => { localStorage.clear(); });
@@ -11,18 +11,18 @@ const label = (c: C360Case) => `${c.name} [${c.role} ${c.lang} ${c.id} ${c.fx.jo
 
 describe('golden provenance', () => { it('oracle, no page errors', () => { expect(golden.meta.pageErrors).toEqual([]); expect(cases).toHaveLength(24); }); });   // 65 until 2026-11-20: the 41 cases of the role Marketing are left out (vite.config.ts)
 
-describe('page head equals custHead()', () => { for (const c of cases) it(label(c), () => { expect(canon(renderHead(c))).toBe(canon(c.head)); }); });
+describe('page head equals custHead()', () => { for (const c of cases) it(label(c), () => { sameCanon(renderHead(c), c.head); }); });
 
 describe('loaded shell equals the pieces of custPage()', () => {
   for (const c of cases.filter((x) => x.ok)) {
     it(label(c) + ' · ' + c.tab, () => {
       const want = `<div class="c3">${c.left}<section class="c3m">${c.stale}<div class="c3tabs">${c.tabs}</div></section>${c.right}</div>`;
       // the tab body sits between the tab bar and the end of the main section: the shell alone has none
-      expect(canon(renderView(c, null))).toBe(canon(want));
+      sameCanon(renderView(c, null), want);
     });
   }
 });
 
 describe('page equals custPage() for loading, error, restricted branches and the History tab', () => {
-  for (const c of cases.filter((x) => !x.ok || x.tab === 'history')) it(label(c) + ' · ' + c.status + '/' + c.tab, () => { expect(canon(renderPage(c))).toBe(canon(c.page)); });
+  for (const c of cases.filter((x) => !x.ok || x.tab === 'history')) it(label(c) + ' · ' + c.status + '/' + c.tab, () => { sameCanon(renderPage(c), c.page); });
 });

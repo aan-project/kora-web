@@ -116,8 +116,8 @@ for (const v of VPS) test.describe(`[NT-02] ${v.id}`, () => {
   });
   test('an account sees only what concerns it: the RM gets work items and no proposal of the Administrator, the Supervisor the team line, each destination opens', async ({ context }) => {
     const want: Record<string, { has: RegExp; not: RegExp; dest: RegExp }> = {
-      rm: { has: /Overdue activities/, not: /Rule proposal waiting|Team activities|ready to publish/, dest: /^#\/activities$/ },
-      sup: { has: /Team activities overdue/, not: /Overdue activities$/, dest: /^#\/activities$/ },   // the Branch Manager also gets the proposal of someone else (RL-02)
+      rm: { has: /Overdue tasks/, not: /Rule proposal waiting|Team tasks|ready to publish/, dest: /^#\/activities$/ },
+      sup: { has: /Team tasks overdue/, not: /Overdue tasks$/, dest: /^#\/activities$/ },   // the Branch Manager also gets the proposal of someone else (RL-02)
     };
     for (const role of ['rm', 'sup']) {
       const page = await newPage(context, role, v, 'light'); await page.goto('/#/home'); await menu(page, v); await bell(page).click(); const text = (await pop(page).innerText());

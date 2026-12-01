@@ -67,5 +67,5 @@ export default defineConfig({
     },
   },
   // 20 s per test: the Design System and Home route tests render large pages and exceeded the 5 s default on a loaded machine (Mac runs of 6.8).
-  test: { environment: 'jsdom', include: ['tests/unit/**/*.test.ts?(x)'], testTimeout: 20000 },
+  test: { environment: 'jsdom', include: ['tests/unit/**/*.test.ts?(x)'], testTimeout: 20000, setupFiles: ['tests/unit/setup/oracleSeed.ts'] },
 });

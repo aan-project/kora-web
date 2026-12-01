@@ -76,6 +76,7 @@ export function lgMeta(e: LogEntry, lang: Lang): string {
     case 'page': return '';
     case 'denrec': return t('lg.m.scope');
     case 'take': return m.ch ? t('ch.' + m.ch) : '';
+    case 'takechg': return dfmt(String(m.fd), lang) + ' · ' + t('ch.' + m.fc) + ' → ' + dfmt(String(m.td), lang) + ' · ' + t('ch.' + m.tc);   // OS-02
     case 'assign': return fill(t('lg.m.to'), { n: m.to });
     case 'dismiss': return t('lg.m.reason') + ': ' + t('dis.r.' + m.r);
     case 'rxno': return t('lg.m.reason') + ': ' + t('rx.nr.' + m.r);

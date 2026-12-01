@@ -25,7 +25,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     ".b-fill [<a href=\"#/opportunities\" class=\"btn b-fill i-brand s-md\"><span class=\"material-icons-outl]",
@@ -46,7 +46,7 @@
     "a[href$=\"#/opportunities/OPP-0001\"] > .hp-meta > span:nth-child(1) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chat</span>WhatsApp</spa]",
     "a[href$=\"#/opportunities/OPP-0001\"] > .hp-meta > .today.hp-due [<span class=\"hp-due today\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">eve]",
     "a[href$=\"#/opportunities/OPP-0001\"] > .hp-meta > span:nth-child(3) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span>And]",
-    "a[href$=\"#/opportunities/OPP-0001\"] > .hp-meta > .hp-st [<span class=\"hp-st\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">assignment]",
+    "a[href$=\"#/opportunities/OPP-0001\"] > .hp-meta > .hp-st [<span class=\"hp-st\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">local_fire]",
     "a[href$=\"#/opportunities/OPP-0001\"] > .hp-meta > .over.hp-due [<span class=\"hp-due over\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">repo]",
     "a[href$=\"#/opportunities/OPP-0063\"] > .hp-meta > span:nth-child(1) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">groups</span>Meeting</sp]",
     "a[href$=\"#/opportunities/OPP-0063\"] > .hp-meta > .hp-due:nth-child(2) [<span class=\"hp-due\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">event</sp]",
@@ -56,12 +56,12 @@
     "a[href$=\"#/opportunities/OPP-0041\"] > .hp-meta > span:nth-child(1) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">chat</span>WhatsApp</spa]",
     "a[href$=\"#/opportunities/OPP-0041\"] > .hp-meta > .hp-due:nth-child(2) [<span class=\"hp-due\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">event</sp]",
     "a[href$=\"#/opportunities/OPP-0041\"] > .hp-meta > span:nth-child(3) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span>Riz]",
-    "a[href$=\"#/opportunities/OPP-0041\"] > .hp-meta > .hp-st [<span class=\"hp-st\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">assignment]",
+    "a[href$=\"#/opportunities/OPP-0041\"] > .hp-meta > .hp-st [<span class=\"hp-st\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">local_fire]",
     "a[href$=\"#/opportunities/OPP-0041\"] > .hp-meta > .over.hp-due [<span class=\"hp-due over\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">repo]",
     "a[href$=\"#/opportunities/OPP-0074\"] > .hp-meta > span:nth-child(1) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">mail_outline</span>Email]",
     "a[href$=\"#/opportunities/OPP-0074\"] > .hp-meta > .hp-due:nth-child(2) [<span class=\"hp-due\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">event</sp]",
     "a[href$=\"#/opportunities/OPP-0074\"] > .hp-meta > span:nth-child(3) [<span><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">person_outline</span>And]",
-    "a[href$=\"#/opportunities/OPP-0074\"] > .hp-meta > .hp-st [<span class=\"hp-st\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">assignment]",
+    "a[href$=\"#/opportunities/OPP-0074\"] > .hp-meta > .hp-st [<span class=\"hp-st\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">local_fire]",
     "a[href$=\"#/opportunities/OPP-0074\"] > .hp-meta > .over.hp-due [<span class=\"hp-due over\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">repo]",
     ".alog-d:nth-child(1) > h3 [<h3 class=\"grpt\">Today · Sat, 3 Oct 2026</h3>]",
     "button[data-id=\"LOG-S0012\"] > .tc > .alog-m > span:nth-child(1) [<span>Business action</span>]",
@@ -118,21 +118,33 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     "article[data-id=\"OPP-0087\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0087\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0001\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
+    "article[data-id=\"OPP-0001\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0063\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0063\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0074\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
+    "article[data-id=\"OPP-0074\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0041\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
+    "article[data-id=\"OPP-0041\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0027\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
     "article[data-id=\"OPP-0027\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0002\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0002\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0051\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
+    "article[data-id=\"OPP-0051\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0030\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0030\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0019\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0019\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0024\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
+    "article[data-id=\"OPP-0024\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0084\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
+    "article[data-id=\"OPP-0084\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0033\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0033\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0050\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
@@ -145,15 +157,39 @@
     "article[data-id=\"OPP-0013\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0013\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0013\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0064\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0064\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
+    "article[data-id=\"OPP-0064\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0008\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0008\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
+    "article[data-id=\"OPP-0008\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0083\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0083\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0083\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0044\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0044\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
+    "article[data-id=\"OPP-0044\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0011\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0011\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
     "article[data-id=\"OPP-0011\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0054\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0054\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
+    "article[data-id=\"OPP-0054\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0081\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0081\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
+    "article[data-id=\"OPP-0081\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0071\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0071\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
+    "article[data-id=\"OPP-0071\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0057\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0057\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0057\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0021\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0021\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
+    "article[data-id=\"OPP-0021\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0016\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0016\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
+    "article[data-id=\"OPP-0016\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0073\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0073\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0073\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
@@ -167,6 +203,8 @@
     "article[data-id=\"OPP-0090\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0077\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0077\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0031\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
+    "article[data-id=\"OPP-0031\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0037\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
     "article[data-id=\"OPP-0037\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0053\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
@@ -175,69 +213,31 @@
     "article[data-id=\"OPP-0067\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0023\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0023\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0034\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
+    "article[data-id=\"OPP-0034\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0007\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0007\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
+    "article[data-id=\"OPP-0061\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
+    "article[data-id=\"OPP-0061\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0040\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0040\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0060\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
     "article[data-id=\"OPP-0060\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0047\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0047\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0001\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
-    "article[data-id=\"OPP-0001\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0074\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
-    "article[data-id=\"OPP-0074\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0041\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
-    "article[data-id=\"OPP-0041\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0051\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
-    "article[data-id=\"OPP-0051\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0024\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
-    "article[data-id=\"OPP-0024\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0084\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
-    "article[data-id=\"OPP-0084\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0064\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0064\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
-    "article[data-id=\"OPP-0064\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0008\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0008\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
-    "article[data-id=\"OPP-0008\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0044\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0044\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
-    "article[data-id=\"OPP-0044\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0054\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0054\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
-    "article[data-id=\"OPP-0054\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0081\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0081\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
-    "article[data-id=\"OPP-0081\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0071\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0071\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
-    "article[data-id=\"OPP-0071\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0021\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0021\"] > .kbm > .mut [<span class=\"mut\">In 4 days</span>]",
-    "article[data-id=\"OPP-0021\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0016\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0016\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
-    "article[data-id=\"OPP-0016\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0031\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
-    "article[data-id=\"OPP-0031\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0034\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
-    "article[data-id=\"OPP-0034\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0061\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
-    "article[data-id=\"OPP-0061\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0039\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0039\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0006\"] > .kbm > .mut [<span class=\"mut\">Overdue 1d</span>]",
+    "article[data-id=\"OPP-0006\"] > .kbm > .mut [<span class=\"mut\">Next step: 03 Oct 2026 · Meeting</span>]",
     "article[data-id=\"OPP-0006\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0032\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0032\"] > .kbo > .pcx-t[aria-label=\"Show profile of Dewi Lestari\"][data-user=\"Dewi Lestari\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0085\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0085\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0005\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
+    "article[data-id=\"OPP-0005\"] > .kbm > .mut [<span class=\"mut\">Next step: 03 Oct 2026 · Call</span>]",
     "article[data-id=\"OPP-0005\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0049\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
     "article[data-id=\"OPP-0049\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0012\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
+    "article[data-id=\"OPP-0012\"] > .kbm > .mut [<span class=\"mut\">Next step: 02 Oct 2026 · Email</span>]",
     "article[data-id=\"OPP-0012\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0025\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0025\"] > .kbo > .pcx-t[aria-label=\"Show profile of Maya Putri\"][data-user=\"Maya Putri\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
@@ -256,20 +256,20 @@
     "article[data-id=\"OPP-0075\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0075\"] > .kbm > .mut [<span class=\"mut\">In 3 days</span>]",
     "article[data-id=\"OPP-0075\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0009\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0009\"] > .kbm > .mut [<span class=\"mut\">Tomorrow</span>]",
+    "article[data-id=\"OPP-0009\"] > .kbm > .i-warning.bdg[title=\"Medium\"] > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0009\"] > .kbm > .mut [<span class=\"mut\">Next step: 03 Oct 2026 · Call</span>]",
     "article[data-id=\"OPP-0009\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0015\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0015\"] > .kbm > .mut [<span class=\"mut\">In 5 days</span>]",
+    "article[data-id=\"OPP-0015\"] > .kbm > .i-warning.bdg[title=\"Medium\"] > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0015\"] > .kbm > .mut [<span class=\"mut\">Next step: 05 Oct 2026 · Meeting</span>]",
     "article[data-id=\"OPP-0015\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0065\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0065\"] > .kbm > .mut [<span class=\"mut\">Today</span>]",
     "article[data-id=\"OPP-0065\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0003\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0003\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
+    "article[data-id=\"OPP-0003\"] > .kbm > .i-warning.bdg[title=\"Medium\"] > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0003\"] > .kbm > .mut [<span class=\"mut\">Next step: 04 Oct 2026 · Call</span>]",
     "article[data-id=\"OPP-0003\"] > .kbo > .pcx-t[aria-label=\"Show profile of Rizky Pratama\"][data-user=\"Rizky Pratama\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
-    "article[data-id=\"OPP-0018\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
-    "article[data-id=\"OPP-0018\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
+    "article[data-id=\"OPP-0018\"] > .kbm > .i-warning.bdg[title=\"Medium\"] > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
+    "article[data-id=\"OPP-0018\"] > .kbm > .mut [<span class=\"mut\">Next step: 03 Oct 2026 · WhatsApp</span>]",
     "article[data-id=\"OPP-0018\"] > .kbo > .pcx-t[aria-label=\"Show profile of Andi Wijaya\"][data-user=\"Andi Wijaya\"] [<span role=\"button\" class=\"pcx-t\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=]",
     "article[data-id=\"OPP-0029\"] > .kbm > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium</span>]",
     "article[data-id=\"OPP-0029\"] > .kbm > .mut [<span class=\"mut\">In 2 days</span>]",
@@ -369,7 +369,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .on.chp.chp-s",
    "all": [
-    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     ".dl-grid > .dl-item:nth-child(1) > span:nth-child(1) [<span>ID</span>]",
     ".dl-grid > .dl-item:nth-child(2) > span:nth-child(1) [<span>Segment</span>]",
     ".dl-grid > .dl-item:nth-child(3) > span:nth-child(1) [<span>AUM</span>]",
@@ -424,7 +424,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .chp.chp-s.on",
    "all": [
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]"
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]"
    ]
   },
   {
@@ -448,7 +448,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -472,7 +472,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .on.chp.chp-s",
    "all": [
-    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     ".dl-item:nth-child(1) > span:nth-child(1) [<span>ID</span>]",
     ".dl-item:nth-child(2) > span:nth-child(1) [<span>Segment</span>]",
     ".dl-item:nth-child(3) > span:nth-child(1) [<span>AUM</span>]",
@@ -507,7 +507,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .chp.chp-s.on",
    "all": [
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]"
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]"
    ]
   },
   {
@@ -531,7 +531,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     "tr:nth-child(7) > .sorting_1.dt-type-numeric[data-order=\"3\"] > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Follow-up</span>]",
@@ -558,7 +558,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     ".cb > .sec > h3 [<h3 class=\"grpt\">Main changes</h3>]",
@@ -586,7 +586,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -611,7 +611,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -636,7 +636,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -661,7 +661,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -686,7 +686,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     ".i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Paused</span>]"
@@ -724,7 +724,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .chp.chp-s.on",
    "all": [
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     ".todo:nth-child(2) > .wz-b > .wz-top > .wz-n [<span class=\"wz-n\">02</span>]",
     ".todo:nth-child(2) > .wz-b > .wz-l [<span class=\"wz-l\">Conditions</span>]",
     ".todo:nth-child(2) > .wz-b > .wz-t [<span class=\"wz-t\">1 conditions</span>]",
@@ -761,7 +761,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .on.chp.chp-s",
    "all": [
-    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .on.chp.chp-s [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     ".dl-item:nth-child(1) > span:nth-child(1) [<span>Business objective</span>]",
     ".odf > .dl-item:nth-child(2) > span:nth-child(1) [<span>Tags</span>]",
     "span[title=\"90 customers\"] [<span class=\"mut wg-t1\" title=\"90 customers\">90 customers</span>]",
@@ -810,7 +810,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .chp.chp-s.on",
    "all": [
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "button[aria-current=\"step\"] > .wz-t [<span class=\"wz-t\">Idle cash &gt; 30 days</span>]",
     ".todo:nth-child(2) > .wz-b > .wz-top > .wz-n [<span class=\"wz-n\">02</span>]",
     ".todo:nth-child(2) > .wz-b > .wz-l [<span class=\"wz-l\">Conditions</span>]",
@@ -848,7 +848,7 @@
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .chp.chp-s.on",
    "all": [
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]"
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]"
    ]
   },
   {
@@ -872,7 +872,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     ".cb > .b-fill.i-brand[aria-label=\"Configure report\"] [<button type=\"button\" class=\"btn b-fill i-brand s-md full\" aria-label=\"Configure report\"><]",
@@ -901,7 +901,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -926,7 +926,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -951,7 +951,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -976,7 +976,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -1001,7 +1001,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"]",
    "all": [
     "div[aria-label=\"Work\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .on.chp-s.chp [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .on.chp-s.chp [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]",
     ".chp-d.on.chp-s [<span class=\"chp chp-s chp-d on\">12</span>]",
@@ -1057,7 +1057,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]
@@ -1082,7 +1082,7 @@
    "sample": "div[aria-label=\"Work\"] > .ngt",
    "all": [
     "div[aria-label=\"Work\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Work</div>]",
-    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new or assigned opportunities awaiting action\" aria-h]",
+    "a[title=\"Opportunities\"] > .chp.chp-s.on [<span class=\"chp chp-s on\" title=\"45 new opportunities awaiting action\" aria-hidden=\"true\"]",
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Branch Manager</span>]"
    ]

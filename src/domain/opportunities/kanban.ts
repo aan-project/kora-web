@@ -5,7 +5,7 @@ import type { OppStatus } from '../data/types.ts';
 
 export type OppView = 'kanban' | 'table';
 /** Column order of the board: one lane per status key (labels are `os.*`). */
-export const KB_STATUSES: readonly OppStatus[] = ['new', 'assigned', 'in_progress', 'completed', 'dismissed', 'expired'];
+export const KB_STATUSES: readonly OppStatus[] = ['new', 'in_progress', 'completed', 'dismissed', 'expired'];
 /** Cards in these columns cannot be taken or dismissed any more. */
 export const KB_CLOSED: ReadonlySet<string> = new Set(['completed', 'dismissed', 'expired']);
 

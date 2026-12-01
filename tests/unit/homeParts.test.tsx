@@ -9,7 +9,7 @@ import { minutesOf, reminders } from '../../src/domain/home';
 import { Avatar, HAct, HLink, HomeLoading, HomeShell, HPartial, HStale, Mascot, MiniBtn, MiniC, MiniErr, MiniLink, PrioRow, RailCard, RailErr, RemA, RemB, RemD, RoleHeroRich, StateErr } from '../../src/features/home/HomeParts';
 import { LinkButton } from '../../src/design-system/components/Button';
 import { myActsOf } from './helpers/schedFixture';
-import { canon } from './helpers/canon';
+import { canon, sameCanon } from './helpers/canon';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const raw = (html: string) => createElement('x-raw', { dangerouslySetInnerHTML: { __html: html } });
@@ -40,13 +40,13 @@ describe.each(['en', 'id'] as const)('simple parts (%s)', (lang) => {
   };
   it('covers every golden key', () => { expect(Object.keys(L).filter((k) => !(k in CASES) && !['sc/partial', 'sc/stale', 'sc/rail', 'sc/none', 'prio', 'rail'].includes(k))).toEqual([]); });
   // HM-06 (2.161.0): the loading Home follows the layout of the real Home (hero card with the chart), so it no longer equals the frozen prototype's brand skeleton; guarded by tests/unit/rules/homeloading.rules.test.tsx
-  it.each(Object.keys(CASES).filter((k) => k !== 'homeLoading'))('%s', (k) => { expect(canon(render(lang, CASES[k]()))).toBe(canon(L[k])); });
+  it.each(Object.keys(CASES).filter((k) => k !== 'homeLoading'))('%s', (k) => { sameCanon(render(lang, CASES[k]()), L[k]); });
   it.each([['partial', true, false, false], ['stale', false, true, false], ['rail', false, false, true]] as const)('scenario %s', (fx, p, s, r) => {
     const got = render(lang, <><HPartial on={p} /><HStale on={s} lang={lang} /><HomeShell main={<p>m</p>} rail={<p>r</p>} railError={r ? <RailErr /> : undefined} /></>);
     const want = L['sc/' + fx] as string[];
-    expect(canon(got)).toBe(canon(want.join('')));
+    sameCanon(got, want.join(''));
   });
-  it('scenarios off', () => { expect(canon(render(lang, <><HPartial on={false} /><HStale on={false} lang={lang} /></>))).toBe(canon((L['sc/none'] as string[]).join(''))); });
+  it('scenarios off', () => { sameCanon(render(lang, <><HPartial on={false} /><HStale on={false} lang={lang} /></>), (L['sc/none'] as string[]).join('')); });
 });
 
 describe.each(['en', 'id'] as const)('priority rows (%s)', (lang) => {
@@ -69,7 +69,7 @@ describe.each(['en', 'id'] as const)('rail card (%s)', (lang) => {
     it(`calendar state #${i}`, () => {
       const cal = r.cal ?? { y: 2026, m: 9, sel: '2026-10-03' }, acts = myActsOf('rm');
       const rem = reminders(acts, S.OPPS, S.CUS, NOW, lang);
-      expect(canon(render(lang, <RailCard cal={cal} acts={acts} opps={S.OPPS} customers={S.CUS} now={NOW} lang={lang} rem={rem} />))).toBe(canon(r.html));
+      sameCanon(render(lang, <RailCard cal={cal} acts={acts} opps={S.OPPS} customers={S.CUS} now={NOW} lang={lang} rem={rem} />), r.html);
     });
   });
 });

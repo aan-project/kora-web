@@ -4,6 +4,7 @@
 import { LG_ACCTS } from '../auth/authModel.ts';
 import { DEMO_IDENTITIES, type Identity } from '../auth/identity.ts';
 import { dAdd, diff, pad } from '../data/dates.ts';
+import { seedCfg } from '../data/seed.ts';
 import type { Channel, Customer, Engagement, Opportunity, SeedData, Transaction } from '../data/types.ts';
 import { resetOrgCache } from '../org/store.ts';
 import { readRaw, removeKey, writeJSON } from '../../lib/reactStorage.ts';
@@ -56,7 +57,7 @@ const CATOF: Record<string, string> = { 'Fixed Income': 'cat.fi', 'Mutual Fund':
 export function withDepok(base: SeedData): SeedData {
   const c0 = base.CUS.length, o0 = base.OPPS.length, t0 = base.TXN.length;
   const CUSX: Customer[] = CUS.map((r, i) => ({ id: pad('CUS', c0 + i + 1), name: r[0], seg: r[1], risk: r[2], aum: r[3], ten: r[4], rm: DEPOK_RMS[r[5]]!, last: dAdd(r[6]), st: r[7], age: 30 + ((i * 5) % 25), status: r[6] < -40 ? 'inactive' : 'active', since: dAdd(-r[4] * 365) }) as unknown as Customer);
-  const OPPX: Opportunity[] = OPPS.map((o, i) => ({ id: pad('OPP', o0 + i + 1), cid: CUSX[o[0]]!.id, type: o[1], pri: o[2], score: o[3], status: o[4], created: dAdd(o[5]), expiry: dAdd(o[5] + 30), due: dAdd(o[5] + 4), product: o[6], a: o[7], b: -o[5] + 20, ch: o[8], rm: CUSX[o[0]]!.rm }) as unknown as Opportunity);
+  const OPPX: Opportunity[] = OPPS.map((o, i) => ({ id: pad('OPP', o0 + i + 1), cid: CUSX[o[0]]!.id, type: o[1], pri: o[2], score: o[3], status: o[4] === 'assigned' ? seedCfg.assigned : o[4], created: dAdd(o[5]), expiry: dAdd(o[5] + 30), due: dAdd(o[5] + 4), product: o[6], a: o[7], b: -o[5] + 20, ch: o[8], rm: CUSX[o[0]]!.rm }) as unknown as Opportunity);
   const TXNX: Transaction[] = []; let s = 5; const rnd = (): number => (s = (s * 9301 + 49757) % 233280) / 233280;
   CUSX.forEach((c) => { for (let k = 0; k < 4; k++) { const ty = ['subscription', 'redemption', 'cash_in', 'subscription'][k]!, p = ty === 'cash_in' ? 'Cash' : ['Fixed Income', 'Mutual Fund', 'Time Deposit'][Math.floor(rnd() * 3)]!; TXNX.push({ cid: c.id, type: ty, product: p, amt: Math.max(0.1, Math.round(c.aum * (0.05 + rnd() * 0.12) * 10) / 10), date: dAdd(-Math.floor(5 + rnd() * 100)) } as unknown as Transaction); } });
   OPPX.filter((o) => o.type === 'investment').forEach((o) => TXNX.push({ cid: o.cid, type: 'cash_in', product: 'Cash', amt: o.a, date: dAdd(-o.b) } as unknown as Transaction));

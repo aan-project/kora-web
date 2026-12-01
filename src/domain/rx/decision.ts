@@ -32,7 +32,7 @@ export interface NoRecEffect { status: string; dismissReason?: string; dec: { re
 /** What saving the form does (the caller applies it): the decision record, the new opportunity status, an optional follow-up activity, and whether an unconfirmed selection is dropped. */
 export function noRecEffect(o: Opportunity, oi: number, N: NoRecForm, by: string, fuTitle: string, hasUnconfirmedSel: boolean): NoRecEffect {
   const dismiss = ['declined', 'unsuitable', 'none'].includes(N.reason);
-  const status = dismiss ? 'dismissed' : o.status === 'new' || o.status === 'assigned' ? 'in_progress' : o.status;
+  const status = dismiss ? 'dismissed' : o.status === 'new' ? 'in_progress' : o.status;
   return {
     status, dismissReason: dismiss ? N.reason : undefined, dropSel: hasUnconfirmedSel,
     dec: { reason: N.reason, note: N.note.trim(), fu: N.reason === 'later' ? N.fu : '', by, at: TODAY },

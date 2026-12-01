@@ -25,15 +25,15 @@ test('the form opens prefilled exactly like the prototype', async ({ page }) => 
   void want; await takeStep(page, 1); expect(await getDt(page, 'tk-dt')).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/);   // DK-32: the date is on step 2; the golden markup holds the first step only
 });
 
-test('Confirm Action creates the activity and shows the confirmation; a second one on the same channel is rejected', async ({ page }) => {
+test('[OS-02] Confirm Action creates the activity; Take Action again is Change next step: the same activity is changed, nothing is rejected as a duplicate', async ({ page }) => {
   await openAt(page, 'andi.wijaya', '#/opportunities/OPP-0002');
   const take = page.locator('.odcta').getByRole('button', { name: 'Take Action' });
   await take.click(); await pickIfAsked(page); await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-01-01T08:00'); await takeConfirm(page);
   await expect(page.locator('aside.drawer')).toContainText('Action confirmed', { timeout: 10000 });
-  await page.getByRole('button', { name: 'Close' }).first().click();
-  await expect(page.locator('aside.drawer')).toHaveCount(0);
-  await take.click(); await pickIfAsked(page); await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-01-02T08:00'); await takeConfirm(page);
-  await expect(page.locator('aside.drawer [role="alert"]')).toContainText('already exists', { timeout: 10000 });
+  const id = /ACT-\d+/.exec(await page.locator('aside.drawer').innerText())![0];
+  await page.getByRole('button', { name: 'Close' }).first().click(); await expect(page.locator('aside.drawer')).toHaveCount(0);
+  await take.click(); await pickIfAsked(page); await expect(page.locator('aside.drawer h2').first()).toHaveText('Change next step'); await takeStep(page, 1); await setDt(page, 'tk-dt', '2099-01-02T08:00'); await takeConfirm(page);
+  await expect(page.locator('aside.drawer')).toContainText('Next step changed', { timeout: 10000 }); await expect(page.locator('aside.drawer')).toContainText(id); await expect(page.locator('aside.drawer [role="alert"]')).toHaveCount(0);
   expect(await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter((k) => !k.startsWith('kora.react.')))).toEqual([]);
 });
 

@@ -7,7 +7,7 @@ import { aTitle } from '../home/util.ts';
 import { pctOf } from '../ids.ts';
 import type { Lang } from '../../i18n';
 import { inScope, type AccessFlags } from '../roles/access.ts';
-import { ROLES, type RoleKey } from '../roles/roles.ts';
+import type { RoleKey } from '../roles/roles.ts';
 
 /** The columns after Activity, in order: Status sits next to Opportunity so it is seen at once (owner decision 2026-11-10). */
 export const ACOLS = ['cust', 'opp', 'status', 'ch', 'due'] as const;
@@ -65,13 +65,11 @@ export function applyActStat(A: ActListState, key: string): ActListState {
   return { ...A, page: 1, tab: normTab(A.tab) === key ? 'all' : (key as ATab) };
 }
 export interface ActStat { k: string; on: boolean; icon: string; intent: string; n: number; labelKey: string; pct: number }
-/** The name of the group that still needs the person (AS-04): My Tasks, but Team Tasks for a role that looks at its team (the Branch Manager). */
-export const tasksKey = (role?: string): 'act.tab.tasks' | 'act.tab.tasksTeam' => (role && role in ROLES && ROLES[role as RoleKey].scope === 'team' ? 'act.tab.tasksTeam' : 'act.tab.tasks');
-export function actStatItems(base: readonly Activity[], A: ActListState, role?: string): ActStat[] {
+export function actStatItems(base: readonly Activity[], A: ActListState): ActStat[] {
   const n = base.length, c = (k: AStatus) => base.filter((a) => aStatus(a) === k).length, o = n - c('done'), d = c('done'), on = (k: string) => actStatOn(A, k);
   return [
     { k: 'a:all', on: false, icon: 'space_dashboard', intent: 'brand', n, labelKey: 'stat.total', pct: 100 },
-    { k: 'a:tasks', on: on('tasks'), icon: 'assignment', intent: 'info', n: o, labelKey: tasksKey(role), pct: pctOf(o, n) },
+    { k: 'a:tasks', on: on('tasks'), icon: 'assignment', intent: 'info', n: o, labelKey: 'act.tab.tasks', pct: pctOf(o, n) },
     { k: 'a:done', on: on('done'), icon: 'task_alt', intent: 'success', n: d, labelKey: 'act.tab.done', pct: pctOf(d, n) },
   ];
 }

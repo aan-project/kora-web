@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 20
 related: [rm-take-action, help-glossary-kora]
-checked: 2.194.0
+checked: 2.199.0
 ---
 An **opportunity** is a reason to talk to a customer, found by a signal rule. Open **Opportunities** to see yours.
 
@@ -14,7 +14,7 @@ An **opportunity** is a reason to talk to a customer, found by a signal rule. Op
 |---|---|
 | New | Found, nobody has acted yet. |
 | Assigned | Given to an RM. |
-| In Progress | An action was taken and an activity exists. |
+| In Progress | An action was taken and a task exists. |
 | Completed | Finished. A purchase is completed only after the source system confirms it. |
 | Dismissed | Set aside; it leaves the active lists. |
 | Expired | Its time ran out. |

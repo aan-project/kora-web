@@ -5,14 +5,14 @@ roles: [rm, sup, mkt, adm]
 topic: glossary
 order: 20
 related: [help-glossary-invest]
-checked: 2.194.0
+checked: 2.199.0
 ---
 | Term | Meaning |
 |---|---|
 | Signal rule | A rule that looks at customer data and creates an opportunity when it matches. |
 | Opportunity | A reason to talk to a customer, with a priority and a recommended action. |
-| Activity | A planned contact (call, meeting, message) with a date, and later its result. |
-| Outcome | The result of an activity: Interested, Not Interested, Need More Information, No Response, Customer agreed or Follow-up Required. |
+| Task | A planned contact (call, meeting, message) with a date, and later its result. |
+| Outcome | The result of a task: Interested, Not Interested, Need More Information, No Response, Customer agreed or Follow-up Required. |
 | Recommendation | A suggested product or action for an opportunity, with a score. |
 | Score | How well a recommendation fits, out of 100. "Why this rating" shows the parts. |
 | Data confidence | How much data stands behind a rating, shown with the score. A low value means the rating may be less reliable. |

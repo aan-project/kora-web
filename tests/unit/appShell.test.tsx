@@ -33,7 +33,7 @@ afterEach(() => cleanup());
 describe('app shell', () => {
   it('rm sees its 8 nav entries (Products & rates is its own item, PD-01; Help Center is in the menu of the user, NV-13), grouped, with the current page marked', () => {
     signIn('rm'); render(<Shell at="/opportunities" />);
-    expect(labels()).toEqual(['Home', 'Opportunities', 'Customers', 'Activities', 'Signal rules', 'Products & rates', 'Analytics', 'Reports']);
+    expect(labels()).toEqual(['Home', 'My Tasks', 'Opportunities', 'Customers', 'Products & rates', 'Signal rules', 'Analytics', 'Reports']);   // AS-04 (2026-12-01): the menu Activities is My Tasks; SB-16 (2026-12-02): its order
     expect(sidebar().querySelector('a.on')!.getAttribute('aria-current')).toBe('page');
     expect(Array.from(sidebar().querySelectorAll('.ngt')).map((e) => e.textContent)).toEqual(['Work', 'Insights']);
   });

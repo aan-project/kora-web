@@ -186,7 +186,7 @@ export function runSimPlan(opps: readonly Opportunity[], sim: readonly string[],
   opps.forEach((o) => {
     if (!o.src || !o.src.signals.length) return;
     const rule = (o.src.signals[0] as { rule: string }).rule, k = nth.get(rule) ?? 0; nth.set(rule, k + 1);
-    if (sim.includes(o.id) || !['new', 'assigned', 'in_progress'].includes(o.status) || dayN(today) - dayN(o.created) < PERF_CFG.matureDays) return;
+    if (sim.includes(o.id) || !['new', 'in_progress'].includes(o.status) || dayN(today) - dayN(o.created) < PERF_CFG.matureDays) return;
     const t = (SIM_PROFILES[runSimProfile(rule)] as readonly Tok[])[k % 10] as Tok, date = addDays(o.created, 3);
     out.push(t === 'untouched' ? { oid: o.id, status: o.status, date } : t === 'dismissed' ? { oid: o.id, status: 'dismissed', reason: 'declined', date } : t === 'expired' ? { oid: o.id, status: 'expired', date }
       : { oid: o.id, status: t === 'converted' ? 'completed' : 'in_progress', outcome: t, date });

@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 20
 related: [rm-take-action, help-glossary-kora]
-checked: 2.194.0
+checked: 2.199.0
 ---
 **Opportunity** adalah alasan untuk menghubungi nasabah, ditemukan oleh sebuah signal rule. Buka **Opportunities** untuk melihat milik Anda.
 
@@ -14,7 +14,7 @@ checked: 2.194.0
 |---|---|
 | New | Baru ditemukan, belum ada tindakan. |
 | Assigned | Diberikan kepada seorang RM. |
-| In Progress | Sudah ada tindakan dan aktivitas. |
+| In Progress | Sudah ada tindakan dan tugas. |
 | Completed | Selesai. Pembelian selesai hanya setelah sistem sumber mengonfirmasinya. |
 | Dismissed | Dikesampingkan; keluar dari daftar aktif. |
 | Expired | Waktunya habis. |

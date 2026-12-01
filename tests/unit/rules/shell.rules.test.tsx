@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { iconClass } from '../../../src/design-system/components/iconClass';
 import { DEF, effPrefs, sanitizeOverrides } from '../../../src/app/providers/prefsModel';
-import { navGroups } from '../../../src/domain/roles/nav';
+import { mobileSplit, navGroups } from '../../../src/domain/roles/nav';
 import { Shell, allCss, rules, setWidth, signIn, src } from './helpers';
 
 const css = allCss();
@@ -47,10 +47,10 @@ describe('shell and sidebar', () => {
     expect(key('rm')).toEqual(['', 'work', 'insight']); expect(key('adm')).toEqual(['', 'admin', 'insight']);   // Branding, Design System and Help Center are in the menu of the user (NV-13)
     for (const r of ['rm', 'sup', 'adm']) expect(navGroups(r as never)[0]!.items.map((i) => i.k)).toEqual(['home']);
   });
-  it('[SB-16] menu order: Admin reads Users & Roles, Rules, Data & Integration, then Problem reports', () => {
+  it('[SB-16] menu order (2026-12-02): RM and Branch Manager read My Tasks, Opportunities, Customers, Products & rates, Signal rules; Admin reads Rules, Data & Integration, Users & Roles, then Problem reports', () => {
     const items = (r: string) => navGroups(r as never).flatMap((g) => g.items.map((i) => i.k));
     for (const r of ['rm', 'sup', 'adm']) expect(items(r), r).not.toContain('help');
-    expect(items('adm').slice(0, 5)).toEqual(['home', 'users-g', 'rules-g', 'integration-g', 'issues']); expect(items('adm')).not.toContain('branding'); expect(items('adm')).not.toContain('design');   // Problem reports (IR-10) sit right after Data & Integration; Branding and Design System are in the menu of the user (NV-13)
+    expect(items('adm').slice(0, 5)).toEqual(['home', 'rules-g', 'integration-g', 'users-g', 'issues']); for (const r of ['rm', 'sup']) expect(items(r), r).toEqual(['home', 'activities', 'opportunities', 'customers', 'catalog', 'rules', 'analytics', 'reports']); expect(mobileSplit('rm' as never).top.map((x) => x[0])).toEqual(['home', 'activities', 'opportunities', 'customers']); expect(mobileSplit('adm' as never).top.map((x) => x[0])).toEqual(['home', 'rules', 'integration', 'users']); expect(items('adm')).not.toContain('branding'); expect(items('adm')).not.toContain('design');   // Problem reports (IR-10) sit right after Data & Integration; Branding and Design System are in the menu of the user (NV-13)
   });
   it('[SB-18] the collapsed sidebar shows the logo mark and hides labels and group titles (the tip card and its lightbulb link are gone: SB-31)', () => {
     expect(has('.shell.coll .sb .bl', 'display:none')).toBe(true); expect(has('.coll .lbl', 'display:none') || css.includes('.coll .lbl,.coll .brandrow .nm{display:none}')).toBe(true);

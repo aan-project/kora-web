@@ -8,12 +8,12 @@ import { DrawerSummary } from '../../design-system/components/DrawerSummary';
 import { StBadge } from '../../design-system/components/DomainBadges';
 import { oTitle } from '../../domain/data/format.ts';
 import { RMS } from '../../domain/data/seed.ts';
-import type { Opportunity } from '../../domain/data/types.ts';
+import type { Activity, Opportunity } from '../../domain/data/types.ts';
 import type { HomeData } from '../../domain/home/data.ts';
 import { rpv } from '../../domain/data/format.ts';
 import { fill } from '../../i18n/fill.ts';
 import { roleHas } from '../../domain/roles/access.ts';
-import { initTake, takeCheck, takeEffect, takeFromSel, takeGone, takeValid, type TakeForm } from '../../domain/opportunities';
+import { editTake, initTake, openActOf, takeCheck, takeEffect, takeFromSel, takeGone, takeValid, type TakeForm } from '../../domain/opportunities';
 import { inScope } from '../../domain/roles/access.ts';
 import type { RoleKey } from '../../domain/roles/roles.ts';
 import { rxFor, rxSelectPlan, rxSnap, type RxEnv, type RxResult, type RxSel } from '../../domain/rx';
@@ -62,16 +62,18 @@ export function useTakeFlow(c: TakeFlowCtx) {
   }, [pick, take]);
   /** RS-09: the form opens with the channel and the time that worked for this customer, when his history has a pattern. */
   const suggest = (T: TakeForm, o: Opportunity): TakeForm => { const cid = o.cid; if (respIsOff(cid)) return T; return respSuggest(T, respHistory(cid, Dref.current.OUTS, Dref.current.ACTS, Dref.current.OPPS)); };
-  const openTakeDirect = (o: Opportunity, ch?: string) => { setBmail(null); setBview(false); let T = initTake(o, lang); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; else T = suggest(T, o); setBack(null); setTake(T); };
+  /** Rule OS-02: an opportunity that has an open activity opens Change next step, filled from that activity. */
+  const openActFor = (o: Opportunity) => openActOf(o, Dref.current.OPPS, Dref.current.ACTS);
+  const openTakeDirect = (o: Opportunity, ch?: string) => { setBmail(null); setBview(false); let T = initTake(o, lang); const open = openActFor(o); if (open) T = editTake(T, open); if (ch && ['phone', 'whatsapp', 'email'].includes(ch)) T.ch = ch; else if (!open) T = suggest(T, o); setBack(null); setTake(T); };
   const rxEnv = (): RxEnv => c.rxEnv ?? { lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped: new Set<string>(), perf: rxPerf(HD) };
   const hasSel = (oid: string) => { const sl = HD.rxsel[oid]; return !!sl && sl.status !== 'unavailable'; };
   /** Take Action: with a selected recommendation (or when a recommendation cannot be selected by this role / for this opportunity) the Take drawer opens at once; otherwise the pick drawer comes first. */
   const openTake = (o: Opportunity, ch?: string) => {
     rememberOpener();
-    if (hasSel(o.id) || !roleHas(c.role, 'rx.select') || !c.canTake || !c.canTakeOpp(o)) { openTakeDirect(o, ch); return; }
+    if (hasSel(o.id) || !roleHas(c.role, 'rx.select') || !c.canTake || !c.canTakeOpp(o) || openActFor(o)) { openTakeDirect(o, ch); return; }
     setBack(null); setPick({ oid: o.id, ch, ids: [], err: '' });
   };
-  const openTakeSel = (o: Opportunity, R: RxResult, sel: RxSel) => { setTake(suggest(takeFromSel(o, sel, R, D.OPPS, HD.catalog, lang, t), o)); };
+  const openTakeSel = (o: Opportunity, R: RxResult, sel: RxSel) => { const T0 = takeFromSel(o, sel, R, D.OPPS, HD.catalog, lang, t), open = openActFor(o); setTake(open ? { ...T0, ch: open.ch, dt: open.due + 'T' + (open.at || '13:00'), rm: open.rm, editId: open.id, ...(open.dur ? { dur: open.dur } : {}) } : suggest(T0, o)); };
   const confirmTake = () => {
     const T0 = take; if (!T0 || T0.busy || !c.canTake) return;
     const T = { ...T0, touched: true, err: '' };
@@ -81,15 +83,17 @@ export function useTakeFlow(c: TakeFlowCtx) {
     const check = (fxOn: (x: string) => boolean) => { const code = takeCheck(T, Dref.current.OPPS, Dref.current.ACTS, { duplicate: fxOn('duplicate'), conflict: fxOn('conflict'), assign: fxOn('assign') }); if (code) throw code; return true; };
     const run = api ? api('take-action', check) : new Promise<boolean>((res, rej) => { try { res(check(() => false)); } catch (e) { rej(e); } });
     run.then(() => {
-      let newId = '', snap0: RxSel['snap'][number] | undefined;
+      let newId = '', snap0: RxSel['snap'][number] | undefined, before: Activity | undefined;
       mutate((d) => {
         const oi = d.seed.OPPS.findIndex((z) => z.id === T.oid), oo = d.seed.OPPS[oi]; if (!oo) return;
         const e = takeEffect(T, oo, oi, d.seed.ACTS, d.rxsel[T.oid]); newId = e.act.id; snap0 = d.rxsel[T.oid]?.snap?.[0];
-        d.seed = { ...d.seed, OPPS: d.seed.OPPS.map((z, i) => (i === oi ? { ...z, status: e.status as typeof z.status, rm: e.rm } : z)), ACTS: [...d.seed.ACTS, e.act] };
+        d.seed = { ...d.seed, OPPS: d.seed.OPPS.map((z, i) => (i === oi ? { ...z, status: e.status as typeof z.status, rm: e.rm } : z)), ACTS: e.before ? d.seed.ACTS.map((a) => (a.id === e.act.id ? e.act : a)) : [...d.seed.ACTS, e.act] };
+        if (e.before) before = e.before;
         if (e.sel) d.rxsel = { ...d.rxsel, [T.oid]: e.sel };
       });
       if (newId) {   // prototype: logA('biz','take') and, for a selected recommendation, logA('biz','rxsel')
-        log?.write({ cat: 'biz', a: 'take', o: { t: 'opp', id: T.oid }, m: { ch: T.ch } });
+        if (before) log?.write({ cat: 'biz', a: 'takechg', o: { t: 'opp', id: T.oid }, m: { fd: before.due, fc: before.ch, td: T.dt.slice(0, 10), tc: T.ch } });   // OS-02: one entry, from where to where
+        else log?.write({ cat: 'biz', a: 'take', o: { t: 'opp', id: T.oid }, m: { ch: T.ch } });
         if (T.recIds && snap0) log?.write({ cat: 'biz', a: 'rxsel', o: { t: 'opp', id: T.oid }, m: { t: rxTitle(snap0, D.OPPS, HD.catalog, lang) } });
         // rule SH-01: one email, only to the RM of the action and the Branch Manager of the RM, with the form and the files (a simulation: nothing leaves the device)
         try {

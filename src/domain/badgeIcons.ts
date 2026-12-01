@@ -10,7 +10,6 @@ export const BADGE_MAP: Readonly<Record<BadgeDomain, Readonly<Record<string, Bad
   // Opportunity status (os.*)
   oppStatus: {
     'new': { intent: 'info' },
-    'assigned': { intent: 'cyan' },
     'in_progress': { intent: 'purple' },
     'completed': { intent: 'success' },
     'dismissed': { intent: 'neutral' },

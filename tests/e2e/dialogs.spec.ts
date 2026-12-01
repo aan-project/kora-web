@@ -34,7 +34,7 @@ test('Outcome: required outcome, then a real save shows the confirmation with a 
   await openAs(page, 'andi.wijaya', '#/activities', '#atbl');
   await page.locator('#atbl tbody').getByRole('button', { name: 'Complete', exact: true }).first().click();
   const dw = page.locator('aside.drawer'); await expect(dw).toBeVisible();
-  await dw.getByRole('button', { name: 'Complete Activity' }).click(); await expect(dw).toContainText('required');
+  await dw.getByRole('button', { name: 'Complete Task' }).click(); await expect(dw).toContainText('required');
   await dw.locator('[role="combobox"][aria-label="Outcome"]').click(); await page.locator('.fpop-fix [role="option"][data-v="agreed"]').click();   // rule XR-02: "Converted" is made by the confirmation of the request, the RM picks "Customer agreed"
   await expect(dw.locator('select[aria-label="Conversion status"]')).toHaveCount(0);
   await dw.locator('select[aria-label="Product category"]').selectOption('td'); await dw.locator('select[aria-label="Deposit product"]').selectOption({ index: 1 });

@@ -1,4 +1,5 @@
 // M6 slice 6.4: the Home calendar, schedule and reminder logic equals the frozen prototype (baseline/golden/home-schedule.json, fixed clock).
+import { foldAsg, normAs } from './helpers/canon';
 import { describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/home-schedule.json';
 import { TODAY } from '../../src/domain/data';
@@ -24,7 +25,7 @@ describe('reminders (rail)', () => {
   it.each(Object.keys(d.rail))('%s', (key) => {
     const [lang, hhmi] = key.split('/'), [h, mi] = hhmi.split(':').map(Number);
     const rows = (d.rail as Record<string, string[][]>)[key];
-    expect(railRows(lang as 'en' | 'id', h, mi)).toEqual(rows.map((r) => [r[0], r[1]]));
+    expect(foldAsg(JSON.parse(normAs(JSON.stringify(railRows(lang as 'en' | 'id', h, mi)))))).toEqual(foldAsg(JSON.parse(normAs(JSON.stringify(rows.map((r) => [r[0], r[1]]))))));   // AS-05: Task is the prototype's Activity
   });
 });
 describe('small helpers', () => {
