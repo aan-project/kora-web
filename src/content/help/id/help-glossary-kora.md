@@ -5,14 +5,14 @@ roles: [rm, sup, mkt, adm]
 topic: glossary
 order: 20
 related: [help-glossary-invest]
-checked: 2.196.0
+checked: 2.197.0
 ---
 | Istilah | Arti |
 |---|---|
 | Signal rule | Aturan yang melihat data nasabah dan membuat opportunity bila cocok. |
 | Opportunity | Alasan untuk menghubungi nasabah, dengan prioritas dan rekomendasi tindakan. |
-| Activity | Kontak yang direncanakan (telepon, pertemuan, pesan) dengan tanggal, dan kemudian hasilnya. |
-| Outcome | Hasil sebuah aktivitas: Interested, Not Interested, Need More Information, No Response, Customer agreed, atau Follow-up Required. |
+| Task | Kontak yang direncanakan (telepon, pertemuan, pesan) dengan tanggal, dan kemudian hasilnya. |
+| Outcome | Hasil sebuah tugas: Interested, Not Interested, Need More Information, No Response, Customer agreed, atau Follow-up Required. |
 | Recommendation | Produk atau tindakan yang disarankan untuk sebuah opportunity, dengan skor. |
 | Score | Seberapa cocok sebuah rekomendasi, dari 100. "Why this rating" menunjukkan bagian-bagiannya. |
 | Data confidence | Seberapa banyak data di balik sebuah penilaian, ditampilkan bersama skor. Nilai rendah berarti penilaian mungkin kurang dapat diandalkan. |

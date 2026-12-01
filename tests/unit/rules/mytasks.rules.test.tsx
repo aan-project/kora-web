@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ABORD, aBadge, actCounts, actStatItems, aBase, applyActStat, ATABS, aStatus, initialActList, inTab } from '../../../src/domain/activities';
 import { createSeed } from '../../../src/domain/data/seed';
 import { BADGE_MAP } from '../../../src/domain/badgeIcons';
-import { translate } from '../../../src/i18n';
+import { dictionaries, translate } from '../../../src/i18n';
 import { navCount, navGroups, navKey } from '../../../src/domain/roles/nav';
 
 const D = createSeed(), RMS = [...new Set(D.ACTS.map((a) => a.rm))];
@@ -51,11 +51,23 @@ describe('Late follow-up (AS-03)', () => {
   });
 });
 describe('The menu is My Tasks (AS-04)', () => {
-  it('[AS-04] the menu Activities is My Tasks, Team Tasks for the Branch Manager, and the card inside is To do; the route and the word Activity stay', () => {
+  it('[AS-04] the menu Activities is My Tasks, Team Tasks for the Branch Manager, and the card inside is To do; the route stays and the item is a Task (AS-05)', () => {
     expect([navKey('activities', 'rm'), navKey('activities', 'adm'), navKey('activities', 'sup'), navKey('activities'), navKey('opportunities', 'sup')]).toEqual(['nav.activities', 'nav.activities', 'nav.activitiesTeam', 'nav.activities', 'nav.opportunities']);
     expect([translate('en', 'nav.activities'), translate('id', 'nav.activities'), translate('en', 'nav.activitiesTeam'), translate('id', 'nav.activitiesTeam')]).toEqual(['My Tasks', 'Tugas Saya', 'Team Tasks', 'Tugas Tim']);
-    expect([translate('en', 'act.tab.tasks'), translate('id', 'act.tab.tasks'), translate('en', 'as.open'), translate('en', 'act.entity')]).toEqual(['To do', 'Perlu dikerjakan', 'Open', 'Activities']);
+    expect([translate('en', 'act.tab.tasks'), translate('id', 'act.tab.tasks'), translate('en', 'as.open'), translate('en', 'act.entity')]).toEqual(['To do', 'Perlu dikerjakan', 'Open', 'Tasks']);
     const sb = aBase(D.ACTS, 'sup', 'Yohanes Setiawan', {}), card = actStatItems(sb, initialActList())[1]!; expect([card.k, card.labelKey]).toEqual(['a:tasks', 'act.tab.tasks']);
     const items = navGroups('sup').flatMap((g) => g.items).find((i) => i.k === 'activities')!, mine = navGroups('rm').flatMap((g) => g.items).find((i) => i.k === 'activities')!; expect([items.labelKey, items.href, mine.labelKey]).toEqual(['nav.activitiesTeam', '#/activities', 'nav.activities']);
+  });
+});
+
+describe('The item is a Task (AS-05)', () => {
+  it('[AS-05] the words of the scheduled action are Task and Tugas in the dictionary; the audit trail keeps Activity log, Activity history and My activity', () => {
+    const en = dictionaries.en as Record<string, string>, id = dictionaries.id as Record<string, string>;
+    const kept = (k: string) => /^(lg\.|pl\.log|sr\.|bdg\.fx\.lg|rx\.fr|rx\.w|rx\.m|type\.)/.test(k) || ['c.mylog', 'nav.logpolicy', 'nav.mylog', 'scr.logpolicy', 'scr.mylog', 'usr.tLog', 'sub.audit', 'sub.logpolicy', 'tip.aud.d', 'sig.digital', 'ft.act', 'pm.al.stale', 'ex.h.msgHint', 'ex.h.sentNote', 'pd.doc.note', 'xr.rt.note', 'bf.d.hint', 're.d'].includes(k);
+    const left = Object.entries(en).filter(([k, v]) => typeof v === 'string' && /\bactivit(y|ies)\b/i.test(v) && !kept(k)).map(([k]) => k), leftId = Object.entries(id).filter(([k, v]) => typeof v === 'string' && /\baktivitas\b/i.test(v) && !kept(k)).map(([k]) => k);
+    expect(left).toEqual([]); expect(leftId).toEqual([]);
+    expect([en['out.title'], en['out.complete'], en['rsc.title'], en['take.view'], en['col.act'], en['bdg.d.actStatus']]).toEqual(['Task Outcome', 'Complete Task', 'Reschedule task', 'View task', 'Task', 'Task status']);
+    expect([id['out.title'], id['out.complete'], id['rsc.title'], id['col.act']]).toEqual(['Hasil Tugas', 'Selesaikan Tugas', 'Jadwalkan ulang tugas', 'Tugas']);
+    expect([en['nav.mylog'], en['lg.myT'], en['nav.logpolicy']]).toEqual(['Activity history', 'My activity', 'Activity log policy']);
   });
 });

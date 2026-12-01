@@ -1,5 +1,6 @@
 // M11 slice 11.1: the activity-log write side and queries equal the frozen prototype (baseline/golden/log-domain.json, tools/m11_capture_log.py):
 // logA entries (shape, ids, scr, cap 500), lgCanSee / lgPrivate per role, audit / my-log / user-log filters, CSV, lgFind.
+import { normAs } from './helpers/canon';
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/log-domain.json';
 import { createHomeData } from '../../src/domain/home/data.ts';
@@ -85,7 +86,7 @@ describe('queries equal the oracle', () => {
       expect(f).toEqual(c.find);
     });
     c.audit.forEach((a, i) => it(`${c.role} ${c.lang}: audit filter ${i} ${JSON.stringify(a.f)}`, () => { expect(auditList(lgAll(seed, written), { per: '7', ...a.f }, env).map((e) => e.id)).toEqual(a.ids); }));
-    if (c.csv) it(`${c.role} ${c.lang}: csv`, () => { const got = lgCsv(auditList(all, { per: 'all' }, env), env); got.forEach((r, i) => { if (JSON.stringify(r) !== JSON.stringify(c.csv![i])) throw new Error('row ' + i + ' ' + JSON.stringify(r) + ' vs ' + JSON.stringify(c.csv![i])); }); expect(got.length).toBe(c.csv!.length); });
+    if (c.csv) it(`${c.role} ${c.lang}: csv`, () => { const got = lgCsv(auditList(all, { per: 'all' }, env), env); got.forEach((r, i) => { if (normAs(JSON.stringify(r)) !== normAs(JSON.stringify(c.csv![i]))) throw new Error('row ' + i + ' ' + JSON.stringify(r) + ' vs ' + JSON.stringify(c.csv![i])); }); expect(got.length).toBe(c.csv!.length); });
     c.user.forEach((a, i) => it(`${c.role} ${c.lang}: user log ${i}`, () => { expect(userLogList(all, 'Andi Wijaya', { uper: '7', ...a.f }).map((e) => e.id)).toEqual(a.ids); }));
     c.my.forEach((a, i) => it(`${c.role} ${c.lang}: my log ${i} ${a.team ? 'team' : 'me'} ${JSON.stringify(a.f)}`, () => {
       const team = a.team && v.has('log.view.team');

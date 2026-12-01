@@ -109,7 +109,7 @@ export function OverlaysSection({ onDrawer, onToast, onModal }: OverlayDemoHandl
       ]} />
       <DsH>{B('Summary at the top of a drawer', 'Ringkasan di atas drawer')}</DsH>
       {P(B('The record the drawer is about: the icon tile, three lines that get softer (the name, what it is, the code and the details) and one badge at the right. The code is always on its own line because a title can be long (rule DR-14).', 'Rekaman yang dibahas drawer: tile ikon, tiga baris yang makin lembut (nama, apa itu, kode dan rincian) dan satu badge di kanan. Kode selalu di baris sendiri karena judul bisa panjang (aturan DR-14).'))}
-      <DsDemo label={B('An activity and an opportunity', 'Sebuah activity dan opportunity') + ' · DrawerSummary'}><div style={sty('flex:1 1 100%;display:flex;flex-direction:column;gap:12px;max-width:520px')}>
+      <DsDemo label={B('A task and an opportunity', 'Sebuah tugas dan opportunity') + ' · DrawerSummary'}><div style={sty('flex:1 1 100%;display:flex;flex-direction:column;gap:12px;max-width:520px')}>
         <DrawerSummary icon="mail" title={<CustomerName name="Bambang Susilo" />} sub={B('Send email', 'Kirim email')} meta={'ACT-0003 · 02 Oct 2026 · 11:00 · Andi Wijaya'} badge={<Badge label="Email" {...badgeProps('channel', 'email')} />} />
         <DrawerSummary icon="lightbulb" title={<CustomerName name="Tika Kurniawan" />} sub={B('Fixed Income Campaign Eligibility for the customers of the branch', 'Kelayakan kampanye Fixed Income untuk customer cabang')} meta="OPP-0039" badge={<Badge label={t('os.in_progress')} {...badgeProps('oppStatus', 'in_progress')} />} />
       </div></DsDemo>

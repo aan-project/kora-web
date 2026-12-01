@@ -31,7 +31,7 @@ describe('button names [BN-01]', () => {
     const detail = readFileSync('src/features/rules/RuleDetailView.tsx', 'utf8'); expect(detail).not.toContain("'sr.resubmit'"); expect(detail).toContain("t('sr.revise')");
     expect(readFileSync('src/domain/rules/workflow.ts', 'utf8')).toContain("'sr.revise'");
     expect(E['sr.revise']).toBe('Revise');
-    expect([E['out.viewOpp'], E['ov.viewOpp']]).toEqual(['View opportunity', 'View opportunity']); expect([E['take.view'], E['od.viewAct']]).toEqual(['View activity', 'View activity']);
-    expect([E['cal.view'], E['rem.all'], E['hero.cta']]).toEqual(['View activities', 'View all reminders', 'View my opportunities']);
+    expect([E['out.viewOpp'], E['ov.viewOpp']]).toEqual(['View opportunity', 'View opportunity']); expect([E['take.view'], E['od.viewAct']]).toEqual(['View task', 'View task']);   // AS-05 (2026-12-01): the scheduled action of the RM is a Task
+    expect([E['cal.view'], E['rem.all'], E['hero.cta']]).toEqual(['View tasks', 'View all reminders', 'View my opportunities']);
   });
 });

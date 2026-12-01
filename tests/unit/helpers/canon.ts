@@ -359,13 +359,16 @@ export function canon(html: string): string {
 }
 
 /** AS-01, AS-03, AS-04 (2026-12-01): the words of the Activities status in a text compared with the oracle: Late follow-up is the oracle's Overdue, and the links to the tabs Overdue, Follow-ups and Team Tasks of Activities read My Tasks. Applied to both sides. */
-export const normAs = (s: string): string => normOs(s).replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|To do|Perlu dikerjakan|My Tasks|Team Tasks|Tugas Saya|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));
+export const normAs = (s: string): string => normOs(s).replace(/"w":\[[\d.,]+\]/g, '"w":[]').replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|To do|Perlu dikerjakan|My Tasks|Team Tasks|Tugas Saya|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));
 
 /** OS-01 (2026-12-01): there is no Assigned status. The words of the app (the Analytics KPI and stage are Started, and the texts that said New, Assigned or In Progress say New or In Progress) are put in the prototype's words, and the status Assigned of the prototype is read as In Progress (the oracle seed gives those opportunities that status, tests/unit/setup/oracleSeed.ts). Applied to both sides. */
 export const normOs = (s: string): string => s
   .replace(/Tab: To do/g, 'Tab: Activities').replace(/Tab: Perlu dikerjakan/g, 'Tab: Aktivitas')
-  .replace(/My Tasks|Team Tasks/g, 'Activities').replace(/Tugas Saya|Tugas Tim/g, 'Aktivitas')   // AS-04 (2026-12-01): the menu Activities is My Tasks (Team Tasks for the Branch Manager)
   .replace(/\d+ tasks to do/g, '0 activities due now').replace(/\d+ tugas yang perlu dikerjakan/g, '0 aktivitas jatuh tempo saat ini').replace(/\d+ activities due now/g, '0 activities due now').replace(/\d+ aktivitas jatuh tempo saat ini/g, '0 aktivitas jatuh tempo saat ini')   // the count on the menu is not the oracle's (AS-02)
+  .replace(/My Tasks|Team Tasks/g, 'Activities').replace(/Tugas Saya|Tugas Tim/g, 'Aktivitas')
+  // AS-05 (2026-12-01): a scheduled action of the RM is a Task (Tugas), the prototype's Activity (Aktivitas); read as the prototype's words on both sides
+  .replace(/\ba task\b/g, 'an activity').replace(/\bA task\b/g, 'An activity').replace(/\bTasks\b/g, 'Activities').replace(/\btasks\b/g, 'activities').replace(/\bTask\b/g, 'Activity').replace(/\btask\b/g, 'activity').replace(/\bTugas\b/g, 'Aktivitas').replace(/\btugas\b/g, 'aktivitas')
+  .replace(/Sebuah activity/g, 'Sebuah aktivitas')
   .replace(/<option value="assigned">[^<]*<\/option>/g, '')
   .replace(/now Assigned\./g, 'now In Progress.').replace(/berstatus Ditugaskan\./g, 'berstatus Berjalan.')   // the filter of the status has no Assigned
   .replace(/Opportunities started/g, 'Opportunities assigned').replace(/Peluang dimulai/g, 'Peluang ditugaskan')

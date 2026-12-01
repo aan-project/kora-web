@@ -1,13 +1,13 @@
-# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.196.0, 2026-12-01)
+# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.197.0, 2026-12-01)
 
-Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web` (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-04`, `OS-01` sampai `OS-03`, `HM-04`, `HM-05`, `PC-06`). Sampai PR DS 2.196.0 dimerge, baca dari branch `ds/tasks` (sudah memuat `ds/opp-status`); setelah itu dari `main`.
+Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web` (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-05`, `OS-01` sampai `OS-03`, `HM-04`, `HM-05`, `PC-06`). Sampai PR DS 2.197.0 dimerge, baca dari branch `ds/tasks` (sudah memuat `ds/opp-status`); setelah itu dari `main`.
 
 ```text
 Tugas: samakan Kora Apps (mobile) dengan Kora web terbaru. Kora web adalah sumber kebenaran; jangan mengubah web.
 Jawab dalam bahasa Indonesia, ringkas. Teks UI harus ada dalam Bahasa Inggris dan Indonesia, tampilan terang dan gelap.
 
 LANGKAH 0 (jangan ubah kode dulu)
-Baca aturan web di repo kora-web (branch ds/tasks sampai dimerge, lalu main), file docs/design-system/rules-register.md dan changelog docs/design-system/changelog.md (baris 2.194.0 sampai 2.196.0): AS-01 sampai AS-04 (Activities), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
+Baca aturan web di repo kora-web (branch ds/tasks sampai dimerge, lalu main), file docs/design-system/rules-register.md dan changelog docs/design-system/changelog.md (baris 2.194.0 sampai 2.197.0): AS-01 sampai AS-05 (My Tasks, To do, status, nama Task), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
 
 A. ACTIVITIES (wajib, keputusan owner 2026-12-01)
 1. Satu kelompok untuk semua yang masih butuh tindakan RM, bernama "To do" (ID: "Perlu dikerjakan"; di web nama "My Tasks" kini dipakai MENU, lihat poin 2). Isinya: setiap aktivitas yang BELUM selesai, yaitu Open, Follow-up DAN Overdue. Overdue masuk karena masih butuh tindakan RM.
@@ -25,6 +25,9 @@ A. ACTIVITIES (wajib, keputusan owner 2026-12-01)
 7. KPI Home RM ("Actions due", "Follow-ups") dan statistik profil TIDAK diubah oleh aturan ini; biarkan seperti sekarang dan tanyakan ke owner jika mobile punya hitungan yang bentrok.
 
 Angka uji (data demo RM Andi Wijaya): Open 3, Follow-up 1, Overdue 2, Completed 2. Hasil yang benar: Total 8, To do 6, Completed 2, badge menu 6, dan 6 + 2 = 8. Dengan satu aktivitas Follow-up yang tanggalnya lewat, baris itu bertuliskan "Late follow-up" tetapi tetap dihitung di To do.
+
+A2. NAMA "TASK" (AS-05, keputusan owner 2026-12-01)
+Yang dijadwalkan RM (panggilan, pertemuan, pesan dengan tanggal) disebut "Task" (ID: "Tugas"), BUKAN "Activity" ("Aktivitas"), di seluruh antarmuka: kolom, drawer (Task Outcome / Hasil Tugas, Complete Task / Selesaikan Tugas, Reschedule task / Jadwalkan ulang tugas), tombol (View task, Cancel task), pesan dan toast ("Task created", "Next step changed"), notifikasi dan pengingat ("Tasks due today", "Overdue tasks"), teks Analytics, Reports dan ekspor ("Task ID", "Latest task status"), label status ("Task status"), dan artikel bantuan. TIDAK diganti: "Activity log", "Activity history", "My activity" (jejak audit apa yang dilakukan pengguna), aktivitas pada Signal rule, dan kata "inactivity" (customer tidak aktif). Rute dan nama field data tidak berubah. Daftar lengkap kunci teks yang berubah ada di commit DS 2.197.0 (src/i18n/en.json dan id.json, kunci act.*, out.*, rsc.*, take.*, od.*, nt.*, pm.*, hr.*, sh.*, rem.*, cal.*, ex.*).
 
 B. HOME (kerjakan hanya jika layar Home mobile punya padanannya; tanya owner bila ragu)
 1. HM-04: hero Home semua peran (RM, Branch Manager, Administrator) berupa satu kartu putih dengan sapaan, ringkasan, tombol, dan SATU chart area bertumpuk "peluang terbuka per prioritas per minggu" (High merah, Medium kuning, Low abu-abu; pilihan periode 4W, 12W bawaan, 6M). Tanpa maskot dan tanpa kartu di samping (Next Best Action, Customers to re-engage dan sejenisnya dihapus dari hero). Cakupan chart: RM milik sendiri, Branch Manager timnya, Administrator semua tim. Titik terakhir chart = jumlah peluang aktif cakupan itu.

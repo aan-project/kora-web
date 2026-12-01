@@ -1,5 +1,6 @@
 // M8 acceptance (e2e): every Customers scenario (customer-list, customer-360, customer-transactions) is switched on through the QA panel after the steps its screen needs, and the page
 // must show the text the frozen prototype shows with that scenario and not without it (baseline/golden/scenarios-m8.json, tools/m8_capture_scen.py), plus the list's own flows.
+import { task } from './helpers/taskWords';
 import { expect, test, type Page } from '@playwright/test';
 import { pickIfAsked } from './helpers/take';
 import { readFileSync } from 'node:fs';
@@ -29,7 +30,7 @@ for (const [id, p] of Object.entries(plan).filter(([, x]) => x.kind !== 'skip'))
     await page.waitForTimeout(1500);
     if (p.tab) await page.getByRole('tab', { name: new RegExp(p.tab) }).click();
     await activate(page, id);
-    for (const line of p.signature) await expect(page.locator('body')).toContainText(new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), { timeout: 8000 });
+    for (const line of p.signature.map(task)) await expect(page.locator('body')).toContainText(new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), { timeout: 8000 });
   });
 }
 

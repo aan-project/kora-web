@@ -5,13 +5,13 @@ roles: [rm, sup]
 topic: trouble
 order: 20
 related: [help-report]
-checked: 2.196.0
+checked: 2.197.0
 ---
 Kora shows you the records your role is allowed to see (your **scope**):
 
 | Role | You see |
 |---|---|
-| Relationship Manager | Your own customers, opportunities and activities. |
+| Relationship Manager | Your own customers, opportunities and tasks. |
 | Branch Manager | Those of your team. |
 | Administrator | No customer data at all. |
 

@@ -1,6 +1,7 @@
 // M7 slice 7.3c acceptance (e2e per scenario): every M7 scenario (opportunity-list, opportunity-detail, take-action, activities, activity-outcome) is switched on through the QA panel
 // after the steps its screen needs, and the page must show the text the frozen prototype shows with that scenario and not without it (baseline/golden/scenarios-m7.json,
 // tools/m7_capture_scen.py). Scenarios the real table library owns (paging, sorting) or that need a recommendation selection are covered by unit tests; see docs/M7_Completion.md.
+import { task } from './helpers/taskWords';
 import { showTable } from './helpers/oppView';
 import { expect, test, type Page } from '@playwright/test';
 import { pickIfAsked } from './helpers/take';
@@ -44,8 +45,8 @@ for (const [id, p] of Object.entries(plan).filter(([, x]) => x.kind !== 'skip'))
     await activate(page, id);
     if (p.kind === 'rxsel') await page.locator('.rxps').getByRole('button', { name: 'Select', exact: true }).and(page.locator(':not([disabled])')).first().click();
     if (p.confirm && p.kind === 'take') await page.locator('#tk-steps .wz-b').nth(2).click();   // DK-32: Confirm is on the last step
-    if (p.confirm) await page.locator('aside.drawer').getByRole('button', { name: p.kind === 'take' ? 'Confirm Action' : 'Complete Activity' }).click();
-    for (const line0 of p.signature) { const line = p.kind === 'take' && line0 === 'Recommended action' ? 'Selected recommendation' : line0;   // OP-03 (the notes are prefilled from the recommendation, so the counter is not 0): Take Action now opens with a picked recommendation, whose box is titled "Selected recommendation" (the generic box title stays in the golden unit test)
+    if (p.confirm) await page.locator('aside.drawer').getByRole('button', { name: p.kind === 'take' ? 'Confirm Action' : 'Complete Task' }).click();
+    for (const line0 of p.signature) { const line = p.kind === 'take' && line0 === 'Recommended action' ? 'Selected recommendation' : task(line0);   // OP-03 (the notes are prefilled from the recommendation, so the counter is not 0): Take Action now opens with a picked recommendation, whose box is titled "Selected recommendation" (the generic box title stays in the golden unit test)
       const re = p.kind === 'take' && line === 'Notes (0/300)' ? /Notes \(\d+\/300\)/i : new RegExp(line.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ \\\((\d+)\\\)$/, '\\s*\\(?$1\\)?'), 'i');
       if (p.kind === 'take') {   // DK-32: a line of the signature is on one of the three steps (the done view has no rail): look through the steps
         await expect.poll(async () => { const steps = page.locator('#tk-steps .wz-b'); for (let n = 0; n < Math.max(1, await steps.count()); n++) { if (await steps.count()) await steps.nth(n).click(); if (re.test(await page.locator('body').innerText())) return true; } return false; }, { timeout: SLOW.has(id) ? 15000 : 8000 }).toBe(true);

@@ -9,7 +9,7 @@ import type { RoleKey } from '../../src/domain/roles/roles';
 import { translate } from '../../src/i18n';
 import { fill } from '../../src/i18n/fill';
 import { dfmt } from '../../src/lib/dateFormat';
-import { sameCanon } from './helpers/canon';
+import { sameCanon, normAs } from './helpers/canon';
 import { actdenyOf, allFx, dlgData, permOfKind, renderDlg, withOutcome, type DlgCase } from './helpers/dialogsFixture';
 
 const cases = golden.cases as unknown as DlgCase[];
@@ -46,7 +46,7 @@ describe('opening', () => {
       const open = c.kind === 'asg' ? asgOpen(c.ids!, D.OPPS) : c.kind === 'dis' ? disOpen(c.ids!, D.OPPS, role, sess, af) : rscOpen(c.ids!, D.ACTS, role, sess, af);
       expect(c.opened).toBe(allowed && !!open);
       const t = (k: string) => translate(c.lang as 'en' | 'id', k);
-      if (!c.opened) expect(c.toast0).toBe(!allowed ? t('perm.action') : t(c.kind === 'asg' ? 'asg.none' : c.kind === 'dis' ? 'dis.none' : 'rsc.none'));
+      if (!c.opened) expect(normAs(String(c.toast0))).toBe(normAs(String(!allowed ? t('perm.action') : t(c.kind === 'asg' ? 'asg.none' : c.kind === 'dis' ? 'dis.none' : 'rsc.none'))));
       else {
         const g = formOf(c) as unknown as Record<string, unknown>, o = open as unknown as Record<string, unknown>;
         expect(g.ids).toEqual(o.ids);
@@ -82,7 +82,7 @@ describe('save flows', () => {
         if (clash) { expect(a.rsc!.err).toBe(clash); expect(a.open).toBe(true); return; }
         const d = R.dt.slice(0, 10), at = R.dt.slice(11);
         expect(D.ACTS.map((x) => (R.ids.includes(x.id) ? [x.id, d, at] : [x.id, x.due, x.at]))).toEqual(a.acts);
-        expect(a.toast).toBe(fill(t(c, 'rsc.done'), { n: R.ids.length, d: dfmt(d, c.lang as 'en' | 'id') + ' · ' + at })); expect(a.open).toBe(false);
+        expect(normAs(String(a.toast))).toBe(normAs(fill(t(c, 'rsc.done'), { n: R.ids.length, d: dfmt(d, c.lang as 'en' | 'id') + ' · ' + at })));   // AS-05: Task is the prototype's Activity expect(a.open).toBe(false);
       }
     });
   }

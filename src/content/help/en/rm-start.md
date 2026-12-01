@@ -5,7 +5,7 @@ roles: [rm]
 topic: start
 order: 10
 related: [rm-opportunities, help-glossary-kora]
-checked: 2.196.0
+checked: 2.197.0
 ---
 Kora shows you which customers to talk to and what to offer. Start on **Home**: it shows what needs your attention today.
 
@@ -20,7 +20,7 @@ Kora shows you which customers to talk to and what to offer. Start on **Home**: 
 ## The usual order
 1. Take an opportunity.
 2. Contact the customer.
-3. Record the result in the activity.
+3. Record the result in the task.
 4. If the customer agrees, Kora sends an execution request.
 
 Start with [Opportunities](help:rm-opportunities).

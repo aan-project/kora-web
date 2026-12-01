@@ -5,7 +5,7 @@ roles: [rm]
 topic: start
 order: 10
 related: [rm-opportunities, help-glossary-kora]
-checked: 2.196.0
+checked: 2.197.0
 ---
 Kora menunjukkan nasabah mana yang perlu Anda hubungi dan apa yang ditawarkan. Mulailah dari **Home**: di sana tertera apa yang perlu Anda perhatikan hari ini.
 
@@ -20,7 +20,7 @@ Kora menunjukkan nasabah mana yang perlu Anda hubungi dan apa yang ditawarkan. M
 ## Urutan yang biasa
 1. Ambil sebuah opportunity.
 2. Hubungi nasabah.
-3. Catat hasilnya di aktivitas.
+3. Catat hasilnya di tugas.
 4. Bila nasabah setuju, Kora mengirim permintaan eksekusi.
 
 Mulailah dengan [Opportunities](help:rm-opportunities).

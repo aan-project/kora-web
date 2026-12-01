@@ -5,13 +5,13 @@ roles: [rm, sup]
 topic: trouble
 order: 20
 related: [help-report]
-checked: 2.196.0
+checked: 2.197.0
 ---
 Kora menampilkan catatan yang boleh dilihat peran Anda (**scope** Anda):
 
 | Peran | Yang Anda lihat |
 |---|---|
-| Relationship Manager | Nasabah, opportunity, dan aktivitas milik Anda. |
+| Relationship Manager | Nasabah, opportunity, dan tugas milik Anda. |
 | Branch Manager | Milik tim Anda. |
 | Administrator | Tidak ada data nasabah sama sekali. |
 

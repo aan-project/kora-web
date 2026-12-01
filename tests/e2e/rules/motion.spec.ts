@@ -57,7 +57,7 @@ test('[MO-06] with motion on, the first rows of a table fade in turn and the com
   expect(await page.locator('#atbl tbody tr').nth(2).evaluate((e) => getComputedStyle(e).animationDelay)).toBe('0.04s');
   await page.locator('#atbl tbody').getByRole('button', { name: 'Complete', exact: true }).and(page.locator(':not([disabled])')).first().click();
   const dw = page.locator('aside.drawer'); await dw.locator('[role="combobox"][aria-label="Outcome"]').click(); await page.locator('.fpop-fix [role="option"][data-v="interested"]').click();
-  await dw.getByRole('button', { name: 'Complete Activity' }).click(); await expect(dw.locator('.state.ok')).toBeVisible({ timeout: 10000 });
+  await dw.getByRole('button', { name: 'Complete Task' }).click(); await expect(dw.locator('.state.ok')).toBeVisible({ timeout: 10000 });
   await dw.getByRole('button', { name: 'Close' }).first().click();
   await expect(page.locator('#atbl tbody tr.mo-new')).toHaveCount(1, { timeout: 5000 });
   expect(await page.locator('#atbl tbody tr.mo-new > td').first().evaluate((e) => getComputedStyle(e).animationName)).toBe('mo-new');
