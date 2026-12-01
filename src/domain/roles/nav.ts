@@ -28,6 +28,8 @@ export const navFor = (role: RoleKey): [string, string][] => ROLES[role].nav.fil
 /** The entries of the menu of the user that the role may open, in order: [key, icon, i18n key of the label, route]. */
 export const profileNav = (role: RoleKey): [string, string, string, string][] => PROFILE_NAV.filter((k) => ROLES[role].nav.includes(k)).map((k) => [k, NAVDEF[k] as string, 'nav.' + k, '#/' + k]);
 
+/** The text key of a menu item for a role (rule AS-04): the menu Activities is My Tasks, and Team Tasks for a role that looks at its team (the Branch Manager). */
+export const navKey = (k: string, role?: string): string => (k === 'activities' && role && role in ROLES && ROLES[role as RoleKey].scope === 'team' ? 'nav.activitiesTeam' : 'nav.' + k);
 export function navGroups(role: RoleKey): NavGroup[] {
   const G: NavGroup[] = [];
   const N = navFor(role);
@@ -58,7 +60,7 @@ export function navGroups(role: RoleKey): NavGroup[] {
       bucket(grpOf(k)).items.push({ k: 'users-g', icon, labelKey: 'nav.users', kids: [{ k: 'users', labelKey: 'nav.usersL', href: '#/users' }, { k: 'audit', labelKey: 'nav.audit', href: '#/audit' }] });
       continue;
     }
-    bucket(grpOf(k)).items.push({ k, icon, labelKey: k === 'rules' ? 'nav.rulesL' : 'nav.' + k, href: '#/' + k });
+    bucket(grpOf(k)).items.push({ k, icon, labelKey: k === 'rules' ? 'nav.rulesL' : navKey(k, role), href: '#/' + k });
   }
   return G;
 }

@@ -309,10 +309,10 @@ function foldRmMoney(root: ParentNode) {
 
 // DS 2.156 (HM-04, owner 2026-11-22): the hero of the RM Home is a white card with a chart where the oracle has the card with the mascot; that card is left out on both sides (the rest of the hero, the two cards on its right, is still compared; the card is guarded in tests/unit/rules/homechart.rules.test.tsx).
 /** HM-04 (2026-11-23): the hero of every role is a card with a chart and nothing beside it; the oracle's hero (mascot card plus side cards) is not compared. */
-/** AS-01 (2026-12-01): the cards My Tasks (everything not done), Follow-ups and Overdue of the Activities page are not the oracle's (open only, and a card each for the follow-ups and the overdue); both are left out on both sides, the other cards (Total, Completed, Overdue) are still compared. Guarded in tests/unit/rules/mytasks.rules.test.tsx. */
+/** AS-01, AS-04 (2026-12-01): the oracle's card My Tasks is read as Activities after the fold of the menu name, and the app's card is To do. The cards My Tasks (everything not done), Follow-ups and Overdue of the Activities page are not the oracle's (open only, and a card each for the follow-ups and the overdue); both are left out on both sides, the other cards (Total, Completed, Overdue) are still compared. Guarded in tests/unit/rules/mytasks.rules.test.tsx. */
 function maskActStats(root: ParentNode): void {
   if (!root.querySelector('#atbl, #aq')) return;   // only on the Activities page: Analytics has stat cards named Overdue too
-  root.querySelectorAll('.stats > button.stat, .stats > .stat').forEach((b) => { const l = b.querySelector('.l')?.textContent?.trim() ?? ''; if (['My Tasks', 'Team Tasks', 'Follow-ups', 'Overdue', 'Tugas Saya', 'Tugas Tim', 'Tindak Lanjut', 'Terlambat'].includes(l)) b.remove(); });
+  root.querySelectorAll('.stats > button.stat, .stats > .stat').forEach((b) => { const l = b.querySelector('.l')?.textContent?.trim() ?? ''; if (['To do', 'Perlu dikerjakan', 'Activities', 'Aktivitas', 'Follow-ups', 'Overdue', 'Tindak Lanjut', 'Terlambat'].includes(l)) b.remove(); });
 }
 /** TB-33 (2026-11-23): the cells Activity and Opportunity of the Activities table are cut in the middle (a `.tcl` with the `.mid` markup); the oracle has the plain text, so the cut markup is folded back to the text, and the conflict badge back to the title line. */
 function maskActCells(root: ParentNode): void {
@@ -331,7 +331,7 @@ function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero'
 
 export function canon(html: string): string {
   const t = document.createElement('template');
-  t.innerHTML = foldAsgRows(normOs(legacyVars(html))).replace(/Late follow-up|Tindak lanjut terlambat|lateFollowup/g, (m) => (m === 'Late follow-up' ? 'Overdue' : m === 'Tindak lanjut terlambat' ? 'Terlambat' : 'overdue')).replace(/data-order="1\.5"/g, 'data-order="1"').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));   // AS-01 (2026-12-01): the links of the Analytics insights to the tabs Overdue and Follow-ups of Activities now read My Tasks (the tabs are part of it)
+  t.innerHTML = foldAsgRows(normOs(legacyVars(html))).replace(/Late follow-up|Tindak lanjut terlambat|lateFollowup/g, (m) => (m === 'Late follow-up' ? 'Overdue' : m === 'Tindak lanjut terlambat' ? 'Terlambat' : 'overdue')).replace(/data-order="1\.5"/g, 'data-order="1"').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|To do|Perlu dikerjakan|My Tasks|Team Tasks|Tugas Saya|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));   // AS-01 (2026-12-01): the links of the Analytics insights to the tabs Overdue and Follow-ups of Activities now read My Tasks (the tabs are part of it)
   // AS-03 (2026-12-01): the status Late follow-up is the oracle's Overdue (the first replace, and its sort value 1.5, back to 1).   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
   foldRmMoney(t.content);
@@ -359,10 +359,13 @@ export function canon(html: string): string {
 }
 
 /** AS-01, AS-03, AS-04 (2026-12-01): the words of the Activities status in a text compared with the oracle: Late follow-up is the oracle's Overdue, and the links to the tabs Overdue, Follow-ups and Team Tasks of Activities read My Tasks. Applied to both sides. */
-export const normAs = (s: string): string => normOs(s).replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));
+export const normAs = (s: string): string => normOs(s).replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|To do|Perlu dikerjakan|My Tasks|Team Tasks|Tugas Saya|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));
 
 /** OS-01 (2026-12-01): there is no Assigned status. The words of the app (the Analytics KPI and stage are Started, and the texts that said New, Assigned or In Progress say New or In Progress) are put in the prototype's words, and the status Assigned of the prototype is read as In Progress (the oracle seed gives those opportunities that status, tests/unit/setup/oracleSeed.ts). Applied to both sides. */
 export const normOs = (s: string): string => s
+  .replace(/Tab: To do/g, 'Tab: Activities').replace(/Tab: Perlu dikerjakan/g, 'Tab: Aktivitas')
+  .replace(/My Tasks|Team Tasks/g, 'Activities').replace(/Tugas Saya|Tugas Tim/g, 'Aktivitas')   // AS-04 (2026-12-01): the menu Activities is My Tasks (Team Tasks for the Branch Manager)
+  .replace(/\d+ tasks to do/g, '0 activities due now').replace(/\d+ tugas yang perlu dikerjakan/g, '0 aktivitas jatuh tempo saat ini').replace(/\d+ activities due now/g, '0 activities due now').replace(/\d+ aktivitas jatuh tempo saat ini/g, '0 aktivitas jatuh tempo saat ini')   // the count on the menu is not the oracle's (AS-02)
   .replace(/<option value="assigned">[^<]*<\/option>/g, '')
   .replace(/now Assigned\./g, 'now In Progress.').replace(/berstatus Ditugaskan\./g, 'berstatus Berjalan.')   // the filter of the status has no Assigned
   .replace(/Opportunities started/g, 'Opportunities assigned').replace(/Peluang dimulai/g, 'Peluang ditugaskan')

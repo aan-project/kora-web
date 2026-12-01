@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.195.0
+checked: 2.196.0
 ---
 **Take Action** turns an opportunity into a planned contact.
 
@@ -15,7 +15,7 @@ Take Action is a drawer with **three steps**; the steps are on the left and you 
 2. **Schedule**: choose the **date and time** (it must be today or later) and the **duration** (30 minutes for a call, 60 for a meeting; change it if you need). Under the fields you see your day: the activities you already have and, if the customer already has one, that too. If the time overlaps, a warning tells you what it overlaps and offers the next free time. It is only a warning: you can still save. Here you also choose who it is **assigned to**.
 3. **Review**: check the action, the channel, the time and the person; the pencil next to a line takes you back to its step. Add **notes** if you wish, then press **Confirm Action**.
 
-Kora creates an **activity** and the opportunity becomes **In Progress**. You will find the activity in **Activities**.
+Kora creates an **activity** and the opportunity becomes **In Progress**. You will find the activity in **My Tasks**, in the group **To do**. An opportunity has only one open activity: press Take Action again and the drawer is **Change next step**, filled with that activity; saving changes it, nothing new is created.
 
 If the opportunity already has an execution request that is waiting, Take Action is closed until you resend or cancel the request. See [Execution requests](help:rm-execution).
 
@@ -25,4 +25,4 @@ When a customer has answered you at least three times in the last 12 months, Kor
 
 **Certifications**: you may only offer the products you hold the certification for. Your certifications come from the staff data of Core Banking and show on your profile card. If the RM chosen in Take Action does not hold the certification of the product, Kora warns you and suggests an RM who does. You can still save, but it is better to hand the opportunity over.
 
-**Week view**: in Activities, the toggle at the top right of the page switches between the table and your week. The week shows only your own planned activities, Monday to Sunday, on one time axis; two that overlap are drawn side by side in warning colours. Use the arrows for another week and click an activity to open its opportunity.
+**Week view**: in My Tasks, the toggle at the top right of the page switches between the table and your week. The week shows only your own planned activities, Monday to Sunday, on one time axis; two that overlap are drawn side by side in warning colours. Use the arrows for another week and click an activity to open its opportunity.

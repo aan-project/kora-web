@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.195.0
+checked: 2.196.0
 ---
 **Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
 
@@ -15,7 +15,7 @@ Take Action adalah drawer dengan **tiga langkah**; langkahnya ada di kiri dan An
 2. **Jadwal**: pilih **tanggal dan jam** (harus hari ini atau sesudahnya) dan **durasi** (30 menit untuk telepon, 60 untuk pertemuan; ubah bila perlu). Di bawah kolom itu Anda melihat hari Anda: aktivitas yang sudah ada dan, bila nasabah sudah punya jadwal, jadwal itu juga. Bila waktunya bertabrakan, peringatan menyebut apa yang bertabrakan dan menawarkan jam kosong berikutnya. Itu hanya peringatan: Anda tetap dapat menyimpan. Di sini Anda juga memilih **ditugaskan kepada** siapa.
 3. **Tinjau**: periksa aksi, channel, waktu, dan orangnya; pensil di samping sebuah baris membawa Anda kembali ke langkahnya. Tambahkan **catatan** bila perlu, lalu tekan **Confirm Action**.
 
-Kora membuat sebuah **aktivitas** dan opportunity menjadi **In Progress**. Aktivitasnya ada di **Activities**.
+Kora membuat sebuah **aktivitas** dan opportunity menjadi **In Progress**. Aktivitasnya ada di **Tugas Saya**, pada kelompok **Perlu dikerjakan**. Satu opportunity hanya punya satu aktivitas terbuka: tekan Take Action lagi dan drawer-nya menjadi **Ubah langkah berikutnya**, terisi dari aktivitas itu; menyimpannya mengubah aktivitas tersebut, tidak ada yang baru dibuat.
 
 Bila opportunity sudah punya permintaan eksekusi yang menunggu, Take Action ditutup sampai Anda mengirim ulang atau membatalkan permintaan itu. Lihat [Permintaan eksekusi](help:rm-execution).
 
@@ -25,4 +25,4 @@ Bila nasabah sudah menanggapi Anda minimal tiga kali dalam 12 bulan terakhir, Ko
 
 **Sertifikasi**: Anda hanya boleh menawarkan produk yang sertifikasinya Anda miliki. Sertifikasi Anda berasal dari data staf Core Banking dan tampil di kartu profil Anda. Bila RM yang dipilih di Take Action tidak memegang sertifikasi produknya, Kora memperingatkan dan menyarankan RM yang memilikinya. Anda tetap bisa menyimpan, tetapi lebih baik peluangnya diserahkan.
 
-**Tampilan minggu**: di Activities, tombol di kanan atas halaman berpindah antara tabel dan minggu Anda. Minggu hanya menampilkan aktivitas terjadwal Anda sendiri, Senin sampai Minggu, pada satu sumbu waktu; dua aktivitas yang bertumpuk digambar berdampingan dengan warna peringatan. Pakai panah untuk minggu lain dan klik aktivitas untuk membuka peluangnya.
+**Tampilan minggu**: di Tugas Saya, tombol di kanan atas halaman berpindah antara tabel dan minggu Anda. Minggu hanya menampilkan aktivitas terjadwal Anda sendiri, Senin sampai Minggu, pada satu sumbu waktu; dua aktivitas yang bertumpuk digambar berdampingan dengan warna peringatan. Pakai panah untuk minggu lain dan klik aktivitas untuk membuka peluangnya.

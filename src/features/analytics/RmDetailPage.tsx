@@ -123,7 +123,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
       </>
       : tab === 'opportunities' ? list(t('nav.opportunities'), <ListTable id="rm-opps" rows={active} rowKey={(o) => o.id} first={oFirst} cols={oCols} minW={640} rpp={5} />)
         : tab === 'customers' ? list(t('nav.customers'), <ListTable id="rm-custs" rows={custs} rowKey={(c) => c.id} first={cFirst} cols={cCols} minW={560} rpp={5} />)
-          : <PlainSection title={t('nav.activities')} body={<Card title="" flush body={acts.length ? <><div className="tl">{actList.shown.map((a) => {
+          : <PlainSection title={t('act.entity')} body={<Card title="" flush body={acts.length ? <><div className="tl">{actList.shown.map((a) => {
             const o = D.OPPS[a.oi]!, cu = D.CUS.find((c) => c.id === o.cid), out = D.OUTS.find((x) => x.aid === a.id);
             return (<div className="ti" key={a.id}>
               <div className="tc"><span className="fw6">{dfmt(a.due, lang)}</span><AStBadge st={aBadge(a)} size="sm" /></div>

@@ -1,4 +1,5 @@
 // The `activities` route: page head, the "simulated permission restriction" banner of the shell, and the list.
+import { navKey } from '../../domain/roles/nav';
 import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
@@ -13,7 +14,7 @@ export function ActListHead({ role, actdeny, actions }: { role: string; actdeny:
   const { t } = usePrefs();
   return (
     <>
-      <PageHeader crumbs={[['#/home', t('nav.home')], ['#/activities', t('nav.activities')]]} title={t('nav.activities')} sub={t('act.sub.' + role)} actions={actions} />
+      <PageHeader crumbs={[['#/home', t('nav.home')], ['#/activities', t(navKey('activities', role))]]} title={t(navKey('activities', role))} sub={t('act.sub.' + role)} actions={actions} />
       {actdeny ? <Alert intent="warning" text={t('perm.denied')} /> : null}
     </>);
 }
