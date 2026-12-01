@@ -7,10 +7,10 @@ import type { Activity, Opportunity } from '../data/types.ts';
 import { srActionCount } from '../rules/list.ts';
 import type { SrRule } from '../rules/model.ts';
 
-/** Items awaiting action per menu (prototype navCount): new/assigned opportunities and the open and follow-up activities (the card My Tasks of the Activities page, AS-02), within the role's scope. */
+/** Items awaiting action per menu (prototype navCount): new/assigned opportunities and the activities that are not done (open, follow-up and overdue: the card My Tasks of the Activities page, AS-02), within the role's scope. */
 export function navCount(k: string, role: RoleKey, sessName: string | null, opps: readonly Opportunity[], acts: readonly Activity[], rules: readonly SrRule[] = []): number {
   if (k === 'opportunities') return opps.filter((o) => inScope(role, o.rm, sessName) && (o.status === 'new' || o.status === 'assigned')).length;
-  if (k === 'activities') return acts.filter((a) => inScope(role, a.rm, sessName) && (aStatus(a) === 'open' || aStatus(a) === 'followup')).length;
+  if (k === 'activities') return acts.filter((a) => inScope(role, a.rm, sessName) && aStatus(a) !== 'done').length;
   if (k === 'rules') return srActionCount(rules, role, sessName ?? '');   // rule AC-03: Signal rules that wait for the person
   return 0;
 }

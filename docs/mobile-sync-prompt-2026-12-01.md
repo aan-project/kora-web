@@ -1,0 +1,44 @@
+# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.194.0, 2026-12-01)
+
+Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web`, branch `main` setelah DS 2.194.0 dimerge (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-04`, `HM-04`, `HM-05`, `PC-06`).
+
+```text
+Tugas: samakan Kora Apps (mobile) dengan Kora web terbaru. Kora web adalah sumber kebenaran; jangan mengubah web.
+Jawab dalam bahasa Indonesia, ringkas. Teks UI harus ada dalam Bahasa Inggris dan Indonesia, tampilan terang dan gelap.
+
+LANGKAH 0 (jangan ubah kode dulu)
+Baca aturan web di repo kora-web, file docs/design-system/rules-register.md: AS-01, AS-02, AS-03, AS-04 (Activities), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
+
+A. ACTIVITIES (wajib, keputusan owner 2026-12-01)
+1. Satu kelompok untuk semua yang masih butuh tindakan RM, bernama "My Tasks" (ID: "Tugas Saya"): setiap aktivitas yang BELUM selesai, yaitu Open, Follow-up DAN Overdue. Overdue masuk karena masih butuh tindakan RM.
+2. Untuk Branch Manager (peran yang melihat timnya) kelompok yang sama bernama "Team Tasks" (ID: "Tugas Tim"). RM dan Administrator tetap "My Tasks". Hanya namanya yang beda, bukan hitungannya.
+3. Kartu statistik di atas daftar hanya tiga: Total, My Tasks (atau Team Tasks), Completed. Kartu dan tab "Follow-ups" dan "Overdue" dihapus. Persentase tiap kartu = jumlahnya terhadap Total, jadi My Tasks + Completed = Total. Menekan kartu menyaring daftar; menekan lagi (atau Total) menampilkan semua. Tab atau link lama yang bilang "fu" atau "over" membuka My Tasks.
+4. Angka di badge menu Activities (navigasi bawah atau menu) = jumlah My Tasks dalam cakupan peran (RM: miliknya; Branch Manager: timnya), BUKAN lagi hanya yang jatuh tempo hari ini.
+5. Status yang tertulis di tiap baris (badge, dua bahasa):
+   - Open ("Open" / "Terbuka")
+   - Follow-up ("Follow-up" / "Tindak lanjut")
+   - Overdue ("Overdue" / "Terlambat"): aktivitas Open yang tanggalnya sudah lewat.
+   - Late follow-up ("Late follow-up" / "Tindak lanjut terlambat"): aktivitas Follow-up yang tanggalnya sudah lewat.
+   - Completed ("Completed" / "Selesai")
+   Overdue dan Late follow-up sama-sama warna bahaya (merah). Status dihitung dari state dan tanggal setiap kali layar dibuka, tidak disimpan: belum selesai dan tanggal < hari ini berarti terlambat (jatuh tempo HARI INI belum terlambat). Urutan kolom status: Overdue, Late follow-up, Open, Follow-up, Completed.
+6. Status yang sama dipakai di mana pun status aktivitas tampil (daftar, detail opportunity, halaman RM, riwayat engagement customer, daftar overdue Branch Manager, ekspor). Hitungan "overdue" di Analytics dan Home tidak dipecah: follow-up yang terlambat tetap dihitung overdue di sana.
+7. KPI Home RM ("Actions due", "Follow-ups") dan statistik profil TIDAK diubah oleh aturan ini; biarkan seperti sekarang dan tanyakan ke owner jika mobile punya hitungan yang bentrok.
+
+Angka uji (data demo RM Andi Wijaya): Open 3, Follow-up 1, Overdue 2, Completed 2. Hasil yang benar: Total 8, My Tasks 6, Completed 2, badge menu 6, dan 6 + 2 = 8. Dengan satu aktivitas Follow-up yang tanggalnya lewat, baris itu bertuliskan "Late follow-up" tetapi tetap dihitung di My Tasks.
+
+B. HOME (kerjakan hanya jika layar Home mobile punya padanannya; tanya owner bila ragu)
+1. HM-04: hero Home semua peran (RM, Branch Manager, Administrator) berupa satu kartu putih dengan sapaan, ringkasan, tombol, dan SATU chart area bertumpuk "peluang terbuka per prioritas per minggu" (High merah, Medium kuning, Low abu-abu; pilihan periode 4W, 12W bawaan, 6M). Tanpa maskot dan tanpa kartu di samping (Next Best Action, Customers to re-engage dan sejenisnya dihapus dari hero). Cakupan chart: RM milik sendiri, Branch Manager timnya, Administrator semua tim. Titik terakhir chart = jumlah peluang aktif cakupan itu.
+2. HM-05: tanggal hari ini ditulis lengkap (hari, tanggal, bulan, tahun, bahasa pengguna, contoh "Sabtu, 22 November 2026") sebagai chip kecil di atas sapaan.
+
+C. KARTU PROFIL RM (PC-06, hanya jika mobile punya kartu profil)
+Kartu profil seorang RM (yang boleh dilihat tim, dan oleh RM sendiri) menampilkan: kiri avatar, nama, jabatan, NIK, Role, Branch, Team (Status hanya untuk Administrator); kanan atau di bawahnya (di layar sempit ditumpuk) judul "Certifications" dan satu item per sertifikasi: ikon, nama singkat (WAPERD, SBN, AAJI), keterangan (Mutual fund agent, Government bond seller, Insurance agent), baris Status (badge Active hijau atau Expired abu-abu) dan baris "Valid until" (ID: "Berlaku sampai") dengan tanggalnya. Labelnya "Valid until", bukan "Active date".
+
+D. TIDAK PERLU DIIKUTI (khusus web)
+Sel Activity dan Opportunity yang dipotong di tengah di tabel (TB-33), tombol Table/Week, lebar kolom, kartu profil dua kolom di desktop (cukup versi yang sesuai layar mobile).
+
+SELESAI JIKA
+- Tabel perbedaan dari langkah 0 sudah ditunjukkan dan disetujui.
+- Poin A (dan B, C yang relevan) terpasang di EN dan ID, terang dan gelap.
+- Angka uji di atas cocok, termasuk badge menu.
+- Tes yang ada lulus; tes lama yang menyebut hitungan terpisah Open dan Follow-up diperbarui MENGIKUTI aturan baru (jangan melonggarkan tes supaya lulus), dan jawaban menyebut tes mana yang berubah dan kenapa.
+```

@@ -309,9 +309,10 @@ function foldRmMoney(root: ParentNode) {
 
 // DS 2.156 (HM-04, owner 2026-11-22): the hero of the RM Home is a white card with a chart where the oracle has the card with the mascot; that card is left out on both sides (the rest of the hero, the two cards on its right, is still compared; the card is guarded in tests/unit/rules/homechart.rules.test.tsx).
 /** HM-04 (2026-11-23): the hero of every role is a card with a chart and nothing beside it; the oracle's hero (mascot card plus side cards) is not compared. */
-/** AS-01 (2026-12-01): the cards My Tasks (open + follow-up) and Follow-ups of the Activities page are not the oracle's (open only, and a card for the follow-ups); both are left out on both sides, the other cards (Total, Completed, Overdue) are still compared. Guarded in tests/unit/rules/mytasks.rules.test.tsx. */
+/** AS-01 (2026-12-01): the cards My Tasks (everything not done), Follow-ups and Overdue of the Activities page are not the oracle's (open only, and a card each for the follow-ups and the overdue); both are left out on both sides, the other cards (Total, Completed, Overdue) are still compared. Guarded in tests/unit/rules/mytasks.rules.test.tsx. */
 function maskActStats(root: ParentNode): void {
-  root.querySelectorAll('.stats > button.stat, .stats > .stat').forEach((b) => { const l = b.querySelector('.l')?.textContent?.trim() ?? ''; if (['My Tasks', 'Follow-ups', 'Tugas Saya', 'Tindak Lanjut'].includes(l)) b.remove(); });
+  if (!root.querySelector('#atbl, #aq')) return;   // only on the Activities page: Analytics has stat cards named Overdue too
+  root.querySelectorAll('.stats > button.stat, .stats > .stat').forEach((b) => { const l = b.querySelector('.l')?.textContent?.trim() ?? ''; if (['My Tasks', 'Team Tasks', 'Follow-ups', 'Overdue', 'Tugas Saya', 'Tugas Tim', 'Tindak Lanjut', 'Terlambat'].includes(l)) b.remove(); });
 }
 /** TB-33 (2026-11-23): the cells Activity and Opportunity of the Activities table are cut in the middle (a `.tcl` with the `.mid` markup); the oracle has the plain text, so the cut markup is folded back to the text, and the conflict badge back to the title line. */
 function maskActCells(root: ParentNode): void {
@@ -330,7 +331,8 @@ function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero'
 
 export function canon(html: string): string {
   const t = document.createElement('template');
-  t.innerHTML = legacyVars(html);   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  t.innerHTML = legacyVars(html).replace(/Late follow-up|Tindak lanjut terlambat|lateFollowup/g, (m) => (m === 'Late follow-up' ? 'Overdue' : m === 'Tindak lanjut terlambat' ? 'Terlambat' : 'overdue')).replace(/data-order="1\.5"/g, 'data-order="1"').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));   // AS-01 (2026-12-01): the links of the Analytics insights to the tabs Overdue and Follow-ups of Activities now read My Tasks (the tabs are part of it)
+  // AS-03 (2026-12-01): the status Late follow-up is the oracle's Overdue (the first replace, and its sort value 1.5, back to 1).   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
   foldRmMoney(t.content);
   foldKpiIcon(t.content);
@@ -355,3 +357,6 @@ export function canon(html: string): string {
   maskRecSwitches(t.content);
   return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }
+
+/** AS-01, AS-03, AS-04 (2026-12-01): the words of the Activities status in a text compared with the oracle: Late follow-up is the oracle's Overdue, and the links to the tabs Overdue, Follow-ups and Team Tasks of Activities read My Tasks. Applied to both sides. */
+export const normAs = (s: string): string => s.replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));

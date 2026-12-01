@@ -12,6 +12,7 @@ import { IconTile } from '../../design-system/components/Hints';
 import { Meter } from '../../design-system/components/States';
 import { KPI } from '../../design-system/components/Widgets';
 import { CHI } from '../../domain/badgeMaps';
+import { aBadge } from '../../domain/activities/list.ts';
 import { aStatus } from '../../domain/data/derive.ts';
 import { agoLabel, dueLabel, oTitle } from '../../domain/data/format.ts';
 import type { HomeData } from '../../domain/home/data.ts';
@@ -68,7 +69,7 @@ export function SupHome({ name, hour, lang, dateLabel, data, flags, perms, role,
     const o = S.OPPS[a.oi];
     return (
       <div className="li" key={a.id}><IconTile icon={CHI[a.ch]} intent={CHINT[a.ch] || 'info'} /><div className="m"><span className="t">{aTitle(a, lang)} <span className="mut">· <CustomerName name={cusName(S.CUS, o.cid)} id={o.cid} /></span></span><span className="mut"><UserName name={a.rm} /> · {oTitle(o, lang)}</span></div>
-        <div className="x"><AStBadge st="overdue" size="sm" /><span className="mut">{dueLabel(a.due, lang)}</span></div><LinkButton icon="chevron_right" href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size="sm" aria={t('tbl.view')} title={t('tbl.view')} /></div>
+        <div className="x"><AStBadge st={aBadge(a)} size="sm" /><span className="mut">{dueLabel(a.due, lang)}</span></div><LinkButton icon="chevron_right" href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size="sm" aria={t('tbl.view')} title={t('tbl.view')} /></div>
     );
   });
   const ovc = <Card title={t('sh.over')} flush body={part ? <StateErr code="error" size="sm" onAction={onRetry} /> : ol.length ? <>{ol}</> : <div className="li mut">{t('sh.noOver')}</div>} actions={<Button label={t('home.viewAll')} type="link" size="sm" onClick={() => onRemGo?.('over')} />} />;

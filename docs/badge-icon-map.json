@@ -96,6 +96,15 @@
      "noIcon": "tidak",
      "decision": null,
      "decided": "owner 2026-10-26: first option"
+    },
+    {
+     "value": "lateFollowup",
+     "label": "Late follow-up",
+     "intent": "danger",
+     "why": "a follow-up whose date has passed; the same danger as Overdue, the name says which one it was (owner 2026-12-01)",
+     "noIcon": "tidak",
+     "decision": null,
+     "decided": "owner 2026-12-01"
     }
    ]
   },

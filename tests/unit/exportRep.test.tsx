@@ -1,4 +1,5 @@
 // M9 slice 9.4: the Reports export equals the prototype's (baseline/golden/export-rep.json, tools/m9_capture_exportrep.py): defaults, sections, issues, the built dataset and the Export drawer.
+import { normAs } from './helpers/canon';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/export-rep.json';
@@ -17,7 +18,7 @@ const HD = createHomeData();
 const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { role: string; lang: string; sc: string[]; fmt: string | null; name: string | null; file: string | null; cols: string[] | null; touched: boolean; err: string; busy: boolean; done: { file: string; bytes: number; n: number } | null; res: any }
 const cases = golden.cases as unknown as Case[];
-const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
+const stable = (v: unknown): string => normAs(JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x)));
 const plain = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const snap = (E: ExpReq) => ({ kind: E.kind, scope: E.scope, mode: E.mode, fmt: E.fmt, cols: [...E.cols], secs: E.secs ? [...E.secs] : null, related: E.related, name: E.name, file: E.file });
 const noop = () => undefined;

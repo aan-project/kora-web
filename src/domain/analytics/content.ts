@@ -1,5 +1,6 @@
 // Shared report / analytics content (prototype "shared report/analytics content"): the same structured parts feed the HTML preview, PDF, XLSX, CSV and JSON.
 import { fill } from '../../i18n/fill.ts';
+import { normTab, tasksKey } from '../activities/list.ts';
 import { aStatus } from '../data/derive.ts';
 import { scAny } from '../../scenarios/model';
 import { PERF_CFG } from './period.ts';
@@ -38,7 +39,7 @@ export function linkTxt(env: PerfEnv, l: FLink | null): string {
   const t = tOf(env);
   if (!l) return '';
   return l.to === 'opps' ? t('nav.opportunities') + (l.sf ? ' › ' + t('pm.sf.' + l.sf + 'S') : l.type ? ' › ' + t('type.' + l.type) : '')
-    : l.to === 'acts' ? t('nav.activities') + ' › ' + t('act.tab.' + (l.tab || 'tasks'))
+    : l.to === 'acts' ? t('nav.activities') + ' › ' + t(normTab(l.tab || 'tasks') === 'tasks' ? tasksKey(env.role) : 'act.tab.' + normTab(l.tab || 'tasks'))
     : l.to === 'cust' ? t('nav.customers') + ' › ' + l.seg
     : t('nav.analytics') + (l.ch ? ' › ' + t('ch.' + l.ch) : '');
 }

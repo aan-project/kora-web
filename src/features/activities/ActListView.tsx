@@ -15,7 +15,7 @@ import { AStBadge } from '../../design-system/components/DomainBadges';
 import { Pagination } from '../../design-system/components/Pagination';
 import { AlertAction, EmptyState, LoadingState } from '../../design-system/components/States';
 import { StatCards } from '../../design-system/components/Widgets';
-import { ACH, ACOLS, actStatItems, aConf, aFc, AORD, aStatus, type ActListEnv, type ActListState } from '../../domain/activities';
+import { ABORD, ACH, ACOLS, actStatItems, aBadge, aConf, aFc, type ActListEnv, type ActListState } from '../../domain/activities';
 import { dAdd, TODAY } from '../../domain/data/dates.ts';
 import { actSpan, overlap } from '../../domain/schedule/schedule';
 import { dfmt, dueLabel, oTitle } from '../../domain/data/format.ts';
@@ -118,13 +118,13 @@ export function ActListView(p: ActListViewProps) {
             </tr></thead>
             <tbody>
               {shown.map((a) => {
-                const o = env.opps[a.oi]!, c = cus(a), x = aStatus(a), done = a.state === 'done';
+                const o = env.opps[a.oi]!, c = cus(a), xb = aBadge(a), done = a.state === 'done';
                 const cell: Record<string, ReactNode> = {
                   cust: <td data-order={c.name.toLowerCase()}><CustomerName name={c.name} id={c.id} />{team ? <div className="mut"><UserName name={a.rm} /></div> : null}</td>,
                   opp: <td data-order={oTitle(o, lang)}><div className="tcl"><span><LinkButton label={midText(oTitle(o, lang))} title={oTitle(o, lang)} href={'#/opportunities/' + o.id} type="link" size={tsz} /></span></div><div className="mut">{o.id}</div></td>,
                   ch: <td data-order={a.ch}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></td>,
                   due: <td data-order={a.due + 'T' + (a.at || '00:00')}>{dueLabel(a.due, lang)}<div className="mut">{dfmt(a.due, lang)}{a.at ? ' · ' + a.at : ''}</div></td>,
-                  status: <td data-order={AORD[x]}><AStBadge st={x} size={tsz} /></td>,
+                  status: <td data-order={ABORD[xb]}><AStBadge st={xb} size={tsz} /></td>,
                 };
                 return (
                   <tr key={a.id} className={p.fresh?.includes(a.id) ? 'mo-new' : undefined}>
@@ -144,6 +144,6 @@ export function ActListView(p: ActListViewProps) {
         <Pagination total={all.length} start={pg.start} shown={pg.rows.length} pages={pg.pages} page={pg.page} rpp={A.rpp} size={size} onPage={X.onPage} onRpp={X.onRpp} />
       </>);
   }
-  const stats = ok && base.length ? <StatCards items={actStatItems(base, A).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => X.onStat(k.slice(2))} /> : null;
+  const stats = ok && base.length ? <StatCards items={actStatItems(base, A, p.role).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => X.onStat(k.slice(2))} /> : null;
   return <>{stats}<Card body={<>{tb}{alerts}{body}</>} /></>;
 }

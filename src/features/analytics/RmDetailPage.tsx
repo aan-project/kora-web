@@ -22,6 +22,7 @@ import type { PerfEnv } from '../../domain/analytics/perf.ts';
 import { badgeFor, badgeProps } from '../../domain/badgeIcons';
 import { CHI } from '../../domain/badgeMaps.ts';
 import { certItems } from '../../domain/certs/certs.ts';
+import { aBadge } from '../../domain/activities/list.ts';
 import { aStatus, isActive } from '../../domain/data/derive.ts';
 import { dueLabel, idr, oTitle } from '../../domain/data/format.ts';
 import { aTitle } from '../../domain/home/util.ts';
@@ -125,7 +126,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
           : <PlainSection title={t('nav.activities')} body={<Card title="" flush body={acts.length ? <><div className="tl">{actList.shown.map((a) => {
             const o = D.OPPS[a.oi]!, cu = D.CUS.find((c) => c.id === o.cid), out = D.OUTS.find((x) => x.aid === a.id);
             return (<div className="ti" key={a.id}>
-              <div className="tc"><span className="fw6">{dfmt(a.due, lang)}</span><AStBadge st={aStatus(a)} size="sm" /></div>
+              <div className="tc"><span className="fw6">{dfmt(a.due, lang)}</span><AStBadge st={aBadge(a)} size="sm" /></div>
               <span className="tdot"><Icon name={CHI[a.ch]!} /></span>
               <div className="tc"><div className="t" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{aTitle(a, lang)}</div><div className="mut">{cu ? cu.name + ' · ' : ''}{oTitle(o, lang)}</div>
                 <div className="rw"><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} />{out ? <OutBadge k={out.key} size="sm" /> : <span className="mut">{t('en.out')}: —</span>}<span className="mut">{a.at}</span></div></div>
