@@ -6,7 +6,7 @@ import golden from '../../baseline/golden/opp-detail.json';
 import { PrefsProvider } from '../../src/app/providers/PrefsProvider';
 import { DetailBranch, OppDetailHead } from '../../src/features/opportunities/OppDetailPage';
 import type { RoleKey } from '../../src/domain/roles/roles';
-import { canon } from './helpers/canon';
+import { sameCanon } from './helpers/canon';
 import { inScope } from '../../src/domain/roles/access';
 import { NAMES, renderDetailCase, type DetailCase } from './helpers/oppDetailFixture';
 
@@ -16,7 +16,7 @@ describe('golden provenance', () => { it('oracle, no page errors, nothing logged
 
 describe('markup equals detailView()', () => {
   for (const c of golden.cases as unknown as (DetailCase & { html: string })[]) {
-    it(`${c.name} ${c.oid} [${c.role} ${c.lang} ${c.tab}${c.lt === 'kyc' ? ' kyc' : ''}${c.bar ? ' bar' : ''} ${c.fx.join('+')}]`, () => { expect(canon(renderDetailCase(c))).toBe(canon(c.html)); });
+    it(`${c.name} ${c.oid} [${c.role} ${c.lang} ${c.tab}${c.lt === 'kyc' ? ' kyc' : ''}${c.bar ? ' bar' : ''} ${c.fx.join('+')}]`, () => { sameCanon(renderDetailCase(c), c.html); });
   }
 });
 
@@ -25,7 +25,7 @@ describe('state branches equal detailView()', () => {
     it(`${s.kind} ${s.err ?? ''} ${s.lang}`, () => {
       localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: s.lang }));
       const el = <DetailBranch id={s.oid} role="rm" status={s.kind === 'loading' ? 'loading' : s.kind === 'error' ? 'error' : 'ok'} err={s.err ?? ''} found={false} shown={false} view={null} />;
-      expect(canon(renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>))).toBe(canon(s.html));
+      sameCanon(renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>), s.html);
     });
   }
 });
@@ -35,7 +35,7 @@ describe('page head equals pageHead(\'opportunities/<id>\')', () => {
     it(`${h.role} ${h.lang} actdeny=${h.actdeny}`, () => {
       localStorage.setItem('kora.react.prefs', JSON.stringify({ lang: h.lang }));
       const html = renderToStaticMarkup(<PrefsProvider><OppDetailHead id="OPP-0001" shown={inScope(h.role as RoleKey, 'Andi Wijaya', NAMES[h.role]!)} role={h.role as RoleKey} actdeny={h.actdeny} onBack={() => undefined} /></PrefsProvider>);
-      expect(canon(html)).toBe(canon(h.html));
+      sameCanon(html, h.html);
     });
   }
 });

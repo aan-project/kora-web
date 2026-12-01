@@ -5,14 +5,14 @@ import { describe, expect, it } from 'vitest';
 import { dictionaries } from '../../src/i18n';
 
 const EN = dictionaries.en as Record<string, string>, ID = dictionaries.id as Record<string, string>;
-const STATUSES = ['new', 'assigned', 'in_progress', 'completed', 'dismissed', 'expired'] as const;
+const STATUSES = ['new', 'in_progress', 'completed', 'dismissed', 'expired'] as const;   // no Assigned since 2026-12-01 (OS-01)
 
 describe('os.* is the opportunity status dictionary', () => {
-  it('English', () => { expect(STATUSES.map((s) => EN['os.' + s])).toEqual(['New', 'Assigned', 'In Progress', 'Completed', 'Dismissed', 'Expired']); });
-  it('Indonesian', () => { expect(STATUSES.map((s) => ID['os.' + s])).toEqual(['Baru', 'Ditugaskan', 'Berjalan', 'Selesai', 'Diabaikan', 'Kedaluwarsa']); });
+  it('English', () => { expect(STATUSES.map((s) => EN['os.' + s])).toEqual(['New', 'In Progress', 'Completed', 'Dismissed', 'Expired']); });
+  it('Indonesian', () => { expect(STATUSES.map((s) => ID['os.' + s])).toEqual(['Baru', 'Berjalan', 'Selesai', 'Diabaikan', 'Kedaluwarsa']); });
   it('older aliases of the same statuses say the same thing (st.new / st.done / st.progress, funnel stage pm.fs.asg)', () => {
     for (const d of [EN, ID]) {
-      expect(d['st.new']).toBe(d['os.new']); expect(d['st.done']).toBe(d['os.completed']); expect(d['st.progress']).toBe(d['os.in_progress']); expect(d['pm.fs.asg']).toBe(d['os.assigned']);
+      expect(d['st.new']).toBe(d['os.new']); expect(d['st.done']).toBe(d['os.completed']); expect(d['st.progress']).toBe(d['os.in_progress']); expect(d['os.assigned']).toBeUndefined(); expect(d['pm.fs.asg']).toBe(d === EN ? 'Started' : 'Dimulai');   // OS-01: the funnel stage that was Assigned is Started
     }
   });
   it('no other dictionary text spells the status "In progress" as a label with different capitals', () => {

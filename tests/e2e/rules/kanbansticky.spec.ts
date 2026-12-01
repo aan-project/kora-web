@@ -24,7 +24,7 @@ for (const v of VPS) {
       expect(a.lanes.every((h) => h >= a.sh - 16), 'a lane is as tall as the tallest lane, not as tall as the board').toBe(true);
       await page.evaluate(() => { (document.querySelector('.kb') as HTMLElement).scrollTop = 600; }); await page.waitForTimeout(250);
       const b = await m();
-      expect(b.heads.length).toBe(6); for (const h of b.heads) expect(Math.abs(h - b.top), 'a lane header stays at the top of the board').toBeLessThanOrEqual(1.5);
+      expect(b.heads.length).toBe(5); for (const h of b.heads) expect(Math.abs(h - b.top), 'a lane header stays at the top of the board').toBeLessThanOrEqual(1.5);
       await page.evaluate(() => { const kb = document.querySelector('.kb') as HTMLElement; kb.scrollTop = kb.scrollHeight; }); await page.waitForTimeout(250);
       for (const h of (await m()).heads) expect(Math.abs(h - b.top), 'also at the end of the board').toBeLessThanOrEqual(1.5);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll of the page').toBe(true);

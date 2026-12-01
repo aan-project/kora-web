@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/home-rm.json';
 import { createSeed } from '../../src/domain/data';
 import { rmHomeSets, trendWeeks } from '../../src/domain/home/rmHome';
-import { canon } from './helpers/canon';
+import { sameCanon } from './helpers/canon';
 import { chartOptions, flagsOf, renderRm } from './helpers/rmFixture';
 
 beforeEach(() => { localStorage.clear(); });
@@ -14,7 +14,7 @@ describe('golden provenance', () => { it('oracle and no page errors', () => { ex
 
 describe('markup equals homeView()', () => {
   for (const c of golden.cases) {
-    it(`${c.name} (${c.lang})`, () => { expect(canon(renderRm(c.lang as 'en' | 'id', c.fx))).toBe(canon(c.html)); });
+    it(`${c.name} (${c.lang})`, () => { sameCanon(renderRm(c.lang as 'en' | 'id', c.fx), c.html); });
   }
 });
 

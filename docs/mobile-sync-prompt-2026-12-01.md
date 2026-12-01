@@ -1,4 +1,4 @@
-# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.194.0, 2026-12-01)
+# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.195.0, 2026-12-01)
 
 Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web`, branch `main` setelah DS 2.194.0 dimerge (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-04`, `HM-04`, `HM-05`, `PC-06`).
 
@@ -7,7 +7,7 @@ Tugas: samakan Kora Apps (mobile) dengan Kora web terbaru. Kora web adalah sumbe
 Jawab dalam bahasa Indonesia, ringkas. Teks UI harus ada dalam Bahasa Inggris dan Indonesia, tampilan terang dan gelap.
 
 LANGKAH 0 (jangan ubah kode dulu)
-Baca aturan web di repo kora-web, file docs/design-system/rules-register.md: AS-01, AS-02, AS-03, AS-04 (Activities), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
+Baca aturan web di repo kora-web, file docs/design-system/rules-register.md: AS-01 sampai AS-04 (Activities), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
 
 A. ACTIVITIES (wajib, keputusan owner 2026-12-01)
 1. Satu kelompok untuk semua yang masih butuh tindakan RM, bernama "My Tasks" (ID: "Tugas Saya"): setiap aktivitas yang BELUM selesai, yaitu Open, Follow-up DAN Overdue. Overdue masuk karena masih butuh tindakan RM.
@@ -32,6 +32,11 @@ B. HOME (kerjakan hanya jika layar Home mobile punya padanannya; tanya owner bil
 
 C. KARTU PROFIL RM (PC-06, hanya jika mobile punya kartu profil)
 Kartu profil seorang RM (yang boleh dilihat tim, dan oleh RM sendiri) menampilkan: kiri avatar, nama, jabatan, NIK, Role, Branch, Team (Status hanya untuk Administrator); kanan atau di bawahnya (di layar sempit ditumpuk) judul "Certifications" dan satu item per sertifikasi: ikon, nama singkat (WAPERD, SBN, AAJI), keterangan (Mutual fund agent, Government bond seller, Insurance agent), baris Status (badge Active hijau atau Expired abu-abu) dan baris "Valid until" (ID: "Berlaku sampai") dengan tanggalnya. Labelnya "Valid until", bukan "Active date".
+
+E. STATUS PELUANG DAN TAKE ACTION (OS-01, OS-02, OS-03, keputusan owner 2026-12-01; DS 2.195.0)
+1. Tidak ada status "Assigned". Status peluang: New, In Progress, Completed, Dismissed, Expired. Setiap customer sudah punya RM, jadi peluang dari rule langsung milik RM pemilik customer dan berstatus New sampai RM bertindak (Take Action atau mencatat hasil menjadikannya In Progress). Penugasan ulang oleh Branch Manager atau Admin hanya mengganti pemilik (aktivitas terbuka ikut), TIDAK mengubah status. Data lama berstatus Assigned dibaca New. Papan Kanban lima kolom. Hitungan di menu Opportunities = peluang New. Di Analytics, KPI "Opportunities assigned" menjadi "Opportunities started" (ID: "Peluang dimulai") dan tahap funnel "Assigned" menjadi "Started" ("Dimulai"); artinya porsi peluang yang sudah keluar dari New.
+2. Satu peluang punya paling banyak SATU aktivitas terbuka (open atau follow-up). Take Action pada peluang yang sudah punya aktivitas terbuka menjadi "Change next step" (ID: "Ubah langkah berikutnya"): form terisi dari aktivitas itu (kanal, tanggal dan jam, teks, catatan, rekomendasi), dan menyimpan MENGUBAH aktivitas yang sama (id sama), tidak membuat yang baru, dan peluang tetap In Progress. Pesan sukses: "Next step changed" / "Langkah berikutnya diubah". Perubahan dicatat satu entri log ("Changed the next step", dari tanggal dan kanal lama ke yang baru). Peluang tanpa aktivitas terbuka (semua sudah selesai) tetap membuat aktivitas baru. Error "duplikat kanal yang sama" tidak ada lagi.
+3. Peluang yang aktivitas terbukanya bertanggal SETELAH hari ini dianggap menunggu aktivitas itu: tidak muncul di daftar "yang perlu RM sekarang" (daftar peluang prioritas di Home RM dan sejenisnya) sampai harinya tiba atau aktivitasnya terlambat, lalu muncul lagi. Di kartu peluang (Kanban atau kartu lain) tampilkan "Next step: 8 Des · Meeting" di tempat tanggal jatuh tempo peluang. Jumlah peluang aktif dan tabel peluang tidak berubah.
 
 D. TIDAK PERLU DIIKUTI (khusus web)
 Sel Activity dan Opportunity yang dipotong di tengah di tabel (TB-33), tombol Table/Week, lebar kolom, kartu profil dua kolom di desktop (cukup versi yang sesuai layar mobile).

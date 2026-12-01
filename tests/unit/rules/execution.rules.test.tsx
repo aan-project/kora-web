@@ -45,7 +45,7 @@ describe('[XR-01] customer agreed makes a request; the opportunity stays in prog
   });
   it('[XR-01] saving the outcome "agreed" does not complete the opportunity; the RM cancels with a reason only while it is not confirmed', () => {
     const D = createSeed(), A = D.ACTS.find((x) => x.state !== 'done')!, o = D.OPPS[A.oi]!;
-    const O = { ...outPick(initOut(A.id), 'agreed', o.product), outcome: 'agreed' }; const ef = outEffect(O, A, { ...o, status: 'assigned' }, D.ACTS, D.OUTS);
+    const O = { ...outPick(initOut(A.id), 'agreed', o.product), outcome: 'agreed' }; const ef = outEffect(O, A, { ...o, status: 'new' }, D.ACTS, D.OUTS);
     expect(ef.status).toBe('in_progress'); expect(ef.out.key).toBe('agreed'); expect(ef.out.amt).toBe(0);
     const a = mk(); const s = xrDeliver(a.st, a.req.id, { route: ROUTE_DEFAULT.mf, lang: 'en', today: '2026-10-05', by: 'x' }).st;
     expect(xrCancel(s, a.req.id, '  ', '2026-10-06', 'x').reqs[0]!.status).toBe('sent');

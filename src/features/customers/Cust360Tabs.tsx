@@ -232,7 +232,7 @@ export function SignalsTab({ x, st, onTabRetry, rxEnv, perms, onTake }: { x: Tab
   const order = (r: (typeof rows)[number]) => (r.act ? 2 : r.o ? 1 : 0);
   rows.sort((a, b) => order(b) - order(a) || (RANKS[b.o?.pri ?? ''] ?? 0) - (RANKS[a.o?.pri ?? ''] ?? 0) || b.s.date.localeCompare(a.s.date));
   const nAct = rows.filter((r) => r.act).length, anyActive = cActiveOf(c, D.OPPS).length > 0, many = rows.length >= 4;
-  const nNew = rows.filter((r) => r.act && ['new', 'assigned'].includes(r.o!.status)).length;   // active and not started yet
+  const nNew = rows.filter((r) => r.act && r.o!.status === 'new').length;   // active and not started yet
   const shown = rows.filter((r) => flt === 'all' || (flt === 'act' ? r.act : !r.o));
   const kpi = <div className="sgk"><KPI icon="sensors" slot="kpiCard" label={t('sg.k1')} n={rows.length} note={t('sg.k1n')} /><KPI icon="lightbulb" slot="kpiCard" label={t('sg.k2')} n={nAct} note={t('sg.k2n')} intent="brand" /><KPI icon="notifications_active" slot="kpiCard" label={t('sg.k3')} n={nNew} note={t('sg.k3n')} intent={nNew ? 'warning' : 'neutral'} /></div>;
   const list = shown.map(({ s, o, act }, i) => (

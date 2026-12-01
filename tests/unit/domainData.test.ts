@@ -10,7 +10,8 @@ const S = createSeed();
 describe('seed records equal the oracle', () => {
   it('today, RMs and team', () => { expect(TODAY).toBe(g.today); expect([...RMS]).toEqual(g.rms); expect(TEAM).toEqual(g.team); });
   it.each([['CUS', 'cus'], ['OPPS', 'opps'], ['TXN', 'txn'], ['ENG', 'eng']] as const)('%s (value for value)', (k, gk) => {
-    expect(S[k]).toEqual(g[gk]);
+    // OS-01 (2026-12-01): the opportunities the oracle has as Assigned are In Progress in the parity data (tests/unit/setup/oracleSeed.ts)
+    expect(k === 'OPPS' ? S[k].map((o) => ({ ...o })) : S[k]).toEqual(k === 'OPPS' ? (g[gk] as { status: string }[]).map((o) => (o.status === 'assigned' ? { ...o, status: 'in_progress' } : o)) : g[gk]);
   });
   // The oracle's RX engine adds `recIds` / `exp` to two completed activities and their outcomes at load (slice 6.2 reproduces that);
   // the base records must equal the oracle without those two fields.
@@ -25,7 +26,7 @@ describe('seed records equal the oracle', () => {
     const a = createSeed(), b = createSeed();
     expect(a).toEqual(b);
     a.OPPS[0].status = 'completed'; a.ACTS.pop();
-    expect(b.OPPS[0].status).toBe('assigned'); expect(b.ACTS).toHaveLength(11); expect(createSeed().OPPS[0].status).toBe('assigned');
+    expect(b.OPPS[0].status).toBe('in_progress'); expect(b.ACTS).toHaveLength(11); expect(createSeed().OPPS[0].status).toBe('in_progress');
   });
 });
 
@@ -53,7 +54,7 @@ describe('helpers equal the oracle', () => {
     expect(S.OPPS.map(isActive)).toEqual(g.derived.isActive);
     expect(S.ACTS.map(aStatus)).toEqual(g.derived.aStatus);
     expect(S.ACTS.map(isDueNow)).toEqual(g.derived.isDueNow);
-    expect(RANK).toEqual(g.derived.rank); expect(SORD).toEqual(g.derived.sord);
+    expect(RANK).toEqual(g.derived.rank); expect(SORD).toEqual({ new: 1, in_progress: 2, completed: 3, dismissed: 4, expired: 5 });   // OS-01: the prototype's order without Assigned (it was New, Assigned, In Progress, ...)
   });
   it('date helpers', () => {
     g.dates.add.forEach(([n, s]) => expect(dAdd(n as number)).toBe(s));

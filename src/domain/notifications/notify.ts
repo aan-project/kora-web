@@ -81,8 +81,8 @@ export function ntBuild(c: NtCtx): Notif[] {
   }
   if (c.role === 'rm') {
     const mine = c.opps.filter((o) => o.rm === c.name);
-    for (const o of mine.filter((x) => (x.status === 'new' || x.status === 'assigned') && recent(x.created)).sort((a, b) => (a.created < b.created ? 1 : -1)).slice(0, CAP)) add({ id: `assigned:${o.id}`, kind: 'assigned', at: o.created, dest: '#/opportunities/' + o.id, a: { id: o.id, product: o.product } });
-    for (const o of mine.filter((x) => ['new', 'assigned', 'in_progress'].includes(x.status) && days(x.expiry, c.today) >= 0 && days(x.expiry, c.today) <= 3).sort((a, b) => (a.expiry < b.expiry ? -1 : 1)).slice(0, CAP)) add({ id: `expiring:${o.id}:${o.expiry}`, kind: 'expiring', at: c.today, dest: '#/opportunities/' + o.id, a: { id: o.id, product: o.product, d: days(o.expiry, c.today) } });
+    for (const o of mine.filter((x) => x.status === 'new' && recent(x.created)).sort((a, b) => (a.created < b.created ? 1 : -1)).slice(0, CAP)) add({ id: `assigned:${o.id}`, kind: 'assigned', at: o.created, dest: '#/opportunities/' + o.id, a: { id: o.id, product: o.product } });
+    for (const o of mine.filter((x) => ['new', 'in_progress'].includes(x.status) && days(x.expiry, c.today) >= 0 && days(x.expiry, c.today) <= 3).sort((a, b) => (a.expiry < b.expiry ? -1 : 1)).slice(0, CAP)) add({ id: `expiring:${o.id}:${o.expiry}`, kind: 'expiring', at: c.today, dest: '#/opportunities/' + o.id, a: { id: o.id, product: o.product, d: days(o.expiry, c.today) } });
     const open = c.acts.filter((a) => a.rm === c.name && a.state !== 'done');
     const late = open.filter((a) => days(a.due, c.today) < 0), now = open.filter((a) => days(a.due, c.today) === 0);
     if (late.length) add({ id: `overdue:${c.today}:${late.length}`, kind: 'overdue', at: c.today, dest: '#/activities', a: { n: late.length } });

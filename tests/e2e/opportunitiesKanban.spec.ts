@@ -7,8 +7,8 @@ import { pickIfAsked, takeConfirm, takeStep } from './helpers/take';
 
 const gold = JSON.parse(readFileSync('baseline/golden/route-role-matrix.json', 'utf8')).matrix as Record<string, Record<string, { result: string; pageAllowed?: boolean }>>;
 delete (gold as Record<string, unknown>).mkt; for (const rows of Object.values(gold)) for (const k of Object.keys(rows as Record<string, unknown>)) if (k.startsWith('marketing')) delete (rows as Record<string, unknown>)[k];   // Marketing was removed (2026-11-20)
-const STAGES = ['New', 'Assigned', 'In Progress', 'Completed', 'Dismissed', 'Expired'];
-const KEYS = ['new', 'assigned', 'in_progress', 'completed', 'dismissed', 'expired'];
+const STAGES = ['New', 'In Progress', 'Completed', 'Dismissed', 'Expired'];   // no Assigned since 2026-12-01 (OS-01)
+const KEYS = ['new', 'in_progress', 'completed', 'dismissed', 'expired'];
 
 async function signIn(page: Page, user: string) {
   await page.goto('/#/home');
@@ -33,7 +33,7 @@ const tableIds = async (page: Page) => {   // every row, page by page (25 per pa
   }
   return out.sort(); };
 
-test('rm: six columns in order, default view, cards without score or checkboxes', async ({ page }) => {
+test('rm: five columns in order, default view, cards without score or checkboxes', async ({ page }) => {
   await openList(page, 'andi.wijaya');
   await expect(page.locator('#otbl')).toHaveCount(0);
   expect(await page.$$eval('section.kbl', (els) => els.map((e) => e.getAttribute('aria-label')))).toEqual(STAGES);
@@ -78,7 +78,7 @@ test('a filter from the drawer changes the cards', async ({ page }) => {
 test('Dismiss moves the card to the Dismissed column', async ({ page }) => {
   await openList(page, 'andi.wijaya');
   const before = await laneCounts(page);
-  const card = page.locator('section[data-col="new"] .kbk, section[data-col="assigned"] .kbk, section[data-col="in_progress"] .kbk').first();
+  const card = page.locator('section[data-col="new"] .kbk, section[data-col="in_progress"] .kbk').first();
   const id = await card.getAttribute('data-id');
   await card.getByRole('button', { name: 'More actions' }).click();
   await expect(page.getByRole('menu').getByRole('button')).toHaveCount(2); // Export, Dismiss
@@ -87,7 +87,7 @@ test('Dismiss moves the card to the Dismissed column', async ({ page }) => {
   await dw.locator('select[aria-label="Reason"]').selectOption('declined'); await dw.getByRole('button', { name: 'Dismiss', exact: true }).click();
   await expect(page.locator('.toast')).toContainText('dismissed');
   await expect(page.locator(`section[data-col="dismissed"] .kbk[data-id="${id}"]`)).toHaveCount(1);
-  expect((await laneCounts(page))[4]).toBe(before[4]! + 1);
+  expect((await laneCounts(page))[3]).toBe(before[3]! + 1);   // lanes: New, In Progress, Completed, Dismissed, Expired
 });
 
 test('Take Action on a card opens the Take drawer, and confirming moves the card on', async ({ page }) => {
@@ -132,7 +132,7 @@ for (const [role, user] of Object.entries({ rm: 'andi.wijaya', sup: 'yohanes.set
     const bad: string[] = [];
     page.on('pageerror', (e) => bad.push(String(e)));
     page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') bad.push(m.text()); });
-    await expect(page.locator('section.kbl')).toHaveCount(6);
+    await expect(page.locator('section.kbl')).toHaveCount(5);
     await showTable(page); await showKanban(page);
     expect(bad).toEqual([]);
   });
@@ -141,7 +141,7 @@ for (const [role, user] of Object.entries({ rm: 'andi.wijaya', sup: 'yohanes.set
 test('the whole card is the View action: no View button, click / Enter / Space open the detail, More and Take Action do not', async ({ page }) => {
   await openList(page, 'andi.wijaya');
   await expect(page.locator('.kbk').getByRole('link', { name: 'View' })).toHaveCount(0); await expect(page.locator('.kbk').getByRole('button', { name: 'View', exact: true })).toHaveCount(0);
-  const card = page.locator('section[data-col="new"] .kbk, section[data-col="assigned"] .kbk, section[data-col="in_progress"] .kbk').first();
+  const card = page.locator('section[data-col="new"] .kbk, section[data-col="in_progress"] .kbk').first();
   const id = (await card.getAttribute('data-id'))!;
   expect(await card.evaluate((e) => getComputedStyle(e).cursor)).toBe('pointer');
   await card.getByRole('button', { name: 'More actions' }).click();                       // the More menu opens, the page stays on the list

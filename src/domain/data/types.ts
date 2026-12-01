@@ -4,7 +4,7 @@ export type CustStage = 'new' | 'progress' | 'done';
 export type Channel = 'phone' | 'whatsapp' | 'email' | 'meeting';
 export type OppType = 'investment' | 'maturity' | 'inactivity' | 'retention' | 'campaign';
 export type Priority = 'high' | 'medium' | 'low';
-export type OppStatus = 'new' | 'assigned' | 'in_progress' | 'completed' | 'dismissed' | 'expired';
+export type OppStatus = 'new' | 'in_progress' | 'completed' | 'dismissed' | 'expired';
 export type ActState = 'open' | 'followup' | 'done';
 
 export interface Customer { id: string; name: string; seg: Segment; risk: Risk; aum: number; ten: number; rm: string; last: string; st: CustStage; age: number; status: 'active' | 'inactive'; since: string }

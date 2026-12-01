@@ -56,7 +56,7 @@ describe('the daily run: what it evaluates and what it makes', () => {
   it('[RN-03] the owner is the RM of the customer; an active opportunity of the same type is skipped; the cooldown is per customer and rule (30 days, the rule value wins)', () => {
     const { D } = data(), rules = srSeed(), s = fullRun(D, rules), rm = new Map(D.CUS.map((c) => [c.id, c.rm]));
     D.OPPS.filter((o) => o.src).forEach((o) => expect(o.rm).toBe(rm.get(o.cid)));
-    const seed = createSeed(), activeOf = (c: string, t: string) => seed.OPPS.some((o) => o.cid === c && o.type === t && ['new', 'assigned', 'in_progress'].includes(o.status));
+    const seed = createSeed(), activeOf = (c: string, t: string) => seed.OPPS.some((o) => o.cid === c && o.type === t && ['new', 'in_progress'].includes(o.status));
     s.signals.forEach((g) => expect(activeOf(g.cid, g.type), g.id).toBe(false));
     const one = srSeed().filter((r) => r.id === 'SRL-001'), base = runDaily(input({ rules: one, d: { ...data().d, OPPS: data().d.OPPS.filter((o) => o.type !== 'investment') } }));
     expect(base.signals.length).toBeGreaterThan(0);
@@ -135,7 +135,7 @@ describe('the daily run: what it evaluates and what it makes', () => {
     const fresh = createSeed(); runHydrate(fresh, a.state); fresh.OPPS.filter((o) => was.has(o.id) && !o.src).forEach((o) => expect(o.status).toBe('expired'));
     expect(fresh.OPPS.length).toBe(createSeed().OPPS.length + s.opps.length);
     const back = runReset(); expect(back.kind).toBe('reset'); expect(back.state).toEqual(emptyRunState()); expect(back.state.today).toBe(BASE_TODAY);
-    expect([...was.values()].every((w) => ['new', 'assigned', 'in_progress'].includes(w))).toBe(true);        // what Reset restores was active
+    expect([...was.values()].every((w) => ['new', 'in_progress'].includes(w))).toBe(true);        // what Reset restores was active
   });
 
   it('[RN-10] the state is one json with a schema version: version 1 is read, an older shape is upgraded, a newer or damaged value is ignored', () => {

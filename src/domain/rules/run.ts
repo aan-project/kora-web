@@ -135,7 +135,7 @@ function extPass(inp: RunInput, d: SrData, cfg: RunConfig, date: string, cands: 
     if (xsAge(ev, date) > X.stale) { sum.stale++; eat(ev.id, 'stale'); continue; }   // XS-06
     const c = cus.get(ev.cid); if (!c) { sum.unknown++; eat(ev.id, 'unknown'); continue; }
     const type = m.oppType; batch.add(key);
-    if (d.OPPS.some((o) => o.cid === c.id && o.type === type && ['new', 'assigned', 'in_progress'].includes(o.status))) { sum.skipped++; eat(ev.id, 'active'); continue; }
+    if (d.OPPS.some((o) => o.cid === c.id && o.type === type && ['new', 'in_progress'].includes(o.status))) { sum.skipped++; eat(ev.id, 'active'); continue; }
     if (inp.signals.some((s) => s.rule === m.key && s.cid === c.id && dayN(date) - dayN(s.date) < cfg.cool)) { sum.skipped++; eat(ev.id, 'cooldown'); continue; }
     const fk = xsFactKey(type), k = c.id + '|' + type, x = cands.get(k) ?? { c, type, F: fk && ev.n !== undefined ? { [fk]: ev.n } : {}, sigs: [], ex: [] };
     x.ex.push({ ev, m }); cands.set(k, x);
@@ -163,7 +163,7 @@ function compute(inp: RunInput): RunOut {
     for (const row of ev.rows) {
       const c = row.c, type = rule.type as OppType;
       const inst = row.ent?.id, at = inst ? { ent: inst } : {};   // rule PE-07: the key of a scoped rule has the instance as its third part
-      if (d.OPPS.some((o) => o.cid === c.id && o.type === type && ['new', 'assigned', 'in_progress'].includes(o.status))) { r.skippedActive++; skippedActive.push({ rule: rule.id, cid: c.id, type, ...at }); continue; }   // RN-03
+      if (d.OPPS.some((o) => o.cid === c.id && o.type === type && ['new', 'in_progress'].includes(o.status))) { r.skippedActive++; skippedActive.push({ rule: rule.id, cid: c.id, type, ...at }); continue; }   // RN-03
       if (inp.signals.some((s) => s.rule === rule.id && s.cid === c.id && (s.ent ?? '') === (inst ?? '') && dayN(date) - dayN(s.date) < cool)) { r.skippedCooldown++; skippedCooldown.push({ rule: rule.id, cid: c.id, type, ...at }); continue; }
       const k = c.id + '|' + type, x = cands.get(k) ?? { c, type, F: row.F, sigs: [], ex: [] };
       x.sigs.push({ rule, F: row.F, ...(row.ent ? { ent: row.ent } : {}) }); cands.set(k, x);

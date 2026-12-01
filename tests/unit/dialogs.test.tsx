@@ -9,7 +9,7 @@ import type { RoleKey } from '../../src/domain/roles/roles';
 import { translate } from '../../src/i18n';
 import { fill } from '../../src/i18n/fill';
 import { dfmt } from '../../src/lib/dateFormat';
-import { canon } from './helpers/canon';
+import { sameCanon } from './helpers/canon';
 import { actdenyOf, allFx, dlgData, permOfKind, renderDlg, withOutcome, type DlgCase } from './helpers/dialogsFixture';
 
 const cases = golden.cases as unknown as DlgCase[];
@@ -23,7 +23,7 @@ describe('golden provenance', () => { it('oracle, no page errors', () => { expec
 
 describe('markup equals the prototype', () => {
   for (const c of cases.filter((x) => x.html && !conv(x))) {
-    it(name(c), () => { expect(canon(renderDlg(c, dlgData(c), formOf(c)))).toBe(canon(c.html!)); });
+    it(name(c), () => { sameCanon(renderDlg(c, dlgData(c), formOf(c)), c.html!); });
   }
 });
 
@@ -33,7 +33,7 @@ describe('markup after the save equals the prototype', () => {
       let HD = dlgData(c), f = (c.kind === 'asg' ? c.after!.asg : c.kind === 'dis' ? c.after!.dis : c.kind === 'rsc' ? c.after!.rsc : c.after!.out) as OutForm;
       if (c.kind === 'out' && c.after!.out!.done) HD = withOutcome(HD, formOf(c) as OutForm);
       if (c.kind === 'out') f = c.after!.out!;
-      expect(canon(renderDlg(c, HD, f))).toBe(canon(c.html1!));
+      sameCanon(renderDlg(c, HD, f), c.html1!);
     });
   }
 });
@@ -68,13 +68,13 @@ describe('save flows', () => {
         if (!G.rm) { expect(a.asg!.touched).toBe(true); expect(a.open).toBe(true); return; }
         const r = asgApply(G, D.OPPS, D.ACTS);
         if (r.err) { expect(a.asg!.err).toBe(r.err); expect(a.open).toBe(true); return; }
-        expect(r.opps.map((o) => [o.id, o.rm, o.status])).toEqual(a.opps); expect(r.acts.map((x) => [x.id, x.rm, x.state])).toEqual(a.acts);
+        expect(r.opps.map((o) => [o.id, o.rm, o.status])).toEqual((a.opps as unknown as [string, string, string][]).map(([id, rm, st]) => [id, rm, st === 'assigned' ? D.OPPS.find((o) => o.id === id)!.status : st]));   // OS-01 (2026-12-01): assigning changes the owner only, the status stays (the prototype made New opportunities Assigned; its Assigned ones are In Progress here) expect(r.acts.map((x) => [x.id, x.rm, x.state])).toEqual(a.acts);
         expect(a.toast).toBe(fill(t(c, 'asg.done'), { n: r.n, rm: G.rm })); expect(a.open).toBe(false);
       } else if (c.kind === 'dis') {
         const Dm = c.dis0!;
         if (!Dm.reason) { expect(a.dis!.touched).toBe(true); expect(a.open).toBe(true); return; }
         const r = disApply(Dm, D.OPPS);
-        expect(r.opps.map((o) => [o.id, o.status, o.dismissReason ?? null])).toEqual(a.opps); expect(a.toast).toBe(fill(t(c, 'dis.done'), { n: r.n })); expect(a.open).toBe(false);
+        expect(r.opps.map((o) => [o.id, o.status, o.dismissReason ?? null])).toEqual((a.opps as unknown as [string, string, unknown][]).map(([id, st, why]) => [id, st === 'assigned' ? D.OPPS.find((o) => o.id === id)!.status : st, why]));   // OS-01: the oracle's Assigned is In Progress here expect(a.toast).toBe(fill(t(c, 'dis.done'), { n: r.n })); expect(a.open).toBe(false);
       } else {
         const R = c.rsc0!;
         if (rscErr(R)) { expect(a.rsc!.touched).toBe(true); expect(a.open).toBe(true); return; }

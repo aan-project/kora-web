@@ -331,7 +331,7 @@ function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero'
 
 export function canon(html: string): string {
   const t = document.createElement('template');
-  t.innerHTML = legacyVars(html).replace(/Late follow-up|Tindak lanjut terlambat|lateFollowup/g, (m) => (m === 'Late follow-up' ? 'Overdue' : m === 'Tindak lanjut terlambat' ? 'Terlambat' : 'overdue')).replace(/data-order="1\.5"/g, 'data-order="1"').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));   // AS-01 (2026-12-01): the links of the Analytics insights to the tabs Overdue and Follow-ups of Activities now read My Tasks (the tabs are part of it)
+  t.innerHTML = foldAsgRows(normOs(legacyVars(html))).replace(/Late follow-up|Tindak lanjut terlambat|lateFollowup/g, (m) => (m === 'Late follow-up' ? 'Overdue' : m === 'Tindak lanjut terlambat' ? 'Terlambat' : 'overdue')).replace(/data-order="1\.5"/g, 'data-order="1"').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));   // AS-01 (2026-12-01): the links of the Analytics insights to the tabs Overdue and Follow-ups of Activities now read My Tasks (the tabs are part of it)
   // AS-03 (2026-12-01): the status Late follow-up is the oracle's Overdue (the first replace, and its sort value 1.5, back to 1).   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
   foldApproval(t.content);
   foldRmMoney(t.content);
@@ -355,8 +355,59 @@ export function canon(html: string): string {
   maskActCells(t.content);
   maskActStats(t.content);
   maskRecSwitches(t.content);
-  return legacyApproval(Array.from(t.content.childNodes).map(walk).join(''));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
+  return normOsPost(legacyApproval(Array.from(t.content.childNodes).map(walk).join('')));   // the words of the approval flow and of Branch Manager are read back last, so the notes are still found by their current text
 }
 
 /** AS-01, AS-03, AS-04 (2026-12-01): the words of the Activities status in a text compared with the oracle: Late follow-up is the oracle's Overdue, and the links to the tabs Overdue, Follow-ups and Team Tasks of Activities read My Tasks. Applied to both sides. */
-export const normAs = (s: string): string => s.replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));
+export const normAs = (s: string): string => normOs(s).replace(/Team Tasks/g, 'My Tasks').replace(/Tugas Tim/g, 'Tugas Saya').replace(/Late follow-up/g, 'Overdue').replace(/Tindak lanjut terlambat/g, 'Terlambat').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|Team Tasks|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));
+
+/** OS-01 (2026-12-01): there is no Assigned status. The words of the app (the Analytics KPI and stage are Started, and the texts that said New, Assigned or In Progress say New or In Progress) are put in the prototype's words, and the status Assigned of the prototype is read as In Progress (the oracle seed gives those opportunities that status, tests/unit/setup/oracleSeed.ts). Applied to both sides. */
+export const normOs = (s: string): string => s
+  .replace(/<option value="assigned">[^<]*<\/option>/g, '')
+  .replace(/now Assigned\./g, 'now In Progress.').replace(/berstatus Ditugaskan\./g, 'berstatus Berjalan.')   // the filter of the status has no Assigned
+  .replace(/Opportunities started/g, 'Opportunities assigned').replace(/Peluang dimulai/g, 'Peluang ditugaskan')
+  .replace(/Detected → Started →/g, 'Detected → Assigned →').replace(/Terdeteksi → Dimulai →/g, 'Terdeteksi → Ditugaskan →')
+  .replace(/currently New or In Progress\./g, 'currently New, Assigned or In Progress.').replace(/saat ini Baru atau Berjalan\./g, 'saat ini Baru, Ditugaskan, atau Berjalan.')
+  .replace(/high-priority, started and activity-coverage/g, 'high-priority, assigned and activity-coverage').replace(/prioritas tinggi, dimulai, dan cakupan/g, 'prioritas tinggi, penugasan, dan cakupan')
+  .replace(/>Started</g, '>Assigned<').replace(/"Started"/g, '"Assigned"').replace(/>Dimulai</g, '>Ditugaskan<').replace(/"Dimulai"/g, '"Ditugaskan"')
+  .replace(/>Assigned</g, '>In Progress<').replace(/"Assigned"/g, '"In Progress"').replace(/>Ditugaskan</g, '>Berjalan<').replace(/"Ditugaskan"/g, '"Berjalan"');
+
+/** OS-01 (2026-12-01): a list of the prototype that counts the opportunities by status has a row Assigned next to In Progress; the app has no Assigned, so the oracle's row is added to In Progress and dropped. Applied to both sides (the app's lists have no such row). */
+export function foldAsg<T>(v: T): T {
+  if (Array.isArray(v)) {
+    const a = v.map((x) => foldAsg(x)) as unknown[], isK = (x: unknown, k: string): x is Record<string, unknown> => !!x && typeof x === 'object' && (x as { k?: unknown }).k === k;
+    const as = a.find((x) => isK(x, 'assigned')), ip = a.find((x) => isK(x, 'in_progress'));
+    if (as && ip && typeof as.n === 'number' && typeof ip.n === 'number') { ip.n += as.n; return a.filter((x) => x !== as) as unknown as T; }
+    const out: unknown[] = [];   // rows [label, n] of the same status next to each other (the oracle's Assigned, read as In Progress, and its In Progress): one row, the sum
+    for (const x of a) { const l = out[out.length - 1]; const num = (z: unknown): z is number | string => typeof z === 'number' || (typeof z === 'string' && /^\d+$/.test(z));
+      if (Array.isArray(x) && Array.isArray(l) && x.length === 2 && l.length === 2 && num(x[1]) && num(l[1]) && typeof x[1] === typeof l[1] && x[0] === l[0] && (x[0] === 'In Progress' || x[0] === 'Berjalan')) l[1] = typeof l[1] === 'number' ? l[1] + (x[1] as number) : String(Number(l[1]) + Number(x[1])); else out.push(x); }
+    return out as unknown as T;
+  }
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, foldAsg(x)])) as T;
+  return v;
+}
+
+/** Like `expect(canon(a)).toBe(canon(b))`, and when they differ the message shows where (the first difference with its surroundings), so a long page is not read by eye. */
+export function sameCanon(a: string, b: string): void {
+  const x = canon(a), y = canon(b); if (x === y) return;
+  let k = 0; while (k < Math.min(x.length, y.length) && x[k] === y[k]) k++;
+  throw new Error(`differs at ${k}:\n GOT:  ${x.slice(Math.max(0, k - 100), k + 160)}\n WANT: ${y.slice(Math.max(0, k - 100), k + 160)}`);
+}
+
+/** OS-01: two table rows In Progress next to each other (the prototype's Assigned, read as In Progress, and its In Progress) are one row with the sum. */
+export const foldAsgRows = (h: string): string => h.replace(/(<tr><td[^>]*>(?:In Progress|Berjalan)<\/td><td[^>]*>)(\d+)(<\/td><\/tr>)<tr><td[^>]*>(?:In Progress|Berjalan)<\/td><td[^>]*>(\d+)<\/td><\/tr>/g, (_m, a: string, n: string, c: string, m2: string) => a + String(Number(n) + Number(m2)) + c);
+
+/** OS-01, applied to the canonical page (after the markup is folded): the colour and the icon of the prototype's Assigned are those of In Progress, and the count Need action (the opportunities not started) is not compared, the oracle's Assigned ones are In Progress here. */
+export const normOsPost = (s: string): string => s
+  .replace(/i-cyan">(In Progress|Berjalan)</g, 'i-purple">$1<').replace(/assignment_ind<\/span>(In Progress|Berjalan)/g, 'autorenew</span>$1')
+  .replace(/(<span class="l">(?:Need action|Perlu tindakan)<\/span><span class="n">)\d+/g, '$1X');
+
+/** OS-01: the chart of the opportunities by status of the prototype has a column Assigned (and its colour); the app has none, so the column is added to In Progress and dropped. */
+export function foldAsgChart<T>(o: T): T {
+  const c = JSON.parse(JSON.stringify(o)) as { xaxis?: { categories?: string[] }; series?: { data: number[] }[]; colors?: string[] };
+  const cats = c.xaxis?.categories, ia = cats ? cats.findIndex((x) => x === 'Assigned' || x === 'Ditugaskan') : -1, ip = cats ? cats.findIndex((x) => x === 'In Progress' || x === 'Berjalan') : -1;
+  if (!cats || ia < 0 || ip < 0) return c as unknown as T;
+  c.series?.forEach((s) => { s.data[ip] = (s.data[ip] ?? 0) + (s.data[ia] ?? 0); s.data.splice(ia, 1); });
+  cats.splice(ia, 1); if (c.colors && c.colors.length > ia) c.colors.splice(ia, 1);
+  return c as unknown as T;
+}

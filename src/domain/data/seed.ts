@@ -81,10 +81,12 @@ const PRODS = ['Fixed Income', 'Mutual Fund', 'Time Deposit', 'Equity Fund'];
 const TTYPES = ['subscription', 'redemption', 'cash_in', 'cash_out'];
 const CATOF: Record<string, string> = { 'Fixed Income': 'cat.fi', 'Mutual Fund': 'cat.fund', 'Time Deposit': 'cat.dep', 'Equity Fund': 'cat.eq', Insurance: 'cat.ins', Cash: 'cat.cash' };
 
+/** Rule OS-01: what the opportunities that were Assigned in the first prototype are. The product has no Assigned status, so they are New; the parity tests with the prototype's recorded pages ask for `in_progress` (tests/unit/helpers/oracleSeed.ts), which keeps the counts the prototype had (not New, still active). */
+export const seedCfg: { assigned: 'new' | 'in_progress' } = { assigned: 'new' };
 export function createSeed(): SeedData {
   const X = extraRows(), N0 = CUS_ROWS.length;
   const CUS = [...CUS_ROWS, ...X.cus].map((r, i) => ({ id: pad('CUS', i + 1), name: r[0], seg: r[1], risk: r[2], aum: r[3], ten: r[4], rm: RMS[r[5]], last: dAdd(r[6]), st: r[7] })) as unknown as Customer[];
-  const OPPS: Opportunity[] = [...OPP_ROWS, ...X.opps].map((r, i) => ({ id: pad('OPP', i + 1), cid: CUS[i].id, type: r[0], pri: r[1], score: r[2], status: r[3], created: dAdd(r[4]), expiry: dAdd(r[5]), due: dAdd(r[6]), product: r[7], a: r[8], b: r[9], ch: r[10], rm: CUS[i].rm }) as Opportunity);
+  const OPPS: Opportunity[] = [...OPP_ROWS, ...X.opps].map((r, i) => ({ id: pad('OPP', i + 1), cid: CUS[i].id, type: r[0], pri: r[1], score: r[2], status: r[3] === 'assigned' ? seedCfg.assigned : r[3], created: dAdd(r[4]), expiry: dAdd(r[5]), due: dAdd(r[6]), product: r[7], a: r[8], b: r[9], ch: r[10], rm: CUS[i].rm }) as Opportunity);
   const ACTS: Activity[] = ACT_ROWS.map((r, i) => ({ id: pad('ACT', i + 1), oi: r[0], ch: r[1] as Channel, due: dAdd(r[2]), at: r[4], state: r[3], rm: OPPS[r[0]].rm, created: dAdd(r[2] - 2), outcome: r[5] || '', title: '', notes: '' }) as Activity);
   const OUTS: Outcome[] = [
     { id: pad('OUT', 1), aid: 'ACT-0008', oi: 9, key: 'converted', remarks: '', nextFu: '', cs: 'converted', product: 'Insurance', amt: 0.3, date: dAdd(-5) },

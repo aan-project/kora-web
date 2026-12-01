@@ -69,7 +69,7 @@ export function perfSec(env: PerfEnv, k: string, M: Model): Sec {
     { t: 'kv', rows: [[t('pm.k.actsDone'), fv(kRow('actsDone'), 'cur')], [t('pm.k.overdue'), fv(kRow('overdue'), 'cur')], [t('pm.k.uniq'), fv(kRow('uniq'), 'cur')]] }, { t: 'bars', items: B.outs.map((x) => [x.lbl, x.n, String(x.n)] as [string, number, string]) });
   if (k === 'conv') {
     const f = M.fun;
-    parts.push({ t: 'table', head: ['pm.h.stage', 'pm.h.count', 'pm.h.from', 'pm.h.drop', 'pm.h.avg'].map(t), rows: f.keys.map((s, i) => [s === 'asg' ? t('os.assigned') : t('pm.fs.' + s), f.n[i]!, i ? (f.n[i - 1] ? Math.round((f.n[i]! / f.n[i - 1]!) * 100) + '%' : '—') : '—', i ? Math.max(0, f.n[i - 1]! - f.n[i]!) : '—', f.avg[i] != null ? f.avg[i] + ' ' + t('pm.days') : i === 1 || i === 3 ? t('pm.fun.noTime') : '—']), w: [2, 1, 1.2, 1, 1.6] },
+    parts.push({ t: 'table', head: ['pm.h.stage', 'pm.h.count', 'pm.h.from', 'pm.h.drop', 'pm.h.avg'].map(t), rows: f.keys.map((s, i) => [t('pm.fs.' + s), f.n[i]!, i ? (f.n[i - 1] ? Math.round((f.n[i]! / f.n[i - 1]!) * 100) + '%' : '—') : '—', i ? Math.max(0, f.n[i - 1]! - f.n[i]!) : '—', f.avg[i] != null ? f.avg[i] + ' ' + t('pm.days') : i === 1 || i === 3 ? t('pm.fun.noTime') : '—']), w: [2, 1, 1.2, 1, 1.6] },
       { t: 'kv', rows: [[t('pm.fun.overall'), f.n[0] ? Math.round((f.n[4]! / f.n[0]) * 100) + '% (' + f.n[4] + '/' + f.n[0] + ')' : '—'], [t('pm.fun.events'), String(f.events)], [t('pm.k.value'), fv(kRow('value'), 'cur')]] }, { t: 'p', gray: true, text: t('pm.fun.note') });
     if (f.bad) parts.push({ t: 'p', b: true, text: t('pm.fun.bad') });
     parts.push({ t: 'p', gray: true, text: t('pm.fun.lim') });

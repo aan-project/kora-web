@@ -68,10 +68,13 @@ describe('save', () => {
     expect(drawer()?.textContent).toContain(T('take.doneT')); expect(drawer()?.textContent).toMatch(/ACT-\d{4}/);
     fireEvent.click(btns(document, T('take.close'))[0]!); expect(drawer()).toBeNull();
   });
-  it('the same channel twice is rejected as a duplicate (nothing else is created)', async () => {
+  it('[OS-02] Take Action again is Change next step: the open activity is changed (same id), nothing new is created and there is no duplicate error', async () => {
     const { container } = await mount('rm', { id: 'OPP-0002' }); await openTake(container); setDtv('2099-01-01T08:00'); await confirm();
-    fireEvent.click(btns(document, T('take.close'))[0]!); await openTake(container); setDtv('2099-01-02T08:00'); await confirm();
-    expect(drawer()?.textContent).toContain(T('tk.err.duplicate')); expect(drawer()?.textContent).not.toContain(T('take.doneT'));
+    const id = /ACT-\d+/.exec(drawer()?.textContent ?? '')![0];
+    fireEvent.click(btns(document, T('take.close'))[0]!); await openTake(container);
+    expect(drawer()?.getAttribute('aria-label')).toBe(T('take.titleEdit')); expect(q<HTMLInputElement>(document, '#tk-action').value.length).toBeGreaterThan(0);   // filled from the open activity
+    setDtv('2099-01-02T08:00'); goStep(2); fireEvent.click(btns(document, T('take.confirmEdit'))[0]!); await settle();
+    expect(drawer()?.textContent).not.toContain(T('tk.err.duplicate')); expect(drawer()?.textContent).toContain(T('take.doneTEdit')); expect(drawer()?.textContent).toContain(id);
   });
   it('View activity goes to the activities page', async () => {
     const { container } = await mount('rm', { id: 'OPP-0002' }); await openTake(container); setDtv('2099-01-01T08:00'); await confirm();

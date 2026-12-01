@@ -41,7 +41,7 @@ describe('which notifications an account gets', () => {
   });
   it('[NT-05] the RM: new opportunity assigned, activities due today and overdue, an opportunity about to expire; only their own records', () => {
     const k = kinds('rm'); expect(k).toEqual(expect.arrayContaining(['assigned', 'overdue', 'dueToday']));
-    const soon = D.seed.OPPS.map((o) => (o.rm === NAME.rm && o.status === 'assigned' ? { ...o, expiry: TODAY } : o));
+    const soon = D.seed.OPPS.map((o) => (o.rm === NAME.rm && o.status === 'new' ? { ...o, expiry: TODAY } : o));
     const ex = ntBuild(ctx('rm', { opps: soon })).filter((n) => n.kind === 'expiring'); expect(ex.length).toBeGreaterThan(0); expect(ex.length).toBeLessThanOrEqual(5);
     for (const n of ntBuild(ctx('rm'))) if (n.kind === 'assigned') expect(D.seed.OPPS.find((o) => o.id === String(n.a.id))!.rm).toBe(NAME.rm);
     expect(kinds('adm')).not.toEqual(expect.arrayContaining(['overdue', 'assigned']));

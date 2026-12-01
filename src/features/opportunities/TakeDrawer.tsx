@@ -53,8 +53,8 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, act
   if (T.done && doneAct) {
     const a = doneAct;
     return (
-      <Drawer title={t('take.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} />{briefMail ? <><span style={{ marginRight: 'auto' }} /><Button label={t('bf.d.viewMail')} icon="mail_outline" type="outlined" intent="neutral" onClick={onMail} /></> : null}<Button label={t('take.view')} icon="arrow_forward" onClick={onView} /></>}>
-        <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t('take.doneT')}</h3><p className="mut">{fill(t('take.doneD'), { id: T.done, st: t('os.' + o.status) })}</p>{briefMail ? <p className="mut">{fill(t('bf.t.sent'), { to: [...briefMail.to, ...briefMail.cc].join(', ') })}. {t('bf.t.sentD')}</p> : null}</div>
+      <Drawer title={t(T.editId ? 'take.titleEdit' : 'take.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} />{briefMail ? <><span style={{ marginRight: 'auto' }} /><Button label={t('bf.d.viewMail')} icon="mail_outline" type="outlined" intent="neutral" onClick={onMail} /></> : null}<Button label={t('take.view')} icon="arrow_forward" onClick={onView} /></>}>
+        <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t(T.editId ? 'take.doneTEdit' : 'take.doneT')}</h3><p className="mut">{fill(t(T.editId ? 'take.doneDEdit' : 'take.doneD'), { id: T.done, st: t('os.' + o.status) })}</p>{briefMail ? <p className="mut">{fill(t('bf.t.sent'), { to: [...briefMail.to, ...briefMail.cc].join(', ') })}. {t('bf.t.sentD')}</p> : null}</div>
         <DetailRow label={t('out.cust')}>{customer.name}</DetailRow><DetailRow label={t('take.action')}>{aTitle(a, lang)}</DetailRow><DetailRow label={t('take.chan')}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></DetailRow><DetailRow label={t('take.dt')}>{dfmt(a.due, lang) + ' · ' + a.at}</DetailRow><DetailRow label={t('take.rm')}>{a.rm}</DetailRow><DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
       </Drawer>);
   }
@@ -69,9 +69,9 @@ export function TakeDrawer({ o, customer, T, flags, rms, opps, catalog, sel, act
   const confirm = () => { if (firstBad >= 0 && firstBad !== step) setStep(firstBad); onConfirm(); };
   const edit = (n: number, what: string) => <Button icon="edit" type="transparent" intent="neutral" size="sm" aria={sx(what)} title={sx(what)} onClick={() => setStep(n)} />;
   const steps = [{ label: t('tk.s1'), sub: t('ch.' + T.ch), err: sh && bad(0) }, { label: t('tk.s2'), sub: dfmt(dt.d, lang) + ' · ' + dt.tm, err: sh && bad(1) }, { label: t('tk.s3'), err: sh && bad(2) }];
-  const foot = <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} />{step > 0 ? <Button label={t('tk.prev')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(step - 1)} /> : null}{step < LAST ? <Button label={t('tk.next')} iconRight="arrow_forward" onClick={next} /> : <Button label={T.busy ? t('take.saving') : t('take.confirm')} disabled={T.busy || !avail} onClick={confirm} />}</>;
+  const foot = <><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} />{step > 0 ? <Button label={t('tk.prev')} icon="arrow_back" type="outlined" intent="neutral" onClick={() => setStep(step - 1)} /> : null}{step < LAST ? <Button label={t('tk.next')} iconRight="arrow_forward" onClick={next} /> : <Button label={T.busy ? t('take.saving') : t(T.editId ? 'take.confirmEdit' : 'take.confirm')} disabled={T.busy || !avail} onClick={confirm} />}</>;
   return (
-    <Drawer title={t('take.title')} size="lg" back={onBack ? t('hdr.back') : ''} onBack={onBack} onClose={onClose} footer={foot}>
+    <Drawer title={t(T.editId ? 'take.titleEdit' : 'take.title')} size="lg" back={onBack ? t('hdr.back') : ''} onBack={onBack} onClose={onClose} footer={foot}>
       <DrawerSummary icon="lightbulb" title={<CustomerName name={customer.name} id={customer.id} />} sub={oTitle(o, lang)} meta={o.id} badge={<StBadge st={o.status} size="sm" />} />
       {msg ? <Alert intent="danger" text={fill(t(msg), { rm: T.rm })} extra={extra} /> : null}
       {!flags.canTakeOpp ? <Alert intent="warning" text={t('det.noAct')} /> : null}

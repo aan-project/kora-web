@@ -13,7 +13,7 @@ import type { RoleKey } from '../../src/domain/roles/roles';
 import { RXW_DEF, type RxEnv } from '../../src/domain/rx';
 import { RepCfgsDrawer, RepRunsDrawer } from '../../src/features/reports/RepDrawers';
 import { ReportsHead, ReportsView } from '../../src/features/reports/ReportsView';
-import { canon } from './helpers/canon';
+import { sameCanon } from './helpers/canon';
 
 const HD = createHomeData();
 const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
@@ -41,13 +41,13 @@ describe('Reports equals the prototype', () => {
     const r = c.res, tag = `${i} ${c.role} ${c.lang} ${c.sc.join('+')}`;
     it(`${tag} head + view`, () => {
       const env = setup(c), cf = r.cfgsC as RepCfg[], st = { cfgs: cf, runs: c.runs };
-      expect(canon(wrap(<ReportsHead />))).toBe(canon(r.head));
-      expect(canon(wrap(<ReportsView env={env} R={(r.prevC as RepPreview) ?? null} nCfgs={repCfgs(st, c.role).length} nRuns={repRuns(st, c.role).length} A={A} />))).toBe(canon(r.view));
+      sameCanon(wrap(<ReportsHead />), r.head);
+      sameCanon(wrap(<ReportsView env={env} R={(r.prevC as RepPreview) ?? null} nCfgs={repCfgs(st, c.role).length} nRuns={repRuns(st, c.role).length} A={A} />), r.view);
     });
     it(`${tag} drawers`, () => {
       const env = setup(c), cf = r.cfgsC as RepCfg[], st = { cfgs: cf, runs: c.runs };
-      expect(canon(wrap(<RepCfgsDrawer env={env} cfgs={repCfgs(st, c.role)} actions={L} />))).toBe(canon(r.cfgsD));
-      expect(canon(wrap(<RepRunsDrawer runs={repRuns(st, c.role)} onClose={noop} />))).toBe(canon(r.runsD));
+      sameCanon(wrap(<RepCfgsDrawer env={env} cfgs={repCfgs(st, c.role)} actions={L} />), r.cfgsD);
+      sameCanon(wrap(<RepRunsDrawer runs={repRuns(st, c.role)} onClose={noop} />), r.runsD);
       if (r.cfgC) {
         const I = repIssues(env, r.cfgC as RepCfg);
         expect(JSON.stringify(I, Object.keys(I).sort())).toBe(JSON.stringify(r.issues, Object.keys(r.issues).sort()));

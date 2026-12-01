@@ -16,14 +16,6 @@
      "decision": null
     },
     {
-     "value": "assigned",
-     "label": "Assigned",
-     "intent": "cyan",
-     "why": "STI_IC (Home)",
-     "noIcon": "tidak",
-     "decision": null
-    },
-    {
      "value": "in_progress",
      "label": "In Progress",
      "intent": "purple",

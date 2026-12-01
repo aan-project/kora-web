@@ -1,5 +1,5 @@
 // M9 slice 9.4: the Reports export equals the prototype's (baseline/golden/export-rep.json, tools/m9_capture_exportrep.py): defaults, sections, issues, the built dataset and the Export drawer.
-import { normAs } from './helpers/canon';
+import { foldAsg, normAs } from './helpers/canon';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/export-rep.json';
@@ -18,7 +18,7 @@ const HD = createHomeData();
 const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 interface Case { role: string; lang: string; sc: string[]; fmt: string | null; name: string | null; file: string | null; cols: string[] | null; touched: boolean; err: string; busy: boolean; done: { file: string; bytes: number; n: number } | null; res: any }
 const cases = golden.cases as unknown as Case[];
-const stable = (v: unknown): string => normAs(JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x)));
+const stable = (v: unknown): string => JSON.stringify(foldAsg(JSON.parse(normAs(JSON.stringify(v ?? null)))), (_k, x) => (x && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
 const plain = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
 const snap = (E: ExpReq) => ({ kind: E.kind, scope: E.scope, mode: E.mode, fmt: E.fmt, cols: [...E.cols], secs: E.secs ? [...E.secs] : null, related: E.related, name: E.name, file: E.file });
 const noop = () => undefined;
@@ -44,7 +44,7 @@ describe('Reports export equals the prototype', () => {
     it(`${i} ${c.role} ${c.lang} ${c.sc.join('+')} defaults, issues, build`, () => {
       const bad: string[] = [];
       const { env, R, M, ctx, rep, E } = setup(c);
-      const chk = (what: string, a: unknown, b: unknown) => { if (stable(a) !== stable(b)) bad.push(`${what}: ${stable(a).slice(0, 200)} != ${stable(b).slice(0, 200)}`); };
+      const chk = (what: string, a: unknown, b: unknown) => { if (stable(a) !== stable(b)) { const x = stable(a), y = stable(b); let k = 0; while (k < Math.min(x.length, y.length) && x[k] === y[k]) k++; bad.push(`${what} @${k}: ${x.slice(Math.max(0, k - 80), k + 120)} != ${y.slice(Math.max(0, k - 80), k + 120)}`); } };
       chk('init', snap(E), r.init); chk('scopes', expScopes(E, ctx), r.scopes); chk('fmts', expFmts(E), r.fmts); chk('secsDef', expSecs(env, E, rep), r.secsDef);
       chk('filt', ctx.filt, r.filt); chk('nrec', expRecords(E, ctx).length, r.nrec); chk('issues', plain(expIssues(E, ctx, rep)), plain(r.issues)); chk('asof', dataAsOf(env), r.asof); chk('empty', M.empty, r.M.empty);
       if (r.build !== undefined || r.buildErr) {
