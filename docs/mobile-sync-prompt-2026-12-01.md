@@ -1,13 +1,13 @@
-# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.197.0, 2026-12-01)
+# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.198.0, 2026-12-02)
 
-Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web` (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-05`, `OS-01` sampai `OS-03`, `HM-04`, `HM-05`, `PC-06`). Sampai PR DS 2.197.0 dimerge, baca dari branch `ds/tasks` (sudah memuat `ds/opp-status`); setelah itu dari `main`.
+Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web` (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-05`, `OS-01` sampai `OS-03`, `HM-04`, `HM-05`, `PC-06`). Sampai PR DS 2.198.0 dimerge, baca dari branch `ds/tasks` (sudah memuat `ds/opp-status`); setelah itu dari `main`.
 
 ```text
 Tugas: samakan Kora Apps (mobile) dengan Kora web terbaru. Kora web adalah sumber kebenaran; jangan mengubah web.
 Jawab dalam bahasa Indonesia, ringkas. Teks UI harus ada dalam Bahasa Inggris dan Indonesia, tampilan terang dan gelap.
 
 LANGKAH 0 (jangan ubah kode dulu)
-Baca aturan web di repo kora-web (branch ds/tasks sampai dimerge, lalu main), file docs/design-system/rules-register.md dan changelog docs/design-system/changelog.md (baris 2.194.0 sampai 2.197.0): AS-01 sampai AS-05 (My Tasks, To do, status, nama Task), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
+Baca aturan web di repo kora-web (branch ds/tasks sampai dimerge, lalu main), file docs/design-system/rules-register.md dan changelog docs/design-system/changelog.md (baris 2.194.0 sampai 2.198.0): AS-01 sampai AS-05 (My Tasks, To do, status, nama Task), SB-16 (urutan menu), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
 
 A. ACTIVITIES (wajib, keputusan owner 2026-12-01)
 1. Satu kelompok untuk semua yang masih butuh tindakan RM, bernama "To do" (ID: "Perlu dikerjakan"; di web nama "My Tasks" kini dipakai MENU, lihat poin 2). Isinya: setiap aktivitas yang BELUM selesai, yaitu Open, Follow-up DAN Overdue. Overdue masuk karena masih butuh tindakan RM.
@@ -43,6 +43,9 @@ E. STATUS PELUANG DAN TAKE ACTION (OS-01, OS-02, OS-03, keputusan owner 2026-12-
 
 D. TIDAK PERLU DIIKUTI (khusus web)
 Sel Activity dan Opportunity yang dipotong di tengah di tabel (TB-33), tombol Table/Week, lebar kolom, kartu profil dua kolom di desktop (cukup versi yang sesuai layar mobile).
+
+F. URUTAN MENU (SB-16, keputusan owner 2026-12-02)
+RM dan Branch Manager: Home, lalu My Tasks (Team Tasks untuk Branch Manager), Opportunities, Customers, Products & rates, Signal rules, lalu Analytics dan Reports. Administrator: Home, Rules, Data & Integration, Users & Roles, Problem reports, lalu Analytics dan Reports. Navigasi bawah menampilkan empat item pertama: Home, My Tasks, Opportunities, Customers (Administrator: Home, Rules, Data & Integration, Users & Roles). Help Center, Branding dan Design System tetap di menu pengguna. Samakan urutan tab atau menu mobile dengan ini bila mobile punya padanannya.
 
 SELESAI JIKA
 - Tabel perbedaan dari langkah 0 sudah ditunjukkan dan disetujui.
