@@ -1,13 +1,13 @@
-# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.195.0, 2026-12-01)
+# Prompt: samakan Kora Apps (mobile) dengan Kora web (DS 2.196.0, 2026-12-01)
 
-Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web`, branch `main` setelah DS 2.194.0 dimerge (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-04`, `HM-04`, `HM-05`, `PC-06`).
+Salin isi blok di bawah ke sesi yang mengerjakan Kora Apps (mobile). Sumber kebenarannya adalah Kora web, repo `aan-project/kora-web` (aturan ada di `docs/design-system/rules-register.md`, id `AS-01` sampai `AS-04`, `OS-01` sampai `OS-03`, `HM-04`, `HM-05`, `PC-06`). Sampai PR DS 2.196.0 dimerge, baca dari branch `ds/tasks` (sudah memuat `ds/opp-status`); setelah itu dari `main`.
 
 ```text
 Tugas: samakan Kora Apps (mobile) dengan Kora web terbaru. Kora web adalah sumber kebenaran; jangan mengubah web.
 Jawab dalam bahasa Indonesia, ringkas. Teks UI harus ada dalam Bahasa Inggris dan Indonesia, tampilan terang dan gelap.
 
 LANGKAH 0 (jangan ubah kode dulu)
-Baca aturan web di repo kora-web, file docs/design-system/rules-register.md: AS-01 sampai AS-04 (Activities), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
+Baca aturan web di repo kora-web (branch ds/tasks sampai dimerge, lalu main), file docs/design-system/rules-register.md dan changelog docs/design-system/changelog.md (baris 2.194.0 sampai 2.196.0): AS-01 sampai AS-04 (Activities), OS-01 sampai OS-03 (status peluang dan Take Action), HM-04 dan HM-05 (Home), PC-06 (kartu profil RM). Lalu periksa kode mobile dan buat tabel: untuk tiap poin di bawah, "sudah sama", "beda" atau "tidak ada di mobile". Tunjukkan tabel itu ke owner sebelum mengubah apa pun, dan hanya kerjakan baris "beda" yang owner setujui. Jangan push atau merge tanpa izin owner.
 
 A. ACTIVITIES (wajib, keputusan owner 2026-12-01)
 1. Satu kelompok untuk semua yang masih butuh tindakan RM, bernama "To do" (ID: "Perlu dikerjakan"; di web nama "My Tasks" kini dipakai MENU, lihat poin 2). Isinya: setiap aktivitas yang BELUM selesai, yaitu Open, Follow-up DAN Overdue. Overdue masuk karena masih butuh tindakan RM.
