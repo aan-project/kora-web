@@ -6,7 +6,7 @@ Sumber kebenaran semua aturan perilaku dan tampilan yang ditetapkan owner sejak 
 **Aturan permanen.** Aturan di sini tidak boleh diubah, diganti, atau dilonggarkan tanpa persetujuan eksplisit owner; ubah hanya lewat entri changelog yang menyebut id aturan dan keputusan owner. Test aturan tidak diubah agar lulus: bila perilaku baru diminta owner, ubah baris aturan dulu (id, tanggal), lalu testnya. Sebelum mengubah sebuah area, baca bagian area itu dan jalankan test aturannya sebelum dan sesudah. Aturan baru dari owner (prompt / chat) ditambahkan di sini beserta testnya pada pekerjaan yang sama.
 
 ## Konflik (perlu keputusan owner)
-Menunggu konfirmasi owner (RG-04), dibuat 2026-12-02 saat membangun AO-01, AO-02 dan FZ-01 sampai FZ-09: (1) angka bawaan pembekuan di FZ-02 (30, 30, 30, 14, 90 dan 60 hari) dipilih agen dan terlihat di gambar yang disetujui, tetapi belum disebut owner secara tertulis; (2) nama Rest period / Masa istirahat dipilih agen. Pengajuan dan persetujuan sudah diputuskan owner (alur approval rule). Aturan FZ tetap aktif; hanya dua hal ini yang menunggu.
+Tidak ada konflik terbuka untuk AO-01, AO-02 dan FZ-01 sampai FZ-09: angka bawaan hari di FZ-02 (30, 30, 30, 14, 90 dan 60) dan nama Rest period (Masa istirahat) dikonfirmasi owner pada 2026-12-02.
 
 Tidak ada konflik terbuka untuk RD-01: SB-30 diubah dengan keputusan owner 2026-11-25 ("Ya, ubah SB-30").
 
