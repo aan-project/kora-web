@@ -29,11 +29,10 @@ export function QuietView() {
     <Card title={t('fz.defT')} actions={ed ? <Button label={t('fz.defSave')} size="sm" disabled={touched && !valid} onClick={save} /> : undefined}
       body={<>
         <p className="mut">{t('fz.defNote')}</p>
-        <Table minW={520} head={<><th>{t('out.outcome')}</th><th className="num">{t('fz.days')}</th><th className="num">{t('fz.factory')}</th></>}
+        <Table minW={280} head={<><th>{t('out.outcome')}</th><th className="num">{t('fz.days')}</th></>}
           rows={<>{FREEZE_KEYS.map((k) => (
-            <tr key={k}><td><span className="fw6">{t('out.' + k)}</span></td>
-              <td className="num" style={{ width: 120 }}>{ed ? <div className={`inp s-sm${touched && !okN(val(k)) ? ' err' : ''}`}><input type="number" min={0} max={FREEZE_MAX} step={1} data-fzdef={k} value={val(k)} aria-label={t('out.' + k)} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} /></div> : freezeDefault(S, k)}</td>
-              <td className="num">{FREEZE_DEFAULT[k]}</td></tr>))}</>} />
+            <tr key={k}><td><span className="fw6">{t('out.' + k)}</span><div className="mut">{t('fz.factory')}: {FREEZE_DEFAULT[k]}</div></td>
+              <td className="num" style={{ width: 120 }}>{ed ? <div className={`inp s-sm${touched && !okN(val(k)) ? ' err' : ''}`}><input type="number" min={0} max={FREEZE_MAX} step={1} data-fzdef={k} value={val(k)} aria-label={t('out.' + k)} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} /></div> : freezeDefault(S, k)}</td></tr>))}</>} />
         {touched && !valid ? <p className="mut" role="alert">{fill(t('fz.range'), { max: FREEZE_MAX })}</p> : null}
       </>} />);
 }
