@@ -119,11 +119,11 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
           <WSegments title={t('rm.bySeg')} segs={count(custs, (c) => c.seg).map(([k, v]) => ({ label: k, v, intent: badgeFor('segment', k).intent }))} center={String(custs.length)} />
           <WProgressList title={t('rm.byRisk')} items={count(custs, (c) => c.risk).map(([k, v]) => ({ label: t('risk.' + k), value: String(v), target: String(custs.length), v, of: custs.length || 1, intent: badgeFor('risk', k).intent }))} />
         </div>} />
-        <PlainSection title={t('rm.perf')} body={<Card title="" body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{rest}{row ? <DetailItem label={P('rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />} />
+        <Card title={t('rm.perf')} body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{rest}{row ? <DetailItem label={P('rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />
       </>
       : tab === 'opportunities' ? list(t('nav.opportunities'), <ListTable id="rm-opps" rows={active} rowKey={(o) => o.id} first={oFirst} cols={oCols} minW={640} rpp={5} />)
         : tab === 'customers' ? list(t('nav.customers'), <ListTable id="rm-custs" rows={custs} rowKey={(c) => c.id} first={cFirst} cols={cCols} minW={560} rpp={5} />)
-          : <PlainSection title={t('act.entity')} body={<Card title="" flush body={acts.length ? <><div className="tl">{actList.shown.map((a) => {
+          : <Card title={t('act.entity')} flush body={acts.length ? <><div className="tl">{actList.shown.map((a) => {
             const o = D.OPPS[a.oi]!, cu = D.CUS.find((c) => c.id === o.cid), out = D.OUTS.find((x) => x.aid === a.id);
             return (<div className="ti" key={a.id}>
               <div className="tc"><span className="fw6">{dfmt(a.due, lang)}</span><AStBadge st={aBadge(a)} size="sm" /></div>
@@ -131,7 +131,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
               <div className="tc"><div className="t" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{aTitle(a, lang)}</div><div className="mut">{cu ? cu.name + ' · ' : ''}{oTitle(o, lang)}</div>
                 <div className="rw"><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} />{out ? <OutBadge k={out.key} size="sm" /> : <span className="mut">{t('en.out')}: —</span>}<span className="mut">{a.at}</span></div></div>
             </div>);
-          })}</div>{actList.tail}</> : <p className="mut">{t('c3.noActs')}</p>} />} />}
+          })}</div>{actList.tail}</> : <p className="mut">{t('c3.noActs')}</p>} />}
   </>);
   const third = row ? (
     <div className="card" aria-label={t('rm.right')}>

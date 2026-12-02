@@ -15,6 +15,7 @@ import { SrActDrawer, SrDsDrawer, SrRdDrawer, SrTipDrawer } from './RuleEditorDr
 import { useSrDnd, type SrDndApi } from './useSrDnd';
 import { useRulesOptional } from './RulesProvider';
 import { goBack } from '../../app/routing/navHistory';
+import { FREEZE_DEFAULT, FREEZE_KEYS } from '../../domain/freeze/freeze.ts';
 
 /** srGoFx: smooth jump to a field with a brief highlight; respects reduced motion. */
 function goFx(n: Element | null): void {
@@ -100,6 +101,7 @@ export function RuleEditorPage({ id }: { id: string }) {
     onForm: (k, v) => plain((s) => { if (k === 'type') { s.type = v; s.recSel = (SR_CAND[v] as readonly string[]).slice(); s.recAll = true; } else (s as any)[k] = v; }),
     onRec: (k) => plain((s) => { const i = s.recSel.indexOf(k); if (i < 0) s.recSel.push(k); else s.recSel.splice(i, 1); }),
     onRecAll: () => plain((s) => { s.recAll = !s.recAll; if (!s.recAll && !s.recSel.length) s.recSel = (SR_CAND[s.type] as readonly string[]).slice(); }),
+    onQpOn: () => plain((s) => { s.qpOn = !s.qpOn; }), onQp: (k, v) => plain((s) => { s.qpv[k] = v; }), onQpReset: () => plain((s) => { s.qpv = Object.fromEntries(FREEZE_KEYS.map((k) => [k, String(FREEZE_DEFAULT[k])])); }),
     onWon: () => plain((s) => { s.wOn = !s.wOn; if (s.wOn && !Object.keys(R.weights).every((k) => s.wv[k] != null)) s.wv = { ...(R.weights as unknown as Record<string, number>) }; }),
     onWReset: () => plain((s) => { s.wv = { ...(R.weights as unknown as Record<string, number>) }; }), onW: (k, v) => plain((s) => { s.wv[k] = v; }),
     rc: {

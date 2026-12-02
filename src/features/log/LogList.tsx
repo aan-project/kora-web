@@ -2,7 +2,7 @@
 import { useLoadMore } from '../shared/useLoadMore';
 import { Fragment, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
-import { Card, GroupTitle, PlainSection } from '../../design-system/components/Card';
+import { Card, GroupTitle } from '../../design-system/components/Card';
 import { EmptyState } from '../../design-system/components/States';
 import { Icon } from '../../design-system/components/Icon';
 import { Avatar, IconTile } from '../../design-system/components/Hints';
@@ -51,5 +51,5 @@ export function LogList({ entries, who = false, env, onOpen, rows = 'button', ti
 /** "History" tab card of a record (prototype histCard). */
 export function HistCard({ entries, env, onOpen }: { entries: readonly LogEntry[]; env: LogListProps['env']; onOpen?: (id: string) => void }) {
   const { t } = usePrefs(), { shown, tail } = useLoadMore(entries);   // LS-02: 10 at a time
-  return <PlainSection title={t('lg.hist')} body={<Card title="" flush body={entries.length ? <><LogList entries={shown} who env={env} onOpen={onOpen} />{tail}</> : <EmptyState size="lg" icon="history" title={t('lg.noneT')} desc={t('lg.noneHist')} />} />} />;
+  return <Card title={t('lg.hist')} flush body={entries.length ? <><LogList entries={shown} who env={env} onOpen={onOpen} />{tail}</> : <EmptyState size="lg" icon="history" title={t('lg.noneT')} desc={t('lg.noneHist')} />} />;
 }

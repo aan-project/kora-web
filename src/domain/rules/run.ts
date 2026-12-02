@@ -9,6 +9,7 @@ import type { Customer, OppSignalRef, OppSource, OppType, Opportunity, Priority 
 import { xsAge, xsEvKey, xsFactKey, xsLabel, xsOrder, xsRank, type ExtEvent, type ExtMapping, type XsConsumed, type XsOrigin, type XsRunIn, type XsRunSum } from '../integration/external.ts';
 import { intRows, type IntImpact, type RunInt } from '../integration/status.ts';
 import { setToday } from '../time.ts';
+import { frozenOn, type FreezeIn } from '../freeze/freeze.ts';
 import type { Product } from '../rx/catalog.ts';
 import { rcClone, rcLive } from './recommendation.ts';
 import { srEval, SR_NOFX, type SrData, type SrEntEv, type SrEval, type SrFx } from './eval.ts';
@@ -21,7 +22,7 @@ export const RUN_CFG: RunConfig = { cool: 30, cap: 10, floodPct: SR_FLOOD.pct, f
 /** One signal: one rule matched one customer on one business date (rule RN-02). `opp` is the opportunity it was merged into. */
 export interface RunSignal { id: string; rule: string; ver: number; run: string; cid: string; type: OppType; sev: Priority; date: string; opp: string; /** rule PE-07: the instance of the entity a signal of a scoped rule is about; the key of the dedupe and the cooldown is (rule, customer, instance); absent for a customer rule */ ent?: string; /** rule XS-03: an external signal names its source and reference (`rule` is then the mapping key EXT:<source>:<code>); a rule signal has none of these */ origin?: 'external'; source?: string; ref?: string }
 export interface RunDeferred { cid: string; type: OppType; rm: string; score: number; rules: string[] }
-export interface RunSkip { rule: string; cid: string; type: OppType; /** rule PE-07: the instance, for a scoped rule */ ent?: string }
+export interface RunSkip { rule: string; cid: string; type: OppType; /** rule PE-07: the instance, for a scoped rule */ ent?: string; /** rule FZ-05: the freeze of an outcome (the outcome and the last day), not the cooldown of the rule */ frozen?: { key: string; until: string } }
 export interface RunRcSkip { rule: string; item: string; code: string }
 /** `badOp` (rule DQ-03): customers not evaluated because a condition has an unknown operator; absent while there is none */
 export interface RunNe { rule: string; ver: number; stale: number; missing: number; badOp?: number }
@@ -40,6 +41,8 @@ export interface RunInput {
   /** the signals of the earlier runs: the cooldown looks at them */
   signals: readonly RunSignal[];
   config?: Partial<RunConfig>;
+  /** rule FZ-05: the freeze windows of the outcomes recorded so far; absent, the run is exactly as before */
+  freeze?: FreezeIn;
   /** rules whose flood hold an administrator confirmed */
   confirm?: readonly string[];
   /** evaluate only these rules (the completion of a run after a confirmation) */
@@ -136,6 +139,7 @@ function extPass(inp: RunInput, d: SrData, cfg: RunConfig, date: string, cands: 
     const c = cus.get(ev.cid); if (!c) { sum.unknown++; eat(ev.id, 'unknown'); continue; }
     const type = m.oppType; batch.add(key);
     if (d.OPPS.some((o) => o.cid === c.id && o.type === type && ['new', 'in_progress'].includes(o.status))) { sum.skipped++; eat(ev.id, 'active'); continue; }
+    if (frozenOn(inp.freeze, c.id, type, date)) { sum.skipped++; eat(ev.id, 'cooldown'); continue; }   // FZ-05
     if (inp.signals.some((s) => s.rule === m.key && s.cid === c.id && dayN(date) - dayN(s.date) < cfg.cool)) { sum.skipped++; eat(ev.id, 'cooldown'); continue; }
     const fk = xsFactKey(type), k = c.id + '|' + type, x = cands.get(k) ?? { c, type, F: fk && ev.n !== undefined ? { [fk]: ev.n } : {}, sigs: [], ex: [] };
     x.ex.push({ ev, m }); cands.set(k, x);
@@ -164,6 +168,7 @@ function compute(inp: RunInput): RunOut {
       const c = row.c, type = rule.type as OppType;
       const inst = row.ent?.id, at = inst ? { ent: inst } : {};   // rule PE-07: the key of a scoped rule has the instance as its third part
       if (d.OPPS.some((o) => o.cid === c.id && o.type === type && ['new', 'in_progress'].includes(o.status))) { r.skippedActive++; skippedActive.push({ rule: rule.id, cid: c.id, type, ...at }); continue; }   // RN-03
+      const fz = frozenOn(inp.freeze, c.id, type, date); if (fz) { r.skippedCooldown++; skippedCooldown.push({ rule: rule.id, cid: c.id, type, ...at, frozen: { key: fz.key, until: fz.until } }); continue; }   // FZ-05: the freeze of the last outcome; it counts with the cooldown
       if (inp.signals.some((s) => s.rule === rule.id && s.cid === c.id && (s.ent ?? '') === (inst ?? '') && dayN(date) - dayN(s.date) < cool)) { r.skippedCooldown++; skippedCooldown.push({ rule: rule.id, cid: c.id, type, ...at }); continue; }
       const k = c.id + '|' + type, x = cands.get(k) ?? { c, type, F: row.F, sigs: [], ex: [] };
       x.sigs.push({ rule, F: row.F, ...(row.ent ? { ent: row.ent } : {}) }); cands.set(k, x);

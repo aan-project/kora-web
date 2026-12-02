@@ -10,6 +10,7 @@ import type { RoleKey } from '../roles/roles.ts';
 import { isXsKey, xsMergeSum, xsRunIn, type ExtState, type XsRunSum } from '../integration/external.ts';
 import type { RunInt } from '../integration/status.ts';
 import { BASE_TODAY, setToday } from '../time.ts';
+import type { FreezeIn } from '../freeze/freeze.ts';
 import type { Product } from '../rx/catalog.ts';
 import type { SrData, SrFx } from './eval.ts';
 import type { SrRule } from './model.ts';
@@ -65,6 +66,8 @@ export interface RunCtx {
   score?: (o: Opportunity, c: Customer) => number;
   /** product catalogue for the candidates of the rules (rule RC-06) */
   catalog?: readonly Product[];
+  /** rule FZ-05: the freeze windows of the recorded outcomes (absent: no freeze) */
+  freeze?: FreezeIn;
   /** rules XS-01 to XS-07: the external signals state (events, mappings, priority, freshness); the events earlier runs consumed are read from the run records */
   xs?: ExtState;
 }
@@ -82,7 +85,7 @@ export function runToday(s: RunState, c: RunCtx): RunCmd {
   if (!allowed(c)) return done('denied', s, { denied: RUN_PERM });
   const date = s.today;
   if (s.runs.some((r) => r.date === date)) return done('duplicate', s);
-  const out = runDaily({ rules: c.rules, d: c.d, date, signals: s.signals, config: c.config, fx: fxOf(c), score: c.score, catalog: c.catalog, ...(c.xs ? { ext: xsRunIn(c.xs, s.runs) } : {}) });
+  const out = runDaily({ rules: c.rules, d: c.d, date, signals: s.signals, config: c.config, fx: fxOf(c), score: c.score, catalog: c.catalog, ...(c.freeze ? { freeze: c.freeze } : {}), ...(c.xs ? { ext: xsRunIn(c.xs, s.runs) } : {}) });
   if (c.fx('runfail')) return done('failed', s);   // the run broke midway: nothing that it computed is kept
   const rec: RunRecord = { id: runId(date), date, by: c.actor, rules: out.runSummary.rules, held: out.held.map((h) => h.rule), deferred: out.deferred, notEvaluable: out.notEvaluable, totals: out.runSummary.totals, ...(out.rcSkipped.length ? { rcSkipped: out.rcSkipped } : {}), ...(out.int ? { int: out.int } : {}), ...(out.ext ? { ext: out.ext } : {}) };
   const state: RunState = { ...s, runs: [...s.runs, rec], signals: [...s.signals, ...out.signals], opps: [...s.opps, ...out.opportunities] };
@@ -95,7 +98,7 @@ export function runConfirm(s: RunState, c: RunCtx, ids: readonly string[]): RunC
   const i = s.runs.findIndex((r) => r.date === s.today), rec = s.runs[i];
   const todo = rec ? ids.filter((x) => rec.held.includes(x)) : [];
   if (!rec || !todo.length) return done('nothing', s);
-  const out = runDaily({ rules: c.rules, d: c.d, date: s.today, signals: s.signals, config: c.config, fx: fxOf(c), score: c.score, catalog: c.catalog, only: todo, confirm: todo, ...(c.xs ? { ext: xsRunIn(c.xs, s.runs) } : {}) });
+  const out = runDaily({ rules: c.rules, d: c.d, date: s.today, signals: s.signals, config: c.config, fx: fxOf(c), score: c.score, catalog: c.catalog, ...(c.freeze ? { freeze: c.freeze } : {}), only: todo, confirm: todo, ...(c.xs ? { ext: xsRunIn(c.xs, s.runs) } : {}) });
   if (c.fx('runfail')) return done('failed', s);
   const rules = rec.rules.map((r) => out.runSummary.rules.find((x) => x.rule === r.rule) ?? r), nopp = rec.totals.opportunities + out.opportunities.length;
   const xext = xsMergeSum(rec.ext, out.ext), next: RunRecord = { ...rec, rules, held: rec.held.filter((x) => !todo.includes(x)), deferred: [...rec.deferred, ...out.deferred], totals: runTotals(rules, nopp), ...(xext ? { ext: xext } : {}) };
@@ -108,7 +111,7 @@ export function runExternal(s: RunState, c: RunCtx): RunCmd {
   if (!allowed(c)) return done('denied', s, { denied: RUN_PERM });
   const i = s.runs.findIndex((r) => r.date === s.today), rec = s.runs[i];
   if (!rec || !c.xs || !c.xs.events.length) return done('nothing', s);
-  const out = runDaily({ rules: c.rules, d: c.d, date: s.today, signals: s.signals, config: c.config, fx: fxOf(c), score: c.score, catalog: c.catalog, only: [], ext: xsRunIn(c.xs, s.runs) });
+  const out = runDaily({ rules: c.rules, d: c.d, date: s.today, signals: s.signals, config: c.config, fx: fxOf(c), score: c.score, catalog: c.catalog, ...(c.freeze ? { freeze: c.freeze } : {}), only: [], ext: xsRunIn(c.xs, s.runs) });
   if (c.fx('runfail')) return done('failed', s);
   if (!out.ext || !out.ext.consumed.length) return done('nothing', s);
   const nopp = rec.totals.opportunities + out.opportunities.length, xext = xsMergeSum(rec.ext, out.ext) as XsRunSum;

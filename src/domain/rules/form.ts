@@ -3,6 +3,7 @@ import type { RoleKey } from '../roles/roles.ts';
 import type { RxWeights } from '../rx/weights.ts';
 import { SR_CAND, srClone, srGroupNew, srLeafNew, type SrRule } from './model.ts';
 import { defaultAreas } from '../areas/areas.ts';
+import { FREEZE_DEFAULT, FREEZE_KEYS } from '../freeze/freeze.ts';
 import { srForm, type SrFormState } from './validate.ts';
 import { srWork } from './workflow.ts';
 
@@ -17,7 +18,7 @@ export function srInit(id: string | null, c: { rules: readonly SrRule[]; role: R
   if (!r) b.tree.kids = [srLeafNew('idle_days')];
   const S: any = {
     id: r ? r.id : '', status: w ? w.status : 'draft', ver: r ? r.ver : 0, newRev: !!(r && !w && ['active', 'paused'].includes(r.status)), owner: r ? (w ? w.owner : r.owner) : b.owner, ownerRole: r ? (w ? w.ownerRole : r.ownerRole) : b.ownerRole,
-    name: b.name, type: b.type, tree: b.tree, sev: b.sev, why: b.why, from: b.from, to: b.to, cool: String(b.g.cool), stale: String(b.g.stale), cap: String(b.g.cap), miss: b.miss || 'ne', obj: b.obj || '', tags: (b.tags || []).join(', '), review: b.review || '',
+    name: b.name, type: b.type, tree: b.tree, sev: b.sev, why: b.why, from: b.from, to: b.to, cool: String(b.g.cool), stale: String(b.g.stale), cap: String(b.g.cap), qpOn: !!(b.g.qp && Object.keys(b.g.qp).length), qpv: Object.fromEntries(FREEZE_KEYS.map((k) => [k, String(b.g.qp?.[k] ?? FREEZE_DEFAULT[k])])), miss: b.miss || 'ne', obj: b.obj || '', tags: (b.tags || []).join(', '), review: b.review || '',
     wOn: !!b.w, wv: b.w ? Object.assign({}, b.w) : Object.assign({}, c.weights), recAll: !b.recs, recSel: b.recs ? b.recs.slice() : (SR_CAND[b.type] as readonly string[]).slice(), note: (w ? w.note : b.note) || '', rej: (w ? w.rej : b.rej) || '', hist: r ? r.hist : [],
     touched: false, full: false, err: '', busy: false, done: '', flood: false, conflict: false,
     hs: [], hi: -1, note2: '', logicNote: null, orderNote: false, mn: '', fp: null, ctx: { tips: true, act: true, int: true, chk: true }, focus: '', tipsAll: false, rdy: false,

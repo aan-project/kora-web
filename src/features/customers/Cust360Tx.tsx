@@ -6,7 +6,7 @@ import { dtKey, hasDT, useDataTable } from '../../design-system/adapters/useData
 import type { DtLib } from '../../design-system/adapters/dtTypes';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
-import { Card, PlainSection } from '../../design-system/components/Card';
+import { Card } from '../../design-system/components/Card';
 import { SearchBar, Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Pagination } from '../../design-system/components/Pagination';
@@ -42,7 +42,7 @@ export function TxTab(p: TxTabProps) {
   useEffect(() => { if (allRef.current) allRef.current.indeterminate = indet; });
   // no action column (prototype KT.x hasA:false): without it the adapter makes the last column unsortable by index keys.length + 1, a 9th column that does not exist, and DataTables alerts "Requested unknown parameter '8'" (rule TB-14)
   useDataTable(tableRef, { keys: dtKeys, order: O.order, page: pg.page, rpp: O.rpp, ids, hasA: false, lib: useDT ? lib : null, onFail: A.onDtFail, onOrder: (k, d) => A.onOrder(k, d) });
-  if (!p.base.length) return <PlainSection title={t('ct.transactions')} body={<Card title="" body={<EmptyState size="lg" icon="receipt_long" title={t('tx.noneT')} desc={t('tx.noneD')} />} />} />;
+  if (!p.base.length) return <Card title={t('ct.transactions')} body={<EmptyState size="lg" icon="receipt_long" title={t('tx.noneT')} desc={t('tx.noneD')} />} />;
   const fields = [['product', t('f.product')], ['type', t('tx.type')], ['id', t('tx.id')]] as const;
 
   const bulk = ns ? (

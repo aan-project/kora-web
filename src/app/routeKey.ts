@@ -3,13 +3,13 @@ import { intFormOf } from '../domain/integration/pages.ts';
 import type { PageInfo } from './routing/RouteGate';
 
 export type PageKey =
-  | 'design' | 'home' | 'opp' | 'oppd' | 'cust' | 'custd' | 'act' | 'an' | 'rmd' | 'brand' | 'rules' | 'ruled' | 'rulee' | 'users' | 'scoring' | 'catalog' | 'catalogd' | 'detection' | 'logpolicy' | 'integration' | 'intform' | 'audit' | 'mylog' | 'reports' | 'repcfg' | 'help' | 'helpd' | 'issues' | 'issuesd';
+  | 'design' | 'home' | 'opp' | 'oppd' | 'cust' | 'custd' | 'act' | 'an' | 'rmd' | 'brand' | 'rules' | 'ruled' | 'rulee' | 'users' | 'scoring' | 'catalog' | 'catalogd' | 'detection' | 'quiet' | 'logpolicy' | 'integration' | 'intform' | 'audit' | 'mylog' | 'reports' | 'repcfg' | 'help' | 'helpd' | 'issues' | 'issuesd';
 
 /** Page layout per page key (rule SB-05, owner decision 2026-10-24): 'detail' = one entity worked on full width (detail, editor); the sidebar collapses there whatever the preference.
  *  The Record is exhaustive, so a new page key does not compile until it declares its layout: a new detail page needs `layout: 'detail'` here and nothing in AppShell. */
 export const PAGE_LAYOUT: Readonly<Record<PageKey, 'list' | 'detail'>> = {
   design: 'list', home: 'list', opp: 'list', oppd: 'detail', cust: 'list', custd: 'detail', act: 'list', an: 'list', rmd: 'detail', brand: 'list', rules: 'list', ruled: 'detail', rulee: 'detail',
-  users: 'list', scoring: 'list', catalog: 'list', catalogd: 'detail', detection: 'list', logpolicy: 'list', integration: 'list', intform: 'detail', audit: 'list', mylog: 'list', reports: 'list', repcfg: 'detail', help: 'list', helpd: 'detail', issues: 'list', issuesd: 'detail',
+  users: 'list', scoring: 'list', catalog: 'list', catalogd: 'detail', detection: 'list', quiet: 'list', logpolicy: 'list', integration: 'list', intform: 'detail', audit: 'list', mylog: 'list', reports: 'list', repcfg: 'detail', help: 'list', helpd: 'detail', issues: 'list', issuesd: 'detail',
 };
 
 export function pageKey(page: PageInfo): PageKey | null {
@@ -26,7 +26,7 @@ export function pageKey(page: PageInfo): PageKey | null {
   if (r === 'catalog') return page.arg ? 'catalogd' : 'catalog';
   if (r === 'integration') return intFormOf(pageId(page)) ? 'intform' : 'integration';   // the add / edit form pages of Data & Integration (rule DK-01)
   if (r === 'reports') return page.arg === 'configure' ? 'repcfg' : 'reports';   // the page Configure a report (rule DK-01)
-  if (['users', 'scoring', 'detection', 'logpolicy', 'audit', 'mylog'].includes(r)) return r as PageKey;
+  if (['users', 'scoring', 'detection', 'quiet', 'logpolicy', 'audit', 'mylog'].includes(r)) return r as PageKey;
   return null;
 }
 /** Id handed to the detail and editor pages ('' for a new rule). */

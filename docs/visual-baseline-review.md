@@ -584,3 +584,11 @@ Tidak direkam ulang: `design alog` (4 snapshot) dan tes [VR-02] "nothing on the 
 
 ## 2026-12-02, DS 2.199.0 (CL-07, dark mode like Kora Apps)
 16 snapshots re-recorded by `npm run test:visual:update` (reason: dark mode like Kora Apps): design-buttons-phone-light, design-colors (4), design-kanban-phone-dark, design-principles (4), design-sigrules-phone-light, design-tooltip-desktop-dark, rp-entity-card-loaded-phone-light, rp-entity-card-off-phone-dark, rules-monitoring-before-desktop-dark, xs-prio-phone-dark. Opened: design-colors-desktop-dark (new hex and contrast labels correct). Not inspected: the other 15.
+
+- 2026-12-02 (2.200.0): re-recorded opp-detail*, exec-card*, design-hero*, rules-monitoring-before desktop-dark; inspected opp-detail-desktop-light and opp-detail-phone-dark: the new item sits in the facts grid, no overlap. Not inspected: the other re-recorded snapshots.
+
+- 2026-12-02 (2.201.0): re-recorded the snapshots above; inspected signal-rules-desktop-dark (the item Quiet period under Opportunity detection) and, by screenshot of the page, the Quiet period page and step Safeguards of the rule editor (light, 1280). Not inspected: the other re-recorded snapshots, the phone and dark views of the new page.
+
+- 2026-12-03 (2.203.0): dark mode returns to card #151a21, raised #1e242d, field #10141a, borders #222932 / #1a1f26 / #3d4652. Opened: design-colors-desktop-dark (swatches and Dark mode list show the old values) and xs-prio-phone-dark. The other 7 re-recorded snapshots were not inspected.
+
+- 2026-12-03 (2.204.0): card titles back in the card header on detail pages. Opened: live signal rule detail (Overview, Logic) and Customer 360 at 1440 light; the 104 re-recorded snapshots themselves were not opened one by one.

@@ -5,7 +5,7 @@ roles: [sup]
 topic: start
 order: 10
 related: [help-trouble-missing, help-glossary-kora]
-checked: 2.199.0
+checked: 2.204.0
 ---
 You work with your **team** (scope: team): the RMs under you, at any depth of the organisation.
 

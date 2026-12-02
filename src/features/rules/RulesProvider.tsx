@@ -6,6 +6,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
+import { useFreezeOptional } from '../../app/providers/FreezeProvider';
+import { freezeIn, qpFromRules } from '../../domain/freeze/freeze';
 import { useToast } from '../../app/providers/ToastProvider';
 import { loadUsers } from '../../domain/admin/usersState.ts';
 import { createHomeData } from '../../domain/home/data.ts';
@@ -112,7 +114,7 @@ export const parseEdit = (hash: string): { id: string } | null => {
 const routeKey = (): string => { const s = window.location.hash.replace(/^#\/?/, '').split('/'); return (s[0] || '') + '/' + (s[1] || '') + (s[0] === 'rules' ? '/' + (s[2] || '') : ''); };
 
 export function RulesProvider({ children }: { children: ReactNode }) {
-  const { prefs, t } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional(), app = useAppDataOptional();
+  const { prefs, t } = usePrefs(), lang = prefs.lang, { sess, role } = useSession(), frz = useFreezeOptional(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional(), app = useAppDataOptional();
   const fallback = useMemo(() => (app ? null : createHomeData()), [app]);
   const HD = app?.data ?? (fallback as ReturnType<typeof createHomeData>), rules = HD.rules, D = HD.seed;
   const [, bump] = useState(0), [recDone, setRecDone] = useState(false), [srv, setSrvState] = useState<SrView>(SRV0), [cf, setCf] = useState<SrConfirm | null>(null);
@@ -173,7 +175,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     // rule RN-09: the runs, the opportunities they made, what expired on the way and the demo date go back to the seed
     app?.mutate((x) => { const gone = new Set(x.seed.OPPS.map((o, i) => (o.src ? i : -1)).filter((i) => i >= 0)); x.seed.ACTS.splice(0, x.seed.ACTS.length, ...x.seed.ACTS.filter((a) => !gone.has(a.oi))); x.seed.OUTS.splice(0, x.seed.OUTS.length, ...x.seed.OUTS.filter((o) => !gone.has(o.oi)));   // PM-10: the activities and outcomes of the run opportunities go with them
       const back = new Map(x.run.exp.map((e) => [e.id, e.was] as const)); x.seed.OPPS.splice(0, x.seed.OPPS.length, ...x.seed.OPPS.filter((o) => !o.src).map((o) => (back.has(o.id) ? { ...o, status: back.get(o.id) as Opportunity['status'] } : o))); x.run = emptyRunState(); });
-    clearRunState(); setToday(BASE_TODAY); resetInt(); resetXs();   // rules DI-08, XS-13: the sources and the external signals go back to the initial state too
+    clearRunState(); frz?.reset(); setToday(BASE_TODAY); resetInt(); resetXs();   // rules DI-08, XS-13: the sources and the external signals go back to the initial state too
     app?.mutate((x) => { x.exec = emptyExec(); }); clearRoutes(); clearRiskMap(); resetIssues();   // rules XR-06, RK-02: the execution requests, their emails and the routing go back to the first state too
     handle({ ok: true, logs: [srResetLog(c)], toast: { key: 'sr.toast.reset' } });
     if (/^#\/rules\/./.test(window.location.hash)) window.location.hash = '#/rules';
@@ -294,7 +296,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     const S = draftRef.current; if (!S) return;
     if (!can(role, 'sig.view')) { handle({ ok: false, denied: 'sig.view', logs: [] }); return; }
     const E: Record<string, unknown> = srErr(srForm(S as never), true, S.id, rules, fx); S.touched = true;
-    if (E.name || E.type || E.g || E.cool || E.stale || E.cap) { const j = srJumpErr(E as never); if (j !== null) S.step = j; bump((n) => n + 1); return; }
+    if (E.name || E.type || E.g || E.cool || E.stale || E.cap || E.qp) { const j = srJumpErr(E as never); if (j !== null) S.step = j; bump((n) => n + 1); return; }
     resKey.current += 1; setRes(srResNew('', false));
   }, [role, handle, rules, fx]);
   const patchRes = useCallback((p: Partial<SrResState>) => setRes((x) => (x ? { ...x, ...p } : x)), []);
@@ -320,8 +322,8 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     const e = env(), score = (o: Opportunity, c: Customer): number => {   // the score the recommendation engine gives the draft (rule RN-04); a plain score when it cannot
       try { const e2 = { ...e, customers: e.customers.some((z) => z.id === c.id) ? e.customers : [...e.customers, c], opps: [...e.opps, o] }, r = rxRun(rxCtx(o, e2), e2, e2.weights), top = r.ranked[0]; return top && top.score != null ? top.score : runDefaultScore(o); } catch { return runDefaultScore(o); }
     };
-    return { rules, d: { CUS: D.CUS, OPPS: D.OPPS, TXN: D.TXN, INT, ...(ftPackOn() ? { FT: ftData(D.CUS, TODAY), ENT: ftRepo(D.CUS, D.OPPS, INT, TODAY) } : {}) }, role, actor: srActor(loadUsers(), role, sessName), fx: fxMon, score, catalog: HD.catalog, xs: XS };
-  }, [env, rules, D, role, sessName, fxMon, HD, INT, XS]);
+    return { rules, d: { CUS: D.CUS, OPPS: D.OPPS, TXN: D.TXN, INT, ...(ftPackOn() ? { FT: ftData(D.CUS, TODAY), ENT: ftRepo(D.CUS, D.OPPS, INT, TODAY) } : {}) }, role, actor: srActor(loadUsers(), role, sessName), fx: fxMon, score, catalog: HD.catalog, xs: XS, ...(frz ? { freeze: freezeIn(frz.state, D.OPPS, D.OUTS, qpFromRules(rules)) } : {}) };
+  }, [env, rules, D, role, sessName, fxMon, HD, INT, XS, frz]);
   const runApply = useCallback((r: RunCmd, kind: 'run' | 'advance' | 'confirm' | 'external') => {
     if (r.kind === 'denied') { handle({ ok: false, denied: 'sig.publish', logs: [] }); return; }
     if (r.kind === 'duplicate') { toast(fill(t('rn.t.dup'), { d: dfmt(HD.run.today, lang) })); return; }

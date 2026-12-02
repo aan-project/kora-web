@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.199.0
+checked: 2.204.0
 ---
 After you contact the customer, open **My Tasks**, choose the task and **Complete Task**. Pick the outcome:
 
@@ -23,3 +23,7 @@ For **Follow-up Required** you must give the date; you can also pick the time th
 When the customer does not agree yet (Not Interested, Need More Information, No Response, Follow-up Required) you can pick the **reason** they gave, for example "Not a good time (busy)" or "No need yet". It is optional and takes one tap. Pick only what the customer said; never write personal circumstances.
 
 Record every outcome: Analytics counts completed tasks, so an unrecorded contact makes your numbers wrong.
+
+After you save, the task shows its outcome in the **Outcome** column of My Tasks, and **View outcome** (in place of Complete) opens what you recorded without leaving the list. The same outcomes are on the opportunity.
+
+**The rest period.** For some days after an outcome Kora leaves the customer alone and does not make a new opportunity of the same type (for example 90 days after Not Interested, 14 after No Response). The drawer View outcome shows **Rest until**. The days come from a default the Administrator sets on the page Rest period, or from the Signal rule that made the opportunity when that rule has its own days; the opportunity shows which one under Rest period.

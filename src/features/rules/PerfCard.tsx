@@ -6,7 +6,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
-import { Card, DetailRow, GroupTitle, PlainSection } from '../../design-system/components/Card';
+import { Card, DetailRow, GroupTitle } from '../../design-system/components/Card';
 import { Drawer } from '../../design-system/components/Drawer';
 import { Input, Textarea } from '../../design-system/components/Field';
 import { EmptyState, ErrorState, RetryButton } from '../../design-system/components/States';
@@ -145,14 +145,14 @@ export function PerfSimHeading() {
 export function PerfRuleCard({ rule }: { rule: string }) {
   const { t } = usePrefs(), R = useRulesOptional(); if (!R || R.perf.unavailable) return null;
   const vs = R.perf.views.filter((v) => v.rule === rule); if (!vs.length) return null;
-  return <PlainSection title={t('pf.rd.t')} body={<Card title="" body={<>
+  return <Card title={t('pf.rd.t')} body={<>
     <p className="mut">{fill(t('pf.rd.d'), { m: R.perf.cfg.matureDays, n: R.perf.cfg.minSample })}</p>
     {vs.map((v) => <div className="sec" key={v.ver} data-testid={'pf-rd-' + rule + '-' + v.ver}>
       <DetailRow label={fill(t('pf.rd.v'), { v: v.ver })}><PerfBadge state={v.state} /> <span className="mut">{fill(t('pf.rd.n'), { h: v.window.hit, n: v.sample.hit })}</span></DetailRow>
       {v.enough ? <DetailRow label={t('pf.rd.m')}>{t('pf.c.eng')} {pct(v.ratio.engaged)} · {t('pf.c.conv')} {pct(v.ratio.converted)} · {t('pf.c.dis')} {pct(v.ratio.dismissed)}</DetailRow> : <DetailRow label={t('pf.rd.m')}><span className="mut">{t('pf.st.insufficient')}</span></DetailRow>}
       {v.state === 'review' ? <DetailRow label={t('pf.ig.why')}><ul className="cl">{crits(v, t).map((x) => <li key={x}>{x}</li>)}</ul></DetailRow> : null}
       <PerfIgnoreButton v={v} size="md" /></div>)}
-  </>} />} />;
+  </>} />;
 }
 
 /** Rule XS-09: the performance of the external mappings, with the same funnel, sample and flag as a rule. Renders nothing until an opportunity with an external signal is in the window. "Pause" switches the mapping off in Kora only. */

@@ -28,7 +28,7 @@ import { Bul } from '../rx/RxPanel';
 import { Stars } from '../rx/RxParts';
 import { badgeProps } from '../../domain/badgeIcons';
 
-export type RulesCfgRoute = 'scoring' | 'detection' | 'logpolicy' | 'integration';
+export type RulesCfgRoute = 'scoring' | 'detection' | 'quiet' | 'logpolicy' | 'integration';
 
 /** Page head: Home / Rules (Admin only, for the four Rules pages) / the page. */
 export function RulesCfgHead({ route, role, sub }: { route: RulesCfgRoute; role: RoleKey; sub?: IntPage }) {

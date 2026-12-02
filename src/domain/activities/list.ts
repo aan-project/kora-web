@@ -2,7 +2,7 @@
 // Sorting and paging of the visible rows belong to the DataTable adapter (or, without it, to the plain page slice).
 import { diff } from '../data/dates.ts';
 import { oTitle } from '../data/format.ts';
-import type { Activity, Customer, Opportunity } from '../data/types.ts';
+import type { Activity, Customer, Opportunity, Outcome } from '../data/types.ts';
 import { aTitle } from '../home/util.ts';
 import { pctOf } from '../ids.ts';
 import type { Lang } from '../../i18n';
@@ -10,18 +10,18 @@ import { inScope, type AccessFlags } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 
 /** The columns after Activity, in order: Status sits next to Opportunity so it is seen at once (owner decision 2026-11-10). */
-export const ACOLS = ['cust', 'opp', 'status', 'ch', 'due'] as const;
+export const ACOLS = ['cust', 'opp', 'status', 'out', 'ch', 'due'] as const;   // Outcome sits after Status (rule AO-01, 2026-12-02)
 export type ACol = (typeof ACOLS)[number];
-export const ACH: Record<ACol, string> = { cust: 'tbl.customer', opp: 'col.opp', ch: 'col.ch', due: 'col.due', status: 'tbl.status' };
+export const ACH: Record<ACol, string> = { cust: 'tbl.customer', opp: 'col.opp', ch: 'col.ch', due: 'col.due', status: 'tbl.status', out: 'out.outcome' };
 export const AFIELDS = ['act', 'cust', 'opp', 'id'] as const;
 export type AField = (typeof AFIELDS)[number];
 export const ATABS = ['tasks', 'done'] as const;   // AS-01 (2026-12-01): everything that still needs the RM (open, follow-up and overdue) is one group, My Tasks; there is no Follow-ups or Overdue tab or card
 export type ATab = (typeof ATABS)[number];
-export interface ActFilters { ch: string; type: string; due: string }
+export interface ActFilters { ch: string; type: string; due: string; out: string }
 /** `all` = every status in one list (the status cards narrow it, Activities has no tabs since 2.46) */ export type ATabSel = ATab | 'all';
 export interface ActListState { tab: ATabSel; q: string; field: AField; f: ActFilters; cols: Record<ACol, boolean>; sel: ReadonlySet<string>; page: number; rpp: number; order: readonly [string, 'asc' | 'desc'] }
-export const emptyActFilters = (): ActFilters => ({ ch: '', type: '', due: '' });
-export const defaultActCols = (): Record<ACol, boolean> => ({ cust: true, opp: true, ch: true, due: true, status: true });
+export const emptyActFilters = (): ActFilters => ({ ch: '', type: '', due: '', out: '' });
+export const defaultActCols = (): Record<ACol, boolean> => ({ cust: true, opp: true, ch: true, due: true, status: true, out: true });
 export const initialActList = (): ActListState => ({ tab: 'all', q: '', field: 'act', f: emptyActFilters(), cols: defaultActCols(), sel: new Set(), page: 1, rpp: 10, order: ['status', 'asc'] });
 
 export type AStatus = 'done' | 'overdue' | 'open' | 'followup';
@@ -44,7 +44,9 @@ export function aBase(acts: readonly Activity[], role: RoleKey, sessName: string
 /** Ids flagged by the "assignment conflict" scenario: the first two open (not done) activities (prototype aConf). */
 export const aConf = (base: readonly Activity[], on: boolean): string[] => (on ? base.filter((a) => a.state !== 'done').slice(0, 2).map((a) => a.id) : []);
 
-export interface ActListEnv { opps: readonly Opportunity[]; customers: readonly Customer[]; lang: Lang }
+export interface ActListEnv { opps: readonly Opportunity[]; customers: readonly Customer[]; lang: Lang; /** the recorded outcomes (rule AO-01); absent: no row has one */ outs?: readonly Outcome[] }
+/** Rule AO-01: the outcome of a completed task: the one recorded for it, else the one written on the task; empty while the task is not completed. */
+export const actOutcome = (a: Pick<Activity, 'id' | 'state' | 'outcome'>, outs: readonly Pick<Outcome, 'aid' | 'key'>[] | undefined): string => (a.state !== 'done' ? '' : outs?.find((z) => z.aid === a.id)?.key ?? a.outcome ?? '');
 /** Filtered rows (prototype alist). */
 export function alist(base: readonly Activity[], A: ActListState, env: ActListEnv, noresult = false): Activity[] {
   if (noresult) return [];
@@ -54,7 +56,7 @@ export function alist(base: readonly Activity[], A: ActListState, env: ActListEn
     const fv = { act: aTitle(a, env.lang), cust: c.name, opp: oTitle(o, env.lang), id: a.id }[A.field];
     if (!inTab(a, A.tab)) return false;
     if (q && !String(fv).toLowerCase().includes(q)) return false;
-    return (!F.ch || a.ch === F.ch) && (!F.type || o.type === F.type) && (!F.due || (F.due === 'today' ? d === 0 : d >= 0 && d <= 7));
+    return (!F.ch || a.ch === F.ch) && (!F.type || o.type === F.type) && (!F.due || (F.due === 'today' ? d === 0 : d >= 0 && d <= 7)) && (!F.out || actOutcome(a, env.outs) === F.out);
   });
 }
 export const aFc = (A: ActListState): number => Object.values(A.f).filter(Boolean).length;
