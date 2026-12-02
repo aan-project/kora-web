@@ -84,7 +84,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   if (trend) {
     const hi = Math.max(...shown.map((x) => x.v)), lo = Math.min(...shown.map((x) => x.v)), last = shown[shown.length - 1]?.v ?? 0, r = retOf(shown, 3650);
     const cd = (cat === 'stock' || cat === 'gold') && pt === 'candle', ptSwitch = cat === 'stock' || cat === 'gold' ? <SegmentedControl size="sm" id="pd-ptype" items={[['area', '', 'area_chart', t('pd.ct.area')], ['candle', '', 'candlestick_chart', t('pd.ct.candle')]]} val={pt} aria={t('pd.ct.t')} onChange={(v) => setPt(v as 'area' | 'candle')} /> : undefined;
-    ov.push(<PlainSection key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<Card title="" body={<>
+    ov.push(<Card key="trend" title={t('pd.ch.' + trend.name)} actions={ptSwitch} body={<>
       {trend.name === 'nav' ? null : <p className="mut">{t('pd.ch.' + trend.name + 'D')}</p>}
       <div className="kpis k4">
         <KPI icon="payments" slot="kpiCard" animate={false} label={fill(t('pd.k.last'), { d: dfmt(TODAY, lang).slice(0, 6) })} n={num(last, 2, lang)} intent="neutral" />
@@ -94,41 +94,41 @@ export function ProductDetailView(a: ProductDetailProps) {
       </div>
       <ApexChart id="pd-nav" minHeight={cd ? 320 : 280} lib={a.chartLib} dataKey={p.code + a.period + (rng ? rng.from + rng.to : '') + lang + (cd ? 'c' : 'a')} build={(b) => (cd ? candleOptions(b, cv, candles(p, shown), [t('pd.ch.' + trend.name), t('pd.ch.vol')], lang) : lineOptions(b, cv, shown, t('pd.ch.' + trend.name), lang))} />
       {period}
-    </>} />} />);
-    perf.push(<PlainSection key="ret" title={t('pd.ch.ret')} actions={<SegmentedControl size="sm" id="pd-rtype" items={[['bar', '', 'bar_chart', t('pd.ct.bar')], ['spline', '', 'area_chart', t('pd.ct.spline')]]} val={rt} aria={t('pd.ct.t')} onChange={(v) => setRt(v as 'bar' | 'spline')} />} body={<Card title="" body={<><p className="mut">{t('pd.ch.retD')}</p>
-      <ApexChart id="pd-ret" minHeight={260} lib={a.chartLib} dataKey={p.code + lang + rt} build={(b) => (rt === 'spline' ? returnSplineOptions : returnOptions)(b, cv, returnRows(p, series), [t('pd.ch.fund'), t('pd.ch.bench')])} /></>} />} />);
+    </>} />);
+    perf.push(<Card key="ret" title={t('pd.ch.ret')} actions={<SegmentedControl size="sm" id="pd-rtype" items={[['bar', '', 'bar_chart', t('pd.ct.bar')], ['spline', '', 'area_chart', t('pd.ct.spline')]]} val={rt} aria={t('pd.ct.t')} onChange={(v) => setRt(v as 'bar' | 'spline')} />} body={<><p className="mut">{t('pd.ch.retD')}</p>
+      <ApexChart id="pd-ret" minHeight={260} lib={a.chartLib} dataKey={p.code + lang + rt} build={(b) => (rt === 'spline' ? returnSplineOptions : returnOptions)(b, cv, returnRows(p, series), [t('pd.ch.fund'), t('pd.ch.bench')])} /></>} />);
   }
   if (cat === 'mf') {
     const c = composition(p), L = (k: string) => t('pd.cmp.' + k);
-    cmp.push(<PlainSection key="comp" title={t('pd.ch.comp')} body={<Card title="" flush body={<>
+    cmp.push(<Card key="comp" title={t('pd.ch.comp')} flush body={<>
       <div className="pc2">
         <div><span className="fw6">{t('pd.ch.byAsset')}</span><ApexChart id="pd-comp-a" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.a, L, true)} /></div>
         <div><span className="fw6">{t(p.sub === 'equity' || p.sub === 'sharia' ? 'pd.ch.bySector' : 'pd.ch.byMat')}</span><ApexChart id="pd-comp-b" minHeight={140} lib={a.chartLib} dataKey={p.code + lang} build={(b) => stackOptions(b, cv, c.b, L)} /></div></div>
       <div className="pdtop"><GroupTitle text={t('pd.ch.top')} />
         <Table minW={480} head={<>{H_('top', t('pd.th.holding'), 'name', 'fl')}{H_('top', t('pd.th.type'), 'type')}{H_('top', t('pd.th.weight'), 'w', 'num')}</>} rows={sortBy(c.top, S('top'), (r, k) => (k === 'w' ? r.w : k === 'type' ? L(r.type) : r.name), lang).map((x) => <tr key={x.name}><td className="fl">{x.name}</td><td>{L(x.type)}</td><td className="num">{num(x.w, 2, lang)}%</td></tr>)} /></div>
       <p className="mut pcf">{fill(t('pd.ch.compD'), { d: dfmt(dAdd(-3), lang) })}</p>
-    </>} />} />);
+    </>} />);
   }
   if (cat === 'bond' || cat === 'td') {
     const rows = cat === 'td' ? tenorRates(p) : yieldCurve(p);
-    ov.push(<PlainSection key="tenor" title={t(cat === 'td' ? 'pd.ch.tdRate' : 'pd.ch.yield')} body={<Card title="" body={<><p className="mut">{t(cat === 'td' ? 'pd.ch.tdRateD' : 'pd.ch.yieldD')}</p>
+    ov.push(<Card key="tenor" title={t(cat === 'td' ? 'pd.ch.tdRate' : 'pd.ch.yield')} body={<><p className="mut">{t(cat === 'td' ? 'pd.ch.tdRateD' : 'pd.ch.yieldD')}</p>
       <ApexChart id="pd-tenor" minHeight={240} lib={a.chartLib} dataKey={p.code + lang} build={(b) => tenorOptions(b, cv, rows, t(cat === 'td' ? 'pd.col.rate' : 'pd.col.yieldP'))} />
-      <Table minW={400} head={<>{H_('tenor', t('pd.th.tenor'), 'k', 'fl')}{H_('tenor', t('pd.col.rate'), 'rate', 'num')}</>} rows={sortBy(rows, S('tenor'), (r, k) => (k === 'rate' ? r.rate : rows.indexOf(r)), lang).map((x) => <tr key={x.k}><td className="fl">{x.k}</td><td className="num">{num(x.rate, 2, lang)}%</td></tr>)} /></>} />} />);
+      <Table minW={400} head={<>{H_('tenor', t('pd.th.tenor'), 'k', 'fl')}{H_('tenor', t('pd.col.rate'), 'rate', 'num')}</>} rows={sortBy(rows, S('tenor'), (r, k) => (k === 'rate' ? r.rate : rows.indexOf(r)), lang).map((x) => <tr key={x.k}><td className="fl">{x.k}</td><td className="num">{num(x.rate, 2, lang)}%</td></tr>)} /></>} />);
   }
   if (cat === 'bond') {
     const cpn = Number(p.m.coupon), min = Number(p.m.minBuy);
-    ov.push(<PlainSection key="cpn" title={t('pd.ch.cpn')} body={<Card title="" body={<><p className="mut">{fill(t('pd.ch.cpnD'), { c: num(cpn, 2, lang), f: t('pd.v.freq.' + String(p.m.freq)) })}</p>
-      <Table minW={480} head={<>{H_('cpn', t('pd.th.date'), 'i', 'fl')}{H_('cpn', t('pd.th.coupon'), 'amt', 'num')}</>} rows={sortBy([1, 2, 3, 4], S('cpn'), (i) => i, lang).map((i) => <tr key={i}><td className="fl">{dfmt(dAdd(30 * i), lang)}</td><td className="num">{money(Math.round(min * cpn / 100 / 12), lang)}</td></tr>)} /></>} />} />);
+    ov.push(<Card key="cpn" title={t('pd.ch.cpn')} body={<><p className="mut">{fill(t('pd.ch.cpnD'), { c: num(cpn, 2, lang), f: t('pd.v.freq.' + String(p.m.freq)) })}</p>
+      <Table minW={480} head={<>{H_('cpn', t('pd.th.date'), 'i', 'fl')}{H_('cpn', t('pd.th.coupon'), 'amt', 'num')}</>} rows={sortBy([1, 2, 3, 4], S('cpn'), (i) => i, lang).map((i) => <tr key={i}><td className="fl">{dfmt(dAdd(30 * i), lang)}</td><td className="num">{money(Math.round(min * cpn / 100 / 12), lang)}</td></tr>)} /></>} />);
   }
-  if (cat === 'casa') ov.push(<PlainSection key="tiers" title={t('pd.ch.tiers')} body={<Card title="" body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b', 'fl')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td className="fl">{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />} />);
+  if (cat === 'casa') ov.push(<Card key="tiers" title={t('pd.ch.tiers')} body={<Table minW={480} head={<>{H_('tier', t('pd.th.balance'), 'b', 'fl')}{H_('tier', t('pd.col.rate'), 'r', 'num')}</>} rows={sortBy([[0, 1], [50e6, 1.25], [500e6, 1.5]] as [number, number][], S('tier'), (r) => r[0], lang).map(([b, m]) => <tr key={String(b)}><td className="fl">{'≥ ' + moneyCompact(b!, lang)}</td><td className="num">{num(Number(p.m.rate) * m!, 2, lang)}%</td></tr>)} />} />);
   if (cat === 'bancas') {
     const prem = Number(p.m.premiumFrom);
-    ov.push(<PlainSection key="ben" title={t('pd.ch.ben')} body={<Card title="" body={<><Alert intent="info" role="status" text={t('pd.ch.benD')} />
+    ov.push(<Card key="ben" title={t('pd.ch.ben')} body={<><Alert intent="info" role="status" text={t('pd.ch.benD')} />
       <Table minW={480} head={<>{H_('ben', t('pd.th.age'), 'a', 'fl')}{H_('ben', t('pd.col.premiumFrom'), 'p', 'num')}{H_('ben', t('pd.col.benefitMax'), 'm', 'num')}</>}
-        rows={sortBy([[18, 1], [35, 1.4], [50, 2.1]] as [number, number][], S('ben'), (r, k) => (k === 'p' ? r[1] : r[0]), lang).map(([age, m]) => <tr key={age}><td className="fl">{age + '–' + (age! + 14)}</td><td className="num">{money(Math.round(prem * m!), lang)}</td><td className="num">{moneyCompact(Number(p.m.benefitMax), lang)}</td></tr>)} /></>} />} />);
+        rows={sortBy([[18, 1], [35, 1.4], [50, 2.1]] as [number, number][], S('ben'), (r, k) => (k === 'p' ? r[1] : r[0]), lang).map(([age, m]) => <tr key={age}><td className="fl">{age + '–' + (age! + 14)}</td><td className="num">{money(Math.round(prem * m!), lang)}</td><td className="num">{moneyCompact(Number(p.m.benefitMax), lang)}</td></tr>)} /></>} />);
   }
-  if (cat === 'credit') ov.push(<PlainSection key="fee" title={t('pd.ch.fees')} body={<Card title="" body={<Table minW={480} head={<><th className="fl">{t('pd.th.item')}</th><th className="num">{t('pd.th.value')}</th></>}
-    rows={[['feeAnnual', 'money'], ['ratetxt', 'ratetxt'], ['fee', 'pct'], ['limit', 'moneyc']].map(([k, kd]) => <tr key={k}><td className="fl">{t('pd.col.' + k)}</td><td className="num">{fmtVal(p, k!, kd as never, lang, t)}</td></tr>)} />} />} />);
+  if (cat === 'credit') ov.push(<Card key="fee" title={t('pd.ch.fees')} body={<Table minW={480} head={<><th className="fl">{t('pd.th.item')}</th><th className="num">{t('pd.th.value')}</th></>}
+    rows={[['feeAnnual', 'money'], ['ratetxt', 'ratetxt'], ['fee', 'pct'], ['limit', 'moneyc']].map(([k, kd]) => <tr key={k}><td className="fl">{t('pd.col.' + k)}</td><td className="num">{fmtVal(p, k!, kd as never, lang, t)}</td></tr>)} />} />);
 
   /* ---- holders ---- */
   const H = a.holders, hq = a.hl.q.trim().toLowerCase(), hrows = sortBy(H.rows.filter((h) => !hq || h.name.toLowerCase().includes(hq) || h.cid.toLowerCase().includes(hq)), S('h'), (h, k) => (k === 'units' ? h.units : k === 'value' ? h.value : k === 'since' ? h.since : k === 'seg' ? h.seg : k === 'rm' ? h.rm : h.name), lang), hp = pageOf(hrows, a.hl.page, a.hl.rpp);

@@ -47,7 +47,7 @@ test('[PD-05] every role can download a document; an Administrator sees the hold
     const docs = page.locator('.odside .card', { hasText: 'Documents' }); await expect(docs).toBeVisible({ timeout: 15000 });
     await docs.getByRole('button', { name: /Download Prospectus/ }).click(); const dl = page.waitForEvent('download'); await page.getByRole('menu').getByRole('button').first().click(); await dl;
     await page.getByRole('tab', { name: /Holders/ }).click();   // PD-16: the holders are on their own tab
-    const holders = page.locator('.sect', { hasText: 'Customers holding this product' });
+    const holders = page.locator('.card', { hasText: 'Customers holding this product' });
     if (role === 'adm') { await expect(holders).toContainText('Names are not shown to an Administrator'); await expect(holders.locator('table')).toHaveCount(0); await expect(page.locator('#pd-avail')).toBeVisible(); }
     else { expect(await holders.locator('tbody tr').count()).toBeGreaterThan(0); await expect(page.locator('#pd-avail')).toHaveCount(0); }
     await ctx.close();

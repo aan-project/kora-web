@@ -9,7 +9,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
 import { PriBadge } from '../../design-system/components/DomainBadges';
 import { Button, LinkButton } from '../../design-system/components/Button';
-import { Card, DetailRow, GroupTitle, PlainSection } from '../../design-system/components/Card';
+import { Card, DetailRow, GroupTitle } from '../../design-system/components/Card';
 import { DetailLayout, DetailPanel, DetailSummary } from '../../design-system/components/DetailLayout';
 import { Select } from '../../design-system/components/Controls';
 import { Textarea } from '../../design-system/components/Field';
@@ -178,8 +178,8 @@ const wTxt = (t: (k: string) => string, w: RxWeights): string => RX_F.map((k) =>
 function TabOv(p: Sub & { cur: SrRule; w: ReturnType<typeof srWork> }) {
   const { t } = usePrefs(), { x, cur, ctx } = p, inl = p.inline ? p.inline(x.id, cur !== x) : null;
   const res = inl
-    ? <PlainSection title={t('sr.sm.res')} body={<Card title="" body={<SrResInline B={srResBaseOf(ctx.rules, inl.X)} X={inl.X} ctx={ctx} env={inl.env} inScope={p.inScope} actions={inl.actions} />} />} />
-    : <PlainSection title={t('sr.sm.res')} body={<Card title="" body={<ErrorState size="md" icon="error_outline" title={t('sr.res.failT')} desc={t('sr.res.failD')} cta={<RetryButton onClick={p.actions.onRetry} />} />} />} />;
+    ? <Card title={t('sr.sm.res')} body={<SrResInline B={srResBaseOf(ctx.rules, inl.X)} X={inl.X} ctx={ctx} env={inl.env} inScope={p.inScope} actions={inl.actions} />} />
+    : <Card title={t('sr.sm.res')} body={<ErrorState size="md" icon="error_outline" title={t('sr.res.failT')} desc={t('sr.res.failD')} cta={<RetryButton onClick={p.actions.onRetry} />} />} />;
   return <div className="srd2 one"><div className="srd2c">{res}<PerfRuleCard rule={x.id} /></div></div>;
 }
 
@@ -187,10 +187,12 @@ function TabOv(p: Sub & { cur: SrRule; w: ReturnType<typeof srWork> }) {
 function CondCard({ title, tr, lang, sources }: { title: string; tr: ReturnType<typeof srTreeOf>; lang: 'en' | 'id'; sources?: boolean }) {
   const { t } = usePrefs();
   const srcs = sources ? [...new Set(srLeaves(tr).flatMap((c) => (c.ref ? [c.f, c.ref.f] : [c.f])).map((f) => (srFld(f) as any)[2] as string))] : [];
-  return <PlainSection title={title} body={<Card title="" flush body={<div className="srcn"><p className="mut srlead">{t(tr.op === 'or' ? 'sr.sum.rootAny' : 'sr.sum.rootAll')}</p><SrCondList tree={tr} /></div>} footer={<div className="srcf">
+  return <Card title={title} flush
+    body={<div className="srcn"><p className="mut srlead">{t(tr.op === 'or' ? 'sr.sum.rootAny' : 'sr.sum.rootAll')}</p><SrCondList tree={tr} /></div>}
+    footer={<div className="srcf">
       <div className="sbexp"><span className="mut">{t('sr.sum.eff')}</span><span className="srcf-c"><Chip label={srExpr(tr, srNums(tr), true, lang)} tone="soft" selected /></span></div>
       {srcs.length ? <div className="srcf-r"><span className="mut">{t('sr.cond.srcl')}</span><span className="srcf-c">{srcs.map((s) => <Chip key={s} label={s} tone="soft" selected />)}</span></div> : null}
-    </div>} />} />;
+    </div>} />;
 }
 
 function TabLg(p: Sub & { cur: SrRule }) {
@@ -198,21 +200,21 @@ function TabLg(p: Sub & { cur: SrRule }) {
   void x;
   const cnd = <CondCard title={t('sr.d.cond')} tr={tr} lang={lang} sources />;
   const ev = srEval(cur, ctx.d, {}, ctx.fx), own = ev.rows.filter((r) => ROLES[ctx.role].scope === 'none' || p.inScope((r.c as any).rm)), sample = own[0] ? srWhy(cur, own[0].F, false, lang) : '';
-  const msg = <PlainSection title={t('sr.d.msg')} body={<Card title="" body={<><DetailRow label={t('sr.f.why')}>{cur.why || t('sr.whyDef')}</DetailRow>{sample ? <DetailRow label={t('sr.d.sample')}>{sample}</DetailRow> : null}</>} />} />;
+  const msg = <Card title={t('sr.d.msg')} body={<><DetailRow label={t('sr.f.why')}>{cur.why || t('sr.whyDef')}</DetailRow>{sample ? <DetailRow label={t('sr.d.sample')}>{sample}</DetailRow> : null}</>} />;
   const rows = RX_F.map((k) => <tr key={k}><td>{t('rx.f.' + k)}</td><td className="num">{w ? nz(w, k) : p.weights[k]}%</td><td className="num">{p.weights[k]}%</td></tr>);
-  const rec = <PlainSection title={t('sr.d.rec')} body={<Card title="" body={<>
+  const rec = <Card title={t('sr.d.rec')} body={<>
     <DetailRow label={t('sr.f.recs')}>{cur.recs ? cur.recs.map((k: string) => t('sr.cand.' + k)).join(', ') : t('sr.rec.all')}</DetailRow>
     {w ? <div className="rxi-tg" style={{ margin: '8px 0' }}><SrScoreBadge size="md" /><span className="mut">{fill(t('sr.res.wN'), { w: wTxt(t, w) })}</span></div> : <p className="mut">{t('sr.w.masterD')}: {wTxt(t, p.weights)}</p>}
-    <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('sr.w.rule')}</th><th className="num">{t('sr.w.master')}</th></>} rows={rows} minW={420} /></>} />} />;
-  const rcd = cur.rc ? <PlainSection title={t('rc.sum.t')} body={<Card title="" body={<><Alert intent="info" role="status" text={t('rc.sum.d')} />{cur.rc.items.map((it, i) => {
+    <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('sr.w.rule')}</th><th className="num">{t('sr.w.master')}</th></>} rows={rows} minW={420} /></>} />;
+  const rcd = cur.rc ? <Card title={t('rc.sum.t')} body={<><Alert intent="info" role="status" text={t('rc.sum.d')} />{cur.rc.items.map((it, i) => {
     const a = it.amt, nm = it.ref.kind === 'product' ? it.ref.code : it.ref.kind === 'class' ? t('pd.cat.' + it.ref.cls) : t('rc.cat.' + it.ref.cat);
     const am = a ? t('rc.basis.' + a.basis) + ' ' + (a.basis === 'fixed' ? a.fixed + ' ' + t('rc.bn') : a.pct + '%') + (a.min != null ? ' · ' + t('rc.min') + ' ' + a.min : '') + (a.max != null ? ' · ' + t('rc.max') + ' ' + a.max : '') : t('rc.sum.none');
     return <DetailRow key={it.id + i} label={fill(t('rc.n'), { n: i + 1 })}>{nm + ' · ' + t('rc.sum.ch') + ': ' + it.ch.map((c) => t('ch.' + c)).join(' > ') + ' · ' + am}</DetailRow>;
-  })}</>} />} /> : null;
-  const grd = <PlainSection title={t('sr.d.g')} body={<Card title="" body={<>
+  })}</>} /> : null;
+  const grd = <Card title={t('sr.d.g')} body={<>
     <DetailRow label={t('sr.f.cool')}>{cur.g.cool + ' ' + t('sr.u.d')}</DetailRow><DetailRow label={t('sr.f.stale')}>{cur.g.stale + ' ' + t('sr.u.d')}</DetailRow><DetailRow label={t('sr.f.cap')}>{String(cur.g.cap)}</DetailRow>
     {cur.g.qp && Object.keys(cur.g.qp).length ? <DetailRow label={t('sr.f.qp')}>{FREEZE_KEYS.map((k) => <div key={k}>{t('out.' + k)}: <span className="fw6">{cur.g.qp![k] ?? '—'}</span> <span className="mut">{t('sr.u.d')}</span></div>)}</DetailRow> : null}
-    <DetailRow label={t('sr.f.miss')}>{t('sr.miss.' + (cur.miss || 'ne'))}</DetailRow><p className="mut">{fill(t('sr.d.flood'), { p: SR_FLOOD.pct, m: SR_FLOOD.min })}</p></>} />} />;
+    <DetailRow label={t('sr.f.miss')}>{t('sr.miss.' + (cur.miss || 'ne'))}</DetailRow><p className="mut">{fill(t('sr.d.flood'), { p: SR_FLOOD.pct, m: SR_FLOOD.min })}</p></>} />;
   return <div className="srd2"><div className="srd2c">{cnd}{msg}</div><div className="srd2c">{rec}{rcd}{grd}</div></div>;
 }
 
@@ -227,7 +229,7 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
   const order: Record<string, number> = { draft: 0, rejected: 0, proposed: 1, approved: 2 }, curI = order[st] == null ? 0 : order[st] as number;
   const steps = ['draft', 'proposed', 'approved', 'active'].map((s, i) => ({ label: t('sr.stp.' + s), err: st === 'rejected' && i === curI }));   // a rejected proposal is the error mark on the step it stopped at
   const wa = w as any;
-  const prop = <PlainSection title={t('sr.rv.prop')} body={<Card title="" flush body={<>
+  const prop = <Card title={t('sr.rv.prop')} flush body={<>
     <div className="srps"><Wizard id="srv-flow" variant="status" steps={steps} cur={curI} aria={t('sr.rv.flow')} readOnly /></div>
     <div className="srpb">
     {['info', 'success'].includes(stAl[0]) ? null : <Alert intent={stAl[0]} text={fill(t(stAl[1]), { n: w.owner })} />}
@@ -239,36 +241,36 @@ function TabRv(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
     <DetailRow label={t('sr.f.rat')}>{w.note || '—'}</DetailRow>
     {w.dec ? <DetailRow label={t('sr.rv.lastdec')}>{t('sr.ev.' + w.dec.kind)} · <UserName name={w.dec.by} /> · {dfmt(w.dec.at, prefs.lang)}<div className="mut" data-testid="sr-reject-reason">{w.dec.reason}</div></DetailRow> : null}
     </div>
-  </>} />} />;
+  </>} />;
   const tr = srTreeOf(content);
   const lgc = <CondCard title={t('sr.rv.logic')} tr={tr} lang={lang} sources />;   // the same card as the Logic tab (DT-06)
   const D = w !== x && SR_LV.includes(x.status) ? p.diff(srContent(x), srContent(content)) : null;
   // rule DT-15: the changes of the proposal as the same table as Compare versions (Object, Before, After), with the customers each version matches today
-  const chg = <PlainSection title={t('sr.rv.chg')} body={<Card title="" flush body={D ? <div className="srcm-d">{D.length ? <p className="mut">{fill(t('sr.rv.chgD'), { a: x.ver, b: wa.n })}</p> : null}<SrDiffTable rows={D} matched={[srEval(x, ctx.d, {}, fx).matched, ev.matched]} /></div> : <p className="mut">{t('sr.rv.newRule')}</p>} />} />;
-  const chk = <PlainSection title={t('sr.rv.chk')} actions={<SrRdBadge s={rd.st} size="md" />} body={<Card title="" body={<><SrFindPanel touched hasTree={true} F={F} /><p className="mut">{t('sr.rv.chkD')}</p></>} />} />;
+  const chg = <Card title={t('sr.rv.chg')} flush={!!D} body={D ? <div className="srcm-d">{D.length ? <p className="mut">{fill(t('sr.rv.chgD'), { a: x.ver, b: wa.n })}</p> : null}<SrDiffTable rows={D} matched={[srEval(x, ctx.d, {}, fx).matched, ev.matched]} /></div> : <p className="mut">{t('sr.rv.newRule')}</p>} />;
+  const chk = <Card title={t('sr.rv.chk')} actions={<SrRdBadge s={rd.st} size="md" />} body={<><SrFindPanel touched hasTree={true} F={F} /><p className="mut">{t('sr.rv.chkD')}</p></>} />;
   const snap = wa.sim ? <p className="mut">{fill(t('sr.rv.simAt'), { d: dfmt(wa.sim.at, prefs.lang), m: wa.sim.m, e: wa.sim.e, n: wa.sim.ne })}</p> : null;
-  const sim = <PlainSection title={t('sr.rv.sim')} actions={<Button label={t('sr.viewRes')} icon="visibility" type="outlined" intent="neutral" size="sm" onClick={() => A.onResult(x.id, w !== x)} />} body={<Card title="" body={<><Kpis ev={ev} />{snap}</>} />} />;
+  const sim = <Card title={t('sr.rv.sim')} actions={<Button label={t('sr.viewRes')} icon="visibility" type="outlined" intent="neutral" size="sm" onClick={() => A.onResult(x.id, w !== x)} />} body={<><Kpis ev={ev} />{snap}</>} />;
   let dp: ReactNode = null;
   const reasonErr = V.touched && !String(V.reason || '').trim() ? 'v.req' : '', pub = roleHas(role, 'sig.publish');
   if (srCanDecide(x, role, actor)) {
-    dp = <PlainSection title={t('sr.rv.decide')} body={<Card title="" body={<>
+    dp = <Card title={t('sr.rv.decide')} body={<>
       {rd.st === 'blocked' ? <Alert intent="danger" text={t('sr.rv.pubBlocked')} /> : null}
       {V.err ? <Alert intent="danger" text={fill(t('sr.e.' + V.err), { u: '' })} /> : null}
       <Textarea id="srv-reason" req label={t('sr.rv.reason')} val={V.reason || ''} max={300} err={reasonErr} hint={t('sr.rv.reasonH')} onChange={A.onReason} />
       <div className="rw"><Button label={t('sr.approve')} icon="check_circle" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onApprove(x.id)} />
-        <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onReject()} /></div></>} />} />;
+        <Button label={t('sr.reject')} icon="block" type="outlined" intent="danger" disabled={V.busy || !p.canA('sig.approve')} onClick={() => A.onReject()} /></div></>} />;
   } else if (pub && srPublishable(x)) {
-    dp = <PlainSection title={t('sr.rv.publish')} body={<Card title="" body={<>
+    dp = <Card title={t('sr.rv.publish')} body={<>
       <p className="mut">{t('sr.rv.pubD2')}</p>
       {rd.st === 'blocked' ? <Alert intent="danger" text={t('sr.rv.pubBlocked')} /> : null}
       {V.err ? <Alert intent="danger" text={fill(t('sr.e.' + V.err), { u: '' })} /> : null}
-      <div className="rw"><Button label={t('sr.pub')} icon="publish" disabled={V.busy || !p.canA('sig.publish')} onClick={() => A.onPublish(x.id)} /></div></>} />} />;
+      <div className="rw"><Button label={t('sr.pub')} icon="publish" disabled={V.busy || !p.canA('sig.publish')} onClick={() => A.onPublish(x.id)} /></div></>} />;
   } else if (st === 'rejected' && own && roleHas(role, 'sig.propose')) {
-    dp = <PlainSection title={t('sr.rv.respond')} body={<Card title="" body={<><p className="mut">{t('sr.rv.respondD')}</p><div className="rw"><Button label={t('sr.revise')} icon="edit" disabled={!p.canA('sig.propose')} onClick={() => A.onEdit(x.id)} /></div></>} />} />;
+    dp = <Card title={t('sr.rv.respond')} body={<><p className="mut">{t('sr.rv.respondD')}</p><div className="rw"><Button label={t('sr.revise')} icon="edit" disabled={!p.canA('sig.propose')} onClick={() => A.onEdit(x.id)} /></div></>} />;
   } else if (st === 'approved') {
-    dp = <PlainSection title={t('sr.rv.waitPub')} body={<Card title="" body={<p className="mut">{t('sr.rv.waitPubD')}</p>} />} />;
+    dp = <Card title={t('sr.rv.waitPub')} body={<p className="mut">{t('sr.rv.waitPubD')}</p>} />;
   } else if (st === 'proposed' && own && roleHas(role, 'sig.propose')) {
-    dp = <PlainSection title={t('sr.rv.wait')} body={<Card title="" body={<><p className="mut">{t('sr.rv.waitD')}</p><div className="rw"><Button label={t('sr.withdraw')} icon="undo" type="outlined" intent="neutral" onClick={() => A.onWithdraw(x.id)} /></div></>} />} />;
+    dp = <Card title={t('sr.rv.wait')} body={<><p className="mut">{t('sr.rv.waitD')}</p><div className="rw"><Button label={t('sr.withdraw')} icon="undo" type="outlined" intent="neutral" onClick={() => A.onWithdraw(x.id)} /></div></>} />;
   }
   return <div className="srd2"><div className="srd2c">{prop}{lgc}{chg}</div><div className="srd2c">{dp}{sim}{chk}</div></div>;
 }
@@ -296,7 +298,7 @@ function TabVr(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
   if (opts.length >= 2) {
     const a = pick('a'), b = pick('b'), get = (k: string) => k === 'rev' ? srContent(w as any) : srContent((H.find((h) => 'v' + h.v === k) as any).snap);
     const D = a === b ? null : p.diff(get(a), get(b));
-    cmp = <PlainSection title={t('sr.vr.cmp')} body={<Card title="" flush body={<>
+    cmp = <Card title={t('sr.vr.cmp')} flush body={<>
       <div className="srcm g2">
         <Fld label={t('sr.vr.from')} req={false}><Select opts={opts} val={a} size="md" aria={t('sr.vr.from')} onChange={(v) => A.onCmp('a', v)} /></Fld>
         <Fld label={t('sr.vr.to')} req={false}><Select opts={opts} val={b} size="md" aria={t('sr.vr.to')} onChange={(v) => A.onCmp('b', v)} /></Fld></div>
@@ -304,9 +306,9 @@ function TabVr(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
         {D === null ? <p className="mut">{t('sr.vr.same')}</p> : D.length
           ? <><GroupTitle text={t('sr.th.chg')} />   {/* rule DT-09: the changes as a table, Object, Before, After; the heading is the group caption (GroupTitle) */}
             <SrDiffTable rows={D} matched={[srEval(get(a) as never, p.ctx.d, {}, p.ctx.fx).matched, srEval(get(b) as never, p.ctx.d, {}, p.ctx.fx).matched]} /></>
-          : <p className="mut">{t('sr.diff.none')}</p>}</div></>} />} />;
+          : <p className="mut">{t('sr.diff.none')}</p>}</div></>} />;
   }
-  return <div className="srd2 one"><div className="srd2c"><PlainSection title={t('sr.hist')} body={<Card title="" body={<>{tbl}<p className="mut">{t('sr.vr.imm')}</p></>} />} />{cmp}</div></div>;
+  return <div className="srd2 one"><div className="srd2c"><Card title={t('sr.hist')} body={<>{tbl}<p className="mut">{t('sr.vr.imm')}</p></>} />{cmp}</div></div>;
 }
 
 /** The events of a rule in the History list item (LogList, static rows; rules AL-01 to AL-04, AL-05): the actor as a profile-card trigger and, when `onViewVer` is given, a link to the Versions row of an event. Used by the Activity log tab and by the Recent activity drawer of the rule editor. */
@@ -325,6 +327,6 @@ function TabAc(p: Sub) {
   const body = entries.length
     ? <SrEventLog x={x} customers={ctx.d.CUS} onViewVer={(v) => A.onTab('vr', v)} />
     : <EmptyState size="md" icon="history" title={t('sr.act.none')} />;
-  return <PlainSection title={t('sr.dt.acl')} body={<Card title="" flush body={<>{note}{body}</>} />} />;
+  return <Card title={t('sr.dt.acl')} flush body={<>{note}{body}</>} />;
 }
 void srCanEdit; void srEditPerm;
