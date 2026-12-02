@@ -3,7 +3,7 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Button } from '../../design-system/components/Button';
 import { Select, Switch } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
-import { ACH, ACOLS, type ActFilters, type ActListState } from '../../domain/activities';
+import { ACH, ACOLS, OUT_PICK, type ActFilters, type ActListState } from '../../domain/activities';
 import { TYPES } from '../../domain/home/rmHome.ts';
 import { Fld } from '../shared/Fld';
 
@@ -16,6 +16,7 @@ export function ActFilterDrawer({ f, onChange, onReset, onClose }: { f: ActFilte
       footer={<><Button label={t('tbl.reset')} type="transparent" intent="neutral" onClick={onReset} /><Button label={t('tbl.done')} onClick={onClose} /></>}>
       {fs('ch', t('flt.chan'), ['phone', 'whatsapp', 'email', 'meeting'].map((k) => [k, t('ch.' + k)] as const))}
       {fs('type', t('flt.type'), TYPES.map((k) => [k, t('type.' + k)] as const))}
+      {fs('out', t('out.outcome'), [...OUT_PICK, 'converted'].map((k) => [k, t('out.' + k)] as const))}
       {fs('due', t('flt.due'), [['today', t('flt.dToday')], ['week', t('flt.dWeek')]])}
     </Drawer>);
 }

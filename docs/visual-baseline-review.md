@@ -584,3 +584,5 @@ Tidak direkam ulang: `design alog` (4 snapshot) dan tes [VR-02] "nothing on the 
 
 ## 2026-12-02, DS 2.199.0 (CL-07, dark mode like Kora Apps)
 16 snapshots re-recorded by `npm run test:visual:update` (reason: dark mode like Kora Apps): design-buttons-phone-light, design-colors (4), design-kanban-phone-dark, design-principles (4), design-sigrules-phone-light, design-tooltip-desktop-dark, rp-entity-card-loaded-phone-light, rp-entity-card-off-phone-dark, rules-monitoring-before-desktop-dark, xs-prio-phone-dark. Opened: design-colors-desktop-dark (new hex and contrast labels correct). Not inspected: the other 15.
+
+- 2026-12-02 (2.200.0): re-recorded opp-detail*, exec-card*, design-hero*, rules-monitoring-before desktop-dark; inspected opp-detail-desktop-light and opp-detail-phone-dark: the new item sits in the facts grid, no overlap. Not inspected: the other re-recorded snapshots.

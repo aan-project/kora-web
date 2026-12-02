@@ -23,6 +23,7 @@ import { dfmt } from '../../lib/dateFormat';
 import { ActRow, ViewAll } from '../customers/CustPanel';
 import { DetailItem } from '../../design-system/components/DetailList';
 import { Prov } from '../rx/RxParts';
+import { FreezeFact } from './FreezeParts';
 import { XsSourceBadge } from '../integration/XsBadges';
 import { UserName } from '../shared/UserName';
 import { badgeFor, badgeProps } from '../../domain/badgeIcons';
@@ -54,7 +55,7 @@ export function OdOpp({ o, st, owner, acts, opps, side, noact, actView, take, on
       facts={<>
         <DetailItem label={t('det.score')}><span className="rw" style={{ flexWrap: 'nowrap' }}>{o.score} <Meter v={o.score} /></span></DetailItem>
         <DetailItem label={t('od.signal')}><Badge label={t('sig.' + o.type)} {...badgeProps('signalType', o.type)} /></DetailItem><DetailItem label={t('od.product')}>{o.product || '—'}</DetailItem><DetailItem label={t('od.chan')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailItem>
-        <DetailItem label={t('det.created')}>{dfmt(o.created, lang)}</DetailItem><DetailItem label={t('det.expiry')}>{dfmt(o.expiry, lang)}</DetailItem><DetailItem label={t('det.rm')}><UserName name={owner} /></DetailItem>
+        <DetailItem label={t('det.created')}>{dfmt(o.created, lang)}</DetailItem><DetailItem label={t('det.expiry')}>{dfmt(o.expiry, lang)}</DetailItem><DetailItem label={t('det.rm')}><UserName name={owner} /></DetailItem><FreezeFact o={o} />
       </>}
       next={side ? <div className="odnx"><Alert intent="danger" text={t('od.sideErr') + ' · ' + t('od.sideErrD')} extra={<AlertAction k="state.retry" onClick={onSideRetry} />} /></div>
         : a ? <div className="odnx"><ActRow a={a} kicker={t('od.next') + (list.length > 1 ? ' · ' + fill(t('od.moreN'), { n: list.length - 1 }) : '')} />{actView ? <ViewAll href="#/activities" /> : null}</div>

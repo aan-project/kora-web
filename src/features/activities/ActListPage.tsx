@@ -27,7 +27,9 @@ import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useExportOptional } from '../export/ExportProvider';
 import { menuTop, ActionMenu, type RowMenuPos } from '../opportunities/OppDrawers';
 import { ACT_MENU_ITEMS, ActColsDrawer, ActFilterDrawer } from './ActDrawers';
-import { OutcomeDrawer, RescheduleDrawer } from './ActFlowDrawers';
+import { OutcomeDrawer, OutcomeViewDrawer, RescheduleDrawer } from './ActFlowDrawers';
+import { useFreezeOptional } from '../../app/providers/FreezeProvider';
+import { freezeOf, emptyFreeze } from '../../domain/freeze/freeze.ts';
 import type { XrKit } from './XrFields';
 import { ActListView, type ActListActions, type ActStatus } from './ActListView';
 import { useLogOptional } from '../log/LogProvider';
@@ -53,6 +55,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
   const [fresh, setFresh] = useState<readonly string[]>([]);   // rule MO-06: the rows an outcome just changed or made glow for a moment
   const [pgErr, setPgErr] = useState<string | null>(null), [dtFail, setDtFail] = useState(false), [rebuild] = useState(0);
   const [drawer, setDrawer] = useState<Drawer>(null), [menu, setMenu] = useState<RowMenuPos | null>(null);
+  const [view1, setView1] = useState<string | null>(null), frz = useFreezeOptional();
   const [rsc, setRsc] = useState<RscForm | null>(null), [out, setOut] = useState<OutForm | null>(null), outRef = useRef(out); outRef.current = out;
   const ver = useRef(0), isOn = sc?.isOn, api = sc?.api;
   const fxFlag = (f: string) => !!isOn?.(SCR, f);
@@ -76,7 +79,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
     if (sid === 'o-fu') setOut((O) => (O ? { ...O, outcome: 'follow_up', nextFu: '', touched: true } : O));
   } }) : undefined), [registerHooks]);
 
-  const env = useMemo(() => ({ opps: D.OPPS, customers: D.CUS, lang: prefs.lang }), [D, prefs.lang, rev]);
+  const env = useMemo(() => ({ opps: D.OPPS, customers: D.CUS, lang: prefs.lang, outs: D.OUTS }), [D, prefs.lang, rev]);
   const ok = load1.status === 'ok';
   const base = useMemo(() => (ok ? aBase(D.ACTS, role, sess?.name ?? null, { empty: fxFlag('empty') }, { noteam: af.noteam }) : []), [ok, D, role, sess?.name, af, sc?.active, rev]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = useMemo(() => (ok ? alist(base, A, env) : []), [ok, base, A, env]);
@@ -158,7 +161,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
     onBulk: (a) => { if (a === 'clear') { set({ sel: new Set() }); return; } if (!guard(permOf(a))) return; if (a === 'export') exportIds(ids()); else openRsc(ids()); },
     onSel: (id, on) => setA((s) => { const x = new Set(s.sel); if (on) x.add(id); else x.delete(id); return { ...s, sel: x }; }),
     onSelAll: (on) => setA((s) => { const x = new Set(s.sel); all.forEach((a) => (on ? x.add(a.id) : x.delete(a.id))); return { ...s, sel: x }; }),
-    onComplete: (id) => { if (guard('act.complete')) openOut(id); },
+    onComplete: (id) => { if (guard('act.complete')) openOut(id); }, onViewOutcome: (id) => setView1(id),
     onMenu: (id, el) => {
       if (menu && menu.id === id) { setMenu(null); return; }
       const n = ACT_MENU_ITEMS.filter((x) => roleHas(role, permOf(x[0]))).length, r = el.getBoundingClientRect();
@@ -174,11 +177,14 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
   const outA = out ? D.ACTS.find((x) => x.id === out.aid) : undefined, outO = outA ? D.OPPS[outA.oi] : undefined;
   const outCu = outO ? D.CUS.find((c) => c.id === outO.cid) : undefined, outIx = outCu ? D.CUS.indexOf(outCu) : -1;
   const xr: XrKit | undefined = outCu ? { held: (cat) => heldIn(portfolioOf(outCu, { opps: D.OPPS, reqs: HD.exec.reqs }), cat), products: (cat) => availableProducts(cat, HD.catalog, lang), route: (cat) => loadRoutes()[cat], account: kyc(outIx).acct, profile: { level: outCu.risk, valid: kyc(outIx).valid }, risk: (_c, code) => riskCheck(outCu.risk, kyc(outIx).valid, infoOf(code)?.risk ?? 0, TODAY), rec: xrFromRec(recSnapsOf(outA, outO ? HD.rxsel[outO.id] : undefined)) } : undefined;
+  const vA = view1 ? D.ACTS.find((x) => x.id === view1) : undefined, vO = vA ? D.OPPS[vA.oi] : undefined, vOut = vA ? D.OUTS.find((z) => z.aid === vA.id) : undefined;
+  const vFz = vO && vOut ? freezeOf(frz?.state ?? emptyFreeze(), vO, vOut) : null, vXr = vA ? HD.exec.reqs.find((r) => r.actId === vA.id) : undefined;
   return (
     <>
       <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} me={sess?.name} view={view} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
       {drawer === 'filter' ? <ActFilterDrawer f={A.f} onChange={(k: keyof ActFilters, v) => setA((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => set({ f: emptyActFilters(), page: 1 })} onClose={() => setDrawer(null)} /> : null}
       {drawer === 'cols' ? <ActColsDrawer cols={A.cols} onToggle={(k, on) => setA((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => set({ cols: defaultActCols() })} onClose={() => setDrawer(null)} /> : null}
+      {vA && vO ? <OutcomeViewDrawer A={vA} o={vO} customer={D.CUS.find((c) => c.id === vO.cid)!} out={vOut} opps={D.OPPS} catalog={HD.catalog} xr={vXr ? { id: vXr.id, status: vXr.status } : undefined} freeze={vFz ? { days: vFz.days, until: vFz.until } : null} onClose={() => setView1(null)} /> : null}
       {rsc ? <RescheduleDrawer R={rsc} acts={D.ACTS} opps={D.OPPS} customers={D.CUS} canManage={perms.canManage} onChange={(p) => setRsc((c) => (c ? { ...c, ...p } : c))} onClose={() => setRsc(null)} onSave={saveRsc} /> : null}
       {outA && outO && out ? <OutcomeDrawer O={out} A={outA} o={outO} xrOpen={xrAwaiting(HD.exec, outO.id)} customer={D.CUS.find((c) => c.id === outO.cid)!} opps={D.OPPS} acts={D.ACTS} outs={D.OUTS} catalog={HD.catalog}
         onChange={(p) => setOut((c) => (c ? { ...c, ...p } : c))} onPick={(v) => setOut((c) => (c ? outPick(c, v, D.OPPS[D.ACTS.find((x) => x.id === c.aid)!.oi]!.product, xrFromRec(((a) => recSnapsOf(a, a ? HD.rxsel[D.OPPS[a.oi]!.id] : undefined))(D.ACTS.find((x) => x.id === c.aid)))) : c))}

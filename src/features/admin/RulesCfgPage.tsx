@@ -12,6 +12,7 @@ import { RXW_DEF, rxwOk } from '../../domain/rx/weights.ts';
 import { saveWeights, weightsDiff, weightsOf } from '../../domain/rx/config.ts';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
 import { useLogOptional } from '../log/LogProvider';
+import { FreezeAdmin } from './FreezeAdmin';
 import { IntegrationBody } from '../integration/IntegrationPage';
 import { DetectionView, LogPolicyView, RulesCfgHead, ScoringView, type RulesCfgRoute, type WeightsDraft } from './RulesCfgView';
 
@@ -42,7 +43,7 @@ export function RulesCfgPage({ route, sub }: { route: RulesCfgRoute; sub?: strin
       {form ? null : <RulesCfgHead route={route} role={role} sub={intSub ?? undefined} />}
       {actdeny && !form ? <Alert intent="warning" text={t('perm.denied')} /> : null}
       {route === 'scoring' ? <ScoringView role={role} canAct={canAct} saved={data.weights} draft={draft} onField={onField} onReset={onReset} onSave={onSave} /> : null}
-      {route === 'detection' ? <DetectionView opps={data.seed.OPPS} /> : null}
+      {route === 'detection' ? <><DetectionView opps={data.seed.OPPS} /><FreezeAdmin /></> : null}
       {route === 'logpolicy' ? <LogPolicyView /> : null}
       {intSub ? <IntegrationBody sub={intSub} form={form} /> : null}
     </>);

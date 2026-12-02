@@ -52,5 +52,5 @@ describe('the order type [XR-15]', () => {
 });
 
 describe('the Activities columns [TB-22]', () => {
-  it('[TB-22] Status sits next to Opportunity: Customer, Opportunity, Status, Channel, Due', () => { expect([...ACOLS]).toEqual(['cust', 'opp', 'status', 'ch', 'due']); });
+  it('[TB-22] Status sits next to Opportunity, Outcome after Status (owner decision 2026-12-02): Customer, Opportunity, Status, Outcome, Channel, Due', () => { expect([...ACOLS]).toEqual(['cust', 'opp', 'status', 'out', 'ch', 'due']); });
 });

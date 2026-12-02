@@ -365,7 +365,7 @@
    "route": "opportunities/OPP-0001",
    "rule": "color-contrast",
    "impact": "serious",
-   "nodes": 32,
+   "nodes": 33,
    "help": "Elements must meet minimum color contrast ratio thresholds",
    "sample": "a[title=\"Opportunities\"] > .on.chp.chp-s",
    "all": [
@@ -386,6 +386,7 @@
     ".odf > .dl-item:nth-child(5) > span:nth-child(1) [<span>Created</span>]",
     ".odf > .dl-item:nth-child(6) > span:nth-child(1) [<span>Expiry</span>]",
     ".odf > .dl-item:nth-child(7) > span:nth-child(1) [<span>Assigned to</span>]",
+    ".dl-item:nth-child(8) > span:nth-child(1) [<span>Freeze after outcome</span>]",
     ".rxp-rib [<span class=\"rxp-rib\">Top pick</span>]",
     ".lead > .rxp-s > .i-warning.bdg.t-soft > .bdg-t [<span class=\"bdg-t\">Medium confidence</span>]",
     "div[role=\"listitem\"]:nth-child(2) > article > .rxp-h > .m > .rxp-sub [<span class=\"rxp-sub\">#2 · First step</span>]",

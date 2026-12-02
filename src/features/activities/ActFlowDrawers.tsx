@@ -90,3 +90,29 @@ export function OutcomeDrawer({ O, A, o, customer, opps, acts, outs, catalog, on
       {O.outcome === 'follow_up' ? <Select id="ou-fut" opt label={t('out.fuTime')} hint={t('hint.fuTime')} opts={[['', DEFAULT_TIME + ' (' + t('out.why.none') + ')'], ...TIME_OPTS]} val={O.fuTime} size="md" onChange={(v) => onChange({ fuTime: v })} /> : null}
     </Drawer>);
 }
+
+export interface OutcomeViewDrawerProps {
+  A: Activity; o: Opportunity; customer: Customer; out: Outcome | undefined; opps: readonly Opportunity[]; catalog: readonly Product[];
+  /** the execution request of this task, when "Customer agreed" made one (rule XR-01) */ xr?: { id: string; status: string };
+  /** rule FZ-08: the freeze the outcome starts, shown as "Frozen until" */ freeze?: { days: number; until: string } | null; onClose: () => void;
+}
+/** Rule AO-02 (2026-12-02): a read-only drawer for a completed task; it shows what the RM recorded without opening the opportunity. Button and Drawer only. */
+export function OutcomeViewDrawer({ A, o, customer, out, opps, catalog, xr, freeze, onClose }: OutcomeViewDrawerProps) {
+  const { t, prefs } = usePrefs(), lang = prefs.lang, key = out?.key || A.outcome, why = out?.why, none = <span className="mut">—</span>;
+  return (
+    <Drawer title={t('out.title')} size="md" onClose={onClose} footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} /><LinkButton label={t('out.viewOpp')} href={'#/opportunities/' + o.id} type="fill" /></>}>
+      <DrawerSummary icon={CHI[A.ch]!} title={<CustomerName name={customer.name} id={customer.id} />} sub={aTitle(A, lang)} badge={<Badge label={t('ch.' + A.ch)} {...badgeProps('channel', A.ch)} />} />
+      <DetailRow label={t('out.outcome')}>{key ? <OutBadge k={key} size="md" /> : none}</DetailRow>
+      <DetailRow label={t('vo.doneOn')}>{A.done ? dfmt(A.done, lang) : none}</DetailRow>
+      <DetailRow label={t('f.opp')}><a href={'#/opportunities/' + o.id}>{o.id}</a></DetailRow>
+      <DetailRow label={t('det.status')}><StBadge st={o.status} size="md" /></DetailRow>
+      <DetailRow label={t('out.why')}>{why ? t('out.why.' + why) : none}</DetailRow>
+      <DetailRow label={t('out.remarks')}>{out?.remarks ? out.remarks : none}</DetailRow>
+      <DetailRow label={t('out.fu')}>{out?.nextFu ? dfmt(out.nextFu, lang) + (out.fuAt ? ' · ' + out.fuAt : '') : none}</DetailRow>
+      {out?.product ? <DetailRow label={t('out.product')}>{out.product}</DetailRow> : null}
+      {out?.amt ? <DetailRow label={t('out.amt')}>{rpv(out.amt, lang)}</DetailRow> : null}
+      {xr ? <DetailRow label={t('vo.xr')}>{xr.id} <span className="mut">· {t('xr.st.' + xr.status)}</span></DetailRow> : null}
+      <DetailRow label={t('vo.frozen')}>{freeze ? <>{dfmt(freeze.until, lang)}<div className="mut">{fill(t('vo.frozenD'), { n: freeze.days })}</div></> : none}</DetailRow>
+      {A.exp ? <RxExpBox exp={A.exp as RxSel['snap']} opps={opps} catalog={catalog} /> : null}
+    </Drawer>);
+}

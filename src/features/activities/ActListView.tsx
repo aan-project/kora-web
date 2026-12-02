@@ -11,11 +11,11 @@ import { Button, LinkButton } from '../../design-system/components/Button';
 import { Card } from '../../design-system/components/Card';
 import { SearchBar } from '../../design-system/components/Controls';
 import { WeekTimeline, type WeekBlock } from '../../design-system/components/WeekTimeline';
-import { AStBadge } from '../../design-system/components/DomainBadges';
+import { AStBadge, OutBadge } from '../../design-system/components/DomainBadges';
 import { Pagination } from '../../design-system/components/Pagination';
 import { AlertAction, EmptyState, LoadingState } from '../../design-system/components/States';
 import { StatCards } from '../../design-system/components/Widgets';
-import { ABORD, ACH, ACOLS, actStatItems, aBadge, aConf, aFc, type ActListEnv, type ActListState } from '../../domain/activities';
+import { ABORD, ACH, ACOLS, actStatItems, aBadge, aConf, aFc, actOutcome, type ActListEnv, type ActListState } from '../../domain/activities';
 import { dAdd, TODAY } from '../../domain/data/dates.ts';
 import { actSpan, overlap } from '../../domain/schedule/schedule';
 import { dfmt, dueLabel, oTitle } from '../../domain/data/format.ts';
@@ -36,7 +36,7 @@ export interface ActListFx { stale: boolean; conflict: boolean; noteam: boolean;
 export interface ActListActions {
   onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onStat(k: string): void;
   onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'reschedule' | 'export' | 'clear'): void;
-  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onMenu(id: string, el: HTMLElement): void;
+  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onViewOutcome(id: string): void; onMenu(id: string, el: HTMLElement): void;
   onPage(v: PgTarget): void; onRpp(n: number): void; onOrder(k: string, d: 'asc' | 'desc'): void;
   onClear(): void; onRefresh(): void; onResolve(): void; onRetryLoad(): void; onRetryPage(): void; onDtFail(e: unknown): void;
 }
@@ -125,6 +125,7 @@ export function ActListView(p: ActListViewProps) {
                   ch: <td data-order={a.ch}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></td>,
                   due: <td data-order={a.due + 'T' + (a.at || '00:00')}>{dueLabel(a.due, lang)}<div className="mut">{dfmt(a.due, lang)}{a.at ? ' · ' + a.at : ''}</div></td>,
                   status: <td data-order={ABORD[xb]}><AStBadge st={xb} size={tsz} /></td>,
+                  out: <td data-order={actOutcome(a, env.outs) ? t('out.' + actOutcome(a, env.outs)).toLowerCase() : '~'}>{actOutcome(a, env.outs) ? <OutBadge k={actOutcome(a, env.outs)} size={tsz} /> : <span className="mut">—</span>}</td>,
                 };
                 return (
                   <tr key={a.id} className={p.fresh?.includes(a.id) ? 'mo-new' : undefined}>
@@ -132,7 +133,7 @@ export function ActListView(p: ActListViewProps) {
                     <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div className="tcl"><span title={aTitle(a, lang)}>{midText(aTitle(a, lang))}</span></div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</div></td>
                     {cols.map((k) => <Fragment key={k}>{cell[k]}</Fragment>)}
                     <td className="fr"><div className="acts">
-                      {perms.complete ? <Button label={t('act.complete')} type="transparent" size={tsz} disabled={done || !perms.canComplete} onClick={() => X.onComplete(a.id)} /> : null}
+                      {done ? <Button label={t('act.viewOut')} type="transparent" size={tsz} onClick={() => X.onViewOutcome(a.id)} /> : perms.complete ? <Button label={t('act.complete')} type="transparent" size={tsz} disabled={!perms.canComplete} onClick={() => X.onComplete(a.id)} /> : null}
                       <LinkButton label={t('act.opp')} href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size={tsz} />
                       <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => X.onMenu(a.id, e.currentTarget)} />
                     </div></td>
