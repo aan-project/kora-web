@@ -165,3 +165,5 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - Visual baselines updated (2026-12-02): DS 2.201.0, the owner chose the name Rest period (Masa istirahat) instead of Quiet period; re-recorded the snapshots that show the name (signal-rules*, rowmenu-rules*, opp-detail*, exec-card*). Not inspected one by one: the text of the menu item is the only change.
 
 - Visual baselines updated (2026-12-02): design hero (version badge) and design principles (rule log) in phone light and dark re-recorded after the Rest period page and the table fix; 4 snapshots, two opened. Eight other phone snapshots (design sigrules, external signals priority, entity pack card) differ only by glyph anti-aliasing and were left unchanged.
+
+- Visual baselines updated (2026-12-03, DS 2.203.0): dark mode back to the colours before 2.199.0 (owner decision, CL-07 cancelled); only the 9 snapshots that differed were re-recorded (design colors x4, design tooltip dark, design sigrules, entity pack card x2, external signals priority); two opened (design colors desktop-dark, external signals priority phone-dark).

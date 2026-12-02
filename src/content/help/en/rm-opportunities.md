@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 20
 related: [rm-take-action, help-glossary-kora]
-checked: 2.202.0
+checked: 2.203.0
 ---
 An **opportunity** is a reason to talk to a customer, found by a signal rule. Open **Opportunities** to see yours.
 

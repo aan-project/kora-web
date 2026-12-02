@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.202.0
+checked: 2.203.0
 ---
 After you contact the customer, open **My Tasks**, choose the task and **Complete Task**. Pick the outcome:
 
