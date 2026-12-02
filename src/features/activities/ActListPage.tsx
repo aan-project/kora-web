@@ -29,7 +29,7 @@ import { menuTop, ActionMenu, type RowMenuPos } from '../opportunities/OppDrawer
 import { ACT_MENU_ITEMS, ActColsDrawer, ActFilterDrawer } from './ActDrawers';
 import { OutcomeDrawer, OutcomeViewDrawer, RescheduleDrawer } from './ActFlowDrawers';
 import { useFreezeOptional } from '../../app/providers/FreezeProvider';
-import { freezeOf, emptyFreeze } from '../../domain/freeze/freeze.ts';
+import { freezeOf, emptyFreeze, qpFromRules } from '../../domain/freeze/freeze.ts';
 import type { XrKit } from './XrFields';
 import { ActListView, type ActListActions, type ActStatus } from './ActListView';
 import { useLogOptional } from '../log/LogProvider';
@@ -178,7 +178,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
   const outCu = outO ? D.CUS.find((c) => c.id === outO.cid) : undefined, outIx = outCu ? D.CUS.indexOf(outCu) : -1;
   const xr: XrKit | undefined = outCu ? { held: (cat) => heldIn(portfolioOf(outCu, { opps: D.OPPS, reqs: HD.exec.reqs }), cat), products: (cat) => availableProducts(cat, HD.catalog, lang), route: (cat) => loadRoutes()[cat], account: kyc(outIx).acct, profile: { level: outCu.risk, valid: kyc(outIx).valid }, risk: (_c, code) => riskCheck(outCu.risk, kyc(outIx).valid, infoOf(code)?.risk ?? 0, TODAY), rec: xrFromRec(recSnapsOf(outA, outO ? HD.rxsel[outO.id] : undefined)) } : undefined;
   const vA = view1 ? D.ACTS.find((x) => x.id === view1) : undefined, vO = vA ? D.OPPS[vA.oi] : undefined, vOut = vA ? D.OUTS.find((z) => z.aid === vA.id) : undefined;
-  const vFz = vO && vOut ? freezeOf(frz?.state ?? emptyFreeze(), vO, vOut) : null, vXr = vA ? HD.exec.reqs.find((r) => r.actId === vA.id) : undefined;
+  const vFz = vO && vOut ? freezeOf(frz?.state ?? emptyFreeze(), vO, vOut, qpFromRules(app?.data.rules ?? [])) : null, vXr = vA ? HD.exec.reqs.find((r) => r.actId === vA.id) : undefined;
   return (
     <>
       <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} me={sess?.name} view={view} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />

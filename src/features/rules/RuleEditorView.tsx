@@ -31,6 +31,8 @@ import { featureById, ftPackOn } from '../../domain/features/index.ts';
 import { fill } from '../../i18n/fill.ts';
 import { useIntegration } from '../integration/useIntegration';
 import { Table } from '../home/HomeCards';
+import { GroupTitle } from '../../design-system/components/Card';
+import { FREEZE_DEFAULT, FREEZE_KEYS } from '../../domain/freeze/freeze.ts';
 import { Fld } from '../shared/Fld';
 import { PRODUCT_CATS } from '../../domain/products/taxonomy.ts';
 import { RcSection, type RcActions } from './RcSection';
@@ -46,7 +48,7 @@ export interface RuleEditorActions {
   onAddLeaf(gid: string): void; onAddGroup(gid: string): void; onOp(gid: string, op: 'and' | 'or'): void; onMenu(id: string, e: MouseEvent<HTMLElement>): void;
   onFieldOpen(id: string): void; onFieldPick(nid: string, f: string): void; onFieldQuery(q: string): void; onFieldKind(k: string): void; onFieldClear(): void;
   onCond(id: string, key: 'op' | 'v', value: string): void; onVal(id: string, key: 'v' | 'v2', raw: string): void; onValCommit(id: string): void; onIn(id: string, v: string): void; onGoto(x: { at: string; fk: string; dr: string }): void; onDrawer(d: string): void;
-  onForm(key: string, value: string): void; onRec(k: string): void; onRecAll(): void; onWon(): void; onWReset(): void; onW(k: string, v: string): void;
+  onForm(key: string, value: string): void; onRec(k: string): void; onRecAll(): void; onWon(): void; onQpOn(): void; onQp(k: string, v: string): void; onQpReset(): void; onWReset(): void; onW(k: string, v: string): void;
   /** the Recommendation candidates commands; only the provider-backed editor has them (rule RC-11) */ rc?: RcActions;
   /** rules FT-04, FT-05: the negation of a group and the reference of a condition to a field; the provider-backed editor has them */ onNot?(gid: string): void; onRefMode?(id: string, on: boolean): void; onRefPick?(id: string, f: string): void; onRefK?(id: string, raw: string): void;
   /** rules UI-02 to UI-04: the evaluation per entity (the scope, the relation blocks, the group "Any of"); the provider-backed editor has them */ sc?: ScopeActions;
@@ -286,6 +288,13 @@ export function RuleEditorView(p: RuleEditorProps) {
     <div className="g3"><Input id="srd-cool" req label={t('sr.f.cool')} val={S.cool} err={et('cool')} suf={t('sr.u.d')} onChange={(v) => A.onForm('cool', v)} inputProps={{ inputMode: 'numeric' }} />
       <Input id="srd-stale" req label={t('sr.f.stale')} val={S.stale} err={et('stale')} suf={t('sr.u.d')} onChange={(v) => A.onForm('stale', v)} inputProps={{ inputMode: 'numeric' }} />
       <Input id="srd-cap" req label={t('sr.f.cap')} val={S.cap} err={et('cap')} onChange={(v) => A.onForm('cap', v)} inputProps={{ inputMode: 'numeric' }} /></div>
+    <div className="sec"><GroupTitle text={t('sr.qp.t')} /><p className="mut">{t('sr.qp.d')}</p>
+      <Switch id="srd-qpon" label={t('sr.qp.use')} checked={S.qpOn} onChange={() => A.onQpOn()} />
+      {S.qpOn ? <><div className="rw"><Button label={t('sr.qp.reset')} type="transparent" intent="neutral" size="sm" onClick={A.onQpReset} /></div>
+        <Table head={<><th>{t('out.outcome')}</th><th className="num">{t('sr.qp.rule')}</th><th className="num">{t('sr.qp.master')}</th></>}
+          rows={<>{FREEZE_KEYS.map((k) => <tr key={k}><td><span className="fw6">{t('out.' + k)}</span></td><td className="num" style={{ width: 120 }}><div className={`inp s-sm${ek('qp') ? ' err' : ''}`}><input type="number" min={0} max={730} step={1} data-qp={k} value={S.qpv[k]} aria-label={t('out.' + k)} onChange={(e) => A.onQp(k, e.target.value)} /></div></td><td className="num">{FREEZE_DEFAULT[k]}</td></tr>)}</>} minW={420} />
+        {ek('qp') ? <p className="mut" role="alert">{fill(t('fz.range'), { max: 730 })}</p> : null}</>
+        : <span className="mut">{t('sr.qp.masterD')}</span>}</div>
     <Fld label={t('sr.f.miss')} err="" req><Select opts={[['ne', t('sr.miss.ne')], ['nm', t('sr.miss.nm')]]} val={S.miss} size="md" aria={t('sr.f.miss')} onChange={(v) => A.onForm('miss', v)} /></Fld><p className="mut">{t('sr.miss.d')}</p></>} />;
   const resub = !!w && w.status === 'rejected';
   const noPerm = !canP('sig.propose'), why0 = S.busy ? t('sr.dis.busy') : noPerm ? t('sr.dis.perm') : '', blk = sh && F.nErr ? t(F.nErr === 1 ? 'sr.bar.blk1' : 'sr.bar.blk').replace('{n}', String(F.nErr)) : '';

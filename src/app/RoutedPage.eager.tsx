@@ -8,7 +8,7 @@ import { RuleEditorPage } from '../features/rules/RuleEditorPage';
 import { RulesRoute } from '../features/rules/RulesListPage';
 import { BrandingRoute } from '../features/admin/BrandingPage';
 import { UsersRoute } from '../features/admin/UsersPage';
-import { DetectionRoute, IntegrationRoute, LogPolicyRoute, ScoringRoute } from '../features/admin/RulesCfgPage';
+import { DetectionRoute, IntegrationRoute, LogPolicyRoute, QuietRoute, ScoringRoute } from '../features/admin/RulesCfgPage';
 import { ProductsRoute } from '../features/products/ProductsPage';
 import { ProductDetailPage } from '../features/products/ProductDetailPage';
 import { AuditRoute } from '../features/log/AuditPage';
@@ -32,7 +32,7 @@ const BODY: Record<PageKey, (id: string) => ReactNode> = {
   design: (id) => <DesignRoute id={id} />, home: () => <HomePage />, opp: () => <OppListRoute />, oppd: (id) => <OppDetailPage id={id} />, cust: () => <CustListRoute />, custd: (id) => <Cust360Page id={id} />,
   act: () => <ActListRoute />, an: () => <AnalyticsRoute />, rmd: (id) => <RmDetailPage id={id} />, brand: () => <BrandingRoute />, rules: () => <RulesRoute />, ruled: (id) => <RuleDetailPage id={id} />,
   rulee: (id) => <RuleEditorPage id={id} />, users: () => <UsersRoute />, scoring: () => <ScoringRoute />, catalog: () => <ProductsRoute />, catalogd: (id) => <ProductDetailPage id={id} />, detection: () => <DetectionRoute />,
-  logpolicy: () => <LogPolicyRoute />, integration: (id) => <IntegrationRoute id={id} />, intform: (id) => <IntegrationRoute id={id} />, audit: () => <AuditRoute />, mylog: () => <MyLogRoute />, reports: () => <ReportsRoute />, repcfg: (id) => <ReportsRoute id={id} />, help: (id) => <HelpRoute id={id} />, helpd: (id) => <HelpRoute id={id} />, issues: (id) => <IssuesRoute id={id} />, issuesd: (id) => <IssuesRoute id={id} />,
+  quiet: () => <QuietRoute />, logpolicy: () => <LogPolicyRoute />, integration: (id) => <IntegrationRoute id={id} />, intform: (id) => <IntegrationRoute id={id} />, audit: () => <AuditRoute />, mylog: () => <MyLogRoute />, reports: () => <ReportsRoute />, repcfg: (id) => <ReportsRoute id={id} />, help: (id) => <HelpRoute id={id} />, helpd: (id) => <HelpRoute id={id} />, issues: (id) => <IssuesRoute id={id} />, issuesd: (id) => <IssuesRoute id={id} />,
 };
 export function RoutedPage({ page }: { page: PageInfo }) {
   const k = pageKey(page);

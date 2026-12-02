@@ -7,7 +7,7 @@ import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
 import { useFreezeOptional } from '../../app/providers/FreezeProvider';
-import { freezeIn } from '../../domain/freeze/freeze';
+import { freezeIn, qpFromRules } from '../../domain/freeze/freeze';
 import { useToast } from '../../app/providers/ToastProvider';
 import { loadUsers } from '../../domain/admin/usersState.ts';
 import { createHomeData } from '../../domain/home/data.ts';
@@ -296,7 +296,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     const S = draftRef.current; if (!S) return;
     if (!can(role, 'sig.view')) { handle({ ok: false, denied: 'sig.view', logs: [] }); return; }
     const E: Record<string, unknown> = srErr(srForm(S as never), true, S.id, rules, fx); S.touched = true;
-    if (E.name || E.type || E.g || E.cool || E.stale || E.cap) { const j = srJumpErr(E as never); if (j !== null) S.step = j; bump((n) => n + 1); return; }
+    if (E.name || E.type || E.g || E.cool || E.stale || E.cap || E.qp) { const j = srJumpErr(E as never); if (j !== null) S.step = j; bump((n) => n + 1); return; }
     resKey.current += 1; setRes(srResNew('', false));
   }, [role, handle, rules, fx]);
   const patchRes = useCallback((p: Partial<SrResState>) => setRes((x) => (x ? { ...x, ...p } : x)), []);
@@ -322,7 +322,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     const e = env(), score = (o: Opportunity, c: Customer): number => {   // the score the recommendation engine gives the draft (rule RN-04); a plain score when it cannot
       try { const e2 = { ...e, customers: e.customers.some((z) => z.id === c.id) ? e.customers : [...e.customers, c], opps: [...e.opps, o] }, r = rxRun(rxCtx(o, e2), e2, e2.weights), top = r.ranked[0]; return top && top.score != null ? top.score : runDefaultScore(o); } catch { return runDefaultScore(o); }
     };
-    return { rules, d: { CUS: D.CUS, OPPS: D.OPPS, TXN: D.TXN, INT, ...(ftPackOn() ? { FT: ftData(D.CUS, TODAY), ENT: ftRepo(D.CUS, D.OPPS, INT, TODAY) } : {}) }, role, actor: srActor(loadUsers(), role, sessName), fx: fxMon, score, catalog: HD.catalog, xs: XS, ...(frz ? { freeze: freezeIn(frz.state, D.OPPS, D.OUTS) } : {}) };
+    return { rules, d: { CUS: D.CUS, OPPS: D.OPPS, TXN: D.TXN, INT, ...(ftPackOn() ? { FT: ftData(D.CUS, TODAY), ENT: ftRepo(D.CUS, D.OPPS, INT, TODAY) } : {}) }, role, actor: srActor(loadUsers(), role, sessName), fx: fxMon, score, catalog: HD.catalog, xs: XS, ...(frz ? { freeze: freezeIn(frz.state, D.OPPS, D.OUTS, qpFromRules(rules)) } : {}) };
   }, [env, rules, D, role, sessName, fxMon, HD, INT, XS, frz]);
   const runApply = useCallback((r: RunCmd, kind: 'run' | 'advance' | 'confirm' | 'external') => {
     if (r.kind === 'denied') { handle({ ok: false, denied: 'sig.publish', logs: [] }); return; }

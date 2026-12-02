@@ -7,6 +7,7 @@ import { dfmt } from '../data/format.ts';
 import { intView } from '../integration/status.ts';
 import type { Product } from '../rx/catalog.ts';
 import { RX_F, type RxWeights } from '../rx/weights.ts';
+import { FREEZE_KEYS, okDays } from '../freeze/freeze.ts';
 import { rcAmountWarn, rcClone, rcErrors, rcRefCode, type RcBlock, type RcError } from './recommendation.ts';
 import { isEntityFieldId } from '../features/scope.ts';
 import { SR_FLOOD, SR_CAND, SR_DEPTH, SR_ENUM, SR_MAPF, SR_MAXC, SR_OPS, SR_SRC, srClone, srDepth, srFld, srAllowsNeg, srGroups, srScopeErr, srIsDerived, srKind, srLeaves, srNums, srTreeOf, type SrField, type SrGroup, type SrBranch, type SrLeaf, type SrRelBlock, type SrRule, type SrScope, type SrEvent } from './model.ts';
@@ -14,7 +15,7 @@ import { srDerivedFacts, srEval, srFacts, srRcBases, type SrData, type SrEval, t
 
 /** What the validators read of the form: the prototype's form object `S` (or a stored rule). */
 export interface SrFormLike {
-  name?: string; type?: string; why?: string; obj?: string; note?: string; from?: string; to?: string; g: { cool: number; stale: number; cap: number }; w: RxWeights | null; recs: string[] | null;
+  name?: string; type?: string; why?: string; obj?: string; note?: string; from?: string; to?: string; g: { cool: number; stale: number; cap: number; qp?: Record<string, number> }; w: RxWeights | null; recs: string[] | null;
   tree?: SrGroup; conds?: any[]; mode?: string; miss?: string; cap?: number; /** rules PE-01, PE-05: the scope to an entity and the relation blocks; absent for a customer rule */ scope?: SrScope; relationBlocks?: SrRelBlock[]; /** rule PE-14 */ anyOf?: SrBranch[]; [k: string]: any;
 }
 /** `scope`: the message of a problem with the scope itself; `ent`: the message of each condition of the scope and of the blocks, by id; `rb`: the message of each relation block, by id (`*` for the number of blocks) (rule PE-05). */
@@ -47,6 +48,7 @@ export function srErr(S: SrFormLike, full: boolean, exId: string | undefined, ru
   if (!(Number.isInteger(g.cool) && g.cool >= 0 && g.cool <= 365)) e.cool = 'sr.v.g';
   if (!(Number.isInteger(g.stale) && g.stale >= 1 && g.stale <= 30)) e.stale = 'sr.v.g';
   if (!(Number.isInteger(g.cap) && g.cap >= 1 && g.cap <= 500)) e.cap = 'sr.v.g';
+  if (g.qp && !FREEZE_KEYS.every((k) => okDays((g.qp as Record<string, unknown>)[k]))) e.qp = 'fz.range';   // rule FZ-03
   const w = S.w;
   if (w && !(RX_F.every((k) => Number.isInteger(w[k]) && w[k] >= 0 && w[k] <= 100) && RX_F.reduce((n, k) => n + w[k], 0) === 100)) e.w = 'sr.v.w';
   if (S.recs && !S.recs.length) e.recs = 'sr.v.rec';
@@ -88,7 +90,7 @@ export function srErr(S: SrFormLike, full: boolean, exId: string | undefined, ru
   }
   return e;
 }
-export const SR_ELBL: Readonly<Record<string, string>> = { name: 'sr.f.name', type: 'sr.f.type', obj: 'sr.f.obj', why: 'sr.f.why', note: 'sr.f.noteA', to: 'sr.f.to', cool: 'sr.f.cool', stale: 'sr.f.stale', cap: 'sr.f.cap', w: 'sr.s5', recs: 'sr.s4' };
+export const SR_ELBL: Readonly<Record<string, string>> = { name: 'sr.f.name', type: 'sr.f.type', obj: 'sr.f.obj', why: 'sr.f.why', note: 'sr.f.noteA', to: 'sr.f.to', cool: 'sr.f.cool', qp: 'sr.f.qp', stale: 'sr.f.stale', cap: 'sr.f.cap', w: 'sr.s5', recs: 'sr.s4' };
 
 /** Contradictions that can be seen without running the data: inside one AND group the same field cannot satisfy all its conditions. */
 export function srContra(tree: SrGroup): { f: string; ids: string[]; gid: string }[] {
@@ -213,7 +215,7 @@ export const srNum = (v: unknown): number => { const s = String(v).trim(); retur
 /** The editable form of the Add / Edit page (prototype S). */
 export interface SrFormState {
   id: string; status: string; ver: number; newRev: boolean; owner: string; ownerRole: string; name: string; type: string; tree: SrGroup; sev: string; why: string; from: string; to: string;
-  cool: string; stale: string; cap: string; miss: string; obj: string; tags: string; review: string; wOn: boolean; wv: Record<string, string | number>; recAll: boolean; recSel: string[]; /** Recommendation candidates; set only when the rule has the block */ rc?: RcBlock | null; /** rules PE-01, PE-11: the scope and the relation blocks of the rule, kept as they are while the editor has no picker; set only when the rule has them */ scope?: SrScope; relationBlocks?: SrRelBlock[]; anyOf?: SrBranch[]; note: string; rej: string;
+  cool: string; stale: string; cap: string; /** rule FZ-03: the rule has its own quiet period, and the days per outcome (strings of the fields) */ qpOn: boolean; qpv: Record<string, string>; miss: string; obj: string; tags: string; review: string; wOn: boolean; wv: Record<string, string | number>; recAll: boolean; recSel: string[]; /** Recommendation candidates; set only when the rule has the block */ rc?: RcBlock | null; /** rules PE-01, PE-11: the scope and the relation blocks of the rule, kept as they are while the editor has no picker; set only when the rule has them */ scope?: SrScope; relationBlocks?: SrRelBlock[]; anyOf?: SrBranch[]; note: string; rej: string;
   hist: SrRule['hist']; [k: string]: any;
 }
 /** The form turned into the shape that is validated and stored. */
@@ -221,7 +223,7 @@ export function srForm(S: SrFormState): SrFormLike & Record<string, any> {
   const tree = srClone(S.tree);
   return {
     id: S.id, name: S.name.trim(), type: S.type, tree, conds: srLeaves(tree).map((c) => ({ f: c.f, op: c.op, v: String(c.v).trim() })), mode: tree.op === 'or' ? 'any' : 'all', sev: S.sev, why: S.why.trim(), from: S.from, to: S.to,
-    g: { cool: srNum(S.cool), stale: srNum(S.stale), cap: srNum(S.cap) }, w: S.wOn ? Object.fromEntries(RX_F.map((k) => [k, srNum(S.wv[k])])) as unknown as RxWeights : null, recs: S.recAll ? null : S.recSel.slice(), miss: S.miss, obj: S.obj.trim(),
+    g: { cool: srNum(S.cool), stale: srNum(S.stale), cap: srNum(S.cap), ...(S.qpOn ? { qp: Object.fromEntries(FREEZE_KEYS.map((k) => [k, srNum(S.qpv[k])])) } : {}) }, w: S.wOn ? Object.fromEntries(RX_F.map((k) => [k, srNum(S.wv[k])])) as unknown as RxWeights : null, recs: S.recAll ? null : S.recSel.slice(), miss: S.miss, obj: S.obj.trim(),
     tags: S.tags.split(',').map((x) => x.trim()).filter(Boolean).slice(0, 6), review: S.review, note: S.note.trim(), ...(S.rc ? { rc: rcClone(S.rc) } : {}),
     ...(S.areas && S.areas.length && !S.areas.includes('all') ? { areas: [...S.areas] } : {}),
     ...(S.scope ? { scope: srClone(S.scope) } : {}), ...(S.relationBlocks && S.relationBlocks.length ? { relationBlocks: srClone(S.relationBlocks) } : {}), ...(S.anyOf && S.anyOf.length ? { anyOf: srClone(S.anyOf) } : {}),   // rules PE-01, PE-11: kept by the editor
@@ -234,6 +236,6 @@ export function srEv(r: { ev?: SrEvent[]; ver?: number }, act: string, o: { by: 
   r.ev = (r.ev || []).concat([{ at: TODAY, by: o.by, role: o.role, act, v: o.v != null ? o.v : (r.ver || 0), note: o.note || '', k: SR_EVK[act] ? 'draft' : 'audit', ...(o.tm ? { tm: o.tm } : {}) }]);
 }
 /** Which stepper step holds which field, and which steps have errors. */
-export const SR_STEP_OF: Readonly<Record<string, number>> = { name: 0, obj: 0, type: 0, sev: 0, note: 0, tags: 0, review: 0, from: 0, to: 0, cond: 1, grp: 1, scope: 1, ent: 1, rb: 1, any: 1, conds: 1, src: 1, map: 1, why: 2, recs: 2, rc: 2, w: 3, cool: 4, stale: 4, cap: 4, miss: 4 };
+export const SR_STEP_OF: Readonly<Record<string, number>> = { name: 0, obj: 0, type: 0, sev: 0, note: 0, tags: 0, review: 0, from: 0, to: 0, cond: 1, grp: 1, scope: 1, ent: 1, rb: 1, any: 1, conds: 1, src: 1, map: 1, why: 2, recs: 2, rc: 2, w: 3, cool: 4, qp: 4, stale: 4, cap: 4, miss: 4 };
 export const srStepErr = (E: SrErrs, sh: boolean): boolean[] => { const a = [false, false, false, false, false]; if (sh) Object.keys(E).forEach((k) => { if (k in SR_STEP_OF) a[SR_STEP_OF[k] as number] = true; }); return a; };
 export const srJumpErr = (E: SrErrs): number | null => { const ks = Object.keys(E).filter((k) => k in SR_STEP_OF); return ks.length ? Math.min(...ks.map((k) => SR_STEP_OF[k] as number)) : null; };

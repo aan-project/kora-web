@@ -543,8 +543,8 @@
     ".dsfacts > div:nth-child(6) > .mut [<span class=\"mut\">Languages</span>]",
     "#ds-principles > .ch > .dshh > .grpt [<span class=\"grpt\">Guide</span>]",
     "#ds-changes > .ch > .dshh > .grpt [<span class=\"grpt\">Guide</span>]",
-    ".dslog > div > .chp-s.on.chp [<span class=\"chp chp-s on\">v2.200.0</span>]",
-    "button[aria-label=\"View all (311)\"] > .chp-s.on.chp [<span class=\"chp chp-s on\">311</span>]",
+    ".dslog > div > .chp-s.on.chp [<span class=\"chp chp-s on\">v2.201.0</span>]",
+    "button[aria-label=\"View all (312)\"] > .chp-s.on.chp [<span class=\"chp chp-s on\">312</span>]",
     "#ds-colors > .ch > .dshh > .grpt [<span class=\"grpt\">Foundations</span>]",
     "#ds-colors > .cb > .dsdd > .dsy > .fw6 [<span class=\"fw6\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_circle]",
     "#ds-colors > .cb > .dsdd > .dsn > .fw6 [<span class=\"fw6\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">do_not_distu]",
@@ -909,7 +909,7 @@
    "sample": ".user",
    "all": [
     ".user [<button class=\"user\" type=\"button\" data-testid=\"user\" aria-haspopup=\"menu\" aria-expanded=\"]",
-    "button[aria-label=\"View all (311)\"] [<button type=\"button\" class=\"btn b-outlined i-neutral s-sm\" aria-label=\"View all (311)\">Vi]",
+    "button[aria-label=\"View all (312)\"] [<button type=\"button\" class=\"btn b-outlined i-neutral s-sm\" aria-label=\"View all (312)\">Vi]",
     "button[title=\"Copy #f2f8ff\"] [<button type=\"button\" class=\"dsrs\" title=\"Copy #f2f8ff\" aria-label=\"Copy surface-brand-sub]",
     "button[title=\"Copy #f9f7fc\"] [<button type=\"button\" class=\"dsrs\" title=\"Copy #f9f7fc\" aria-label=\"Copy surface-secondary]",
     "button[title=\"Copy #e8f5e9\"] [<button type=\"button\" class=\"dsrs\" title=\"Copy #e8f5e9\" aria-label=\"Copy surface-success-s]",
@@ -1040,9 +1040,9 @@
     "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Administration</div>]",
     "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Admin</span>]",
-    "tr:nth-child(7) > td:nth-child(6) > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
-    "tr:nth-child(8) > td:nth-child(6) > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
-    "tr:nth-child(9) > td:nth-child(6) > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]"
+    "tr:nth-child(3) > td:nth-child(6) > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
+    "tr:nth-child(4) > td:nth-child(6) > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
+    "tr:nth-child(5) > td:nth-child(6) > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]"
    ]
   },
   {
@@ -1068,16 +1068,16 @@
     "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
     ".sub [<span class=\"sub\">Admin</span>]",
     "h3 [<h3 class=\"grpt\">Today · Sat, 3 Oct 2026</h3>]",
-    "button[data-id=\"LOG-20261003112915-0009\"] > .tc > .alog-m > span:nth-child(1) [<span>Log access</span>]",
-    "button[data-id=\"LOG-20261003112915-0009\"] > .tc > .alog-m > .alog-res [<span class=\"alog-res\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_c]",
-    "button[data-id=\"LOG-20261003112913-0007\"] > .tc > .alog-m > span:nth-child(1) [<span>Log access</span>]",
-    "button[data-id=\"LOG-20261003112913-0007\"] > .tc > .alog-m > .alog-res [<span class=\"alog-res\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_c]",
-    "button[data-id=\"LOG-20261003112703-0005\"] > .tc > .alog-m > span:nth-child(1) [<span>Access denied</span>]",
-    "button[data-id=\"LOG-20261003112703-0005\"] > .tc > .alog-m > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
-    "button[data-id=\"LOG-20261003112656-0003\"] > .tc > .alog-m > span:nth-child(1) [<span>Access denied</span>]",
-    "button[data-id=\"LOG-20261003112656-0003\"] > .tc > .alog-m > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
-    "button[data-id=\"LOG-20261003112650-0001\"] > .tc > .alog-m > span:nth-child(1) [<span>Access denied</span>]",
-    "button[data-id=\"LOG-20261003112650-0001\"] > .tc > .alog-m > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]"
+    "button[data-id=\"LOG-20261003142851-0009\"] > .tc > .alog-m > span:nth-child(1) [<span>Log access</span>]",
+    "button[data-id=\"LOG-20261003142851-0009\"] > .tc > .alog-m > .alog-res [<span class=\"alog-res\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_c]",
+    "button[data-id=\"LOG-20261003142849-0007\"] > .tc > .alog-m > span:nth-child(1) [<span>Log access</span>]",
+    "button[data-id=\"LOG-20261003142849-0007\"] > .tc > .alog-m > .alog-res [<span class=\"alog-res\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">check_c]",
+    "button[data-id=\"LOG-20261003142634-0005\"] > .tc > .alog-m > span:nth-child(1) [<span>Access denied</span>]",
+    "button[data-id=\"LOG-20261003142634-0005\"] > .tc > .alog-m > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
+    "button[data-id=\"LOG-20261003142628-0003\"] > .tc > .alog-m > span:nth-child(1) [<span>Access denied</span>]",
+    "button[data-id=\"LOG-20261003142628-0003\"] > .tc > .alog-m > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]",
+    "button[data-id=\"LOG-20261003142621-0001\"] > .tc > .alog-m > span:nth-child(1) [<span>Access denied</span>]",
+    "button[data-id=\"LOG-20261003142621-0001\"] > .tc > .alog-m > .bad.alog-res [<span class=\"alog-res bad\"><span class=\"material-icons-outlined ic\" aria-hidden=\"true\">can]"
    ]
   },
   {
@@ -1177,14 +1177,13 @@
    "route": "detection",
    "rule": "color-contrast",
    "impact": "serious",
-   "nodes": 4,
+   "nodes": 3,
    "help": "Elements must meet minimum color contrast ratio thresholds",
-   "sample": "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"]",
+   "sample": "div[aria-label=\"Administration\"] > .ngt",
    "all": [
-    "div[aria-label=\"Administration\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Administration</div>]",
-    "div[aria-label=\"Insights\"] > .ngt[aria-hidden=\"true\"] [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
-    ".sub [<span class=\"sub\">Admin</span>]",
-    ".b-fill [<button type=\"button\" class=\"btn b-fill i-brand s-sm\" aria-label=\"Save defaults\">Save defa]"
+    "div[aria-label=\"Administration\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Administration</div>]",
+    "div[aria-label=\"Insights\"] > .ngt [<div class=\"ngt\" aria-hidden=\"true\">Insights</div>]",
+    ".sub [<span class=\"sub\">Admin</span>]"
    ]
   },
   {

@@ -15,7 +15,7 @@ export function navCount(k: string, role: RoleKey, sessName: string | null, opps
   return 0;
 }
 
-export const RL_PAGES: readonly string[] = ['scoring', 'catalog', 'detection', 'logpolicy'];
+export const RL_PAGES: readonly string[] = ['scoring', 'catalog', 'detection', 'quiet', 'logpolicy'];
 export const ROLEGO: Readonly<Record<string, string>> = { rm: '#/opportunities', sup: '#/analytics', mgt: '#/analytics', adm: '#/branding', gen: '#/home' };
 
 export interface NavItem { k: string; icon?: string; labelKey: string; href?: string; kids?: NavItem[] }

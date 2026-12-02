@@ -8,6 +8,7 @@ import { rcClean, rcClone, rcEqual, rcSummary, type RcBlock, type RcRef } from '
 import { RX_F, type RxWeights } from '../rx/weights.ts';
 import { FT_CUSTOMER, featureById, type FtDef } from '../features/catalog.ts';
 import { areaName, cleanAreas } from '../areas/areas.ts';
+import { FREEZE_KEYS } from '../freeze/freeze.ts';
 import { entFld, isScopeKind, relDef } from '../features/scope.ts';
 
 export const SR_KEY = 'srules', SR_CFG_KEY = 'srcfg', SR_TIP_KEY = 'srtips';
@@ -48,7 +49,8 @@ export interface SrRelBlock { id: string; rel: string; tree: SrGroup; /** a bloc
 export const SR_MAXB = 4, SR_MAXA = 4;
 /** A branch of the OR across the levels (rule PE-14): the customer conditions (`customer`), the conditions on the instance of the scope (`scope`) or one relation block (`block`, with `rel`). `lv` is a string so that a stored rule with a level that does not exist can be read and refused. */
 export interface SrBranch { id: string; lv: string; rel?: string; tree: SrGroup }
-export interface SrGuard { cool: number; stale: number; cap: number }
+/** `qp` (rule FZ-03): the quiet period of this rule after an outcome, days per outcome; absent = the master default */
+export interface SrGuard { cool: number; stale: number; cap: number; qp?: Partial<Record<'interested' | 'need_info' | 'follow_up' | 'no_response' | 'not_interested' | 'agreed', number>> }
 export interface SrContent {
   name: string; type: string; tree: SrGroup; sev: string; why: string; from: string; to: string; g: SrGuard; w: RxWeights | null; recs: string[] | null; miss: string; obj: string; tags: string[]; review: string; /** Recommendation candidates (rules RC-01, RC-07); absent for a rule without the block */ rc?: RcBlock; /** the scope to an entity and the relation blocks (rules PE-01 to PE-03); absent for a customer rule */ scope?: SrScope; relationBlocks?: SrRelBlock[]; /** rule PE-14: the OR across the levels; absent for a rule without it */ anyOf?: SrBranch[]; /** rules AR-01 to AR-06: the areas the rule applies in (ids of the master data of Core Banking, or `all`); absent means every area */ areas?: string[];
 }
@@ -327,6 +329,7 @@ export function srContentDiff(a: Differ, b: Differ, lang: Lang): [string, string
   if (JSON.stringify(a.areas ?? ['all']) !== JSON.stringify(b.areas ?? ['all'])) { const nm = (l: readonly string[]): string => (l.includes('all') ? T(lang, 'sr.area.all') : l.map(areaName).join(', ')); add('sr.f.area', nm(a.areas ?? ['all']), nm(b.areas ?? ['all'])); }
   if (!rcEqual(a.rc, b.rc)) { const nm = (x: RcRef): string => (x.kind === 'product' ? x.code : x.kind === 'class' ? T(lang, 'pd.cat.' + x.cls) : T(lang, 'rc.cat.' + x.cat)); add('sr.f.rc', rcSummary(a.rc, nm) || '—', rcSummary(b.rc, nm) || '—'); }
   add('sr.f.cool', a.g.cool, b.g.cool); add('sr.f.stale', a.g.stale, b.g.stale); add('sr.f.cap', a.g.cap, b.g.cap);
+  { const q = (g: SrGuard): string => (g.qp && Object.keys(g.qp).length ? FREEZE_KEYS.map((k) => g.qp![k] ?? '·').join('/') : T(lang, 'sr.qp.master')); add('sr.f.qp', q(a.g), q(b.g)); }   // rule FZ-03
   const wt = (w: RxWeights | null): string => (w ? RX_F.map((k) => w[k]).join('/') : T(lang, 'sr.w.master')); add('sr.f.w', wt(a.w), wt(b.w));
   const rt = (r: string[] | null): string => (r ? r.map((k) => T(lang, 'sr.cand.' + k)).join(', ') : T(lang, 'sr.rec.all')); add('sr.f.recs', rt(a.recs), rt(b.recs));
   return D;

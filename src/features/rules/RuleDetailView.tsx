@@ -24,6 +24,7 @@ import {
   SR_FLOOD, SR_LV, SR_SI, srContent, srLogEntries, srContentDiff, srEval, srExpr, srFindings, srFld, srLeaves, srNums, srPrimary, srReady, srTreeOf, srVisible, srWhy, srWork, srCanEdit, srCanDelete, srEditPerm, srNeedsMe, srCanDecide, srPublishable, srAreasOf,
   type SrListCtx, type SrRule,
 } from '../../domain/rules';
+import { FREEZE_KEYS } from '../../domain/freeze/freeze.ts';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt } from '../../lib/dateFormat';
 import { DetailItem } from '../../design-system/components/DetailList';
@@ -210,6 +211,7 @@ function TabLg(p: Sub & { cur: SrRule }) {
   })}</>} />} /> : null;
   const grd = <PlainSection title={t('sr.d.g')} body={<Card title="" body={<>
     <DetailRow label={t('sr.f.cool')}>{cur.g.cool + ' ' + t('sr.u.d')}</DetailRow><DetailRow label={t('sr.f.stale')}>{cur.g.stale + ' ' + t('sr.u.d')}</DetailRow><DetailRow label={t('sr.f.cap')}>{String(cur.g.cap)}</DetailRow>
+    {cur.g.qp && Object.keys(cur.g.qp).length ? <DetailRow label={t('sr.f.qp')}>{FREEZE_KEYS.map((k) => <div key={k}>{t('out.' + k)}: <span className="fw6">{cur.g.qp![k] ?? '—'}</span> <span className="mut">{t('sr.u.d')}</span></div>)}</DetailRow> : null}
     <DetailRow label={t('sr.f.miss')}>{t('sr.miss.' + (cur.miss || 'ne'))}</DetailRow><p className="mut">{fill(t('sr.d.flood'), { p: SR_FLOOD.pct, m: SR_FLOOD.min })}</p></>} />} />;
   return <div className="srd2"><div className="srd2c">{cnd}{msg}</div><div className="srd2c">{rec}{rcd}{grd}</div></div>;
 }

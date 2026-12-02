@@ -30,6 +30,7 @@ const BODY: Record<PageKey, ComponentType<P>> = {
   catalog: L(() => import('../features/products/ProductsPage'), (m) => noId(m.ProductsRoute)),
   catalogd: L(() => import('../features/products/ProductDetailPage'), (m) => m.ProductDetailPage),
   detection: L(() => import('../features/admin/RulesCfgPage'), (m) => noId(m.DetectionRoute)),
+  quiet: L(() => import('../features/admin/RulesCfgPage'), (m) => noId(m.QuietRoute)),
   logpolicy: L(() => import('../features/admin/RulesCfgPage'), (m) => noId(m.LogPolicyRoute)),
   integration: L(() => import('../features/admin/RulesCfgPage'), (m) => m.IntegrationRoute),
   intform: L(() => import('../features/admin/RulesCfgPage'), (m) => m.IntegrationRoute),

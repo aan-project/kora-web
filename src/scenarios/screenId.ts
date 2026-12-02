@@ -1,5 +1,5 @@
 // Prototype screenId(): which screen's scenarios the QA panel lists. Pure; the caller passes what the prototype read from globals.
-export const RL_PAGES: readonly string[] = ['scoring', 'catalog', 'detection', 'logpolicy'];
+export const RL_PAGES: readonly string[] = ['scoring', 'catalog', 'detection', 'quiet', 'logpolicy'];
 /** Drawers the prototype maps to their own screen (an open drawer wins over the route). */
 const DRAWER_SCREEN: Readonly<Record<string, string>> = { exp: 'export', take: 'take-action', outcome: 'activity-outcome' };
 
