@@ -1,4 +1,4 @@
-// The page Quiet period (rules FZ-02, FZ-09): the master default of the days after each outcome. A Signal rule can have its own days (step Guardrails of the rule); a rule that has none follows this page. Card, Button and Table only.
+// The page Rest period (rules FZ-02, FZ-09): the master default of the days after each outcome. A Signal rule can have its own days (step Guardrails of the rule); a rule that has none follows this page. Card, Button and Table only.
 import { useState } from 'react';
 import { useFreezeOptional } from '../../app/providers/FreezeProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';

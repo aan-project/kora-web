@@ -1,5 +1,5 @@
-// The quiet period after an outcome (rules FZ-01 to FZ-09, owner decisions 2026-12-02; the code keeps the word freeze): after an RM records an outcome on an opportunity, the daily run does not make a NEW
-// opportunity of the same type for the same customer for a number of days that depends on the outcome. The days are a master default per outcome (an Administrator changes it on the page Quiet period);
+// The rest period after an outcome (rules FZ-01 to FZ-09, owner decisions 2026-12-02; the code keeps the word freeze): after an RM records an outcome on an opportunity, the daily run does not make a NEW
+// opportunity of the same type for the same customer for a number of days that depends on the outcome. The days are a master default per outcome (an Administrator changes it on the page Rest period);
 // a Signal rule can have its own days (`g.qp` of the rule: it goes through the approval and the publishing of the rule, FZ-03, FZ-06). It comes on top of the cooldown of the rule (RN-03): the longer wins.
 // The state of the master default is one JSON under `kora.react.freeze`; every command is pure and returns the new state.
 import { readJSON, removeKey, writeJSON } from '../../lib/reactStorage.ts';
@@ -50,7 +50,7 @@ export const freezeOwn = (o: Pick<Opportunity, 'src'>, qp?: QpOf): string[] => [
 
 const dayN = (iso: string): number => Math.round(Date.parse(iso) / 864e5);
 const addDay = (iso: string, n: number): string => new Date((dayN(iso) + n) * 864e5).toISOString().slice(0, 10);
-/** The last day the quiet period of one outcome lasts for an opportunity (the outcome day plus the days); the customer is offered the type again the day after. */
+/** The last day the rest period of one outcome lasts for an opportunity (the outcome day plus the days); the customer is offered the type again the day after. */
 export const freezeUntil = (s: FreezeState, o: Pick<Opportunity, 'src'>, key: FreezeKey, outDate: string, qp?: QpOf): string => addDay(outDate, freezeDaysOf(s, o, key, qp));
 
 export interface FreezeWin { cid: string; type: OppType; opp: string; key: FreezeKey; until: string }
@@ -67,10 +67,10 @@ export function freezeWindows(s: FreezeState, opps: readonly Opportunity[], outs
 /** What the daily run reads (rule FZ-05): absent, the run is exactly as before. */
 export interface FreezeIn { wins: readonly FreezeWin[] }
 export const freezeIn = (s: FreezeState, opps: readonly Opportunity[], outs: readonly Pick<Outcome, 'oi' | 'key' | 'date'>[], qp?: QpOf): FreezeIn => ({ wins: freezeWindows(s, opps, outs, qp) });
-/** True while the date is inside a quiet period of this customer and type. */
+/** True while the date is inside a rest period of this customer and type. */
 export const frozenOn = (f: FreezeIn | undefined, cid: string, type: OppType, date: string): FreezeWin | null => f?.wins.find((w) => w.cid === cid && w.type === type && date <= w.until) ?? null;
 
-/** Rule FZ-08: the quiet period an outcome starts, for the line "Quiet until" of the outcome drawer. */
+/** Rule FZ-08: the rest period an outcome starts, for the line "Rest until" of the outcome drawer. */
 export const freezeOf = (s: FreezeState, op: Opportunity, outcome: Pick<Outcome, 'key' | 'date'>, qp?: QpOf): { key: FreezeKey; days: number; until: string } | null => { const k = freezeKeyOf(outcome.key); return k ? { key: k, days: freezeDaysOf(s, op, k, qp), until: freezeUntil(s, op, k, outcome.date, qp) } : null; };
 
 export type FreezeKind = 'saved' | 'denied' | 'invalid' | 'nothing';

@@ -46,7 +46,7 @@ describe('the Outcome column and View outcome [AO-01] [AO-02]', () => {
     expect(src).toContain("done ? <Button label={t('act.viewOut')}"); expect(src).toContain('X.onViewOutcome(a.id)');
     const D = seed(), out = D.OUTS.find((o) => D.ACTS.find((a) => a.id === o.aid)?.state === 'done')!, A = D.ACTS.find((a) => a.id === out.aid)!, o = D.OPPS[A.oi]!, cu = D.CUS.find((c) => c.id === o.cid)!;
     const html = renderToStaticMarkup(<PrefsProvider><OutcomeViewDrawer A={A} o={o} customer={cu} out={{ ...out, why: 'busy', remarks: 'Call after the holiday' }} opps={D.OPPS} catalog={[]} freeze={{ days: 30, until: '2026-12-31' }} onClose={() => undefined} /></PrefsProvider>);
-    expect(html).toContain('Call after the holiday'); expect(html).toContain('Not a good time (busy)'); expect(html).toContain('Quiet until'); expect(html).not.toMatch(/<textarea|<input/);
+    expect(html).toContain('Call after the holiday'); expect(html).toContain('Not a good time (busy)'); expect(html).toContain('Rest until'); expect(html).not.toMatch(/<textarea|<input/);
     expect(html).toContain('View opportunity');
   });
 });
@@ -98,13 +98,13 @@ describe('the freeze after an outcome [FZ-01] to [FZ-08]', () => {
     expect(FREEZE_KEY).toBe('freeze'); expect(cleanFreeze('x')).toEqual(emptyFreeze()); expect(cleanFreeze({ v: 99, def: { interested: 1 } })).toEqual(emptyFreeze()); expect(cleanFreeze({ v: 1, def: { interested: -4, no_response: 7, zzz: 3 } }).def).toEqual({ no_response: 7 });
     const c = freezeSetDefaults(emptyFreeze(), 'adm', { no_response: 7 }); saveFreeze(c.state); expect(loadFreeze().def).toEqual({ no_response: 7 }); clearFreeze(); expect(loadFreeze()).toEqual(emptyFreeze());
   });
-  it('[FZ-08] the line Quiet until is the outcome date plus the days of the opportunity, or nothing when the outcome has no quiet period', () => {
+  it('[FZ-08] the line Rest until is the outcome date plus the days of the opportunity, or nothing when the outcome has no rest period', () => {
     const D = seed(), o = D.OPPS[0]!, s = emptyFreeze();
     expect(freezeOf(s, o, { key: 'not_interested', date: '2026-10-01' })).toEqual({ key: 'not_interested', days: 90, until: '2026-12-30' }); expect(freezeOf(s, o, { key: 'whatever', date: '2026-10-01' })).toBeNull();
-    expect(dictionaries.en['vo.frozen']).toBe('Quiet until');
+    expect(dictionaries.en['vo.frozen']).toBe('Rest until');
   });
-  it('[FZ-09] the menu Rules has the item Quiet period for the Administrator only', () => {
-    expect(ROLES.adm.nav).toContain('quiet'); expect(ROLES.rm.nav).not.toContain('quiet'); expect(ROLES.sup.nav).not.toContain('quiet'); expect(dictionaries.en['nav.quiet']).toBe('Quiet period'); expect(dictionaries.id['nav.quiet']).toBe('Masa tenang');
+  it('[FZ-09] the menu Rules has the item Rest period for the Administrator only', () => {
+    expect(ROLES.adm.nav).toContain('quiet'); expect(ROLES.rm.nav).not.toContain('quiet'); expect(ROLES.sup.nav).not.toContain('quiet'); expect(dictionaries.en['nav.quiet']).toBe('Rest period'); expect(dictionaries.id['nav.quiet']).toBe('Masa istirahat');
     expect(RL_PAGES).toContain('quiet');
   });
 });

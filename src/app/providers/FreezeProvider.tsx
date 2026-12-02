@@ -1,4 +1,4 @@
-// The master default of the quiet period after an outcome (rules FZ-02, FZ-07), kept under `kora.react.freeze`. The days of a Signal rule belong to the rule (FZ-03).
+// The master default of the rest period after an outcome (rules FZ-02, FZ-07), kept under `kora.react.freeze`. The days of a Signal rule belong to the rule (FZ-03).
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { clearFreeze, emptyFreeze, freezeSetDefaults, loadFreeze, saveFreeze, type FreezeCmd, type FreezeDays, type FreezeState } from '../../domain/freeze/freeze';
 import { useSession } from './SessionProvider';

@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.201.0
+checked: 2.202.0
 ---
 Setelah menghubungi nasabah, buka **Tugas Saya**, pilih tugasnya, lalu **Complete Task**. Pilih hasilnya:
 
@@ -26,4 +26,4 @@ Catat setiap hasil: Analytics menghitung tugas yang selesai, jadi kontak yang ti
 
 Setelah Anda menyimpan, tugas menampilkan hasilnya di kolom **Outcome** pada Tugas Saya, dan **Lihat hasil** (menggantikan Selesaikan) membuka apa yang Anda catat tanpa meninggalkan daftar. Hasil yang sama ada di peluang.
 
-**Masa tenang.** Selama beberapa hari setelah ada hasil, Kora membiarkan nasabah dan tidak membuat peluang baru jenis yang sama (misalnya 90 hari setelah Tidak tertarik, 14 hari setelah Tidak ada respons). Drawer Lihat hasil menampilkan **Masa tenang sampai**. Jumlah harinya berasal dari bawaan yang diatur Administrator di halaman **Masa tenang**, atau dari Signal rule yang membuat peluang bila rule itu punya hari sendiri; peluang menunjukkan yang mana di Masa tenang.
+**Masa istirahat.** Selama beberapa hari setelah ada hasil, Kora membiarkan nasabah dan tidak membuat peluang baru jenis yang sama (misalnya 90 hari setelah Tidak tertarik, 14 hari setelah Tidak ada respons). Drawer Lihat hasil menampilkan **Masa istirahat sampai**. Jumlah harinya berasal dari bawaan yang diatur Administrator di halaman **Masa istirahat**, atau dari Signal rule yang membuat peluang bila rule itu punya hari sendiri; peluang menunjukkan yang mana di Masa istirahat.

@@ -1,5 +1,5 @@
-// "Quiet period" on the opportunity detail (rules FZ-03, FZ-09): a read-only fact. It says whether the days come from the master default or from the Signal rule that made the opportunity; the days
-// are changed on the page Quiet period (master default, Administrator) or in the rule (an Administrator publishes it; an RM or a Branch Manager sends the rule for approval).
+// "Rest period" on the opportunity detail (rules FZ-03, FZ-09): a read-only fact. It says whether the days come from the master default or from the Signal rule that made the opportunity; the days
+// are changed on the page Rest period (master default, Administrator) or in the rule (an Administrator publishes it; an RM or a Branch Manager sends the rule for approval).
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { useFreezeOptional } from '../../app/providers/FreezeProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';

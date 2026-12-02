@@ -23,7 +23,7 @@ beforeEach(() => { srSeedMemoReset(); });
 // The prototype prints aria-expanded="null" on the field button while no field panel was ever opened (invalid ARIA, read as false); the React view prints false.
 // The prototype's condition value inputs carry two aria-label attributes; the browser keeps the first, the auto-built " (days)" / " (Rp)" (OQ-M12-3). React prints the intended "Value" / "From" / "To", so that label is compared as empty.
 const vl = (h: string) => h.replace(/(<input[^>]*?)aria-label="[^"]*"([^>]*? id="sbv-)/g, '$1aria-label=""$2');
-/** FZ-03 (2026-12-02): the Guardrails step has the section Quiet period after an outcome, which the oracle does not have; it is cut out so that every other part is still compared. */
+/** FZ-03 (2026-12-02): the Guardrails step has the section Rest period after an outcome, which the oracle does not have; it is cut out so that every other part is still compared. */
 const noQp = (h: string): string => { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.sec').forEach((x) => { if (x.querySelector('#srd-qpon')) x.remove(); }); return d.innerHTML; };
 const same = (a: string, b: string) => {
   const got = canon(vl(canon(noQp(a)))), want = canon(vl(canon(b.replace(/aria-expanded="null"/g, 'aria-expanded="false"'))));

@@ -49,7 +49,7 @@ export interface SrRelBlock { id: string; rel: string; tree: SrGroup; /** a bloc
 export const SR_MAXB = 4, SR_MAXA = 4;
 /** A branch of the OR across the levels (rule PE-14): the customer conditions (`customer`), the conditions on the instance of the scope (`scope`) or one relation block (`block`, with `rel`). `lv` is a string so that a stored rule with a level that does not exist can be read and refused. */
 export interface SrBranch { id: string; lv: string; rel?: string; tree: SrGroup }
-/** `qp` (rule FZ-03): the quiet period of this rule after an outcome, days per outcome; absent = the master default */
+/** `qp` (rule FZ-03): the rest period of this rule after an outcome, days per outcome; absent = the master default */
 export interface SrGuard { cool: number; stale: number; cap: number; qp?: Partial<Record<'interested' | 'need_info' | 'follow_up' | 'no_response' | 'not_interested' | 'agreed', number>> }
 export interface SrContent {
   name: string; type: string; tree: SrGroup; sev: string; why: string; from: string; to: string; g: SrGuard; w: RxWeights | null; recs: string[] | null; miss: string; obj: string; tags: string[]; review: string; /** Recommendation candidates (rules RC-01, RC-07); absent for a rule without the block */ rc?: RcBlock; /** the scope to an entity and the relation blocks (rules PE-01 to PE-03); absent for a customer rule */ scope?: SrScope; relationBlocks?: SrRelBlock[]; /** rule PE-14: the OR across the levels; absent for a rule without it */ anyOf?: SrBranch[]; /** rules AR-01 to AR-06: the areas the rule applies in (ids of the master data of Core Banking, or `all`); absent means every area */ areas?: string[];

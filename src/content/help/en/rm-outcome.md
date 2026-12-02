@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.201.0
+checked: 2.202.0
 ---
 After you contact the customer, open **My Tasks**, choose the task and **Complete Task**. Pick the outcome:
 
@@ -26,4 +26,4 @@ Record every outcome: Analytics counts completed tasks, so an unrecorded contact
 
 After you save, the task shows its outcome in the **Outcome** column of My Tasks, and **View outcome** (in place of Complete) opens what you recorded without leaving the list. The same outcomes are on the opportunity.
 
-**The quiet period.** For some days after an outcome Kora leaves the customer alone and does not make a new opportunity of the same type (for example 90 days after Not Interested, 14 after No Response). The drawer View outcome shows **Quiet until**. The days come from a default the Administrator sets on the page Quiet period, or from the Signal rule that made the opportunity when that rule has its own days; the opportunity shows which one under Quiet period.
+**The rest period.** For some days after an outcome Kora leaves the customer alone and does not make a new opportunity of the same type (for example 90 days after Not Interested, 14 after No Response). The drawer View outcome shows **Rest until**. The days come from a default the Administrator sets on the page Rest period, or from the Signal rule that made the opportunity when that rule has its own days; the opportunity shows which one under Rest period.
