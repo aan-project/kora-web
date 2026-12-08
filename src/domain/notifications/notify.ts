@@ -11,7 +11,7 @@ import type { RunState } from '../rules/runStore.ts';
 import { inScope } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 
-export const NT_KINDS = ['proposal', 'approved', 'held', 'source', 'run', 'review', 'published', 'rejected', 'paused', 'deleted', 'assigned', 'overdue', 'dueToday', 'expiring', 'teamLate', 'execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed', 'handover', 'handoverNone'] as const;
+export const NT_KINDS = ['proposal', 'approved', 'held', 'source', 'run', 'review', 'published', 'rejected', 'paused', 'deleted', 'assigned', 'overdue', 'dueToday', 'expiring', 'teamLate', 'execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed', 'handover', 'handoverNone', 'handoverReject', 'handoverDecided'] as const;
 export type NtKind = (typeof NT_KINDS)[number];
 /** The icon (Material Icons outlined) and the intent of the tile for each kind. */
 export const NT_ICON: Readonly<Record<NtKind, readonly [string, string]>> = {
@@ -20,13 +20,14 @@ export const NT_ICON: Readonly<Record<NtKind, readonly [string, string]>> = {
   expiring: ['hourglass_bottom', 'warning'], teamLate: ['groups', 'danger'],
   execOverdue: ['alarm', 'danger'], execFailed: ['forward_to_inbox', 'danger'], execFailedAdm: ['forward_to_inbox', 'danger'], execConfirmed: ['verified', 'success'],   // rules XR-08
   handover: ['swap_horiz', 'brand'], handoverNone: ['person_off', 'warning'],   // rule HO-06
+  handoverReject: ['front_hand', 'warning'], handoverDecided: ['how_to_reg', 'brand'],   // rule HO-08
 };
 /** The category of each kind: the tabs of the panel (Rules: what happens to a rule; Data: the source systems and the daily run; Work: opportunities and activities). */
 export const NT_CATS = ['rules', 'data', 'work'] as const;
 export type NtCat = (typeof NT_CATS)[number];
 export const NT_CAT: Readonly<Record<NtKind, NtCat>> = {
   proposal: 'rules', approved: 'rules', held: 'rules', review: 'rules', published: 'rules', rejected: 'rules', paused: 'rules', deleted: 'rules', source: 'data', run: 'data',
-  assigned: 'work', overdue: 'work', dueToday: 'work', expiring: 'work', teamLate: 'work', execOverdue: 'work', execFailed: 'work', execConfirmed: 'work', execFailedAdm: 'data', handover: 'work', handoverNone: 'work',
+  assigned: 'work', overdue: 'work', dueToday: 'work', expiring: 'work', teamLate: 'work', execOverdue: 'work', execFailed: 'work', execConfirmed: 'work', execFailedAdm: 'data', handover: 'work', handoverNone: 'work', handoverReject: 'work', handoverDecided: 'work',
 };
 /** The popover of the bell shows at most this many notifications: the newest that are unread. */
 export const NT_POP_MAX = 5;
@@ -104,6 +105,8 @@ export function ntBuild(c: NtCtx): Notif[] {
   const ho = c.leave?.items ?? [];   // rule HO-06: the substitute is told of the task; the Branch Manager of a task nobody could take
   if (c.role === 'rm') for (const h of ho.filter((x) => x.status === 'active' && x.to === c.name).slice(0, CAP)) add({ id: `handover:${h.act}:${h.to}:${h.made}`, kind: 'handover', at: h.made, dest: '#/activities', a: { id: h.act, from: h.from } });
   if (c.role === 'sup') for (const h of ho.filter((x) => x.status === 'none' && inScope(c.role, x.from, c.name)).slice(0, CAP)) add({ id: `handoverNone:${h.act}:${h.made}`, kind: 'handoverNone', at: h.made, dest: '#/activities', a: { id: h.act, from: h.from } });
+  if (c.role === 'sup') for (const h of ho.filter((x) => x.status === 'rejected' && x.rej && inScope(c.role, x.from, c.name)).slice(0, CAP)) add({ id: `handoverReject:${h.act}:${h.rej!.by}:${h.rej!.at}`, kind: 'handoverReject', at: h.rej!.at, dest: '#/activities', a: { id: h.act, from: h.rej!.by } });   // HO-08
+  if (c.role === 'rm') for (const h of ho.filter((x) => x.status !== 'rejected' && x.dec && x.rej?.by === c.name).slice(0, CAP)) add({ id: `handoverDecided:${h.act}:${h.dec!.at}:${h.rej!.by}`, kind: 'handoverDecided', at: h.dec!.at, dest: '#/activities', a: { id: h.act, to: h.dec!.to ?? '', why: h.dec!.why ?? '' } });
   const ex = c.exec ?? [];   // rule XR-08: overdue -> the RM and the Branch Manager, email failed -> the RM (resend) and the Administrator (a count), confirmed -> the RM
   if (c.role === 'rm' || c.role === 'sup') {
     const mine = ex.filter((r) => (c.role === 'rm' ? r.rm === c.name : inScope(c.role, r.rm, c.name)));

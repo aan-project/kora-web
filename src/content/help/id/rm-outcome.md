@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.206.0
+checked: 2.207.0
 ---
 Setelah menghubungi nasabah, buka **Tugas Saya**, pilih tugasnya, lalu **Complete Task**. Pilih hasilnya:
 
@@ -28,4 +28,4 @@ Setelah Anda menyimpan, tugas menampilkan hasilnya di kolom **Outcome** pada Tug
 
 **Masa istirahat.** Selama beberapa hari setelah ada hasil, Kora membiarkan nasabah dan tidak membuat peluang baru jenis yang sama (misalnya 90 hari setelah Tidak tertarik, 14 hari setelah Tidak ada respons). Drawer Lihat hasil menampilkan **Masa istirahat sampai**. Jumlah harinya berasal dari bawaan yang diatur Administrator di halaman **Masa istirahat**, atau dari Signal rule yang membuat peluang bila rule itu punya hari sendiri; peluang menunjukkan yang mana di Masa istirahat.
 
-**Tugas yang dialihkan ke Anda.** Saat rekan tidak masuk, tugas prioritas high miliknya dapat muncul di Tugas Saya Anda dengan tanda **Dialihkan**. Anda boleh membuka peluang dan nasabahnya selama tugas masih terbuka; nasabah tetap milik rekan Anda. Tindak lanjut kembali kepadanya, atau ke RM lain bila ia masih tidak masuk.
+**Tugas yang dialihkan ke Anda.** Saat rekan tidak masuk, tugas prioritas high miliknya dapat muncul di Tugas Saya Anda dengan tanda **Dialihkan**. Anda boleh membuka peluang dan nasabahnya selama tugas masih terbuka; nasabah tetap milik rekan Anda. Tindak lanjut kembali kepadanya, atau ke RM lain bila ia masih tidak masuk. Bila Anda tidak bisa mengerjakannya, pakai **Tolak pengalihan** di bawah tugas: minta dialihkan, atau hanya menyampaikan alasan. BM yang memutuskan; tugas tetap bisa Anda selesaikan selama menunggu.

@@ -80,6 +80,8 @@ export function lgMeta(e: LogEntry, lang: Lang): string {
     case 'assign': return fill(t('lg.m.to'), { n: m.to });
     case 'handover': return fill(t('lg.m.ho'), { f: m.from, n: m.to });   // HO-06
     case 'absence': case 'absencedel': return t('ab.t.' + m.type) + ' · ' + dfmt(String(m.from), lang) + ' – ' + dfmt(String(m.to), lang);
+    case 'horeject': return t('ho.k.' + m.kind) + ' · ' + m.why;   // HO-09
+    case 'hodecide': return m.to ? fill(t('lg.m.ho'), { f: m.from, n: m.to }) : String(m.why);
     case 'dismiss': return t('lg.m.reason') + ': ' + t('dis.r.' + m.r);
     case 'rxno': return t('lg.m.reason') + ': ' + t('rx.nr.' + m.r);
     case 'outcome': return t('out.' + m.out) + (m.amt ? ' · ' + rpv(m.amt as number, lang) : '');

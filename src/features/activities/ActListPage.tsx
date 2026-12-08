@@ -9,11 +9,16 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
-import { hoFollowUp, hoRun } from '../../domain/handover/plan.ts';
+import { hoApply, hoFollowUp, hoRun, type HoCtx } from '../../domain/handover/plan.ts';
+import { hoDecide, hoMayReject, hoPlaces, hoReject, type HoErr } from '../../domain/handover/reject.ts';
+import type { RejectKind } from '../../domain/handover/leave.ts';
+import { inScope } from '../../domain/roles/access.ts';
+import { DecideDrawer, HoRefusals, RejectDrawer } from './HandoverDrawers';
 import { currentOrg } from '../../domain/org/store.ts';
 import { clearActSeed, peekActSeed } from '../../domain/listSeeds.ts';
 import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
 import { createHomeData, type HomeData } from '../../domain/home/data.ts';
+import { aTitle } from '../../domain/home/util.ts';
 import { heldIn, portfolioOf } from '../../domain/products/portfolio.ts';
 import { availableProducts, loadRoutes, riskCheck, xInit, xrCreate, xrDeliver, recSnapsOf, xrAwaiting, xrFromRec } from '../../domain/execution';
 import { infoOf } from '../../domain/products/directory.ts';
@@ -152,6 +157,30 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
       setOut((c) => (c ? { ...c, busy: false, done: true, rid: mk?.id ?? '', rsend: mk ? (mk.ok ? 'sent' : 'failed') : '' } : c));
     }, (e) => setOut((c) => (c ? { ...c, busy: false, err: typeof e === 'string' ? e : 'save' } : c)));
   };
+  // rules HO-07 to HO-09: the substitute refuses a handed task, the Branch Manager decides
+  const [hoRej, setHoRej] = useState<string | null>(null), [hoDec, setHoDec] = useState<string | null>(null);
+  const hoCtx = (): HoCtx => ({ acts: Dref.current.ACTS, opps: Dref.current.OPPS, org: currentOrg(), today: TODAY });
+  const hoTask = (id: string) => { const a = D.ACTS.find((x) => x.id === id); return { id, title: a ? aTitle(a, lang) : id }; };
+  const sendReject = (id: string, kind: RejectKind | '', why: string): HoErr | '' => {
+    if (!guard('act.complete')) return '';
+    const r = hoReject(HD.leave, id, sess?.name ?? '', kind, why, TODAY);
+    if (!r.ok) return r.err;
+    mutate((d) => { d.leave = r.state; });
+    log?.write({ cat: 'biz', a: 'horeject', o: { t: 'act', id }, m: { kind, why: why.trim() } });
+    setHoRej(null); toast(t('ho.sent')); return '';
+  };
+  const saveDecision = (id: string, dec: { to?: string; why?: string }): HoErr | '' => {
+    if (!guard('opp.assign')) return '';
+    const r = hoDecide(HD.leave, id, sess?.name ?? '', dec, hoCtx());
+    if (!r.ok) return r.err;
+    const was = HD.leave.items.find((h) => h.act === id && h.status === 'rejected')!;
+    mutate((d) => { d.leave = r.state; d.seed = { ...d.seed, ACTS: hoApply(r.state, d.seed.ACTS) }; });
+    log?.write({ cat: 'biz', a: 'hodecide', o: { t: 'act', id }, m: dec.to ? { from: was.to, to: dec.to } : { why: (dec.why ?? '').trim() } });
+    setHoDec(null); toast(t('ho.saved')); return '';
+  };
+  const handed = Object.fromEntries(HD.leave.items.filter((h) => h.status === 'active' || h.status === 'rejected').map((h) => [h.act, { from: h.from, canReject: role === 'rm' && hoMayReject(HD.leave, h.act, sess?.name ?? ''), waiting: h.status === 'rejected' }]));
+  const refusals = ok && role === 'sup' ? HD.leave.items.filter((h) => h.status === 'rejected' && h.rej && inScope(role, h.from, sess?.name ?? '')).map((h) => ({ h, task: hoTask(h.act) })) : [];
+  const decH = hoDec ? HD.leave.items.find((h) => h.act === hoDec && h.status === 'rejected') : undefined;
   const page = (v: PgTarget) => {
     if (fxFlag('pagefail')) { setPgErr(String(v)); return; }
     setPgErr(null); set({ page: pgTarget(v, A.page, pages) });
@@ -164,7 +193,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
     onBulk: (a) => { if (a === 'clear') { set({ sel: new Set() }); return; } if (!guard(permOf(a))) return; if (a === 'export') exportIds(ids()); else openRsc(ids()); },
     onSel: (id, on) => setA((s) => { const x = new Set(s.sel); if (on) x.add(id); else x.delete(id); return { ...s, sel: x }; }),
     onSelAll: (on) => setA((s) => { const x = new Set(s.sel); all.forEach((a) => (on ? x.add(a.id) : x.delete(a.id))); return { ...s, sel: x }; }),
-    onComplete: (id) => { if (guard('act.complete')) openOut(id); }, onViewOutcome: (id) => setView1(id),
+    onComplete: (id) => { if (guard('act.complete')) openOut(id); }, onViewOutcome: (id) => setView1(id), onRejectHandover: (id) => { if (guard('act.complete')) setHoRej(id); },
     onMenu: (id, el) => {
       if (menu && menu.id === id) { setMenu(null); return; }
       const n = ACT_MENU_ITEMS.filter((x) => roleHas(role, permOf(x[0]))).length, r = el.getBoundingClientRect();
@@ -184,7 +213,10 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
   const vFz = vO && vOut ? freezeOf(frz?.state ?? emptyFreeze(), vO, vOut, qpFromRules(app?.data.rules ?? [])) : null, vXr = vA ? HD.exec.reqs.find((r) => r.actId === vA.id) : undefined;
   return (
     <>
-      <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} me={sess?.name} view={view} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} handed={Object.fromEntries(HD.leave.items.filter((h) => h.status === 'active' || h.status === 'rejected').map((h) => [h.act, h.from]))} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
+      <HoRefusals rows={refusals} onDecide={(id) => { if (guard('opp.assign')) setHoDec(id); }} />
+      <ActListView state={A} status={load1.status} err={load1.err} base={base} all={all} env={env} role={role} me={sess?.name} view={view} fx={{ stale: fxFlag('stale'), conflict: fxFlag('conflict'), noteam: fxFlag('noteam') }} perms={perms} fresh={fresh} handed={handed} pgErr={pgErr} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={actions} />
+      {hoRej && handed[hoRej] ? <RejectDrawer task={hoTask(hoRej)} from={handed[hoRej]!.from} onSend={(k, why) => sendReject(hoRej, k, why)} onClose={() => setHoRej(null)} /> : null}
+      {hoDec && decH ? <DecideDrawer task={hoTask(hoDec)} h={decH} places={hoPlaces(HD.leave, hoDec, hoCtx())} onSave={(d) => saveDecision(hoDec, d)} onClose={() => setHoDec(null)} /> : null}
       {drawer === 'filter' ? <ActFilterDrawer f={A.f} onChange={(k: keyof ActFilters, v) => setA((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => set({ f: emptyActFilters(), page: 1 })} onClose={() => setDrawer(null)} /> : null}
       {drawer === 'cols' ? <ActColsDrawer cols={A.cols} onToggle={(k, on) => setA((s) => ({ ...s, cols: { ...s.cols, [k]: on } }))} onReset={() => set({ cols: defaultActCols() })} onClose={() => setDrawer(null)} /> : null}
       {vA && vO ? <OutcomeViewDrawer A={vA} o={vO} customer={D.CUS.find((c) => c.id === vO.cid)!} out={vOut} opps={D.OPPS} catalog={HD.catalog} xr={vXr ? { id: vXr.id, status: vXr.status } : undefined} freeze={vFz ? { days: vFz.days, until: vFz.until } : null} onClose={() => setView1(null)} /> : null}

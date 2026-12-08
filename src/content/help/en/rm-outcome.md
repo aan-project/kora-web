@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.206.0
+checked: 2.207.0
 ---
 After you contact the customer, open **My Tasks**, choose the task and **Complete Task**. Pick the outcome:
 
@@ -28,4 +28,4 @@ After you save, the task shows its outcome in the **Outcome** column of My Tasks
 
 **The rest period.** For some days after an outcome Kora leaves the customer alone and does not make a new opportunity of the same type (for example 90 days after Not Interested, 14 after No Response). The drawer View outcome shows **Rest until**. The days come from a default the Administrator sets on the page Rest period, or from the Signal rule that made the opportunity when that rule has its own days; the opportunity shows which one under Rest period.
 
-**A task handed to you.** When a colleague is away, a high priority task of theirs can appear in your My Tasks, marked **Handed over**. You may open the opportunity and the customer while the task is open; the customer stays with your colleague. A follow-up goes back to them, or to another RM if they are still away.
+**A task handed to you.** When a colleague is away, a high priority task of theirs can appear in your My Tasks, marked **Handed over**. You may open the opportunity and the customer while the task is open; the customer stays with your colleague. A follow-up goes back to them, or to another RM if they are still away. If you cannot take it, use **Reject handover** under the task: ask to reassign, or only state a reason. The Branch Manager decides; you can still complete the task meanwhile.
