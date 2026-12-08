@@ -10,6 +10,7 @@ import { rxFor, RXW_DEF, type RxEnv } from '../../../src/domain/rx';
 import { detailFlags, detailPerms, OppDetailView } from '../../../src/features/opportunities/OppDetailView';
 import { DetailBranch } from '../../../src/features/opportunities/OppDetailPage';
 
+import { protoCan, protoHas } from './protoPerms';
 export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface DetailCase { name: string; oid: string; role: string; lang: string; fx: string[]; tab: string; lt: string; bar: boolean }
 const noop = () => undefined;
@@ -22,7 +23,7 @@ export function renderDetailCase(c: DetailCase, over: { onTab?: (v: string) => v
   const logEnv: LogEnv = { lang, opps: D.OPPS, acts: D.ACTS, customers: D.CUS, rx: { ...rxEnv, flags: {} } };
   const hist = lgHistFor('opp', o.id, lgSeed(logEnv), D.OPPS, D.ACTS);
   const shown = inScope(role, o.rm, NAMES[c.role]!, { noteam: on('noteam') });
-  const view = shown ? <OppDetailView o={o} data={D} catalog={HD.catalog} rxsel={HD.rxsel} R={rxFor(o, rxEnv)} fx={fx} perms={detailPerms(role, fx.actdeny, '')} tab={c.tab} lt={c.lt} barOpen={c.bar} hist={hist} logEnv={logEnv}
+  const view = shown ? <OppDetailView o={o} data={D} catalog={HD.catalog} rxsel={HD.rxsel} R={rxFor(o, rxEnv)} fx={fx} perms={{ ...detailPerms(role, fx.actdeny, ''), take: protoHas(role, 'opp.take'), canTake: protoCan(role, 'opp.take', { actdeny: fx.actdeny }) }} tab={c.tab} lt={c.lt} barOpen={c.bar} hist={hist} logEnv={logEnv}
     actions={{ onTab: over.onTab ?? noop }} recBody={null} /> : null;
   return renderToStaticMarkup(<PrefsProvider><DetailBranch id={c.oid} role={role} status="ok" err="" found shown={shown} view={view} /></PrefsProvider>);
 }

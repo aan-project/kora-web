@@ -13,6 +13,7 @@ import { EngagementTab, OverviewTab, PortfolioTab, ProductsTab, RiskTab, Signals
 import { TxTab } from '../../../src/features/customers/Cust360Tx';
 import { NAMES } from './c360Fixture';
 
+import { protoCan, protoHas } from './protoPerms';
 export interface TabCase {
   name: string; tab: string; role: string; lang: string; id: string; fx: string[]; st: string; table: string | null;
   x: { q?: string; field?: string; sf?: string; rpp?: number; page?: number; f?: Record<string, string>; cols?: Record<string, number>; sel?: number };
@@ -43,7 +44,7 @@ export function renderTab(c: TabCase): string {
     case 'products': el = <ProductsTab x={s.x} st={st} onTabRetry={noop} />; break;
     case 'risk': el = <RiskTab x={s.x} />; break;
     case 'engagement': el = <EngagementTab x={s.x} st={st} onTabRetry={noop} />; break;
-    case 'signals': el = <SignalsTab x={s.x} st={st} onTabRetry={noop} rxEnv={s.rxEnv} perms={{ rxView: roleHas(role, 'rx.view'), take: roleHas(role, 'opp.take'), canTake: can(role, 'opp.take') }} onTake={noop} />; break;
+    case 'signals': el = <SignalsTab x={s.x} st={st} onTabRetry={noop} rxEnv={s.rxEnv} perms={{ rxView: roleHas(role, 'rx.view'), take: protoHas(role, 'opp.take'), canTake: protoCan(role, 'opp.take') }} onTake={noop} />; break;
     default: {
       const base = s.flags.txEmpty ? [] : txOf(s.D.TXN, c.id), O = txStateOf(c, base), fx = { empty: s.flags.txEmpty };
       el = c.st === 'ok'

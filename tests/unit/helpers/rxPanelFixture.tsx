@@ -10,6 +10,7 @@ import { rxFor, rxSnap, RXW_DEF, type RxEnv, type RxSel } from '../../../src/dom
 import { detailFlags } from '../../../src/features/opportunities/OppDetailView';
 import { RxCompareDrawer, RxDetailDrawer, RxListCard, RxNoDrawer, type RxPerms } from '../../../src/features/rx/RxPanel';
 
+import { protoCan, protoHas } from './protoPerms';
 export const RX_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 export interface RxCase {
   kind: 'list' | 'detail' | 'compare' | 'no'; oid: string; role: string; lang: string; fx: string[]; showX: boolean; rxErr: string; cap: boolean; ranked: string[]; rid?: string; tab: string; planIds?: string[];
@@ -22,7 +23,7 @@ export function renderRxCase(c: RxCase): string {
   const fx = detailFlags(on), o = D.OPPS.find((z) => z.id === c.oid)!;
   const env: RxEnv = { lang, flags: fx.rx, weights: RXW_DEF, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped: c.cap ? new Set([c.oid]) : undefined };
   const R = rxFor(o, env), af = { actdeny: fx.actdeny };
-  const perms: RxPerms = { select: roleHas(role, 'rx.select'), canSelect: can(role, 'rx.select', af), take: roleHas(role, 'opp.take'), canTake: can(role, 'opp.take', af), canTakeOpp: canTakeOpp(o, fx) };
+  const perms: RxPerms = { select: roleHas(role, 'rx.select'), canSelect: can(role, 'rx.select', af), take: protoHas(role, 'opp.take'), canTake: protoCan(role, 'opp.take', af), canTakeOpp: canTakeOpp(o, fx) };
   const data = { opps: D.OPPS, catalog: HD.catalog, customers: D.CUS };
   let sel: RxSel | undefined = HD.rxsel[c.oid];
   if (c.sel) { const ids = c.sel.idx.map((i) => c.ranked[i]).filter(Boolean) as string[]; sel = { recIds: ids, snap: ids.map((id) => rxSnap(R.ranked.find((r) => r.id === id)!)), status: c.sel.status, by: RX_NAMES[c.role]!, at: TODAY, actId: '' }; }

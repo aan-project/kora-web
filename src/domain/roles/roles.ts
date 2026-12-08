@@ -16,8 +16,9 @@ export const ROLES: Readonly<Record<RoleKey, RoleDef>> = {
   rm: { icon: 'person_outline', nav: ['home', 'activities', 'opportunities', 'customers', 'catalog', 'rules', 'analytics', 'reports', 'help'],   // SB-16 (2026-12-02): My Tasks first, then the pipeline, the customers, the rates and the Signal rules
      scope: 'own', an: 'own',
     perms: ['opp.view', 'opp.take', 'opp.dismiss', 'cust.view', 'cust.source', 'act.view', 'act.complete', 'act.manage', 'an.view', 'rx.view', 'rx.select', 'rep.view', 'export', 'sig.view', 'sig.propose', 'log.view.own'] },
+  // RL-10 (2026-12-08): the Branch Manager does not work tasks: no 'opp.take', no 'act.manage'
   sup: { icon: 'supervisor_account', nav: ['home', 'activities', 'opportunities', 'customers', 'catalog', 'rules', 'analytics', 'reports', 'help'], scope: 'team', an: 'team',
-    perms: ['opp.view', 'opp.take', 'opp.assign', 'opp.dismiss', 'cust.view', 'act.view', 'act.manage', 'an.view', 'an.team', 'rx.view', 'cust.source', 'rep.view', 'export', 'sig.view', 'sig.propose', 'sig.approve', 'log.view.own', 'log.view.team', 'log.view.branch'] },
+    perms: ['opp.view', 'opp.assign', 'opp.dismiss', 'cust.view', 'act.view', 'an.view', 'an.team', 'rx.view', 'cust.source', 'rep.view', 'export', 'sig.view', 'sig.propose', 'sig.approve', 'log.view.own', 'log.view.team', 'log.view.branch'] },
   adm: { icon: 'admin_panel_settings', nav: ['home', 'rules', 'integration', 'users', 'issues', 'branding', 'design', 'analytics', 'reports', 'audit', 'scoring', 'catalog', 'detection', 'quiet', 'logpolicy', 'help'], scope: 'none', an: 'all',
     perms: ['adm.users', 'adm.brand', 'adm.data', 'adm.rules', 'an.view', 'rep.view', 'export', 'sig.view', 'sig.propose', 'adm.signals', 'sig.publish', 'log.view.own', 'log.view.all', 'log.export'] },
 };

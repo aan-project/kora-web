@@ -47,6 +47,8 @@ const outShown = () => outBox().textContent ?? '';
 const outOptions = () => { if (outBox().getAttribute('aria-expanded') !== 'true') fireEvent.click(outBox()); return [...drawer().querySelectorAll<HTMLElement>('[role="option"]')].map((o) => o.getAttribute('data-v')); };
 const pick = (label: string, v: string) => { if (label === T('out.outcome')) { outOptions(); fireEvent.click(drawer().querySelector('[role="option"][data-v="' + v + '"]')!); return; } fireEvent.change(sel(label), { target: { value: v } }); };
 
+/** a row of an opportunity that is still active (the Branch Manager has no Take Action button, RL-10) */
+const open = (r: HTMLElement) => !/Completed|Dismissed|Expired/.test(r.textContent ?? '');
 describe('Activity Outcome drawer', () => {
   it('Complete opens the drawer; saving without an outcome shows the required error and saves nothing', async () => {
     const { container } = await mountActs('rm'); openComplete(container);
@@ -144,14 +146,14 @@ describe('Reschedule drawer', () => {
 describe('Assign drawer', () => {
   const rowMenu = (c: HTMLElement, i: number, label: string) => { fireEvent.click(btn(qa(c, '#otbl tbody tr')[i]!, T('tbl.more'))); fireEvent.click(btn(document, label)); };
   it('opens from the row menu; an RM is required; assigning shows the toast and the new owner', async () => {
-    const { container } = await mountOpps('sup'); const active = qa(container, '#otbl tbody tr').findIndex((r) => !!btn(r, T('tbl.take')) && !btn(r, T('tbl.take')).disabled);
+    const { container } = await mountOpps('sup'); const active = qa(container, '#otbl tbody tr').findIndex((r) => open(r));
     rowMenu(container, active, T('tbl.assign')); expect(drawer().getAttribute('aria-label')).toBe(T('asg.title'));
     fireEvent.click(btn(drawer(), T('asg.save'))); expect(drawer().textContent).toContain(T('asg.v'));
     pick(T('asg.rm'), 'Maya Putri'); fireEvent.click(btn(drawer(), T('asg.save'))); await settle(700);
     expect(drawer()).toBeNull(); expect(toastText()).toBe(fill(T('asg.done'), { n: 1, rm: 'Maya Putri' })); expect(container.textContent).toContain('Maya Putri');
   });
   it('assigning to the current owner is rejected', async () => {
-    const { container } = await mountOpps('sup'); const active = qa(container, '#otbl tbody tr').findIndex((r) => !btn(r, T('tbl.take')).disabled);
+    const { container } = await mountOpps('sup'); const active = qa(container, '#otbl tbody tr').findIndex((r) => open(r));
     rowMenu(container, active, T('tbl.assign')); const owner = qa(drawer(), '.pv .li .x span')[1]!.textContent!;
     pick(T('asg.rm'), owner); fireEvent.click(btn(drawer(), T('asg.save'))); expect(drawer().textContent).toContain(fill(T('asg.same'), { rm: owner }));
   });
@@ -163,7 +165,7 @@ describe('Assign drawer', () => {
     expect(lis + Number(skip ?? 0)).toBe(n);
   });
   it('a permission-denied scenario applied while open disables the Assign button', async () => {
-    const { container } = await mountOpps('sup'); const active = qa(container, '#otbl tbody tr').findIndex((r) => !btn(r, T('tbl.take')).disabled);
+    const { container } = await mountOpps('sup'); const active = qa(container, '#otbl tbody tr').findIndex((r) => open(r));
     rowMenu(container, active, T('tbl.assign')); act(() => sc.activate('r-ol-perm')); expect(btn(drawer(), T('asg.save')).disabled).toBe(true);
   });
 });
