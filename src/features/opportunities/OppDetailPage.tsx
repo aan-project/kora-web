@@ -17,6 +17,7 @@ import { EmptyState, LoadingState } from '../../design-system/components/States'
 import { createHomeData, type HomeData } from '../../domain/home/data.ts';
 import { lgHistFor, lgSeed, type LogEnv } from '../../domain/log';
 import { type OppDetailFlags } from '../../domain/opportunities';
+import { hoGuest } from '../../domain/handover/plan.ts';
 import { canTakeOpp } from '../../domain/opportunities';
 import { can, inScope, roleHas } from '../../domain/roles/access.ts';
 import { emptyNoRec, noRecEffect, noRecValid, rxFor, rxSelectPlan, type NoRecForm, type RxEnv, type RxSel } from '../../domain/rx';
@@ -81,7 +82,9 @@ export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown
   const fx0 = useMemo<OppDetailFlags>(() => detailFlags(f), [isOn, active]); // eslint-disable-line react-hooks/exhaustive-deps
   const o = L.status === 'ok' && L.found ? D.OPPS.find((z) => z.id === id) ?? null : null;
   const awaiting = !!o && xrAwaiting(HD.exec, o.id), fx: OppDetailFlags = { ...fx0, awaiting };
-  const shown = !!o && inScope(role, o.rm, sess?.name ?? null, { noteam: f('noteam') });
+  const own = !!o && inScope(role, o.rm, sess?.name ?? null, { noteam: f('noteam') });
+  // HO-04: a substitute may look at the opportunity of a handed task, and do nothing on it here
+  const guest = !!o && !own && role === 'rm' && hoGuest(HD.leave, D.ACTS, D.OPPS, sess?.name ?? '').opps.has(o.id), shown = own || guest;
   useEffect(() => { onShown?.(shown); }, [shown, onShown]);
 
   const rxEnv = useMemo<RxEnv>(() => ({ lang, flags: fx.rx, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, capped, perf: rxPerf(HD) }), [lang, fx.rx, HD, D, rev, capped]);
@@ -92,13 +95,13 @@ export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown
   useEffect(() => { if (o && shown && roleHas(role, 'rx.view') && R && R.ranked.length) log?.rxShow(o.id, R.ranked.length, R.ranked[0]!.score); }, [o, shown, role, R, log]);
 
   const af = { actdeny: fx.actdeny };
-  const perms = detailPerms(role, fx.actdeny, t('role.' + role + '.name'));
+  const perms0 = detailPerms(role, fx.actdeny, t('role.' + role + '.name')), perms = guest ? { ...perms0, take: false, canTake: false, rxSelect: false, canRxSelect: false } : perms0;
   const retry = () => { sc?.heal(SCR); load(); };
   const guard = (p: string) => { if (!can(role, p, af)) { log?.denied(p); toast(t('perm.action')); return false; } return true; };
   const back = () => goBack('#/opportunities');
   const mutate = (fn: (d: HomeData) => void) => { if (app) app.mutate(fn); else { fn(HD); force((n) => n + 1); } };
   const by = sess?.name ?? '', rxdeny = !!fx.rxdeny, canTakeIt = !!o && canTakeOpp(o, fx);
-  const rxPerms: RxPerms = { select: roleHas(role, 'rx.select'), canSelect: can(role, 'rx.select', af), take: roleHas(role, 'opp.take'), canTake: can(role, 'opp.take', af), canTakeOpp: canTakeIt };
+  const rxPerms: RxPerms = { select: !guest && roleHas(role, 'rx.select'), canSelect: !guest && can(role, 'rx.select', af), take: !guest && roleHas(role, 'opp.take'), canTake: !guest && can(role, 'opp.take', af), canTakeOpp: !guest && canTakeIt };
   const rxData = { opps: D.OPPS, catalog: HD.catalog, customers: D.CUS };
   // the "declined" scenario simulates a recorded decision and restores the previous one when it is dropped
   const declinedOn = !!fx.declined, savedDec = useRef<{ oid: string; prev: RxDecision | undefined } | null>(null);
@@ -147,7 +150,7 @@ export function OppDetailPage({ id, homeData, recBody, onTake, onExport, onShown
     onLog: (lid) => log?.openDetail(lid),
     onBarContinue: () => { const sl = o ? HD.rxsel[o.id] : undefined; if (o && sl && guard('rx.select')) { openTakeSel(sl); onTake?.(o.id, true); } },
   };
-  const head = <OppDetailHead id={id} shown={shown} role={role} actdeny={fx.actdeny} onBack={back} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('opp', { id }); } }} />;
+  const head = <OppDetailHead id={id} shown={own} role={role} actdeny={fx.actdeny} onBack={back} onExport={() => { if (guard('export')) { if (onExport) onExport(id); else ex?.open('opp', { id }); } }} />;
   const openRx = (rid: string) => { if (!o) return; if (!roleHas(role, 'rx.view')) { toast(t('perm.action')); return; } setRxd({ id: rid, tab: 'sum' }); setDrawer('rxd'); };
   const recCard = o && R ? <RxListCard o={o} R={R} data={rxData} sel={HD.rxsel[o.id]} dec={HD.rxdec[o.id]} rxErr={rxErr} showX={showX} perms={rxPerms} flags={{ noscore: !!fx.rx.noscore, norate: !!fx.rx.norate, noheld: !!fx.rx.noheld, riskexp: !!fx.rx.riskexp }}
     onSelect={(rid) => rxSelect([rid])} onOpen={openRx} onCompare={() => { setPlan(new Set()); setDrawer('rxcmp'); }} onShowX={() => setShowX((v) => !v)} onNone={() => openNone('none')} onSchedule={() => { if (o && guard('opp.take')) { openTake(); onTake?.(o.id, false); } }}

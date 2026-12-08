@@ -9,6 +9,8 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
+import { hoFollowUp, hoRun } from '../../domain/handover/plan.ts';
+import { currentOrg } from '../../domain/org/store.ts';
 import { clearActSeed, peekActSeed } from '../../domain/listSeeds.ts';
 import { aBase, alist, applyActStat, defaultActCols, emptyActFilters, initOut, initialActList, outCheck, outEffect, outErr, outPick, rscErr, rscOpen, type ActFilters, type ActListState, type OutForm, type RscForm } from '../../domain/activities';
 import { createHomeData, type HomeData } from '../../domain/home/data.ts';
@@ -130,7 +132,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
       let made: { id: string; ok: boolean; reason?: string; oppId: string; team: string; cat: string } | null = null;
       mutate((d) => {
         const A = d.seed.ACTS.find((x) => x.id === O.aid); if (!A) return;
-        const ef = outEffect(O, A, d.seed.OPPS[A.oi]!, d.seed.ACTS, d.seed.OUTS); freshIds = [A.id, ...(ef.followUp ? [ef.followUp.id] : [])];
+        const ef = outEffect(O, A, d.seed.OPPS[A.oi]!, d.seed.ACTS, d.seed.OUTS); if (ef.followUp) ef.followUp = hoFollowUp(d.leave, A.id, ef.followUp); freshIds = [A.id, ...(ef.followUp ? [ef.followUp.id] : [])];
         d.seed = { ...d.seed, ACTS: [...d.seed.ACTS.map((x) => (x.id === A.id ? ef.act : x)), ...(ef.followUp ? [ef.followUp] : [])], OUTS: [...d.seed.OUTS, ef.out], OPPS: d.seed.OPPS.map((x, i) => (i === A.oi ? { ...x, status: ef.status as typeof x.status } : x)) };
         if (O.outcome === 'agreed') {   // rules XR-01, XR-05: "customer agreed" makes the request and sends its email; the opportunity stays in progress until the source confirms it
           const opp = d.seed.OPPS[A.oi]!, cat = O.xc as ProductCat, route = loadRoutes()[cat];
@@ -138,6 +140,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
           const dl = xrDeliver(c.st, c.req.id, { route, lang, today: TODAY, by: A.rm });
           d.exec = dl.st; made = { id: c.req.id, ok: dl.ok, reason: dl.reason, oppId: opp.id, team: route.team, cat };
         }
+        if (ef.followUp) hoRun(d, currentOrg(), TODAY);   // HO-05: a follow-up dated inside an absence is handed over at once
       });
       log?.write({ cat: 'biz', a: 'outcome', o: { t: 'act', id: O.aid }, m: { out: O.outcome, amt: O.cs === 'converted' ? Number(O.amt) : null } });
       setFresh(freshIds); window.setTimeout(() => setFresh([]), 1800);

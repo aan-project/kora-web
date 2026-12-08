@@ -61,7 +61,7 @@ export function takeCheck(T: Pick<TakeForm, 'oid' | 'ch' | 'rm' | 'dt' | 'editId
 export const takeGone = (gone: boolean, sel: RxSel | undefined, catalog: readonly Product[]): boolean => gone || !sel || sel.snap.some((z) => z.code && !catalog.find((p) => p.code === z.code)?.avail);
 export interface TakeEffect { act: Activity; status: string; rm: string; sel: RxSel | null; /** rule OS-02: the activity as it was, when this save changed it instead of creating one */ before?: Activity }
 /** What a successful save does: the new activity, the opportunity's next status and owner, and the confirmed selection. */
-export function takeEffect(T: TakeForm, o: Opportunity, oi: number, acts: readonly Activity[], sel: RxSel | undefined): TakeEffect {
+export function takeEffect(T: TakeForm, o: Opportunity, oi: number, acts: readonly Activity[], sel: RxSel | undefined, /** HO-05: the task is handed to a substitute: the opportunity keeps its owner */ handed = false): TakeEffect {
   const before = T.editId ? acts.find((a) => a.id === T.editId) : undefined;   // rule OS-02: Change next step changes this activity, it never makes a second one
   const id = before ? before.id : nextActId(acts);
   const dur = T.dur ? { dur: T.dur } : {};
@@ -70,5 +70,5 @@ export function takeEffect(T: TakeForm, o: Opportunity, oi: number, acts: readon
     : { id, oi, ch: T.ch as Channel, due: T.dt.slice(0, 10), at: T.dt.slice(11), state: 'open', title: T.action.trim(), notes: T.notes, rm: T.rm, created: TODAY, outcome: '', ...dur };
   const withSel = !!T.recIds && !!sel;
   if (withSel) { act.recIds = T.recIds!.slice(); act.exp = sel!.snap; }
-  return { act, status: o.status === 'new' ? 'in_progress' : o.status, rm: T.rm, sel: withSel ? { ...sel!, status: 'confirmed', actId: id } : null, ...(before ? { before } : {}) };
+  return { act, status: o.status === 'new' ? 'in_progress' : o.status, rm: handed ? o.rm : T.rm, sel: withSel ? { ...sel!, status: 'confirmed', actId: id } : null, ...(before ? { before } : {}) };
 }

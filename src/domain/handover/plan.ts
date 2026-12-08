@@ -90,3 +90,16 @@ export function hoGuest(s: LeaveState, acts: readonly Activity[], opps: readonly
   }
   return out;
 }
+
+/** The follow-up of a handed task belongs to the person who had it first (it is planned again when it falls inside the absence). */
+export function hoFollowUp(s: LeaveState, actId: string, fu: Activity): Activity {
+  const h = s.items.find((x) => x.act === actId);
+  return h && h.status !== 'none' && fu.rm === h.to ? { ...fu, rm: h.from } : fu;
+}
+/** Plans on the data of the app: stores the records and puts them on the activities. Returns the new records. */
+export function hoRun(d: { leave: LeaveState; seed: { ACTS: Activity[]; OPPS: Opportunity[] } }, org: readonly OrgUser[], today: string): Handover[] {
+  const r = hoPlan(d.leave, { acts: d.seed.ACTS, opps: d.seed.OPPS, org, today });
+  if (!r.made.length) return [];
+  d.leave = r.state; d.seed = { ...d.seed, ACTS: hoApply(r.state, d.seed.ACTS) };
+  return r.made;
+}
