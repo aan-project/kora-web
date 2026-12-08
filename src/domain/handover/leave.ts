@@ -10,6 +10,7 @@ export type RejectKind = 'move' | 'explain';
 export interface Handover {
   act: string; from: string; /** the owner of the opportunity when the task was handed over: a change of it means the Branch Manager assigned it again */ owner: string; to: string;
   due: string; at: string; wasDue: string; wasAt: string; made: string; status: 'active' | 'rejected' | 'none' | 'closed'; /** who refused it and must not get it again */ no: string[];
+  /** the substitute gave it another date or time: it is theirs to keep */ touched?: boolean;
   rej?: { by: string; kind: RejectKind; why: string; at: string }; dec?: { by: string; at: string; why?: string; to?: string };
 }
 export interface LeaveState { v: 1; absences: Absence[]; items: Handover[] }
@@ -42,7 +43,7 @@ export function absenceErr(a: Omit<Absence, 'id'>, s: LeaveState, ignoreId?: str
 
 /** A corrected or deleted absence gives back what is no longer covered: untouched handovers dated today or later. A planned return of the person gives nothing back. */
 function giveBack(s: LeaveState, today: string): { state: LeaveState; back: Handover[] } {
-  const back = s.items.filter((h) => (h.status === 'active' || h.status === 'none') && !h.rej && !h.dec && h.wasDue >= today && !isAway(s, h.from, h.wasDue));
+  const back = s.items.filter((h) => (h.status === 'active' || h.status === 'none') && !h.rej && !h.dec && !h.touched && h.wasDue >= today && !isAway(s, h.from, h.wasDue));
   return { state: { ...s, items: s.items.filter((h) => !back.includes(h)) }, back };
 }
 export function saveAbsence(s: LeaveState, a: Omit<Absence, 'id'> & { id?: string }, today: string): { state: LeaveState; back: Handover[] } {

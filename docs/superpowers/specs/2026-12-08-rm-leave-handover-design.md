@@ -1,6 +1,6 @@
 # Desain: pengalihan task saat RM tidak masuk, dan peran Branch Manager
 
-Tanggal: 2026-12-08. Status: **menunggu persetujuan owner**. Sumber: permintaan owner 2026-12-08 dan pilihan "Alur B".
+Tanggal: 2026-12-08. Status: **disetujui owner 2026-12-08**. Sumber: permintaan owner 2026-12-08 dan pilihan "Alur B".
 
 ## 1. Maksud
 - Task prioritas high milik RM yang tidak masuk tetap dikerjakan: dibagi ke RM lain yang masuk dan punya waktu.

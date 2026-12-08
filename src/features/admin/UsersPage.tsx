@@ -3,7 +3,7 @@
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { TODAY } from '../../domain/data/dates.ts';
 import { removeAbsence, saveAbsence, type Absence, type Handover, type LeaveState } from '../../domain/handover/leave.ts';
-import { hoRestore, hoRun } from '../../domain/handover/plan.ts';
+import { hoRestore, hoLogs, hoRun } from '../../domain/handover/plan.ts';
 import type { HomeData } from '../../domain/home/data.ts';
 import { AbsenceTab } from './AbsenceTab';
 import { type StatItem } from '../../design-system/components/Widgets';
@@ -56,7 +56,7 @@ export function UsersPage() {
     let made: Handover[] = [], returned = 0;
     app.mutate((d) => { const r = next(d); d.leave = r.state; returned = r.back.length; d.seed = { ...d.seed, ACTS: hoRestore(d.seed.ACTS, r.back) }; made = hoRun(d, org.users, TODAY); });
     log?.write({ cat: 'cfg', a: removed ? 'absencedel' : 'absence', o: { t: 'user', id: rec.rm }, m: { type: rec.type, from: rec.from, to: rec.to } });
-    made.filter((h) => h.status === 'active').forEach((h) => log?.write({ cat: 'biz', a: 'handover', o: { t: 'act', id: h.act }, m: { from: h.from, to: h.to } }));
+    hoLogs(made).forEach((l) => log?.write(l));
     toast(removed ? fill(t('ab.removed'), { n: returned }) : fill(t('ab.done'), { n: made.filter((h) => h.status === 'active').length, m: made.filter((h) => h.status === 'none').length }));
   };
   const awayBody = row && row.role === 'rm' && app ? <AbsenceTab rm={row.name} leave={app.data.leave}

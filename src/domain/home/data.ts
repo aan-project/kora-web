@@ -1,6 +1,7 @@
 // Everything the Home screens read, in one object: shared records, marketing records, saved recommendation selections / decisions and the catalogue.
 import { emptyLeave, loadLeave, type LeaveState } from '../handover/leave.ts';
-import { hoApply } from '../handover/plan.ts';
+import { hoApply, hoRun } from '../handover/plan.ts';
+import { currentOrg } from '../org/store.ts';
 import { getDepokPack, withDepok } from '../areas/depok.ts';
 import { emptyExec, type ExecState } from '../execution/request.ts';
 import { createSeed } from '../data';
@@ -23,8 +24,10 @@ export function loadHomeData(): HomeData {
   setToday(BASE_TODAY);   // the seed is built on the base date; the stored demo date is applied after it (rule RN-12)
   const sr = loadRules(), d = createHomeData({ weights: loadWeights(), catalog, rules: sr.rules, rulesRecovered: sr.recovered, depok: getDepokPack() }), run = loadRunState().state;
   const seed = d.seed; runHydrate(seed, run);
-  const leave = loadLeave(); if (leave.items.length) seed.ACTS = hoApply(leave, seed.ACTS);
-  return { ...d, seed, run, leave };
+  // HO-05: a record whose task is gone after a reload is dropped; a task of an absent person that is open again is handed over again
+  const stored = loadLeave(), box = { leave: { ...stored, items: stored.items.filter((h) => seed.ACTS.some((a) => a.id === h.act)) }, seed };
+  if (box.leave.absences.length || box.leave.items.length) { box.seed.ACTS = hoApply(box.leave, box.seed.ACTS); hoRun(box, currentOrg(), run.today); }
+  return { ...d, seed: box.seed, run, leave: box.leave };
 }
 
 /** The performance table the recommendation engine reads (rule PM-07). `undefined` until a run made an opportunity: nothing changes before that (PM-12). */

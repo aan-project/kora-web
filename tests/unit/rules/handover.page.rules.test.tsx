@@ -1,5 +1,6 @@
 // Rule guards (owner 2026-12-08, HO-05): the handover inside the app: the data after a load, the temporary view of the substitute, the owner who stays the owner, the follow-up and the daily run. A failing test here means a rule is broken: do not weaken it.
 import { act, cleanup, fireEvent, render } from '@testing-library/react';
+import { setDt } from '../helpers/setDt';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppDataProvider, useAppData } from '../../../src/app/providers/AppDataProvider';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
@@ -10,9 +11,10 @@ import { ntBuild, type NtCtx } from '../../../src/domain/notifications/notify';
 import { UsersPage } from '../../../src/features/admin/UsersPage';
 import { ActListPage } from '../../../src/features/activities/ActListPage';
 import { LogProvider } from '../../../src/features/log/LogProvider';
+import { RulesProvider, useRulesOptional } from '../../../src/features/rules/RulesProvider';
 import { createHomeData, loadHomeData } from '../../../src/domain/home/data';
-import { loadLeave, saveAbsence, saveLeave, type LeaveState } from '../../../src/domain/handover/leave';
-import { hoFollowUp, hoRun } from '../../../src/domain/handover/plan';
+import { loadLeave, removeAbsence, saveAbsence, saveLeave, type LeaveState } from '../../../src/domain/handover/leave';
+import { hoFollowUp, hoRun, hoSync } from '../../../src/domain/handover/plan';
 import { DEMO_ORG } from '../../../src/domain/org/demo';
 import { asgApply } from '../../../src/domain/opportunities';
 import { initTake, takeEffect } from '../../../src/domain/opportunities/take';
@@ -119,5 +121,57 @@ describe('Absence screen, marker, notifications and log (HO-06)', () => {
     expect(boss.map((n) => [n.a.id, n.a.from])).toEqual([[ACT.id, OWNER]]);
     expect(ntBuild(ctx('rm', OTHER, s)).filter((n) => n.kind === 'handover')).toEqual([]);
     const text = JSON.stringify([...mine, ...boss]); expect(text).not.toContain(OPP.cid); expect(text).not.toContain(d.seed.CUS.find((c) => c.id === OPP.cid)!.name);
+  });
+});
+
+describe('Found by the review of the branch (HO-02, HO-05, HO-06)', () => {
+  const away = (rm: string, id: string) => ({ id, rm, type: 'leave' as const, from: '2026-10-03', to: '2026-10-09' });
+  it('[HO-05] after the Branch Manager assigned the opportunity to the substitute, the follow-up stays with the new owner', () => {
+    const s = handed(); s.items = [{ ...s.items[0]!, status: 'closed' }];
+    expect(hoFollowUp(s, ACT.id, { ...ACT, id: 'ACT-9999', rm: SUB }).rm).toBe(SUB);
+  });
+  it('[HO-02] a substitute who is away too, with nobody free: the task goes back to its first doer and the Branch Manager is told', () => {
+    const d = { ...createHomeData(), leave: handed() };
+    d.seed = { ...d.seed, ACTS: d.seed.ACTS.map((a) => (a.id === ACT.id ? { ...a, rm: SUB, due: '2026-10-05', at: '14:00' } : a)) };
+    d.leave.absences.push(away(SUB, 'ABS-002'), away(OTHER, 'ABS-003'), away('Rizky Pratama', 'ABS-004'));
+    hoRun(d, DEMO_ORG, TODAY);
+    const synced = hoSync(d.leave, d.seed.ACTS, d.seed.OPPS), a = synced.acts.find((x) => x.id === ACT.id)!;
+    expect([a.rm, a.due, a.at]).toEqual([OWNER, ACT.due, ACT.at]);
+    expect(synced.state.items.filter((h) => h.act === ACT.id).map((h) => [h.status, h.from])).toEqual([['none', OWNER]]);   // the task of another absent person has its own record
+  });
+  it('[HO-05] after a reload a record without its task is dropped, and a task that is open again is handed over again', () => {
+    const s = handed(); s.items = [{ ...s.items[0]!, status: 'closed' }, { ...s.items[0]!, act: 'ACT-9999' }];
+    saveLeave(s);
+    const d = loadHomeData();
+    expect(d.leave.items.some((h) => h.act === 'ACT-9999')).toBe(false);
+    expect(d.leave.items.filter((h) => h.act === ACT.id && h.status === 'active')).toHaveLength(1);
+    expect(d.seed.ACTS.find((a) => a.id === ACT.id)!.rm).not.toBe(OWNER);
+  });
+  it('[HO-05] correcting an absence does not undo a new date the substitute gave the task', () => {
+    const acts = createHomeData().seed.ACTS.map((a) => (a.id === ACT.id ? { ...a, rm: SUB, due: '2026-10-08', at: '11:00' } : a));
+    const s = hoSync(handed(), acts, seed0.OPPS).state;
+    expect(removeAbsence(s, 'ABS-001', TODAY).back).toEqual([]);
+  });
+  it('[HO-06] a follow-up that is handed over is written to the activity log', async () => {
+    saveLeave(handed());
+    sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: SUB, role: 'x', email: 'x@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('rm'));
+    const { container } = render(<PrefsProvider><SessionProvider><ScenarioProvider initialActive={[]}><AppDataProvider><ToastProvider><LogProvider><ActListPage dtLib={null} /></LogProvider></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>);
+    const settle = () => act(async () => { vi.advanceTimersByTime(700); });
+    await settle();
+    fireEvent.click(named(container.querySelector('#atbl') as HTMLElement, T('act.complete'))[0]!);
+    const dw = () => document.querySelector('aside.drawer') as HTMLElement;
+    fireEvent.click(dw().querySelector('[role="combobox"]')!); fireEvent.click(dw().querySelector('[role="option"][data-v="follow_up"]')!);
+    setDt(dw(), 'ou-fu', '2026-10-07');
+    fireEvent.click(Array.from(dw().querySelectorAll('button')).find((b) => b.textContent!.endsWith(T('out.complete')))!); await settle();
+    expect(loadLeave().items.filter((h) => h.status === 'active')).toHaveLength(1);
+    expect(loadAlog().map((e) => e.a)).toContain('handover');
+  });
+  it('[HO-06] a handover made by the daily run is written to the activity log', async () => {
+    sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: 'Fikri Ramadhan', role: 'x', email: 'x@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('adm'));
+    let exec!: (k: 'run') => void, api!: ReturnType<typeof useAppData>; const Probe = () => { api = useAppData(); exec = useRulesOptional()!.run.exec; return null; };
+    render(<PrefsProvider><SessionProvider><ScenarioProvider initialActive={[]}><AppDataProvider><ToastProvider><LogProvider><RulesProvider><Probe /></RulesProvider></LogProvider></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>);
+    act(() => api.mutate((d) => { d.leave = { ...handed(), items: [] }; }));   // an absence nothing has planned yet: the run is what hands the task over
+    await act(async () => { exec('run'); vi.advanceTimersByTime(700); });
+    expect(loadAlog().map((e) => e.a)).toContain('handover');
   });
 });

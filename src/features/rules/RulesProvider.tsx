@@ -3,7 +3,8 @@
 // Pages call `useRulesOptional()`; the confirmation dialog lives here, above the routes. The result drawer lives here too, so the list, the detail page and the editor open the same one.
 import { currentOrg } from '../../domain/org/store.ts';
 import { clearLeave, emptyLeave } from '../../domain/handover/leave.ts';
-import { hoRestore, hoRun } from '../../domain/handover/plan.ts';
+import { hoRestore, hoLogs, hoRun } from '../../domain/handover/plan.ts';
+import type { Handover } from '../../domain/handover/leave.ts';
 import { rxPerf } from '../../domain/home/data.ts';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
@@ -333,16 +334,18 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     if (r.kind === 'duplicate') { toast(fill(t('rn.t.dup'), { d: dfmt(HD.run.today, lang) })); return; }
     if (r.kind === 'failed') { toast(t('rn.t.fail'), 'danger'); return; }
     if (r.kind === 'nothing') return;
+    let handedNow: Handover[] = [];
     app?.mutate((d) => {
       d.run = r.state;
       if (r.created.length) d.seed.OPPS.push(...r.created);
       if (r.kind === 'advanced') { setToday(r.state.today); const gone = new Set(r.expired); d.seed.OPPS.forEach((o, i) => { if (gone.has(o.id)) d.seed.OPPS[i] = { ...o, status: 'expired' }; }); }
-      hoRun(d, currentOrg(), r.state.today);   // HO-05: the daily run hands over the tasks of the people who are away
+      handedNow = hoRun(d, currentOrg(), r.state.today);   // HO-05: the daily run hands over the tasks of the people who are away
     });
+    hoLogs(handedNow).forEach((l) => log?.write(l));
     if (r.out) { runEvents(rules, r.out, srActor(loadUsers(), role, sessName), role); saveRules(rules); }
     saveRunState(r.state); bump((n) => n + 1);
     toast(r.kind === 'advanced' ? fill(t('rn.t.adv'), { d: dfmt(r.state.today, lang) }) : r.kind === 'held' ? fill(t('rn.t.held'), { n: r.out?.held.length ?? 0 }) : fill(t(kind === 'confirm' ? 'rn.t.conf' : kind === 'external' ? 'xs.t.proc' : 'rn.t.ran'), { n: r.created.length }));
-  }, [app, handle, toast, t, lang, rules, HD, role, sessName]);
+  }, [app, handle, toast, t, lang, rules, HD, role, sessName, log]);
   const runExec = useCallback((k: 'run' | 'advance' | 'confirm' | 'external', ids?: readonly string[]) => {
     const c = runCtx(), s0 = HD.run;
     const r = k === 'run' ? runToday(s0, c) : k === 'advance' ? runAdvance(s0, c) : k === 'external' ? runExternal(s0, c) : runConfirm(s0, c, ids ?? []);

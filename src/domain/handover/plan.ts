@@ -44,7 +44,9 @@ export function hoPlan(s: LeaveState, c: HoCtx): { state: LeaveState; made: Hand
       for (const n of hoRank(team, day, rest, work)) { const at = hoSlot(a, n, day, work, c.opps); if (at) { found = { to: n, due: day, at }; break; } }
     }
     if (!found && old?.status === 'none') continue;
-    const item: Handover = { act: a.id, from, owner: old ? old.owner : o.rm, to: found?.to ?? '', due: found?.due ?? a.due, at: found?.at ?? a.at, wasDue, wasAt, made: c.today, status: found ? 'active' : 'none', no };
+    // nobody can take over from a substitute who is away too: the task goes back to its first doer, where the Branch Manager finds it
+    if (!found && old) work[work.findIndex((x) => x.id === a.id)] = { ...a, rm: from, due: wasDue, at: wasAt };
+    const item: Handover = { act: a.id, from, owner: old ? old.owner : o.rm, to: found?.to ?? '', due: found?.due ?? wasDue, at: found?.at ?? wasAt, wasDue, wasAt, made: c.today, status: found ? 'active' : 'none', no };
     state = { ...rest, items: [...rest.items, item] }; made.push(item);
     if (found) work[work.findIndex((x) => x.id === a.id)] = { ...a, rm: found.to, due: found.due, at: found.at };
   }
@@ -75,7 +77,7 @@ export function hoSync(s: LeaveState, acts: readonly Activity[], opps: readonly 
     }
     if (h.status === 'none') { if (a.rm === h.from) items.push(h); continue; }
     if (a.rm !== h.to) { items.push({ ...h, status: 'closed' }); continue; }
-    items.push(a.due === h.due && a.at === h.at ? h : { ...h, due: a.due, at: a.at });
+    items.push(a.due === h.due && a.at === h.at ? h : { ...h, due: a.due, at: a.at, touched: true });
   }
   const same = items.length === s.items.length && items.every((h, i) => h === s.items[i]);
   return { state: same ? s : { ...s, items }, acts: next };
@@ -93,13 +95,15 @@ export function hoGuest(s: LeaveState, acts: readonly Activity[], opps: readonly
 
 /** The follow-up of a handed task belongs to the person who had it first (it is planned again when it falls inside the absence). */
 export function hoFollowUp(s: LeaveState, actId: string, fu: Activity): Activity {
-  const h = s.items.find((x) => x.act === actId);
-  return h && h.status !== 'none' && fu.rm === h.to ? { ...fu, rm: h.from } : fu;
+  const h = s.items.find((x) => x.act === actId && (x.status === 'active' || x.status === 'rejected'));
+  return h && fu.rm === h.to ? { ...fu, rm: h.from } : fu;
 }
 /** Plans on the data of the app: stores the records and puts them on the activities. Returns the new records. */
 export function hoRun(d: { leave: LeaveState; seed: { ACTS: Activity[]; OPPS: Opportunity[] } }, org: readonly OrgUser[], today: string): Handover[] {
   const r = hoPlan(d.leave, { acts: d.seed.ACTS, opps: d.seed.OPPS, org, today });
   if (!r.made.length) return [];
-  d.leave = r.state; d.seed = { ...d.seed, ACTS: hoApply(r.state, d.seed.ACTS) };
+  d.leave = r.state; d.seed = { ...d.seed, ACTS: hoApply(r.state, hoRestore(d.seed.ACTS, r.made.filter((h) => h.status === 'none'))) };
   return r.made;
 }
+/** The activity log keeps each task that was handed to someone (rule HO-06). */
+export const hoLogs = (made: readonly Handover[]) => made.filter((h) => h.status === 'active').map((h) => ({ cat: 'biz' as const, a: 'handover', o: { t: 'act', id: h.act }, m: { from: h.from, to: h.to } }));

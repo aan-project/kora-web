@@ -9,9 +9,9 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useSession } from '../../app/providers/SessionProvider';
 import { useToast } from '../../app/providers/ToastProvider';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
-import { hoApply, hoFollowUp, hoRun, type HoCtx } from '../../domain/handover/plan.ts';
+import { hoApply, hoFollowUp, hoLogs, hoRun, type HoCtx } from '../../domain/handover/plan.ts';
 import { hoDecide, hoMayReject, hoPlaces, hoReject, type HoErr } from '../../domain/handover/reject.ts';
-import type { RejectKind } from '../../domain/handover/leave.ts';
+import type { Handover, RejectKind } from '../../domain/handover/leave.ts';
 import { inScope } from '../../domain/roles/access.ts';
 import { DecideDrawer, HoRefusals, RejectDrawer } from './HandoverDrawers';
 import { currentOrg } from '../../domain/org/store.ts';
@@ -135,6 +135,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
     run.then(() => {
       let freshIds: string[] = [];
       let made: { id: string; ok: boolean; reason?: string; oppId: string; team: string; cat: string } | null = null;
+      let handedNow: Handover[] = [];
       mutate((d) => {
         const A = d.seed.ACTS.find((x) => x.id === O.aid); if (!A) return;
         const ef = outEffect(O, A, d.seed.OPPS[A.oi]!, d.seed.ACTS, d.seed.OUTS); if (ef.followUp) ef.followUp = hoFollowUp(d.leave, A.id, ef.followUp); freshIds = [A.id, ...(ef.followUp ? [ef.followUp.id] : [])];
@@ -145,9 +146,10 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
           const dl = xrDeliver(c.st, c.req.id, { route, lang, today: TODAY, by: A.rm });
           d.exec = dl.st; made = { id: c.req.id, ok: dl.ok, reason: dl.reason, oppId: opp.id, team: route.team, cat };
         }
-        if (ef.followUp) hoRun(d, currentOrg(), TODAY);   // HO-05: a follow-up dated inside an absence is handed over at once
+        if (ef.followUp) handedNow = hoRun(d, currentOrg(), TODAY);   // HO-05: a follow-up dated inside an absence is handed over at once
       });
       log?.write({ cat: 'biz', a: 'outcome', o: { t: 'act', id: O.aid }, m: { out: O.outcome, amt: O.cs === 'converted' ? Number(O.amt) : null } });
+      hoLogs(handedNow).forEach((l) => log?.write(l));
       setFresh(freshIds); window.setTimeout(() => setFresh([]), 1800);
       const mk = made as { id: string; ok: boolean; reason?: string; oppId: string; team: string; cat: string } | null;
       if (mk) {
