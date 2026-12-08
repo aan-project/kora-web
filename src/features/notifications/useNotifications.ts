@@ -26,7 +26,7 @@ export function useNotifications(): NtApi {
     if (!app) return { list: [], err: false };
     try {
       const d = app.data, name = sess?.name ?? '';
-      return { list: ntBuild({ role, name, actor: srActor(loadUsers(), role, name), today: TODAY, rules: d.rules, run: d.run, int, opps: d.seed.OPPS, acts: d.seed.ACTS, log: loadAlog(), pack: ftPackOn(), exec: d.exec.reqs }), err: false };
+      return { list: ntBuild({ role, name, actor: srActor(loadUsers(), role, name), today: TODAY, rules: d.rules, run: d.run, int, opps: d.seed.OPPS, acts: d.seed.ACTS, log: loadAlog(), pack: ftPackOn(), exec: d.exec.reqs, leave: d.leave }), err: false };
     } catch { return { list: [], err: true }; }
   }, [app, app?.rev, R?.rev, role, sess?.name, int, tick, TODAY]);   // eslint-disable-line react-hooks/exhaustive-deps
   const seen = useMemo(() => new Set(ids), [ids]), list = built.list;

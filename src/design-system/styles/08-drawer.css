@@ -26,6 +26,7 @@
 .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;border-bottom:1px solid var(--color-border-neutral-default)}
 .dhr{display:flex;align-items:center;gap:4px}   /* the actions of the header (an icon button) sit left of Close */
 .db{--drawer-pad:24px;flex:1;overflow:auto;padding:var(--drawer-pad);display:flex;flex-direction:column;gap:16px}
+.db>.tw,.db>.tb{flex:none}   /* a table or its toolbar keeps its height and the drawer scrolls (a wrapper with overflow was squeezed to nothing on a short screen, 2.206.0) */
 .df{display:flex;justify-content:space-between;gap:8px;padding:16px 24px;border-top:1px solid var(--color-border-neutral-default)}
 .qa-h{background:var(--color-surface-warning-subtle-1)}
 .sec{display:flex;flex-direction:column;gap:16px}

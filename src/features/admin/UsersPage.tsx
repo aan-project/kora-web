@@ -1,5 +1,11 @@
 // The `users` route: Users & Roles. Kora manages no account (rules ID-01, OG-06): the Users tab lists what the identity source sends (read only), the Role mapping tab is where the Administrator says which Kora
 // role each source role stands for (ID-02); the Log tab of the person drawer reads the activity log (M11 11.2). The identity source of the prototype is the demo one (DEMO_IDENTITIES).
+import { useAppDataOptional } from '../../app/providers/AppDataProvider';
+import { TODAY } from '../../domain/data/dates.ts';
+import { removeAbsence, saveAbsence, type Absence, type Handover, type LeaveState } from '../../domain/handover/leave.ts';
+import { hoRestore, hoRun } from '../../domain/handover/plan.ts';
+import type { HomeData } from '../../domain/home/data.ts';
+import { AbsenceTab } from './AbsenceTab';
 import { type StatItem } from '../../design-system/components/Widgets';
 import { loadCols, saveCols } from '../../lib/colPrefs';
 import { ColumnsDrawer } from '../shared/ColumnsDrawer';
@@ -30,7 +36,7 @@ const COLS0 = { role: true, position: true, manager: true, status: true, login: 
 export function UsersPage() {
   const { prefs, t } = usePrefs(), { role } = useSession(), sc = useScenarioOptional(), { toast } = useToast(), log = useLogOptional();
   const [rev, setRev] = useState(0), [cols, setCols] = useState(() => loadCols('users', COLS0)), [colsOpen, setColsOpen] = useState(false), [filtOpen, setFiltOpen] = useState(false), [uTab, setUTab] = useRememberedValue<UsersTab>('users-tab', 'users'), [ls, setLs] = useRemembered<UsersListState>('users', () => USERS_LIST0);   // LS-01
-  const [openId, setOpenId] = useState<string | null>(null), [tab, setTab] = useState<'prof' | 'log'>('prof'), [F, setF] = useState({ uper: '7', ucat: '', uobj: '' }), [, bump] = useState(0);
+  const [openId, setOpenId] = useState<string | null>(null), [tab, setTab] = useState<'prof' | 'log' | 'away'>('prof'), [F, setF] = useState({ uper: '7', ucat: '', uobj: '' }), [, bump] = useState(0);
   const cfg = !!sc?.isAny('rolecfg'), noTeam = !!sc?.isOn('users', 'noteam'), logFail = !!sc?.isOn('users', 'logerr');
   useEffect(() => { const close = () => setOpenId(null); window.addEventListener('hashchange', close); return () => window.removeEventListener('hashchange', close); }, []);
   useEffect(() => { saveCols('users', cols); }, [cols]);
@@ -43,6 +49,19 @@ export function UsersPage() {
   const stats: StatItem[] = [{ k: 'all', on: false, intent: 'brand', n: nTot, label: t('users.st.total'), pct: 100 }, { k: 'active', on: ls.f.status === 'active', intent: 'success', n: nAct, label: t('users.active'), pct: pc(nAct) }, { k: 'inactive', on: ls.f.status === 'inactive', intent: 'neutral', n: nTot - nAct, label: t('users.inactive'), pct: pc(nTot - nAct) }];   // TB-31: a stat card above the table is a filter: it sets the status filter of the table
   const row = openId ? rows.find((r) => r.id === openId) : undefined, showLog = !!row && roleHas(role, 'log.view.all') && tab === 'log';
   useEffect(() => { if (showLog && !logFail && row) log?.logView('user:' + row.name, { t: 'user', id: row.name }); }, [showLog, logFail, row, log]);
+  // rule HO-06: the absences of an RM; saving one hands the high priority tasks of those days over at once
+  const app = useAppDataOptional();
+  const changeLeave = (next: (d: HomeData) => { state: LeaveState; back: Handover[] }, rec: Pick<Absence, 'rm' | 'type' | 'from' | 'to'>, removed: boolean) => {
+    if (!guard('adm.users') || !app) return;
+    let made: Handover[] = [], returned = 0;
+    app.mutate((d) => { const r = next(d); d.leave = r.state; returned = r.back.length; d.seed = { ...d.seed, ACTS: hoRestore(d.seed.ACTS, r.back) }; made = hoRun(d, org.users, TODAY); });
+    log?.write({ cat: 'cfg', a: removed ? 'absencedel' : 'absence', o: { t: 'user', id: rec.rm }, m: { type: rec.type, from: rec.from, to: rec.to } });
+    made.filter((h) => h.status === 'active').forEach((h) => log?.write({ cat: 'biz', a: 'handover', o: { t: 'act', id: h.act }, m: { from: h.from, to: h.to } }));
+    toast(removed ? fill(t('ab.removed'), { n: returned }) : fill(t('ab.done'), { n: made.filter((h) => h.status === 'active').length, m: made.filter((h) => h.status === 'none').length }));
+  };
+  const awayBody = row && row.role === 'rm' && app ? <AbsenceTab rm={row.name} leave={app.data.leave}
+    onSave={(a) => changeLeave((d) => saveAbsence(d.leave, a, TODAY), a, false)}
+    onRemove={(id) => { const a = app.data.leave.absences.find((x) => x.id === id); if (a) changeLeave((d) => removeAbsence(d.leave, id, TODAY), a, true); }} /> : undefined;
   const list = useMemo(() => (showLog && row && log ? userLogList(log.all, row.name, F) : []), [showLog, row, log, F]);
 
   const guard = useCallback((perm: string) => { if (!can(role, perm)) { log?.denied(perm); toast(t('perm.action')); return false; } return true; }, [role, log, toast, t]);
@@ -76,7 +95,7 @@ export function UsersPage() {
         onRetry={() => { sc?.drop(...ROLE_FX); bump((n) => n + 1); }} onRefresh={() => sc?.heal('users')} />
       {colsOpen ? <ColumnsDrawer first={t('users.user')} last={t('tbl.action')} cols={[{ k: 'role', label: t('users.role') }, { k: 'position', label: t('um.col.pos') }, { k: 'manager', label: t('um.col.mgr') }, { k: 'status', label: t('users.status') }, { k: 'login', label: t('um.col.login') }]} state={cols} onToggle={(k, on) => setCols((c) => ({ ...c, [k]: on }))} onReset={() => setCols(COLS0)} onClose={() => setColsOpen(false)} /> : null}
       {filtOpen ? <UsersFilterDrawer state={ls} rows={rows} onFilter={(k, v) => setLs((s) => ({ ...s, f: { ...s.f, [k]: v }, page: 1 }))} onReset={() => setLs((s) => ({ ...s, f: USERS_LIST0.f, page: 1 }))} onClose={() => setFiltOpen(false)} /> : null}
-      {row ? <UserDrawer row={row} role={role} tab={tab} logBody={logBody} canExport={can(role, 'log.export')} onTab={setTab} onExport={exportLog} onClose={() => setOpenId(null)} /> : null}
+      {row ? <UserDrawer row={row} role={role} tab={tab} logBody={logBody} awayBody={awayBody} canExport={can(role, 'log.export')} onTab={setTab} onExport={exportLog} onClose={() => setOpenId(null)} /> : null}
     </>);
 }
 export const UsersRoute = UsersPage;

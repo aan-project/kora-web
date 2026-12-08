@@ -120,10 +120,9 @@ test('[OP-03] Take Action in the Kanban asks for a recommendation first, Back ke
 test('[OP-03] Take Action in the Table asks for a recommendation first, Back keeps the choice: rm', async ({ page }) => {
   await start(page, 'rm', '#/opportunities'); await showTable(page); await pickFlow(page, page.locator('#otbl tbody tr button:not([disabled])', { hasText: 'Take Action' }).first());
 });
-test('[OP-03] a role that cannot select recommendations (Supervisor) goes straight to Take Action: no pick drawer, no Back', async ({ page }) => {
+test('[OP-03] the Branch Manager has no Take Action on the board (RL-10, owner 2026-12-08)', async ({ page }) => {
   await start(page, 'sup', '#/opportunities'); await expect(page.getByTestId('kanban')).toBeVisible({ timeout: 20000 });
-  await page.locator('.kbk button:not([disabled])', { hasText: 'Take Action' }).first().click(); await expect(page.locator('#tk-action')).toBeVisible(); await expect(page.locator('#rp-drawer')).toHaveCount(0);
-  await expect(page.locator('aside.drawer').getByRole('button', { name: 'Back' })).toHaveCount(0);
+  await expect(page.locator('.kbk').first()).toBeVisible(); await expect(page.locator('.kbk button', { hasText: 'Take Action' })).toHaveCount(0);
 });
 test('[OP-03] Take Action on the opportunity detail asks first; with a recommendation already selected it opens directly and has no Back', async ({ page }) => {
   await start(page, 'rm', '#/opportunities/OPP-0002'); await expect(page.locator('.odcta')).toBeVisible({ timeout: 20000 });

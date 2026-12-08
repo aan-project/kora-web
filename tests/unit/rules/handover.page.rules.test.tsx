@@ -1,10 +1,15 @@
 // Rule guards (owner 2026-12-08, HO-05): the handover inside the app: the data after a load, the temporary view of the substitute, the owner who stays the owner, the follow-up and the daily run. A failing test here means a rule is broken: do not weaken it.
-import { act, cleanup, render } from '@testing-library/react';
+import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppDataProvider, useAppData } from '../../../src/app/providers/AppDataProvider';
 import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
 import { SessionProvider } from '../../../src/app/providers/SessionProvider';
 import { ToastProvider } from '../../../src/app/providers/ToastProvider';
+import { loadAlog } from '../../../src/domain/log';
+import { ntBuild, type NtCtx } from '../../../src/domain/notifications/notify';
+import { UsersPage } from '../../../src/features/admin/UsersPage';
+import { ActListPage } from '../../../src/features/activities/ActListPage';
+import { LogProvider } from '../../../src/features/log/LogProvider';
 import { createHomeData, loadHomeData } from '../../../src/domain/home/data';
 import { loadLeave, saveAbsence, saveLeave, type LeaveState } from '../../../src/domain/handover/leave';
 import { hoFollowUp, hoRun } from '../../../src/domain/handover/plan';
@@ -69,5 +74,50 @@ describe('Handover inside the app (HO-05)', () => {
     render(<AppDataProvider><Probe /></AppDataProvider>);
     act(() => api.mutate((d) => { const r = asgApply({ ids: [OPP.id], rm: OTHER }, d.seed.OPPS, d.seed.ACTS); d.seed = { ...d.seed, OPPS: r.opps, ACTS: r.acts }; }));
     expect(api.data.seed.ACTS.find((x) => x.id === ACT.id)!.rm).toBe(OTHER); expect(loadLeave().items[0]!.status).toBe('closed');
+  });
+});
+
+describe('Absence screen, marker, notifications and log (HO-06)', () => {
+  const drawer = () => document.querySelector('aside.drawer') as HTMLElement;
+  const asAdmin = async (user: string) => {
+    sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: 'Fikri Ramadhan', role: 'x', email: 'x@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify('adm'));
+    const r = render(<PrefsProvider><SessionProvider><ScenarioProvider initialActive={[]}><AppDataProvider><ToastProvider><LogProvider><UsersPage /></LogProvider></ToastProvider></AppDataProvider></ScenarioProvider></SessionProvider></PrefsProvider>);
+    await act(async () => { vi.advanceTimersByTime(700); });
+    const row = Array.from(r.container.querySelectorAll('tbody tr')).find((x) => x.textContent!.includes(user)) as HTMLElement;
+    fireEvent.click(named(row, T('tbl.view'))[0]!);
+    return r;
+  };
+  const tab = () => Array.from(drawer().querySelectorAll('[role="tab"]')).find((x) => x.textContent === T('usr.tAway')) as HTMLElement | undefined;
+  const date = (id: string, v: string) => fireEvent.change(drawer().querySelector(`input[name="${id}-iso"]`)!, { target: { value: v } });
+
+  it('[HO-06] only an RM has the tab Absence, in the drawer of the Administrator', async () => {
+    await asAdmin(OWNER); expect(tab()).toBeTruthy(); cleanup();
+    await asAdmin('Yohanes Setiawan'); expect(tab()).toBeUndefined();
+  });
+  it('[HO-06] saving asks for every field, then stores the absence, hands the task over and writes the log', async () => {
+    await asAdmin(OWNER); fireEvent.click(tab()!);
+    fireEvent.click(named(drawer(), T('ab.add'))[0]!); expect(drawer().textContent).toContain(T('ab.err.req')); expect(loadLeave().absences).toEqual([]);
+    date('ab-from', '2026-10-03'); date('ab-to', '2026-10-09'); fireEvent.click(named(drawer(), T('ab.add'))[0]!);
+    const s = loadLeave(); expect(s.absences.map((a) => [a.rm, a.type, a.from, a.to])).toEqual([[OWNER, 'leave', '2026-10-03', '2026-10-09']]);
+    expect(s.items.map((h) => [h.act, h.status])).toEqual([[ACT.id, 'active']]);
+    expect(drawer().textContent).toContain(T('ab.t.leave'));
+    expect(loadAlog().map((e) => e.a)).toEqual(expect.arrayContaining(['absence', 'handover']));
+  });
+  it('[HO-06] the substitute reads who the task came from in My Tasks', async () => {
+    saveLeave(handed());
+    const { container } = await mount(SUB, <ActListPage dtLib={null} />);
+    const row = Array.from(container.querySelectorAll('#atbl tbody tr')).find((x) => x.textContent!.includes(ACT.id)) as HTMLElement;
+    expect(row.textContent).toContain(T('ho.mark')); expect(row.textContent).toContain(OWNER);
+  });
+  it('[HO-06] the substitute is told; the Branch Manager is told when nobody is present; no customer name or id', () => {
+    const d = createHomeData(), s = handed();
+    const ctx = (role: 'rm' | 'sup', name: string, leave: LeaveState): NtCtx => ({ role, name, actor: name, today: TODAY, rules: [], run: d.run, int: {} as NtCtx['int'], opps: d.seed.OPPS, acts: d.seed.ACTS, log: [], pack: false, leave });
+    const mine = ntBuild(ctx('rm', SUB, s)).filter((n) => n.kind === 'handover');
+    expect(mine.map((n) => [n.a.id, n.a.from, n.dest])).toEqual([[ACT.id, OWNER, '#/activities']]);
+    const none: LeaveState = { ...s, items: [{ ...s.items[0]!, status: 'none', to: '' }] };
+    const boss = ntBuild(ctx('sup', 'Yohanes Setiawan', none)).filter((n) => n.kind === 'handoverNone');
+    expect(boss.map((n) => [n.a.id, n.a.from])).toEqual([[ACT.id, OWNER]]);
+    expect(ntBuild(ctx('rm', OTHER, s)).filter((n) => n.kind === 'handover')).toEqual([]);
+    const text = JSON.stringify([...mine, ...boss]); expect(text).not.toContain(OPP.cid); expect(text).not.toContain(d.seed.CUS.find((c) => c.id === OPP.cid)!.name);
   });
 });

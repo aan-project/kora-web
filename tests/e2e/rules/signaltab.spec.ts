@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const NAME: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan' };
-const TAKE: Record<string, boolean> = { rm: true, sup: true };
+const TAKE: Record<string, boolean> = { rm: true, sup: false };   // RL-10 (owner 2026-12-08): the Branch Manager has no take permission
 async function open(page: Page, role: string, vp: { width: number; height: number }) {
   await page.setViewportSize(vp);
   await page.addInitScript(([r, n]) => { sessionStorage.setItem('kora.react.sess', JSON.stringify({ name: n, role: 'x', email: 'e2e@kora-demo.id' })); sessionStorage.setItem('kora.react.role', JSON.stringify(r)); }, [role, NAME[role]!]);

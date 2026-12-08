@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 40
 related: [rm-execution, rm-take-action]
-checked: 2.205.0
+checked: 2.206.0
 ---
 After you contact the customer, open **My Tasks**, choose the task and **Complete Task**. Pick the outcome:
 
@@ -27,3 +27,5 @@ Record every outcome: Analytics counts completed tasks, so an unrecorded contact
 After you save, the task shows its outcome in the **Outcome** column of My Tasks, and **View outcome** (in place of Complete) opens what you recorded without leaving the list. The same outcomes are on the opportunity.
 
 **The rest period.** For some days after an outcome Kora leaves the customer alone and does not make a new opportunity of the same type (for example 90 days after Not Interested, 14 after No Response). The drawer View outcome shows **Rest until**. The days come from a default the Administrator sets on the page Rest period, or from the Signal rule that made the opportunity when that rule has its own days; the opportunity shows which one under Rest period.
+
+**A task handed to you.** When a colleague is away, a high priority task of theirs can appear in your My Tasks, marked **Handed over**. You may open the opportunity and the customer while the task is open; the customer stays with your colleague. A follow-up goes back to them, or to another RM if they are still away.
