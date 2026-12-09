@@ -8,6 +8,7 @@ import type { RoleKey } from '../../../src/domain/roles/roles';
 import { rxFor, RXW_DEF, type RxEnv } from '../../../src/domain/rx';
 import { OppListView, type ListStatus, type OppListActions, type OppListPerms } from '../../../src/features/opportunities/OppListView';
 
+import { protoCan, protoHas } from './protoPerms';
 export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface OppCase { name: string; role: string; lang: string; fx: string[]; o: Record<string, unknown>; status: string | null; rxdec: string[]; listStatus?: string; err?: string }
 const noop = () => undefined;
@@ -16,7 +17,7 @@ export const NO_ACTIONS: OppListActions = { onField: noop, onQuery: noop, onClea
 
 export function oppPerms(role: RoleKey, actdeny: boolean): OppListPerms {
   const af = { actdeny };
-  return { take: roleHas(role, 'opp.take'), canTake: can(role, 'opp.take', af), assign: roleHas(role, 'opp.assign'), canAssign: can(role, 'opp.assign', af), dismiss: roleHas(role, 'opp.dismiss'), canDismiss: can(role, 'opp.dismiss', af), export: roleHas(role, 'export'), canExport: can(role, 'export', af) };
+  return { take: protoHas(role, 'opp.take'), canTake: protoCan(role, 'opp.take', af), assign: roleHas(role, 'opp.assign'), canAssign: can(role, 'opp.assign', af), dismiss: roleHas(role, 'opp.dismiss'), canDismiss: can(role, 'opp.dismiss', af), export: roleHas(role, 'export'), canExport: can(role, 'export', af) };
 }
 export function oppState(c: OppCase, all: readonly { id: string }[]): OppListState {
   const o = c.o as Record<string, unknown>, s = initialOppList();

@@ -124,9 +124,8 @@ describe('recommendation flow', () => {
 });
 
 describe('who can take action', () => {
-  it('a supervisor can choose the assignee among the team; an RM cannot change it', async () => {
-    const a = await mount('sup', { id: 'OPP-0003' }); await openTake(a.container); goStep(1);
-    const sel = q<HTMLSelectElement>(document, 'select[aria-label="' + T('take.rm') + '"]'); expect(sel.disabled).toBe(false); expect(sel.options.length).toBeGreaterThan(1); cleanup();
+  it('the Branch Manager has no Take Action (RL-10); an RM cannot change the assignee', async () => {
+    const a = await mount('sup', { id: 'OPP-0003' }); expect(takeBtn(a.container)).toBeUndefined(); cleanup();
     const b = await mount('rm', { id: 'OPP-0002' }); await openTake(b.container); goStep(1);
     expect(q<HTMLSelectElement>(document, 'select[aria-label="' + T('take.rm') + '"]').disabled).toBe(true);
   });

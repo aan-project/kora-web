@@ -9,12 +9,14 @@ import { resolveRoute } from '../../src/app/routing/routes';
 const HANDED_OVER = ['sig.approve', 'log.view.branch'];
 /** The permissions of Marketing (segments, briefs, requests) were removed on 2026-11-20 (the Branch Manager lost the three of the review): the prototype golden still has them. */
 const MARKETING_PERMS = ['segment.view', 'segment.create', 'segment.update', 'segment.archive', 'audience.export', 'engagementBrief.view', 'engagementBrief.create', 'engagementBrief.update', 'engagementRequest.submit', 'engagementRequest.review'];
+/** RL-10 (2026-12-08): the Branch Manager lost Take Action and Reschedule; the prototype golden still has them. */
+const BM_REMOVED = ['opp.take', 'act.manage'];
 describe('roles equal the golden permission map', () => {
   it('nav, perms (as set), scope and analytics scope per role', () => {
     for (const k of ROLE_KEYS) {
       const g = (golden.ROLES as Record<string, { nav: string[]; perms: string[]; scope: string; an: string }>)[k]!;
       expect([...ROLES[k].nav.filter((n) => n !== 'help' && n !== 'issues' && n !== 'quiet' && (k === 'adm' || n !== 'catalog'))].sort()).toEqual([...(g.nav as string[])].sort());   // SB-16 (2026-12-02): the same entries as the prototype; their ORDER is the owner's (tests/unit/rules/shell.rules.test.tsx)   // 'help' (HC-01) is not in the prototype   // rule PD-01 (owner decision 2026-11-09): the other roles have Products & rates too
-      expect([...ROLES[k].perms].filter((p) => !HANDED_OVER.includes(p)).sort()).toEqual([...g.perms].filter((p) => !MARKETING_PERMS.includes(p)).sort());   // the oracle has no Approver or Auditor right on the Branch Manager (2026-11-19)
+      expect([...ROLES[k].perms].filter((p) => !HANDED_OVER.includes(p)).sort()).toEqual([...g.perms].filter((p) => !MARKETING_PERMS.includes(p) && !(k === 'sup' && BM_REMOVED.includes(p))).sort());   // the oracle has no Approver or Auditor right on the Branch Manager (2026-11-19)
       expect(ROLES[k].scope).toBe(g.scope);
       expect(ROLES[k].an).toBe(g.an);
     }

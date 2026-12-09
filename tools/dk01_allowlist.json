@@ -28,5 +28,11 @@
     "title": "drawerTitle",
     "reason": "Owner decision 2026-11-19 (DK-31, replaces DK-30): a candidate of a rule is an ITEM of a list inside the form page of the rule, not the record of the page; the list is a table, Add candidate and Edit open a drawer md with the fields of one item and Save puts it in the table. Told to the owner as a clash with DK-01 in the same reply (RG-02)",
     "stage": "keep"
+  },
+  {
+    "file": "activities/HandoverDrawers.tsx",
+    "title": "ho.dec.title",
+    "reason": "DK-04 contextual action (decide on a refused handover: one person or one reason), not adding or editing a record; a drawer sm as in the design the owner approved on 2026-12-08. DK-04 would make 1 to 2 inputs a centred dialog: waiting for the owner (register, Konflik)",
+    "stage": "keep"
   }
 ]

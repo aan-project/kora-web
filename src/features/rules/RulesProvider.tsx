@@ -1,6 +1,10 @@
 // Signal-rules host (prototype SR state with srSave, srPublish / srReject / srToggle / srActivate / srArchive / srDiscard / srWithdraw / srRestore / srDup / srReset / srRowAct / srAsk / srCfOk). The maker-checker and its governance switches are gone (rules RL-02, RL-03).
 // The rules live in `HD.rules` (shared with the recommendation engine) and change in place; every successful command is written to the browser, bumps the readers and records its activity-log entries.
 // Pages call `useRulesOptional()`; the confirmation dialog lives here, above the routes. The result drawer lives here too, so the list, the detail page and the editor open the same one.
+import { currentOrg } from '../../domain/org/store.ts';
+import { clearLeave, emptyLeave } from '../../domain/handover/leave.ts';
+import { hoRestore, hoLogs, hoRun } from '../../domain/handover/plan.ts';
+import type { Handover } from '../../domain/handover/leave.ts';
 import { rxPerf } from '../../domain/home/data.ts';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
@@ -175,6 +179,7 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     // rule RN-09: the runs, the opportunities they made, what expired on the way and the demo date go back to the seed
     app?.mutate((x) => { const gone = new Set(x.seed.OPPS.map((o, i) => (o.src ? i : -1)).filter((i) => i >= 0)); x.seed.ACTS.splice(0, x.seed.ACTS.length, ...x.seed.ACTS.filter((a) => !gone.has(a.oi))); x.seed.OUTS.splice(0, x.seed.OUTS.length, ...x.seed.OUTS.filter((o) => !gone.has(o.oi)));   // PM-10: the activities and outcomes of the run opportunities go with them
       const back = new Map(x.run.exp.map((e) => [e.id, e.was] as const)); x.seed.OPPS.splice(0, x.seed.OPPS.length, ...x.seed.OPPS.filter((o) => !o.src).map((o) => (back.has(o.id) ? { ...o, status: back.get(o.id) as Opportunity['status'] } : o))); x.run = emptyRunState(); });
+    app?.mutate((x) => { x.seed.ACTS.splice(0, x.seed.ACTS.length, ...hoRestore(x.seed.ACTS, x.leave.items.filter((h) => h.status !== 'none' && h.status !== 'closed'))); x.leave = emptyLeave(); }); clearLeave();   // HO-05: the absences and the handovers go too
     clearRunState(); frz?.reset(); setToday(BASE_TODAY); resetInt(); resetXs();   // rules DI-08, XS-13: the sources and the external signals go back to the initial state too
     app?.mutate((x) => { x.exec = emptyExec(); }); clearRoutes(); clearRiskMap(); resetIssues();   // rules XR-06, RK-02: the execution requests, their emails and the routing go back to the first state too
     handle({ ok: true, logs: [srResetLog(c)], toast: { key: 'sr.toast.reset' } });
@@ -329,15 +334,18 @@ export function RulesProvider({ children }: { children: ReactNode }) {
     if (r.kind === 'duplicate') { toast(fill(t('rn.t.dup'), { d: dfmt(HD.run.today, lang) })); return; }
     if (r.kind === 'failed') { toast(t('rn.t.fail'), 'danger'); return; }
     if (r.kind === 'nothing') return;
+    let handedNow: Handover[] = [];
     app?.mutate((d) => {
       d.run = r.state;
       if (r.created.length) d.seed.OPPS.push(...r.created);
       if (r.kind === 'advanced') { setToday(r.state.today); const gone = new Set(r.expired); d.seed.OPPS.forEach((o, i) => { if (gone.has(o.id)) d.seed.OPPS[i] = { ...o, status: 'expired' }; }); }
+      handedNow = hoRun(d, currentOrg(), r.state.today);   // HO-05: the daily run hands over the tasks of the people who are away
     });
+    hoLogs(handedNow).forEach((l) => log?.write(l));
     if (r.out) { runEvents(rules, r.out, srActor(loadUsers(), role, sessName), role); saveRules(rules); }
     saveRunState(r.state); bump((n) => n + 1);
     toast(r.kind === 'advanced' ? fill(t('rn.t.adv'), { d: dfmt(r.state.today, lang) }) : r.kind === 'held' ? fill(t('rn.t.held'), { n: r.out?.held.length ?? 0 }) : fill(t(kind === 'confirm' ? 'rn.t.conf' : kind === 'external' ? 'xs.t.proc' : 'rn.t.ran'), { n: r.created.length }));
-  }, [app, handle, toast, t, lang, rules, HD, role, sessName]);
+  }, [app, handle, toast, t, lang, rules, HD, role, sessName, log]);
   const runExec = useCallback((k: 'run' | 'advance' | 'confirm' | 'external', ids?: readonly string[]) => {
     const c = runCtx(), s0 = HD.run;
     const r = k === 'run' ? runToday(s0, c) : k === 'advance' ? runAdvance(s0, c) : k === 'external' ? runExternal(s0, c) : runConfirm(s0, c, ids ?? []);

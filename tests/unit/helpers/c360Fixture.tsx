@@ -5,13 +5,14 @@ import { PrefsProvider } from '../../../src/app/providers/PrefsProvider';
 import { c360Flags } from '../../../src/domain/cust360';
 import { createHomeData } from '../../../src/domain/home/data';
 import { lgHistFor, lgSeed } from '../../../src/domain/log';
-import { can, inScope, roleHas } from '../../../src/domain/roles/access';
+import { inScope, roleHas } from '../../../src/domain/roles/access';
 import type { RoleKey } from '../../../src/domain/roles/roles';
 import { RXW_DEF } from '../../../src/domain/rx';
 import { C360Branch, Cust360Head } from '../../../src/features/customers/Cust360Page';
 import { Cust360View, type C360Actions } from '../../../src/features/customers/Cust360View';
 import { HistCard } from '../../../src/features/log/LogList';
 
+import { protoCan, protoHas } from './protoPerms';
 export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface C360Case {
   name: string; role: string; lang: string; id: string; fx: string[]; lt: string; tab: string; state: string | null; err: string | null;
@@ -34,10 +35,10 @@ export const wrap = (el: ReactElement) => renderToStaticMarkup(<PrefsProvider>{e
 export const renderHead = (c: C360Case) => { const s = setup(c); return wrap(<Cust360Head id={c.id} shown={c.status === 'ok' && s.shown} role={s.role} onBack={noop} />); };
 export function renderView(c: C360Case, body: ReactElement | null): string {
   const s = setup(c);
-  return wrap(<Cust360View c={s.cust!} data={s.D} flags={flagsOf(c)} perms={{ quick: roleHas(s.role, 'opp.take'), canTake: can(s.role, 'opp.take'), source: roleHas(s.role, 'cust.source'), actView: roleHas(s.role, 'act.view') }} tab={c.tab} lt={c.lt} histN={s.hist.length} body={body} actions={NO_ACTIONS} />);
+  return wrap(<Cust360View c={s.cust!} data={s.D} flags={flagsOf(c)} perms={{ quick: protoHas(s.role, 'opp.take'), canTake: protoCan(s.role, 'opp.take'), source: roleHas(s.role, 'cust.source'), actView: roleHas(s.role, 'act.view') }} tab={c.tab} lt={c.lt} histN={s.hist.length} body={body} actions={NO_ACTIONS} />);
 }
 export function renderPage(c: C360Case): string {
   const s = setup(c);
-  const view = c.ok ? <Cust360View c={s.cust!} data={s.D} flags={flagsOf(c)} perms={{ quick: roleHas(s.role, 'opp.take'), canTake: can(s.role, 'opp.take'), source: roleHas(s.role, 'cust.source'), actView: roleHas(s.role, 'act.view') }} tab={c.tab} lt={c.lt} histN={s.hist.length} body={c.tab === 'history' ? <HistCard entries={s.hist} env={s.logEnv} /> : null} actions={NO_ACTIONS} /> : null;
+  const view = c.ok ? <Cust360View c={s.cust!} data={s.D} flags={flagsOf(c)} perms={{ quick: protoHas(s.role, 'opp.take'), canTake: protoCan(s.role, 'opp.take'), source: roleHas(s.role, 'cust.source'), actView: roleHas(s.role, 'act.view') }} tab={c.tab} lt={c.lt} histN={s.hist.length} body={c.tab === 'history' ? <HistCard entries={s.hist} env={s.logEnv} /> : null} actions={NO_ACTIONS} /> : null;
   return wrap(<C360Branch id={c.id} role={c.role} status={c.status as 'loading' | 'ok' | 'error'} err={c.err ?? ''} found={!!s.cust} shown={c.ok} view={view} />);
 }

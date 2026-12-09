@@ -146,13 +146,14 @@ export function UsersView(p: UsersViewProps) {
 }
 
 export interface UserDrawerProps {
-  row: UserRow; role: RoleKey; tab: 'prof' | 'log'; logBody: ReactNode; canExport: boolean;
-  onTab(v: 'prof' | 'log'): void; onExport(): void; onClose(): void;
+  row: UserRow; role: RoleKey; tab: 'prof' | 'log' | 'away'; logBody: ReactNode; canExport: boolean; /** the tab Absence of an RM (rule HO-06); absent for the others */ awayBody?: ReactNode;
+  onTab(v: 'prof' | 'log' | 'away'): void; onExport(): void; onClose(): void;
 }
 /** One person of the identity source, read only (rule OG-06); the Administrator also gets the Log tab. */
 export function UserDrawer(p: UserDrawerProps) {
-  const { t, prefs } = usePrefs(), lg = roleHas(p.role, 'log.view.all'), tb = lg ? p.tab : 'prof', u = p.row;
-  const tabs = lg ? <DrawerTabs items={[['prof', t('usr.tProf')], ['log', t('usr.tLog')]]} active={tb} onChange={(v) => p.onTab(v as 'prof' | 'log')} /> : null;
+  const { t, prefs } = usePrefs(), lg = roleHas(p.role, 'log.view.all'), tb = !lg || (p.tab === 'away' && !p.awayBody) ? 'prof' : p.tab, u = p.row;
+  const tabs = lg ? <DrawerTabs items={[['prof', t('usr.tProf')], ...(p.awayBody ? [['away', t('usr.tAway')] as [string, string]] : []), ['log', t('usr.tLog')]]} active={tb} onChange={(v) => p.onTab(v as 'prof' | 'log' | 'away')} /> : null;
+  if (tb === 'away') return <Drawer title={u.name} size="md" onClose={p.onClose} footer={<Button label={t('lg.close')} onClick={p.onClose} />}>{tabs}{p.awayBody}</Drawer>;
   if (tb === 'log') {
     return (
       <Drawer title={u.name} size="md" onClose={p.onClose}

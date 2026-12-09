@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import golden from '../../baseline/golden/dialogs.json';
 import { outCheck, outEffect, outErr, rscClash, rscErr, rscOpen, type OutForm } from '../../src/domain/activities';
 import { asgApply, asgOpen, disApply, disOpen } from '../../src/domain/opportunities';
-import { can } from '../../src/domain/roles/access';
+import { protoCan } from './helpers/protoPerms';
 import type { RoleKey } from '../../src/domain/roles/roles';
 import { translate } from '../../src/i18n';
 import { fill } from '../../src/i18n/fill';
@@ -42,7 +42,7 @@ describe('opening', () => {
   for (const c of cases.filter((x) => x.kind !== 'out')) {
     it(name(c), () => {
       const HD = dlgData(c), D = HD.seed, role = c.role as RoleKey, sess = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' }[c.role]!, af = { actdeny: actdenyOf(c, c.fx), noteam: c.fx.some((f) => f.endsWith(':noteam')) };
-      const allowed = can(role, permOfKind(c.kind), af);
+      const allowed = protoCan(role, permOfKind(c.kind), af);
       const open = c.kind === 'asg' ? asgOpen(c.ids!, D.OPPS) : c.kind === 'dis' ? disOpen(c.ids!, D.OPPS, role, sess, af) : rscOpen(c.ids!, D.ACTS, role, sess, af);
       expect(c.opened).toBe(allowed && !!open);
       const t = (k: string) => translate(c.lang as 'en' | 'id', k);
@@ -62,7 +62,7 @@ describe('save flows', () => {
   for (const c of cases.filter((x) => x.save && x.opened && x.kind !== 'out')) {
     it(name(c), () => {
       const HD = dlgData(c), D = HD.seed, role = c.role as RoleKey, af = { actdeny: actdenyOf(c) }, a = c.after!;
-      if (!can(role, permOfKind(c.kind), af)) { expect(a.toast).toBe(t(c, 'perm.action')); expect(a.open).toBe(true); return; }
+      if (!protoCan(role, permOfKind(c.kind), af)) { expect(a.toast).toBe(t(c, 'perm.action')); expect(a.open).toBe(true); return; }
       if (c.kind === 'asg') {
         const G = c.asg0!;
         if (!G.rm) { expect(a.asg!.touched).toBe(true); expect(a.open).toBe(true); return; }

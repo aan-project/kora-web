@@ -86,7 +86,7 @@ export function useTakeFlow(c: TakeFlowCtx) {
       let newId = '', snap0: RxSel['snap'][number] | undefined, before: Activity | undefined;
       mutate((d) => {
         const oi = d.seed.OPPS.findIndex((z) => z.id === T.oid), oo = d.seed.OPPS[oi]; if (!oo) return;
-        const e = takeEffect(T, oo, oi, d.seed.ACTS, d.rxsel[T.oid]); newId = e.act.id; snap0 = d.rxsel[T.oid]?.snap?.[0];
+        const e = takeEffect(T, oo, oi, d.seed.ACTS, d.rxsel[T.oid], d.leave.items.some((h) => h.act === T.editId && (h.status === 'active' || h.status === 'rejected'))); newId = e.act.id; snap0 = d.rxsel[T.oid]?.snap?.[0];
         d.seed = { ...d.seed, OPPS: d.seed.OPPS.map((z, i) => (i === oi ? { ...z, status: e.status as typeof z.status, rm: e.rm } : z)), ACTS: e.before ? d.seed.ACTS.map((a) => (a.id === e.act.id ? e.act : a)) : [...d.seed.ACTS, e.act] };
         if (e.before) before = e.before;
         if (e.sel) d.rxsel = { ...d.rxsel, [T.oid]: e.sel };

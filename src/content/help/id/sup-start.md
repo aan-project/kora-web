@@ -5,12 +5,14 @@ roles: [sup]
 topic: start
 order: 10
 related: [help-trouble-missing, help-glossary-kora]
-checked: 2.204.0
+checked: 2.207.0
 ---
 Anda bekerja dengan **tim** Anda (scope: team): para RM di bawah Anda, pada kedalaman organisasi berapa pun.
 
 - **Opportunities**: lihat opportunity tim Anda dan tugaskan kepada seorang RM.
 - **Tugas Tim**: lihat apa yang direncanakan dan dikerjakan tim Anda.
+- **Pekerjaan tetap di RM**: Anda tidak mengambil tindakan pada opportunity, tidak menjadwal ulang atau menyelesaikan tugas, dan tidak mengirim ulang permintaan eksekusi. Anda menugaskan, menolak (dismiss) dan menyetujui.
+- **Penolakan pengalihan**: saat RM menolak tugas yang dialihkan kepadanya, muncul kartu di Tugas Tim. Pilih orang lain, atau jawab dengan alasan Anda.
 - **Analytics** dan **Reports**: kinerja tim. AUM dan pendapatan tiap RM ada di tabel tim (perkiraan dari biaya produk, angka bank, dan persentase lewat Kora).
 - **Signal rules**: setujui atau tolak rule yang diusulkan orang lain, dengan alasan saat menolak. Anda tidak pernah memutuskan usulan Anda sendiri. Setelah Anda menyetujui sebuah rule, Administrator yang menerbitkannya.
 - **Perlu tindakan saya**: di Signal rules, muncul tab dengan angka selama ada usulan yang menunggu keputusan Anda, dan angka yang sama tampil di menu. Barisnya berlatar lembut dan bertuliskan "Menunggu persetujuan Anda".

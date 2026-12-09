@@ -36,13 +36,13 @@ export interface ActListFx { stale: boolean; conflict: boolean; noteam: boolean;
 export interface ActListActions {
   onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onStat(k: string): void;
   onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'reschedule' | 'export' | 'clear'): void;
-  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onViewOutcome(id: string): void; onMenu(id: string, el: HTMLElement): void;
+  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onViewOutcome(id: string): void; onRejectHandover?(id: string): void; onMenu(id: string, el: HTMLElement): void;
   onPage(v: PgTarget): void; onRpp(n: number): void; onOrder(k: string, d: 'asc' | 'desc'): void;
   onClear(): void; onRefresh(): void; onResolve(): void; onRetryLoad(): void; onRetryPage(): void; onDtFail(e: unknown): void;
 }
 export interface ActListViewProps {
   state: ActListState; status: ActStatus; err: string; base: readonly Activity[]; all: readonly Activity[]; env: ActListEnv; role: RoleKey; /** the name of the RM who is signed in: the week view shows only their activities (rule SM-06) */ me?: string; /** table or week; the switch is in the page head (rule SM-06) */ view?: 'table' | 'week'; fx: ActListFx; perms: ActListPerms;
-  /** rows that glow for a moment (rule MO-06) */ fresh?: readonly string[]; pgErr: string | null; dtFail: boolean; rebuild: number; dtLib?: DtLib | null; actions: ActListActions;
+  /** rows that glow for a moment (rule MO-06) */ /** rules HO-06, HO-07: what each handed task shows, by activity id */ handed?: Readonly<Record<string, { from: string; canReject: boolean; waiting: boolean }>>; fresh?: readonly string[]; pgErr: string | null; dtFail: boolean; rebuild: number; dtLib?: DtLib | null; actions: ActListActions;
 }
 
 export function ActListView(p: ActListViewProps) {
@@ -130,7 +130,7 @@ export function ActListView(p: ActListViewProps) {
                 return (
                   <tr key={a.id} className={p.fresh?.includes(a.id) ? 'mo-new' : undefined}>
                     <td className="ck"><input type="checkbox" data-id={a.id} checked={A.sel.has(a.id)} aria-label={a.id} onChange={(e) => X.onSel(a.id, e.target.checked)} /></td>
-                    <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div className="tcl"><span title={aTitle(a, lang)}>{midText(aTitle(a, lang))}</span></div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</div></td>
+                    <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div className="tcl"><span title={aTitle(a, lang)}>{midText(aTitle(a, lang))}</span></div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</div>{p.handed?.[a.id] ? <div className="mut"><Badge label={t('ho.mark')} intent="info" tip={t('ho.markTip')} /> {t('ho.fromL')} <UserName name={p.handed[a.id]!.from} /></div> : null}{p.handed?.[a.id]?.waiting ? <div><Badge label={t('ho.wait')} intent="warning" tip={t('ho.waitTip')} /></div> : null}{p.handed?.[a.id]?.canReject ? <div><Button label={t('ho.reject')} type="link" size="sm" onClick={() => X.onRejectHandover?.(a.id)} /></div> : null}</td>
                     {cols.map((k) => <Fragment key={k}>{cell[k]}</Fragment>)}
                     <td className="fr"><div className="acts">
                       {done ? <Button label={t('act.viewOut')} type="transparent" size={tsz} onClick={() => X.onViewOutcome(a.id)} /> : perms.complete ? <Button label={t('act.complete')} type="transparent" size={tsz} disabled={!perms.canComplete} onClick={() => X.onComplete(a.id)} /> : null}

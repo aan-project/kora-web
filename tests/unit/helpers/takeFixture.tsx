@@ -12,6 +12,7 @@ import { TODAY } from '../../../src/domain/data/dates';
 import { detailFlags } from '../../../src/features/opportunities/OppDetailView';
 import { TakeDrawer } from '../../../src/features/opportunities/TakeDrawer';
 
+import { protoCan } from './protoPerms';
 export const TK_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan' };
 export interface TakeCase { oid: string; role: string; lang: string; fx: string[]; set: Partial<TakeForm>; sel: { idx: number[]; status: string } | null; done: string | null; actId?: string; recIds?: string[]; html: string; take: TakeForm }
 const noop = () => undefined;
@@ -32,7 +33,7 @@ export function renderTakeCase(c: TakeCase): string {
   const doneAct = c.done ? D.ACTS.find((a) => a.id === c.actId) : undefined;
   const rms = RMS.filter((r) => r === T.rm || inScope(role, r, name));
   const af = { actdeny: false };
-  const body = <TakeDrawer o={o} customer={cust} T={T} flags={{ forbidden: on('take-action', 'forbidden'), canTakeOpp: canTakeOpp(o, od), canTake: can(role, 'opp.take', af), canAssign: can(role, 'opp.assign', af) }} rms={rms} opps={D.OPPS} catalog={HD.catalog}
+  const body = <TakeDrawer o={o} customer={cust} T={T} flags={{ forbidden: on('take-action', 'forbidden'), canTakeOpp: canTakeOpp(o, od), canTake: protoCan(role, 'opp.take', af), canAssign: can(role, 'opp.assign', af) }} rms={rms} opps={D.OPPS} catalog={HD.catalog}
     sel={T.recIds ? sel : undefined} doneAct={doneAct} onChange={noop} onClose={noop} onConfirm={noop} onRetry={noop} onBackRecs={noop} onView={noop} />;
   return renderToStaticMarkup(<PrefsProvider>{body}</PrefsProvider>);
 }

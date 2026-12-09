@@ -8,6 +8,7 @@ import type { RoleKey } from '../../../src/domain/roles/roles';
 import { dictionaries } from '../../../src/i18n';
 import { ActListView, type ActStatus } from '../../../src/features/activities/ActListView';
 
+import { protoCan, protoHas } from './protoPerms';
 export const ACT_NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface ActCase { name: string; role: string; lang: string; fx: string[]; a: Partial<ActListState> & { sel?: unknown; pgErr?: string }; selIds: string[]; actStatus: ActStatus; err: string; html: string }
 const noop = () => undefined;
@@ -21,7 +22,7 @@ export function renderActCase(c: ActCase): string {
   const af = { actdeny: on('actdeny') };
   const actions = new Proxy({}, { get: () => noop }) as never;
   const body = <ActListView state={A} status={c.actStatus} err={c.err} base={base} all={all} env={env} role={role} fx={{ stale: on('stale'), conflict: on('conflict'), noteam: on('noteam') }}
-    perms={{ complete: roleHas(role, 'act.complete'), canComplete: can(role, 'act.complete', af), manage: roleHas(role, 'act.manage'), canManage: can(role, 'act.manage', af), export: roleHas(role, 'export'), canExport: can(role, 'export', af) }}
+    perms={{ complete: roleHas(role, 'act.complete'), canComplete: can(role, 'act.complete', af), manage: protoHas(role, 'act.manage'), canManage: protoCan(role, 'act.manage', af), export: roleHas(role, 'export'), canExport: can(role, 'export', af) }}
     pgErr={pgErr ?? null} dtFail={false} rebuild={0} dtLib={null} actions={actions} />;
   const html = renderToStaticMarkup(<PrefsProvider>{body}</PrefsProvider>);
   // AO-02 (2026-12-02): on a Completed row View outcome replaces the disabled Complete of the oracle; the fold puts the oracle's button back so every other part of the row is still compared

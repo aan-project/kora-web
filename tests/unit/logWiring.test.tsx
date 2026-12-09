@@ -40,17 +40,19 @@ const slim = (e: LogEntry) => ({ cat: e.cat, a: e.a, o: e.o, m: e.m, d: e.d, ok:
 const mountOpps = async (role: string, active: string[] = []) => { signIn(role); const r = render(<Host active={active}><OppListPage dtLib={null} initialView="table" /></Host>); await settle(); return r; };
 const mountActs = async (role: string) => { signIn(role); const r = render(<Host><ActListPage dtLib={null} /></Host>); await settle(); return r; };
 
+/** a row of an opportunity that is still active (the Branch Manager has no Take Action button, RL-10) */
+const open = (r: HTMLElement) => !/Completed|Dismissed|Expired/.test(r.textContent ?? '');
 describe('opportunities list', () => {
   const rowMenu = (c: HTMLElement, i: number, label: string) => { fireEvent.click(btn(qa(c, '#otbl tbody tr')[i]!, T('tbl.more'))); fireEvent.click(btn(document, label)); };
   it('Assign records one assign entry per active opportunity with the new owner', async () => {
-    const { container } = await mountOpps('sup'); const i = qa(container, '#otbl tbody tr').findIndex((r) => !!btn(r, T('tbl.take')) && !btn(r, T('tbl.take')).disabled);
+    const { container } = await mountOpps('sup'); const i = qa(container, '#otbl tbody tr').findIndex((r) => open(r));
     const id = q(qa(container, '#otbl tbody tr')[i]!, 'input[data-id]')?.getAttribute('data-id');
     rowMenu(container, i, T('tbl.assign')); pick(T('asg.rm'), 'Maya Putri'); fireEvent.click(btn(drawer(), T('asg.save'))); await settle(700);
     const e = written('assign'); expect(e.length).toBe(1);
     expect(slim(e[0]!)).toEqual({ cat: 'biz', a: 'assign', o: { t: 'opp', id: id ?? e[0]!.o!.id }, m: { to: 'Maya Putri' }, d: null, ok: true, u: 'Yohanes Setiawan', r: 'sup' });
   });
   it('a rejected assignment (same owner) records nothing', async () => {
-    const { container } = await mountOpps('sup'); const i = qa(container, '#otbl tbody tr').findIndex((r) => !!btn(r, T('tbl.take')) && !btn(r, T('tbl.take')).disabled);
+    const { container } = await mountOpps('sup'); const i = qa(container, '#otbl tbody tr').findIndex((r) => open(r));
     rowMenu(container, i, T('tbl.assign')); fireEvent.click(btn(drawer(), T('asg.save'))); await settle(0); expect(written('assign').length).toBe(0);
   });
   it('Dismiss records the reason', async () => {

@@ -26,7 +26,7 @@ export function useNotifications(): NtApi {
     if (!app) return { list: [], err: false };
     try {
       const d = app.data, name = sess?.name ?? '';
-      return { list: ntBuild({ role, name, actor: srActor(loadUsers(), role, name), today: TODAY, rules: d.rules, run: d.run, int, opps: d.seed.OPPS, acts: d.seed.ACTS, log: loadAlog(), pack: ftPackOn(), exec: d.exec.reqs }), err: false };
+      return { list: ntBuild({ role, name, actor: srActor(loadUsers(), role, name), today: TODAY, rules: d.rules, run: d.run, int, opps: d.seed.OPPS, acts: d.seed.ACTS, log: loadAlog(), pack: ftPackOn(), exec: d.exec.reqs, leave: d.leave }), err: false };
     } catch { return { list: [], err: true }; }
   }, [app, app?.rev, R?.rev, role, sess?.name, int, tick, TODAY]);   // eslint-disable-line react-hooks/exhaustive-deps
   const seen = useMemo(() => new Set(ids), [ids]), list = built.list;
@@ -37,7 +37,7 @@ export function useNotifications(): NtApi {
     if (k === 'source') return fill(t('nt.source.d'), { name: String(a.name), c: t('di.c.' + a.conn), d: t('di.d.' + a.data).toLowerCase() });
     if (k === 'rejected') return a.why ? fill(t('nt.rejected.d'), { name: String(a.name), why: String(a.why) }) : String(a.name);
     if (k === 'expiring') return fill(t(Number(a.d) === 0 ? 'nt.expiring.d0' : 'nt.expiring.d'), a as Record<string, string | number>);
-    return fill(t('nt.' + k + '.d'), a as Record<string, string | number>);
+    return fill(t('nt.' + k + (k === 'handoverDecided' && a.why ? '.why' : '.d')), a as Record<string, string | number>);
   };
   const ago = (n: Notif): string => { const d = ntAge(n.at, TODAY); return d === 0 ? t('nt.ago.0') : d === 1 ? t('nt.ago.1') : fill(t('nt.ago.n'), { n: d }); };
   const rows = list.map((n): NotificationRow => ({ id: n.id, icon: NT_ICON[n.kind][0], intent: NT_ICON[n.kind][1], title: t('nt.' + n.kind + '.t'), desc: desc(n), time: ago(n), cat: NT_CAT[n.kind], catLabel: t('nt.cat.' + NT_CAT[n.kind]), unread: !seen.has(n.id) }));

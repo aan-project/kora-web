@@ -45,7 +45,7 @@ test('Outcome: required outcome, then a real save shows the confirmation with a 
 
 test('Assign (supervisor): the drawer lists the opportunity, the RM is required, a real save shows the toast', async ({ page }) => {
   await openAs(page, 'yohanes.setiawan', '#/opportunities', '#otbl');
-  await moreOf(page, '#otbl tbody tr:has(button[aria-label="Take Action"]:not([disabled]))').click(); await page.getByRole('menu').getByRole('button', { name: 'Assign', exact: true }).click();
+  await moreOf(page, '#otbl tbody tr:not(:has-text("Completed")):not(:has-text("Dismissed")):not(:has-text("Expired"))').click(); await page.getByRole('menu').getByRole('button', { name: 'Assign', exact: true }).click();
   const dw = page.locator('aside.drawer'); await expect(dw).toBeVisible();
   expect(plain('asg', 'sup').html).toContain('class="li"'); await expect(dw.locator('.pv .li')).toHaveCount(1);
   await dw.getByRole('button', { name: 'Assign', exact: true }).click(); await expect(dw).toContainText('Select an RM');

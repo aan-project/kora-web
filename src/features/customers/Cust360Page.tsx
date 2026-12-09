@@ -1,5 +1,6 @@
 // The `customers/:id` route (prototype loadCust + custPage + custHead). Loading goes through the scenario API (api('customer-360'), version-guarded).
 // The tab bodies arrive with 8.3 (`tabBody` slot); the History tab, the panels, Take Action (quick actions) and the head are here. Export and Add to audience are hooks until M9 / M10.
+import { hoGuest } from '../../domain/handover/plan.ts';
 import { goBack } from '../../app/routing/navHistory';
 import { rxPerf } from '../../domain/home/data.ts';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -43,13 +44,13 @@ import type { BriefWhat } from '../../domain/briefing';
 const SCR = 'customer-360';
 
 /** Page head (prototype custHead): the Export and Add to audience actions appear once the customer is loaded and in scope. */
-export function Cust360Head({ id, shown, role, onBack, onBrief, hasOpp = true }: { id: string; shown: boolean; role: RoleKey; onBack: () => void; onBrief?: (w: BriefWhat) => void; hasOpp?: boolean }) {
+export function Cust360Head({ id, shown, role, onBack, onBrief, hasOpp = true, guest = false }: { id: string; shown: boolean; guest?: boolean; role: RoleKey; onBack: () => void; onBrief?: (w: BriefWhat) => void; hasOpp?: boolean }) {
   const { t } = usePrefs();
-  const acts = shown ? (
+  const acts = shown && !guest ? (
     <>
       {roleHas(role, 'export') ? <BriefMenu disabled={!can(role, 'export')} hasOpp={hasOpp} onPick={(w) => onBrief?.(w)} /> : null}
     </>) : null;
-  return <PageHeader crumbs={[['#/home', t('nav.home')], ['#/customers', t('nav.customers')], ['#/customers/' + id, id]]} title={shown ? t('c3.title') : id} sub={t('c3.sub')} onBack={onBack} backLabel={t('hdr.back')} actions={shown && (roleHas(role, 'export') || roleHas(role, 'segment.update')) ? acts : null} />;
+  return <PageHeader crumbs={[['#/home', t('nav.home')], ['#/customers', t('nav.customers')], ['#/customers/' + id, id]]} title={shown ? t('c3.title') : id} sub={t('c3.sub')} onBack={onBack} backLabel={t('hdr.back')} actions={shown && !guest && (roleHas(role, 'export') || roleHas(role, 'segment.update')) ? acts : null} />;
 }
 
 /** The branches of the page body (prototype custPage): loading, error, outside the data scope or not found, or the loaded view. */
@@ -114,7 +115,9 @@ export function Cust360Page({ id, homeData, tabBody, onShown, onTxExport, dtLib,
 
   const flags = useMemo(() => c360Flags((s, e) => !!isOn?.(s, e)), [isOn, active]);
   const c = L.status === 'ok' ? D.CUS.find((x) => x.id === id) ?? null : null;
-  const shown = !!c && inScope(role, c.rm, sess?.name ?? null);
+  const own = !!c && inScope(role, c.rm, sess?.name ?? null);
+  // HO-04: a substitute may look at the customer of a handed task, and do nothing on it here
+  const guest = !!c && !own && role === 'rm' && hoGuest(HD.leave, D.ACTS, D.OPPS, sess?.name ?? '').cids.has(c.id), shown = own || guest;
   useEffect(() => { onShown?.(shown); }, [shown, onShown]);
 
   const rxEnv = useMemo<RxEnv>(() => ({ lang, flags: {}, weights: HD.weights, rules: HD.rules, catalog: HD.catalog, customers: D.CUS, opps: D.OPPS, perf: rxPerf(HD) }), [lang, HD, D, rev]);
@@ -123,7 +126,7 @@ export function Cust360Page({ id, homeData, tabBody, onShown, onTxExport, dtLib,
   const hist = useMemo(() => (c ? (log ? log.hist('cus', c.id) : lgHistFor('cus', c.id, seed, D.OPPS, D.ACTS)) : []), [c, seed, D, rev, log]);
   useEffect(() => { if (c && shown) log?.c360Read(c.id); }, [c, shown, log]);
 
-  const canTake = can(role, 'opp.take');
+  const canTake = !guest && can(role, 'opp.take');
   const tf = useTakeFlow({ HD, Dref, mutate, role, sessName: sess?.name ?? null, gone: false, noteam: false, canTake, canAssign: can(role, 'opp.assign'), canTakeOpp: (o) => isActive(o) });
   const retry = () => { sc?.heal(SCR); load(); loadTab(tabRef.current); };
   const tabRetry = () => { sc?.heal(SCR); loadTab(tabRef.current); };
@@ -141,7 +144,7 @@ export function Cust360Page({ id, homeData, tabBody, onShown, onTxExport, dtLib,
     },
   };
   const briefOpp = c ? D.OPPS.filter((o) => o.cid === c.id && isActive(o) && inScope(role, o.rm, sess?.name ?? null)).sort((a, b) => b.score - a.score)[0] : undefined;
-  const head = <Cust360Head id={id} shown={shown} role={role} onBack={back} hasOpp={!!briefOpp} onBrief={(w) => { if (guard('export')) setBrief(w); }} />;
+  const head = <Cust360Head id={id} shown={shown} guest={guest} role={role} onBack={back} hasOpp={!!briefOpp} onBrief={(w) => { if (guard('export')) setBrief(w); }} />;
   // DA-04: the scenario of several opportunities adds two real ones for this customer (and takes them away when it is off); the list, the side panel and the counts then agree
   const multiOn = flags.multi, appMutate = app?.mutate;
   useEffect(() => { if (!appMutate) return; const sd = app!.data.seed; if ((multiOn ? withMulti(sd, id) : withoutMulti(sd)) !== sd) appMutate((d) => { d.seed = multiOn ? withMulti(d.seed, id) : withoutMulti(d.seed); }); }, [multiOn, id, appMutate, app]);
@@ -170,10 +173,10 @@ export function Cust360Page({ id, homeData, tabBody, onShown, onTxExport, dtLib,
         ? <TxTab base={base} all={rows} state={X} fx={fx} perms={{ export: roleHas(role, 'export'), canExport: can(role, 'export') }} dtFail={dtFail} rebuild={rebuild} dtLib={dtLib} actions={txActions} />
         : <TabState tab="transactions" st={st} onRetry={tabRetry} />,
       engagement: <EngagementTab x={x} st={st} onTabRetry={tabRetry} />,
-      signals: <SignalsTab x={x} st={st} onTabRetry={tabRetry} rxEnv={rxEnv} perms={{ rxView: roleHas(role, 'rx.view'), take: roleHas(role, 'opp.take'), canTake, rules: navOk(role, 'rules') }} onTake={(oid) => { if (!guard('opp.take')) return; const o = D.OPPS.find((y) => y.id === oid); if (o) tf.openTake(o); }} />,
+      signals: <SignalsTab x={x} st={st} onTabRetry={tabRetry} rxEnv={rxEnv} perms={{ rxView: roleHas(role, 'rx.view'), take: !guest && roleHas(role, 'opp.take'), canTake, rules: navOk(role, 'rules') }} onTake={(oid) => { if (!guard('opp.take')) return; const o = D.OPPS.find((y) => y.id === oid); if (o) tf.openTake(o); }} />,
     };
     const body = tab === 'history' ? <HistCard entries={hist} env={logEnv} onOpen={(lid) => log?.openDetail(lid)} /> : tabBody ? tabBody({ c, tab: tabName, flags, retry }) : tabs[tabName];
-    return <Cust360View c={c} data={D} reqs={HD.exec.reqs} flags={flags} perms={{ quick: roleHas(role, 'opp.take'), canTake, source: roleHas(role, 'cust.source'), actView: roleHas(role, 'act.view') }} tab={tab} lt={lt} histN={hist.length} body={body} actions={actions} />;
+    return <Cust360View c={c} data={D} reqs={HD.exec.reqs} flags={flags} perms={{ quick: !guest && roleHas(role, 'opp.take'), canTake, source: roleHas(role, 'cust.source'), actView: roleHas(role, 'act.view') }} tab={tab} lt={lt} histN={hist.length} body={body} actions={actions} />;
   })() : null;
   const main = <C360Branch id={id} role={role} status={L.status} err={L.err} found={!!c} shown={shown} onRetry={retry} view={view} />;
   const drawers = (<>

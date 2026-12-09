@@ -5,10 +5,11 @@ import { outEffect, type OutForm, type RscForm } from '../../../src/domain/activ
 import { createHomeData, type HomeData } from '../../../src/domain/home/data';
 import type { Activity } from '../../../src/domain/data/types';
 import type { AsgForm, DisForm } from '../../../src/domain/opportunities';
-import { can, teamMembers } from '../../../src/domain/roles/access';
+import { teamMembers } from '../../../src/domain/roles/access';
 import type { RoleKey } from '../../../src/domain/roles/roles';
 import { ActFlowDrawers_ } from './dialogsParts';
 
+import { protoCan } from './protoPerms';
 export interface DlgCase {
   kind: 'asg' | 'dis' | 'rsc' | 'out'; role: string; lang: string; fx: string[]; fxa: string[]; set: Record<string, unknown>; save: boolean; ids: string[] | null; aid: string | null; exp: boolean | null; route: string | null; sc?: string;
   opened?: boolean; toast0?: string; html?: string; html1?: string; asg0?: AsgForm; dis0?: DisForm; rsc0?: RscForm; out0?: OutForm; actRec?: Activity; clashWith?: unknown; same?: boolean; analytics?: unknown;
@@ -31,7 +32,7 @@ export function withOutcome(HD: HomeData, O: OutForm): HomeData {
 }
 export function renderDlg(c: DlgCase, HD: HomeData, form: AsgForm | DisForm | RscForm | OutForm): string {
   const role = c.role as RoleKey, D = HD.seed, fx = allFx(c), af = { actdeny: actdenyOf(c, fx) };
-  const body = ActFlowDrawers_({ kind: c.kind, form, HD, canDo: can(role, permOfKind(c.kind), af), team: teamMembers({ noteam: fx.some((f) => f.endsWith(':noteam')) }), D });
+  const body = ActFlowDrawers_({ kind: c.kind, form, HD, canDo: protoCan(role, permOfKind(c.kind), af), team: teamMembers({ noteam: fx.some((f) => f.endsWith(':noteam')) }), D });
   return withoutResponseFields(renderToStaticMarkup(<PrefsProvider>{body}</PrefsProvider>));
 }
 /** Rules RS-01 to RS-03 (owner decision 2026-11-19): the Outcome drawer has two fields the prototype never had, the reason of the customer (`#ou-why`) and the call-back time (`#ou-fut`). They are taken out of the markup so the rest of the drawer is still compared with the oracle. */

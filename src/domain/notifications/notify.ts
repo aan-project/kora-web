@@ -1,6 +1,7 @@
 // Notifications of the signed-in account (rules NT-01 to NT-10, owner decision 2026-11-02, Phase C). Pure: every notification is DERIVED from the records the app already keeps
 // (rules and their events, the daily run, the state of the source systems, opportunities, activities, the activity log); nothing is stored here and no seed record is added.
 // "Now" is the demo clock passed in by the caller (`TODAY`, rule RN-12), never the system clock. In production these would come from a notification service (docs/notifications.md).
+import type { LeaveState } from '../handover/leave.ts';
 import type { Activity, Opportunity } from '../data/types.ts';
 import type { ExecutionRequest } from '../execution/request.ts';
 import { intOptRows, intRows, type IntState } from '../integration/status.ts';
@@ -10,7 +11,7 @@ import type { RunState } from '../rules/runStore.ts';
 import { inScope } from '../roles/access.ts';
 import type { RoleKey } from '../roles/roles.ts';
 
-export const NT_KINDS = ['proposal', 'approved', 'held', 'source', 'run', 'review', 'published', 'rejected', 'paused', 'deleted', 'assigned', 'overdue', 'dueToday', 'expiring', 'teamLate', 'execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed'] as const;
+export const NT_KINDS = ['proposal', 'approved', 'held', 'source', 'run', 'review', 'published', 'rejected', 'paused', 'deleted', 'assigned', 'overdue', 'dueToday', 'expiring', 'teamLate', 'execOverdue', 'execFailed', 'execFailedAdm', 'execConfirmed', 'handover', 'handoverNone', 'handoverReject', 'handoverDecided'] as const;
 export type NtKind = (typeof NT_KINDS)[number];
 /** The icon (Material Icons outlined) and the intent of the tile for each kind. */
 export const NT_ICON: Readonly<Record<NtKind, readonly [string, string]>> = {
@@ -18,13 +19,15 @@ export const NT_ICON: Readonly<Record<NtKind, readonly [string, string]>> = {
   rejected: ['cancel', 'danger'], paused: ['pause_circle', 'warning'], deleted: ['delete', 'neutral'], assigned: ['lightbulb', 'brand'], overdue: ['alarm', 'danger'], dueToday: ['today', 'warning'],
   expiring: ['hourglass_bottom', 'warning'], teamLate: ['groups', 'danger'],
   execOverdue: ['alarm', 'danger'], execFailed: ['forward_to_inbox', 'danger'], execFailedAdm: ['forward_to_inbox', 'danger'], execConfirmed: ['verified', 'success'],   // rules XR-08
+  handover: ['swap_horiz', 'brand'], handoverNone: ['person_off', 'warning'],   // rule HO-06
+  handoverReject: ['front_hand', 'warning'], handoverDecided: ['how_to_reg', 'brand'],   // rule HO-08
 };
 /** The category of each kind: the tabs of the panel (Rules: what happens to a rule; Data: the source systems and the daily run; Work: opportunities and activities). */
 export const NT_CATS = ['rules', 'data', 'work'] as const;
 export type NtCat = (typeof NT_CATS)[number];
 export const NT_CAT: Readonly<Record<NtKind, NtCat>> = {
   proposal: 'rules', approved: 'rules', held: 'rules', review: 'rules', published: 'rules', rejected: 'rules', paused: 'rules', deleted: 'rules', source: 'data', run: 'data',
-  assigned: 'work', overdue: 'work', dueToday: 'work', expiring: 'work', teamLate: 'work', execOverdue: 'work', execFailed: 'work', execConfirmed: 'work', execFailedAdm: 'data',
+  assigned: 'work', overdue: 'work', dueToday: 'work', expiring: 'work', teamLate: 'work', execOverdue: 'work', execFailed: 'work', execConfirmed: 'work', execFailedAdm: 'data', handover: 'work', handoverNone: 'work', handoverReject: 'work', handoverDecided: 'work',
 };
 /** The popover of the bell shows at most this many notifications: the newest that are unread. */
 export const NT_POP_MAX = 5;
@@ -37,6 +40,7 @@ export interface NtCtx {
   role: RoleKey; /** name of the signed-in person (records of a relationship manager carry it) */ name: string; /** the demo person of the role (the owner of the rules, the actor of the events) */ actor: string;
   today: string; rules: readonly SrRule[]; run: RunState; int: IntState; opps: readonly Opportunity[]; acts: readonly Activity[]; log: readonly LogEntry[]; /** the pack of entities is on: the sixth source counts */ pack: boolean;
   /** the execution requests (rule XR-08): who is reminded of what */ exec?: readonly ExecutionRequest[];
+  /** the handovers of absent people (rule HO-06) */ leave?: LeaveState;
 }
 const CAP = 5, DAY = 864e5;
 const days = (a: string, b: string): number => Math.round((Date.parse(a) - Date.parse(b)) / DAY);
@@ -98,6 +102,11 @@ export function ntBuild(c: NtCtx): Notif[] {
     const team = c.acts.filter((a) => a.state !== 'done' && days(a.due, c.today) < 0 && inScope(c.role, a.rm, c.name));
     if (team.length) add({ id: `teamLate:${c.today}:${team.length}`, kind: 'teamLate', at: c.today, dest: '#/activities', a: { n: team.length, rms: new Set(team.map((a) => a.rm)).size } });
   }
+  const ho = c.leave?.items ?? [];   // rule HO-06: the substitute is told of the task; the Branch Manager of a task nobody could take
+  if (c.role === 'rm') for (const h of ho.filter((x) => x.status === 'active' && x.to === c.name).slice(0, CAP)) add({ id: `handover:${h.act}:${h.to}:${h.made}`, kind: 'handover', at: h.made, dest: '#/activities', a: { id: h.act, from: h.from } });
+  if (c.role === 'sup') for (const h of ho.filter((x) => x.status === 'none' && inScope(c.role, x.from, c.name)).slice(0, CAP)) add({ id: `handoverNone:${h.act}:${h.made}`, kind: 'handoverNone', at: h.made, dest: '#/activities', a: { id: h.act, from: h.from } });
+  if (c.role === 'sup') for (const h of ho.filter((x) => x.status === 'rejected' && x.rej && inScope(c.role, x.from, c.name)).slice(0, CAP)) add({ id: `handoverReject:${h.act}:${h.rej!.by}:${h.rej!.at}`, kind: 'handoverReject', at: h.rej!.at, dest: '#/activities', a: { id: h.act, from: h.rej!.by } });   // HO-08
+  if (c.role === 'rm') for (const h of ho.filter((x) => x.status !== 'rejected' && x.dec && x.rej?.by === c.name).slice(0, CAP)) add({ id: `handoverDecided:${h.act}:${h.dec!.at}:${h.rej!.by}`, kind: 'handoverDecided', at: h.dec!.at, dest: '#/activities', a: { id: h.act, to: h.dec!.to ?? '', why: h.dec!.why ?? '' } });
   const ex = c.exec ?? [];   // rule XR-08: overdue -> the RM and the Branch Manager, email failed -> the RM (resend) and the Administrator (a count), confirmed -> the RM
   if (c.role === 'rm' || c.role === 'sup') {
     const mine = ex.filter((r) => (c.role === 'rm' ? r.rm === c.name : inScope(c.role, r.rm, c.name)));
