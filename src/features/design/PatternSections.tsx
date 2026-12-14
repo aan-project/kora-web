@@ -124,7 +124,7 @@ export function LayoutsSection() {
           <div className="c3tabs"><Tabs items={[['ov', B('Overview', 'Ikhtisar')], ['lg', B('Logic', 'Logika')]]} active="ov" size="md" variant="seg" /></div>
         </DetailLayout>
       </DsDemo>
-      <DsDemo label={B('Detail layout with the narrow column on the right: side="right" and a stack of cards (Signal rule detail, rule DT-06)', 'Tata letak detail dengan kolom sempit di kanan: side="right" dan tumpukan kartu (detail Signal rule, aturan DT-06)')}>
+      <DsDemo label={B('Detail layout with the narrow column on the right: side="right" and a stack of cards (Signal rule detail, rule DT-06)', 'Tata letak detail dengan kolom sempit di kanan: side="right" dan tumpukan kartu (detail Signal rule, aturan DT-06)') + ' · ' + B('sideLast: in one column the narrow column comes after the wide one (page Rest period, FZ-11)', 'sideLast: dalam satu kolom, kolom sempit ada setelah kolom lebar (halaman Masa istirahat, FZ-11)')}>
         <DetailLayout side="right" panel={<div className="odside">
           <DetailPanel label={B('Entity panel', 'Panel entitas')} head={<div className="c3id"><div className="c3av"><Icon name="rule" /></div><h2>{B('Idle cash > 30 days', 'Dana menganggur > 30 hari')}</h2><span className="c3sub">SRL-001</span></div>} body={<DetailItem label={B('Business objective', 'Tujuan bisnis')}>{B('Reach customers whose cash is idle.', 'Jangkau customer dengan dana menganggur.')}</DetailItem>} />
           <Card title={B('Validity', 'Masa berlaku')} body={<p className="srv">{B('Always', 'Selalu')}</p>} />

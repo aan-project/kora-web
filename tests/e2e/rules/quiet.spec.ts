@@ -10,9 +10,9 @@ test('[FZ-02] [FZ-09] the Administrator opens Rest period from the menu Rules, c
   const ni = page.locator('[data-fzdef="not_interested"]'); await expect(ni).toBeVisible({ timeout: 15000 }); await expect(ni).toHaveValue('90');
   await expect(page.getByRole('link', { name: 'Rest period' }).first()).toBeVisible();
   if (process.env.SHOTS) await page.screenshot({ path: 'tmp/shots/quiet-page.png' });
-  await ni.fill('120'); await page.getByRole('button', { name: 'Save defaults' }).click(); await expect(page.locator('.toast')).toContainText('master default was saved');
+  await ni.fill('120'); await page.getByRole('button', { name: 'Save changes' }).click(); await expect(page.locator('.toast')).toContainText('master default was saved');
   await page.reload(); await expect(page.locator('[data-fzdef="not_interested"]')).toHaveValue('120', { timeout: 15000 });
-  await ni.fill('999'); await page.getByRole('button', { name: 'Save defaults' }).click(); await expect(page.getByRole('alert')).toBeVisible();
+  await ni.fill('999'); await page.getByRole('button', { name: 'Save changes' }).click(); await expect(page.getByRole('alert')).toBeVisible();
 });
 
 test('[FZ-03] the editor of a Signal rule has the switch for its own rest period; the six numbers show only when it is on', async ({ page }) => {

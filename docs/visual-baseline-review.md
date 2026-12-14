@@ -592,3 +592,6 @@ Tidak direkam ulang: `design alog` (4 snapshot) dan tes [VR-02] "nothing on the 
 - 2026-12-03 (2.203.0): dark mode returns to card #151a21, raised #1e242d, field #10141a, borders #222932 / #1a1f26 / #3d4652. Opened: design-colors-desktop-dark (swatches and Dark mode list show the old values) and xs-prio-phone-dark. The other 7 re-recorded snapshots were not inspected.
 
 - 2026-12-03 (2.204.0): card titles back in the card header on detail pages. Opened: live signal rule detail (Overview, Logic) and Customer 360 at 1440 light; the 104 re-recorded snapshots themselves were not opened one by one.
+
+## 2026-12-14, DS 2.208.0
+Re-recorded: design-principles (desktop, phone; light, dark), design-layouts (phone light, dark). Opened: design-principles-desktop-light, design-layouts-phone-light. The other four are not inspected. Left as is: design-chips-phone-light (text-edge noise, fails on repeat).

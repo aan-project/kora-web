@@ -16,7 +16,13 @@ export type FreezeDays = Partial<Record<FreezeKey, number>>;
 export const FREEZE_DEFAULT: Readonly<Record<FreezeKey, number>> = { interested: 30, need_info: 30, follow_up: 30, no_response: 14, not_interested: 90, agreed: 60 };
 export const FREEZE_MAX = 730;
 
-export interface FreezeState { v: number; /** the master default an Administrator changed (a key that is absent has FREEZE_DEFAULT) */ def: FreezeDays }
+/** Rule FZ-10: the unit a row is written in; the rest period itself is always counted in days. */
+export type FreezeUnit = 'd' | 'm' | 'y';
+export const FREEZE_UNITS = ['d', 'm', 'y'] as const;
+const PER: Readonly<Record<FreezeUnit, number>> = { d: 1, m: 30, y: 365 };
+export const unitDays = (n: number, unit: FreezeUnit): number => n * PER[unit];
+export type FreezeUnits = Partial<Record<FreezeKey, FreezeUnit>>;
+export interface FreezeState { v: number; /** the master default an Administrator changed (a key that is absent has FREEZE_DEFAULT) */ def: FreezeDays; /** rule FZ-10: the rows written in months or years (absent: days) */ unit?: FreezeUnits }
 export const emptyFreeze = (): FreezeState => ({ v: FREEZE_SCHEMA, def: {} });
 
 export const freezeKeyOf = (outcome: string): FreezeKey | null => (outcome === 'converted' ? 'agreed' : (FREEZE_KEYS as readonly string[]).includes(outcome) ? (outcome as FreezeKey) : null);
@@ -28,6 +34,9 @@ export function cleanFreeze(raw: unknown): FreezeState {
   const s = emptyFreeze(); if (!raw || typeof raw !== 'object') return s; const r = raw as Partial<FreezeState>;
   if (r.v !== FREEZE_SCHEMA) return s;
   s.def = cleanDays(r.def);
+  const unit: FreezeUnits = {};
+  for (const k of FREEZE_KEYS) { const u = (r.unit as Record<string, unknown> | undefined)?.[k]; if ((u === 'm' || u === 'y') && freezeDefault(s, k) % PER[u] === 0) unit[k] = u; }
+  if (Object.keys(unit).length) s.unit = unit;
   return s;
 }
 export const loadFreeze = (): FreezeState => cleanFreeze(readJSON<unknown>(FREEZE_KEY, null));
@@ -36,6 +45,11 @@ export const clearFreeze = (): void => removeKey(FREEZE_KEY);
 
 /** Rule FZ-02: the master default of an outcome. */
 export const freezeDefault = (s: FreezeState, k: FreezeKey): number => s.def[k] ?? FREEZE_DEFAULT[k];
+/** Rule FZ-10: the number and the unit of a row of the page Rest period. */
+export const freezeAmount = (s: FreezeState, k: FreezeKey): { n: number; unit: FreezeUnit } => {
+  const days = freezeDefault(s, k), u = s.unit?.[k] ?? 'd', unit: FreezeUnit = days % PER[u] === 0 ? u : 'd';
+  return { n: days / PER[unit], unit };
+};
 /** Rule FZ-03: what a rule says about its own days: absent = it follows the master default. */
 export type QpOf = (ruleId: string) => FreezeDays | undefined;
 /** The own days of the rules, read from the rule list (the published content of each rule). */
@@ -79,10 +93,11 @@ const out = (kind: FreezeKind, state: FreezeState): FreezeCmd => ({ ok: kind ===
 const validAll = (d: FreezeDays): boolean => { const ks = Object.keys(d); return ks.length > 0 && ks.every((k) => (FREEZE_KEYS as readonly string[]).includes(k) && okDays((d as Record<string, unknown>)[k])); };
 
 /** Rule FZ-02: only an Administrator changes the master default. */
-export function freezeSetDefaults(s: FreezeState, role: RoleKey, days: FreezeDays): FreezeCmd {
+export function freezeSetDefaults(s: FreezeState, role: RoleKey, days: FreezeDays, units: FreezeUnits = {}): FreezeCmd {
   if (!roleHas(role, FREEZE_DECIDE)) return out('denied', s);
   if (!validAll(days)) return out('invalid', s);
   const def: FreezeDays = {}; for (const k of FREEZE_KEYS) { const n = days[k] ?? s.def[k]; if (n !== undefined && n !== FREEZE_DEFAULT[k]) def[k] = n; }
-  if (JSON.stringify(def) === JSON.stringify(s.def)) return out('nothing', s);
-  return out('saved', { ...s, def });
+  const unit: FreezeUnits = {}; for (const k of FREEZE_KEYS) { const u = units[k] ?? s.unit?.[k]; if (u && u !== 'd' && (def[k] ?? FREEZE_DEFAULT[k]) % PER[u] === 0) unit[k] = u; }
+  if (JSON.stringify(def) === JSON.stringify(s.def) && JSON.stringify(unit) === JSON.stringify(s.unit ?? {})) return out('nothing', s);
+  return out('saved', { v: s.v, def, ...(Object.keys(unit).length ? { unit } : {}) });
 }

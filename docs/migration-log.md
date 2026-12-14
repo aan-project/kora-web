@@ -175,3 +175,7 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - 2.206.0 (2026-12-08, HO-01..06): new area `src/domain/handover/` (stored under `kora.react.leave`), tab Absence in Users & Roles, marker in My Tasks, notifications `handover` / `handoverNone`, log actions `absence`, `absencedel`, `handover`. No golden changed. Fix found on the 390 screenshot: a table or toolbar directly in a drawer body keeps its height (`.db>.tw,.db>.tb`), so the golden `baseline/golden/css-source.json` has the new hash and length. Browser specs that expected the Branch Manager to take action follow RL-10 (`signaltab`, `pages` OP-03 / CD-17, `dialogs`).
 
 - 2.207.0 (2026-12-08, HO-07..09): refusal of a handover and the decision of the Branch Manager (`domain/handover/reject.ts`, `HandoverDrawers.tsx`), notifications `handoverReject` / `handoverDecided`, log actions `horeject` / `hodecide`. No golden changed.
+
+- 2.208.0 (2026-12-14, FZ-10..14): the page Rest period rebuilt (units per row, side cards, action bar); the stored state `kora.react.freeze` gains an optional `unit` map, schema unchanged; e2e `quiet.spec` uses the button Save changes (the owner changed the behaviour). No golden changed.
+
+- Visual baselines updated (2026-12-14, DS 2.208.0): design principles (rules log with FZ-10..14) and design layouts phone (sideLast note); 6 snapshots re-recorded, 2 opened. Not re-recorded: design chips phone-light, which differs only at text edges and is not touched by this change.
