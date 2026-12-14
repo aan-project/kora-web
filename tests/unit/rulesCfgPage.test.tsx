@@ -46,10 +46,10 @@ describe('scoring', () => {
     expect(loadWeights()).toEqual({ needs: 40, signal: 20, outcome: 20, timing: 10, data: 10 }); expect(HD.weights.needs).toBe(40); expect(text()).toContain(T('rl.w.saved'));
     const w = loadAlog().slice(before).filter((e) => e.a === 'weights'); expect(w.length).toBe(1); expect(w[0]!.o).toEqual({ t: 'cfg', id: 'rules' }); expect(w[0]!.d!.length).toBe(3);
   });
-  it('saving an invalid set stores and logs nothing; saving unchanged weights toasts without a log entry', async () => {
+  it('saving an invalid set stores and logs nothing; weights that are back to the saved ones leave no save button and no log entry (DK-35)', async () => {
     await mount('scoring'); const before = loadAlog().length; await field('data', '11'); await click(btn(T('rl.w.save')));
     expect(localStorage.getItem('kora.react.rxw')).toBeNull(); expect(rules('weights').length).toBe(0); expect(HD.weights.data).toBe(10);
-    await field('data', '10'); await click(btn(T('rl.w.save'))); expect(text()).toContain(T('rl.w.saved')); expect(loadAlog().slice(before).filter((e) => e.a === 'weights').length).toBe(0);
+    await field('data', '10'); expect(btn(T('rl.w.save'))).toBeUndefined(); expect(loadAlog().slice(before).filter((e) => e.a === 'weights').length).toBe(0);
   });
   it('reset puts the default weights back in the form and marks it edited, without saving', async () => {
     await mount('scoring'); await field('needs', '50'); await click(btn(T('rl.w.reset')));

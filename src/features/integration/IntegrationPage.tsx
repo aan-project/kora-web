@@ -12,6 +12,8 @@ import { ftPackOn } from '../../domain/features/index.ts';
 import { srPackRules } from '../../domain/rules';
 import { useRulesOptional } from '../rules/RulesProvider';
 import { EntityPackCard } from './EntityPackCard';
+import { Card } from '../../design-system/components/Card';
+import { DetailLayout } from '../../design-system/components/DetailLayout';
 import { DepokPackCard } from './DepokPackCard';
 import { DEPOK_RMS, getDepokPack, setDepokPack, syncDepokIdentities } from '../../domain/areas/depok.ts';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
@@ -95,12 +97,19 @@ export function IntegrationBody({ sub, form }: { sub: IntPage; form?: IntForm | 
         },
         onReset: () => { if (!clearRiskMap()) { toast(t('di.t.save'), 'danger'); return; } setRiskMap(loadRiskMap()); audit('srriskmap', '*', true, null); toast(t('di.rk.resetDone')); },
       }} /> : null}
-      {sub === 'entities' && roleHas(role, 'adm.signals') && R ? <EntityPackCard on={packOn} n={srPackRules(R.rules).length} A={{ onSwitch: R.entSet, onLoad: R.packLoad, onDelete: R.packDelete }} /> : null}   {/* rule RP-09: the Administrator only */}
-      {sub === 'entities' && roleHas(role, 'adm.signals') ? <DepokPackCard on={depokOn} n={{ cus: app?.data.seed.CUS.filter((c) => DEPOK_RMS.includes(c.rm)).length ?? 0, opps: app?.data.seed.OPPS.filter((o) => DEPOK_RMS.includes(o.rm)).length ?? 0 }} A={{ onSwitch: (want) => {   // rules AR-07, AR-08: the Administrator only; the records of Depok are made or taken away with the organisation
-        if (!roleHas(role, 'adm.signals')) { log?.denied('adm.signals'); toast(t('perm.action')); return; }
-        if (!setDepokPack(want)) { toast(t('di.t.save'), 'danger'); return; }
-        syncDepokIdentities(want); app?.reset(); audit('srdepokpack', 'Depok', true, [[t('dpk.t'), want ? 'off' : 'on', want ? 'on' : 'off']]); toast(t(want ? 'dpk.t.on' : 'dpk.t.off'));
-      } }} /> : null}
+      {sub === 'entities' && roleHas(role, 'adm.signals') ? (
+      <DetailLayout side="right" sideLast panel={
+        <div className="odside">   {/* rule DK-34: the notes of the cards, helper text (CD-31 exception) */}
+          {R ? <Card title={t('ent.about')} body={<p className="mut">{t('ent.d')}</p>} /> : null}
+          <Card title={t('dpk.about')} body={<p className="mut">{t('dpk.d')}</p>} />
+        </div>}>
+          {R ? <EntityPackCard on={packOn} n={srPackRules(R.rules).length} A={{ onSwitch: R.entSet, onLoad: R.packLoad, onDelete: R.packDelete }} /> : null}   {/* rule RP-09: the Administrator only */}
+        <DepokPackCard on={depokOn} n={{ cus: app?.data.seed.CUS.filter((c) => DEPOK_RMS.includes(c.rm)).length ?? 0, opps: app?.data.seed.OPPS.filter((o) => DEPOK_RMS.includes(o.rm)).length ?? 0 }} A={{ onSwitch: (want) => {   // rules AR-07, AR-08: the Administrator only; the records of Depok are made or taken away with the organisation
+          if (!roleHas(role, 'adm.signals')) { log?.denied('adm.signals'); toast(t('perm.action')); return; }
+          if (!setDepokPack(want)) { toast(t('di.t.save'), 'danger'); return; }
+          syncDepokIdentities(want); app?.reset(); audit('srdepokpack', 'Depok', true, [[t('dpk.t'), want ? 'off' : 'on', want ? 'on' : 'off']]); toast(t(want ? 'dpk.t.on' : 'dpk.t.off'));
+        } }} />
+      </DetailLayout>) : null}
       {sub === 'signals' ? <ExternalBody part={sub} form={form} /> : null}
       {sub === 'routing' ? <ExecRoutingBody form={form} /> : null}
     </>);

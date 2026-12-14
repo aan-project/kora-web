@@ -54,3 +54,6 @@
 .rxd-s{display:flex;flex-direction:column;gap:12px}.rxd-s p{margin:0}
 .od .c3tabs .tabs{overflow-x:auto;scrollbar-width:none}.od .c3tabs .tab{flex:none}
 @media(max-width:640px){.odbar{bottom:calc(72px + env(safe-area-inset-bottom,0px))}.odbar-r{flex-wrap:wrap}.odbar-a{width:100%}.odbar-a .btn{flex:1;justify-content:center;min-height:44px}.odf{grid-template-columns:repeat(2,minmax(0,1fr))}.odh{padding:16px}.odf,.odnx{padding-left:16px;padding-right:16px}.scrim{z-index:88}.drawer{z-index:89}.odcta .btn{min-height:44px}.c3qa{gap:12px}}
+@media(max-width:1100px){.od.od-sl>.odside{order:4}}   /* the narrow column after the wide one, not before it (FZ-11) */
+.frz-in{display:flex;align-items:center;gap:8px}.frz-in .inp{width:80px;flex:none}   /* the number and the unit of a row of the page Rest period (FZ-10) */
+@media(max-width:640px){.frz thead th:nth-child(n+2){display:none}.frz table,.frz tbody,.frz thead,.frz tr,.frz td,.frz th{display:block;min-width:0}.frz td[data-fzdays]{text-align:left}.frz td[data-fzdays]::before{content:'= '}.frz td[data-lbl]{text-align:left}.frz td[data-lbl]::before{content:attr(data-lbl) ': '}.frz tbody tr{padding:8px 0;border-bottom:1px solid var(--color-border-neutral-subtle)}.frz tbody tr:last-child{border-bottom:0}.frz tbody td{border:0;height:auto;padding-top:4px;padding-bottom:4px}}

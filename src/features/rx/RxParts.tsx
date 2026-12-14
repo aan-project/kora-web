@@ -9,7 +9,7 @@ import { badgeFor } from '../../domain/badgeIcons';
 export function Stars({ n, sm }: { n: number | null | undefined; sm?: boolean }) {
   const { t } = usePrefs();
   if (!n) return null;
-  return <span className={`stars${sm ? ' sm' : ''}`} role="img" aria-label={fill(t('rx.starsA'), { n })}>{[1, 2, 3, 4, 5].map((i) => <Icon key={i} name="star" solid={i <= n} />)}</span>;
+  return <span className={`stars${sm ? ' sm' : ''}`} role="img" aria-label={fill(t('rx.starsA'), { n })}>{[1, 2, 3, 4, 5].map((i) => <Icon key={i} name={i <= n ? 'star' : 'star_border'} solid={i <= n} />)}</span>;
 }
 export const PROV: Record<string, string> = { ver: 'success', der: 'info', demo: 'purple', miss: 'warning', est: 'cyan' };
 /** Provenance badge of a recommendation input (prototype Prov). */

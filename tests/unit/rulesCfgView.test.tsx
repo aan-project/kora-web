@@ -25,7 +25,7 @@ const withoutRail = (html: string): string => { const d = document.createElement
 
 function body(c: Case): ReactElement | null {
   const saved: RxWeights = c.rxw ?? { ...RXW_DEF }, canAct = can(c.role, 'adm.rules');
-  if (c.page === 'scoring') return <ScoringView role={c.role} canAct={canAct} saved={saved} draft={c.W ?? { v: { ...saved }, touched: false }} onField={noop} onReset={noop} onSave={noop} />;
+  if (c.page === 'scoring') return <ScoringView role={c.role} canAct={canAct} saved={saved} draft={c.W ?? { v: { ...saved }, touched: false }} onField={noop} onReset={noop} onDiscard={noop} onSave={noop} />;
   if (c.page === 'detection') return <DetectionView opps={createSeed().OPPS} />;
   if (c.page === 'logpolicy') return <LogPolicyView />;
   return <IntegrationView />;

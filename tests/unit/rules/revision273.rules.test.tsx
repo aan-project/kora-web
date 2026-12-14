@@ -39,10 +39,10 @@ describe('DS 2.73', () => {
     expect(rd('src/features/design/PatternSections.tsx')).toContain('className="dsstates"'); expect(css).toMatch(/\.dsstates\{display:grid;grid-template-columns:repeat\(2,/);
     expect(rd('src/features/design/ListSections.tsx')).toContain('<a href="#/design" className="btn b-link i-neutral s-md"');
   });
-  it('[DK-23] the Opportunity detection page is the List pattern and three long pages have a jump rail', () => {
+  it('[DK-23] the Opportunity detection page is the List pattern and two long pages have a jump rail (amended 2026-12-14, DK-34)', () => {
     const { container } = render(<PrefsProvider><DetectionView opps={createSeed().OPPS} /></PrefsProvider>);
     expect(container.querySelectorAll('.stats .stat')).toHaveLength(4); expect(container.querySelector('.card-bare table#ktbl-detection')).toBeTruthy(); expect(container.querySelector('.tb .combo')).toBeTruthy();
-    for (const [f, k] of [['src/features/admin/RulesCfgView.tsx', 'k="lgp"'], ['src/features/integration/IntegrationView.tsx', 'k="di"'], ['src/features/integration/ExternalView.tsx', 'k="xs"']] as const) expect(rd(f), f).toContain('<AnchorNav ' + k);
+    for (const [f, k] of [['src/features/integration/IntegrationView.tsx', 'k="di"'], ['src/features/integration/ExternalView.tsx', 'k="xs"']] as const) expect(rd(f), f).toContain('<AnchorNav ' + k);
   });
   it('[IR-13] the Re-export button of the exported problem reports is in the toolbar, not under the table', () => {
     const s = rd('src/features/issues/IssuesPage.tsx'); expect(s).toMatch(/tools=\{tab === 'exported' \? <Button label=\{t\('ir\.a\.again'\)\}/); expect(s).not.toMatch(/<div><Button label=\{t\('ir\.a\.again'\)\}/);

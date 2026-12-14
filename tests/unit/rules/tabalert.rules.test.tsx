@@ -14,8 +14,8 @@ describe('[CD-31] descriptions of tabs and sections are info Alerts', () => {
     expect(a.classList.contains('al')).toBe(true); expect(a.classList.contains('i-info')).toBe(true); expect(a.classList.contains('al-sm')).toBe(false);
     expect(p.querySelector(':scope > p.mut')).toBeNull();
   });
-  it('the cards of the Activity log policy page open with an info Alert', () => {
+  it('the note of the Activity log policy stands in the right column as helper text (exception, owner 2026-12-14)', () => {
     const d = new DOMParser().parseFromString(renderToStaticMarkup(<PrefsProvider><LogPolicyView /></PrefsProvider>), 'text/html');
-    expect(d.querySelector('.al.i-info[role="status"]')).not.toBeNull();
+    expect(d.querySelector('.al')).toBeNull(); expect(d.querySelector('.odside p .mut')).not.toBeNull();
   });
 });
