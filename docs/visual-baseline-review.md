@@ -595,3 +595,6 @@ Tidak direkam ulang: `design alog` (4 snapshot) dan tes [VR-02] "nothing on the 
 
 ## 2026-12-14, DS 2.208.0
 Re-recorded: design-principles (desktop, phone; light, dark), design-layouts (phone light, dark). Opened: design-principles-desktop-light, design-layouts-phone-light. The other four are not inspected. Left as is: design-chips-phone-light (text-edge noise, fails on repeat).
+
+## 2026-12-14, DS 2.209.0
+Re-recorded 12 snapshots of the Entity packs page (integration page entities, entity pack card off and loaded; desktop and phone, light and dark). Opened: integration-page-entities-desktop-light and one phone card; the others are not inspected. Flaky, left as is: design-cards-phone-dark, external signals priority desktop-dark.

@@ -9,7 +9,8 @@ import { Button } from '../../design-system/components/Button';
 import { Card, GroupTitle } from '../../design-system/components/Card';
 import { StatCards, type StatItem } from '../../design-system/components/Widgets';
 import { ListTable, type LtCol } from '../shared/ListTable';
-import { AnchorNav } from '../../design-system/components/AnchorNav';
+import { DetailItem, DetailList } from '../../design-system/components/DetailList';
+import { DetailLayout } from '../../design-system/components/DetailLayout';
 import { IconTile } from '../../design-system/components/Hints';
 import { Icon } from '../../design-system/components/Icon';
 import { isActive } from '../../domain/data/derive.ts';
@@ -42,33 +43,48 @@ export function RulesCfgHead({ route, role, sub }: { route: RulesCfgRoute; role:
 
 export interface WeightsDraft { v: Record<string, string | number>; touched: boolean }
 
-export function ScoringView({ role, canAct, saved, draft, onField, onReset, onSave }: {
+export function ScoringView({ role, canAct, saved, draft, onField, onReset, onDiscard, onSave }: {
   role: RoleKey; canAct: boolean; saved: RxWeights; draft: WeightsDraft;
-  onField: (k: string, v: string) => void; onReset: () => void; onSave: () => void;
+  onField: (k: string, v: string) => void; onReset: () => void; onDiscard: () => void; onSave: () => void;
 }) {
   const { t } = usePrefs(), ed = roleHas(role, 'adm.rules');
   const sum = RX_F.reduce((n, k) => n + (Number(draft.v[k]) || 0), 0), wErr = draft.touched && !rxwOk(weightsOf(draft.v));
+  const changed = RX_F.filter((k) => String(draft.v[k]) !== String(saved[k]));   // rule DK-35: what differs from the saved weights
   const rows = RX_F.map((k) => (
     <tr key={k}>
-      <td><span className="fw6">{t('rx.f.' + k)}</span><div className="mut" style={{ whiteSpace: 'normal' }}>{t('rx.fd.' + k)}</div></td>
-      <td className="num" style={{ width: 120 }}>{ed
+      <td><span className="fw6">{t('rx.f.' + k)}</span>{changed.includes(k) ? <> <Badge label={t('fz.changed')} tip={fill(t('fz.was'), { v: saved[k] + '%' })} /></> : null}<div className="mut" style={{ whiteSpace: 'normal' }}>{t('rx.fd.' + k)}</div></td>
+      <td className="num" style={{ width: 120 }} data-lbl={ed ? undefined : t('rl.w.new')}>{ed
         ? <div className={`inp s-sm${wErr ? ' err' : ''}`}><input type="number" min={0} max={100} step={1} data-rxw={k} value={String(draft.v[k])} aria-label={t('rx.f.' + k)} disabled={!canAct} onChange={(e) => onField(k, e.target.value)} /></div>
         : saved[k] + '%'}</td>
-      <td className="num">{saved[k]}%</td>
+      <td className="num" data-lbl={t('rl.w.cur')}>{saved[k]}%</td>
     </tr>));
-  const total = <tr><td><span className="fw6">{t('rx.th.tot')}</span></td><td className="num"><span className="fw6">{sum}%</span></td><td className="num">100%</td></tr>;
+  const total = <tr><td><span className="fw6">{t('rx.th.tot')}</span></td><td className="num" data-lbl={t('rl.w.new')}><span className="fw6">{sum}%</span></td><td className="num" data-lbl={t('rl.w.cur')}>100%</td></tr>;
+  const ranges = [5, 4, 3, 2, 1].map((n, i) => ({ n, a: i < 4 ? STAR_MIN[i]! : 0, b: i ? STAR_MIN[i - 1]! - 1 : 100 }));
+  const side = (
+    <div className="odside">
+      <Card title={t('rs.how')} body={<>{[1, 2].map((i) => <p key={i}><span className="fw6">{t('rs.q' + i)}</span><br /><span className="mut">{t('rs.a' + i)}</span></p>)}</>} />
+      <Card title={t('rs.stars')} body={<>
+        <p className="mut">{t('rs.starsIntro')}</p>
+        <DetailList layout="rows">{ranges.map((r) => <DetailItem key={r.n} label={fill(t('rs.range'), { a: r.a, b: r.b })}><Stars n={r.n} sm /></DetailItem>)}</DetailList>
+        <p className="mut">{t('rs.starsNote')}</p>
+      </>} />
+    </div>);
   return (
-    <Card title={t('rl.w.title')}
-      actions={ed ? <><Button label={t('rl.w.reset')} type="transparent" intent="neutral" size="sm" disabled={!canAct} onClick={onReset} /><Button label={t('rl.w.save')} size="sm" disabled={!canAct} onClick={onSave} /></> : undefined}
-      body={<>
-        <p className="mut">{t('rl.w.hint')}</p>
-        {wErr ? <Alert intent="danger" text={fill(t('rl.w.err'), { n: sum })} /> : null}
-        <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('rl.w.new')}</th><th className="num">{t('rl.w.cur')}</th></>} rows={<>{rows}{total}</>} minW={520} />
-        <div className="sec"><GroupTitle text={t('rl.stars')} />
-          <div className="rw">{[5, 4, 3, 2, 1].map((n, i) => <span key={n} className="rw" style={{ flexWrap: 'nowrap' }}><Stars n={n} sm /><span className="mut">{i < 4 ? '≥ ' + STAR_MIN[i] : '< 40'}</span></span>)}</div>
-          <p className="mut">{t('rx.note')}</p></div>
-        <div className="sec"><GroupTitle text={t('rl.mand')} /><Bul items={['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].map((k) => t('rl.' + k))} /></div>
-      </>} />);
+    <>
+      <DetailLayout side="right" sideLast panel={side}>
+        <Card title={t('rl.w.title')}
+          actions={ed ? <Button label={t('rl.w.reset')} type="transparent" intent="neutral" size="sm" disabled={!canAct} onClick={onReset} /> : undefined}
+          body={<>
+            {wErr ? <Alert intent="danger" text={fill(t('rl.w.err'), { n: sum })} /> : null}
+            <div className="frz"><Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('rl.w.new')}</th><th className="num">{t('rl.w.cur')}</th></>} rows={<>{rows}{total}</>} minW={280} /></div>
+          </>} />
+        <Card title={t('rl.mand')} body={<Bul items={['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].map((k) => t('rl.' + k))} />} />
+      </DetailLayout>
+      {ed && changed.length ? (
+        <div className="odbar" role="region" aria-label={t('fz.unsaved')}><div className="odbar-r"><span className="odbar-ic"><Icon name="edit_note" /></span>
+          <div className="m"><span className="odbar-l"><span className="fw6">{t('fz.unsaved')}</span><span className="mut" role="status">{changed.length === 1 ? t('fz.oneRow') : fill(t('fz.nRows'), { n: changed.length })}</span></span></div>
+          <div className="odbar-a"><Button label={t('fz.reset')} type="transparent" intent="neutral" onClick={onDiscard} /><Button label={t('rl.w.save')} disabled={!canAct} onClick={onSave} /></div></div></div>) : null}
+    </>);
 }
 
 export function DetectionView({ opps }: { opps: readonly Opportunity[] }) {
@@ -109,13 +125,16 @@ export function LogPolicyView() {
     rows={M.map((r) => <tr key={r[0]}><td>{t(r[0])}</td>{r.slice(1).map((x, i) => <td key={i} className="c">{x}</td>)}</tr>)} /><p className="mut">{t('lg.p.legend')}</p></div>;
   return (
     <>
-      <AnchorNav k="lgp" groups={[
-        [t('lg.p.what'), <Card key="what" title={t('lg.p.what')} body={<><Alert intent="info" role="status" text={t('lg.p.fields')} />{T1}</>} />],
-        [t('lg.p.who'), <Card key="who" title={t('lg.p.who')} body={T2} />],
-        [t('lg.p.where'), <Card key="where" title={t('lg.p.where')} body={<>
-          <div className="sec"><GroupTitle text={t('lg.p.whereT')} /><Bul items={['lg.p.w1', 'lg.p.w2', 'lg.p.w3'].map((k) => t(k))} /></div>
-          <div className="sec"><GroupTitle text={t('lg.p.rulesT')} /><Bul items={['lg.p.r1', 'lg.p.r2', 'lg.p.r3', 'lg.p.r4'].map((k) => t(k))} /></div></>} />],
-      ]} />
+      <DetailLayout side="right" sideLast panel={
+        <div className="odside">
+          <Card title={t('lg.p.fieldsT')} body={<p><span className="fw6">{t('lg.p.fieldsQ')}</span><br /><span className="mut">{t('lg.p.fields')}</span></p>} />
+          <Card title={t('lg.p.where')} body={<>
+            <div className="sec"><GroupTitle text={t('lg.p.whereT')} /><Bul items={['lg.p.w1', 'lg.p.w2', 'lg.p.w3'].map((k) => t(k))} /></div>
+            <div className="sec"><GroupTitle text={t('lg.p.rulesT')} /><Bul items={['lg.p.r1', 'lg.p.r2', 'lg.p.r3', 'lg.p.r4'].map((k) => t(k))} /></div></>} />
+        </div>}>
+        <Card title={t('lg.p.what')} body={T1} />
+        <Card title={t('lg.p.who')} body={T2} />
+      </DetailLayout>
     </>);
 }
 

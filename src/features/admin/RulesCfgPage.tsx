@@ -25,6 +25,7 @@ export function RulesCfgPage({ route, sub }: { route: RulesCfgRoute; sub?: strin
 
   const onField = (k: string, v: string) => setDraft((d) => ({ v: { ...d.v, [k]: v }, touched: true }));
   const onReset = () => { if (!guard()) return; setDraft({ v: { ...RXW_DEF }, touched: true }); };
+  const onDiscard = () => setDraft({ v: { ...data.weights }, touched: false });   // rule DK-35
   const onSave = () => {
     if (!guard()) return;
     const v = weightsOf(draft.v);
@@ -42,7 +43,7 @@ export function RulesCfgPage({ route, sub }: { route: RulesCfgRoute; sub?: strin
     <>
       {form ? null : <RulesCfgHead route={route} role={role} sub={intSub ?? undefined} />}
       {actdeny && !form ? <Alert intent="warning" text={t('perm.denied')} /> : null}
-      {route === 'scoring' ? <ScoringView role={role} canAct={canAct} saved={data.weights} draft={draft} onField={onField} onReset={onReset} onSave={onSave} /> : null}
+      {route === 'scoring' ? <ScoringView role={role} canAct={canAct} saved={data.weights} draft={draft} onField={onField} onReset={onReset} onDiscard={onDiscard} onSave={onSave} /> : null}
       {route === 'detection' ? <DetectionView opps={data.seed.OPPS} /> : null}
       {route === 'quiet' ? <QuietView /> : null}
       {route === 'logpolicy' ? <LogPolicyView /> : null}
