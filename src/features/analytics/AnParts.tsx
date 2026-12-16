@@ -1,5 +1,6 @@
 // Performance building blocks shared by Analytics and Reports (prototype partHtml, trendIc, scoreTable, navLink, perBar, execCard, funnelCard, findList / findCard,
 // actList / actCard, perfAlerts). Markup equals the prototype helpers' output; behaviour (navigation, healing a scenario, the criteria toggle) arrives as callbacks.
+import { DotText } from '../../design-system/components/DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -72,7 +73,7 @@ export function NavLink({ l, env, onNav, sz = 'sm' }: { l: FLink | null; env: Pe
 
 export function PerBar({ M, env }: { M: Model; env: PerfEnv }) {
   const { t } = usePrefs();
-  return <div className="pmbar"><Icon name="date_range" /><div className="m"><span className="fw6">{perText(env, M.P)}</span><span className="mut">{t('pm.basisV')}{M.P.inc ? ' · ' + t('pm.inc') : ''} · {fill(t('pm.asofV'), { d: M.asof })}</span></div></div>;
+  return <div className="pmbar"><Icon name="date_range" /><div className="m"><span className="fw6">{perText(env, M.P)}</span><span className="mut"><DotText>{t('pm.basisV')}{M.P.inc ? ' · ' + t('pm.inc') : ''} · {fill(t('pm.asofV'), { d: M.asof })}</DotText></span></div></div>;
 }
 
 export function ExecCard({ M, env, crit, A }: { M: Model; env: PerfEnv; crit: boolean; A: PerfActions }) {
@@ -110,7 +111,7 @@ export function FindList({ M, env, A }: { M: Model; env: PerfEnv; A: PerfActions
   return M.fnd.length ? <>{M.fnd.map((f, i) => (
     <div className="li" style={{ alignItems: 'flex-start' }} key={i}>
       <IconTile icon={f.conf === 'hyp' ? 'help_outline' : f.conf === 'data' ? 'info' : 'insights'} intent={f.conf === 'hyp' ? 'purple' : f.conf === 'data' ? 'info' : 'brand'} />
-      <div className="m"><span className="t">{f.title}</span><span className="mut" style={{ whiteSpace: 'normal' }}>{f.ev}</span><span className="mut">{t('pm.h.aff')}: <UserName name={f.aff} /> · {t('pm.h.per')}: {f.per}</span></div>
+      <div className="m"><span className="t">{f.title}</span><span className="mut" style={{ whiteSpace: 'normal' }}>{f.ev}</span><span className="mut"><DotText>{t('pm.h.aff')}: <UserName name={f.aff} /> · {t('pm.h.per')}: {f.per}</DotText></span></div>
       <div className="x" style={{ alignItems: 'flex-end' }}><Badge label={t('pm.cf.' + f.conf)} {...badgeProps('confidence', f.conf)} /><NavLink l={f.link} env={env} onNav={A.onNav} /></div>
     </div>))}</> : <p className="mut">{t('pm.noFind')}</p>;
 }
@@ -122,7 +123,7 @@ export function ActList({ M, env, A }: { M: Model; env: PerfEnv; A: PerfActions 
   return M.acts.length ? <>{M.acts.map((a, i) => (
     <div className="li" style={{ alignItems: 'flex-start' }} key={i}>
       <IconTile icon="task_alt" intent="success" />
-      <div className="m"><span className="t">{a.title}</span><span className="mut" style={{ whiteSpace: 'normal' }}>{t('pm.h.why')}: {a.evid}</span><span className="mut">{t('pm.h.owner')}: <UserName name={a.owner} /> · {t('pm.h.eff')}: {a.eff}</span></div>
+      <div className="m"><span className="t">{a.title}</span><span className="mut" style={{ whiteSpace: 'normal' }}>{t('pm.h.why')}: {a.evid}</span><span className="mut"><DotText>{t('pm.h.owner')}: <UserName name={a.owner} /> · {t('pm.h.eff')}: {a.eff}</DotText></span></div>
       <div className="x" style={{ alignItems: 'flex-end' }}><Badge label={t('pri.' + a.pri)} {...badgeProps('priority', a.pri)} /><NavLink l={a.link} env={env} onNav={A.onNav} /></div>
     </div>))}<p className="mut" style={{ padding: '12px 16px' }}>{t('pm.act.note')}</p></> : <p className="mut">{t('pm.noAct')}</p>;
 }

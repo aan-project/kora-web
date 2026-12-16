@@ -1,5 +1,6 @@
 // The search field of the sidebar and the results it opens (DS 2.70, owner request 2026-11-12, rule SQ-01..SQ-04): a field under the logo and, while the person types, a popover to the right of the sidebar (like the menu of the user)
 // with the results in groups (Pages, Content). Up / Down choose, Enter opens, Esc closes, "/" puts the cursor in the field. The list scrolls inside the popover, its group titles stay on top. Presentational: the hits come in as props.
+import { dots } from './DotText';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { Input } from './Field';
@@ -71,7 +72,7 @@ export function GlobalSearch({ id, q, groups, label, placeholder, noneTitle, non
             <div className="gs-l" id={id + '-list'} role="listbox" ref={list}>
               {flat.length ? groups.filter((g) => g.hits.length).map((g) => (
                 <div key={g.key} role="group" aria-label={g.title}>
-                  <p className="grpt gs-g">{g.title} · {g.hits.length}</p>
+                  <p className="grpt gs-g">{dots([g.title, ' · ', g.hits.length])}</p>
                   {g.hits.map((h) => { n += 1; const on = n === cur, i = n; return (
                     <a key={h.id} href={h.href} role="option" aria-selected={on} className={`li gs-i${on ? ' on' : ''}`} onMouseEnter={() => setCur(i)} onClick={() => go(h)}>
                       <IconTile icon={h.icon} /><div className="m"><span className="t">{marked(h.title, q)}</span>{h.sub ? <span className="mut">{marked(h.sub, q)}</span> : null}</div>

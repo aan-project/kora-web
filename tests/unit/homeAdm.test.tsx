@@ -15,7 +15,7 @@ describe('golden provenance', () => { it('oracle and no page errors', () => { ex
 // RL-10 (2026-12-08): the Branch Manager has two permissions fewer than the prototype's (17, not 19)
 describe('markup equals homeView()', () => {
   for (const c of golden.cases) {
-    it(`${c.name} [${c.fx.join('+')}] (${c.lang})`, () => { expect(canon(renderAdm(c.name, c.lang as 'en' | 'id', c.fx).replace(/\b16 (menus?)/g, '15 $1').replace(/ 17 (permissions|izin)/g, ' 19 $1'))).toBe(canon(c.html)); });   // FZ-09 (2026-12-02): the Administrator has one menu more (Rest period); the oracle counts 15
+    it(`${c.name} [${c.fx.join('+')}] (${c.lang})`, () => { expect(canon(renderAdm(c.name, c.lang as 'en' | 'id', c.fx).replace(/\b16 (menus?)/g, '15 $1').replace(/\b17 (permissions|izin)/g, '19 $1'))).toBe(canon(c.html)); });   // FZ-09 (2026-12-02): the Administrator has one menu more (Rest period); the oracle counts 15
   }
 });
 

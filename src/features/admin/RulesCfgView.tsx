@@ -1,5 +1,6 @@
 // Rules area, configuration pages (prototype rlCards / logPolicyGroup / placeholderView + pageHead): Scoring, Catalog, Detection, Log policy, Integration.
 // Presentational: the weights draft, the catalogue and the opportunities come from the page; edits go back through the handlers.
+import { DotText } from '../../design-system/components/DotText';
 import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
@@ -122,7 +123,7 @@ export function LogPolicyView() {
       <tr key={l}><td><span className="rw" style={{ flexWrap: 'nowrap', gap: 8 }}>{c ? <IconTile icon={LGCAT[c]![0]} intent={LGCAT[c]![1]} /> : <IconTile icon="do_not_disturb_on" intent="neutral" />}<span className="fw6">{t(l)}</span></span></td>
         <td style={{ whiteSpace: 'normal', minWidth: 240 }}>{t(x)}</td><td><Badge label={t(b[0])} {...badgeProps('fixed', b[0])} /></td></tr>))} />;
   const T2 = <div className="alog-mx"><Table minW={560} head={<><th>{t('lg.p.layer')}</th><th className="c">{t('lg.p.rmm')}</th><th className="c">{t('role.sup.name')}</th><th className="c">{t('role.adm.name')}</th></>}
-    rows={M.map((r) => <tr key={r[0]}><td>{t(r[0])}</td>{r.slice(1).map((x, i) => <td key={i} className="c">{x}</td>)}</tr>)} /><p className="mut">{t('lg.p.legend')}</p></div>;
+    rows={M.map((r) => <tr key={r[0]}><td>{t(r[0])}</td>{r.slice(1).map((x, i) => <td key={i} className="c">{x}</td>)}</tr>)} /><p className="mut"><DotText>{t('lg.p.legend')}</DotText></p></div>;
   return (
     <>
       <DetailLayout side="right" sideLast panel={

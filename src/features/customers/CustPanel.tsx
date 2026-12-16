@@ -1,5 +1,6 @@
 // The one customer panel used by Opportunity detail and Customer 360 (prototype CustPanel + CustId + QuickActs + custFields + custTabs + c3Field + ActRow + ViewAll).
 // Content is fixed: identity · contact quick actions · Profile / KYC & risk tabs · data as-of. Screens only pass state and the contact target.
+import { DotText } from '../../design-system/components/DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { DetailItem } from '../../design-system/components/DetailList';
@@ -35,8 +36,8 @@ export function CustId({ c, data, unavail, partial, link }: { c: Customer; data:
     <div className="c3id">
       <div className="c3av">{unavail ? '?' : initials(c.name)}{unavail ? null : <i className={`c3st ${c.status === 'inactive' ? 'off' : ''}`} title={t('cst.' + c.status)} />}</div>
       <h2>{!unavail && link ? <a className="c3nm" href={link}>{c.name}<Icon name="chevron_right" /></a> : unavail ? dash : c.name}</h2>
-      <span className="c3sub">{c.id} · {unavail || partial ? dash : c.seg}</span>
-      <p className="c3last"><i className={last && !unavail ? '' : 'off'} />{unavail ? dash : last ? fill(t('c3.lastN'), { d: agoLabel(last, lang) }) + (lastRow?.ch ? ' · ' + t('ch.' + lastRow.ch) : '') : t('sum.noeng')}</p>
+      <span className="c3sub"><DotText>{c.id} · {unavail || partial ? dash : c.seg}</DotText></span>
+      <p className="c3last"><i className={last && !unavail ? '' : 'off'} /><DotText>{unavail ? dash : last ? fill(t('c3.lastN'), { d: agoLabel(last, lang) }) + (lastRow?.ch ? ' · ' + t('ch.' + lastRow.ch) : '') : t('sum.noeng')}</DotText></p>
     </div>
   );
 }
@@ -101,7 +102,7 @@ export function ActRow({ a, kicker }: { a: Activity; kicker?: string }) {
   return (
     <div className="c3a">
       <span className={`ci i-${ov ? 'danger' : CHINT[a.ch] || 'info'}`}><Icon name={CHI[a.ch]!} /></span>
-      <span className="m">{kicker ? <span className="mut">{kicker}</span> : null}<span className="fw6">{aTitle(a, lang)}</span><span className={`mut${ov ? ' dn' : ''}`}>{dueLabel(a.due, lang)} · {a.at}{kicker ? ' · ' + t('ch.' + a.ch) : ''}</span></span>
+      <span className="m">{kicker ? <span className="mut">{kicker}</span> : null}<span className="fw6">{aTitle(a, lang)}</span><span className={`mut${ov ? ' dn' : ''}`}><DotText>{dueLabel(a.due, lang)} · {a.at}{kicker ? ' · ' + t('ch.' + a.ch) : ''}</DotText></span></span>
     </div>
   );
 }

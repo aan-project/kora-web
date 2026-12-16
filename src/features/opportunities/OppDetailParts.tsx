@@ -1,4 +1,5 @@
 // Building blocks of the opportunity detail (prototype odTakeBlock, odOpp, odDecisionBar, rxExplain, rxSummary, SIMPLE_TBL). Markup equals the prototype (golden: baseline/golden/opp-detail.json).
+import { DotText } from '../../design-system/components/DotText';
 import { DetailSummary } from '../../design-system/components/DetailLayout';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -50,7 +51,7 @@ export function OdOpp({ o, st, owner, acts, opps, side, noact, actView, take, on
   const { t, prefs } = usePrefs(), lang = prefs.lang, ty = TYI[o.type] || ['lightbulb', 'brand'], d = diff(o.due);
   const oi = opps.indexOf(o), list = noact ? [] : acts.filter((a) => a.oi === oi && a.state !== 'done').sort((x, y) => (x.due + x.at).localeCompare(y.due + y.at)), a = list[0];
   return (
-    <DetailSummary label={t('od.right')} icon={ty[0]} intent={ty[1]} iconTitle={t('type.' + o.type)} kicker={<>{o.id} · {t('type.' + o.type)}</>} title={oTitle(o, lang)}
+    <DetailSummary label={t('od.right')} icon={ty[0]} intent={ty[1]} iconTitle={t('type.' + o.type)} kicker={<><DotText>{o.id} · {t('type.' + o.type)}</DotText></>} title={oTitle(o, lang)}
       badges={<><PriBadge pri={o.pri} size="sm" /><StBadge st={st} size="sm" /><span className={`odue${d < 0 ? ' over' : ''}`}><Icon name="event" />{t('c3.due')} {dueLabel(o.due, lang)}</span></>} cta={take}
       facts={<>
         <DetailItem label={t('det.score')}><span className="rw" style={{ flexWrap: 'nowrap' }}>{o.score} <Meter v={o.score} /></span></DetailItem>
@@ -78,11 +79,11 @@ export function DecisionBar({ o, sel, acts, outs, opps, catalog, open, canTakeIt
     <div className={`odbar${open ? ' open' : ''}`} role="region" aria-label={t('rx.dec.title')}>
       {open ? (
         <div className="odbar-x">
-          {sel.snap.map((s, i) => <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{ttl(s)}{s.amt != null ? <> <span className="mut">· {rpv(s.amt, lang)}</span></> : null}</DetailRow>)}
+          {sel.snap.map((s, i) => <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{ttl(s)}{s.amt != null ? <> <span className="mut"><DotText>· {rpv(s.amt, lang)}</DotText></span></> : null}</DetailRow>)}
           <DetailRow label={t('rx.sel.by')}><UserName name={sel.by} /> · {dfmt(sel.at, lang)}</DetailRow>
           {a ? <DetailRow label={t('rx.sel.act')}>{a.id} · <AStBadge st={aBadge(a)} size="sm" /></DetailRow> : null}
           <DetailRow label={t('rx.exp')}>{exp} <Prov k="est" /></DetailRow>
-          <DetailRow label={t('rx.act')}>{out ? <><OutBadge k={out.key} size="sm" />{out.amt ? <> <span>{idr(out.amt, lang)}</span></> : null} <span className="mut">· {dfmt(out.date, lang)}</span></> : <span className="mut">{t('rx.act.none')}</span>}</DetailRow>
+          <DetailRow label={t('rx.act')}>{out ? <><OutBadge k={out.key} size="sm" />{out.amt ? <> <span>{idr(out.amt, lang)}</span></> : null} <span className="mut"><DotText>· {dfmt(out.date, lang)}</DotText></span></> : <span className="mut">{t('rx.act.none')}</span>}</DetailRow>
         </div>) : null}
       <div className="odbar-r">
         <span className="odbar-ic"><Icon name={icon} /></span>
@@ -105,16 +106,16 @@ export function RunSource({ o, canRule }: { o: Opportunity; canRule: boolean }) 
   return (
     <Card title={t('rn.src.t')} body={<>
       <p className="mut">{t(src.signals.some((g) => g.origin === 'external') ? 'xs.src.d' : 'rn.src.d')}</p>
-      <DetailRow label={t('rn.src.runL')}>{dfmt(src.date, lang)} <span className="mut">· {src.run}</span></DetailRow>
+      <DetailRow label={t('rn.src.runL')}>{dfmt(src.date, lang)} <span className="mut"><DotText>· {src.run}</DotText></span></DetailRow>
       {src.signals.map((g) => g.origin === 'external'
         ? <div className="sec" key={g.id} data-testid={'rn-sig-' + g.rule} data-origin="external">
-          <DetailRow label={t('xs.src.ext')}><XsSourceBadge source={g.source ?? ''} refId={g.ref ?? ''} /> <span className="mut">{g.code} · v{g.ver}</span></DetailRow>
+          <DetailRow label={t('xs.src.ext')}><XsSourceBadge source={g.source ?? ''} refId={g.ref ?? ''} /> <span className="mut"><DotText>{g.code} · v{g.ver}</DotText></span></DetailRow>
           <DetailRow label={t('rn.src.sev')}><PriBadge pri={g.sev} /></DetailRow>
           <DetailRow label={t('rn.src.why')}>{g.why}</DetailRow>
           <p className="mut">{fill(t('xs.src.note'), { s: g.source ?? '' })}</p>
         </div>
         : <div className="sec" key={g.id} data-testid={'rn-sig-' + g.rule}>
-        <DetailRow label={t('rn.src.rule')}>{canRule ? <a className="srlk" href={'#/rules/' + g.rule}>{g.name}</a> : g.name} <span className="mut">{g.rule} · v{g.ver}</span></DetailRow>
+        <DetailRow label={t('rn.src.rule')}>{canRule ? <a className="srlk" href={'#/rules/' + g.rule}>{g.name}</a> : g.name} <span className="mut"><DotText>{g.rule} · v{g.ver}</DotText></span></DetailRow>
         <DetailRow label={t('rn.src.sev')}><PriBadge pri={g.sev} /></DetailRow>
         <DetailRow label={t('rn.src.why')}>{srWhy({ why: g.why }, g.ent ? { ...src.F, '~ev': entWhyF(g.ent as never) } : src.F, false, lang)}</DetailRow>
         {g.ent ? <EntEvidence ev={g.ent as never} /> : null}
@@ -147,7 +148,7 @@ export function RxSummary({ o, x, nosignal, source, onRetry, onHeal }: RxSummary
     inactivity: [[t('m.days'), String(o.b), 'der'], [t('rx.s.cash'), idr(x.base, lang), 'der']], retention: [[t('m.chg'), '-' + o.b + '%', 'der'], [t('rx.s.hold'), o.product, 'der']],
     campaign: [[t('m.camp'), o.product, 'demo'], [t('rx.s.camp'), dfmt(o.expiry, lang), 'demo']],
   };
-  const src = source ? (x.stale ? <>{fill(t('rx.s.srcV'), { a: k.acct, d: dfmt(dAdd(-7), lang) })}{tag('miss')}</> : <>{fill(t('rx.s.srcV'), { a: k.acct, d: dfmt(k.asof, lang) })}{tag('ver')}</>) : <span className="mut">{t('rx.s.srcR')}</span>;
+  const src = source ? (x.stale ? <><DotText>{fill(t('rx.s.srcV'), { a: k.acct, d: dfmt(dAdd(-7), lang) })}{tag('miss')}</DotText></> : <><DotText>{fill(t('rx.s.srcV'), { a: k.acct, d: dfmt(k.asof, lang) })}{tag('ver')}</DotText></>) : <span className="mut">{t('rx.s.srcR')}</span>;
   const ev = nosignal ? <ErrorState size="sm" icon="error_outline" title={t('err.error.t')} desc={t('err.error.d')} cta={<RetryButton onClick={onRetry} />} />
     : <ul className="ev">{[1, 2, 3].map((i) => <li key={i}><Icon name="check_circle" /><span>{fill(t(nk(o, 'ev.' + o.type + '.' + i)), P)}</span></li>)}</ul>;
   return (

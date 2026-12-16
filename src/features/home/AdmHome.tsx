@@ -1,4 +1,5 @@
 // Admin Home (prototype admHome / admRail): hero with the setup checklist -> KPIs -> roles / configuration -> catalogue -> data quality / sources.
+import { DotText } from '../../design-system/components/DotText';
 import type { MouseEventHandler } from 'react';
 import type { ChartCtor } from '../../design-system/adapters/chartTypes';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -60,7 +61,7 @@ export function AdmHome({ name, hour, lang, dateLabel, inputs, data: S, flags, r
   const roles = <Card title={t('hr.adm.roles')} flush actions={<LinkButton label={t('ah.manage')} href="#/users" type="link" size="sm" iconRight="arrow_forward" />} body={<>{ROLE_KEYS.map((k) => {
     const us = users.filter((u) => u[1] === k), ac = us.filter((u) => u[3] !== 'inactive').length;
     return (
-      <div className="li" key={k}><IconTile icon={ROLES[k].icon} /><div className="m"><span className="t">{t('role.' + k + '.label')}</span><span className="mut">{fill(t('hr.adm.roleLine'), { n: ROLES[k].nav.length, p: ROLES[k].perms.length, s: t('scope.' + ROLES[k].scope) })}</span><Meter v={Math.round(us.length / mxU * 100)} /></div>
+      <div className="li" key={k}><IconTile icon={ROLES[k].icon} /><div className="m"><span className="t">{t('role.' + k + '.label')}</span><span className="mut"><DotText>{fill(t('hr.adm.roleLine'), { n: ROLES[k].nav.length, p: ROLES[k].perms.length, s: t('scope.' + ROLES[k].scope) })}</DotText></span><Meter v={Math.round(us.length / mxU * 100)} /></div>
         <div className="x"><span className="fw6">{us.length}</span><span className="mut">{fill(t('hr.adm.act'), { n: ac })}</span></div></div>
     );
   })}</>} />;
@@ -69,7 +70,7 @@ export function AdmHome({ name, hour, lang, dateLabel, inputs, data: S, flags, r
     <DetailRow label={t('adm.name')}>{brand.appName}</DetailRow><DetailRow label={t('adm.color')}>{sw(brand.primary)}</DetailRow><DetailRow label={t('adm.secondary')}>{sw(brand.secondary)}</DetailRow><DetailRow label={t('adm.logoL')}>{st(brand.logoLight, dflt.logoLight)}</DetailRow><DetailRow label={t('adm.logoD')}>{st(brand.logoDark, dflt.logoDark)}</DetailRow>
     <DetailRow label={t('adm.fav')}>{st(brand.favicon, dflt.favicon)}</DetailRow><DetailRow label={t('adm.fontFam')}>{brand.font}</DetailRow><DetailRow label={t('adm.dmode')}>{t('prefs.' + brand.defaultMode)}</DetailRow><DetailRow label={t('adm.dlang')}>{brand.defaultLang === 'id' ? 'Bahasa Indonesia' : 'English'}</DetailRow></>} />;
   const catRows = catalog.map((p) => (
-    <tr key={p.code}><td><div>{pName(p, lang)}</div><div className="mut">{p.code} · {p.pf}</div></td><td className="num">{p.risk ? p.risk : '—'}</td><td className="num">{'rate' in p && p.rate != null ? p.rate + '%' : '—'}</td><td><Badge label={t(p.avail ? 'hr.adm.av' : 'hr.adm.na')} {...badgeProps('fixed', p.avail ? 'hr.adm.av' : 'hr.adm.na')} /></td></tr>
+    <tr key={p.code}><td><div>{pName(p, lang)}</div><div className="mut"><DotText>{p.code} · {p.pf}</DotText></div></td><td className="num">{p.risk ? p.risk : '—'}</td><td className="num">{'rate' in p && p.rate != null ? p.rate + '%' : '—'}</td><td><Badge label={t(p.avail ? 'hr.adm.av' : 'hr.adm.na')} {...badgeProps('fixed', p.avail ? 'hr.adm.av' : 'hr.adm.na')} /></td></tr>
   ));
   const cat = <Card title={t('hr.adm.cat')} actions={<LinkButton label={t('hr.adm.rules')} href="#/catalog" type="link" size="sm" iconRight="arrow_forward" />} body={<><p className="mut">{t('hr.adm.catQ')}</p>
     <Table minW={520} head={<><th>{t('hr.adm.prod')}</th><th className="num">{t('hr.adm.risk')}</th><th className="num">{t('hr.adm.rate')}</th><th>{t('tbl.status')}</th></>} rows={catRows} /></>} />;
@@ -79,7 +80,7 @@ export function AdmHome({ name, hour, lang, dateLabel, inputs, data: S, flags, r
     [t('ah.outs'), S.OUTS.length, fill(t('ah.conv'), { n: S.OUTS.filter((o) => o.key === 'converted').length })], [t('ah.tx'), tx.length, fill(t('ah.failed'), { f: q.fl, p: q.pd })],
   ];
   const dq = <Card title={t('ah.dq')} body={<><Table minW={360} head={<><th>{t('ah.ent')}</th><th className="num">{t('ah.rec')}</th><th>{t('ah.ind')}</th></>}
-    rows={dqRows.map((r, i) => <tr key={i}><td>{r[0]}</td><td className="num">{r[1]}</td><td>{r[2]}</td></tr>)} /></>} />;
+    rows={dqRows.map((r, i) => <tr key={i}><td>{r[0]}</td><td className="num">{r[1]}</td><td><DotText>{r[2]}</DotText></td></tr>)} /></>} />;
   const srcs = ['WMS', 'CRM', 'Core Banking', 'Transaction System', 'Customer Master', 'Digital Channel'];
   const src = <Card title={t('ah.src')} flush actions={<Badge label={t('ph.badge')} {...badgeProps('fixed', 'ph.badge')} />} body={<>{srcs.map((x) => <div className="li" key={x}><IconTile icon="hub" /><div className="m"><span className="t">{x}</span><span className="mut">{t('int.planned')}</span></div><Badge label={t('int.nc')} {...badgeProps('fixed', 'int.nc')} /></div>)}
     <div className="li"><LinkButton label={t('ah.srcBtn')} href="#/integration" type="link" size="sm" iconRight="arrow_forward" /></div></>} />;

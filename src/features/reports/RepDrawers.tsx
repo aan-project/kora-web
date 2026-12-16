@@ -1,4 +1,5 @@
 // Reports: the page Configure a report (prototype repCfgDrawer; a page since DS 2.66, rule DK-01) at #/reports/configure, and the drawers of the saved configurations and the generated-files history (repCfgsDrawer, repRunsDrawer: read-only lists, DK-10).
+import { DotText } from '../../design-system/components/DotText';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
@@ -81,7 +82,7 @@ function CfgRow({ env, c, A }: { env: PerfEnv; c: RepCfg; A: RepListActions }) {
   const st = I.ref ? <Badge label={t('rp.cfgBad')} {...badgeProps('fixed', 'rp.cfgBad')} /> : I.scope ? <Badge label={t('rp.cfgScope')} {...badgeProps('fixed', 'rp.cfgScope')} /> : <Badge label={t('rp.cfgOk')} {...badgeProps('fixed', 'rp.cfgOk')} />;
   return (
     <div className="li rpli"><IconTile icon="bookmark_border" />
-      <div className="m"><span className="t">{c.name || c.id} {st}</span><span className="mut">{c.id} · {t('pm.pre.' + c.preset)} · {scopeLbl(env, c)} · {c.created ? dfmt(c.created, env.lang) : '—'}</span>
+      <div className="m"><span className="t">{c.name || c.id} {st}</span><span className="mut"><DotText>{c.id} · {t('pm.pre.' + c.preset)} · {scopeLbl(env, c)} · {c.created ? dfmt(c.created, env.lang) : '—'}</DotText></span>
         {I.ref ? <span className="mut" style={{ whiteSpace: 'normal' }}>{I.ref.join('; ')}</span> : null}</div>
       <div className="x"><Button label={t('rp.use')} type="transparent" size="sm" onClick={() => A.onUse(c.id)} />{c.sim ? null : <Button label={t('rp.del')} type="transparent" intent="danger" size="sm" onClick={() => A.onDel(c.id)} />}</div>
     </div>);
@@ -90,7 +91,7 @@ function RunRow({ r }: { r: RepRun }) {
   const { t } = usePrefs();
   return (
     <div className="li rpli"><IconTile icon={r.fmt === 'xlsx' ? 'grid_on' : r.fmt === 'json' ? 'data_object' : 'picture_as_pdf'} />
-      <div className="m"><span className="t">{r.file} <Badge label={t('rp.st.' + r.status)} {...badgeProps('fixed', 'rp.st.' + r.status)} /></span><span className="mut">{r.id} · {r.period} · {r.scope}</span><span className="mut">{r.by} · {r.created} · {t('rp.notStored')}</span></div>
+      <div className="m"><span className="t">{r.file} <Badge label={t('rp.st.' + r.status)} {...badgeProps('fixed', 'rp.st.' + r.status)} /></span><span className="mut"><DotText>{r.id} · {r.period} · {r.scope}</DotText></span><span className="mut"><DotText>{r.by} · {r.created} · {t('rp.notStored')}</DotText></span></div>
     </div>);
 }
 export function RepCfgsDrawer({ env, cfgs, actions: A }: { env: PerfEnv; cfgs: readonly RepCfg[]; actions: RepListActions }) {

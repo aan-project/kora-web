@@ -28,7 +28,7 @@ export function BriefDrawer({ ctx, cid, oid, what, rm, onClose, onLog, onSent }:
   const [subject, setSubject] = useState(fill(t('bf.d.subj'), { c: cu?.name ?? cid, d: dfmt(ctx.today, l) })), [body, setBody] = useState(''), [touched, setTouched] = useState(false), [busy, setBusy] = useState(false), [err, setErr] = useState(false);
   const [done, setDone] = useState<{ n: number; to: string[]; mail?: BriefMail } | null>(null);
   const mail = via === 'email', noStmt = what !== 'opp' && !statementOf(cid, ctx), bad = mail && (!to.length || !subject.trim());
-  const toSug = (r: Rcp): TagSuggestion => ({ id: r.id, label: r.name, sub: r.email, tag: t('ex.h.tag.staff'), group: t('ex.h.grp.staff') });
+  const toSug = (r: Rcp): TagSuggestion => ({ id: r.id, label: r.name, sub: r.email, tag: t('ex.h.tag.staff'), group: t('ex.h.grp.staff'), picture: true });
   const known = new Map([...dir, ...to].map((r) => [r.id, r] as const));
   const run = async () => {
     setTouched(true); if (busy || bad || logo === undefined) return; setBusy(true); setErr(false);

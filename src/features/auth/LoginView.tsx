@@ -1,5 +1,7 @@
 // Login screen (prototype loginView() + login()/lgTick/act cases demo, lgacct, lgforget, lgforgot, loginretry, pw, theme, lang).
 // Uses the prototype's class names so the migrated CSS applies. The brand logo comes from Branding (LogoOnBrand). Prototype demonstration only.
+import { DotText } from '../../design-system/components/DotText';
+import { Avatar } from '../../design-system/components/Avatar';
 import { LogoOnBrand, useLogo } from '../../design-system/components/Logo';
 import { QaButton } from '../../scenarios/QaPanel';
 import { useScenarioOptional } from '../../scenarios/ScenarioProvider';
@@ -19,7 +21,6 @@ import { lgDev } from '../../domain/log';
 import { useLogOptional } from '../log/LogProvider';
 
 const fill = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k: string) => String(v[k] ?? ''));
-const initials = (n: string) => String(n || '?').split(' ').filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 const readLock = () => Number(readJSON<unknown>('lglock', 0, 'session')) || 0;
 
 /** Two demo accounts can share a role (Andi Wijaya and Maya Putri are RMs): the second and later ones are told apart by the first name, and keep a test id of their own. */
@@ -122,7 +123,7 @@ export function LoginView() {
             {lock > 0 && <Alert intent="warning" text={fill(t('lg.cool'), { s: lock })} />}
             {err && <Alert intent="danger" text={err} extra={errRetry ? <Button label={t('state.retry')} type="transparent" intent="neutral" size="sm" testid="retry" onClick={() => submit(showChip ? remU : u, pw, rem)} /> : null} />}
             {showChip && (
-              <div className="lgme"><span className="hav" aria-hidden="true">{initials(remA ? remA.name : remU)}</span>
+              <div className="lgme"><Avatar name={remA ? remA.name : remU} variant={remA ? 'picture' : 'initials'} />
                 <span className="m"><span className="fw6">{t('lg.welcome')}{remA ? ', ' + remA.name.split(' ')[0] : ''}</span><span className="mut">{remU}</span></span>
                 <Button label={t('lg.notYou')} type="link" size="sm" testid="forget" onClick={() => { removeKey('rem', 'local'); setRemU(''); setU(''); setRem(false); setEdit(true); }} /></div>
             )}
@@ -151,7 +152,7 @@ export function LoginView() {
           <div className="lg-demo"><span className="mut">{t('lg.demoOther')}</span>
             {LG_ACCTS.map((a, i) => <span key={a[0]}>{i > 0 && <span className="mut">·</span>}<Button label={t('role.' + a[2] + '.name') + (dup(a) ? ' (' + a[1].split(' ')[0] + ')' : '')} type="link" size="sm" title={a[0] + '@kora-demo.id'} testid={'acct-' + (first(a) ? a[2] : a[0])} onClick={() => setDemo(a[0] + '@kora-demo.id')} /></span>)}
             <span className="mut">{fill(t('lg.demoPw'), { p: DEMO_PW })}</span></div>
-          <p className="lg-foot mut"><Icon name="verified_user" />{t('lg.foot')}</p>
+          <p className="lg-foot mut"><Icon name="verified_user" /><DotText>{t('lg.foot')}</DotText></p>
         </div>
       </section>
     </div>

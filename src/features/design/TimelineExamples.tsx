@@ -1,5 +1,6 @@
 // Design page › Activity log: the static variant of LogList (the Activity log of a Signal rule), the ProfileCard (internal user and customer) and the user / customer name triggers
 // (rules AL-01 to AL-05, PC-01 to PC-05, UN-01 and UN-02). Live examples of the real components with fixed sample data.
+import { DotText } from '../../design-system/components/DotText';
 import { Badge } from '../../design-system/components/Badge';
 import { Button } from '../../design-system/components/Button';
 import { ProfileCard, ProfileCardBody, type ProfileCardData } from '../../design-system/components/ProfileCard';
@@ -11,10 +12,10 @@ import { badgeProps } from '../../domain/badgeIcons';
 
 const E = (id: string, ts: string, u: string, r: string, a: string, cat: string): LogEntry => ({ id, ts, u, r, cat, a, o: null, m: null, d: null, ok: null, scr: '', dev: '', ip: '' });
 const ON = <Badge label="Active" {...badgeProps('personStatus', 'active')} />;
-const STAFF_ADMIN: ProfileCardData = { name: 'Andi Wijaya', subtitle: 'Senior Relationship Manager', rows: [['NIK', '3174011505900001'], ['Role', 'Relationship Manager'], ['Branch', 'Jakarta Selatan'], ['Team', 'TEAM-JKT-01'], ['Status', ON]] };
+const STAFF_ADMIN: ProfileCardData = { picture: true, name: 'Andi Wijaya', subtitle: 'Senior Relationship Manager', rows: [['NIK', '3174011505900001'], ['Role', 'Relationship Manager'], ['Branch', 'Jakarta Selatan'], ['Team', 'TEAM-JKT-01'], ['Status', ON]] };
 const CERT = (title: string, sub: string, on: boolean, until: string) => ({ icon: 'workspace_premium', title, sub, rows: [['Status', <Badge key="s" label={on ? 'Active' : 'Expired'} {...badgeProps('fixed', on ? 'pc.cert.on' : 'pc.cert.off')} />], ['Valid until', until]] as const });
-const STAFF_RM: ProfileCardData = { ...STAFF_ADMIN, side: { title: 'Certifications', items: [CERT('WAPERD', 'Mutual fund agent', true, '31 Dec 2027'), CERT('SBN', 'Government bond seller', false, '31 Dec 2025'), CERT('AAJI', 'Insurance agent', true, '31 Dec 2027')] } };
-const STAFF_BASIC: ProfileCardData = { name: 'Maya Putri', subtitle: 'Relationship Manager', rows: [['Role', 'Relationship Manager']] };
+const STAFF_RM: ProfileCardData = { picture: true, ...STAFF_ADMIN, side: { title: 'Certifications', items: [CERT('WAPERD', 'Mutual fund agent', true, '31 Dec 2027'), CERT('SBN', 'Government bond seller', false, '31 Dec 2025'), CERT('AAJI', 'Insurance agent', true, '31 Dec 2027')] } };
+const STAFF_BASIC: ProfileCardData = { picture: true, name: 'Maya Putri', subtitle: 'Relationship Manager', rows: [['Role', 'Relationship Manager']] };
 const CUSTOMER: ProfileCardData = { name: 'Budi Santoso', subtitle: 'Priority', rows: [['NIK', '3173••••••••8920'], ['Customer ID', 'CUS-0001'], ['Status', ON], ['AUM', 'Rp4.8B'], ['Risk profile', 'Moderate'], ['RM', 'Andi Wijaya']], action: { label: 'View Detail', href: '#/customers/CUS-0001' } };
 const CUSTOMER_LIMITED: ProfileCardData = { name: 'Budi Santoso', subtitle: 'Priority' };
 const SYS: ProfileCardData = { name: '', system: true };
@@ -31,7 +32,7 @@ export function TimelineExamples() {
   return (
     <>
       <DsH>{B('Activity log of an object (LogList, static rows)', 'Log aktivitas sebuah objek (LogList, baris statis)')}</DsH>
-      <p className="mut">{B('The Activity log tab of the Signal rule detail uses the History list item: time · avatar · actor and action · category and note. The rows are not buttons (a rule event has no detail drawer), so the actor can be a profile-card trigger, and a link such as "View version" can sit in the row. The time column is empty for an event without a time (seed events); a time is never invented.', 'Tab Log aktivitas pada detail Signal rule memakai item list History: jam · avatar · pelaku dan aksi · kategori dan catatan. Barisnya bukan tombol (peristiwa rule tidak punya drawer detail), sehingga pelaku bisa menjadi pemicu kartu profil, dan tautan seperti "Lihat versi" bisa ada di baris. Kolom jam kosong untuk peristiwa tanpa jam (seed); jam tidak pernah dikarang.')}</p>
+      <p className="mut"><DotText>{B('The Activity log tab of the Signal rule detail uses the History list item: time · avatar · actor and action · category and note. The rows are not buttons (a rule event has no detail drawer), so the actor can be a profile-card trigger, and a link such as "View version" can sit in the row. The time column is empty for an event without a time (seed events); a time is never invented.', 'Tab Log aktivitas pada detail Signal rule memakai item list History: jam · avatar · pelaku dan aksi · kategori dan catatan. Barisnya bukan tombol (peristiwa rule tidak punya drawer detail), sehingga pelaku bisa menjadi pemicu kartu profil, dan tautan seperti "Lihat versi" bisa ada di baris. Kolom jam kosong untuk peristiwa tanpa jam (seed); jam tidak pernah dikarang.')}</DotText></p>
       <DsDemo label={B('Static rows with and without a time, a note, a system actor and a link', 'Baris statis dengan dan tanpa jam, catatan, aktor sistem, dan tautan') + ' · LogList rows="static"'}>
         <div className="card alog-card" style={sty('width:100%;max-width:640px')}>
           <LogList entries={entries} who rows="static" env={{ opps: [], acts: [], customers: [] }}
@@ -72,13 +73,13 @@ export function QuickViewExamples() {
       <DsH>{B('Names that open a card: user, customer, company and product (rules UN-01, UN-02 and UN-03)', 'Nama yang membuka kartu: user, customer, company, dan produk (aturan UN-01, UN-02, dan UN-03)')}</DsH>
       <DsDemo label={B('Names in a cell and in a sentence; hover, focus or tap, no underline', 'Nama di sel dan di kalimat; hover, fokus, atau ketuk, tanpa garis bawah') + ' · UserName · CustomerName'}>
         <div style={sty('display:flex;flex-direction:column;gap:12px;align-items:flex-start')}>
-          <span><UserName name="Andi Wijaya" /> · <UserName name="Yohanes Setiawan" /> · <CustomerName name="Budi Santoso" /></span>
+          <span><DotText><UserName name="Andi Wijaya" /> · <UserName name="Yohanes Setiawan" /> · <CustomerName name="Budi Santoso" /></DotText></span>
           <span>{fillUsers(B('Last edited by {n} on {d}.', 'Terakhir diubah oleh {n} pada {d}.'), { n: <UserName name="Yohanes Setiawan" />, d: '03 Oct 2026' })}</span>
         </div>
       </DsDemo>
       <DsDemo label={B('Product names in a cell and in a sentence: the same quick view on hover (rule UN-03)', 'Nama produk di sel dan di kalimat: quick view yang sama saat hover (aturan UN-03)') + ' · ProductName'}>
         <div style={sty('display:flex;flex-direction:column;gap:12px;align-items:flex-start')}>
-          <span><ProductName code="RDPT-D02" /> · <ProductName code="RDPU-D01" /></span>
+          <span><DotText><ProductName code="RDPT-D02" /> · <ProductName code="RDPU-D01" /></DotText></span>
           <span>{fillUsers(B('Recommended: {p}.', 'Direkomendasikan: {p}.'), { p: <ProductName code="SBR-D25" /> })}</span>
         </div>
       </DsDemo>

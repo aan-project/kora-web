@@ -1,5 +1,6 @@
 // DayTimeline (DS 2.171, rules SM-03, owner permission 2026-11-24): one day as a vertical time axis with the activities as blocks, so the user sees what is free before choosing a time.
 // Blocks that overlap are drawn side by side (never on top of each other). Pure display: the page decides the blocks and their tone (busy = of the RM, customer = of the same customer, new = the one being planned, conflict = a block that overlaps the new one).
+import { dots } from './DotText';
 import { fromMin } from '../../domain/schedule/schedule';
 import { HOUR, lanes } from '../../domain/schedule/lanes';
 
@@ -14,7 +15,7 @@ export function DayTimeline({ blocks, from = 7 * 60, to = 19 * 60, label }: DayT
         {hours.map((h) => <div key={h} className="dtl-h" style={{ top: px(h) }} aria-hidden="true"><span>{fromMin(h)}</span></div>)}
         {blocks.map((b) => {
           const l = ln.get(b.id) ?? { lane: 0, n: 1 }, w = 100 / l.n, tm = fromMin(b.start) + '–' + fromMin(b.end);
-          return <div key={b.id} className={`dtl-b dtl-${b.tone}`} title={b.title + ' · ' + tm} style={{ top: px(b.start), height: Math.max(px(b.end) - px(b.start), 20), left: `${l.lane * w}%`, width: `${w}%` }}><span className="fw6">{b.title}</span><span className="dtl-t">{tm}</span></div>;
+          return <div key={b.id} className={`dtl-b dtl-${b.tone}`} title={b.title + ' · ' + tm} style={{ top: px(b.start), height: Math.max(px(b.end) - px(b.start), 20), left: `${l.lane * w}%`, width: `${w}%` }}><span className="fw6">{dots(b.title)}</span><span className="dtl-t">{tm}</span></div>;
         })}
       </div>
     </div>);

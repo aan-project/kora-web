@@ -1,4 +1,5 @@
 // The purchase details of "Customer agreed" in the Activity outcome drawer (rules XR-03, XR-04, XR-05): the fields of the category come from the schema (domain/execution/schema.ts), never from this file.
+import { DotText } from '../../design-system/components/DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -72,10 +73,10 @@ export function XrForm({ O, kit, onChange }: XrFormProps) {
       {cat ? <>
         <GroupTitle text={t('xr.det') + ' · ' + t('pd.cat.' + cat)} />
         {[...formFields(cat)].sort((a, b) => Number(b.k === 'order') - Number(a.k === 'order')).filter((f) => fieldShown(f, O.xf)).map(field)}   {/* rule XR-18: the order type comes first, the product depends on it */}
-        {code ? <p className="mut">{rk === 'exp' ? fill(t('xr.risk.exp'), { p: t('risk.' + kit.profile.level), d: dfmt(kit.profile.valid, lang) }) : fill(t('xr.risk.ok'), { p: t('risk.' + kit.profile.level), d: dfmt(kit.profile.valid, lang), m: t(rk === 'high' ? 'xr.risk.no' : 'xr.risk.yes') })}</p> : null}
+        {code ? <p className="mut"><DotText>{rk === 'exp' ? fill(t('xr.risk.exp'), { p: t('risk.' + kit.profile.level), d: dfmt(kit.profile.valid, lang) }) : fill(t('xr.risk.ok'), { p: t('risk.' + kit.profile.level), d: dfmt(kit.profile.valid, lang), m: t(rk === 'high' ? 'xr.risk.no' : 'xr.risk.yes') })}</DotText></p> : null}
         {sh && rk ? <Alert intent="warning" text={fill(t(rk === 'exp' ? 'xr.err.rpExp' : 'xr.err.rpHigh'), { d: dfmt(kit.profile.valid, lang) })} /> : null}
         <GroupTitle text={t('xr.exec')} />
-        <div className="sec"><span className="fw6">{t('xr.sendTo')}</span><div className="pv box">{route && route.email.trim() ? fill(t('xr.sendWho'), { team: route.team }) : t('xr.noRoute')}</div><p className="mut">{t('xr.sendNote')}</p></div>
+        <div className="sec"><span className="fw6">{t('xr.sendTo')}</span><div className="pv box"><DotText>{route && route.email.trim() ? fill(t('xr.sendWho'), { team: route.team }) : t('xr.noRoute')}</DotText></div><p className="mut">{t('xr.sendNote')}</p></div>
       </> : null}
     </>);
 }

@@ -1,4 +1,5 @@
 // The Signal-rules drawers: the result drawer "View result" (prototype srResBase / srResTree / srResDrawer) (the governance drawer is gone with the maker-checker, rule RL-02). Presentational.
+import { DotText } from '../../design-system/components/DotText';
 import { trendCls } from '../../domain/widgets';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -138,7 +139,7 @@ function srResParts({ B, X, ctx, env, inScope, deny, actions: A, inDrawer }: SrR
   if (ev.srcs?.stale.length) nt.push(['warn', fill(t('sr.res.srcstale'), { s: ev.srcs.stale.join(', ') })]);
   if (ev.nDef) nt.push(['warn', fill(t('sr.res.cap'), { n: ev.nDef, c: R.g.cap })]);
   if (R.rc) rcAmountWarn(R.rc.items, srRcBases(R, ev.all.filter((x) => x.st === 'match'), d), env.catalog).forEach((w) => nt.push(['warn', fill(t('rc.warn.amt'), { i: w.index + 1, c: w.code, n: w.n, of: w.of, p: w.pct, b: t('rc.basis.' + w.basis), a: t('rc.basis.' + w.alt) })]));
-  const entSum = ev.ent ? <p className="mut" data-testid="sr-ent-sum">{fill(t('sr.res.ent.sum'), { e: ev.ent.evaluated, m: ev.ent.matched, n: ev.ent.nomatch, u: ev.ent.ne })}</p> : null;   // rule UI-07
+  const entSum = ev.ent ? <p className="mut" data-testid="sr-ent-sum"><DotText>{fill(t('sr.res.ent.sum'), { e: ev.ent.evaluated, m: ev.ent.matched, n: ev.ent.nomatch, u: ev.ent.ne })}</DotText></p> : null;   // rule UI-07
   const al = nt.length ? <section className="rsn"><h3 className="drl">{t('sr.res.nt')}</h3><ul className="dra">{nt.map(([l, x], i) => <li className={l} key={i}><Icon name={l === 'warn' ? 'warning_amber' : 'info'} /><span>{x}</span></li>)}</ul></section> : null;
   const tabs = <DrawerTabs items={[['match', t('sr.res.tM'), ev.matched], ['nomatch', t('sr.res.tN'), ev.nomatch], ['ne', t('sr.res.tU'), ev.ne]]} active={tab} onChange={A.onTab} />;
   const q = (X.q || '').trim().toLowerCase(), fl = X.filt || '';
@@ -166,7 +167,7 @@ function srResParts({ B, X, ctx, env, inScope, deny, actions: A, inDrawer }: SrR
     rows={<>{part.map((x) => {   // rule DT-12: one row per customer; the button More information opens the drawer with why, the best recommendation and the rules met
       const cid = (x.c as any).id as string, id = x.ent ? cid + ':' + x.ent.id : cid, c = x.c as any;
       return <tr key={id} data-srx={id}>
-        <td><span className="fw6"><CustomerName name={c.name} id={cid} /></span>{x.ent ? <div className="mut" data-testid="sr-ent-inst">{t('sr.sc.k.' + x.ent.kind) + ' ' + x.ent.id.replace(/-/g, '\u2011')}</div> : null}<div className="mut">{cid + ' · '}<UserName name={c.rm} /></div></td>
+        <td><span className="fw6"><CustomerName name={c.name} id={cid} /></span>{x.ent ? <div className="mut" data-testid="sr-ent-inst">{t('sr.sc.k.' + x.ent.kind) + ' ' + x.ent.id.replace(/-/g, '\u2011')}</div> : null}<div className="mut"><DotText>{cid + ' · '}<UserName name={c.rm} /></DotText></div></td>
         <td>{c.seg}</td><td>{riskLabel(c.risk, lang)}</td>
         <td>{stB(x)}</td>
         <td className="fr"><Button label={t('sr.res.more')} type="transparent" size={tsz} onClick={() => A.onInfo?.(id)} /></td>

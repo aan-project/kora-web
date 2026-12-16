@@ -1,5 +1,6 @@
 // Customer 360 tab bodies (prototype ovTab, pfTab, prTab, rkTab, enTab, sgTab, holdTable, CChart, tabState). Presentational: the page passes the records, flags and actions.
 // Markup equals the prototype (golden: baseline/golden/cust360tabs.json); the chart container is an ApexChart adapter, so the library is created in an effect.
+import { DotText } from '../../design-system/components/DotText';
 import { useLoadMore } from '../shared/useLoadMore';
 import { useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -126,7 +127,7 @@ export function OverviewTab({ x }: { x: TabCtx }) {
       <TrendChart x={x} fail={flags.chart} title={t('ov.trend')} />
       <Card title={t('c3.recent')} flush={eg.length > 0} actions={eg.length ? <Button label={t('home.viewAll')} type="link" size="sm" onClick={() => x.onTab('engagement')} /> : undefined}
         body={eg.length ? eg.map((e, i) => (
-          <div className="c3e" key={i}><span className="ci"><Icon name={CHI[e.ch]!} /></span><span className="m"><span className="fw6">{e.act}</span><span className="mut">{t('ch.' + e.ch)} · {agoLabel(e.date, lang)}</span></span>{e.out ? <OutBadge k={e.out} size="sm" /> : null}</div>))
+          <div className="c3e" key={i}><span className="ci"><Icon name={CHI[e.ch]!} /></span><span className="m"><span className="fw6">{e.act}</span><span className="mut"><DotText>{t('ch.' + e.ch)} · {agoLabel(e.date, lang)}</DotText></span></span>{e.out ? <OutBadge k={e.out} size="sm" /> : null}</div>))
           : <EmptyState size="sm" icon="forum" title={t('en.none')} desc={t('en.noneD')} />} />
       {/* RS-06 to RS-08: what the recorded outcomes say about how and when to contact him; structured fields only, a suggestion and not a rating */}
       <Card title={t('rs.title')} actions={off || shows ? <Button label={t(off ? 'rs.turnOn' : 'rs.turnOff')} type="link" size="sm" onClick={flip} /> : undefined} body={<>
@@ -173,7 +174,7 @@ export function ProductsTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; onT
     <>
       {PRODUCT_CATS.filter((k) => heldIn(held, k).length).map((k) => {
         const l = heldIn(held, k), sum = worth(l);
-        return <Card key={k} title={t('pd.cat.' + k)} actions={<span className="mut">{fill(t('pr.catSum'), { n: l.length, v: moneyCompact(sum, lang), p: Math.round(sum / (c.aum * 1e9) * 100) })}</span>} body={<HoldTable c={c} rows={l.map((h) => ({ k: h.code, value: h.value, h }))} cat={k} lang={lang} />} />;
+        return <Card key={k} title={t('pd.cat.' + k)} actions={<span className="mut"><DotText>{fill(t('pr.catSum'), { n: l.length, v: moneyCompact(sum, lang), p: Math.round(sum / (c.aum * 1e9) * 100) })}</DotText></span>} body={<HoldTable c={c} rows={l.map((h) => ({ k: h.code, value: h.value, h }))} cat={k} lang={lang} />} />;
       })}
     </>);
 }
@@ -216,7 +217,7 @@ export function EngagementTab({ x, st, onTabRetry }: { x: TabCtx; st: TabLoad; o
 export function RxMini({ o, env }: { o: SeedData['OPPS'][number]; env: RxEnv }) {
   const { t } = usePrefs(), R = rxFor(o, env), top = R.ranked[0];
   return top
-    ? <span className="rw" style={{ flexWrap: 'nowrap' }}>{top.score == null ? null : <Stars n={top.stars} sm />}<span className="mut">{fill(t('rx.mini'), { n: R.ranked.length, t: rxTitle(top, env.opps, env.catalog, env.lang) })}</span></span>
+    ? <span className="rw" style={{ flexWrap: 'nowrap' }}>{top.score == null ? null : <Stars n={top.stars} sm />}<span className="mut"><DotText>{fill(t('rx.mini'), { n: R.ranked.length, t: rxTitle(top, env.opps, env.catalog, env.lang) })}</DotText></span></span>
     : <span className="mut">{t('rx.noneS')}</span>;
 }
 
@@ -245,7 +246,7 @@ export function SignalsTab({ x, st, onTabRetry, rxEnv, perms, onTake }: { x: Tab
           <span className="mut">{oReason(o, lang)}</span>
           {perms.rxView ? <RxMini o={o} env={rxEnv} /> : null}
           <span className="rw"><PriBadge pri={o.pri} size="sm" /><StBadge st={o.status} size="sm" /><span className="mut">{t('det.score')} {o.score}</span></span>
-          {act ? <span className="rw"><span className="mut">{t('sg.act1')}</span><span className="fw6">{oWhat(o, lang)}</span><span className="mut">· {t('ch.' + o.ch)} · {dueLabel(o.due, lang)}</span></span> : <span className="mut">{fill(t('sg.noAct'), { st: t('os.' + o.status) })}</span>}
+          {act ? <span className="rw"><span className="mut">{t('sg.act1')}</span><span className="fw6">{oWhat(o, lang)}</span><span className="mut"><DotText>· {t('ch.' + o.ch)} · {dueLabel(o.due, lang)}</DotText></span></span> : <span className="mut">{fill(t('sg.noAct'), { st: t('os.' + o.status) })}</span>}
         </div> : <p className="sgn mut"><span className="fw6">{t('sg.noOpp')}.</span> {t('sg.noOppD')}</p>}
       </div>
       {o ? <div className="x">{act && perms.take ? <Button label={t('det.take')} type="outlined" intent="neutral" size="sm" disabled={!perms.canTake} onClick={() => onTake(o.id)} /> : null}<LinkButton label={t('tbl.view')} href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size="sm" /></div> : null}

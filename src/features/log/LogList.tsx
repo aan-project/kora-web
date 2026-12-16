@@ -5,7 +5,9 @@ import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Card, GroupTitle } from '../../design-system/components/Card';
 import { EmptyState } from '../../design-system/components/States';
 import { Icon } from '../../design-system/components/Icon';
-import { Avatar, IconTile } from '../../design-system/components/Hints';
+import { Avatar } from '../../design-system/components/Avatar';
+import { dots } from '../../design-system/components/DotText';
+import { IconTile } from '../../design-system/components/Hints';
 import { LGCAT, lgCap, lgDay, lgMeta, lgObj, lgTitle, type LogEntry, type LogLabelEnv } from '../../domain/log';
 import { localeOf } from '../../lib/dateFormat';
 
@@ -33,11 +35,11 @@ export function LogList({ entries, who = false, env, onOpen, rows = 'button', ti
           <Fragment key={e.id}>
             {head}
             <Row {...(st ? {} : { type: 'button' as const, 'data-act': 'logd', 'data-id': e.id, onClick: () => onOpen?.(e.id) })} className={`ti alog-i${st ? ' alog-st' : ''}`}>
-              <span className="alog-tm">{e.ts.slice(11, 16)}</span>{person ? (faceOf?.(e) ?? <Avatar name={e.u} />) : <IconTile icon={ic} intent={it} />}
+              <span className="alog-tm">{e.ts.slice(11, 16)}</span>{person ? (faceOf?.(e) ?? <Avatar name={e.u} variant="picture" />) : <IconTile icon={ic} intent={it} />}
               <span className="tc">
                 <span className="alog-t">{person ? <><span className="fw6">{nameOf?.(e) ?? e.u}</span> {lgCap(ttl)}</> : who && !e.u ? <><span className="fw6">{t('lg.system')}</span> {lgCap(ttl)}</> : ttl}</span>
-                {ob ? <span className="mut">{ob}</span> : null}
-                <span className="alog-m"><span>{t('lg.c.' + e.cat)}</span>{meta ? <span>{meta}</span> : null}<LogResult ok={e.ok} /></span>
+                {ob ? <span className="mut">{dots(ob)}</span> : null}
+                <span className="alog-m"><span>{t('lg.c.' + e.cat)}</span>{meta ? <span>{dots(meta)}</span> : null}<LogResult ok={e.ok} /></span>
                 {extraOf?.(e)}
               </span>
               {st ? null : <span className="alog-chev"><Icon name="chevron_right" /></span>}

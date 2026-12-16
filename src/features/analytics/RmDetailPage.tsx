@@ -1,6 +1,8 @@
 // The `analytics/:rm` route: the detail page of one Relationship Manager (rule RD-01, owner decision 2026-11-25): three panels like Customer 360 (DK-18): the person on the left, tabs in the middle, AUM and
 // revenue on the right. A Branch Manager opens the RMs of the team, the Administrator everyone, an RM only himself (the scope of Analytics, `ROLES[role].an`). The figures are the ones of the team table
 // of Analytics (the same functions), for the period of the last 30 days.
+import { DotText } from '../../design-system/components/DotText';
+import { Avatar } from '../../design-system/components/Avatar';
 import { useMemo, useState, type ReactNode } from 'react';
 import { goBack } from '../../app/routing/navHistory';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
@@ -34,7 +36,6 @@ import { ROLES } from '../../domain/roles/roles.ts';
 import type { RxEnv } from '../../domain/rx';
 import { sheetMoney } from '../../domain/sheet/sheet.ts';
 import { dfmt } from '../../lib/dateFormat';
-import { initials } from '../../lib/text';
 import { C3Sec } from '../customers/Cust360Parts';
 import { ActRow } from '../customers/CustPanel';
 import { RestrictedBox } from '../opportunities/OppDetailPage';
@@ -78,7 +79,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
       <Badge label={t(c.valid ? 'pc.cert.on' : 'pc.cert.off')} {...badgeProps('fixed', c.valid ? 'pc.cert.on' : 'pc.cert.off')} /></div>)) : <p className="mut">{t('rm.noCert')}</p>;
   const panel = (
     <DetailPanel label={t('rm.left')}
-      head={<div className="c3id"><div className="c3av">{initials(id)}</div><h2>{id}</h2><span className="c3sub">{card?.subtitle ?? t('role.rm.name')}</span></div>}
+      head={<div className="c3id"><Avatar name={id} variant="picture" cls="c3av" /><h2>{id}</h2><span className="c3sub">{card?.subtitle ?? t('role.rm.name')}</span></div>}
       tabs={<Tabs items={[['profile', t('c3.lt.profile')], ['cert', t('pc.cert'), certs.length]]} active={lt} size="md" onChange={setLt} />}
       body={lt === 'cert' ? certBody : profile} />);
   const count = <T,>(list: readonly T[], key: (x: T) => string): [string, number][] => { const m = new Map<string, number>(); list.forEach((x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
@@ -128,7 +129,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
             return (<div className="ti" key={a.id}>
               <div className="tc"><span className="fw6">{dfmt(a.due, lang)}</span><AStBadge st={aBadge(a)} size="sm" /></div>
               <span className="tdot"><Icon name={CHI[a.ch]!} /></span>
-              <div className="tc"><div className="t" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{aTitle(a, lang)}</div><div className="mut">{cu ? cu.name + ' · ' : ''}{oTitle(o, lang)}</div>
+              <div className="tc"><div className="t" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{aTitle(a, lang)}</div><div className="mut"><DotText>{cu ? cu.name + ' · ' : ''}{oTitle(o, lang)}</DotText></div>
                 <div className="rw"><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} />{out ? <OutBadge k={out.key} size="sm" /> : <span className="mut">{t('en.out')}: —</span>}<span className="mut">{a.at}</span></div></div>
             </div>);
           })}</div>{actList.tail}</> : <p className="mut">{t('c3.noActs')}</p>} />}

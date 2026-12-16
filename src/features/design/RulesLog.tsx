@@ -1,6 +1,7 @@
 // Rules log (rules RLG-01 to RLG-08, owner decision 2026-11-14): the page Principles of the Design System shows the log of every rule of the design system and of the Praisindo skill. The card shows the two newest rule objects
 // (a dot list), the button "View all N rules" opens the drawer (size xl) with the whole log: status tabs, the search combo, the Advanced filter, Export and Show / hide columns, the table with sortable headers and the standard
 // pagination; Export writes the rows the person sees to one CSV. Made of existing parts only (Drawer, DrawerTabs, ListTable, Badge, Tooltip, Button); the data is generated from the register (tools/gen_rules_log.mjs).
+import { DotText } from '../../design-system/components/DotText';
 import { useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useToastOptional } from '../../app/providers/ToastProvider';
@@ -58,7 +59,7 @@ export function RulesLogCard() {
       <ul className="dsp" data-testid="rules-log-list">
         {newest.map((r) => (
           <li key={r.id}>
-            <span className="fw6">{objName(r, lang)} · {r.id}</span>
+            <span className="fw6"><DotText>{objName(r, lang)} · {r.id}</DotText></span>
             <span>{r.desc}</span>
             <span className="dsp-m"><RuleStatusBadge st={r.st} /><span>{L.reqBy} {L.label.by[r.by]}</span><span aria-hidden="true">·</span><span>{L.forL} {forText(r)}</span><span aria-hidden="true">·</span><span>{dfmt(r.date, lang)}</span></span>
           </li>))}

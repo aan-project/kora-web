@@ -1,5 +1,6 @@
 // Data & Integration, external signals (rules XS-01 to XS-15, owner decision 2026-10-28, P5): the events from the source systems, the signal mapping, the queue "Unmapped", the order of the sources,
 // the freshness and the outbound log. Presentational: the state, the permission and the commands come from the page. Built from the design-system Card, Badge, Button, EmptyState, DR and the simple table.
+import { DotText } from '../../design-system/components/DotText';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Badge } from '../../design-system/components/Badge';
@@ -27,7 +28,7 @@ export function ExternalView({ part, st, queue, done, canAct, canProcess, A }: {
   const mrows = st.maps.map((m) => {
     const b = badgeFor('availability', m.active ? 'on' : 'off');
     return <tr key={m.key} data-xs-map={m.key}>
-      <td style={{ whiteSpace: 'normal', minWidth: 192 }}><span className="fw6">{m.code}</span><div className="mut">{m.source} · v{m.ver}</div></td>
+      <td style={{ whiteSpace: 'normal', minWidth: 192 }}><span className="fw6">{m.code}</span><div className="mut"><DotText>{m.source} · v{m.ver}</DotText></div></td>
       <td><Badge label={t(m.active ? 'xs.map.on' : 'xs.map.off')} intent={b.intent} what={t('bdg.w.mapSt')} /></td>
       <td>{t('type.' + m.sigType)}</td><td>{t('type.' + m.oppType)}</td><td><PriBadge pri={m.sev} /></td>
       {canAct ? <td><span className="rw" style={{ flexWrap: 'nowrap' }}>

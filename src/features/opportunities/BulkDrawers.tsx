@@ -1,4 +1,5 @@
 // Assign and Dismiss drawers (prototype asgDrawer / disDrawer). Markup equals the prototype (golden: baseline/golden/dialogs.json); state and effects come in as props.
+import { DotText } from '../../design-system/components/DotText';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button } from '../../design-system/components/Button';
@@ -25,7 +26,7 @@ export function AssignDrawer({ G, opps, customers, team, canAssign, onChange, on
       {G.skip ? <Alert intent="warning" text={fill(t('asg.skip'), { n: G.skip })} /> : null}
       {G.err ? <Alert intent="danger" text={fill(t(G.err), { rm: G.rm })} /> : null}
       <div className="pv">{os.map((o) => (
-        <div className="li" key={o.id}><div className="m"><span className="t">{nameOf(customers, o.cid)} <span className="mut">· {o.id}</span></span><span className="mut">{oTitle(o, lang)}</span></div><div className="x"><span className="mut">{t('asg.cur')}</span><span>{o.rm}</span></div></div>))}</div>
+        <div className="li" key={o.id}><div className="m"><span className="t">{nameOf(customers, o.cid)} <span className="mut"><DotText>· {o.id}</DotText></span></span><span className="mut">{oTitle(o, lang)}</span></div><div className="x"><span className="mut">{t('asg.cur')}</span><span>{o.rm}</span></div></div>))}</div>
       <Fld label={t('asg.rm')} err={G.touched && !G.rm ? 'asg.v' : undefined}><Select opts={[['', t('brf.sel')], ...team.map((r) => [r, r] as const)]} val={G.rm} size="md" aria={t('asg.rm')} onChange={(v) => onChange({ rm: v, err: '' })} /></Fld>
     </Drawer>);
 }

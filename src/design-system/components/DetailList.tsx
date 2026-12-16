@@ -1,5 +1,6 @@
 // DetailList and DetailItem (DS 2.88, rules DL-01..DL-03): a list of label / value pairs in two layouts. `grid` (was `.c3fl` / `.c3f`): the label above the value, the pairs side by side; for a wide card or panel.
 // `rows` (was `.dr-g` / `.dr.dr-s`): the label on the left, the value on the right, a line under each row; for a narrow card or panel. `auto` picks one by the width of the list itself.
+import { dots } from './DotText';
 import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
 export type DetailListLayout = 'grid' | 'rows';
@@ -23,6 +24,6 @@ export function DetailList({ layout = 'grid', className, style, aria, children }
 /** One label / value pair; it takes the look of the DetailList it is in (grid when it is in none). */
 export function DetailItem({ label, children }: { label: string; children?: ReactNode }) {
   return useContext(Ctx) === 'rows'
-    ? <div className="dl-row"><span className="mut">{label}</span><div>{children}</div></div>
-    : <div className="dl-item"><span>{label}</span><span className="fw6">{children}</span></div>;
+    ? <div className="dl-row"><span className="mut">{dots(label)}</span><div>{dots(children)}</div></div>
+    : <div className="dl-item"><span>{dots(label)}</span><span className="fw6">{dots(children)}</span></div>;
 }

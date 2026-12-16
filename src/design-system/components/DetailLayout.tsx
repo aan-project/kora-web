@@ -1,5 +1,6 @@
 // Detail page layout shared by Opportunity detail and Signal rule detail (rule DT-05, owner decision 2026-10-24): an entity panel on the left (288px), the summary card, alerts, tabs and the page
 // body on the right; one column under 1100px (summary first, then the panel, then the tabs). Markup and classes are those of the Opportunity detail (`.c3 .od`, `.cpanel`, `.odp`).
+import { dots } from './DotText';
 import type { ReactNode } from 'react';
 import { Icon } from './Icon';
 import { DetailList } from './DetailList';
@@ -37,7 +38,7 @@ export function DetailSummary({ label, icon, intent, iconTitle, avatar, kicker, 
     <section className="card odp" aria-label={label} data-testid={testid}>
       <div className="odh">
         {avatar ?? <span className={`odav i-${intent}`} title={iconTitle}><Icon name={icon ?? 'info'} /></span>}
-        <div className="m"><span className="c3sub">{kicker}</span><h2>{title}</h2>{badges ? <div className="odbdg">{badges}</div> : null}</div>
+        <div className="m"><span className="c3sub">{dots(kicker)}</span><h2>{dots(title)}</h2>{badges ? <div className="odbdg">{badges}</div> : null}</div>
         {cta ? <div className="odcta">{cta}</div> : null}
       </div>
       {facts ? <div className="odf">{facts}</div> : null}

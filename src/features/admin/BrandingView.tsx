@@ -1,4 +1,5 @@
 // Branding & Customization (prototype pageHead('branding') + adminView + bpView + logoRow + logoDrawer). Presentational: the draft, alert and handlers come from the page.
+import { Avatar } from '../../design-system/components/Avatar';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { KORA_NAME, withDefaultLogos } from '../../design-system/tokens/koraLogo';
@@ -40,7 +41,7 @@ export function BrandPreview({ A, brand, onMode }: { A: BrandDraft; brand: Brand
         <div className={`bp-brand${full ? ' full' : ''}`}>{lg ? <img src={lg} alt={full ? nm : ''} /> : <span className="mono" style={{ width: 24, height: 24 }}>{nm.charAt(0).toUpperCase()}</span>}{full ? null : <span className="bp-name">{nm}</span>}</div>
         <div className="bp-nav on">{t('adm.pv.nav1')}</div><div className="bp-nav">{t('adm.pv.nav2')}</div><div className="bp-nav">{t('adm.pv.nav3')}</div>
       </aside>
-      <div><header className="bp-hd"><span className="fw6">{t('adm.pv.page')}</span><span className="av">AW</span></header>
+      <div><header className="bp-hd"><span className="fw6">{t('adm.pv.page')}</span><Avatar name="Andi Wijaya" variant="picture" cls="av" /></header>
         <div className="bp-body">
           <div className="rw"><span className="btn b-fill i-brand s-md">{t('adm.pv.btn1')}</span><span className="btn b-fill i-secondary s-md">{t('adm.pv.btn2')}</span><span className="btn b-outlined i-neutral s-md">{t('adm.pv.btn3')}</span></div>
           <div className="inp s-md"><input defaultValue="" placeholder={t('adm.pv.inp')} tabIndex={-1} aria-hidden="true" /></div>

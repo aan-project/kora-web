@@ -1,5 +1,6 @@
 // The Signal-rule editor page (prototype srHead() in edit mode, srEditPage() with srBuilder / srGroupHtml / srLeafHtml / srValueCtl / srFieldPanel / srLogicSummary / srTools and the node menu srNodePop).
 // Presentational: the editor state (SrEditorState) and the commands come in as props (RuleEditorPage supplies them).
+import { DotText } from '../../design-system/components/DotText';
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useActionMenu } from '../../design-system/components/popoverHost';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -102,7 +103,7 @@ function FieldPanel({ S, c, A }: { S: SrEditorState; c: SrLeaf; A: RuleEditorAct
     <Fragment key={f[0]}>{dOn && srIsDerived(f[0]) && !(L[i - 1] && srIsDerived((L[i - 1] as { 0: string })[0])) ? <li role="presentation" className="sbml">{t('sr.fp.derived')}</li> : null}
     {dOn && srIsDerived(f[0]) && catOf(f[0]) !== (L[i - 1] && srIsDerived((L[i - 1] as { 0: string })[0]) ? catOf((L[i - 1] as { 0: string })[0]) : '') ? <li role="presentation" className="sbml"><Badge label={t('ft.cat.' + catOf(f[0]))} {...badgeProps('featureCategory', catOf(f[0]))} /></li> : null}
     <li><button type="button" role="option" className={`sbfo${f[0] === c.f ? ' on' : ''}`} aria-selected={f[0] === c.f} onClick={() => A.onFieldPick(c.id, f[0])}>
-      <span className="sbfol"><span className="fw6">{t('sr.fld.' + f[0])}</span><span className="mut">{f[2]} · {t('sr.dt.' + srKind(f[0]))}</span></span><span className="mut sbfod">{t('sr.fdesc.' + f[0])}</span></button></li></Fragment>))}</ul>
+      <span className="sbfol"><span className="fw6">{t('sr.fld.' + f[0])}</span><span className="mut"><DotText>{f[2]} · {t('sr.dt.' + srKind(f[0]))}</DotText></span></span><span className="mut sbfod">{t('sr.fdesc.' + f[0])}</span></button></li></Fragment>))}</ul>
     : <div className="sbfe"><Icon name="search_off" /><span className="fw6">{t('sr.fp.noneT')}</span><span className="mut">{t('sr.fp.noneD')}</span><div><Button label={t('sr.fp.clear')} type="outlined" intent="neutral" size="sm" onClick={A.onFieldClear} /></div></div>}
   </div>;
 }
@@ -142,7 +143,7 @@ function Leaf({ c, B }: { c: SrLeaf; B: BCtx }) {
     <button type="button" className="sbh" draggable data-drag={c.id} aria-haspopup="menu" aria-expanded={mn} aria-label={fill(t('sr.dnd.h'), { n: nums[c.id] as number })} title={t('sr.dnd.t')} onClick={(e) => A.onMenu(c.id, e)}><Icon name="drag_indicator" /></button>
     <span className="srnm" aria-hidden="true">{nums[c.id]}</span>
     <div className="sbf"><button type="button" className="sbfb" aria-haspopup="listbox" aria-expanded={open} title={t('sr.fdesc.' + c.f)} aria-label={t('sr.cond.field') + ': ' + t('sr.fld.' + c.f) + '. ' + t('sr.fdesc.' + c.f)} onClick={() => A.onFieldOpen(c.id)}>
-      <span className="sbfl1"><span className="fw6">{t('sr.fld.' + c.f)}</span><span className="mut">{k[2]} · {t('sr.dt.' + srKind(c.f))}</span></span><Icon name="expand_more" /></button></div>
+      <span className="sbfl1"><span className="fw6">{t('sr.fld.' + c.f)}</span><span className="mut"><DotText>{k[2]} · {t('sr.dt.' + srKind(c.f))}</DotText></span></span><Icon name="expand_more" /></button></div>
     <div className="sbo"><Select opts={ops} val={c.op} size="md" aria={t('sr.cond.op')} onChange={(v) => A.onCond(c.id, 'op', v)} /></div>
     <div className="sbv">{(ftPackOn() || c.ref) && k[1] === 'num' ? <><SegmentedControl id={'rf' + c.id} items={[['v', t('sr.vf.value')], ['f', t('sr.vf.field')]]} val={c.ref ? 'f' : 'v'} aria={t('sr.vf.t')} onChange={(v) => A.onRefMode?.(c.id, v === 'f')} />{c.ref ? <RefCtl c={c} er={!!er} A={A} derived={ftPackOn()} /> : <ValueCtl c={c} er={!!er} A={A} />}</> : <ValueCtl c={c} er={!!er} A={A} />}</div>
     <div className="sbx"><Button icon="more_vert" type="transparent" intent="neutral" size="sm" aria={t('sr.m.t')} onClick={(e) => A.onMenu(c.id, e as any)} /></div>

@@ -50,7 +50,7 @@ describe('no topbar; the footer of the sidebar holds the global actions', () => 
     expect(Array.from(util.querySelectorAll('.lgt button')).map((b) => b.textContent)).toEqual(['EN', 'ID']);
     expect(within(util).getByTestId('theme')).toBeTruthy();
     const user = screen.getByTestId('user');
-    expect(within(user).getByText('AW')).toBeTruthy(); expect(user.querySelector('.uname .fw6')!.textContent).toBe('Andi Wijaya');
+    expect(user.querySelector('.av.avp img')!.getAttribute('src')).toMatch(/avatar_m_13/); expect(user.querySelector('.uname .fw6')!.textContent).toBe('Andi Wijaya');
     expect(user.querySelector('.uname .sub')!.textContent).toBe('Relationship Manager'); expect(user.querySelector('.ic')!.textContent).toBe('chevron_right');
   });
   it('language and theme buttons work from the footer; the single language button (collapsed) flips the language', () => {

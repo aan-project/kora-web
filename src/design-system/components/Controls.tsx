@@ -1,5 +1,7 @@
 // Port of Switch(), RadioGroup(), Select(), SearchBar(), NumberInput(), OtpInput(), PasswordInput(), FileUpload(), TagInput().
 // Markup parity: baseline/golden/ui-kit.forms.json. Behaviour comes from src/domain/forms/formatters.ts (golden: form-behaviour.json).
+import { dots } from './DotText';
+import { Avatar } from './Avatar';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type ClipboardEvent, type CSSProperties, type DragEvent, type KeyboardEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useEscapeClose } from './escapeStack';
 import { toOverlay } from './overlayHost';
@@ -81,7 +83,7 @@ function SelectList({ opts, val, size, anchor, onPick, onClose }: { opts: SelOpt
     <div ref={root} className={`slp s-${size}`} style={style} onKeyDown={onKey}>
       {searchable ? <div className="slp-q"><Input id="slp-q" type="text" icon="search" size="sm" auto="off" ph={t('fnd.search')} val={q} onChange={setQ} inputProps={{ 'aria-label': t('fnd.search'), onKeyDown: (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); btns()[0]?.focus(); } else if (e.key === 'Enter' && shown[0]) { e.preventDefault(); onPick(String(shown[0][0])); } } }} /></div> : null}
       <div ref={list} className="slp-l" role="listbox">
-        {shown.length ? shown.map(([v, l]) => { const on = String(v) === val; return <button key={String(v)} type="button" role="option" aria-selected={on} data-v={String(v)} className="slo" onClick={() => onPick(String(v))}><span>{l}</span>{on ? <Icon name="check" /> : null}</button>; })
+        {shown.length ? shown.map(([v, l]) => { const on = String(v) === val; return <button key={String(v)} type="button" role="option" aria-selected={on} data-v={String(v)} className="slo" onClick={() => onPick(String(v))}><span>{dots(l)}</span>{on ? <Icon name="check" /> : null}</button>; })
           : <p className="slp-e mut">{fill(t('ost.noResT'), { q: q.trim() })}</p>}
       </div>
     </div>);
@@ -99,7 +101,7 @@ function ListSelect({ opts, val, size, aria, dis, onChange, id, label, req, err,
   return (
     <span className={`selw sl${err ? ' err' : ''}${open ? ' open' : ''}`}>
       <button ref={trig} type="button" id={id} role="combobox" aria-haspopup="listbox" aria-expanded={open} className={`sel s-${size} sl-t`} aria-label={label ? undefined : aria} disabled={dis || undefined} aria-required={req ? 'true' : undefined} aria-invalid={err ? 'true' : undefined}
-        aria-describedby={err || help ? `${id}-d` : undefined} onClick={() => (open ? close() : openIt())} onKeyDown={onTrigKey}>{pre ? <span className="pre" aria-hidden="true">{pre}</span> : null}<span className="sl-v">{shownOpt?.[1] ?? ''}</span>{suf ? <span className="suf" aria-hidden="true">{suf}</span> : null}</button>
+        aria-describedby={err || help ? `${id}-d` : undefined} onClick={() => (open ? close() : openIt())} onKeyDown={onTrigKey}>{pre ? <span className="pre" aria-hidden="true">{pre}</span> : null}<span className="sl-v">{dots(shownOpt?.[1] ?? '')}</span>{suf ? <span className="suf" aria-hidden="true">{suf}</span> : null}</button>
       <Icon name="expand_more" />
       <select className="sl-n" tabIndex={-1} aria-hidden="true" aria-label={label ?? aria} disabled={dis || undefined} value={cur} onChange={(e) => pick(e.target.value)}>
         {opts.map(([v, l]) => <option key={String(v)} value={v}>{deco(l, pre, suf)}</option>)}
@@ -258,14 +260,14 @@ export function FileUpload({ id, label, accept = '', hint = '', multiple = true,
       {label ? <label htmlFor={id}>{label}</label> : null}
       <div className={`fdz${over ? ' over' : ''}`} onDragOver={drag} onDragLeave={drag} onDrop={drag}>
         <DashBox /><span className="fdi"><Icon name="cloud_upload" /></span>
-        <span className="fw6">{t('ff.fdT2')}</span><small>{hint || fill(t('ff.fdH'), { n: maxMb })}</small>
+        <span className="fw6">{t('ff.fdT2')}</span><small>{dots(hint || fill(t('ff.fdH'), { n: maxMb }))}</small>
         <Button label={t('ff.fdBrowse')} type="outlined" intent="neutral" size="md" onClick={() => input.current?.click()} />
         <input id={id} ref={input} type="file" accept={accept || undefined} multiple={multiple || undefined} className="sr-only" tabIndex={-1}
           onChange={(e: ChangeEvent<HTMLInputElement>) => { add(e.target.files); e.target.value = ''; }} />
       </div>
       <ul className="fdl">
         {items.map((it) => (
-          <li key={it.key} className={it.no ? 'err' : it.p >= 100 ? 'ok' : undefined} style={{ '--fdl-p': it.p } as CSSProperties}><Icon name={fileIcon(it.name)} /><span>{it.name}</span><small>{it.no ? fill(t(it.no === 'size' ? 'ff.fdBigS' : it.no === 'type' ? 'ff.fdTypeS' : 'ff.fdOneS'), { n: maxMb }) : `${it.kb} KB`}</small>
+          <li key={it.key} className={it.no ? 'err' : it.p >= 100 ? 'ok' : undefined} style={{ '--fdl-p': it.p } as CSSProperties}><Icon name={fileIcon(it.name)} /><span>{it.name}</span><small>{dots(it.no ? fill(t(it.no === 'size' ? 'ff.fdBigS' : it.no === 'type' ? 'ff.fdTypeS' : 'ff.fdOneS'), { n: maxMb }) : `${it.kb} KB`)}</small>
             {it.no ? <span className="fds"><Icon name="error_outline" /></span> : it.p >= 100 ? <span className="fds"><Icon name="check_circle_outline" /></span> : <span className="fdp">{it.p}%</span>}
             <button type="button" aria-label={fill(t('ff.rm'), { x: it.name })} onClick={() => setItems((cur) => cur.filter((x) => x.key !== it.key))}><Icon name="close" /></button></li>
         ))}
@@ -277,7 +279,7 @@ export function FileUpload({ id, label, accept = '', hint = '', multiple = true,
 }
 
 /** One suggestion of the suggest mode of TagInput: a person with a second line and a label (rule EX-06). */
-export interface TagSuggestion { id: string; label: string; sub?: string; tag?: string; group?: string }
+export interface TagSuggestion { id: string; label: string; sub?: string; tag?: string; group?: string; /** a colleague: the picture (rule PIC-01) */ picture?: boolean }
 export interface TagInputProps {
   id: string; label?: string; val?: readonly string[]; ph?: string;
   /** 2.37 (EX-06): the suggest mode. `suggest(q)` gives what to offer for what is typed (the caller decides the minimum of characters); the chosen ones are `sel` and every change goes to `onSel`; `free(raw)` turns a complete typed value (an email) into a suggestion on Enter. */
@@ -339,8 +341,8 @@ function SuggestTagInput({ id, label, ph, suggest, sel = [], onSel, free, req, h
               {b.g ? <div className="grpt tgs-g">{b.g}</div> : null}
               {b.items.map(({ s, i }) => (
                 <button type="button" key={s.id} id={`${id}-o${i}`} role="option" aria-selected={i === act} className={`tgs-o${i === act ? ' on' : ''}`} onMouseDown={(e) => e.preventDefault()} onClick={() => pick(s)}>
-                  <span className="hav" aria-hidden="true">{s.label.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</span>
-                  <span className="m"><span className="fw6">{s.label}</span>{s.sub ? <span className="mut">{s.sub}</span> : null}</span>
+                  <Avatar name={s.label} variant={s.picture ? 'picture' : 'initials'} />
+                  <span className="m"><span className="fw6">{dots(s.label)}</span>{s.sub ? <span className="mut">{dots(s.sub)}</span> : null}</span>
                   {s.tag ? <Chip label={s.tag} /> : null}
                 </button>))}
             </div>))}

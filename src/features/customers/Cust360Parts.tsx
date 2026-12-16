@@ -1,4 +1,5 @@
 // Customer 360 side panel (prototype c3Right, c3Sec, c3TabLink, OppMini, OppMiniList). Markup equals the prototype (golden: baseline/golden/cust360.json).
+import { DotText } from '../../design-system/components/DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 
@@ -23,7 +24,7 @@ export function OppMini({ o }: { o: Opportunity }) {
     <a className="c3c" href={'#/opportunities/' + o.id}>
       <span className="c3ct"><StBadge st={o.status} size="sm" /><Chip label={String(o.score)} title={t('hr.score')} /></span>
       <span className="fw6">{oTitle(o, lang)}</span>
-      <span className="mut">{t('c3.due')} {dueLabel(o.due, lang)} · {t('ch.' + o.ch)}</span>
+      <span className="mut"><DotText>{t('c3.due')} {dueLabel(o.due, lang)} · {t('ch.' + o.ch)}</DotText></span>
     </a>);
 }
 export function OppMiniList({ list, empty }: { list: readonly Opportunity[]; empty: string }) {
@@ -43,7 +44,7 @@ export function C3Right({ c, data, reqs = [], flags, actView, onTab, onSideRetry
   const pf = flags.pfdown || flags.pfEmpty
     ? <p className="mut">{t('pf.empty')}</p>
     : <>
-      <div className="c3aum"><span className="fw6">{idr(c.aum, lang)}</span><span className={`c3chg ${ch <= -5 ? 'dn' : ch >= 5 ? 'up' : ''}`}>{(ch > 0 ? '+' : '') + ch}% · 30d</span></div>
+      <div className="c3aum"><span className="fw6">{idr(c.aum, lang)}</span><span className={`c3chg ${ch <= -5 ? 'dn' : ch >= 5 ? 'up' : ''}`}><DotText>{(ch > 0 ? '+' : '') + ch}% · 30d</DotText></span></div>
       <div className="c3bar" role="img" aria-label={h.map((x) => nm(x.cat) + ' ' + share(x.value) + '%').join(', ')}>{h.map((x) => <i key={x.cat} className={`i-${CAT_INT[x.cat]}`} style={{ flex: x.value }} />)}</div>
       <div className="c3leg">{h.map((x) => <span key={x.cat}><i className={`i-${CAT_INT[x.cat]}`} />{nm(x.cat)}<span className="fw6">{share(x.value)}%</span></span>)}</div>
     </>;

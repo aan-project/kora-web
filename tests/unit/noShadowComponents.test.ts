@@ -28,12 +28,15 @@ const KNOWN: Record<string, string> = {
   'Accordion.tsx': 'Accordion',
   'Controls.tsx': 'Switch,RadioGroup,Select,SearchBar,NumberInput,OtpInput,PasswordInput,FileUpload,TagInput',
   'DetailLayout.tsx': 'DetailLayout,DetailPanel,DetailSummary',
+  'Avatar.tsx': 'Avatar',   // added with the owner's permission of 2026-12-14 (PR-04, PIC-01)
+  'avatarOf.ts': 'avatarOf,avatarSrc',   // which picture a person has (PIC-02); no component
+  'DotText.tsx': 'dots,DotText',   // added with the owner's permission of 2026-12-14 (PR-04, DOT-01)
   'DetailList.tsx': 'DetailList,DetailItem',   // DS 2.88 (owner decision 2026-11-14): the label / value list, grid and rows
   'DomainBadges.tsx': 'PriBadge,StBadge,AStBadge,BStBadge,OutBadge,SegBadge,CStBadge',
   'Drawer.tsx': 'Drawer',
   'SidebarToggle.tsx': 'SidebarToggle',
   'Field.tsx': 'DashBox,FieldLabel,ShortcutChips,Input,MoneyInput,GroupedNumberInput,Textarea',
-  'Hints.tsx': 'InfoTooltip,IconTile,Avatar',
+  'Hints.tsx': 'InfoTooltip,IconTile',
   'Icon.tsx': 'Icon',
   'AnchorNav.tsx': 'AnchorNav,JumpHead',
   'KanbanBoard.tsx': 'KanbanBoard',

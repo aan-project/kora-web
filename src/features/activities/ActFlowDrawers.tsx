@@ -1,4 +1,5 @@
 // Reschedule and Activity Outcome drawers (prototype rscDrawer / outDrawer / rxExpBox). Markup equals the prototype (golden: baseline/golden/dialogs.json); state and effects come in as props.
+import { DotText } from '../../design-system/components/DotText';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
 import { Button, LinkButton } from '../../design-system/components/Button';
@@ -54,7 +55,7 @@ function RxExpBox({ exp, opps, catalog }: { exp: RxSel['snap']; opps: readonly O
   return (
     <div className="pv box"><span className="fw6 mut">{t('rx.out.exp')}</span>
       {exp.map((s, i) => (
-        <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{rxTitle(s, opps, catalog, lang)}{s.amt != null ? <> <span className="mut">· {rpv(s.amt, lang)}</span></> : null}<div className="mut">{s.est && s.est.ok ? estText(s.est, s, lang) : estShort(s, lang) || t('rx.e.' + ((s.est || ({} as { kind?: string })).kind || 'eng'))}</div></DetailRow>))}
+        <DetailRow key={i} label={s.rank ? '#' + s.rank : '—'}>{rxTitle(s, opps, catalog, lang)}{s.amt != null ? <> <span className="mut"><DotText>· {rpv(s.amt, lang)}</DotText></span></> : null}<div className="mut">{s.est && s.est.ok ? estText(s.est, s, lang) : estShort(s, lang) || t('rx.e.' + ((s.est || ({} as { kind?: string })).kind || 'eng'))}</div></DetailRow>))}
       <p className="mut">{t('rx.out.note')}</p></div>);
 }
 
@@ -111,7 +112,7 @@ export function OutcomeViewDrawer({ A, o, customer, out, opps, catalog, xr, free
       <DetailRow label={t('out.fu')}>{out?.nextFu ? dfmt(out.nextFu, lang) + (out.fuAt ? ' · ' + out.fuAt : '') : none}</DetailRow>
       {out?.product ? <DetailRow label={t('out.product')}>{out.product}</DetailRow> : null}
       {out?.amt ? <DetailRow label={t('out.amt')}>{rpv(out.amt, lang)}</DetailRow> : null}
-      {xr ? <DetailRow label={t('vo.xr')}>{xr.id} <span className="mut">· {t('xr.st.' + xr.status)}</span></DetailRow> : null}
+      {xr ? <DetailRow label={t('vo.xr')}>{xr.id} <span className="mut"><DotText>· {t('xr.st.' + xr.status)}</DotText></span></DetailRow> : null}
       <DetailRow label={t('vo.frozen')}>{freeze ? <>{dfmt(freeze.until, lang)}<div className="mut">{fill(t('vo.frozenD'), { n: freeze.days })}</div></> : none}</DetailRow>
       {A.exp ? <RxExpBox exp={A.exp as RxSel['snap']} opps={opps} catalog={catalog} /> : null}
     </Drawer>);

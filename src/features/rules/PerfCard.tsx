@@ -1,6 +1,7 @@
 // Performance of the rules from outcomes (rules PM-01 to PM-14, owner decision 2026-10-27): the Monitoring card "Performance (from outcomes)", the flag Badge of the Library and of the rule detail, the
 // summary of the Overview of the rule detail, and the Ignore drawer. Built from the design-system Card, KPI, Badge, Button, Drawer, Textarea, Alert, the empty and error states and the simple table.
 // Every part renders nothing where the Rules host is absent (the unit tests of the presentational views) and nothing until a run made an opportunity (PM-12).
+import { DotText } from '../../design-system/components/DotText';
 import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -148,7 +149,7 @@ export function PerfRuleCard({ rule }: { rule: string }) {
   return <Card title={t('pf.rd.t')} body={<>
     <p className="mut">{fill(t('pf.rd.d'), { m: R.perf.cfg.matureDays, n: R.perf.cfg.minSample })}</p>
     {vs.map((v) => <div className="sec" key={v.ver} data-testid={'pf-rd-' + rule + '-' + v.ver}>
-      <DetailRow label={fill(t('pf.rd.v'), { v: v.ver })}><PerfBadge state={v.state} /> <span className="mut">{fill(t('pf.rd.n'), { h: v.window.hit, n: v.sample.hit })}</span></DetailRow>
+      <DetailRow label={fill(t('pf.rd.v'), { v: v.ver })}><PerfBadge state={v.state} /> <span className="mut"><DotText>{fill(t('pf.rd.n'), { h: v.window.hit, n: v.sample.hit })}</DotText></span></DetailRow>
       {v.enough ? <DetailRow label={t('pf.rd.m')}>{t('pf.c.eng')} {pct(v.ratio.engaged)} · {t('pf.c.conv')} {pct(v.ratio.converted)} · {t('pf.c.dis')} {pct(v.ratio.dismissed)}</DetailRow> : <DetailRow label={t('pf.rd.m')}><span className="mut">{t('pf.st.insufficient')}</span></DetailRow>}
       {v.state === 'review' ? <DetailRow label={t('pf.ig.why')}><ul className="cl">{crits(v, t).map((x) => <li key={x}>{x}</li>)}</ul></DetailRow> : null}
       <PerfIgnoreButton v={v} size="md" /></div>)}

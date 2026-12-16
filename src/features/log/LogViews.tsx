@@ -1,4 +1,5 @@
 // Activity-log screens (prototype auditView / mylogView / userLogTab / logDetailDrawer / lgNote / lgErr / lgSel). Presentational: lists, filters and handlers come from the pages.
+import { dots, DotText } from '../../design-system/components/DotText';
 import { useMemo, type ReactNode } from 'react';
 import { Alert } from '../../design-system/components/Alert';
 import { StatCards, type StatItem } from '../../design-system/components/Widgets';
@@ -7,7 +8,7 @@ import { Button } from '../../design-system/components/Button';
 import { Card, DetailRow, Disclaimers, GroupTitle } from '../../design-system/components/Card';
 import { SearchBar, Select, type SelOpts } from '../../design-system/components/Controls';
 import { Drawer } from '../../design-system/components/Drawer';
-import { Avatar, IconTile } from '../../design-system/components/Hints';
+import { IconTile } from '../../design-system/components/Hints';
 import { EmptyState, ErrorState, RetryButton } from '../../design-system/components/States';
 import { Pagination } from '../../design-system/components/Pagination';
 import { Tabs } from '../../design-system/components/Tabs';
@@ -24,7 +25,7 @@ import { CustomerName } from '../shared/UserName';
 import { Fld } from '../shared/Fld';
 
 /** The object of an entry: `ID · customer` with the customer as a name trigger (rule UN-02), or the plain label. */
-const objNode = (e: LogEntry, env: LogLabelEnv): import('react').ReactNode => { const c = lgObjCust(e, env); return c && e.o ? <>{e.o.id} · <CustomerName name={c.name} id={c.id} /></> : lgObj(e, env); };
+const objNode = (e: LogEntry, env: LogLabelEnv): import('react').ReactNode => { const c = lgObjCust(e, env); return c && e.o ? <><DotText>{e.o.id} · <CustomerName name={c.name} id={c.id} /></DotText></> : dots(lgObj(e, env)); };
 
 /** prototype 'alogretry': Retry clears every log-error scenario, on any screen. */
 export const logErrIds = (): string[] => SCEN.filter((x) => x[2] === 'logerr').map((x) => x[0]);
@@ -77,7 +78,7 @@ export function AuditView(p: AuditViewProps) {
         <td className="fl f2" style={{ whiteSpace: 'nowrap' }}>{dfmt(e.ts.slice(0, 10), lang)}<div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{e.ts.slice(11, 16)}</div></td>
         {vis('user') ? <td><div>{e.u ? <UserName name={e.u} role={e.r} /> : lgWho(e, lang)}</div><div className="mut">{lgRole(e, lang)}</div></td> : null}
         {vis('cat') ? <td><span className="rw" style={{ flexWrap: 'nowrap', gap: '8px' }}><IconTile icon={ic} intent={it} /><span>{t('lg.c.' + e.cat)}</span></span></td> : null}
-        <td style={{ whiteSpace: 'normal', minWidth: '180px' }}><a href="#/audit" className="alog-lk" data-act="logd" data-id={e.id} onClick={(ev) => { ev.preventDefault(); p.onOpen(e.id); }}>{lgTitle(e, lang)}</a>{meta ? <div className="mut">{meta}</div> : null}</td>
+        <td style={{ whiteSpace: 'normal', minWidth: '180px' }}><a href="#/audit" className="alog-lk" data-act="logd" data-id={e.id} onClick={(ev) => { ev.preventDefault(); p.onOpen(e.id); }}>{dots(lgTitle(e, lang))}</a>{meta ? <div className="mut">{meta}</div> : null}</td>
         {vis('obj') ? <td style={{ whiteSpace: 'normal', minWidth: '180px' }}>{objNode(e, p.env) || '—'}</td> : null}
         {vis('res') ? <td>{e.ok === null || e.ok === undefined ? <span className="mut">—</span> : <LogResult ok={e.ok} />}</td> : null}
         <td className="fr"><div className="acts"><Button label={t('tbl.view')} type="transparent" size={tsz} onClick={() => p.onOpen(e.id)} /></div></td>
@@ -162,10 +163,10 @@ export function LogDetailDrawer({ e, priv, env, layer, onClose }: LogDetailProps
   const { t, prefs } = usePrefs(), lang = prefs.lang, [ic, it] = LGCAT[e.cat]!, d = e.ts.slice(0, 10), meta = lgMeta(e, lang);
   return (
     <Drawer title={t('lg.det')} size="md" id="logdrawer" layer={layer} onClose={onClose} footer={<Button label={t('lg.close')} onClick={onClose} />}>
-      <div className="alog-hd"><IconTile icon={ic} intent={it} /><div><span className="fw6">{lgTitle(e, lang)}</span><div className="mut">{t('lg.c.' + e.cat)} <LogResult ok={e.ok} /></div></div></div>
+      <div className="alog-hd"><IconTile icon={ic} intent={it} /><div><span className="fw6">{dots(lgTitle(e, lang))}</span><div className="mut">{t('lg.c.' + e.cat)} <LogResult ok={e.ok} /></div></div></div>
       <div className="pv box">
         <DetailRow label={t('lg.th.time')}>{dfmt(d, lang) + ', ' + e.ts.slice(11, 19) + ' ' + t('lg.tz')}</DetailRow>
-        <DetailRow label={t('lg.th.user')}>{e.u ? <UserName name={e.u} role={e.r} /> : lgWho(e, lang)} <span className="mut">· {lgRole(e, lang)}</span></DetailRow>
+        <DetailRow label={t('lg.th.user')}>{e.u ? <UserName name={e.u} role={e.r} /> : lgWho(e, lang)} <span className="mut"><DotText>· {lgRole(e, lang)}</DotText></span></DetailRow>
         {e.o ? <DetailRow label={t('lg.th.obj')}>{objNode(e, env)}</DetailRow> : null}
         {meta ? <DetailRow label={t('lg.th.detail')}>{meta}</DetailRow> : null}
         {e.scr ? <DetailRow label={t('lg.scr')}>{t('scr.' + e.scr)}</DetailRow> : null}
@@ -177,4 +178,3 @@ export function LogDetailDrawer({ e, priv, env, layer, onClose }: LogDetailProps
       <LgNote text={t('lg.lock')} />
     </Drawer>);
 }
-void Avatar;

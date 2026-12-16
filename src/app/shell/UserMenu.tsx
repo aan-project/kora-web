@@ -1,5 +1,6 @@
 // The user button of the sidebar footer and the dropdown it opens (DS 1.58, docs/design-system/sidebar-mockup.html): header (opens the profile drawer) with the three role stats (same as the drawer), My preferences / Activity history,
 // the demo role switcher, Sign out. Replaces the topbar's user button and role switcher. Prototype demonstration only: the role switcher is NOT production access control.
+import { Avatar } from '../../design-system/components/Avatar';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../../design-system/components/Icon';
 import { Chip } from '../../design-system/components/Chip';
@@ -27,7 +28,7 @@ export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogo
   const [left, setLeft] = useState(0);
   const btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null);
   const rs = useRoleSwitch({ page, onSwitched, setOpen });
-  const top = variant === 'top', name = sess?.name ?? '', ini = name.split(' ').map((w) => w[0]).join('');
+  const top = variant === 'top', name = sess?.name ?? '';
   const viewer = useViewer();
   const certs = role === 'rm' ? certItems(viewer.name, lang).filter((c) => c.valid) : [];   // the active certifications of an RM (owner decision 2026-11-24); the other roles hold none
   const close = () => { setOpen(false); rs.clearErr(); };
@@ -49,7 +50,7 @@ export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogo
   return (
     <div className="rel">
       <button ref={btn} className={`user${top ? ' user-top' : ''}${open ? ' open' : ''}${rs.cfg ? ' warn' : ''}`} type="button" data-testid={top ? 'topbar-user' : 'user'} aria-haspopup="menu" aria-expanded={open} aria-label={t('hdr.user')} title={name} onClick={toggle}>
-        <span className="av">{ini}</span>
+        <Avatar name={name} variant="picture" cls="av" />
         <span className="uname"><span className="fw6">{name}</span><span className="sub">{t('role.' + role + '.name')}</span></span>
         <Icon name="chevron_right" />
       </button>
@@ -58,7 +59,7 @@ export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogo
           <div className="upop-scrim" aria-hidden="true" onClick={close} />
           <div ref={pop} className={`pop upop${top ? ' upop-top' : ''}`} role="menu" aria-label={t('hdr.user')} style={top ? undefined : { left }}>
             <div className="uhb" data-testid="user-head">
-              <span className="uh"><span className="av">{ini}</span><span className="uname"><span className="fw6">{name}</span><span className="sub">{sess?.email ?? ''}</span></span></span>
+              <span className="uh"><Avatar name={name} variant="picture" cls="av" /><span className="uname"><span className="fw6">{name}</span><span className="sub">{sess?.email ?? ''}</span></span></span>
               {certs.length ? <div className="chips" data-testid="user-certs" aria-label={t('pc.cert')}>{certs.map((c) => <Chip key={c.id} label={c.title} title={`${c.title} · ${c.sub} · ${t('pc.certU')} ${dfmt(c.until, lang)}`} />)}</div> : null}
               <ProfStatsBlock noteam={noteam} inline />
             </div>

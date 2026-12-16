@@ -1,5 +1,6 @@
 // Design System page (route `design`): the 53 pages one under the other (DS 2.77, owner choice B of 2026-11-12), the menu on the left always open in three levels, the spy marks the page in view, `#/design/<id>` scrolls to a page, the search by name in the hero.
 // `DesignSections` renders every section whole (the long page of before) for the golden tests; the product only shows `DesignPage`.
+import { DotText } from '../../design-system/components/DotText';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { useToast } from '../../app/providers/ToastProvider';
@@ -248,7 +249,7 @@ export function DesignPage({ page: pageId, onToast, onVeil }: DesignPageProps) {
                 const code = (h: CodeHit, label: string) => { const m = markParts(h.name, q.replace(/^(\.|--)/, '')); return <><code className="nm">{m[0]}{m[1] ? <mark>{m[1]}</mark> : null}{m[2]}</code><span className="pr">{label}</span></>; };
                 const where = (h: CodeHit) => { const p = dsPage(h.page); return fill(h.pages > 1 ? B('on the page {p}, and {n} more', 'di halaman {p}, dan {n} lainnya') : B('on the page {p}', 'di halaman {p}'), { p: p ? nameOf(p) : h.page, n: h.pages - 1 }); };
                 return <>
-                  {G('page', B('Pages', 'Halaman'), found.page, (i) => { const h = found.page.rows[i]!; const o = n++; const m = markParts(nameOf(h.page), q); return opt(o, 'page', 'description', h.page.id, <><span className="nm">{m[0]}{m[1] ? <mark>{m[1]}</mark> : null}{m[2]}</span><span className="pr">{(h.page.sub ? subName(h.page.sub) : grpName(h.page.grp)) + (h.alias ? ' · ' + B('alias', 'alias') + ': ' + h.alias : '')}</span></>, { kind: 'page', page: h.page, alias: h.alias }); })}
+                  {G('page', B('Pages', 'Halaman'), found.page, (i) => { const h = found.page.rows[i]!; const o = n++; const m = markParts(nameOf(h.page), q); return opt(o, 'page', 'description', h.page.id, <><span className="nm">{m[0]}{m[1] ? <mark>{m[1]}</mark> : null}{m[2]}</span><span className="pr"><DotText>{(h.page.sub ? subName(h.page.sub) : grpName(h.page.grp)) + (h.alias ? ' · ' + B('alias', 'alias') + ': ' + h.alias : '')}</DotText></span></>, { kind: 'page', page: h.page, alias: h.alias }); })}
                   {G('comp', B('Components in the code', 'Komponen di kode'), found.comp, (i) => { const h = found.comp.rows[i]!; return opt(n++, 'comp', 'widgets', undefined, code(h, where(h)), h); })}
                   {G('class', B('Classes', 'Class'), found.class, (i) => { const h = found.class.rows[i]!; return opt(n++, 'class', 'code', undefined, code({ ...h, name: '.' + h.name }, where(h)), h); })}
                   {G('token', B('Tokens', 'Token'), found.token, (i) => { const h = found.token.rows[i]!; return opt(n++, 'token', 'palette', undefined, code(h, B('on the page ', 'di halaman ') + nameOf(dsPage(h.page) ?? { en: h.page, idn: h.page })), h); })}
@@ -289,7 +290,7 @@ export function DesignPage({ page: pageId, onToast, onVeil }: DesignPageProps) {
           </div>) : null}
         {pages.map((pg) => (
           <section className="card dss" id={`ds-${pg.id}`} data-ds={pg.id} key={pg.id}>
-            <div className="ch"><div className="dshh"><span className="grpt">{grpName(pg.grp)}{pg.sub ? ' · ' + subName(pg.sub) : ''}</span><h2>{nameOf(pg)}</h2></div></div>
+            <div className="ch"><div className="dshh"><span className="grpt"><DotText>{grpName(pg.grp)}{pg.sub ? ' · ' + subName(pg.sub) : ''}</DotText></span><h2>{nameOf(pg)}</h2></div></div>
             <div className="cb">{DS_LEADS[pg.id] ? <p className="dslead">{B(DS_LEADS[pg.id]![0], DS_LEADS[pg.id]![1])}</p> : null}<DsViewCtx.Provider value={{ page: pg.id }}>{pg.secs.map((sec) => <Fragment key={sec}>{sections[sec]}</Fragment>)}</DsViewCtx.Provider></div>
           </section>))}
       </div>

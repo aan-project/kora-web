@@ -1,5 +1,6 @@
 // The summary of the record at the top of a drawer (rule DR-14, owner decision 2026-11-26): a soft brand gradient card, the icon tile of the record, three lines that get softer (the name, what it is, the code and the details, CD-04)
 // and one badge at the right. Presentational: the host passes the nodes, so the name can be a name trigger (CustomerName) and the badge a StBadge or a channel Badge.
+import { dots } from './DotText';
 import type { ReactNode } from 'react';
 import { IconTile } from './Hints';
 
@@ -13,7 +14,7 @@ export function DrawerSummary({ icon, intent = 'brand', title, sub, meta, badge 
   return (
     <div className="dsum">
       <IconTile icon={icon} intent={intent} />
-      <span className="m"><span className="t">{title}</span>{sub ? <span className="s">{sub}</span> : null}{meta ? <span className="x">{meta}</span> : null}</span>
+      <span className="m"><span className="t">{dots(title)}</span>{sub ? <span className="s">{dots(sub)}</span> : null}{meta ? <span className="x">{dots(meta)}</span> : null}</span>
       {badge}
     </div>
   );

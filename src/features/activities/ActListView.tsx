@@ -1,5 +1,6 @@
 // Activities list (prototype actView / aRow): stat cards, tabs, toolbar, alerts, table, pagination. Presentational: every piece of state and every action comes in as props.
 // Without the table library the visible rows are the current page of the filtered rows; with it, all filtered rows are rendered and the library sorts and pages them.
+import { DotText } from '../../design-system/components/DotText';
 import { midText } from '../shared/midText';
 import { Fragment, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -123,14 +124,14 @@ export function ActListView(p: ActListViewProps) {
                   cust: <td data-order={c.name.toLowerCase()}><CustomerName name={c.name} id={c.id} />{team ? <div className="mut"><UserName name={a.rm} /></div> : null}</td>,
                   opp: <td data-order={oTitle(o, lang)}><div className="tcl"><span><LinkButton label={midText(oTitle(o, lang))} title={oTitle(o, lang)} href={'#/opportunities/' + o.id} type="link" size={tsz} /></span></div><div className="mut">{o.id}</div></td>,
                   ch: <td data-order={a.ch}><Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} /></td>,
-                  due: <td data-order={a.due + 'T' + (a.at || '00:00')}>{dueLabel(a.due, lang)}<div className="mut">{dfmt(a.due, lang)}{a.at ? ' · ' + a.at : ''}</div></td>,
+                  due: <td data-order={a.due + 'T' + (a.at || '00:00')}>{dueLabel(a.due, lang)}<div className="mut"><DotText>{dfmt(a.due, lang)}{a.at ? ' · ' + a.at : ''}</DotText></div></td>,
                   status: <td data-order={ABORD[xb]}><AStBadge st={xb} size={tsz} /></td>,
                   out: <td data-order={actOutcome(a, env.outs) ? t('out.' + actOutcome(a, env.outs)).toLowerCase() : '~'}>{actOutcome(a, env.outs) ? <OutBadge k={actOutcome(a, env.outs)} size={tsz} /> : <span className="mut">—</span>}</td>,
                 };
                 return (
                   <tr key={a.id} className={p.fresh?.includes(a.id) ? 'mo-new' : undefined}>
                     <td className="ck"><input type="checkbox" data-id={a.id} checked={A.sel.has(a.id)} aria-label={a.id} onChange={(e) => X.onSel(a.id, e.target.checked)} /></td>
-                    <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div className="tcl"><span title={aTitle(a, lang)}>{midText(aTitle(a, lang))}</span></div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</div>{p.handed?.[a.id] ? <div className="mut"><Badge label={t('ho.mark')} intent="info" tip={t('ho.markTip')} /> {t('ho.fromL')} <UserName name={p.handed[a.id]!.from} /></div> : null}{p.handed?.[a.id]?.waiting ? <div><Badge label={t('ho.wait')} intent="warning" tip={t('ho.waitTip')} /></div> : null}{p.handed?.[a.id]?.canReject ? <div><Button label={t('ho.reject')} type="link" size="sm" onClick={() => X.onRejectHandover?.(a.id)} /></div> : null}</td>
+                    <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div className="tcl"><span title={aTitle(a, lang)}>{midText(aTitle(a, lang))}</span></div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}><DotText>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</DotText></div>{p.handed?.[a.id] ? <div className="mut"><Badge label={t('ho.mark')} intent="info" tip={t('ho.markTip')} /> {t('ho.fromL')} <UserName name={p.handed[a.id]!.from} /></div> : null}{p.handed?.[a.id]?.waiting ? <div><Badge label={t('ho.wait')} intent="warning" tip={t('ho.waitTip')} /></div> : null}{p.handed?.[a.id]?.canReject ? <div><Button label={t('ho.reject')} type="link" size="sm" onClick={() => X.onRejectHandover?.(a.id)} /></div> : null}</td>
                     {cols.map((k) => <Fragment key={k}>{cell[k]}</Fragment>)}
                     <td className="fr"><div className="acts">
                       {done ? <Button label={t('act.viewOut')} type="transparent" size={tsz} onClick={() => X.onViewOutcome(a.id)} /> : perms.complete ? <Button label={t('act.complete')} type="transparent" size={tsz} disabled={!perms.canComplete} onClick={() => X.onComplete(a.id)} /> : null}

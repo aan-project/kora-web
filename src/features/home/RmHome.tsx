@@ -1,5 +1,6 @@
 // RM Home (prototype homeView for role rm): hero -> KPIs -> priority list -> charts -> recent signals -> activity log -> sticky rail.
 // Presentational: data, scenario flags, clock and permissions come in as props; actions go out as callbacks.
+import { DotText } from '../../design-system/components/DotText';
 import { Fragment, type MouseEventHandler, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { ApexChart } from '../../design-system/adapters/ApexChart';
@@ -30,7 +31,7 @@ export function ChartBox({ id, title, q, failed, build, dataKey, onRetry, lib }:
   const { t } = usePrefs();
   return (
     <Card title={title} body={<>
-      <p className="mut">{q} · {t('chart.team')}</p>
+      <p className="mut"><DotText>{q} · {t('chart.team')}</DotText></p>
       {failed ? <ErrorState size="md" icon="bar_chart" title={t('hm.chartErr')} desc={t('chart.failD')} cta={<RetryButton onClick={onRetry as never} />} />
         : <ApexChart id={id} build={build} dataKey={dataKey} lib={lib} fallback={<EmptyState size="sm" icon="bar_chart" title={t('chart.na')} desc={t('chart.naD')} />} />}
     </>} />

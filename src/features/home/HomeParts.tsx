@@ -1,5 +1,7 @@
 // Shared building blocks of the Home screens (prototype section "HOME": Mascot, MiniC, Rem*, homeShell, railCard, PrioRow, homeLoading, StateErr ...).
 // Markup equals the prototype helpers' output (golden: baseline/golden/home-parts.json); behaviour is passed in as callbacks.
+import { dots } from '../../design-system/components/DotText';
+import { DotText } from '../../design-system/components/DotText';
 import type { MouseEventHandler, ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -15,7 +17,7 @@ import { isActive } from '../../domain/data/derive.ts';
 import { dueLabel, oReason, oTitle, oWhat } from '../../domain/data/format.ts';
 import type { Activity, Opportunity } from '../../domain/data/types.ts';
 import { CHINT, calDays, dotOf, greetKey, hm, isNow, tmin, type CalState, type Reminders } from '../../domain/home/schedule.ts';
-import { aTitle, cusName, initials } from '../../domain/home/util.ts';
+import { aTitle, cusName } from '../../domain/home/util.ts';
 import type { Lang } from '../../i18n';
 import { fill } from '../../i18n/fill.ts';
 import { dfmt, localeOf } from '../../lib/dateFormat';
@@ -50,8 +52,7 @@ export function RailErr({ onRetry }: { onRetry?: Click }) {
   return <section className="card rail" tabIndex={0} aria-label={t('hr.rail')}><div className="cb"><div className="rs"><ErrorState size="sm" icon="error_outline" title={t('hr.railErr')} desc={t('hr.railErrD')} cta={<RetryButton onClick={onRetry as never} />} /></div></div></section>;
 }
 export const HomeShell = ({ main, rail, railError }: { main: ReactNode; rail: ReactNode; railError?: ReactNode }) => <div className="hmain"><div className="hcol">{main}</div><aside className="hrail">{railError ?? rail}</aside></div>;
-export const Avatar = ({ name }: { name?: string | null }) => <span className="hav" aria-hidden="true">{initials(name)}</span>;
-const RemInner = ({ ic, ti, sub, chevron = true }: { ic: string; ti: string; sub: string; chevron?: boolean }) => <><span className="ri"><Icon name={ic} /></span><span className="rt"><span className="fw6">{ti}</span><span>{sub}</span></span>{chevron ? <Icon name="chevron_right" /> : null}</>;
+const RemInner = ({ ic, ti, sub, chevron = true }: { ic: string; ti: string; sub: string; chevron?: boolean }) => <><span className="ri"><Icon name={ic} /></span><span className="rt"><span className="fw6">{dots(ti)}</span><span>{dots(sub)}</span></span>{chevron ? <Icon name="chevron_right" /> : null}</>;
 export const RemB = ({ cls, ic, ti, sub, onClick }: { cls: string; ic: string; ti: string; sub: string; onClick?: Click }) => <button type="button" className={`rem ${cls}`} onClick={onClick as never}><RemInner ic={ic} ti={ti} sub={sub} /></button>;
 export const RemA = ({ cls, ic, ti, sub, href }: { cls: string; ic: string; ti: string; sub: string; href: string }) => <a className={`rem ${cls}`} href={href}><RemInner ic={ic} ti={ti} sub={sub} /></a>;
 export const RemD = ({ cls, ic, ti, sub }: { cls: string; ic: string; ti: string; sub: string }) => <div className={`rem ${cls}`} style={{ cursor: 'default' }}><RemInner ic={ic} ti={ti} sub={sub} chevron={false} /></div>;
@@ -74,15 +75,15 @@ export function StateErr({ code, size = 'lg', back, onAction }: { code: string; 
 export function RoleHeroRich({ name, hour, tag, sum, cta, side, chart, date, loading }: { name: string; hour: number; tag: string; sum: ReactNode; cta: ReactNode; side?: ReactNode; chart?: ReactNode; /** the skeleton of the hero with the chart (rule HM-06): the same wrappers, neutral blocks instead of the texts */ loading?: boolean; /** today, written out (rule HM-05): a soft chip above the greeting */ date?: string }) {
   const { t } = usePrefs();
   if (loading) { const sk = (w: string, h = 12) => <div className="sk" style={{ width: w, height: h }} />; return <div className="ph hero hero-one" role="status" aria-label={t('state.loading')}><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{sk('160px', 20)}{sk('50%', 28)}{sk('70%')}{sk('40%')}</div>{sk('160px', 40)}</div>{sk('100%', 200)}</div></section></div>; }
-  if (chart) return <div className="ph hero hero-one"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{date ? <Chip label={date} icon="event" tone="soft" selected /> : null}<h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section></div>;
-  return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{tag}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
+  if (chart) return <div className="ph hero hero-one"><section className="card hero-chart"><div className="cb"><div className="hero-top"><div className="hero-txt">{date ? <Chip label={date} icon="event" tone="soft" selected /> : null}<h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{dots(tag)}</p><p>{sum}</p></div>{cta}</div>{chart}</div></section></div>;
+  return <div className="ph hero"><section className="hero-card"><Mascot /><div className="hero-txt"><h1>{t(greetKey(hour))}, <UserName name={name} /></h1><p className="tag">{dots(tag)}</p><p>{sum}</p>{cta}</div></section><div className="hero-side">{side}</div></div>;
 }
 
 /** The one chart of the hero of every role (rule HM-04): open opportunities by priority per week, with the period switch 4W / 12W / 6M. `opps` are the opportunities of the role's scope (own, team, or every team); `title` names that scope. */
 export function HeroPrioChart({ opps, title, lang, failed, onRetry, chartLib }: { opps: readonly Opportunity[]; title: string; lang: Lang; failed?: boolean; onRetry?: MouseEventHandler<HTMLElement>; chartLib?: ChartCtor }) {
   const { t } = usePrefs(), [wk, setWk] = useState('12'), tr = prioTrend(opps, Number(wk));
   return <>
-    <div className="hero-chh"><h2>{title}</h2><SegmentedControl id="hm-period" aria={t('hm.ptA')} size="sm" val={wk} items={[['4', t('hm.pt4')], ['12', t('hm.pt12')], ['26', t('hm.pt26')]]} onChange={setWk} /></div>
+    <div className="hero-chh"><h2>{dots(title)}</h2><SegmentedControl id="hm-period" aria={t('hm.ptA')} size="sm" val={wk} items={[['4', t('hm.pt4')], ['12', t('hm.pt12')], ['26', t('hm.pt26')]]} onChange={setWk} /></div>
     {failed ? <ErrorState size="md" icon="bar_chart" title={t('hm.chartErr')} desc={t('chart.failD')} cta={<RetryButton onClick={onRetry as never} />} />
       : <ApexChart id="hm-prio" build={(b) => prioTrendOptions(b, cv, tr, lang)} dataKey={'p|' + lang + '|' + wk + '|' + tr.series.high.join(',') + '/' + tr.series.medium.join(',') + '/' + tr.series.low.join(',')} lib={chartLib} fallback={<EmptyState size="sm" icon="bar_chart" title={t('chart.na')} desc={t('chart.naD')} />} />}
   </>;
@@ -118,7 +119,7 @@ export interface RailProps {
 export function CalBlock({ title, cal, acts, lang, onSel, onNav, dotFn }: { title: string; cal: CalState; acts: readonly Activity[]; lang: Lang; onSel?: (iso: string) => void; onNav?: (v: number) => void; dotFn?: (iso: string) => string }) {
   const { t } = usePrefs(), L = localeOf(lang), mt = new Date(Date.UTC(cal.y, cal.m, 1)).toLocaleDateString(L, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   return (
-    <div className="rs"><div className="rs-h"><h2>{title}</h2></div>
+    <div className="rs"><div className="rs-h"><h2>{dots(title)}</h2></div>
       <div className="cal-n"><Button icon="chevron_left" type="transparent" intent="neutral" size="sm" aria={t('cal.prev')} onClick={() => onNav?.(-1)} /><span className="fw6" style={{ fontWeight: 'calc(500 + var(--fw-shift,0))' }}>{mt}</span><Button icon="chevron_right" type="transparent" intent="neutral" size="sm" aria={t('cal.next')} onClick={() => onNav?.(1)} /></div>
       <div className="cal-g">
         {[0, 1, 2, 3, 4, 5, 6].map((i) => <span key={'w' + i} className="cal-w">{new Date(Date.UTC(2023, 0, 1 + i)).toLocaleDateString(L, { weekday: 'short', timeZone: 'UTC' })}</span>)}
@@ -131,7 +132,7 @@ export function RailCard({ cal, acts, opps, customers, now, lang, sup, rem, supR
   const items = acts.filter((a) => a.due === cal.sel).sort((x, y) => tmin(x.at) - tmin(y.at));
   const sch = items.length ? items.map((a) => {
     const st = tmin(a.at), done = a.state === 'done', cur = isNow(a, cal.sel, now), o = opps[a.oi];
-    return <button key={a.id} type="button" className={`si2 i-${CHINT[a.ch]}`} disabled={done || undefined} onClick={() => onGo?.(a.id)}><span className="tm"><span className="fw6">{hm(st)}</span></span><span className="bd"><span className="fw6">{aTitle(a, lang)}</span><span>{cusName(customers, o.cid)}{sup ? ' · ' + a.rm : ''} · {t('ch.' + a.ch)}</span></span><span className="st">{cur ? <Badge label={t('cal.now')} {...badgeProps('fixed', 'cal.now')} /> : done ? <Badge label={t('cal.done')} {...badgeProps('fixed', 'cal.done')} /> : null}</span></button>;
+    return <button key={a.id} type="button" className={`si2 i-${CHINT[a.ch]}`} disabled={done || undefined} onClick={() => onGo?.(a.id)}><span className="tm"><span className="fw6">{hm(st)}</span></span><span className="bd"><span className="fw6">{aTitle(a, lang)}</span><span><DotText>{cusName(customers, o.cid)}{sup ? ' · ' + a.rm : ''} · {t('ch.' + a.ch)}</DotText></span></span><span className="st">{cur ? <Badge label={t('cal.now')} {...badgeProps('fixed', 'cal.now')} /> : done ? <Badge label={t('cal.done')} {...badgeProps('fixed', 'cal.done')} /> : null}</span></button>;
   }) : <EmptyState size="sm" icon="event_available" title={t('cal.none')} desc={t('cal.noneD')} />;
   const schTitle = cal.sel === TODAY ? t(sup ? 'hr.sup.sched' : 'cal.sched') : fill(t('cal.on'), { d: dfmt(cal.sel, lang) });
   const remNode = sup ? supRem : rem && (
@@ -142,7 +143,7 @@ export function RailCard({ cal, acts, opps, customers, now, lang, sup, rem, supR
   return (
     <section className="card rail" tabIndex={0} aria-label={t('hr.rail')}><div className="cb">
       <CalBlock title={t(sup ? 'hr.sup.cal' : 'cal.title')} cal={cal} acts={acts} lang={lang} onSel={onSel} onNav={onNav} />
-      <div className="rs"><div className="rs-h"><h2>{schTitle}</h2><LinkButton label={t('cal.view')} href="#/activities" type="link" size="sm" iconRight="arrow_forward" /></div><div className="sch">{sch}</div></div>
+      <div className="rs"><div className="rs-h"><h2>{dots(schTitle)}</h2><LinkButton label={t('cal.view')} href="#/activities" type="link" size="sm" iconRight="arrow_forward" /></div><div className="sch">{sch}</div></div>
       {remNode}
     </div></section>
   );

@@ -83,7 +83,7 @@ describe('app shell', () => {
   });
   it('the sidebar footer shows the user and the mobile bar has 4 entries + More for rm', () => {
     signIn('rm', 'Andi Wijaya'); render(<Shell at="/home" />);
-    expect(within(screen.getByTestId('user')).getByText('AW')).toBeTruthy();
+    expect(screen.getByTestId('user').querySelector('.av.avp img')!.getAttribute('src')).toMatch(/avatar_m_13/);
     const bn = document.querySelector('nav.bn') as HTMLElement;
     expect(bn.querySelectorAll('a').length).toBe(4);
     fireEvent.click(within(bn).getByText('More'));

@@ -1,5 +1,6 @@
 // Port of the prototype's toast(): one toast at a time, a new toast replaces the old one and restarts the 2400 ms timer.
 // Markup and classes match toastView(): <div class="toast t-{intent}" role="alert|status">.
+import { dots } from '../../design-system/components/DotText';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 export type ToastIntent = 'success' | 'danger' | 'warning' | 'info' | (string & {});
@@ -20,7 +21,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={api}>
       {children}
-      {cur && <div className={`toast t-${cur.intent || 'success'}`} role={cur.intent === 'danger' ? 'alert' : 'status'}>{cur.msg}</div>}
+      {cur && <div className={`toast t-${cur.intent || 'success'}`} role={cur.intent === 'danger' ? 'alert' : 'status'}>{dots(cur.msg)}</div>}
     </Ctx.Provider>
   );
 }

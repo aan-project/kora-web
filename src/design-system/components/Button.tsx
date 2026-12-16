@@ -1,5 +1,6 @@
 // Port of the prototype's Button() and LinkButton(): same class names and attribute rules (golden: baseline/golden/ui-kit.primitives.json).
 // Event delegation attributes (data-act/data) are replaced by React handlers.
+import { dots } from './DotText';
 import type { MouseEventHandler, ReactNode } from 'react';
 
 import { Icon } from './Icon';
@@ -18,7 +19,7 @@ export function Button({ label = '', icon, iconRight, intent = 'brand', type = '
     <button type={btnType} id={id || undefined} data-testid={testid} aria-pressed={pressed} aria-expanded={expanded} aria-controls={controls} disabled={disabled || undefined} onClick={onClick} title={title || undefined}
       className={`btn b-${type} i-${intent} s-${size}${label ? '' : ' io'}${full ? ' full' : ''}${cls ? ' ' + cls : ''}`}
       aria-label={name ? name + (count || zero ? ' (' + count + ')' : '') : undefined}>
-      {icon ? <Icon name={icon} /> : null}{label || null}{count || zero ? <Chip label={String(count)} selected /> : null}{iconRight ? <Icon name={iconRight} /> : null}
+      {icon ? <Icon name={icon} /> : null}{label ? dots(label) : null}{count || zero ? <Chip label={String(count)} selected /> : null}{iconRight ? <Icon name={iconRight} /> : null}
     </button>
   );
 }
@@ -28,7 +29,7 @@ export interface LinkBtnProps { label?: ReactNode; href: string; icon?: string; 
 export function LinkButton({ label = '', href, icon, iconRight, intent = 'brand', type = 'fill', size = SZ, aria, title, cls = '', onClick }: LinkBtnProps) {
   return (
     <a href={href} className={`btn b-${type} i-${intent} s-${size}${label ? '' : ' io'}${cls ? ' ' + cls : ''}`} aria-label={aria || undefined} title={title || undefined} onClick={onClick}>
-      {icon ? <Icon name={icon} /> : null}{label || null}{iconRight ? <Icon name={iconRight} /> : null}
+      {icon ? <Icon name={icon} /> : null}{label ? dots(label) : null}{iconRight ? <Icon name={iconRight} /> : null}
     </a>
   );
 }

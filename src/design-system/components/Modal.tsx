@@ -1,5 +1,6 @@
 // Port of DialogCard(), Modal() and Dialog() (golden: baseline/golden/ui-kit.nav.json). Actions become onClick handlers; Escape and the scrim call onClose.
 // The prototype shows modals above drawers (Escape closes the modal first): priority 2 against the drawer's 1. Like the prototype, a modal does not take focus.
+import { dots } from './DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { MD_ICON, MD_INT, modalKind } from '../../domain/nav';
@@ -15,8 +16,8 @@ export function DialogCard({ kind = 'confirm', title, sub = '', body, footer, ic
     <section aria-modal={ariaModal ? 'true' : undefined} className={`mdl i-${MD_INT[kind] || 'brand'}${cls ? ' ' + cls : ''}`} role="alertdialog" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`} tabIndex={-1} id={id}>
       <span className="mdl-g" aria-hidden="true" />
       <span className="mdl-ic"><Icon name={icon || MD_ICON[kind] || 'help_outline'} /></span>
-      <h2 id={`${id}-t`}>{title}</h2>
-      {sub ? <p className="mdl-s2">{sub}</p> : null}
+      <h2 id={`${id}-t`}>{dots(title)}</h2>
+      {sub ? <p className="mdl-s2">{dots(sub)}</p> : null}
       <div className="mdl-b" id={`${id}-d`}>{body}</div>
       {footer ? <div className="mdl-f">{footer}</div> : null}
     </section>

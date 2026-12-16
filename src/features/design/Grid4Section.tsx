@@ -1,4 +1,5 @@
 // Design System page: Grid 4px (DS 1.74, rule LY-01 to LY-04). The scale, the rounding rule, the control heights and the line-height tokens are shown with the real components and tokens.
+import { DotText } from '../../design-system/components/DotText';
 import { Button } from '../../design-system/components/Button';
 import { DsDemo, DsH, DsSec, sty, useB } from './ds';
 
@@ -11,7 +12,7 @@ export function Grid4Section() {
   return (
     <DsSec id="grid4" title={B('Grid 4px', 'Grid 4px')} lead={B('Every size, gap, padding, margin, offset and line-height is a multiple of 4px. A value off the grid rounds to the nearest multiple of 4; a tie rounds up. Borders, radius, font size, icon sizes and hairlines are not part of the grid. Checked by tests/unit/grid4.test.ts and tests/e2e/rules/grid4.spec.ts.', 'Semua ukuran, gap, padding, margin, offset, dan line-height adalah kelipatan 4px. Nilai di luar grid dibulatkan ke kelipatan 4 terdekat; bila tepat di tengah, dibulatkan ke atas. Border, radius, ukuran huruf, ukuran ikon, dan garis tipis tidak ikut grid. Dijaga tests/unit/grid4.test.ts dan tests/e2e/rules/grid4.spec.ts.')}>
       <DsH>{B('Spacing scale', 'Skala jarak')}</DsH>
-      <div className="dsspace">{SCALE.map((n) => <div key={n}><span className="dsbar" style={{ width: `${n * 2}px` }} /><span className="mut">{n}px · {n / 4} × 4</span></div>)}</div>
+      <div className="dsspace">{SCALE.map((n) => <div key={n}><span className="dsbar" style={{ width: `${n * 2}px` }} /><span className="mut"><DotText>{n}px · {n / 4} × 4</DotText></span></div>)}</div>
       <DsH>{B('Rounding', 'Pembulatan')}</DsH>
       <div className="tw t-sm dsapi dsg4">
         <table style={{ minWidth: 520 }}>
@@ -32,7 +33,7 @@ export function Grid4Section() {
         </table>
       </div>
       <DsH>{B('Not part of the grid', 'Tidak ikut grid')}</DsH>
-      <p className="mut">{B('Border, outline and shadow widths (1px, 2px) · radius · font size · letter-spacing · icon sizes 14 / 18 / 20px (separate decision) · hairlines under 2px · %, vh, vw, em, rem, fr, auto, 0 · transform and animation · images, illustrations and mascot · third-party chart and table sizes · content-driven heights.', 'Lebar border, outline, dan shadow (1px, 2px) · radius · ukuran huruf · letter-spacing · ukuran ikon 14 / 18 / 20px (keputusan terpisah) · garis tipis di bawah 2px · %, vh, vw, em, rem, fr, auto, 0 · transform dan animasi · gambar, ilustrasi, dan maskot · ukuran chart dan tabel pihak ketiga · tinggi dari isi.')}</p>
+      <p className="mut"><DotText>{B('Border, outline and shadow widths (1px, 2px) · radius · font size · letter-spacing · icon sizes 14 / 18 / 20px (separate decision) · hairlines under 2px · %, vh, vw, em, rem, fr, auto, 0 · transform and animation · images, illustrations and mascot · third-party chart and table sizes · content-driven heights.', 'Lebar border, outline, dan shadow (1px, 2px) · radius · ukuran huruf · letter-spacing · ukuran ikon 14 / 18 / 20px (keputusan terpisah) · garis tipis di bawah 2px · %, vh, vw, em, rem, fr, auto, 0 · transform dan animasi · gambar, ilustrasi, dan maskot · ukuran chart dan tabel pihak ketiga · tinggi dari isi.')}</DotText></p>
     </DsSec>
   );
 }

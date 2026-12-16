@@ -3,6 +3,7 @@
 //  - INTERACTIVE: `onClick` makes one `<button>` (`selected` true or false makes it a toggle, `aria-pressed`); `onRemove` makes a container with the label and ONE close button (`removeLabel` is its aria-label).
 //    28px high, neutral outline at rest, soft brand when selected, hover, focus ring, disabled, touch target of 40px or more on a phone (42px). Nothing interactive is nested in anything interactive (CH-02).
 // Both are full pills (`--r-pill`). A static Chip has no intent and no status icon.
+import { dots } from './DotText';
 import type { MouseEventHandler } from 'react';
 import { Icon } from './Icon';
 
@@ -21,7 +22,7 @@ export interface ChipProps {
 const dat = (d?: Readonly<Record<string, string>>) => Object.fromEntries(Object.entries(d ?? {}).map(([k, v]) => ['data-' + k, v]));
 
 export function Chip({ label, icon, title, disabled, selected, onClick, onRemove, removeLabel, data, removeData, testid, hidden, tone, check, radio }: ChipProps) {
-  const body = <>{check && selected ? <Icon name="check" /> : icon ? <Icon name={icon} /> : null}{label}</>;
+  const body = <>{check && selected ? <Icon name="check" /> : icon ? <Icon name={icon} /> : null}{dots(label)}</>;
   if (onRemove) {
     return (
       <span className="chp chp-r on" title={title} data-testid={testid} {...dat(data)}>{body}

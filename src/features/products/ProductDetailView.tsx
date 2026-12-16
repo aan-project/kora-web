@@ -1,5 +1,6 @@
 // Products & rates, the detail (rules PD-05, PD-06, PD-08, PD-16): a full page in three columns like Customer 360: Key information on the left; the head, the segmented tabs and their content in the middle; Availability, Documents and Disclaimers on the right.
 // Presentational. Rates and fees are read-only (PD-02); every role may download a document (the page writes the activity log); the holders follow the scope of the role (an Administrator sees only the numbers).
+import { DotText } from '../../design-system/components/DotText';
 import { showsSince } from '../../domain/products/portfolio.ts';
 import { trendCls } from '../../domain/widgets';
 import { riskKeyOf } from '../../domain/risk/scale.ts';
@@ -133,7 +134,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   /* ---- holders ---- */
   const H = a.holders, hq = a.hl.q.trim().toLowerCase(), hrows = sortBy(H.rows.filter((h) => !hq || h.name.toLowerCase().includes(hq) || h.cid.toLowerCase().includes(hq)), S('h'), (h, k) => (k === 'units' ? h.units : k === 'value' ? h.value : k === 'since' ? h.since : k === 'seg' ? h.seg : k === 'rm' ? h.rm : h.name), lang), hp = pageOf(hrows, a.hl.page, a.hl.rpp);
   hol.push(<PlainSection key="holders" title={t('pd.h.t')} body={<>   {/* DT-20: the search row, the table and the pagination are three blocks, not one card */}
-    <p className="mut">{H.names ? fill(t('pd.h.scope'), { n: H.scoped, v: moneyCompact(H.scopedTotal, lang) }) : fill(t('pd.h.adm'), { n: H.count, v: moneyCompact(H.total, lang) })}</p>
+    <p className="mut"><DotText>{H.names ? fill(t('pd.h.scope'), { n: H.scoped, v: moneyCompact(H.scopedTotal, lang) }) : fill(t('pd.h.adm'), { n: H.count, v: moneyCompact(H.total, lang) })}</DotText></p>
     {H.names ? (H.rows.length ? <>
       <SearchBar fields={[['name', t('pd.h.cust')]]} size="md" fv="name" q={a.hl.q} id="pdhq" onField={() => undefined} onQuery={a.onHQuery} onClear={() => a.onHQuery('')} />
       <Table minW={720} head={<>{H_('h', t('pd.h.cust'), 'name', 'fl')}{H_('h', t('pd.h.seg'), 'seg')}{H_('h', t('pd.h.rm'), 'rm')}{H_('h', t('pd.h.units'), 'units', 'num')}{H_('h', t('pd.h.value'), 'value', 'num')}{showsSince(cat) ? H_('h', t('pd.h.since'), 'since') : null}<th className="fr"><span className="sr-only">{t('tbl.action')}</span></th></>}
@@ -149,7 +150,7 @@ export function ProductDetailView(a: ProductDetailProps) {
       {DOCS_OF[cat].map((k) => (
         <div className="li" key={k.k}>
           <IconTile icon="picture_as_pdf" intent="danger" />
-          <div className="m"><span className="t fw6">{t('pd.doc.' + k.k)}</span><span className="mut">{t('pd.rh.' + k.rhythm)} · {num(k.kb / 1000, k.kb >= 1000 ? 1 : 2, lang)} MB</span></div>
+          <div className="m"><span className="t fw6">{t('pd.doc.' + k.k)}</span><span className="mut"><DotText>{t('pd.rh.' + k.rhythm)} · {num(k.kb / 1000, k.kb >= 1000 ? 1 : 2, lang)} MB</DotText></span></div>
           <Button icon="download" type="outlined" intent="neutral" size="sm" aria={fill(t('pd.doc.dl'), { d: t('pd.doc.' + k.k) })} expanded={k.rhythm === 'once' ? undefined : menu?.k.k === k.k}
             onClick={(e) => { if (k.rhythm === 'once') { a.onDoc(k); return; } const r = e.currentTarget.getBoundingClientRect(), H = docOptions(k).length * 44 + 16; setMenu({ k, top: r.bottom + 4 + H > window.innerHeight ? Math.max(8, r.top - H - 4) : r.bottom + 4, right: window.innerWidth - r.right }); }} />
         </div>))}

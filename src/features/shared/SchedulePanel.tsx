@@ -1,5 +1,6 @@
 // The schedule panel of a drawer that picks a time (rules SM-01 to SM-04, owner decisions 2026-11-24): the Duration field, the day of the RM as a timeline, and the warnings when the slot overlaps an activity
 // of the same RM or of the same customer. A warning never blocks the save. Built from design-system parts (Select, DayTimeline, Alert, Button); nothing new in the design system but the timeline.
+import { DotText } from '../../design-system/components/DotText';
 import { useRef } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -35,7 +36,7 @@ export function SchedulePanel({ date, at, dur, rm, cid, acts, opps, ignoreId, on
   return (
     <div className="sch" data-sm="">
       {onDur ? <Select id="sm-dur" label={t('sm.dur')} opts={DUR_OPTS.map((n) => [String(n), fill(t('sm.min'), { n })] as const)} val={String(dur)} size="md" onChange={(v) => onDur(Number(v))} /> : null}
-      <span className="fw6 mut">{fill(t('sm.day'), { rm, d: dfmt(date, lang) })}</span>
+      <span className="fw6 mut"><DotText>{fill(t('sm.day'), { rm, d: dfmt(date, lang) })}</DotText></span>
       <DayTimeline blocks={blocks} from={lo} to={hi} label={fill(t('sm.day'), { rm, d: dfmt(date, lang) })} />
       {acted && c.rm.length ? <Alert intent="warning" text={fill(t('sm.warn.rm'), { rm, l: line(c.rm) })} extra={use} /> : null}
       {acted && c.customer.length ? <Alert intent="warning" text={fill(t('sm.warn.cu'), { l: line(c.customer) })} extra={c.rm.length ? undefined : use} /> : null}

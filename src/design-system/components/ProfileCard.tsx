@@ -5,12 +5,13 @@
 // focus-visible and on Enter / Space; touch: a tap toggles it; Escape, a tap outside and blur close it. One card is open at a time. The card is in a layer on <body>, so Tab on the trigger moves
 // into the card's button ("View Detail") when there is one; leaving the card closes it. Focus is never trapped.
 // Placement: fixed, in a layer on <body> (not clipped by a scroll container), below the trigger or above it when there is no room, kept inside the viewport (ttPlace of the Tooltip).
+import { dots } from './DotText';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type FocusEvent as ReactFocusEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { usePrefsOptional } from '../../app/providers/PrefsProvider';
 import { fill } from '../../i18n/fill';
 import { translate } from '../../i18n';
-import { initials } from '../../lib/text';
+import { Avatar } from './Avatar';
 import { LinkButton } from './Button';
 import { Icon } from './Icon';
 import { IconTile } from './Hints';
@@ -28,6 +29,8 @@ export interface ProfileCardData {
   action?: { label: string; href: string };
   /** an actor that is not a person: the card says "System" and shows nothing else */
   system?: boolean;
+  /** a user of the bank: the picture in place of the initials (rule PIC-01); a customer keeps the initials */
+  picture?: boolean;
   /** a second column on the right (rule PC-06): a heading and items, each with an icon, a title, a line under it and rows (the certifications of an RM); the card is then wide, in two columns */
   side?: { title: string; items: readonly { icon: string; title: string; sub?: string; rows: readonly (readonly [string, ReactNode])[] }[] };
   /** the card of a product (rule UN-03): its logo (the issuer's) takes the place of the initials and the texts say product, not profile; only the most important facts are the rows */
@@ -51,7 +54,7 @@ function Face({ data, size }: { data: ProfileCardData; size: 'sm' | 'xl' }) {
   if (data.logo) return <span className={`pcx-f pcx-${size}`} aria-hidden="true"><ProductLogo size={size === 'xl' ? 'lg' : 'sm'} name={data.logo.name} src={data.logo.src} /></span>;
   return data.system
     ? <span className={`hav pcx-f pcx-${size} pcx-sys`} aria-hidden="true"><Icon name="auto_awesome" /></span>
-    : <span className={`hav pcx-f pcx-${size}`} aria-hidden="true">{initials(data.name)}</span>;
+    : <Avatar name={data.name} variant={data.picture ? 'picture' : 'initials'} cls={`hav pcx-f pcx-${size}`} />;
 }
 
 /** The content of the card (also used alone for the Design page preview): avatar, name, subtitle, rows, and an optional full-width button. */
@@ -60,8 +63,8 @@ export function ProfileCardBody({ data, id, label, preview }: { data: ProfileCar
   const rows = data.system ? [] : data.rows ?? [];
   const inner = (<>
     <Face data={data} size="xl" />
-    <div className="pcx-n"><span className="fw6">{who}</span>{data.subtitle && !data.system ? <span className="mut">{data.subtitle}</span> : null}</div>
-    {rows.length ? <dl className="pcx-r">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl> : null}
+    <div className="pcx-n"><span className="fw6">{who}</span>{data.subtitle && !data.system ? <span className="mut">{dots(data.subtitle)}</span> : null}</div>
+    {rows.length ? <dl className="pcx-r">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{dots(v)}</dd></div>)}</dl> : null}
     {data.action && !data.system ? <LinkButton label={data.action.label} href={data.action.href} type="soft" intent="neutral" cls="pcx-act" /> : null}
   </>), main = data.side && !data.system ? <div className="pcx-m">{inner}</div> : inner;
   return (
@@ -70,7 +73,7 @@ export function ProfileCardBody({ data, id, label, preview }: { data: ProfileCar
       {data.side && !data.system ? <section className="pcx-sd" aria-label={data.side.title}><h3 className="pcx-sh">{data.side.title}</h3>
         <ul className="pcx-si">{data.side.items.map((it) => (
           <li key={it.title}><div className="pcx-ih"><IconTile icon={it.icon} /><span><span className="fw6">{it.title}</span>{it.sub ? <span className="mut">{it.sub}</span> : null}</span></div>
-            <dl className="pcx-r pcx-ri">{it.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></li>))}</ul></section> : null}
+            <dl className="pcx-r pcx-ri">{it.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{dots(v)}</dd></div>)}</dl></li>))}</ul></section> : null}
     </div>
   );
 }

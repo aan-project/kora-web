@@ -1,5 +1,6 @@
 // Data & Integration › Execution routing (rules XR-05, XR-06, XR-09): for each product category the group address of the team that executes and the working days it has to confirm, the counts of its
 // requests (no customer name: the Administrator sees only status and numbers), the emails Kora sent, and the controls of the demo (the gateway that refuses, the load of the source systems).
+import { DotText } from '../../design-system/components/DotText';
 import { CopyButton } from '../../design-system/components/CopyButton';
 import { useRememberedValue } from '../../lib/listMemory';
 import { useState } from 'react';
@@ -110,7 +111,7 @@ export function MailDrawer({ m, onClose }: { m: XMail; onClose: () => void }) {
   const { t } = usePrefs(), show = m.kind === 'test', v = (x: string) => (show ? x : '••••••');
   return (
     <Drawer title={m.subject} size="md" id="xrmail" layer="l2" onClose={onClose} footer={<Button label={t('take.close')} type="transparent" intent="neutral" onClick={onClose} />}>
-      <div className="pv box"><div><span className="fw6">{t('xr.em.th.to')}:</span> {m.to || '—'}</div><div className="mut">Cc: {m.cc.join(' · ')}</div></div>
+      <div className="pv box"><div><span className="fw6">{t('xr.em.th.to')}:</span> {m.to || '—'}</div><div className="mut"><DotText>Cc: {m.cc.join(' · ')}</DotText></div></div>
       {!show ? <p className="mut">{t('xr.em.hidden')}</p> : null}
       <div><Table minW={0} head={<><th>{t('xr.em.label')}</th><th>{t('xr.em.value')}</th></>} rows={<>{m.common.map(([a, b]) => <tr key={a}><td>{a}</td><td>{v(b)}</td></tr>)}<tr><td colSpan={2}><span className="mut">{m.group}</span></td></tr>{m.rows.map(([a, b]) => <tr key={a}><td>{a}</td><td>{v(b)}</td></tr>)}</>} /></div>
       <p className="mut">{m.foot}</p>

@@ -1,4 +1,5 @@
 // The Signal-rules list (prototype srHead() for the list, srListPage(), srMonitor(), srCfDrawer()): alerts, stat cards, tabs Library / Monitoring (the Review queue and the governance drawer are gone, rule RL-02), and the confirmation dialog. Presentational.
+import { DotText } from '../../design-system/components/DotText';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
 import type { DtLib } from '../../design-system/adapters/dtTypes';
@@ -74,7 +75,7 @@ export function RulesMonitor({ ctx: c }: { ctx: SrListCtx }) {
   </div>;
   type MRow = (typeof M.rows)[number];
   const dash = '—', rate = (x: MRow['x']) => (x.last.ev ? Math.round(x.last.m / x.last.ev * 100) : 0), val = (v: string | number) => (run ? dash : String(v));
-  const first: LtCol<MRow> = { k: 'rule', h: t('sr.th.rule'), text: ({ r }) => r.name + ' ' + r.id, cell: ({ r }) => <><a className="srlk" href={'#/rules/' + r.id}>{r.name}</a><div className="mut">{r.id} · <SrStBadge s={r.status} size="sm" /></div></> };
+  const first: LtCol<MRow> = { k: 'rule', h: t('sr.th.rule'), text: ({ r }) => r.name + ' ' + r.id, cell: ({ r }) => <><a className="srlk" href={'#/rules/' + r.id}>{r.name}</a><div className="mut"><DotText>{r.id} · <SrStBadge s={r.status} size="sm" /></DotText></div></> };
   const cols: LtCol<MRow>[] = [
     { k: 'ver', h: t('sr.th.ver'), text: ({ r }) => 'v' + r.ver, cell: ({ r, x }) => <>v{r.ver}{x.chg ? <div className="mut">{fill(t('sr.mon.chg'), { d: dfmt(x.chg.date, c.lang) })}</div> : null}</> },
     { k: 'last', h: t('sr.mon.last'), sort: ({ x }) => x.last.d, text: ({ x }) => dfmt(x.last.d, c.lang), cell: ({ x }) => dfmt(x.last.d, c.lang) },

@@ -49,7 +49,7 @@ export function useUserCard(name: string, role?: string): ProfileCardData | null
     [t('users.status'), <Badge key="s" label={t(c.valid ? 'pc.cert.on' : 'pc.cert.off')} {...badgeProps('fixed', c.valid ? 'pc.cert.on' : 'pc.cert.off')} />] as Row,
     [t('pc.certU'), dfmt(c.until, lang)] as Row] })) } : undefined;
   const toPage = f.roleKey === 'rm' && !!side && inScope(viewer.role, f.name, viewer.name, {}, ROLES[viewer.role].an);   // rule PC-07: the card of an RM has the button View Detail for the viewers who may open the page of that RM (RD-01)
-  return { name: f.name, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows, ...(side ? { side } : {}), ...(toPage ? { action: { label: t('pc.view'), href: '#/analytics/' + encodeURIComponent(f.name) } } : {}) };
+  return { name: f.name, picture: true, ...(f.position ? { subtitle: f.position } : f.roleKey ? { subtitle: t('role.' + f.roleKey + '.name') } : {}), rows, ...(side ? { side } : {}), ...(toPage ? { action: { label: t('pc.view'), href: '#/analytics/' + encodeURIComponent(f.name) } } : {}) };
 }
 
 /** `role`: the role written next to the name when it is known (a role key); the directory wins. A name that is not a user (a dash, "unassigned", a customer) stays plain text. */
