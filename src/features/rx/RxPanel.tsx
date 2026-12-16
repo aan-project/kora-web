@@ -1,5 +1,6 @@
 // Recommendation (RX) panel of the opportunity detail (prototype rxPlan, rxListCard, rxDetailDrawer, rxCmpDrawer, rxNoDrawer, rxSelBtn, ckList, bul).
 // Markup equals the prototype (golden: baseline/golden/rx-panel.json). State (open drawers, plan, form) and every change come in as props / callbacks.
+import { DotText } from '../../design-system/components/DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -53,7 +54,7 @@ export function RxPlan({ r, o, x, lead, data, sel, perms, onSelect, onOpen }: { 
   return (
     <article className={`rxp${lead ? ' lead' : ''}`} aria-label={'#' + (r.rank || '—') + ' ' + ttl}>
       {lead ? <span className="rxp-rib">{t('rx.top')}</span> : null}
-      <div className="rxp-h"><div className="m"><span className="rxp-sub">#{r.rank} · {r.p ? t('rx.a.' + r.act) : t('rxp.np')}</span><span className="fw6" title={ttl}>{r.p ? pName(r.p, lang) : ttl}</span>{r.p ? <span className="rxp-sub">{t('rx.cat.' + r.p.cat)} · {r.p.code}</span> : null}</div></div>
+      <div className="rxp-h"><div className="m"><span className="rxp-sub"><DotText>#{r.rank} · {r.p ? t('rx.a.' + r.act) : t('rxp.np')}</DotText></span><span className="fw6" title={ttl}>{r.p ? pName(r.p, lang) : ttl}</span>{r.p ? <span className="rxp-sub"><DotText>{t('rx.cat.' + r.p.cat)} · {r.p.code}</DotText></span> : null}</div></div>
       <div className="rxp-v">{r.amt == null ? <><span className="fw6">Rp -</span><span className="rxp-na">{t('rx.amtNa')}</span></> : <><span className="fw6">{rpv(r.amt, lang)}</span><span>{t('rxp.amt')}</span></>}</div>
       <div className="rxp-s">{r.score == null ? <Badge label={t('rx.scoreNa')} intent={badgeFor('fixed', 'rx.scoreNa').intent} domain={'fixed'} value={'rx.scoreNa'} /> : <><Stars n={r.stars} sm /><span className="rxp-sc">{r.score}<small>/100</small></span></>}<Badge label={fill(t('rxp.cf'), { c: t('rx.cf.' + r.conf) })} intent={badgeFor('confidence', r.conf).intent} domain={'confidence'} value={r.conf} /></div>
       <ul className="rxp-l">
@@ -89,7 +90,7 @@ export function RxListCard(p: RxListProps) {
     {x.rpExp ? <Alert intent="warning" text={fill(t('rx.al.rp'), { d: dfmt(f.riskexp ? dAdd(-3) : x.k.valid, lang) })} /> : null}
   </>);
   const exList = () => (
-    <ul className="cl">{R.excluded.map((r) => <li key={r.id} className="f"><Icon name="highlight_off" /><span><span className="fw6">{ttl(r)}</span>{r.p ? <> <span className="mut">· {r.p.code}</span></> : null} — {r.chk.filter((z) => z.st === 'fail').map((z) => fill(t('rx.ck.' + z.k + '.fail'), z.v)).join('; ')}</span></li>)}</ul>);
+    <ul className="cl">{R.excluded.map((r) => <li key={r.id} className="f"><Icon name="highlight_off" /><span><span className="fw6">{ttl(r)}</span>{r.p ? <> <span className="mut"><DotText>· {r.p.code}</DotText></span></> : null} — {r.chk.filter((z) => z.st === 'fail').map((z) => fill(t('rx.ck.' + z.k + '.fail'), z.v)).join('; ')}</span></li>)}</ul>);
   if (!R.ranked.length) {
     return <PlainSection title={t('rx.title')} body={<>{al}<EmptyState size="md" icon="rule" title={t('rx.noneT')} desc={t('rx.noneD')} />
       {R.excluded.length ? <div className="sec"><GroupTitle text={t('rx.s.excluded')} />{exList()}</div> : null}
@@ -121,7 +122,7 @@ function ScoreTable({ r }: { r: Rec }) {
 }
 function Tags({ r, lead, prov }: { r: Rec; lead: boolean; prov: boolean }) {
   const { t, prefs } = usePrefs();
-  return <div className="rxi-tg">{lead ? <Badge label={t('rx.top')} intent={badgeFor('fixed', 'rx.top').intent} domain={'fixed'} value={'rx.top'} /> : null}<Badge label={t('rx.a.' + r.act)} intent={badgeFor('rxAction', r.act).intent} domain={'rxAction'} value={r.act} />{r.p ? <span className="mut">{pName(r.p, prefs.lang)} · {prov ? t('rx.cat.' + r.p.cat) + ' · ' : ''}{r.p.code}</span> : null}</div>;
+  return <div className="rxi-tg">{lead ? <Badge label={t('rx.top')} intent={badgeFor('fixed', 'rx.top').intent} domain={'fixed'} value={'rx.top'} /> : null}<Badge label={t('rx.a.' + r.act)} intent={badgeFor('rxAction', r.act).intent} domain={'rxAction'} value={r.act} />{r.p ? <span className="mut"><DotText>{pName(r.p, prefs.lang)} · {prov ? t('rx.cat.' + r.p.cat) + ' · ' : ''}{r.p.code}</DotText></span> : null}</div>;
 }
 function ScoreRow({ r }: { r: Rec }) {
   const { t } = usePrefs();
@@ -200,7 +201,7 @@ export function RxNoDrawer({ o, customer, N, canSelect, onChange, onClose, onSav
   const { t, prefs } = usePrefs(), E = noRecErrors(N);
   return (
     <Drawer title={t('rx.no.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('rx.no.save')} disabled={!canSelect} onClick={onSave} /></>}>
-      <p className="mut">{customer ? <CustomerName name={customer.name} id={customer.id} /> : null} · {oTitle(o, prefs.lang)}</p><Alert intent="info" text={t('rx.no.hint')} />
+      <p className="mut"><DotText>{customer ? <CustomerName name={customer.name} id={customer.id} /> : null} · {oTitle(o, prefs.lang)}</DotText></p><Alert intent="info" text={t('rx.no.hint')} />
       <Fld label={t('rx.no.reason')} err={E.reason}><Select opts={[['', t('brf.sel')], ...RX_NR.map((k) => [k, t('rx.nr.' + k)] as const)]} val={N.reason} size="md" aria={t('rx.no.reason')} onChange={(v) => onChange({ reason: v })} /></Fld>
       {N.reason ? <p className="mut">{t('rx.nre.' + N.reason)}</p> : null}
       {N.reason === 'later' ? <DateField id="rxn-fu" req label={t('rx.no.fu')} from={N.fu} min={TODAY} err={E.fu ? t(E.fu) : ''} onChange={(f) => onChange({ fu: f })} /> : null}

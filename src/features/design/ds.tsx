@@ -1,4 +1,5 @@
 // Building blocks of the Design System page (prototype dsSec / dsH / dsCode / dsApi / dsDo / dsDemo / dsLogList / dsSwatch).
+import { dots } from '../../design-system/components/DotText';
 import { Children, cloneElement, createContext, isValidElement, useContext, type CSSProperties, type ReactElement, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 
@@ -78,7 +79,7 @@ export function DsApi({ rows }: { rows: readonly (readonly [string, string, stri
     <div className="tw t-sm dsapi">
       <table style={sty('min-width:520px')}>
         <thead><tr><th>{B('Prop', 'Prop')}</th><th>{B('Values', 'Nilai')}</th><th>{B('Default', 'Bawaan')}</th><th>{B('Notes', 'Catatan')}</th></tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i}><td><DsCode>{r[0]}</DsCode></td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3] || ''}</td></tr>)}</tbody>
+        <tbody>{rows.map((r, i) => <tr key={i}><td><DsCode>{r[0]}</DsCode></td><td>{dots(r[1])}</td><td>{dots(r[2])}</td><td>{dots(r[3] || '')}</td></tr>)}</tbody>
       </table>
     </div>
   );
@@ -92,7 +93,7 @@ export function DsDo({ dos, donts }: { dos: readonly string[]; donts: readonly s
     </div>
   );
 }
-export const DsDemo = ({ label, children }: { label: string; children?: ReactNode }) => <div className="dsx"><span className="dsl">{label}</span><div className="dsv">{children}</div></div>;
+export const DsDemo = ({ label, children }: { label: string; children?: ReactNode }) => <div className="dsx"><span className="dsl">{dots(label)}</span><div className="dsv">{children}</div></div>;
 
 export function DsLogList({ rows }: { rows: readonly (readonly [string, string, string])[] }) {
   const B = useB();

@@ -1,4 +1,5 @@
 // M1 placeholders (login is now features/auth/LoginView; LoginPlaceholder remains only for the route-gate tests). Real pages are migrated from M2 onwards; nothing here reproduces Kora behaviour.
+import { DotText } from '../../design-system/components/DotText';
 import { Icon } from '../../design-system/components/Icon';
 import { lgAcct } from '../../domain/auth/authModel';
 import { usePrefs } from '../providers/PrefsProvider';
@@ -29,7 +30,7 @@ export function PagePlaceholder({ page }: { page: PageInfo }) {
       <button data-testid="toggle-lang" onClick={() => setPref('lang', prefs.lang === 'en' ? 'id' : 'en')}>{prefs.lang}</button>{' '}
       <button data-testid="toast" onClick={() => toast('Toast OK')}>toast</button>{' '}
       <button data-testid="sign-out" onClick={signOut}>sign out</button>
-      <p><a href="#/rules/SRL-001/edit">#/rules/SRL-001/edit</a> · <a href="#/administration">#/administration</a> · <a href="#/no-such-route">#/no-such-route</a></p>
+      <p><DotText><a href="#/rules/SRL-001/edit">#/rules/SRL-001/edit</a> · <a href="#/administration">#/administration</a> · <a href="#/no-such-route">#/no-such-route</a></DotText></p>
     </div>
   );
 }

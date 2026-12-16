@@ -1,5 +1,7 @@
 // The evidence of an instance of a rule with a scope (rules UI-07, UI-08, owner decision 2026-10-29, P6c stage 3): the kind and the id, the values the rule read with their labels, the related record of each block and the branches of the
 // group "Any of" that held. Built from the design-system DR rows; used by the result drawer and by the Opportunity Detail. Rendered only for an instance (a customer rule has none).
+import { dots } from '../../design-system/components/DotText';
+import { DotText } from '../../design-system/components/DotText';
 import { Fragment } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { DetailRow } from '../../design-system/components/Card';
@@ -17,14 +19,14 @@ const cause = (t: (k: string) => string, w: string): string => { const k = 'sr.r
 
 export function EntEvidence({ ev }: { ev: EntEv }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
-  const vals = (kind: string, v: V, na?: Record<string, string>) => Object.keys(v).map((f, i) => <Fragment key={f}>{i ? ' · ' : ''}<span className="mut">{srEntLabel(kind, f, lang)}: </span>{v[f] == null ? <span>— ({cause(t, na?.[f] ?? 'missing')})</span> : <span>{srEntVal(kind, f, v[f], lang)}</span>}</Fragment>);
+  const vals = (kind: string, v: V, na?: Record<string, string>) => Object.keys(v).map((f, i) => <Fragment key={f}>{i ? dots(' · ') : ''}<span className="mut">{srEntLabel(kind, f, lang)}: </span>{v[f] == null ? <span>— ({cause(t, na?.[f] ?? 'missing')})</span> : <span>{srEntVal(kind, f, v[f], lang)}</span>}</Fragment>);
   const st = (s: string): string => t('sr.res.ent.b.' + s);
   return <div className="sbent" data-ent-ev={ev.id}>
     <DetailRow label={t('sr.ent.t')}><span className="fw6">{t('sr.sc.k.' + ev.kind)}</span> <span className="mut">{ev.id}</span></DetailRow>
     {Object.keys(ev.v).length ? <DetailRow label={t('sr.ent.vals')}>{vals(ev.kind, ev.v, ev.na)}</DetailRow> : null}
     {ev.blocks.map((b) => { const to = b.to ?? relDef(ev.kind, b.rel)?.to ?? ev.kind; return <DetailRow key={b.id} label={t('sr.sc.r.' + b.rel)}>{b.rid ? <><span className="fw6">{b.rid}</span> {b.v ? <>{vals(to, b.v, b.na)}</> : null}</> : <span className="mut">{b.st === 'na' ? cause(t, b.why ?? 'missing') : st(b.st)}</span>}</DetailRow>; })}
     {ev.any ? <DetailRow label={t('sr.ent.any')}>{ev.any.branches.map((b, i) => { const to = b.lv === 'block' ? b.to ?? relDef(ev.kind, b.rel ?? '')?.to ?? ev.kind : ev.kind;
-      return <Fragment key={b.id}>{i ? <br /> : null}<span className="fw6">{fill(t('sr.sc.any.n'), { n: i + 1 })}</span> <span className="mut">{b.lv === 'block' ? t('sr.sc.r.' + b.rel) : t('sr.sc.l.' + b.lv)}</span>{': '}{st(b.st)}{b.st === 'na' ? ' (' + cause(t, b.why ?? 'missing') + ')' : ''}{b.rid && b.v ? <> · <span className="fw6">{b.rid}</span> {vals(to, b.v, b.na)}</> : null}</Fragment>; })}</DetailRow> : null}
+      return <Fragment key={b.id}>{i ? <br /> : null}<span className="fw6">{fill(t('sr.sc.any.n'), { n: i + 1 })}</span> <span className="mut">{b.lv === 'block' ? t('sr.sc.r.' + b.rel) : t('sr.sc.l.' + b.lv)}</span>{': '}{st(b.st)}{b.st === 'na' ? ' (' + cause(t, b.why ?? 'missing') + ')' : ''}{b.rid && b.v ? <><DotText> · <span className="fw6">{b.rid}</span> {vals(to, b.v, b.na)}</DotText></> : null}</Fragment>; })}</DetailRow> : null}
   </div>;
 }
 

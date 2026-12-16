@@ -1,5 +1,6 @@
 // WeekTimeline (DS 2.172, rule SM-06, owner permission 2026-11-24): the week of one RM as seven day columns on one time axis, the second stage of the schedule view (DayTimeline is the first).
 // Same blocks and tones as DayTimeline; a block shorter than 45 minutes shows its title only (the time is in its tooltip); blocks that overlap in a day are drawn side by side. Pure display: the page decides the days, the blocks and their tone.
+import { dots } from './DotText';
 import type { CSSProperties } from 'react';
 import { fromMin } from '../../domain/schedule/schedule';
 import { HOUR, lanes } from '../../domain/schedule/lanes';
@@ -26,7 +27,7 @@ export function WeekTimeline({ days, blocks, from = 7 * 60, to = 19 * 60, label 
                 {col.map((b) => {
                   const l = ln.get(b.id) ?? { lane: 0, n: 1 }, w = 100 / l.n, tm = fromMin(b.start) + '–' + fromMin(b.end), cls = `wtl-b dtl-${b.tone}`;
                   const st = { top: px(b.start), height: Math.max(px(b.end) - px(b.start), 20), left: `${l.lane * w}%`, width: `${w}%` };
-                  const inner = <><span className="fw6">{b.title}</span>{b.end - b.start >= 45 ? <span className="dtl-t">{tm}</span> : null}</>;
+                  const inner = <><span className="fw6">{dots(b.title)}</span>{b.end - b.start >= 45 ? <span className="dtl-t">{tm}</span> : null}</>;
                   return b.href ? <a key={b.id} className={cls} href={b.href} title={b.title + ' · ' + tm} style={st}>{inner}</a> : <div key={b.id} className={cls} title={b.title + ' · ' + tm} style={st}>{inner}</div>;
                 })}
               </div>);

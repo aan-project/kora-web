@@ -1,4 +1,5 @@
 // Branch Manager Home (prototype supHome): hero -> KPIs -> team priority list -> workload / overdue -> requests -> RX monitor -> charts -> signals -> rail.
+import { DotText } from '../../design-system/components/DotText';
 import { type MouseEventHandler, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import type { ChartCtor, ChartOptions } from '../../design-system/adapters/chartTypes';
@@ -25,7 +26,8 @@ import type { RoleKey } from '../../domain/roles/roles';
 import { cv } from '../../lib/cssVar';
 import { fill } from '../../i18n/fill.ts';
 import type { Lang } from '../../i18n';
-import { Avatar, HAct, HLink, HPartial, HStale, HeroPrioChart, HomeShell, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
+import { Avatar } from '../../design-system/components/Avatar';
+import { HAct, HLink, HPartial, HStale, HeroPrioChart, HomeShell, PrioRow, RailErr, RoleHeroRich, StateErr } from './HomeParts';
 import { RxMonitorCard } from './HomeCards';
 import { ChartBox, fillNodes } from './RmHome';
 import { CustomerName, UserName } from '../shared/UserName';
@@ -59,7 +61,7 @@ export function SupHome({ name, hour, lang, dateLabel, data, flags, perms, role,
   const wl0 = X.load.map((r) => {
     const ov = r.a.filter((x) => aStatus(x) === 'overdue').length, h = r.o.filter((x) => x.pri === 'high').length, cvn = S.OUTS.filter((x) => x.key === 'converted' && S.OPPS[x.oi].rm === r.rm).length;
     return (
-      <div className="li" key={r.rm}><Avatar name={r.rm} /><div className="m"><span className="t"><UserName name={r.rm} /></span><span className="mut">{fill(t('hr.wl.line'), { o: r.o.length, h, a: r.a.length, c: cvn })}</span><Meter v={Math.round(r.o.length / X.maxLoad * 100)} /></div>
+      <div className="li" key={r.rm}><Avatar name={r.rm} variant="picture" /><div className="m"><span className="t"><UserName name={r.rm} /></span><span className="mut"><DotText>{fill(t('hr.wl.line'), { o: r.o.length, h, a: r.a.length, c: cvn })}</DotText></span><Meter v={Math.round(r.o.length / X.maxLoad * 100)} /></div>
         <div className="x">{ov ? <Badge label={fill(t('hr.wl.over'), { n: ov })} {...badgeProps('fixed', 'hr.wl.over')} /> : <Badge label={t('hr.wl.ok')} {...badgeProps('fixed', 'hr.wl.ok')} />}</div>
         <Button icon="chevron_right" type="transparent" intent="neutral" size="sm" aria={fill(t('hr.wl.open'), { n: r.rm })} onClick={() => onRmOpps?.(r.rm)} /></div>
     );
@@ -68,12 +70,12 @@ export function SupHome({ name, hour, lang, dateLabel, data, flags, perms, role,
   const ol = X.over.slice().sort((x, y) => x.due.localeCompare(y.due)).map((a) => {
     const o = S.OPPS[a.oi];
     return (
-      <div className="li" key={a.id}><IconTile icon={CHI[a.ch]} intent={CHINT[a.ch] || 'info'} /><div className="m"><span className="t">{aTitle(a, lang)} <span className="mut">· <CustomerName name={cusName(S.CUS, o.cid)} id={o.cid} /></span></span><span className="mut"><UserName name={a.rm} /> · {oTitle(o, lang)}</span></div>
+      <div className="li" key={a.id}><IconTile icon={CHI[a.ch]} intent={CHINT[a.ch] || 'info'} /><div className="m"><span className="t">{aTitle(a, lang)} <span className="mut"><DotText>· <CustomerName name={cusName(S.CUS, o.cid)} id={o.cid} /></DotText></span></span><span className="mut"><DotText><UserName name={a.rm} /> · {oTitle(o, lang)}</DotText></span></div>
         <div className="x"><AStBadge st={aBadge(a)} size="sm" /><span className="mut">{dueLabel(a.due, lang)}</span></div><LinkButton icon="chevron_right" href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size="sm" aria={t('tbl.view')} title={t('tbl.view')} /></div>
     );
   });
   const ovc = <Card title={t('sh.over')} flush body={part ? <StateErr code="error" size="sm" onAction={onRetry} /> : ol.length ? <>{ol}</> : <div className="li mut">{t('sh.noOver')}</div>} actions={<Button label={t('home.viewAll')} type="link" size="sm" onClick={() => onRemGo?.('over')} />} />;
-  const sigRows = X.signals.map((o, i) => <div className="li" key={o.id}><div className="m"><span className="t">{t('sig.' + o.type)}</span><span className="mut">{part && i % 2 ? DASH : <><CustomerName name={cusName(S.CUS, o.cid)} id={o.cid} /> · <UserName name={o.rm} /></>}</span></div><span className="mut">{part && i % 2 ? DASH : agoLabel(o.created, lang)}</span></div>);
+  const sigRows = X.signals.map((o, i) => <div className="li" key={o.id}><div className="m"><span className="t">{t('sig.' + o.type)}</span><span className="mut">{part && i % 2 ? DASH : <><DotText><CustomerName name={cusName(S.CUS, o.cid)} id={o.cid} /> · <UserName name={o.rm} /></DotText></>}</span></div><span className="mut">{part && i % 2 ? DASH : agoLabel(o.created, lang)}</span></div>);
   const sigs = <Card title={t('hr.sup.sigs')} flush body={eo ? <StateErr code="error" size="sm" onAction={onRetry} /> : sigRows.length ? <>{sigRows}</> : <div className="li mut">{t('hm.noSig')}</div>} />;
   const main = <>
     {hero}<HPartial on={part} onRetry={onRetry} /><HStale on={!!flags.stale} lang={lang} onRetry={onRetry} />{kp}{prio}{rulesCard}

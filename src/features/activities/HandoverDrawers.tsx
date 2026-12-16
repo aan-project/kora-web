@@ -1,4 +1,5 @@
 // The handover refusal of the substitute and the decision of the Branch Manager (rules HO-07 to HO-09). Made of existing parts only.
+import { DotText } from '../../design-system/components/DotText';
 import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -24,7 +25,7 @@ export function RejectDrawer({ task, from, onSend, onClose }: { task: HoTask; fr
   return (
     <Drawer title={t('ho.reject')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('ho.send')} icon="send" onClick={() => setErr(onSend(kind, why))} /></>}>
       {err === 'ho.err.state' ? <Alert intent="danger" text={t(err)} /> : null}
-      <DetailRow label={t('col.act')}>{task.title}<div className="mut">{task.id} · {t('ho.fromL')} <UserName name={from} /></div></DetailRow>
+      <DetailRow label={t('col.act')}>{task.title}<div className="mut"><DotText>{task.id} · {t('ho.fromL')} <UserName name={from} /></DotText></div></DetailRow>
       <div className="sbtg">{KINDS.map((k) => <RadioCard key={k} title={t('ho.k.' + k)} desc={t('ho.k.' + k + '.d')} selected={kind === k} onSelect={() => { setKind(k); setErr(''); }} />)}</div>
       {err === 'ho.err.kind' ? <p className="mut" role="alert">{t(err)}</p> : null}
       <Textarea id="ho-why" req label={t('ho.why')} val={why} max={HO_WHY_MAX} err={err === 'ho.err.why' ? err : ''} onChange={(v) => { setWhy(v); setErr(''); }} />
@@ -38,11 +39,11 @@ export function DecideDrawer({ task, h, places, onSave, onClose }: { task: HoTas
   return (
     <Drawer title={t('ho.dec.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('ho.save')} icon="check" disabled={move && !places.length} onClick={() => setErr(onSave(move ? { to } : { why }))} /></>}>
       {err === 'ho.err.state' || err === 'ho.err.rm' ? <Alert intent="danger" text={t(err)} /> : null}
-      <DetailRow label={t('col.act')}>{task.title}<div className="mut">{task.id} · {t('ho.fromL')} <UserName name={h.from} /></div></DetailRow>
+      <DetailRow label={t('col.act')}>{task.title}<div className="mut"><DotText>{task.id} · {t('ho.fromL')} <UserName name={h.from} /></DotText></div></DetailRow>
       <DetailRow label={t('ho.by')}><UserName name={h.rej!.by} /><div className="mut">{t('ho.k.' + h.rej!.kind)}</div></DetailRow>
       <DetailRow label={t('ho.why')}>{h.rej!.why}</DetailRow>
       {move && places.length ? <Select id="ho-to" req label={t('ho.to')} size="md" opts={places.map((p) => [p.to, p.to] as const)} val={to} onChange={setTo} /> : null}
-      {move && place ? <p className="mut">{fill(t('ho.when'), { w: dfmt(place.due, prefs.lang) + ' · ' + place.at })}</p> : null}
+      {move && place ? <p className="mut"><DotText>{fill(t('ho.when'), { w: dfmt(place.due, prefs.lang) + ' · ' + place.at })}</DotText></p> : null}
       {move && !places.length ? <Alert intent="warning" text={t('ho.noCand')} /> : null}
       {move ? null : <Textarea id="ho-bmwhy" req label={t('ho.bmWhy')} val={why} max={HO_WHY_MAX} err={err === 'ho.err.why' ? err : ''} onChange={(v) => { setWhy(v); setErr(''); }} />}
     </Drawer>);

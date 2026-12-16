@@ -1,4 +1,5 @@
 // The four drawers of the rule editor (prototype srRdDrawer / srDsDrawer / srTipDrawer / srActDrawer): data readiness, data sources, rule tips, recent activity. Presentational.
+import { DotText } from '../../design-system/components/DotText';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
 import { Button, LinkButton } from '../../design-system/components/Button';
@@ -26,7 +27,7 @@ function FieldRow({ f }: { f: SrReadyField }) {
 function SrcSection({ S, s }: { S: Pick<SrEditorState, 'stale'>; s: SrReadySrc }) {
   const { t, prefs } = usePrefs(), bi = srStI(s.st), lim = Number(S.stale) || 2, over = s.age > lim, kind = (SR_SRC[s.name] || {}).kind as string;
   return <section className="drs"><div className="drs-h"><span className="drs-ic"><Icon name={SR_SIC[kind] || 'database'} /></span>
-    <div className="drs-t"><span className="fw6">{s.name}</span><div className="drm"><span><Icon name="sync" /><span>{s.down ? t('sr.rd.nosync') : fill(t('sr.rd.sync'), { d: dfmt(s.sync, prefs.lang) })}</span></span><span className={over ? 'bad' : ''}><Icon name="schedule" /><span>{fill(t('sr.rd.fresh'), { a: s.age, l: lim })}</span></span></div></div>
+    <div className="drs-t"><span className="fw6">{s.name}</span><div className="drm"><span><Icon name="sync" /><span>{s.down ? t('sr.rd.nosync') : fill(t('sr.rd.sync'), { d: dfmt(s.sync, prefs.lang) })}</span></span><span className={over ? 'bad' : ''}><Icon name="schedule" /><span><DotText>{fill(t('sr.rd.fresh'), { a: s.age, l: lim })}</DotText></span></span></div></div>
     <Badge label={t(bi[1])} {...badgeProps('dataSource', s.st)} /></div>
     <ul className="drfl">{s.fl.map((f) => <FieldRow key={f.f} f={f} />)}</ul></section>;
 }
@@ -38,7 +39,7 @@ export function SrRdDrawer({ S, F, onOpenSources, onClose }: { S: Pick<SrEditorS
   return <Drawer title={t('sr.ctx.int')} size="md" onClose={onClose} footer={<><Button label={t('sr.rd.open')} icon="hub" type="outlined" intent="neutral" onClick={onOpenSources} /><Button label={t('take.close')} onClick={onClose} /></>}>
     <div className="drw">
       <div className={`drh i-${I}`}><span className="drh-ic"><Icon name={rd.st === 'ready' ? 'check_circle' : rd.st === 'warn' ? 'warning_amber' : 'error_outline'} /></span>
-        <div className="drh-b"><span className="drh-t fw6">{t('sr.rd.' + rd.st)}</span><span className="mut">{rd.srcs.length ? fill(t('sr.rd.sum'), { n: rd.srcs.length, m: nm, f: nf }) : t('sr.rd.nofields')}</span></div></div>
+        <div className="drh-b"><span className="drh-t fw6">{t('sr.rd.' + rd.st)}</span><span className="mut"><DotText>{rd.srcs.length ? fill(t('sr.rd.sum'), { n: rd.srcs.length, m: nm, f: nf }) : t('sr.rd.nofields')}</DotText></span></div></div>
       {rd.msgs.length ? <><h3 className="drl">{t('sr.rd.attn')}</h3><ul className="dra">{rd.msgs.map((m, i) => <li key={i} className={m.lv === 'err' ? 'err' : 'warn'}><Icon name={m.lv === 'err' ? 'error_outline' : 'warning_amber'} /><span>{fill(t(m.k), m.v)}</span></li>)}</ul></> : null}
       {rd.srcs.length ? <><h3 className="drl">{t('sr.rd.srcs')}</h3><div className="drst">{rd.srcs.map((s) => <SrcSection key={s.name} S={S} s={s} />)}</div></> : null}
       </div></Drawer>;
@@ -52,12 +53,12 @@ export function SrDsDrawer({ S, F, onBack, onClose }: { S: Pick<SrEditorState, '
   const rows = names.map((n) => {
     const u = used[n], m = SR_SRC[n]!, st = u ? u.st : 'ok', bi = srStI(st); cnt[st]++;
     return <section className="drs" key={n}><div className="drs-h"><span className="drs-ic"><Icon name={SR_SIC[m.kind] || 'database'} /></span>
-      <div className="drs-t"><span className="fw6">{n}</span><div className="drm"><span><Icon name="sync" /><span>{u && u.down ? t('sr.rd.nosync') : fill(t('sr.rd.sync'), { d: dfmt(dAdd(-1), prefs.lang) })}</span></span><span><Icon name="schedule" /><span>{fill(t('sr.rd.fresh'), { a: u ? u.age : m.age, l: S.stale || 2 })}</span></span></div></div>
+      <div className="drs-t"><span className="fw6">{n}</span><div className="drm"><span><Icon name="sync" /><span>{u && u.down ? t('sr.rd.nosync') : fill(t('sr.rd.sync'), { d: dfmt(dAdd(-1), prefs.lang) })}</span></span><span><Icon name="schedule" /><span><DotText>{fill(t('sr.rd.fresh'), { a: u ? u.age : m.age, l: S.stale || 2 })}</DotText></span></span></div></div>
       <Badge label={t(bi[1])} {...badgeProps('dataSource', st)} /></div>
       <div className="drus">{u ? <Chip label={fill(t('sr.ds.used'), { n: u.fl.length })} /> : <span className="mut">{t('sr.ds.unused')}</span>}</div></section>;
   });
   return <Drawer title={t('sr.ds.t')} size="md" back={t('sr.back')} onBack={onBack} onClose={onClose} footer={<><Button label={t('sr.back')} type="outlined" intent="neutral" icon="arrow_back" onClick={onBack} /><Button label={t('take.close')} onClick={onClose} /></>}>
-    <div className="drw"><div className="drh"><span className="drh-ic"><Icon name="hub" /></span><div className="drh-b"><span className="drh-t fw6">{fill(t('sr.ds.sum'), { n: names.length })}</span><span className="mut">{fill(t('sr.ds.cnt'), { a: cnt.ok, b: cnt.warn, c: cnt.err })}</span></div></div>
+    <div className="drw"><div className="drh"><span className="drh-ic"><Icon name="hub" /></span><div className="drh-b"><span className="drh-t fw6">{fill(t('sr.ds.sum'), { n: names.length })}</span><span className="mut"><DotText>{fill(t('sr.ds.cnt'), { a: cnt.ok, b: cnt.warn, c: cnt.err })}</DotText></span></div></div>
       <p className="mut">{t('sr.ds.note')}</p><div className="drst">{rows}</div></div></Drawer>;
 }
 

@@ -1,5 +1,6 @@
 // Port of DateField() (with the calendar popover) and MultiSelect() (with its option popover).
 // Markup parity: baseline/golden/ui-kit.forms.json (closed) and form-popovers.json (open, after events). Logic: src/domain/forms/popovers.ts.
+import { dots } from './DotText';
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { fill } from '../../i18n/fill';
 import { dfmt, pad2 } from '../../lib/dateFormat';
@@ -177,7 +178,7 @@ export function RichSelect({ id, label, opts, val: val0 = '', ph, req, opt, hint
               <li key={o.v}>
                 <button type="button" role="option" aria-selected={o.v === val} data-v={o.v} disabled={o.disabled || undefined} onClick={() => choose(o.v)}>
                   <RsTile o={o} />
-                  <span className="rst"><span className="rsnm">{o.label}{o.soft ? <> - <span className="rsns">{o.soft}</span></> : null}</span>{o.desc ? <span className="rsd">{o.desc}</span> : null}</span>
+                  <span className="rst"><span className="rsnm">{dots(o.label)}{o.soft ? <> - <span className="rsns">{o.soft}</span></> : null}</span>{o.desc ? <span className="rsd">{dots(o.desc)}</span> : null}</span>
                   {o.v === val ? <Icon name="check" /> : null}
                 </button>
               </li>

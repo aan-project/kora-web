@@ -133,7 +133,7 @@ for (const [role, id, actor, has, not] of CARDS) test(`[PC-01] ${role} opens the
   for (const r of not) await expect(facts.filter({ hasText: r })).toHaveCount(0);
   expect(((await card(page).textContent()) || '')).not.toMatch(/phone|telepon|e-?mail|photo|foto/i);
   if (has.includes('NIK')) await expect(card(page).locator('dd').first()).toHaveText(/^\d{16}$/);   // the NIK of a user is shown whole, to the admin and to the person only
-  await expect(card(page).locator('img')).toHaveCount(0);
+  await expect(card(page).locator('img')).toHaveCount(1); await expect(card(page).locator('.avp img')).toHaveAttribute('src', /avatar_[mf]_\d+/);   // PC-01 with PIC-01 (owner 2026-12-14): the only image is the drawn avatar, never a photo
 });
 
 for (const mode of ['light', 'dark']) test(`[PC-02] axe (WCAG 2.1 A and AA): the Activity log and an open profile card have no violation: ${mode}`, async ({ page }) => {

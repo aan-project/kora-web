@@ -1,4 +1,5 @@
 // Users & roles (prototype pageHead('users') + usersView + permMatrix + usrDrawer). Presentational: the directory, scenario flags and handlers come from the page.
+import { DotText } from '../../design-system/components/DotText';
 import { StatCards, type StatItem } from '../../design-system/components/Widgets';
 import { useMemo, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -167,7 +168,7 @@ export function UserDrawer(p: UserDrawerProps) {
       <p className="mut">{t('usr.ro')}</p>
       <div className="pv box">
         <DetailRow label={t('users.user')}><span className="fw6"><UserName name={u.name} role={u.role ?? undefined} /></span></DetailRow>
-        <DetailRow label={t('users.role')}>{u.role ? t('role.' + u.role + '.name') : t('um.noRole')} <span className="mut">· {u.sourceRole}</span></DetailRow>
+        <DetailRow label={t('users.role')}>{u.role ? t('role.' + u.role + '.name') : t('um.noRole')} <span className="mut"><DotText>· {u.sourceRole}</DotText></span></DetailRow>
         <DetailRow label={t('um.col.pos')}>{u.position || '—'}</DetailRow>
         <DetailRow label={t('um.col.mgr')}>{u.manager ? <UserName name={u.manager} /> : '—'}</DetailRow>
         <DetailRow label={t('um.col.unit')}>{u.unit || '—'}</DetailRow>

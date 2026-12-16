@@ -1,5 +1,6 @@
 // Notifications (rules NT-01 to NT-12, owner decisions 2026-11-02): the bell of the sidebar footer, one row of the list, the dropdown (the five newest unread, with a link to all of them) and the
 // drawer with every notification. Presentational: the notifications, the read state and the navigation come from the host. Built from Button, Chip, Tabs, Drawer, IconTile, EmptyState, LoadingState and ErrorState.
+import { dots } from './DotText';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { Button } from './Button';
 import { Chip } from './Chip';
@@ -27,7 +28,7 @@ export function NotificationItem({ row, unreadLabel, onOpen }: { row: Notificati
     <li className="nti-li">
       <button type="button" className={`nti${row.unread ? ' unread' : ''}`} data-testid={'notif-' + row.id} data-unread={row.unread ? '1' : '0'} data-cat={row.cat} onClick={onOpen}>
         <IconTile icon={row.icon} intent={row.intent} />
-        <span className="m"><span className="fw6">{row.title}</span><span className="nti-d">{row.desc}</span><span className="nti-t">{row.time} · {row.catLabel}</span></span>
+        <span className="m"><span className="fw6">{dots(row.title)}</span><span className="nti-d">{dots(row.desc)}</span><span className="nti-t">{dots([row.time, ' · ', row.catLabel])}</span></span>
         {row.unread ? <><span className="nti-dot" aria-hidden="true" /><span className="sr-only">{unreadLabel}</span></> : null}
       </button>
     </li>

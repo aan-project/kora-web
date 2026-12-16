@@ -1,5 +1,6 @@
 // The table kit of the Signal-rules list (prototype Kit('sr') with KT.sr: search, filters, columns, table, pagination, and the filter / columns drawers; the review queue Kit('srq') is gone, rule RL-02).
 // No selection column and no export (noSel, noEx). Presentational: state and actions come in as props.
+import { DotText } from '../../design-system/components/DotText';
 import { PerfFlagBadge } from './PerfCard';
 import { useRef, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -64,7 +65,7 @@ export function RulesKitTable(p: RulesKitProps) {
   const holderKey = useDT ? dtKey({ keys: dtKeys, order: O.order, page: pg.page, rpp: O.rpp, ids }) + '#' + p.rebuild : 'plain#' + p.rebuild;
   const more = (id: string) => <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => A.onMenu(id, e.currentTarget)} />;
   const run = c.fx('srrun');
-  const firstCell = (r: SrRule): ReactNode => <><div>{r.name}</div><div className="mut" style={mutStyle}>{r.id} · <UserName name={r.owner} /></div>{r.w ? <div style={{ marginTop: 4 }}><SrScoreBadge size="sm" /></div> : null}</>;
+  const firstCell = (r: SrRule): ReactNode => <><div>{r.name}</div><div className="mut" style={mutStyle}><DotText>{r.id} · <UserName name={r.owner} /></DotText></div>{r.w ? <div style={{ marginTop: 4 }}><SrScoreBadge size="sm" /></div> : null}</>;
   const act = (r: SrRule) => srAction(r, c.role, c.actor);   // rule AC-02
   const colCell = (k: string, r: SrRule): ReactNode => {
     switch (k) {

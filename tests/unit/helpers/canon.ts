@@ -247,7 +247,7 @@ function maskRecSwitches(root: ParentNode): void {
  *  the status "Approved" in a filter, and the Home reminder of the decision (the Administrator's proposals in the oracle, the approved rules to publish now). The rest of the page is still compared. */
 function foldApproval(root: ParentNode) {
   root.querySelectorAll('option[value="approved"]').forEach((o) => o.remove());
-  root.querySelectorAll('.dsx').forEach((x) => { const l = x.querySelector('.dsl')?.textContent ?? ''; if (l.includes('tr-act') || /Relationship Manager with certifications|Relationship Manager dengan sertifikasi/.test(l)) x.remove(); });   // PC-06 (2026-11-23): the example of the card of an RM with certifications is not in the oracle;    // the Design page example of the row that waits for an action
+  root.querySelectorAll('.dsx').forEach((x) => { const l = x.querySelector('.dsl')?.textContent ?? ''; if (/PIC-01|DOT-01/.test(l) || l.includes('tr-act') || /Relationship Manager with certifications|Relationship Manager dengan sertifikasi/.test(l)) x.remove(); });   // PC-06 (2026-11-23): the example of the card of an RM with certifications is not in the oracle;    // the Design page example of the row that waits for an action
   root.querySelectorAll('.dsh').forEach((x) => { if (['Row that waits for an action', 'Baris yang menunggu tindakan'].includes(x.textContent?.trim() ?? '')) x.remove(); });
   /** Rule AR-06 (2026-11-20): the column Area of the table of Signal rules, its item in the drawers of columns and filters, the row Area of the Proposal card and the field Area of the editor; the oracle has none of them. */
   root.querySelectorAll('table').forEach((tb) => {
@@ -329,10 +329,24 @@ function maskSchedule(root: ParentNode): void {
 }
 function maskHeroCard(root: ParentNode): void { root.querySelectorAll('.ph.hero').forEach((e) => e.remove()); }
 
+/** PIC-01 and DOT-01 (owner 2026-12-14): the picture of a person in place of the initials, and the drawn middle dot (`kr-*`) in place of the written one. Both are folded away on both sides: the avatar is left empty, the dot is read as its text. Guarded by tests/unit/rules/avatar.rules and dots.rules. */
+export function foldPicturesAndDots(root: ParentNode): void {
+  root.querySelectorAll('.av, .hav, .c3av').forEach((a) => {
+    const keep = a.querySelector('.c3st'), ic = a.querySelector('.ic');
+    if (ic) return;   // the system avatar has an icon, unchanged
+    a.replaceChildren(...(keep ? [keep] : [])); a.removeAttribute('aria-hidden');
+    a.setAttribute('class', (a.getAttribute('class') ?? '').split(' ').filter((c) => c !== 'avp' && !c.startsWith('avp-')).join(' '));
+  });
+  root.querySelectorAll('kr-d').forEach((d) => d.remove());
+  root.querySelectorAll('kr-t, kr-sep, kr-dots').forEach((e) => e.replaceWith(...e.childNodes));
+  (root as Node).normalize();
+}
+
 export function canon(html: string): string {
   const t = document.createElement('template');
   t.innerHTML = foldAsgRows(normOs(legacyVars(html))).replace(/Late follow-up|Tindak lanjut terlambat|lateFollowup/g, (m) => (m === 'Late follow-up' ? 'Overdue' : m === 'Tindak lanjut terlambat' ? 'Terlambat' : 'overdue')).replace(/data-order="1\.5"/g, 'data-order="1"').replace(/(Activities|Aktivitas) › (Overdue|Follow-ups|Terlambat|Tindak Lanjut|To do|Perlu dikerjakan|My Tasks|Team Tasks|Tugas Saya|Tugas Tim)/g, (_m, a: string) => a + ' › ' + (a === 'Activities' ? 'My Tasks' : 'Tugas Saya'));   // AS-01 (2026-12-01): the links of the Analytics insights to the tabs Overdue and Follow-ups of Activities now read My Tasks (the tabs are part of it)
   // AS-03 (2026-12-01): the status Late follow-up is the oracle's Overdue (the first replace, and its sort value 1.5, back to 1).   // DS 2.79: a custom property is read back with its old name wherever it is written (style, svg attributes)
+  foldPicturesAndDots(t.content);
   foldApproval(t.content);
   foldRmMoney(t.content);
   foldKpiIcon(t.content);

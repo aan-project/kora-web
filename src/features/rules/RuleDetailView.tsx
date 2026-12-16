@@ -1,5 +1,6 @@
 // The Signal-rule detail page (prototype srHead() in detail mode, srDetailPage() with srTabOv / srTabLg / srTabRv / srTabVr / srTabAc, srAtAGlance, srEvList). Presentational:
 // state and commands come in as props (RuleDetailPage supplies them from the RulesProvider).
+import { DotText } from '../../design-system/components/DotText';
 import { AreaLabels } from './AreaLabels';
 import { PerfFlagBadge, PerfRuleCard } from './PerfCard';
 import { Fragment, useEffect, useRef, type ReactNode } from 'react';
@@ -206,11 +207,11 @@ function TabLg(p: Sub & { cur: SrRule }) {
     <DetailRow label={t('sr.f.recs')}>{cur.recs ? cur.recs.map((k: string) => t('sr.cand.' + k)).join(', ') : t('sr.rec.all')}</DetailRow>
     {w ? <div className="rxi-tg" style={{ margin: '8px 0' }}><SrScoreBadge size="md" /><span className="mut">{fill(t('sr.res.wN'), { w: wTxt(t, w) })}</span></div> : <p className="mut">{t('sr.w.masterD')}: {wTxt(t, p.weights)}</p>}
     <Table head={<><th>{t('rx.th.f')}</th><th className="num">{t('sr.w.rule')}</th><th className="num">{t('sr.w.master')}</th></>} rows={rows} minW={420} /></>} />;
-  const rcd = cur.rc ? <Card title={t('rc.sum.t')} body={<><Alert intent="info" role="status" text={t('rc.sum.d')} />{cur.rc.items.map((it, i) => {
+  const rcd = cur.rc ? <Card title={t('rc.sum.t')} body={<><DotText><Alert intent="info" role="status" text={t('rc.sum.d')} />{cur.rc.items.map((it, i) => {
     const a = it.amt, nm = it.ref.kind === 'product' ? it.ref.code : it.ref.kind === 'class' ? t('pd.cat.' + it.ref.cls) : t('rc.cat.' + it.ref.cat);
     const am = a ? t('rc.basis.' + a.basis) + ' ' + (a.basis === 'fixed' ? a.fixed + ' ' + t('rc.bn') : a.pct + '%') + (a.min != null ? ' · ' + t('rc.min') + ' ' + a.min : '') + (a.max != null ? ' · ' + t('rc.max') + ' ' + a.max : '') : t('rc.sum.none');
     return <DetailRow key={it.id + i} label={fill(t('rc.n'), { n: i + 1 })}>{nm + ' · ' + t('rc.sum.ch') + ': ' + it.ch.map((c) => t('ch.' + c)).join(' > ') + ' · ' + am}</DetailRow>;
-  })}</>} /> : null;
+  })}</DotText></>} /> : null;
   const grd = <Card title={t('sr.d.g')} body={<>
     <DetailRow label={t('sr.f.cool')}>{cur.g.cool + ' ' + t('sr.u.d')}</DetailRow><DetailRow label={t('sr.f.stale')}>{cur.g.stale + ' ' + t('sr.u.d')}</DetailRow><DetailRow label={t('sr.f.cap')}>{String(cur.g.cap)}</DetailRow>
     {cur.g.qp && Object.keys(cur.g.qp).length ? <DetailRow label={t('sr.f.qp')}>{FREEZE_KEYS.map((k) => <div key={k}>{t('out.' + k)}: <span className="fw6">{cur.g.qp![k] ?? '—'}</span> <span className="mut">{t('sr.u.d')}</span></div>)}</DetailRow> : null}
@@ -285,7 +286,7 @@ function TabVr(p: Sub & { w: ReturnType<typeof srWork>; diff: SrDiffFn; canA(per
     const on = p.hl === i;
     return <tr key={i} ref={on ? hlRow : undefined} data-hist={i} className={on ? 'vr-hl' : undefined} aria-current={on ? 'true' : undefined}><td><span className="fw6">v{h.v}</span>{h.v === x.ver ? <> <Badge label={t('sr.vr.cur')} {...badgeProps('fixed', 'sr.vr.cur')} /></> : null}</td>
       <td>{t('sr.h.' + h.act)}{(h as any).from ? <> <span className="mut">v{(h as any).from}</span></> : null}</td><td><UserName name={h.au || h.by} /></td>
-      <td><UserName name={h.by} /> · {dfmt(h.date, prefs.lang)}</td>
+      <td><DotText><UserName name={h.by} /> · {dfmt(h.date, prefs.lang)}</DotText></td>
       <td style={{ whiteSpace: 'normal', minWidth: 200 }}>{D.length ? D.map((c, k) => <div className="mut" key={k}>{t(c[0])}: {c[1]} → <span className="fw6">{c[2]}</span></div>) : <span className="mut">—</span>}</td>
       <td className="fr">{roll(h) ? <Button label={t('sr.rollback')} icon="history" type="transparent" intent="neutral" size="sm" disabled={!p.canA('sig.publish')} onClick={() => A.onRestore(x.id, h.v)} /> : null}</td></tr>;
   });

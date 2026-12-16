@@ -12,7 +12,7 @@ import { SegmentedControl } from '../../design-system/components/SegmentedContro
 import { GlobalSearch } from '../../design-system/components/GlobalSearch';
 import { FileUpload, OtpInput, PasswordInput, RadioGroup, SearchBar, Select, NumberInput, Switch, TagInput, type TagSuggestion } from '../../design-system/components/Controls';
 import { GroupedNumberInput, Input, Textarea } from '../../design-system/components/Field';
-import { Avatar } from '../../design-system/components/Hints';
+import { Avatar } from '../../design-system/components/Avatar';
 import { Icon } from '../../design-system/components/Icon';
 import { DateField, MultiSelect, RichSelect, type RichOpt } from '../../design-system/components/Pickers';
 import { PhoneInput } from '../../design-system/components/Phone';

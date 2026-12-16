@@ -1,5 +1,6 @@
 // The Export drawer (prototype expDrawer, redesigned on 2026-11-08, rules EX-01 to EX-07): one drawer for every list, detail, Analytics and Reports export, on one screen:
 // Rows, Data to send, File type (one or more pills, one file each), Export option (Download file | Send via email, the .seg Segmented buttons) and, for email, Recipients (suggestions after 3 characters), Subject and Message. Presentational: the request, the list context and the actions come in as props.
+import { DotText } from '../../design-system/components/DotText';
 import { useMemo, useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Alert } from '../../design-system/components/Alert';
@@ -36,7 +37,7 @@ export function ExportDrawer({ E, ctx, rep, actions: A }: ExportDrawerProps) {
     return (
       <Drawer title={t('ex.title')} size="md" closeLabel="Close" onClose={A.onClose}
         footer={<><Button label={t('take.close')} type="transparent" intent="neutral" onClick={A.onClose} /><span style={{ marginRight: 'auto' }} /><Button label={t('ex.edit')} icon="tune" type="outlined" intent="neutral" onClick={A.onEdit} />{d.to ? null : <Button label={t('ex.again')} icon="file_download" onClick={A.onAgain} />}</>}>
-        <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t(d.to ? 'ex.h.sentT' : 'ex.doneT')}</h3><p className="mut">{d.to ? fill(t('ex.h.sentD'), { n: fl.length, to: d.to.join(', ') }) : fill(t('ex.doneD'), { f: fl.join(', '), s: (d.bytes / 1024).toFixed(1), n: d.n })}</p></div>
+        <div className="state ok s-md" role="status"><Icon name="check_circle" /><h3>{t(d.to ? 'ex.h.sentT' : 'ex.doneT')}</h3><p className="mut"><DotText>{d.to ? fill(t('ex.h.sentD'), { n: fl.length, to: d.to.join(', ') }) : fill(t('ex.doneD'), { f: fl.join(', '), s: (d.bytes / 1024).toFixed(1), n: d.n })}</DotText></p></div>
         <div className="pv box"><DetailRow label={t('ex.file')}>{fl.join(', ')}</DetailRow><DetailRow label={t('ex.records')}><span className="fw6">{d.n}</span></DetailRow><DetailRow label={t('ex.fmt')}>{E.fmts.map((f) => t('ex.fmts.' + f)).join(', ')}</DetailRow><DetailRow label={t('ex.d.size')}>{(d.bytes / 1024).toFixed(1)} KB</DetailRow>{d.to ? <DetailRow label={t('ex.h.to')}>{d.to.join(', ')}</DetailRow> : null}</div>
         <p className="mut">{t(d.to ? 'ex.h.sentNote' : 'ex.local')}</p>
       </Drawer>);
@@ -53,7 +54,7 @@ export function ExportDrawer({ E, ctx, rep, actions: A }: ExportDrawerProps) {
       {I.fmt ? <Alert intent="danger" text={t('ex.e.fmt')} extra={<Button label={t('ex.pickfmt')} type="transparent" intent="neutral" size="sm" onClick={A.onFmtFix} />} /> : null}
     </>);
   const kindLabel = (k: ExpRecipient['kind']) => t(k === 'staff' ? 'ex.h.tag.staff' : k === 'customer' ? 'ex.h.tag.cus' : 'ex.h.tag.ext');
-  const toSug = (r: ExpRecipient): TagSuggestion => ({ id: r.id, label: r.name, sub: r.nik ? `${r.email} · NIK ${maskNik(r.nik)}` : r.email, tag: kindLabel(r.kind), group: t(r.kind === 'staff' ? 'ex.h.grp.staff' : 'ex.h.grp.cus') });
+  const toSug = (r: ExpRecipient): TagSuggestion => ({ id: r.id, label: r.name, sub: r.nik ? `${r.email} · NIK ${maskNik(r.nik)}` : r.email, tag: kindLabel(r.kind), picture: r.kind === 'staff', group: t(r.kind === 'staff' ? 'ex.h.grp.staff' : 'ex.h.grp.cus') });
   const known = new Map([...dir, ...E.to].map((r) => [r.id, r] as const));
   const fmtOpts = FMT_ORDER.filter((f) => expFmts(E).includes(f));
   const pickFmt = (f: string) => { setFd(true); A.onFmts(E.fmts.includes(f as never) ? E.fmts.filter((x) => x !== f) : [...E.fmts, f].sort((a, b) => FMT_ORDER.indexOf(a as never) - FMT_ORDER.indexOf(b as never))); };
@@ -93,7 +94,7 @@ export function ExportDrawer({ E, ctx, rep, actions: A }: ExportDrawerProps) {
                 </div>
                 {sh && I.secs ? <span className="hlp">{t('ex.v.secs')}</span> : null}
               </div>
-              {locked.map((s) => <p className="mut" key={s.k}><Icon name="lock" /> {s.l} · {s.why}</p>)}
+              {locked.map((s) => <p className="mut" key={s.k}><Icon name="lock" /> <DotText>{s.l} · {s.why}</DotText></p>)}
             </>);
         })() : SC2.length ? (
           <div className="sec"><GroupTitle text={t('ex.secs')} />

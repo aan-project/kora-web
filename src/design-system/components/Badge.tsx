@@ -1,5 +1,6 @@
 // The Badge (rules BD-01 to BD-10, owner decision 2026-10-26): ONE look, a soft rectangle (radius `--r-badge`) with the text in the colour of its intent and NO icon (owner decision 2026-11-18, BD-02: the variant with an icon is gone).
 // A badge only shows information: whatever can be touched is a Chip (CH-01). The badge text is the label alone, for copy, search and tests.
+import { dots } from './DotText';
 import { useEffect, useRef, useState } from 'react';
 import { usePrefsOptional } from '../../app/providers/PrefsProvider';
 import type { BadgeDomain } from '../../domain/badgeIcons';
@@ -31,7 +32,7 @@ export function Badge({ label, intent = 'brand', title, domain, value, what, tip
   const hover = useHoverTip(text);
   return (
     <span className={`bdg t-soft i-${intent} bdg-u`} title={title ?? (cut ? label : undefined)} {...hover.props}>
-      <span className="bdg-t" ref={ref}>{label}</span>{hover.bubble}
+      <span className="bdg-t" ref={ref}>{dots(label)}</span>{hover.bubble}
     </span>
   );
 }

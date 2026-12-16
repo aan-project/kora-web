@@ -1,5 +1,6 @@
 // The execution request on the Opportunity detail (rules XR-01, XR-02, XR-08, XR-09): the steps of the request as a column, its status as a Badge, and the actions of the RM (resend the email, cancel,
 // pick the record when several fit). The values of the request (CIF, amount, account) are shown only to the roles that see the opportunity, never to the Administrator.
+import { DotText } from '../../design-system/components/DotText';
 import { useState } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
@@ -44,7 +45,7 @@ function One({ r, st, today, canAct, A }: { r: ExecutionRequest; st: ExecState; 
       {r.status === 'cancelled' || cands.length || (canAct && open && ask) ? <div className="xrx">
         {r.status === 'cancelled' ? <p className="mut">{fill(t('xr.cancelledOn'), { d: dfmt(r.events[r.events.length - 1]!.at, lang), w: r.events[r.events.length - 1]!.note ?? '' })}</p> : null}
         {cands.length ? <div className="sec"><span className="fw6">{t('xr.cands')}</span><p className="mut">{t('xr.candsD')}</p>
-          {cands.map((c) => <div className="li" key={c.id}><div className="m"><span className="t fw6">{c.id}</span><span className="mut">{c.src} · {dfmt(c.date, lang)}</span></div>{canAct ? <Button label={t('xr.pick')} type="outlined" intent="neutral" size="sm" onClick={() => A.onPick(r.id, c.id)} /> : null}</div>)}</div> : null}
+          {cands.map((c) => <div className="li" key={c.id}><div className="m"><span className="t fw6">{c.id}</span><span className="mut"><DotText>{c.src} · {dfmt(c.date, lang)}</DotText></span></div>{canAct ? <Button label={t('xr.pick')} type="outlined" intent="neutral" size="sm" onClick={() => A.onPick(r.id, c.id)} /> : null}</div>)}</div> : null}
         {canAct && open && ask ? <div className="sec"><Input id={'xr-why-' + r.id} req label={t('xr.cancelWhy')} val={why} err={bad ? t('v.req') : ''} onChange={(v) => { setWhy(v); setBad(false); }} />
           <div className="rw"><Button label={t('xr.cancelDo')} intent="danger" size="sm" onClick={cancel} /><Button label={t('fnd.cancel')} type="transparent" intent="neutral" size="sm" onClick={() => { setAsk(false); setBad(false); }} /></div></div> : null}
       </div> : null}

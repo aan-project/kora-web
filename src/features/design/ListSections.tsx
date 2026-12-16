@@ -1,4 +1,6 @@
 // Design System page: List rows, Activity log, Signal rules, Table (ported from the frozen prototype's dsView; the long texts are in dsListData.ts).
+import { Avatar } from '../../design-system/components/Avatar';
+import { DotText } from '../../design-system/components/DotText';
 import { Fragment, useMemo, useState } from 'react';
 import { useAppDataOptional } from '../../app/providers/AppDataProvider';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -45,7 +47,15 @@ export function ListsSection() {
     <DsSec id="lists" title={B('List rows', 'Baris daftar')} lead={B(LISTS_LEAD[0], LISTS_LEAD[1])}>
       <DsDemo label={B('Opportunity row', 'Baris peluang') + ' · PrioRow'}><div className="dsframe" style={sty('flex:1 1 100%')}><PrioRow o={o1} lang={prefs.lang} customer={cus.name} roleTake canTake roleAssign={false} canAssign={false} /></div></DsDemo>
       <DsDemo label={B('Schedule item (rail)', 'Item jadwal (rail)') + ' · .si2'}>
-        <div className="sch" style={{ width: 320 }}><button type="button" className="si2 i-info"><span className="tm"><span className="fw6">09:30</span></span><span className="bd"><span className="fw6">{B('Call customer', 'Telepon customer')}</span><span>Lina Wijaya · {t('ch.phone')}</span></span><span className="st" /></button></div>
+        <div className="sch" style={{ width: 320 }}><button type="button" className="si2 i-info"><span className="tm"><span className="fw6">09:30</span></span><span className="bd"><span className="fw6">{B('Call customer', 'Telepon customer')}</span><span><DotText>Lina Wijaya · {t('ch.phone')}</DotText></span></span><span className="st" /></button></div>
+      </DsDemo>
+      <DsDemo label={B('Avatar: the picture of a user of the bank, the initials of a customer (rules PIC-01 to PIC-03)', 'Avatar: gambar untuk pengguna bank, inisial untuk nasabah (aturan PIC-01 sampai PIC-03)') + ' · Avatar variant picture | initials'}>
+        <div style={sty('display:flex;align-items:center;gap:16px;flex-wrap:wrap')}>{['Andi Wijaya', 'Maya Putri', 'Yohanes Setiawan'].map((n) => <Avatar key={n} name={n} variant="picture" />)}<Avatar name="Dewi Lestari" variant="picture" cls="av" /><Avatar name="Fikri Ramadhan" variant="picture" cls="c3av" /><Avatar name="Budi Santoso" /></div>
+        <p className="mut">{B('Pictures: ToonHead by Johan Melin, made with DiceBear, licensed CC BY 4.0.', 'Gambar: ToonHead karya Johan Melin, dibuat dengan DiceBear, lisensi CC BY 4.0.')}</p>
+      </DsDemo>
+      <DsDemo label={B('The middle dot of a line, also in a badge of every colour (rules DOT-01 and DOT-02)', 'Titik pemisah dalam satu baris, juga di badge semua warna (aturan DOT-01 dan DOT-02)') + ' · DotText'}>
+        <p className="mut"><DotText>OPP-0001 · Andi Wijaya · Today</DotText></p>
+        <div style={sty('display:flex;gap:8px;flex-wrap:wrap')}>{['brand', 'info', 'success', 'warning', 'danger', 'neutral', 'purple', 'cyan'].map((i) => <Badge key={i} intent={i} label={i + ' · ' + B('today', 'hari ini')} />)}</div>
       </DsDemo>
       <DsDemo label={B('Row with a trailing chevron (rules IC-01 and CD-15)', 'Baris dengan chevron di ujung (aturan IC-01 dan CD-15)') + ' · .li IconTile'}>
         <div className="card" style={sty('max-width:420px')}><div className="cb flush"><div className="li"><IconTile icon="group" /><div className="m"><span className="t"><CustomerName name="Budi Santoso" /></span><span className="mut">{B('Review idle funds', 'Tinjau dana menganggur')}</span></div><Icon name="chevron_right" /></div></div></div>
@@ -91,7 +101,7 @@ export function SigrulesSection() {
           <div className="src-o"><Select opts={[['gt', t('sr.op.gt')]]} val="gt" size="md" aria={B('Operator', 'Operator')} /></div>
           <div className="src-v"><Input id="dsc1" val="14" size="md" /></div>
           <div className="src-x"><Button icon="close" type="transparent" intent="neutral" size="sm" aria={B('Remove condition', 'Hapus kondisi')} /></div>
-          <div className="src-s mut">{B('Source: Core Banking · days', 'Sumber: Core Banking · hari')}</div>
+          <div className="src-s mut"><DotText>{B('Source: Core Banking · days', 'Sumber: Core Banking · hari')}</DotText></div>
         </div>
       </DsDemo>
       <DsH>{B('Status and markers', 'Status dan penanda')}</DsH>
@@ -101,7 +111,7 @@ export function SigrulesSection() {
       <DsDemo label={B('Result table: the Overview tab and the View result drawer (rules DT-12, DT-14)', 'Tabel hasil: tab Overview dan drawer View result (aturan DT-12, DT-14)') + ' · Table Button'}>
         <div style={{ width: '100%', minWidth: 0 }}><Table minW={560}
           head={<><th>{t('det.name')}</th><th>{t('det.seg')}</th><th>{t('det.risk')}</th><th>{t('det.status')}</th><th className="fr"><span className="sr-only">{t('tbl.action')}</span></th></>}
-          rows={<><tr><td><span className="fw6"><CustomerName name="Budi Santoso" id="CUS-0001" /></span><div className="mut">CUS-0001 · <UserName name="Andi Wijaya" /></div></td><td>Priority</td><td>{B('Moderate', 'Moderat')}</td><td><Badge label={t('sr.r.new')} {...badgeProps('fixed', 'sr.r.new')} /></td>
+          rows={<><tr><td><span className="fw6"><CustomerName name="Budi Santoso" id="CUS-0001" /></span><div className="mut"><DotText>CUS-0001 · <UserName name="Andi Wijaya" /></DotText></div></td><td>Priority</td><td>{B('Moderate', 'Moderat')}</td><td><Badge label={t('sr.r.new')} {...badgeProps('fixed', 'sr.r.new')} /></td>
             <td className="fr"><Button label={t('sr.res.more')} type="transparent" size="md" /></td></tr></>} /></div>
       </DsDemo>
       <p className="mut">{B('More information opens the drawer of the customer: the facts, Why (or Reason), the best recommendation and the Rules met table. From the View result drawer it opens in place of the result, with a Back button before its title that returns to the result as it was.', 'More information membuka drawer customer: fakta, Mengapa (atau Alasan), rekomendasi terbaik, dan tabel Rule terpenuhi. Dari drawer View result, drawer ini menggantikan hasil, dengan tombol Back sebelum judulnya yang kembali ke hasil seperti semula.')}</p>
@@ -124,7 +134,7 @@ export function SigrulesSection() {
             <Button label={t('sr.cond.add')} icon="add" type="outlined" intent="neutral" size="sm" />
             <Button label={t('sr.g.add')} icon="account_tree" type="outlined" intent="neutral" size="sm" /></div>
           <div className="sbk"><div className="sbn"><div className="sbrow"><button type="button" className="sbh" aria-label={B('Drag to reorder', 'Seret untuk mengurutkan')}><Icon name="drag_indicator" /></button><span className="srnm" aria-hidden="true">1</span>
-            <div className="sbf"><button type="button" className="sbfb" aria-haspopup="listbox" aria-expanded="false"><span className="sbfl1"><span className="fw6">{t('sr.fld.idle_days')}</span><span className="mut">Core Banking · {t('sr.dt.days')}</span></span><Icon name="expand_more" /></button></div>
+            <div className="sbf"><button type="button" className="sbfb" aria-haspopup="listbox" aria-expanded="false"><span className="sbfl1"><span className="fw6">{t('sr.fld.idle_days')}</span><span className="mut"><DotText>Core Banking · {t('sr.dt.days')}</DotText></span></span><Icon name="expand_more" /></button></div>
             <div className="sbo"><Select opts={[['gt', t('sr.op.gt')]]} val="gt" size="md" aria={t('sr.cond.op')} /></div><div className="sbv"><Input id="dsc2" val="30" size="md" /></div>
             <div className="sbx"><Button icon="more_vert" type="transparent" intent="neutral" size="sm" aria={t('sr.m.t')} /></div></div></div></div>
         </div>

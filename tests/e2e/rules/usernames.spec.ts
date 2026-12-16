@@ -33,7 +33,8 @@ for (const [kind, NAMES, skip] of [['UN-01', USERS, ''], ['UN-02', CUSTS, '.c3id
           const e = node.parentElement!; if (e.closest('script,style,option,svg,.pcx') || (skipSel && e.closest(skipSel))) continue;
           if (e.closest('.pcx-t')) { n++; const cs = getComputedStyle(e.closest('.pcx-t')!); if (cs.textDecorationLine !== 'none') out.push('DECORATED ' + path(e) + ' :: ' + hit); continue; }
           if (e.closest('button,a,select,input,textarea,[role=menuitem],[role=tab],summary')) continue;
-          const rest = text.replace(hit, '').split(/[\s·:,.()]+/).filter((x) => x.length > 1);
+          const line = e.closest('kr-dots')?.textContent || text;   // DOT-01: a line drawn with soft dots is several text nodes; it is judged as the one line it is
+          const rest = line.replace(hit, '').split(/[\s·:,.()]+/).filter((x) => x.length > 1);
           if (rest.length > 2) continue;                                      // a name inside a sentence
           out.push('PLAIN ' + path(e) + ' :: ' + text.trim().slice(0, 70));
         }
@@ -49,7 +50,7 @@ for (const [kind, NAMES, skip] of [['UN-01', USERS, ''], ['UN-02', CUSTS, '.c3id
     await b.click(); await page.waitForTimeout(500);
     const res = await page.evaluate((names) => {
       const out: string[] = []; const root = document.querySelector('aside.drawer, [role=dialog]'); if (!root) return out; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let node: Node | null;
-      while ((node = w.nextNode())) { const text = node.textContent || '', hit = names.find((nm) => text.includes(nm)); if (!hit) continue; const e = node.parentElement!; if (e.closest('option,svg,.pcx-t,.pcx,button,a,select,input,textarea,.drh h2,h2')) continue; if (text.replace(hit, '').split(/[\s·:,.()]+/).filter((x) => x.length > 1).length > 2) continue; out.push('PLAIN drawer ' + e.tagName.toLowerCase() + '.' + String(e.className) + ' :: ' + text.trim().slice(0, 70)); }
+      while ((node = w.nextNode())) { const text = node.textContent || '', hit = names.find((nm) => text.includes(nm)); if (!hit) continue; const e = node.parentElement!; if (e.closest('option,svg,.pcx-t,.pcx,button,a,select,input,textarea,.drh h2,h2')) continue; if ((e.closest('kr-dots')?.textContent || text).replace(hit, '').split(/[\s·:,.()]+/).filter((x) => x.length > 1).length > 2) continue; out.push('PLAIN drawer ' + e.tagName.toLowerCase() + '.' + String(e.className) + ' :: ' + text.trim().slice(0, 70)); }
       return out;
     }, NAMES as readonly string[]);
     for (const o of res) bad.push(`${dr} ${route} [${btn}]: ${o}`);

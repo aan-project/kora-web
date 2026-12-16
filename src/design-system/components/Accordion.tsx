@@ -1,4 +1,5 @@
 // Port of Accordion(). The prototype keeps the open state in ui.cc[id]; here the card owns it (initial = `open`). A forced card stays open and ignores clicks.
+import { dots } from './DotText';
 import { useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
 
@@ -12,7 +13,7 @@ export function Accordion({ id, title, sum = '', badge, open = false, force = fa
       <h2 className="acc-h">
         <button type="button" className="acc-b" aria-expanded={on} aria-controls={`${id}-b`} aria-disabled={force ? 'true' : undefined}
           onClick={() => { if (force) return; setO(!on); onToggle?.(!on); }}>
-          <span className="acc-t">{title}</span>{badge}<span className="acc-s mut">{sum}</span>{force ? null : <Icon name="expand_more" />}
+          <span className="acc-t">{dots(title)}</span>{badge}<span className="acc-s mut">{dots(sum)}</span>{force ? null : <Icon name="expand_more" />}
         </button>
       </h2>
       <div className="acc-body" id={`${id}-b`} hidden={!on}>{children}</div>

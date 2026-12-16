@@ -1,4 +1,5 @@
 // Cards shared by several Home screens (prototype SIMPLE_TBL, reqLi, supReqCard, rxMonitorCard).
+import { DotText } from '../../design-system/components/DotText';
 import type { ReactNode } from 'react';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { Badge } from '../../design-system/components/Badge';
@@ -30,13 +31,13 @@ export function RxMonitorCard({ data, role, sessName, lang, rxView, noteam }: Rx
   const os = S.OPPS.filter((o: Opportunity) => inScope(role, o.rm, sessName, { noteam }, sc) && (sel[o.id] || dec[o.id]));
   const sels = os.filter((o) => sel[o.id]), conf = sels.filter((o) => sel[o.id].status === 'confirmed');
   const outs = conf.filter((o) => { const a = S.ACTS.find((z: Activity) => z.id === sel[o.id].actId); return a && S.OUTS.some((z: Outcome) => z.aid === a.id); }), decs = os.filter((o) => dec[o.id]);
-  const sum = <p className="mut">{fill(t('rx.mon.sum'), { s: sels.length, c: conf.length, o: outs.length, d: decs.length })}</p>;
+  const sum = <p className="mut"><DotText>{fill(t('rx.mon.sum'), { s: sels.length, c: conf.length, o: outs.length, d: decs.length })}</DotText></p>;
   const title = (z: Parameters<typeof rxTitle>[0]) => rxTitle(z, S.OPPS, data.catalog, lang);
   const rows = os.length ? os.map((o) => {
     const s = sel[o.id], d = dec[o.id], a = s && s.actId ? S.ACTS.find((z: Activity) => z.id === s.actId) : undefined, out = a ? S.OUTS.find((z: Outcome) => z.aid === a.id) : undefined;
     const status = s ? (s.status === 'confirmed' ? <><Badge label={t('rx.st.confirmed')} {...badgeProps('rxSelection', 'confirmed')} />{a ? <> <span className="mut">{a.id}</span></> : null}</> : s.status === 'unavailable' ? <Badge label={t('rx.st.unavail')} {...badgeProps('rxSelection', 'unavail')} /> : <Badge label={t('rx.st.pending')} {...badgeProps('rxSelection', 'pending')} />) : <Badge label={t('rx.st.none')} {...badgeProps('rxSelection', 'none')} />;
     return (
-      <tr key={o.id}><td><div><CustomerName name={cusName(S.CUS as Customer[], o.cid)} id={o.cid} /></div><div className="mut">{o.id} · <UserName name={o.rm} /></div></td>
+      <tr key={o.id}><td><div><CustomerName name={cusName(S.CUS as Customer[], o.cid)} id={o.cid} /></div><div className="mut"><DotText>{o.id} · <UserName name={o.rm} /></DotText></div></td>
         <td style={{ whiteSpace: 'normal', minWidth: 220 }}>{s ? s.snap.map((z) => (z.rank ? '#' + z.rank + ' ' : '') + title(z)).join(' + ') : t('rx.nr.' + d.reason)}</td>
         <td>{status}</td><td>{out ? <OutBadge k={out.key} size="sm" /> : <span className="mut">—</span>}</td><td className="fr"><LinkButton label={t('tbl.view')} href={`#/opportunities/${o.id}`} type="transparent" size="sm" /></td></tr>
     );

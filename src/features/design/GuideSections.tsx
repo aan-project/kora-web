@@ -1,4 +1,5 @@
 // Design System page: Guide and Foundations sections (golden: baseline/golden/ds-page.json). Text is the prototype's own, in both languages.
+import { DotText } from '../../design-system/components/DotText';
 import { Fragment } from 'react';
 import { fill } from '../../i18n/fill';
 import { usePrefs } from '../../app/providers/PrefsProvider';
@@ -108,18 +109,18 @@ export function TypeSection() {
   return (
     <DsSec id="type" title={B('Typography', 'Tipografi')} lead={B('One family (set in Branding) with a short scale. Font-size preference scales every step.', 'Satu keluarga font (diatur di Branding) dengan skala pendek. Preferensi ukuran font menskalakan semua tingkat.')}>
       <div className="dstype">{fs.map((k) => (
-        <div key={k} className="dst"><span className="mut"><DsCode>{'--fs-' + k}</DsCode> · {cv('--fs-' + k) || '—'}</span>
+        <div key={k} className="dst"><span className="mut"><DotText><DsCode>{'--fs-' + k}</DsCode> · {cv('--fs-' + k) || '—'}</DotText></span>
           <span style={{ fontSize: `var(--fs-${k})`, fontWeight: `calc(${k === 'h' ? 700 : k === 'lg' ? 500 : 400} + var(--fw-shift,0))` }}>{sample(k)}</span></div>
       ))}</div>
       <div className="dsframe" style={sty('display:flex;flex-direction:column;gap:8px')}>
         <GroupTitle text={B('Group title', 'Judul grup')} />
-        <span className="mut">{B('GroupTitle — caption: --fs-xs · 500 · uppercase · letter-spacing .08em · text-tertiary', 'GroupTitle — caption: --fs-xs · 500 · kapital · letter-spacing .08em · text-tertiary')}</span>
+        <span className="mut"><DotText>{B('GroupTitle — caption: --fs-xs · 500 · uppercase · letter-spacing .08em · text-tertiary', 'GroupTitle — caption: --fs-xs · 500 · kapital · letter-spacing .08em · text-tertiary')}</DotText></span>
       </div>
       <DsDo dos={[B('Use weight before size to create hierarchy (400 / 500; 600 only for a card title; 700 for the page title).', 'Gunakan ketebalan sebelum ukuran untuk hierarki (400 / 500; 600 hanya untuk judul kartu; 700 untuk judul halaman).'), B('Keep one page title (h1) per page with a small breadcrumb above it.', 'Satu judul halaman (h1) per halaman dengan breadcrumb kecil di atasnya.'), B('Use sentence case.', 'Gunakan sentence case.'), B('Three stacked text lines in one component get softer from top to bottom: text-primary · text-secondary · text-tertiary (e.g. priority list: name · reason · hp-meta; activity log: title · object · alog-m; KPI: label · value · .mut note). Use .t3 for any other third line.', 'Tiga baris teks bertumpuk dalam satu komponen makin lembut dari atas ke bawah: text-primary · text-secondary · text-tertiary (mis. daftar prioritas: nama · alasan · hp-meta; log aktivitas: judul · objek · alog-m; KPI: label · nilai · catatan .mut). Pakai .t3 untuk baris ketiga lainnya.')]}
         donts={[B('Use all caps for labels or headings (only exception: GroupTitle group captions).', 'Memakai huruf kapital semua untuk label atau judul (satu-satunya pengecualian: caption grup GroupTitle).'), B('Add font sizes outside the scale.', 'Menambah ukuran font di luar skala.'), B('Give the third line of a stacked group the same color as the second.', 'Memberi baris ketiga dalam grup bertumpuk warna yang sama dengan baris kedua.')]} />
       <DsDemo label={B('Text hierarchy — three stacked lines', 'Hierarki teks — tiga baris bertumpuk')}>
         <div className="li" style={sty('max-width:420px;border:1px solid var(--color-border-neutral-subtle);border-radius:8px;padding:12px 16px')}>
-          <div className="m"><span className="t"><CustomerName name="Budi Santoso" /></span><span className="mut">{B('Review idle funds · text-secondary', 'Tinjau dana menganggur · text-secondary')}</span><span className="mut">{B('WhatsApp · Today · text-tertiary', 'WhatsApp · Hari ini · text-tertiary')}</span></div>
+          <div className="m"><span className="t"><CustomerName name="Budi Santoso" /></span><span className="mut"><DotText>{B('Review idle funds · text-secondary', 'Tinjau dana menganggur · text-secondary')}</DotText></span><span className="mut"><DotText>{B('WhatsApp · Today · text-tertiary', 'WhatsApp · Hari ini · text-tertiary')}</DotText></span></div>
         </div>
       </DsDemo>
     </DsSec>
@@ -133,7 +134,7 @@ export function SpaceSection() {
     <DsSec id="space" title={B('Spacing, radius, elevation', 'Jarak, radius, elevasi')} lead={B('A 4 px grid. Page padding uses --page-pad (24 px).', 'Grid 4 px. Padding halaman memakai --page-pad (24 px).')}>
       <div className="dsspace">{[4, 8, 12, 16, 20, 24, 32].map((n) => <div key={n}><span className="dsbar" style={{ width: `${n * 2}px` }} /><span className="mut">{n}px</span></div>)}</div>
       <DsH>{B('Radius', 'Radius')}</DsH>
-      <div className="dsrad">{rad.map(([r, l]) => <div key={r}><span className="dsr" style={{ borderRadius: `${r}px` }} /><span className="fw6">{r === 999 ? '999' : r}px{r === 8 ? ' · --r-card' : ''}</span><span className="mut">{l}</span></div>)}</div>
+      <div className="dsrad">{rad.map(([r, l]) => <div key={r}><span className="dsr" style={{ borderRadius: `${r}px` }} /><span className="fw6"><DotText>{r === 999 ? '999' : r}px{r === 8 ? ' · --r-card' : ''}</DotText></span><span className="mut">{l}</span></div>)}</div>
       <DsH>{B('Elevation', 'Elevasi')}</DsH>
       <p className="mut">{B('Surfaces are separated by tone (page → card) and a 1 px border. Overlays (drawer, menu) add the scrim, not a shadow.', 'Surface dipisahkan oleh tone (halaman → card) dan border 1 px. Overlay (drawer, menu) memakai scrim, bukan bayangan.')}</p>
     </DsSec>
@@ -148,7 +149,7 @@ export function IconsSection() {
     <DsSec id="icons" title={B('Icons', 'Ikon')} lead={B('Material Icons. Outlined is the default; use the filled (solid) variant only where the meaning or the look needs it, such as a rating star or a selected state. 14 px in small controls and table meta, 18 px in buttons and navigation, 20 px in large controls. Icons sit before the label; icon-only buttons need an aria-label and a tooltip.', 'Material Icons. Outlined adalah default; pakai varian filled (solid) hanya bila makna atau tampilan membutuhkan, misalnya bintang rating atau status terpilih. 14 px di kontrol kecil dan meta tabel, 18 px di tombol dan navigasi, 20 px di kontrol besar. Ikon berada sebelum label; tombol hanya ikon wajib punya aria-label dan tooltip.')}>
       <DsDemo label={B('Sizes', 'Ukuran')}>
         <div className="rw" style={sty('gap:24px;align-items:center')}>{sizes.map(([n, l]) => (
-          <span key={n} className="rw" style={sty('gap:8px')}><span className="material-icons-outlined ic" aria-hidden="true" style={{ fontSize: `${n}px` }}>bolt</span><span className="mut">{n} px · {l}</span></span>
+          <span key={n} className="rw" style={sty('gap:8px')}><span className="material-icons-outlined ic" aria-hidden="true" style={{ fontSize: `${n}px` }}>bolt</span><span className="mut"><DotText>{n} px · {l}</DotText></span></span>
         ))}</div>
       </DsDemo>
       <div className="dsicons">{names.map((n) => <div key={n}><Icon name={n} /><span>{n}</span></div>)}</div>

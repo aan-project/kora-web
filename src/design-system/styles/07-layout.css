@@ -43,6 +43,13 @@
 .user:hover,.user.open{background:var(--color-surface-neutral-secondary)}
 .user .ic{color:var(--color-text-tertiary)}
 .user.warn .av{background:var(--color-surface-warning-subtle-1);color:var(--color-foreground-warning-strong)}
+.user.warn .av.avp{outline:2px solid var(--color-surface-warning-default)}
+.avp{border:0}.avp img{width:100%;height:100%;border-radius:999px;object-fit:cover}
+.avp.avp-brand{background:var(--color-surface-brand-subtle-1)}.avp.avp-info{background:var(--color-surface-info-subtle-1)}.avp.avp-success{background:var(--color-surface-success-subtle-1)}
+.avp.avp-warning{background:var(--color-surface-warning-subtle-1)}.avp.avp-purple{background:var(--color-surface-purple-subtle-1)}.avp.avp-cyan{background:var(--color-surface-cyan-subtle-1)}
+/* the middle dot (rules DOT-01, DOT-02): the mark stays in the text with no width, the dot is drawn in the colour of the text */
+kr-t{font-size:0}
+kr-d{display:inline-block;width:4px;height:4px;margin:0 8px;border-radius:999px;background:currentColor;opacity:.4;vertical-align:middle}
 .av{width:32px;height:32px;border-radius:999px;background:var(--color-surface-brand-subtle-1);color:var(--color-foreground-brand-strong);display:inline-flex;align-items:center;justify-content:center;font-weight:calc(500 + var(--fw-shift,0));font-size:var(--fs-sm);flex:none}
 .uname{display:flex;flex-direction:column;align-items:flex-start;line-height:16px;min-width:0;flex:1}
 .uname .fw6{font-size:var(--fs-sm);font-weight:calc(500 + var(--fw-shift,0));max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

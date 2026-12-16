@@ -25,7 +25,7 @@ async function open(page: Page, role: string | null, hash: string, vp: { width: 
 // [VR-05] A snapshot is taken only when the page is stable: the fonts (the icon font draws every badge icon and chip icon) are ready, two animation frames passed, and the document height and the height of the target are equal
 // in two reads 200ms apart. Under four parallel workers a screenshot taken a few frames early differed by a few pixels from run to run (and passed alone); never loosen the tolerance for that.
 async function stable(page: Page, sel?: string) {
-  await page.evaluate(() => document.fonts.ready.then(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))));
+  await page.evaluate(() => Promise.all([document.fonts.ready, ...Array.from(document.images).map((i) => Promise.race([i.decode().catch(() => undefined), new Promise((r) => setTimeout(r, 1500))]))]).then(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())))));   // the avatar pictures (PIC-01) are <img>: wait until they are decoded too
   const read = () => page.evaluate((q) => [document.documentElement.scrollHeight, q ? (document.querySelector(q) as HTMLElement | null)?.getBoundingClientRect().height ?? 0 : 0, window.scrollY].join(), sel ?? '');
   for (let i = 0; i < 20; i++) { const a = await read(); await page.waitForTimeout(200); if (a === await read()) return; }
 }

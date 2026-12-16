@@ -3,6 +3,7 @@
 // Behaviour: opens on hover AND keyboard focus (not on a focus that a mouse click gave; a mouse press closes it, so it is only there while the pointer is on the trigger or the bubble), stays open while the pointer is inside the bubble (so its link can be clicked), closes on Escape, on blur and when the pointer
 // leaves (short delay). Touch: tap opens, a tap outside closes. The bubble is always in the DOM (hidden) so `aria-describedby` on the trigger is always valid; it is
 // `visibility:hidden` while closed, so its link is not in the Tab order until it opens. Placement flips to the opposite side when it does not fit and is kept inside the viewport.
+import { dots } from './DotText';
 import { cloneElement, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactElement, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from './Icon';
@@ -90,7 +91,7 @@ export function Tooltip({ children, variant, placement = 'top', title, action, l
       <div ref={bubble} id={id} role="tooltip" className={`tt tt-${v} tt-${forceOpen ? placement : pos.placement}${forceOpen ? ' tt-pin' : ''}`} data-open={shown ? '' : undefined}
         style={forceOpen ? undefined : { left: pos.left, top: pos.top, ['--tt-arrow' as string]: pos.arrow + 'px' }}>
         {title ? <div className="tt-t">{title}</div> : null}
-        <div className="tt-d">{children}</div>
+        <div className="tt-d">{dots(children)}</div>
         {link}
       </div>
     </span>
@@ -121,6 +122,6 @@ export function useHoverTip(text: string) {
     onClick: () => { if (touch.current) setOpen((o) => !o); },
   };
   const node = open ? createPortal(
-    <div ref={bubble} id={id} role="tooltip" className={`tt tt-text tt-${pos.placement} tt-np`} data-open="" style={{ left: pos.left, top: pos.top, ['--tt-arrow' as string]: pos.arrow + 'px' }}><div className="tt-d">{text}</div></div>, document.body) : null;
+    <div ref={bubble} id={id} role="tooltip" className={`tt tt-text tt-${pos.placement} tt-np`} data-open="" style={{ left: pos.left, top: pos.top, ['--tt-arrow' as string]: pos.arrow + 'px' }}><div className="tt-d">{dots(text)}</div></div>, document.body) : null;
   return { props, bubble: node };
 }
