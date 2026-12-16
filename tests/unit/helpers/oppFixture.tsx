@@ -12,7 +12,7 @@ import { protoCan, protoHas } from './protoPerms';
 export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface OppCase { name: string; role: string; lang: string; fx: string[]; o: Record<string, unknown>; status: string | null; rxdec: string[]; listStatus?: string; err?: string }
 const noop = () => undefined;
-export const NO_ACTIONS: OppListActions = { onField: noop, onQuery: noop, onClearQuery: noop, onFilters: noop, onCols: noop, onExport: noop, onBulk: noop, onSel: noop, onSelAll: noop, onTake: noop, onMenu: noop,
+export const NO_ACTIONS: OppListActions = { onField: noop, onQuery: noop, onClearQuery: noop, onFilters: noop, onCols: noop, onExport: noop, onBulk: noop, onSel: noop, onSelAll: noop, onTake: noop, onRow: noop, onMenu: noop,
   onPage: noop, onRpp: noop, onOrder: noop, onClear: noop, onRefresh: noop, onRetryLoad: noop, onRetryPage: noop, onRetrySort: noop, onDtFail: noop };
 
 export function oppPerms(role: RoleKey, actdeny: boolean): OppListPerms {

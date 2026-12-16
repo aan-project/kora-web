@@ -153,6 +153,7 @@ export function OppListPage({ homeData, dtLib, initialView, view: viewProp, onTa
     onSel: (id, on) => setO((s) => { const x = new Set(s.sel); if (on) x.add(id); else x.delete(id); return { ...s, sel: x }; }),
     onSelAll: (on) => setO((s) => { const x = new Set(s.sel); all.forEach((o) => (on ? x.add(o.id) : x.delete(o.id))); return { ...s, sel: x }; }),
     onTake: takeRow,
+    onRow: (a, id) => doRow(a, id),
     onMenu: (id, el) => {
       if (menu && menu.id === id) { setMenu(null); return; }
       const n = rowMenu(id).length, r = el.getBoundingClientRect();

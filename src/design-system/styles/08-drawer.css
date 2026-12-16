@@ -34,6 +34,7 @@
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .tb{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px}
 .tb .sp{flex:1}
+.tb>.combo{flex:100 1 200px;width:auto;min-width:200px}.tb>.btn{flex:none}.tb[data-cmp]>.combo{max-width:none}.tb[data-cmp]>.sp{display:none}   /* RSM-04: one row at any width, the search combo gives way first; RSM-03 / DT-23: the compact form, the search fills the row */
 .bulk{order:-1;flex:1 1 100%;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 8px 0 16px;background:var(--color-surface-brand-subtle-1);border:1px solid var(--color-border-brand-default);border-radius:8px;color:var(--color-foreground-brand-strong);font-weight:calc(500 + var(--fw-shift,0))}
 .bulk .sp{flex:1}
 .pgn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
