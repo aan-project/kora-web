@@ -28,6 +28,8 @@ import { sortBy, sortTh, type Sort } from './sort';
 import { productLogo } from './issuerLogo';
 import { ProductName } from '../shared/UserName';
 import { midText } from '../shared/midText';
+import { useRowSummary } from '../shared/useRowSummary';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
 
 const tableSize = (v: string) => (['sm', 'md', 'lg'].includes(v) ? v : 'md');
 export interface ProductFilters { risk: string; issuer: string; avail: string }
@@ -60,7 +62,7 @@ export interface ProductsViewProps {
   /** the codes ticked (an Administrator) and what to do with them */ sel: ReadonlySet<string>; onSel(code: string, on: boolean): void; onSelPage(codes: readonly string[], on: boolean): void; onSelAvail(on: boolean): void; onSelClear(): void; onSort(k: string): void;
 }
 export function ProductsView(p: ProductsViewProps) {
-  const { t, prefs } = usePrefs(), lang = prefs.lang, ts = tableSize(p.tsz), size = 'md', s = p.ls, cat = s.cat;
+  const { t, prefs } = usePrefs(), lang = prefs.lang, ts = tableSize(p.tsz), size = 'md', s = p.ls, cat = s.cat, R = useRowSummary(), { rs } = R;   // the Row summary (RSM-07): the Action column moves to the panel
   const crumbs: [string, string][] = [['#/home', t('nav.home')]];
   if (p.admin) crumbs.push(['#/rules', t('nav.rules')]);
   crumbs.push(['#/catalog', t('nav.catalog')]);
@@ -82,15 +84,15 @@ export function ProductsView(p: ProductsViewProps) {
   const vis = (k: string) => p.cols[k] !== false;
 
   const tb = (
-    <div className="tb">
+    <div className="tb" {...R.tb}>
       {p.admin && p.sel.size ? <div className="bulk" role="region"><span>{fill(t('ost.selected'), { n: p.sel.size })}</span><span className="sp"></span>
         <Button label={t('pd.sel.on')} icon="check_circle_outline" type="transparent" size={size} onClick={() => p.onSelAvail(true)} />
         <Button label={t('pd.sel.off')} icon="block" type="transparent" intent="neutral" size={size} onClick={() => p.onSelAvail(false)} />
         <Button icon="close" type="transparent" intent="neutral" size={size} aria={t('tbl.clear')} onClick={p.onSelClear} /></div> : null}
       <SearchBar fields={fields} size={size} fv={s.qf} q={s.q} id="pq" onField={p.onField} onQuery={p.onQuery} onClear={p.onClearQuery} />
-      <Button label={t('tbl.adv')} count={productsFc(s)} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={p.onFilters} />
+      <Button label={R.cmp ? '' : t('tbl.adv')} aria={R.cmp ? t('tbl.adv') : undefined} count={productsFc(s)} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={p.onFilters} />
       <span className="sp"></span>
-      {p.admin ? <Button label={t('pd.subs.manage')} icon="tune" type="outlined" intent="neutral" size={size} onClick={p.onManageSubs} /> : null}
+      {p.admin ? <Button label={R.cmp ? '' : t('pd.subs.manage')} aria={R.cmp ? t('pd.subs.manage') : undefined} icon="tune" type="outlined" intent="neutral" size={size} onClick={p.onManageSubs} /> : null}
       <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={p.onCols} />
     </div>);
   // the count of a tab is the number of products that pass the filters in use (search and Advanced filter; the sub class belongs to the open tab only); a tab with none has no count (rule PD-15)
@@ -108,7 +110,7 @@ export function ProductsView(p: ProductsViewProps) {
   const row = (x: ProductInfo) => {
     const nm = isUnmapped(x, p.custom);
     return (
-      <tr key={x.code}>
+      <tr key={x.code} {...R.tr(x.code)}>
         {p.admin ? <td className="ck"><input type="checkbox" data-id={x.code} checked={p.sel.has(x.code)} aria-label={x.code} onChange={(e) => p.onSel(x.code, e.target.checked)} /></td> : null}
         <td className="fl f2" style={p.admin ? PW : undefined}><span className="tcl"><ProductLogo size="sm" name={ISSUERS[x.issuer] ?? x.issuer} src={productLogo(x.code, x.issuer)} /><span><span className="fw6"><ProductName code={x.code} label={midText(lang === 'id' ? x.id : x.en)} /></span><div className="mut">{x.code}</div></span></span></td>
         {vis('sub') ? <td>{nm ? <Badge label={t('pd.notMapped')} {...badgeProps('fixed', 'pd.notMapped')} /> : <Chip label={subLbl(x)} />}</td> : null}
@@ -118,14 +120,14 @@ export function ProductsView(p: ProductsViewProps) {
         {spec.map((c) => (vis(c.k) ? <td key={c.k} className={numCls(c.k) + (c.kind === 'pcts' ? ' ' + trendCls(x.m[c.k]) : '')}>{fmtVal(x, c.k, c.kind, lang, t)}</td> : null))}
         {vis('customers') ? <td className="num">{p.holders(x)}</td> : null}
         {p.admin && vis('avail') ? availCell(x, 'fr fa') : null}
-        <td className="fr" style={p.admin ? AC : undefined}><div className="acts"><LinkButton label={t('tbl.view')} href={'#/catalog/' + x.code} type="transparent" size={ts} /></div></td>
+        {rs ? null : <td className="fr" style={p.admin ? AC : undefined}><div className="acts"><LinkButton label={t('tbl.view')} href={'#/catalog/' + x.code} type="transparent" size={ts} /></div></td>}
       </tr>);
   };
   const th = (k: string, label: string, cls = '') => sortTh(label, k, s.sort, p.onSort, cls);
   const body = list.length
     ? <>
         <div className={`tw t-${ts}`}>
-          <table id="ktbl-products" className={p.admin ? 'dtbl' : 'dtbl nosel'} style={{ minWidth: 1080, ...(p.admin ? { '--frozen-r': AC.width + 'px' } as React.CSSProperties : {}) }}>
+          <table id="ktbl-products" className={p.admin ? 'dtbl' : 'dtbl nosel'} style={{ minWidth: 1080, ...(p.admin ? { '--frozen-r': (rs ? 0 : AC.width) + 'px' } as React.CSSProperties : {}) }}>
             <thead><tr>
               {p.admin ? <th className="ck"><input ref={allRef} type="checkbox" aria-label={t('pd.sel.all')} checked={allOn} onChange={(e) => p.onSelPage(codes, e.target.checked)} /></th> : null}
               {sortTh(t('pd.col.name'), 'name', s.sort, p.onSort, 'fl f2', p.admin ? PW : undefined)}
@@ -133,7 +135,7 @@ export function ProductsView(p: ProductsViewProps) {
               {spec.map((c) => (vis(c.k) ? th(c.k, t('pd.col.' + c.k), numCls(c.k)) : null))}
               {vis('customers') ? th('customers', t('pd.col.customers'), 'num') : null}
               {p.admin && vis('avail') ? sortTh(t('pd.col.avail'), 'avail', s.sort, p.onSort, 'fr fa', AW) : null}
-              <th className="fr" style={p.admin ? AC : undefined}><span className="sr-only">{t('tbl.action')}</span></th>
+              {rs ? null : <th className="fr" style={p.admin ? AC : undefined}><span className="sr-only">{t('tbl.action')}</span></th>}
             </tr></thead>
             <tbody>{pg.rows.map(row)}</tbody>
           </table>
@@ -141,10 +143,18 @@ export function ProductsView(p: ProductsViewProps) {
         <Pagination total={list.length} start={pg.start} shown={pg.rows.length} pages={pg.pages} page={pg.page} rpp={s.rpp} size={size} onPage={p.onPage} onRpp={p.onRpp} />
       </>
     : <><EmptyState size="lg" icon="search_off" title={s.q.trim() ? fill(t('ost.noResT'), { q: s.q.trim() }) : t('pd.noneT')} desc={s.q.trim() ? t('ost.noResD') : t('ost.noFilD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={p.onClear} /></div></>;
+  /** The Row summary of a product (RSM-07): the columns of the table and the action of the row. */
+  const picked = rs ? list.find((x) => x.code === R.pick) : undefined;
+  const panel = picked ? (
+    <RowSummaryPanel reveal title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={R.close} name={<ProductName code={picked.code} label={lang === 'id' ? picked.id : picked.en} />} sub={picked.code}
+      badges={<>{risk(picked)}<Badge label={t(p.availOf(picked.code) ? 'rl.c.on' : 'rl.c.off')} {...badgeProps('availability', p.availOf(picked.code) ? 'on' : 'off')} /></>}
+      items={[[t('pd.col.sub'), isUnmapped(picked, p.custom) ? t('pd.notMapped') : subLbl(picked)], [t('pd.col.issuer'), ISSUERS[picked.issuer] ?? picked.issuer], [t('pd.col.risk'), risk(picked)],
+        ...spec.map((c): [string, ReactNode] => [t('pd.col.' + c.k), fmtVal(picked, c.k, c.kind, lang, t)]), [t('pd.col.customers'), String(p.holders(picked))], [t('pd.col.avail'), t(p.availOf(picked.code) ? 'rl.c.on' : 'rl.c.off')]]}
+      actions={<LinkButton label={t('tbl.view')} href={'#/catalog/' + picked.code} size={size} cls="full" />} />) : null;
   return <>
     <PageHeader crumbs={crumbs} title={t('nav.catalog')} sub={fill(t('pd.sub'), { d: dfmt(p.syncAt, lang) })} />
     <StatCards items={stats} onStat={p.onStat} />
-    {tb}<div className="sec">{tabs}{chips}</div>{body}
+    <RowSummaryLayout on={rs} panel={panel}>{tb}<div className="sec">{tabs}{chips}</div>{body}</RowSummaryLayout>
     <Disclaimers items={[t('pd.note')]} />   {/* rule DC-01 */}
   </>;
 }

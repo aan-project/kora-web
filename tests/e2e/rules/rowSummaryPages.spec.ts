@@ -2,13 +2,15 @@
 // the column Action is gone, a click on a row opens the panel with the name as its header and every action stacked, the toolbar is the compact one-row form, Escape and Close close it.
 import { expect, test, type Page } from '@playwright/test';
 
-type Pg = { name: string; role: string; user: string; hash: string; table: string; tab?: string; first: string; action: RegExp };
+type Pg = { name: string; role: string; user: string; hash: string; table: string; tab?: string; first: string; action: RegExp; /** the toolbar has no More button (icon buttons only) */ noMore?: boolean };
 const PAGES: Pg[] = [
   { name: 'Customers', role: 'rm', user: 'Andi Wijaya', hash: '#/customers', table: '#ktbl-c', first: 'td.fl', action: /Opportunities/ },
   { name: 'My Tasks', role: 'rm', user: 'Andi Wijaya', hash: '#/activities', table: '#atbl', first: 'td.fl', action: /Opportunity/ },
   { name: 'Signal rules', role: 'adm', user: 'Fikri Ramadhan', hash: '#/rules', table: '#ktbl-sr', first: 'td.fl', action: /View result/ },
   { name: 'Users', role: 'adm', user: 'Fikri Ramadhan', hash: '#/users', table: '#ktbl-users', first: 'td:nth-child(2)', action: /View/ },
   { name: 'Analytics team', role: 'sup', user: 'Yohanes Setiawan', hash: '#/analytics', table: '#ktbl-r', tab: 'RM performance', first: 'td:nth-child(3)', action: /Customers|Opportunities/ },
+  { name: 'Products', role: 'adm', user: 'Fikri Ramadhan', hash: '#/catalog', table: '#ktbl-products', first: 'td:nth-child(4)', action: /View/, noMore: true },
+  { name: 'Audit log', role: 'adm', user: 'Fikri Ramadhan', hash: '#/audit', table: '#ktbl-audit', first: 'td.fl', action: /View/ },
 ];
 
 async function open(page: Page, g: Pg, panel: boolean, vp = { width: 1440, height: 900 }) {
@@ -25,13 +27,13 @@ async function open(page: Page, g: Pg, panel: boolean, vp = { width: 1440, heigh
 for (const g of PAGES) {
   test(`[RSM-07] ${g.name}: Row summary off keeps the column Action; on, a click on a row opens the panel`, async ({ page }) => {
     await open(page, g, false);
-    await expect(page.locator(g.table + ' thead th.fr')).toHaveCount(1); await expect(page.getByTestId('row-summary')).toHaveCount(0);
+    await expect(page.locator(g.table + ' thead th.fr:not(.fa)')).toHaveCount(1); await expect(page.getByTestId('row-summary')).toHaveCount(0);
     await page.close();
   });
   test(`[RSM-07] ${g.name}: on, the column Action is gone, the panel holds the actions, the toolbar is compact`, async ({ page }) => {
     await open(page, g, true);
-    await expect(page.locator(g.table + ' thead th.fr')).toHaveCount(0); await expect(page.locator(g.table + ' tbody .acts')).toHaveCount(0);
-    await expect(page.locator('.tb[data-cmp]').first()).toBeVisible(); await expect(page.locator('.tb[data-cmp]').first().getByTestId('tb-more')).toBeVisible();
+    await expect(page.locator(g.table + ' thead th.fr:not(.fa)')).toHaveCount(0); await expect(page.locator(g.table + ' tbody .acts')).toHaveCount(0);
+    await expect(page.locator('.tb[data-cmp]').first()).toBeVisible(); if (!g.noMore) await expect(page.locator('.tb[data-cmp]').first().getByTestId('tb-more')).toBeVisible();
     const row = page.locator(g.table + ' tbody tr').first(); await row.locator(g.first).click();
     const panel = page.getByTestId('row-summary'); await expect(panel).toBeVisible();
     await expect(page.locator(g.table + ' tbody tr.rs-on')).toHaveCount(1);
