@@ -27,6 +27,8 @@ import { Chip } from '../../design-system/components/Chip';
 import { useTableSort, type SortKeys } from '../shared/tableSort';
 import { ListTable, type LtCol } from '../shared/ListTable';
 import { Fld } from '../shared/Fld';
+import { useRowSummary } from '../shared/useRowSummary';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
 
 export function UsersHead() {
   const { t } = usePrefs();
@@ -76,7 +78,7 @@ export interface UsersViewProps {
 }
 /** Users & Roles (rules TB-17, ID-01, ID-02, OG-06): Kora manages no account. The Users tab is a read-only list of what the identity source sends; the Role mapping tab is where the Administrator says which Kora role each source role stands for. */
 export function UsersView(p: UsersViewProps) {
-  const { t, prefs } = usePrefs(), ts = tableSize(p.tsz), size = 'md';
+  const { t, prefs } = usePrefs(), ts = tableSize(p.tsz), size = 'md', R = useRowSummary(), rs = R.rs && p.tab === 'users';
   const roleFirst: LtCol<RoleKey> = { k: 'role', h: t('users.role'), cell: (k) => <span className="rw" style={{ flexWrap: 'nowrap' }}><Icon name={ROLES[k].icon} /><span>{t('role.' + k + '.label')}</span>{k === p.role ? <Badge label={t('users.current')} {...badgeProps('fixed', 'users.current')} /> : null}</span>, text: (k) => t('role.' + k + '.label') };
   const roleCols: LtCol<RoleKey>[] = [
     { k: 'q', h: t('users.q'), min: 220, cell: (k) => <div style={{ whiteSpace: 'normal' }}>{t('role.' + k + '.q')}</div>, text: (k) => t('role.' + k + '.q') },
@@ -100,23 +102,25 @@ export function UsersView(p: UsersViewProps) {
   const vis = (k: string) => !p.cols || p.cols[k] !== false;
   const sortKeys = useMemo<SortKeys<UserRow>>(() => ({ user: (u) => u.name, role: (u) => (u.role ? t('role.' + u.role + '.name') : t('um.noRole')), position: (u) => u.position || '', manager: (u) => u.manager || '', status: (u) => u.status, login: (u) => u.lastLogin || '' }), [t]);
   const { rows: list, head } = useTableSort(filterUsers(p.rows, p.ls, t), sortKeys, () => p.onPage(1)), pg = pageOf(list, p.ls.page, p.ls.rpp);   // the rows sort before they page (rule TB-25)
+  const pickedU = rs ? R.pickOf(list) : undefined;
   const fields: SelOpts = [['name', t('users.user')], ['role', t('users.role')], ['manager', t('um.col.mgr')]];
   const tb = (
-    <div className="tb">
+    <div className="tb" {...R.tb}>
       <SearchBar fields={fields} size={size} fv={p.ls.qf} q={p.ls.q} id="uq" onField={p.onField} onQuery={p.onQuery} onClear={p.onClearQuery} />
-      <Button label={t('tbl.adv')} count={usersFc(p.ls)} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={p.onFilters} />
+      <Button label={R.cmp ? '' : t('tbl.adv')} aria={R.cmp ? t('tbl.adv') : undefined} count={usersFc(p.ls)} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={p.onFilters} />
       <span className="sp"></span>
-      {p.onCols ? <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={p.onCols} /> : null}
+      {p.onCols ? (R.cmp ? <><Button icon="more_vert" type="outlined" intent="neutral" size={size} aria={t('tbl.more')} testid="tb-more" onClick={(e) => R.mo.open(e, 1)} />{R.mo.menu([['colsT', 'view_column']], () => p.onCols?.())}</>
+        : <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={p.onCols} />) : null}
     </div>);
   const userRows = pg.rows.map((u) => (
-    <tr key={u.id}>
+    <tr key={u.id} {...(rs ? R.tr(u.id) : {})}>
       <td className="fl f2"><UserName name={u.name} role={u.role ?? undefined} /></td>
       {vis('role') ? <td>{u.role ? <Badge label={t('role.' + u.role + '.name')} {...badgeProps('role', u.role)} /> : <Badge label={t('um.noRole')} {...badgeProps('fixed', 'um.noRole')} />}</td> : null}
       {vis('position') ? <td>{u.position || '—'}</td> : null}
       {vis('manager') ? <td>{noTeam(u) ? <Badge label={t('team.none')} {...badgeProps('fixed', 'team.none')} /> : u.manager ? <UserName name={u.manager} /> : '—'}</td> : null}
       {vis('status') ? <td><Badge label={t(u.status === 'inactive' ? 'users.inactive' : 'users.active')} {...badgeProps('personStatus', u.status === 'inactive' ? 'inactive' : 'active')} /></td> : null}
       {vis('login') ? <td>{u.lastLogin ? dfmt(u.lastLogin.slice(0, 10), prefs.lang) + ', ' + u.lastLogin.slice(11, 16) : '—'}</td> : null}
-      <td className="fr"><div className="acts"><Button label={t('tbl.view')} type="transparent" size={ts} onClick={() => p.onView(u.id)} /></div></td>
+      {rs ? null : <td className="fr"><div className="acts"><Button label={t('tbl.view')} type="transparent" size={ts} onClick={() => p.onView(u.id)} /></div></td>}
     </tr>));
   const usersBody = (
     <>
@@ -127,7 +131,7 @@ export function UsersView(p: UsersViewProps) {
               <table id="ktbl-users" className="dtbl nosel" style={{ minWidth: 960 }}>
                 <thead><tr>
                   {head('user', t('users.user'), 'fl f2')}{vis('role') ? head('role', t('users.role')) : null}{vis('position') ? head('position', t('um.col.pos')) : null}{vis('manager') ? head('manager', t('um.col.mgr')) : null}{vis('status') ? head('status', t('users.status')) : null}{vis('login') ? head('login', t('um.col.login')) : null}
-                  <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>
+                  {rs ? null : <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>}
                 </tr></thead>
                 <tbody>{userRows}</tbody>
               </table>
@@ -141,7 +145,15 @@ export function UsersView(p: UsersViewProps) {
     {p.stats ? <StatCards items={p.stats} onStat={p.onStat} /> : null}
     {p.issues ? <Alert intent="warning" text={fill(t('um.issue'), { n: p.issues })} extra={<Button label={t('um.g.map')} type="transparent" intent="neutral" size="sm" onClick={() => p.onTab('map')} />} /> : null}
     {p.noTeam ? <Alert intent="warning" text={t('team.alert')} extra={<AlertAction k="det.refresh" onClick={p.onRefresh as never} />} /> : null}
-    <Card body={<><div className="srtabs">{tabs}</div>{p.tab === 'map' ? mapBody : p.tab === 'roles' ? rolesBody : p.tab === 'perm' ? permBody : usersBody}</>} />
+    <RowSummaryLayout on={rs} panel={rs && pickedU ? (
+      <RowSummaryPanel reveal title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={R.close} name={<UserName name={pickedU.name} role={pickedU.role ?? undefined} />} sub={pickedU.position || undefined}
+        badges={<Badge label={t(pickedU.status === 'inactive' ? 'users.inactive' : 'users.active')} {...badgeProps('personStatus', pickedU.status === 'inactive' ? 'inactive' : 'active')} />}
+        items={[[t('users.role'), pickedU.role ? t('role.' + pickedU.role + '.name') : t('um.noRole')], [t('um.col.pos'), pickedU.position || '—'], [t('um.col.mgr'), pickedU.manager ? <UserName key="m" name={pickedU.manager} /> : '—'],
+          [t('um.col.unit'), pickedU.unit || '—'], [t('users.status'), t(pickedU.status === 'inactive' ? 'users.inactive' : 'users.active')],
+          [t('um.col.login'), pickedU.lastLogin ? dfmt(pickedU.lastLogin.slice(0, 10), prefs.lang) + ', ' + pickedU.lastLogin.slice(11, 16) : '—']]}
+        actions={<Button label={t('tbl.view')} full size={size} onClick={() => p.onView(pickedU.id)} testid="rs-view" />} />) : null}>
+      <Card body={<><div className="srtabs">{tabs}</div>{p.tab === 'map' ? mapBody : p.tab === 'roles' ? rolesBody : p.tab === 'perm' ? permBody : usersBody}</>} />
+    </RowSummaryLayout>
     <Disclaimers items={[...(p.tab === 'map' ? [t('um.map.hint')] : p.tab === 'roles' && !p.cfg ? [t('um.g.rolesD')] : p.tab === 'perm' && !p.cfg ? [t('um.g.permD'), t('um.pm.hint')] : []), t('users.note')]} />   {/* rule DC-01: the Disclaimers hold the notes and the explanations of the tab (DS 2.82) */}
   </>;
 }

@@ -28,10 +28,11 @@ export function RowSummaryPanel({ title, name, sub, badges, items, actions, onCl
   const box = useRef<HTMLElement>(null);
   // the card is never taller than what is left of the window under its own top (it sticks 16px under the top once the page is scrolled)
   useEffect(() => {
+    if (!reveal) return undefined;   // the example on the Design page is static: a height that follows the scroll would shift the page under a smooth scroll
     const fit = () => { const el = box.current; if (!el || window.matchMedia?.('(max-width:1100px)').matches) { if (el) el.style.maxHeight = ''; return; } el.style.maxHeight = Math.max(240, window.innerHeight - Math.max(16, el.getBoundingClientRect().top) - 16) + 'px'; };
     fit(); window.addEventListener('scroll', fit, true); window.addEventListener('resize', fit);
     return () => { window.removeEventListener('scroll', fit, true); window.removeEventListener('resize', fit); };
-  }, []);
+  }, [reveal]);
   useEffect(() => { if (reveal && window.matchMedia?.('(max-width:1100px)').matches) box.current?.scrollIntoView?.({ block: 'nearest' }); }, []);   // narrow screen: the panel is under the table, bring it into view
   return (
     <aside className="card rsm-p" ref={box} aria-label={title} data-testid="row-summary">

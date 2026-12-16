@@ -609,3 +609,4 @@ Sengaja berubah: toolbar tabel `.tb` satu baris (combo search menyusut), toolbar
 
 ## 2.211.0 (2026-12-16): dark mode kembali ke warna 2.199.0 (CL-07)
 Keputusan owner. Dua kali jalan penuh: hanya 4 snapshot `design colors` (desktop dan phone, terang dan gelap) gagal karena halaman menampilkan nilai hex dark; direkam ulang dan dibuka (design-colors-desktop-dark). Snapshot dark lain lulus karena ambang warna per piksel Playwright (0,2) menoleransi selisih warna sekecil #151a21 ke #0f1318; baseline-nya masih berisi warna lama dan dicatat di sini, tidak direkam ulang (hanya yang gagal).
+- 2026-12-16 (2.212.0): 8 snapshot direkam ulang: signal rules phone (list, row menu, action; terang dan gelap) karena toolbar tabel Signal rules kini satu baris kompak di layar sempit (DT-23, RSM-04), dan design hero phone (angka versi). Dibuka: signal-rules-phone-light.

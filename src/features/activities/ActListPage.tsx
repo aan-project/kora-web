@@ -195,7 +195,7 @@ export function ActListPage({ homeData, dtLib, view, onComplete, onReschedule, o
     onBulk: (a) => { if (a === 'clear') { set({ sel: new Set() }); return; } if (!guard(permOf(a))) return; if (a === 'export') exportIds(ids()); else openRsc(ids()); },
     onSel: (id, on) => setA((s) => { const x = new Set(s.sel); if (on) x.add(id); else x.delete(id); return { ...s, sel: x }; }),
     onSelAll: (on) => setA((s) => { const x = new Set(s.sel); all.forEach((a) => (on ? x.add(a.id) : x.delete(a.id))); return { ...s, sel: x }; }),
-    onComplete: (id) => { if (guard('act.complete')) openOut(id); }, onViewOutcome: (id) => setView1(id), onRejectHandover: (id) => { if (guard('act.complete')) setHoRej(id); },
+    onComplete: (id) => { if (guard('act.complete')) openOut(id); }, onRow: (a, id) => doRow(a, id), onViewOutcome: (id) => setView1(id), onRejectHandover: (id) => { if (guard('act.complete')) setHoRej(id); },
     onMenu: (id, el) => {
       if (menu && menu.id === id) { setMenu(null); return; }
       const n = ACT_MENU_ITEMS.filter((x) => roleHas(role, permOf(x[0]))).length, r = el.getBoundingClientRect();

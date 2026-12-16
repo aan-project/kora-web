@@ -30,6 +30,8 @@ import { StateErr } from '../home/HomeParts';
 import { CustomerName, UserName } from '../shared/UserName';
 import { badgeProps } from '../../domain/badgeIcons';
 import { keepScrollX } from '../shared/keepScrollX';
+import { useRowSummary } from '../shared/useRowSummary';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
 
 export type ActStatus = 'idle' | 'loading' | 'ok' | 'error';
 export interface ActListPerms { complete: boolean; canComplete: boolean; manage: boolean; canManage: boolean; export: boolean; canExport: boolean }
@@ -37,7 +39,7 @@ export interface ActListFx { stale: boolean; conflict: boolean; noteam: boolean;
 export interface ActListActions {
   onField(v: string): void; onQuery(v: string): void; onClearQuery(): void; onStat(k: string): void;
   onFilters(): void; onCols(): void; onExport(): void; onBulk(a: 'reschedule' | 'export' | 'clear'): void;
-  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onViewOutcome(id: string): void; onRejectHandover?(id: string): void; onMenu(id: string, el: HTMLElement): void;
+  onSel(id: string, on: boolean): void; onSelAll(on: boolean): void; onComplete(id: string): void; onViewOutcome(id: string): void; onRejectHandover?(id: string): void; onMenu(id: string, el: HTMLElement): void; onRow(a: 'reschedule' | 'export', id: string): void;
   onPage(v: PgTarget): void; onRpp(n: number): void; onOrder(k: string, d: 'asc' | 'desc'): void;
   onClear(): void; onRefresh(): void; onResolve(): void; onRetryLoad(): void; onRetryPage(): void; onDtFail(e: unknown): void;
 }
@@ -46,16 +48,20 @@ export interface ActListViewProps {
   /** rows that glow for a moment (rule MO-06) */ /** rules HO-06, HO-07: what each handed task shows, by activity id */ handed?: Readonly<Record<string, { from: string; canReject: boolean; waiting: boolean }>>; fresh?: readonly string[]; pgErr: string | null; dtFail: boolean; rebuild: number; dtLib?: DtLib | null; actions: ActListActions;
 }
 
+const DASH = '—';
+/** the Row summary is for the table, not for the week view */
+const view0 = (p: ActListViewProps): boolean => (p.view ?? 'table') === 'table';
 export function ActListView(p: ActListViewProps) {
   const { t, prefs } = usePrefs(), { state: A, actions: X, env, perms } = p, size = 'md', tsz = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md', lang = env.lang;
   const lib = p.dtLib, useDT = hasDT(lib === undefined ? undefined : lib) && !p.dtFail;
   const ok = p.status === 'ok', base = ok ? p.base : [], all = ok ? p.all : [];
   const ns = A.sel.size, fc = aFc(A), pg = pageOf(all, A.page, A.rpp), cols = ACOLS.filter((k) => A.cols[k]);
   const shown = useDT ? all : pg.rows, ids = shown.map((a) => a.id), dtKeys = ['act', ...cols];
+  const R = useRowSummary(view0(p)), { rs } = R, picked = R.pickOf(all);
   const tableRef = useRef<HTMLTableElement>(null), allRef = useRef<HTMLInputElement>(null);
   const allOn = all.length > 0 && all.every((a) => A.sel.has(a.id)), indet = ns > 0 && !all.every((a) => A.sel.has(a.id));
   useEffect(() => { if (allRef.current) allRef.current.indeterminate = indet; });
-  useDataTable(tableRef, { keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids, lib: useDT ? lib : null, onFail: X.onDtFail, onOrder: (k, d) => X.onOrder(k, d) });
+  useDataTable(tableRef, { hasA: !rs, keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids, lib: useDT ? lib : null, onFail: X.onDtFail, onOrder: (k, d) => X.onOrder(k, d) });
   const conf = aConf(base, p.fx.conflict), cus = (a: Activity) => env.customers.find((c) => c.id === env.opps[a.oi]!.cid) as Customer;
   const team = ROLES[p.role].scope === 'team';
   const view = p.view ?? 'table', [wk, setWk] = useState(0), wide = view === 'week' && ok && !!base.length;
@@ -74,13 +80,15 @@ export function ActListView(p: ActListViewProps) {
       <Button label={t('tbl.export')} icon="file_download" type="transparent" size={size} onClick={() => X.onBulk('export')} />
       <Button icon="close" type="transparent" intent="neutral" size={size} aria={t('tbl.clear')} onClick={() => X.onBulk('clear')} />
     </div>) : null;
+  const moreItems: readonly (readonly [string, string])[] = [...(perms.export ? [['export', 'file_download'] as const] : []), ['colsT', 'view_column']];   // RSM-03, DT-23
   const tb = (
-    <div className="tb">
+    <div className="tb" {...R.tb}>
       <SearchBar fields={fields} size={size} fv={A.field} q={A.q} id="aq" onField={X.onField} onQuery={X.onQuery} onClear={X.onClearQuery} />
-      <Button label={t('tbl.adv')} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={X.onFilters} />
+      <Button label={R.cmp ? '' : t('tbl.adv')} aria={R.cmp ? t('tbl.adv') : undefined} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={X.onFilters} />
       <span className="sp"></span>
-      {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!perms.canExport} onClick={X.onExport} /> : null}
-      <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={X.onCols} />
+      {R.cmp ? <><Button icon="more_vert" type="outlined" intent="neutral" size={size} aria={t('tbl.more')} testid="tb-more" onClick={(e) => R.mo.open(e, moreItems.length)} />{R.mo.menu(moreItems, (a) => (a === 'export' ? X.onExport() : X.onCols()))}</> : <>
+        {perms.export ? <Button label={t('tbl.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!perms.canExport} onClick={X.onExport} /> : null}
+        <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={X.onCols} /></>}
       {bulk}
     </div>);
   const alerts = (
@@ -107,7 +115,7 @@ export function ActListView(p: ActListViewProps) {
       ? <><EmptyState size="lg" icon="search_off" title={srch ? fill(t('ost.noResT'), { q: A.q.trim() || '…' }) : t('ost.noFilT')} desc={srch ? t('ost.noResD') : t('ost.noFilD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={X.onClear} /></div></>
       : <EmptyState size="lg" icon="inbox" title={t('act.noTab')} desc={t('act.noTabD')} />;
   } else {
-    const holderKey = (useDT ? dtKey({ keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids }) : 'plain') + '#' + p.rebuild;
+    const holderKey = (useDT ? dtKey({ keys: dtKeys, order: A.order, page: pg.page, rpp: A.rpp, ids }) : 'plain') + '#' + p.rebuild + (rs ? '#rs' : '');
     body = (
       <>
         <div className={`tw t-${tsz}`} key={holderKey} ref={keepScrollX('act')}>
@@ -115,7 +123,7 @@ export function ActListView(p: ActListViewProps) {
             <thead><tr>
               <th className="ck"><input ref={allRef} type="checkbox" id="aselall" checked={allOn} aria-label="Select all" onChange={(e) => X.onSelAll(e.target.checked)} /></th>
               <th className="fl f2">{t('col.act')}</th>{cols.map((k) => <th key={k}>{t(ACH[k])}</th>)}
-              <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>
+              {rs ? null : <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>}
             </tr></thead>
             <tbody>
               {shown.map((a) => {
@@ -129,15 +137,15 @@ export function ActListView(p: ActListViewProps) {
                   out: <td data-order={actOutcome(a, env.outs) ? t('out.' + actOutcome(a, env.outs)).toLowerCase() : '~'}>{actOutcome(a, env.outs) ? <OutBadge k={actOutcome(a, env.outs)} size={tsz} /> : <span className="mut">—</span>}</td>,
                 };
                 return (
-                  <tr key={a.id} className={p.fresh?.includes(a.id) ? 'mo-new' : undefined}>
+                  <tr key={a.id} {...R.tr(a.id)} className={[p.fresh?.includes(a.id) ? 'mo-new' : '', rs && R.pick === a.id ? 'rs-on' : ''].filter(Boolean).join(' ') || undefined}>
                     <td className="ck"><input type="checkbox" data-id={a.id} checked={A.sel.has(a.id)} aria-label={a.id} onChange={(e) => X.onSel(a.id, e.target.checked)} /></td>
                     <td className="fl f2" data-order={aTitle(a, lang).toLowerCase()}><div className="tcl"><span title={aTitle(a, lang)}>{midText(aTitle(a, lang))}</span></div><div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}><DotText>{a.id}{a.reqId ? ' · ' + a.reqId : ''}{a.recIds ? ' · ' + a.recIds.join(', ') : ''}{conf.includes(a.id) ? <> <Badge label={t('act.conflictB')} {...badgeProps('fixed', 'act.conflictB')} /></> : null}</DotText></div>{p.handed?.[a.id] ? <div className="mut"><Badge label={t('ho.mark')} intent="info" tip={t('ho.markTip')} /> {t('ho.fromL')} <UserName name={p.handed[a.id]!.from} /></div> : null}{p.handed?.[a.id]?.waiting ? <div><Badge label={t('ho.wait')} intent="warning" tip={t('ho.waitTip')} /></div> : null}{p.handed?.[a.id]?.canReject ? <div><Button label={t('ho.reject')} type="link" size="sm" onClick={() => X.onRejectHandover?.(a.id)} /></div> : null}</td>
                     {cols.map((k) => <Fragment key={k}>{cell[k]}</Fragment>)}
-                    <td className="fr"><div className="acts">
+                    {rs ? null : <td className="fr"><div className="acts">
                       {done ? <Button label={t('act.viewOut')} type="transparent" size={tsz} onClick={() => X.onViewOutcome(a.id)} /> : perms.complete ? <Button label={t('act.complete')} type="transparent" size={tsz} disabled={!perms.canComplete} onClick={() => X.onComplete(a.id)} /> : null}
                       <LinkButton label={t('act.opp')} href={'#/opportunities/' + o.id} type="transparent" intent="neutral" size={tsz} />
                       <Button icon="more_vert" type="transparent" intent="neutral" size={tsz} aria={t('tbl.more')} onClick={(e: MouseEvent<HTMLButtonElement>) => X.onMenu(a.id, e.currentTarget)} />
-                    </div></td>
+                    </div></td>}
                   </tr>);
               })}
             </tbody>
@@ -147,5 +155,20 @@ export function ActListView(p: ActListViewProps) {
       </>);
   }
   const stats = ok && base.length ? <StatCards items={actStatItems(base, A).map((s) => ({ k: s.k, on: s.on, icon: s.icon, intent: s.intent, n: s.n, label: t(s.labelKey), pct: s.pct }))} size={size} onStat={(k) => X.onStat(k.slice(2))} /> : null;
-  return <>{stats}<Card body={<>{tb}{alerts}{body}</>} /></>;
+  /** The Row summary of a task (RSM-02): the columns of the table and every action of the row. */
+  const pa = picked, po = pa ? env.opps[pa.oi]! : null, pc = pa ? cus(pa) : null, pxb = pa ? aBadge(pa) : null, pout = pa ? actOutcome(pa, env.outs) : null, pdone = pa?.state === 'done';
+  const panel = pa && po && pc && pxb ? (
+    <RowSummaryPanel reveal title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={R.close} name={aTitle(pa, lang)} sub={pa.id + (pa.reqId ? ' · ' + pa.reqId : '')} badges={<AStBadge st={pxb} size={size} />}
+      items={[[t('tbl.customer'), <CustomerName key="c" name={pc.name} id={pc.id} />], [t('col.opp'), oTitle(po, lang)], [t('col.ch'), <Badge key="ch" label={t('ch.' + pa.ch)} {...badgeProps('channel', pa.ch)} />],
+        [t('rsm.dueDate'), dfmt(pa.due, lang) + (pa.at ? ' · ' + pa.at : '')], [t('rsm.left'), dueLabel(pa.due, lang)], [t('col.rm'), <UserName key="u" name={pa.rm} />],
+        [t('out.outcome'), pout ? <OutBadge key="o" k={pout} size={size} /> : DASH],
+        ...(p.handed?.[pa.id] ? [[t('ho.fromL'), <UserName key="h" name={p.handed[pa.id]!.from} />] as [string, ReactNode]] : [])]}
+      actions={<>
+        {pdone ? <Button label={t('act.viewOut')} full size={size} onClick={() => X.onViewOutcome(pa.id)} testid="rs-outcome" /> : perms.complete ? <Button label={t('act.complete')} full size={size} disabled={!perms.canComplete} onClick={() => X.onComplete(pa.id)} testid="rs-complete" /> : null}
+        <LinkButton label={t('act.opp')} href={'#/opportunities/' + po.id} type="outlined" intent="neutral" size={size} cls="full" />
+        {perms.manage ? <Button label={t('tbl.reschedule')} type="outlined" intent="neutral" full size={size} disabled={!perms.canManage} onClick={() => X.onRow('reschedule', pa.id)} testid="rs-reschedule" /> : null}
+        {perms.export ? <Button label={t('tbl.export')} type="outlined" intent="neutral" full size={size} disabled={!perms.canExport} onClick={() => X.onRow('export', pa.id)} testid="rs-export" /> : null}
+        {p.handed?.[pa.id]?.canReject ? <Button label={t('ho.reject')} type="outlined" intent="danger" full size={size} onClick={() => X.onRejectHandover?.(pa.id)} testid="rs-reject" /> : null}
+      </>} />) : null;
+  return <>{stats}<RowSummaryLayout on={rs} panel={panel}><Card body={<>{tb}{alerts}{body}</>} /></RowSummaryLayout></>;
 }

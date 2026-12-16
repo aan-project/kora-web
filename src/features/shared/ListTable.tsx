@@ -16,7 +16,9 @@ import { loadCols, saveCols, type ColState } from '../../lib/colPrefs';
 import { ColumnsDrawer } from './ColumnsDrawer';
 import { useTableSort, type SortKeys } from './tableSort';
 import { Fld } from './Fld';
+import { useRowSummary } from './useRowSummary';
 import { useToolbarMore } from './useToolbarMore';
+import { RowSummaryLayout } from '../../design-system/components/RowSummary';
 
 /** A column: its key, its header (already translated), the cell and the plain text the search looks in. */
 export interface LtCol<R> { k: string; h: string; cell: (r: R) => ReactNode; text: (r: R) => string; num?: boolean; /** a class of the header and of the cells (the columns of the permission matrix are centred: `pmc`) */ cls?: string; min?: number; /** the value the column sorts by when it is not its text (a number, a date); `false`: the column is not sortable */ sort?: ((r: R) => string | number) | false }
@@ -30,13 +32,15 @@ export interface ListTableProps<R> {
   /** the cell of the action column (at most three buttons, TB-09); without it the table has none */
   action?: (r: R) => ReactNode; filters?: readonly LtFilter<R>[]; minW?: number; rpp?: number;
   /** buttons of the page for this table, in the toolbar to the left of Show / hide columns (for example Re-export on the exported problem reports) */ tools?: ReactNode | ((view: ListTableView<R>) => ReactNode);
+  /** the Row summary of a row (rules RSM-01 to RSM-04): a `RowSummaryPanel` for the clicked row; with it, and the person's preference on, the action column is not drawn and the panel holds the actions. `close` closes the panel. */
+  summary?: (r: R, close: () => void) => ReactNode;
   /** 'l2' when the table is inside a drawer: its own drawers (Advanced filter, Show / hide columns) then open over it */ layer?: string;
 }
 
 const cc = <R,>(c: LtCol<R>): string => [c.num ? 'num' : '', c.cls ?? ''].filter(Boolean).join(' ');
 const sizeOf = (v: string) => (['sm', 'md', 'lg'].includes(v) ? v : 'md');
 
-export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = [], minW = 720, rpp: rpp0 = 5, tools: toolsProp, layer = '' }: ListTableProps<R>) {
+export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = [], minW = 720, rpp: rpp0 = 5, tools: toolsProp, summary, layer = '' }: ListTableProps<R>) {
   const { t, prefs } = usePrefs(), ts = sizeOf(prefs.table), size = 'md';
   const defs = useMemo(() => Object.fromEntries(cols.map((c) => [c.k, true])) as ColState, [cols]);
   const [q, setQ] = useState(''), [qf, setQf] = useState('all'), [f, setF] = useState<Record<string, string>>({}), [page, setPage] = useState(1), [rpp, setRpp] = useState(rpp0);
@@ -52,9 +56,9 @@ export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = 
   const pg = pageOf(sorted, page, rpp), shown = cols.filter((c) => vis[c.k] !== false);
   const tools = typeof toolsProp === 'function' ? toolsProp({ rows: sorted, cols: shown }) : toolsProp;   // the buttons of the page may need what the person sees (an export)
   const reset = () => { setQ(''); setQf('all'); setF({}); setPage(1); };
-  const mo = useToolbarMore(), moreItems: readonly (readonly [string, string])[] = [['colsT', 'view_column']];
+  const mo0 = useToolbarMore(), R = useRowSummary(!!summary, mo0), rs = R.rs, mo = { ...mo0, narrow: R.cmp }, picked = R.pickOf(sorted.map((r) => ({ id: rowKey(r), r })))?.r, moreItems: readonly (readonly [string, string])[] = [['colsT', 'view_column']];
   const tb = (
-    <div className="tb" ref={mo.ref}>
+    <div className="tb" {...R.tb}>
       <SearchBar fields={[['all', t('tbl.all')], [first.k, first.h], ...cols.map((c) => [c.k, c.h] as const)]} size={size} fv={qf} q={q} id={'q-' + id} onField={(v) => { setQf(v); setPage(1); }} onQuery={(v) => { setQ(v); setPage(1); }} onClear={() => { setQ(''); setPage(1); }} />
       {filters.length ? <Button label={mo.narrow ? '' : t('tbl.adv')} aria={mo.narrow ? t('tbl.adv') : undefined} count={fc} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={() => setFiltOpen(true)} /> : null}
       <span className="sp"></span>
@@ -67,13 +71,13 @@ export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = 
         <table id={'ktbl-' + id} className="dtbl nosel" style={{ minWidth: minW }}>
           <thead><tr>
             {head(first.k, first.h, 'fl f2')}{shown.map((c) => head(c.k, c.h, cc(c), c.min ? { minWidth: c.min } : undefined))}
-            {action ? <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th> : null}
+            {action && !rs ? <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th> : null}
           </tr></thead>
           <tbody>
             {pg.rows.map((r) => (
-              <tr key={rowKey(r)}>
+              <tr key={rowKey(r)} {...R.tr(rowKey(r))}>
                 <td className="fl f2">{first.cell(r)}</td>{shown.map((c) => <td key={c.k} className={cc(c)}>{c.cell(r)}</td>)}
-                {action ? <td className="fr"><div className="acts">{action(r)}</div></td> : null}
+                {action && !rs ? <td className="fr"><div className="acts">{action(r)}</div></td> : null}
               </tr>))}
           </tbody>
         </table>
@@ -86,7 +90,7 @@ export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = 
       <div style={{ textAlign: 'center' }}><Button label={t('tbl.clearF')} type="outlined" intent="neutral" size={size} onClick={reset} /></div>
     </>);
   return (
-    <>
+    <RowSummaryLayout on={rs} panel={picked && summary ? summary(picked, R.close) : null}>
       {tb}
       {body}
       {filtOpen ? (
@@ -95,5 +99,5 @@ export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = 
           {filters.map((x) => <Fld key={x.k} label={x.label} req={false}><Select opts={[['', t('tbl.all')], ...x.opts]} val={f[x.k] ?? ''} size="md" aria={x.label} onChange={(v) => { setF((o) => ({ ...o, [x.k]: v })); setPage(1); }} /></Fld>)}
         </Drawer>) : null}
       {colsOpen ? <ColumnsDrawer layer={layer} first={first.h} last={action ? t('tbl.action') : undefined} cols={cols.map((c) => ({ k: c.k, label: c.h }))} state={vis} onToggle={(k, on) => setVis((o) => ({ ...o, [k]: on }))} onReset={() => setVis(defs)} onClose={() => setColsOpen(false)} /> : null}
-    </>);
+    </RowSummaryLayout>);
 }

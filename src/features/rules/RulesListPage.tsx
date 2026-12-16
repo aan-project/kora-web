@@ -61,7 +61,7 @@ export function RulesListPage({ dtLib }: { dtLib?: DtLib | null }) {
         setMenu({ id, ...menuTop(r, n, window.innerHeight, window.innerWidth) });
       },
       onDtFail: () => { setDtFail(true); setRebuild((x) => x + 1); },
-      onResult: (id) => R.openResult(id), onGo: (id, t) => R.go(id, t),
+      onResult: (id) => R.openResult(id), menuOf: (id) => menuItems(id).filter((x) => roleHas(role, permOf(x[0]))), onRow: (a, id) => R.rowAct(a, id), onGo: (id, t) => R.go(id, t),
     };
   };
   const dr = drawer, acts = { sr: actions('sr') };
