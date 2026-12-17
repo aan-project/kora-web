@@ -189,5 +189,6 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 - Visual baselines updated (2026-12-15, DS 2.210.0): avatar picture and drawn dot; 289 snapshots re-recorded (see visual-baseline-review).
 
 - 2026-12-16 (2.211.0): Row summary (RSM-01..04) untuk tabel Opportunities, toolbar `.tb` satu baris, DT-23 diamandemen. Golden diperbarui: css-source (file CSS baru), ds-page bagian `tables` (contoh baru). Tes diubah karena hitungan: halaman Design 68, kunci i18n 5717, default preferensi `rowSummary`, tanggal dan `checked:` Help. Snapshot visual direkam ulang (lihat docs/visual-baseline-review.md).
+- 2026-12-17 (skill 2.212.0): skill Praisindo disinkronkan dengan DS 2.212.1 (RSM-01..09, DT-23, CL-07; kedua starter, halaman Design, contoh daftar); aturan RSM-08 dan RSM-09 dari owner masuk register dengan tes.
 - 2026-12-17 (2.212.1): Row summary (RSM-07) juga di Products & rates (`ProductsView`) dan Audit log (`AuditView`), yang terlewat di 2.212.0; golden tidak berubah (keadaan awal tidak berubah).
 - 2026-12-16 (2.212.0): Row summary (RSM-07) di Customers, My Tasks, Signal rules, Users, Problem reports, tim Analytics dan ListTable (prop `summary`); hook `useRowSummary`; markup default tidak berubah, golden tidak berubah.
