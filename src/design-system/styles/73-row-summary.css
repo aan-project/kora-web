@@ -1,0 +1,8 @@
+.rsm-lay{display:flex;align-items:flex-start;gap:16px}.rsm-main{flex:1;min-width:0}   /* RSM-02: the table and the Row summary side by side */
+.rsm-p{flex:none;width:360px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}   /* RSM-05: the card fits the screen and scrolls as a whole: the name, the facts and the actions go up together */
+.rsm-p .ch{flex:none;align-items:flex-start}.rsm-p .cb{flex:none}
+.rsm-t{display:flex;flex-direction:column;gap:4px;min-width:0}.rsm-n{font-size:var(--fs-lg);font-weight:calc(500 + var(--fw-shift,0))}.rsm-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}   /* the name of the row is the header of the card (owner 2026-12-16) */
+.rsm-a{display:flex;flex-direction:column;gap:8px}   /* every action of the row, stacked at full width, scrolls with the card */
+tbody tr.rs-on>td{background:var(--color-surface-brand-subtle-1)}   /* the row that is open */
+.rsm-on .dtbl tbody tr{cursor:pointer}
+@media(max-width:1100px){.rsm-lay{flex-direction:column;align-items:stretch}.rsm-p{width:100%;position:static;max-height:none;order:2}}   /* narrow screen: the panel under the table */

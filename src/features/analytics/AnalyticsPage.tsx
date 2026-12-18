@@ -105,6 +105,7 @@ export function AnalyticsPage({ homeData, dtLib, chartLib, now, onExport, onExpo
     onClear: () => setR({ q: '', page: 1 }),
     onOpps: (rm: string) => { queueOppSeed({ f: { ...emptyFilters(), rm }, sf: '', q: '', page: 1 }); go('#/opportunities'); },
     onCust: (rm: string) => { queueCustSeed({ sf: '', q: '', f: { ...emptyCustFilters(), rm }, page: 1 }); go('#/customers'); },
+    onRow: (a: 'export', rm: string) => { if (a === 'export' && guard(permOf(a))) exportRms([rm]); },
     onMenu: (rm: string, el: HTMLElement) => {
       if (menu && menu.id === rm) { setMenu(null); return; }
       const n = MENU.filter((x) => roleHas(role, permOf(x[0]))).length, r = el.getBoundingClientRect();

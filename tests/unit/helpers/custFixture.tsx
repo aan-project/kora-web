@@ -10,7 +10,7 @@ import { CustListView, type CustListActions, type CustListPerms, type CustListSt
 export const NAMES: Record<string, string> = { rm: 'Andi Wijaya', sup: 'Yohanes Setiawan', adm: 'Fikri Ramadhan', apr: 'Siti Nurhaliza', aud: 'Bambang Hartono' };
 export interface CustCase { name: string; role: string; lang: string; fx: string[]; o: Record<string, unknown>; status: string | null; listStatus?: string; err?: string }
 const noop = () => undefined;
-export const NO_ACTIONS: CustListActions = { onField: noop, onQuery: noop, onClearQuery: noop, onStat: noop, onFilters: noop, onCols: noop, onExport: noop, onBulk: noop, onSel: noop, onSelAll: noop, onOpps: noop, onMenu: noop,
+export const NO_ACTIONS: CustListActions = { onField: noop, onQuery: noop, onClearQuery: noop, onStat: noop, onFilters: noop, onCols: noop, onExport: noop, onBulk: noop, onSel: noop, onSelAll: noop, onOpps: noop, onMenu: noop, onRow: noop,
   onPage: noop, onRpp: noop, onOrder: noop, onClear: noop, onReset: noop, onRefresh: noop, onRetryLoad: noop, onDtFail: noop };
 export const custPerms = (role: RoleKey): CustListPerms => ({ export: roleHas(role, 'export'), canExport: can(role, 'export') });
 export function custState(c: CustCase, all: readonly { id: string }[]): CustListState {

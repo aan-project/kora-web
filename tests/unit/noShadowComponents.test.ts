@@ -30,6 +30,7 @@ const KNOWN: Record<string, string> = {
   'DetailLayout.tsx': 'DetailLayout,DetailPanel,DetailSummary',
   'Avatar.tsx': 'Avatar',   // added with the owner's permission of 2026-12-14 (PR-04, PIC-01)
   'avatarOf.ts': 'avatarOf,avatarSrc',   // which picture a person has (PIC-02); no component
+  'RowSummary.tsx': 'RowSummaryLayout,RowSummaryPanel',   // added with the owner's permission of 2026-12-16 (PR-04, RSM-02)
   'DotText.tsx': 'dots,DotText',   // added with the owner's permission of 2026-12-14 (PR-04, DOT-01)
   'DetailList.tsx': 'DetailList,DetailItem',   // DS 2.88 (owner decision 2026-11-14): the label / value list, grid and rows
   'DomainBadges.tsx': 'PriBadge,StBadge,AStBadge,BStBadge,OutBadge,SegBadge,CStBadge',

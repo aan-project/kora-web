@@ -91,6 +91,7 @@ export function CustListPage({ homeData, dtLib, onExport, onExportAll }: CustLis
       if (c) queueOppSeed({ q: c.name, field: 'cust', page: 1 });
       if (typeof location !== 'undefined') location.hash = '#/opportunities';
     },
+    onRow: (a, id) => doRow(a, id),
     onMenu: (id, el) => {
       if (menu && menu.id === id) { setMenu(null); return; }
       const n = MENU.filter((x) => roleHas(role, permOf(x[0]))).length, r = el.getBoundingClientRect();

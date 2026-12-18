@@ -16,6 +16,7 @@ import { Textarea } from '../../design-system/components/Field';
 import { LinkButton } from '../../design-system/components/Button';
 import { EmptyState, ErrorState } from '../../design-system/components/States';
 import { Tabs } from '../../design-system/components/Tabs';
+import { RowSummaryPanel } from '../../design-system/components/RowSummary';
 import { StatCards, type StatItem } from '../../design-system/components/Widgets';
 import { badgeProps } from '../../domain/badgeIcons';
 import { exportIssues, holdIssue, listIssues, releaseIssue, scanSensitive, statusOf, type IssueReport, type IssueStatus } from '../../domain/issues';
@@ -75,6 +76,10 @@ function IssuesList() {
       <StatCards items={stats} onStat={(k) => setTab(k as IssueStatus)} />
       <Card body={<>{tabs}{rows.length ? <ListTable id="issues" rows={rows} rowKey={(r) => r.id} first={first} cols={cols} filters={filters} minW={960} rpp={10}
         tools={tab === 'exported' ? <Button label={t('ir.a.again')} icon="download" type="outlined" intent="neutral" size="md" onClick={() => setExp('again')} /> : undefined}
+        summary={(r, close) => <RowSummaryPanel reveal title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={close} name={r.id} sub={t('ir.k.' + r.kind)}
+          badges={<Badge label={t('ir.s.' + statusOf(r))} {...badgeProps('fixed', 'ir.s.' + statusOf(r))} />}
+          items={[[t('ir.th.time'), dfmt(day(r.at), lang)], [t('ir.th.kind'), t('ir.k.' + r.kind)], [t('ir.th.role'), t('role.' + r.role + '.name')], [t('ir.th.name'), r.name], [t('ir.th.page'), pageOfR(r)]]}
+          actions={<LinkButton label={t('ir.a.view')} href={'#/issues/' + r.id} size="md" cls="full" />} />}
         action={(r) => <Button label={t('ir.a.view')} type="transparent" size="md" testid={'ir-view-' + r.id} onClick={() => { window.location.hash = '#/issues/' + r.id; }} />} /> : null}
         {!rows.length ? <EmptyState size="lg" icon="inbox" title={t('ir.a.emptyT')} desc={t('ir.a.emptyD')} cta={tab === 'exported' && by3('exported').length ? <Button label={t('ir.a.again')} type="outlined" intent="neutral" onClick={() => setExp('again')} /> : undefined} /> : null}
 </>} />

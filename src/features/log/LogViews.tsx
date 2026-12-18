@@ -23,6 +23,8 @@ import { useTableSort, type SortKeys } from '../shared/tableSort';
 import { UserName } from '../shared/UserName';
 import { CustomerName } from '../shared/UserName';
 import { Fld } from '../shared/Fld';
+import { useRowSummary } from '../shared/useRowSummary';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
 
 /** The object of an entry: `ID · customer` with the customer as a name trigger (rule UN-02), or the plain label. */
 const objNode = (e: LogEntry, env: LogLabelEnv): import('react').ReactNode => { const c = lgObjCust(e, env); return c && e.o ? <><DotText>{e.o.id} · <CustomerName name={c.name} id={c.id} /></DotText></> : dots(lgObj(e, env)); };
@@ -59,29 +61,32 @@ export function AuditView(p: AuditViewProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang, tsz = (['sm', 'md', 'lg'] as string[]).includes(prefs.table) ? prefs.table : 'md', size = 'md';
   const sortKeys = useMemo<SortKeys<LogEntry>>(() => ({ time: (e) => e.ts, user: (e) => (e.u || lgWho(e, lang)), cat: (e) => t('lg.c.' + e.cat), act: (e) => lgTitle(e, lang), obj: (e) => lgObj(e, p.env) || '', res: (e) => (e.ok === null || e.ok === undefined ? '' : e.ok ? 'a' : 'b') }), [t, lang, p.env]);
   const { rows: L, head } = useTableSort(p.L, sortKeys, () => p.onPage(1));   // the rows sort before they page (rule TB-25)
+  const R = useRowSummary(), { rs } = R, picked = R.pickOf(L);   // the Row summary (RSM-07): the Action column moves to the panel
   if (p.failed) return <><Card title={t('lg.audit.card')} body={<LgErr onRetry={p.onRetry} />} /><Disclaimers items={[t('lg.roNote')]} /></>;
   const G = p.state, pg = pageOf(L, G.pg, G.rpp), rows = pg.rows;
   const fields: SelOpts = [['all', t('tbl.all')], ['user', t('lg.th.user')], ['act', t('lg.th.act')], ['obj', t('lg.th.obj')]];
+  const moreItems: readonly (readonly [string, string])[] = [['export', 'file_download'], ...(p.onCols ? [['colsT', 'view_column'] as const] : [])];   // RSM-03, DT-23
   const tb = (
-    <div className="tb">
+    <div className="tb" {...R.tb}>
       <SearchBar fields={fields} size={size} fv={G.qf} q={G.q || ''} id="lgq" label={t('lg.q')} onField={(v) => p.onField('qf', v)} onQuery={p.onQuery} onClear={p.onClearQuery} />
-      <Button label={t('tbl.adv')} count={auditFc(G)} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={p.onFilters} />
+      <Button label={R.cmp ? '' : t('tbl.adv')} aria={R.cmp ? t('tbl.adv') : undefined} count={auditFc(G)} icon="filter_list" type="outlined" intent="neutral" size={size} onClick={p.onFilters} />
       <span className="sp"></span>
-      <Button label={t('lg.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!p.canExport || !L.length} onClick={p.onExport} />
-      {p.onCols ? <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={p.onCols} /> : null}
+      {R.cmp ? <><Button icon="more_vert" type="outlined" intent="neutral" size={size} aria={t('tbl.more')} testid="tb-more" onClick={(e) => R.mo.open(e, moreItems.length)} />{R.mo.menu(moreItems, (a) => (a === 'export' ? p.onExport() : p.onCols?.()), (a) => a !== 'export' || (p.canExport && L.length > 0))}</> : <>
+        <Button label={t('lg.export')} icon="file_download" type="outlined" intent="neutral" size={size} disabled={!p.canExport || !L.length} onClick={p.onExport} />
+        {p.onCols ? <Button icon="view_column" type="outlined" intent="neutral" size={size} aria={t('tbl.colsT')} onClick={p.onCols} /> : null}</>}
     </div>);
   const vis = (k: string) => !p.cols || p.cols[k] !== false;
   const tr = (e: LogEntry) => {
     const [ic, it] = LGCAT[e.cat]!, meta = lgMeta(e, lang);
     return (
-      <tr key={e.id}>
+      <tr key={e.id} {...R.tr(e.id)}>
         <td className="fl f2" style={{ whiteSpace: 'nowrap' }}>{dfmt(e.ts.slice(0, 10), lang)}<div className="mut" style={{ fontWeight: 'calc(400 + var(--fw-shift,0))' }}>{e.ts.slice(11, 16)}</div></td>
         {vis('user') ? <td><div>{e.u ? <UserName name={e.u} role={e.r} /> : lgWho(e, lang)}</div><div className="mut">{lgRole(e, lang)}</div></td> : null}
         {vis('cat') ? <td><span className="rw" style={{ flexWrap: 'nowrap', gap: '8px' }}><IconTile icon={ic} intent={it} /><span>{t('lg.c.' + e.cat)}</span></span></td> : null}
         <td style={{ whiteSpace: 'normal', minWidth: '180px' }}><a href="#/audit" className="alog-lk" data-act="logd" data-id={e.id} onClick={(ev) => { ev.preventDefault(); p.onOpen(e.id); }}>{dots(lgTitle(e, lang))}</a>{meta ? <div className="mut">{meta}</div> : null}</td>
         {vis('obj') ? <td style={{ whiteSpace: 'normal', minWidth: '180px' }}>{objNode(e, p.env) || '—'}</td> : null}
         {vis('res') ? <td>{e.ok === null || e.ok === undefined ? <span className="mut">—</span> : <LogResult ok={e.ok} />}</td> : null}
-        <td className="fr"><div className="acts"><Button label={t('tbl.view')} type="transparent" size={tsz} onClick={() => p.onOpen(e.id)} /></div></td>
+        {rs ? null : <td className="fr"><div className="acts"><Button label={t('tbl.view')} type="transparent" size={tsz} onClick={() => p.onOpen(e.id)} /></div></td>}
       </tr>);
   };
   const body = L.length
@@ -90,7 +95,7 @@ export function AuditView(p: AuditViewProps) {
           <table id="ktbl-audit" className="dtbl nosel" style={{ minWidth: 960 }}>
             <thead><tr>
               {head('time', t('lg.th.time'), 'fl f2')}{vis('user') ? head('user', t('lg.th.user')) : null}{vis('cat') ? head('cat', t('lg.th.cat')) : null}{head('act', t('lg.th.act'))}{vis('obj') ? head('obj', t('lg.th.obj')) : null}{vis('res') ? head('res', t('lg.th.res')) : null}
-              <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>
+              {rs ? null : <th className="fr"><span className="sr-only">{t('tbl.action')}</span></th>}
             </tr></thead>
             <tbody>{rows.map(tr)}</tbody>
           </table>
@@ -98,7 +103,14 @@ export function AuditView(p: AuditViewProps) {
         <Pagination total={L.length} start={pg.start} shown={rows.length} pages={pg.pages} page={pg.page} rpp={G.rpp} size={size} onPage={p.onPage} onRpp={p.onRpp} />
       </>
     : <><EmptyState size="lg" icon="search_off" title={t('lg.noneT')} desc={t('lg.noneD')} /><div style={{ textAlign: 'center' }}><Button label={t('tbl.reset')} type="outlined" intent="neutral" size={size} onClick={p.onReset} /></div></>;
-  return <>{p.stats ? <StatCards items={p.stats} onStat={p.onStat} /> : null}<Card body={<>{tb}{body}</>} /><Disclaimers items={[t('lg.roNote')]} /></>;
+  /** The Row summary of a log entry (RSM-07): the columns of the table and the action of the row. */
+  const panel = picked ? (
+    <RowSummaryPanel reveal title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={R.close} name={dots(lgTitle(picked, lang))} sub={dfmt(picked.ts.slice(0, 10), lang) + ' ' + picked.ts.slice(11, 16)}
+      badges={picked.ok === null || picked.ok === undefined ? undefined : <LogResult ok={picked.ok} />}
+      items={[[t('lg.th.time'), dfmt(picked.ts.slice(0, 10), lang) + ' ' + picked.ts.slice(11, 16)], [t('lg.th.user'), picked.u ? <UserName key="u" name={picked.u} role={picked.r} /> : lgWho(picked, lang)], [t('lg.th.cat'), t('lg.c.' + picked.cat)],
+        [t('lg.th.obj'), objNode(picked, p.env) || '—'], [t('lg.th.res'), picked.ok === null || picked.ok === undefined ? '—' : <LogResult key="r" ok={picked.ok} />]]}
+      actions={<Button label={t('tbl.view')} full size={size} onClick={() => p.onOpen(picked.id)} testid="rs-view" />} />) : null;
+  return <>{p.stats ? <StatCards items={p.stats} onStat={p.onStat} /> : null}<RowSummaryLayout on={rs} panel={panel}><Card body={<>{tb}{body}</>} /></RowSummaryLayout><Disclaimers items={[t('lg.roNote')]} /></>;
 }
 
 export interface AuditFilterDrawerProps {

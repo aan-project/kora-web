@@ -17,7 +17,8 @@ import { Icon } from '../../design-system/components/Icon';
 import { IconTile } from '../../design-system/components/Hints';
 import { ProductLogo } from '../../design-system/components/ProductLogo';
 import { issuerLogo } from '../products/issuerLogo';
-import { StBadge } from '../../design-system/components/DomainBadges';
+import { PriBadge, StBadge } from '../../design-system/components/DomainBadges';
+import { RowSummaryLayout, RowSummaryPanel } from '../../design-system/components/RowSummary';
 import { oTitle } from '../../domain/data/format.ts';
 import { TODAY } from '../../domain/time.ts';
 import { createHomeData } from '../../domain/home/data.ts';
@@ -177,6 +178,16 @@ export function TablesSection() {
             {o ? <tr id="dsx-true" className="srx-d"><td colSpan={3}><div className="srbm"><DetailRow label={t('sr.res.why')}>{B('The reason of this row.', 'Alasan baris ini.')}</DetailRow></div></td></tr> : null}</Fragment>)}</>} />
       </DsDemo>
       <DsH>{B('Rules', 'Aturan')}</DsH>
+      <DsTo p="row-summary" />
+      <DsDemo label={B('The table and the panel of the clicked row; the table has no Action column', 'Tabel dan panel baris yang diklik; tabel tanpa kolom Action') + ' · RowSummaryLayout · RowSummaryPanel'}>
+        <div style={sty('flex:1 1 100%;min-width:0')}><RowSummaryLayout panel={
+          <RowSummaryPanel title={t('rsm.title')} closeLabel={t('rsm.close')} onClose={() => undefined} name={<CustomerName name={D.CUS.find((c) => c.id === D.OPPS[1]!.cid)!.name} id={D.OPPS[1]!.cid} />} sub={D.OPPS[1]!.id}
+            badges={<><PriBadge pri={D.OPPS[1]!.pri} size="sm" /><StBadge st={D.OPPS[1]!.status} size="sm" /></>} items={[[t('tbl.customer'), <CustomerName key="c" name={D.CUS.find((c) => c.id === D.OPPS[1]!.cid)!.name} id={D.OPPS[1]!.cid} />], [B('Opportunity', 'Peluang'), oTitle(D.OPPS[1]!, prefs.lang)]]}
+            actions={<><Button label={t('tbl.take')} full size="sm" /><LinkButton label={t('tbl.view')} href="#/design/row-summary" type="outlined" intent="neutral" size="sm" cls="full" /><Button label={t('tbl.assign')} type="outlined" intent="neutral" full size="sm" /><Button label={t('tbl.dismiss')} type="outlined" intent="danger" full size="sm" /></>} />}>
+          <Table minW={320} head={<><th>{t('tbl.customer')}</th><th>{t('tbl.status')}</th></>}
+            rows={D.OPPS.slice(0, 3).map((o, i) => <tr key={o.id} className={i === 1 ? 'rs-on' : undefined}><td><CustomerName name={D.CUS.find((c) => c.id === o.cid)!.name} id={o.cid} /></td><td><StBadge st={o.status} size="sm" /></td></tr>)} />
+        </RowSummaryLayout></div>
+      </DsDemo>
       <DsTo p="pagination" />
       <DsDemo label={B('Pagination', 'Paginasi') + ' · Pagination'}><div style={{ width: '100%' }}><Pagination total={200} start={90} shown={10} pages={20} page={10} rpp={10} size="md" /></div></DsDemo>
       <DsTo p="table" />
