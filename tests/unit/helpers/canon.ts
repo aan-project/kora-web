@@ -182,6 +182,12 @@ function foldButtonCounts(root: DocumentFragment): void {
   });
 }
 
+/** Rules DL-05 and DR-16 (owner 2026-12-18): a DetailItem may carry an info icon on its label and the Reschedule drawer is size md; the oracle has no icon and draws that drawer sm, so both are read its way. */
+function dropDetailHints(root: DocumentFragment): void {
+  root.querySelectorAll('.dl-item > span > .tt-wrap, .dl-row > span > .tt-wrap').forEach((w) => { const p = w.parentElement!; w.remove(); p.textContent = (p.textContent ?? '').replace(/\s+$/, ''); });
+  root.querySelectorAll('.drawer.dw-md').forEach((d) => { if (d.querySelector('[id="rsc-dt"]')) d.classList.replace('dw-md', 'dw-sm'); });
+}
+
 // DS 2.88 (rules DL-01, DL-02): the label / value list classes got names that can be read (`.c3fl` is `.dl-grid`, `.c3f` is `.dl-item`); the oracle goldens keep the prototype's, so both sides are read with the old names.
 function legacyDetailList(root: DocumentFragment): void {
   root.querySelectorAll('.dl-grid, .dl-item').forEach((e) => { e.classList.replace('dl-grid', 'c3fl'); e.classList.replace('dl-item', 'c3f'); });
@@ -350,6 +356,7 @@ export function canon(html: string): string {
   foldApproval(t.content);
   foldRmMoney(t.content);
   foldKpiIcon(t.content);
+  dropDetailHints(t.content);
   legacyDetailList(t.content);
   foldPagination(t.content);
   unifyDates(t.content);

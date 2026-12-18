@@ -84,7 +84,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
       body={lt === 'cert' ? certBody : profile} />);
   const count = <T,>(list: readonly T[], key: (x: T) => string): [string, number][] => { const m = new Map<string, number>(); list.forEach((x) => m.set(key(x), (m.get(key(x)) ?? 0) + 1)); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
   const pct = (n: number, of: number) => (of > 0 ? Math.round((n / of) * 100) : 0);
-  const rest = row ? (['over', 'eng', 'conv'] as const).map((k) => <DetailItem key={k} label={P(k)}>{row[k]}</DetailItem>) : null;
+  const rest = row ? (['over', 'eng', 'conv'] as const).map((k) => <DetailItem key={k} label={P(k)} hint={k === 'eng' ? t('dl.h.eng') : k === 'conv' ? t('dl.h.conv') : undefined}>{row[k]}</DetailItem>) : null;
   const overdue = acts.filter((a) => aStatus(a) === 'overdue').length, high = active.filter((o) => o.pri === 'high').length;
   const totAum = custs.reduce((n, c) => n + c.aum, 0), withOpp = custs.filter((c) => active.some((o) => o.cid === c.id)).length;
   const stats: Record<Tab, StatItem[]> = {
@@ -120,7 +120,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
           <WSegments title={t('rm.bySeg')} segs={count(custs, (c) => c.seg).map(([k, v]) => ({ label: k, v, intent: badgeFor('segment', k).intent }))} center={String(custs.length)} />
           <WProgressList title={t('rm.byRisk')} items={count(custs, (c) => c.risk).map(([k, v]) => ({ label: t('risk.' + k), value: String(v), target: String(custs.length), v, of: custs.length || 1, intent: badgeFor('risk', k).intent }))} />
         </div>} />
-        <Card title={t('rm.perf')} body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{rest}{row ? <DetailItem label={P('rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />
+        <Card title={t('rm.perf')} body={<><Alert intent="info" role="status" text={t('rm.ovD')} /><DetailList layout="grid">{rest}{row ? <DetailItem label={P('rate')} hint={t('dl.h.rate')}>{row.rate}%</DetailItem> : null}</DetailList></>} />
       </>
       : tab === 'opportunities' ? list(t('nav.opportunities'), <ListTable id="rm-opps" rows={active} rowKey={(o) => o.id} first={oFirst} cols={oCols} minW={640} rpp={5} />)
         : tab === 'customers' ? list(t('nav.customers'), <ListTable id="rm-custs" rows={custs} rowKey={(c) => c.id} first={cFirst} cols={cCols} minW={560} rpp={5} />)
@@ -138,7 +138,7 @@ export function RmDetailPage({ id, homeData }: { id: string; homeData?: HomeData
     <div className="card" aria-label={t('rm.right')}>
       <C3Sec title={t('rm.money')}>
         <div className="c3aum"><span className="fw6">{idr(row.aum, lang)}</span></div>
-        <DetailList layout="rows"><DetailItem label={P('est')}>{sheetMoney(row.est, lang)}</DetailItem><DetailItem label={P('bank')}>{sheetMoney(row.bank, lang)}</DetailItem></DetailList>
+        <DetailList layout="rows"><DetailItem label={P('est')} hint={t('dl.h.est')}>{sheetMoney(row.est, lang)}</DetailItem><DetailItem label={P('bank')} hint={t('dl.h.bank')}>{sheetMoney(row.bank, lang)}</DetailItem></DetailList>
         <div className="c3bar" role="img" aria-label={P('kora') + ' ' + row.kora + '%, ' + P('other') + ' ' + row.other + '%'}><i className="i-brand" style={{ flex: Math.max(row.kora, 0.0001) }} /><i className="i-neutral" style={{ flex: Math.max(row.other, 0.0001) }} /></div>
         <div className="c3leg"><span><i className="i-brand" />{P('kora')}<span className="fw6">{row.kora}%</span></span><span><i className="i-neutral" />{P('other')}<span className="fw6">{row.other}%</span></span></div>
       </C3Sec>
