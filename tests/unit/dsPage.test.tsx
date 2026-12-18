@@ -53,7 +53,9 @@ describe('design system page equals the prototype (golden)', () => {
           // "What's new" shows the live change log (docs/design-system/changelog.md, v1.66) in front of the prototype's: the frame is compared, the rows and the version line are not.
           const frame = (h: string) => { if (id === 'principles') { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.dsp, .dsp-a').forEach((e) => e.remove()); return d.innerHTML; }   // DS 2.91: Principles is the Rules log; its rows and the number of rules come from the register, so only the frame and the lead are compared
           if (id !== 'changes') return h; const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll('.dslog, .dslog-more, .dslead').forEach((e) => e.remove()); return d.innerHTML; };
-          expect(canon(frame(mine))).toBe(canon(frame(gold)));
+          // DL-05 (owner 2026-12-18): DetailItem has the prop `hint`; its words in the API table are not in the prototype, so the canonical row is read back as it was.
+          const noHint = (h: string) => (id === 'cards' ? h.replace('DetailItem({label, hint, children})', 'DetailItem({label, children})').replace(/(DetailItem\(\{label, children\}\)<\/code><\/td><td>)string · string · html/, '$1string · html').replace(/hint: (an info icon on the label|ikon info pada label)[^.]*\(DL-05\)\. /, '') : h);
+          expect(noHint(canon(frame(mine)))).toBe(canon(frame(gold)));
         });
       }
     });

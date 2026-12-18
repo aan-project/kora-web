@@ -47,6 +47,12 @@ import { productLogo } from './issuerLogo';
 import { sortBy, sortTh, toggleSort, type Sort } from './sort';
 import { Alert } from '../../design-system/components/Alert';
 
+/** The attributes of a product that are not familiar: their label gets an info icon (rule DL-05). */
+const PD_HINT: Readonly<Record<string, string>> = {
+  nav: 'dl.h.nav', aum: 'dl.h.fundAum', benchmark: 'dl.h.benchmark', custodian: 'dl.h.custodian', settle: 'dl.h.settle', cutoff: 'dl.h.cutoff', yieldP: 'dl.h.yield',
+  spread: 'dl.h.spread', mcap: 'dl.h.mcap', lot: 'dl.h.lot', pe: 'dl.h.pe', div: 'dl.h.div', waitD: 'dl.h.wait',
+};
+
 export interface HolderListState { q: string; page: number; rpp: number }
 export interface ProductDetailProps {
   p: ProductInfo; admin: boolean; on: boolean; custom: readonly CustomSub[]; period: Period; holders: Holders; hl: HolderListState; chartLib?: ChartCtor;
@@ -165,7 +171,7 @@ export function ProductDetailView(a: ProductDetailProps) {
   const key = (
     <Card key="key" title={t('pd.ki.t')} body={<>
       <div className="srtabs"><Tabs items={kgroups.map((g) => [g.g, t('pd.kt.' + g.g)] as const)} active={kact?.g} variant="seg" size="sm" onChange={setKt} /></div>   {/* the groups of Key information are tabs (PD-12) */}
-      {kact ? <DetailList layout="rows" key={kact.g}>{kact.rows.map(([r, v]) => <DetailItem key={r.k} label={t('pd.col.' + r.k)}>{r.kind === 'pcts' ? <span className={trendCls(p.m[r.k])}>{v}</span> : v}</DetailItem>)}</DetailList> : null}
+      {kact ? <DetailList layout="rows" key={kact.g}>{kact.rows.map(([r, v]) => <DetailItem key={r.k} label={t('pd.col.' + r.k)} hint={PD_HINT[r.k] ? t(PD_HINT[r.k]!) : undefined}>{r.kind === 'pcts' ? <span className={trendCls(p.m[r.k])}>{v}</span> : v}</DetailItem>)}</DetailList> : null}
     </>} />);
 
   const nH = H.names ? H.scoped : H.count, tabItems: TabItem[] = [['overview', t('pd.t.overview')], ...(perf.length ? [['perf', t('pd.t.perf')] as TabItem] : []), ...(cmp.length ? [['comp', t('pd.t.comp')] as TabItem] : []), ['holders', t('pd.t.holders'), nH]];
