@@ -5748,5 +5748,17 @@
   "dl.h.lot": "The number of shares in one lot, the smallest amount that can be traded.",
   "dl.h.pe": "Share price divided by earnings per share.",
   "dl.h.div": "The yearly dividend as a share of the share price.",
-  "dl.h.wait": "The days after the policy starts during which claims are not paid."
+  "dl.h.wait": "The days after the policy starts during which claims are not paid.",
+ "prefs.pt.t": "Page tabs",
+ "prefs.pt.h": "Each page you open stays as a tab at the top, up to 8; the oldest closes first. Tablet and desktop only.",
+ "prefs.pt.v.off": "Off",
+ "prefs.pt.v.on": "On",
+ "pt.aria": "Open pages",
+ "pt.close": "Close {n}",
+ "pt.menu": "Tab menu",
+ "pt.open": "Open pages ({n} of 8)",
+ "pt.closeThis": "Close this tab",
+ "pt.closeOthers": "Close other tabs",
+ "pt.closeAll": "Close all tabs",
+ "pt.unsaved": "not saved"
 }

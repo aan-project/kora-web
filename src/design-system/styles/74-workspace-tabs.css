@@ -1,0 +1,30 @@
+/* The pages a person keeps open (rules PT-02, PT-03): a 48px bar at the top of the main column on the white surface, under the topbar or the toolbar when there is one */
+.wst{position:sticky;top:0;z-index:44;display:flex;align-items:center;gap:8px;height:48px;padding:0 var(--page-pad);background:var(--color-surface-neutral-primary);border-bottom:1px solid var(--color-border-neutral-default)}
+.topbar~.wst{top:56px}
+.topbar.tool[data-pin="hide"]~.wst{top:0}
+:root:not([data-motion="off"]) .wst{transition:top var(--dur-base) var(--ease-out)}
+.wst-l{display:flex;gap:8px;flex:1;min-width:0;height:100%;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.wst-i{display:flex;align-items:center;flex:none;border-bottom:2px solid transparent}
+.wst-i.on{border-bottom-color:var(--color-surface-brand-default)}
+.wst-a{display:inline-flex;align-items:center;gap:8px;height:100%;max-width:240px;padding:0 8px;color:var(--color-text-secondary);text-decoration:none;white-space:nowrap}
+.wst-a:hover{color:var(--color-text-primary)}
+.wst-i.on .wst-a{color:var(--color-foreground-brand-strong);font-weight:calc(500 + var(--fw-shift,0))}
+.wst-t{overflow:hidden;text-overflow:ellipsis}
+.wst-d{flex:none;width:8px;height:8px;border-radius:50%;background:var(--color-surface-brand-default)}
+.wst-m{position:relative;flex:none}
+.wst-pop{display:flex;flex-direction:column;width:264px;max-height:70vh;overflow:auto}
+.wst-pop .btn{justify-content:flex-start;flex:none;white-space:nowrap}
+.wst-cap{padding:8px 12px 4px;font-size:var(--fs-sm);color:var(--color-text-secondary)}
+.wst-pop hr{width:100%;margin:4px 0;border:0;border-top:1px solid var(--color-border-neutral-default)}
+/* what stays on screen while the page scrolls starts under the bar (and under the topbar above it) */
+.wst~main :is(.hrail,.dstoc,.anv-nav,.sbaside,.odside.odstk){top:calc(var(--page-pad) + 48px)}
+.wst~main .dstoc{max-height:calc(100vh - 2 * var(--page-pad) - 48px)}
+.wst~main .rsm-p{top:64px;max-height:calc(100vh - 80px)}
+.wst~main .tb.tb-stk{top:48px}
+.topbar~.wst~main :is(.hrail,.dstoc,.anv-nav,.sbaside,.odside.odstk){top:calc(var(--page-pad) + 104px)}
+.topbar~.wst~main .dstoc{max-height:calc(100vh - 2 * var(--page-pad) - 104px)}
+.topbar~.wst~main .rsm-p{top:120px;max-height:calc(100vh - 136px)}
+.topbar~.wst~main .tb.tb-stk{top:104px}
+.topbar.tool[data-pin="hide"]~.wst~main :is(.hrail,.dstoc,.anv-nav,.sbaside,.odside.odstk){top:calc(var(--page-pad) + 48px)}
+.topbar.tool[data-pin="hide"]~.wst~main .rsm-p{top:64px;max-height:calc(100vh - 80px)}
+.topbar.tool[data-pin="hide"]~.wst~main .tb.tb-stk{top:48px}

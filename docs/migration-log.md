@@ -198,3 +198,7 @@ Tidak ada golden yang berubah selain hash CSS; snapshot visual yang gagal direka
 
 ## 2026-12-28 (DS 2.213.1, CD-34)
 Direkam ulang (hanya yang gagal): rule editor candidates empty/filled (jarak teks 16px, tabel berkotak, kolom beku), design principles (log aturan +CD-34), design hero phone (nomor versi). Golden css-source diperbarui.
+
+## 2026-12-28 (DS 2.214.0, PT-01 sampai PT-03)
+Page tabs (komponen baru `WorkspaceTabs`, izin owner): Preferensi saya Off / On (bawaan Off), bar putih 48px di atas kolom utama, paling banyak 8 halaman, Home tetap, tidak di ponsel. Tab tidak menyimpan isian atau posisi halaman yang ditinggalkan; titik hanya pada tab halaman yang sedang terbuka. Saat tab aktif, panel sticky turun 48px. Golden: css-source diperbarui; section `nav` halaman Design dibandingkan tanpa contoh WorkspaceTabs (tidak ada di prototipe).
+- 2026-12-28 (2.214.0): 6 snapshot direkam ulang (design nav 4, design hero phone 2) karena contoh WorkspaceTabs dan nomor versi.
