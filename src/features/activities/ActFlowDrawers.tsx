@@ -37,7 +37,7 @@ export function RescheduleDrawer({ R, acts, opps, customers, canManage, onChange
   const { t, prefs } = usePrefs(), lang = prefs.lang, dt = splitDt(R.dt);   // the date and the time are two fields (DS 2.81)
   const as = R.ids.map((id) => acts.find((a) => a.id === id)).filter((a): a is Activity => !!a), e = R.touched ? rscErr(R) : '', one = as.length === 1 ? as[0] : undefined;   // rule SM-03: the day of the RM is shown when one activity is moved
   return (
-    <Drawer title={t('rsc.title')} size="sm" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('rsc.save')} icon="event" disabled={!canManage} onClick={onSave} /></>}>
+    <Drawer title={t('rsc.title')} size="md" onClose={onClose} footer={<><Button label={t('fnd.cancel')} type="transparent" intent="neutral" onClick={onClose} /><Button label={t('rsc.save')} icon="event" disabled={!canManage} onClick={onSave} /></>}>
       {as.length > 1 ? <Alert intent="info" text={t('rsc.hint')} /> : null}
       {R.err ? <Alert intent="danger" text={fill(t('rsc.conflict'), { rm: R.err })} /> : null}
       {as.map((a) => <DrawerSummary key={a.id} icon={CHI[a.ch]!} title={<CustomerName name={nameOf(customers, opps[a.oi]!.cid)} id={opps[a.oi]!.cid} />} sub={aTitle(a, lang)} meta={a.id + ' · ' + dfmt(a.due, lang) + ' · ' + (a.at || '—') + ' · ' + a.rm} badge={<Badge label={t('ch.' + a.ch)} {...badgeProps('channel', a.ch)} />} />)}

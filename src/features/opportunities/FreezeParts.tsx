@@ -13,7 +13,7 @@ export function FreezeFact({ o }: { o: Opportunity }) {
   if (!frz) return null;
   const own = freezeOwn(o, qpFromRules(app?.data.rules ?? []));
   return (
-    <DetailItem label={t('fz.item')}>
+    <DetailItem label={t('fz.item')} hint={t('dl.h.rest')}>
       {own.length ? t('fz.byRule') : t('fz.default')}
       {own.length ? <div className="mut">{own.map((id) => <a key={id} href={'#/rules/' + id}>{id}</a>).reduce<React.ReactNode[]>((a, x, i) => (i ? [...a, ', ', x] : [x]), [])}</div> : null}
     </DetailItem>);

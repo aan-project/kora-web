@@ -54,9 +54,9 @@ export function OdOpp({ o, st, owner, acts, opps, side, noact, actView, take, on
     <DetailSummary label={t('od.right')} icon={ty[0]} intent={ty[1]} iconTitle={t('type.' + o.type)} kicker={<><DotText>{o.id} · {t('type.' + o.type)}</DotText></>} title={oTitle(o, lang)}
       badges={<><PriBadge pri={o.pri} size="sm" /><StBadge st={st} size="sm" /><span className={`odue${d < 0 ? ' over' : ''}`}><Icon name="event" />{t('c3.due')} {dueLabel(o.due, lang)}</span></>} cta={take}
       facts={<>
-        <DetailItem label={t('det.score')}><span className="rw" style={{ flexWrap: 'nowrap' }}>{o.score} <Meter v={o.score} /></span></DetailItem>
+        <DetailItem label={t('det.score')} hint={t('dl.h.score')}><span className="rw" style={{ flexWrap: 'nowrap' }}>{o.score} <Meter v={o.score} /></span></DetailItem>
         <DetailItem label={t('od.signal')}><Badge label={t('sig.' + o.type)} {...badgeProps('signalType', o.type)} /></DetailItem><DetailItem label={t('od.product')}>{o.product || '—'}</DetailItem><DetailItem label={t('od.chan')}><Badge label={t('ch.' + o.ch)} {...badgeProps('channel', o.ch)} /></DetailItem>
-        <DetailItem label={t('det.created')}>{dfmt(o.created, lang)}</DetailItem><DetailItem label={t('det.expiry')}>{dfmt(o.expiry, lang)}</DetailItem><DetailItem label={t('det.rm')}><UserName name={owner} /></DetailItem><FreezeFact o={o} />
+        <DetailItem label={t('det.created')}>{dfmt(o.created, lang)}</DetailItem><DetailItem label={t('det.expiry')} hint={t('dl.h.expiry')}>{dfmt(o.expiry, lang)}</DetailItem><DetailItem label={t('det.rm')}><UserName name={owner} /></DetailItem><FreezeFact o={o} />
       </>}
       next={side ? <div className="odnx"><Alert intent="danger" text={t('od.sideErr') + ' · ' + t('od.sideErrD')} extra={<AlertAction k="state.retry" onClick={onSideRetry} />} /></div>
         : a ? <div className="odnx"><ActRow a={a} kicker={t('od.next') + (list.length > 1 ? ' · ' + fill(t('od.moreN'), { n: list.length - 1 }) : '')} />{actView ? <ViewAll href="#/activities" /> : null}</div>

@@ -61,11 +61,11 @@ export function CustFields({ c, customers, lt, partial = false, aum = false, sou
     return (
       <>
         <DetailItem label={t('det.risk')}>{v(riskLabel(c.risk, lang))}</DetailItem>
-        <DetailItem label={t('rk.score')}>{v(<span className="rw" style={{ flexWrap: 'nowrap' }}>{rs} <Meter v={rs} /></span>)}</DetailItem>
+        <DetailItem label={t('rk.score')} hint={t('dl.h.riskScore')}>{v(<span className="rw" style={{ flexWrap: 'nowrap' }}>{rs} <Meter v={rs} /></span>)}</DetailItem>
         <DetailItem label={t('rk.assess')}>{v(dfmt(k.assessed, lang))}</DetailItem>
         <DetailItem label={t('rk.valid')}>{v(<>{dfmt(k.valid, lang)}{k.valid < TODAY ? <> <Badge label={t('c3.exp')} {...badgeProps('fixed', 'c3.exp')} /></> : null}</>)}</DetailItem>
         <DetailItem label={t('c3.obj')}>{k.obj ? t('obj.' + k.obj) : notRec('c3.notRec')}</DetailItem>
-        <DetailItem label={t('c3.liq')}>{k.liq ? t('liq.' + k.liq) : notRec('c3.notRec')}</DetailItem>
+        <DetailItem label={t('c3.liq')} hint={t('dl.h.liq')}>{k.liq ? t('liq.' + k.liq) : notRec('c3.notRec')}</DetailItem>
         {source ? <DetailItem label={t('ex.f.acct')}>{k.acct}</DetailItem> : null}
       </>
     );
@@ -74,7 +74,7 @@ export function CustFields({ c, customers, lt, partial = false, aum = false, sou
     <>
       <DetailItem label="ID">{c.id}</DetailItem>
       <DetailItem label={t('det.seg')}>{v(c.seg)}</DetailItem>
-      {aum ? <DetailItem label={t('det.aum')}>{v(idr(c.aum, lang))}</DetailItem> : null}
+      {aum ? <DetailItem label={t('det.aum')} hint={t('dl.h.aum')}>{v(idr(c.aum, lang))}</DetailItem> : null}
       <DetailItem label={t('c360.age')}>{v(c.age)}</DetailItem>
       <DetailItem label={t('c360.since')}>{v(dfmt(c.since, lang))}</DetailItem>
       <DetailItem label={t('c360.tenure')}>{v(fill(t('det.tenv'), { n: c.ten }))}</DetailItem>

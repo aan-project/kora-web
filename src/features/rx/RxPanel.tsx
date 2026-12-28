@@ -130,8 +130,8 @@ function ScoreRow({ r }: { r: Rec }) {
 }
 function Facts({ r, extra, data }: { r: Rec; extra?: [string, ReactNode][]; data: RxData }) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
-  const rows: [string, ReactNode][] = [[t('rx.l.amount'), r.amt == null ? t('rx.amtNa') : <span className="fw6">{rpv(r.amt, lang)}</span>], [t('rx.k.est'), estShort(r, lang) || '—'], [t('rx.l.hz'), rxHorizon(r, data.opps, lang)], ...(extra || [])];
-  return <>{rows.map(([l, v], i) => <DetailItem key={i} label={l}>{v}</DetailItem>)}</>;
+  const rows: [string, ReactNode, string?][] = [[t('rx.l.amount'), r.amt == null ? t('rx.amtNa') : <span className="fw6">{rpv(r.amt, lang)}</span>], [t('rx.k.est'), estShort(r, lang) || '—', t('dl.h.rxEst')], [t('rx.l.hz'), rxHorizon(r, data.opps, lang), t('dl.h.rxHz')], ...(extra || [])];
+  return <>{rows.map(([l, v, h], i) => <DetailItem key={i} label={l} hint={h}>{v}</DetailItem>)}</>;
 }
 export interface RxDetailProps { o: Opportunity; R: RxResult; id: string; tab: string; data: RxData; sel?: RxSel; perms: RxPerms; onTab: (v: string) => void; onClose: () => void; onSelect?: (id: string) => void }
 /** Recommendation detail drawer (prototype rxDetailDrawer). */
