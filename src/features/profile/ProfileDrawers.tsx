@@ -65,6 +65,7 @@ export function PrefsDrawer({ onClose }: { onClose: () => void }) {
       <Alert intent="info" text={t('prefs.noteG')} />
       <SegmentedControl id="pf-fs" label={t('prefs.fs')} val={prefs.fs} onChange={(v) => setPref('fs', v as 'small' | 'regular' | 'large')} items={(['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)] as const)} full />
       <SegmentedControl id="pf-tbl" label={t('prefs.table')} val={prefs.table} onChange={(v) => setPref('table', v as 'sm' | 'md' | 'lg')} items={(['sm', 'md', 'lg'] as const).map((v) => [v, t('size.' + v)] as const)} full />
+      <SegmentedControl id="pf-pt" label={t('prefs.pt.t')} hint={t('prefs.pt.h')} val={prefs.pageTabs} onChange={(v) => setPref('pageTabs', v as 'off' | 'on')} items={(['off', 'on'] as const).map((v) => [v, t('prefs.pt.v.' + v)] as const)} full />
       {/* the links of the drawer (PP-01, PP-05) are a list of their own under the fields; the rows touch each other, no gap between them (owner revision 2026-11-17) */}
       <div className="prefs-links">
       <a className="li prefs-link" href="#" role="button" data-testid="prefs-rows-open" onClick={(e) => { e.preventDefault(); setRows(true); }}>

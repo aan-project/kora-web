@@ -5748,5 +5748,17 @@
   "dl.h.lot": "Jumlah saham dalam satu lot, satuan terkecil yang dapat diperdagangkan.",
   "dl.h.pe": "Harga saham dibagi laba per saham.",
   "dl.h.div": "Dividen setahun dibanding harga saham.",
-  "dl.h.wait": "Jumlah hari sejak polis mulai ketika klaim belum dibayarkan."
+  "dl.h.wait": "Jumlah hari sejak polis mulai ketika klaim belum dibayarkan.",
+ "prefs.pt.t": "Tab halaman",
+ "prefs.pt.h": "Setiap halaman yang dibuka tetap ada sebagai tab di atas, paling banyak 8; yang paling lama ditutup lebih dulu. Hanya tablet dan desktop.",
+ "prefs.pt.v.off": "Mati",
+ "prefs.pt.v.on": "Nyala",
+ "pt.aria": "Halaman terbuka",
+ "pt.close": "Tutup {n}",
+ "pt.menu": "Menu tab",
+ "pt.open": "Halaman terbuka ({n} dari 8)",
+ "pt.closeThis": "Tutup tab ini",
+ "pt.closeOthers": "Tutup tab lain",
+ "pt.closeAll": "Tutup semua tab",
+ "pt.unsaved": "belum disimpan"
 }

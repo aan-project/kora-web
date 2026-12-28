@@ -4,6 +4,7 @@
 //   vertical: the whole form as one page, the vertical Wizard is the rail in the right column above the card of actions, no Back and Next.
 // A flow whose steps are states of the page (the audience builder) gives its own `steps` and `cur`. A form of one group has no Wizard. Warns when the person leaves with unsaved changes (DR-06). Made of existing parts only (PageHeader, Wizard, Card, Dialog, SegmentedControl).
 import { useState, type ReactNode } from 'react';
+import { useReportDirty } from '../../lib/pageDirty';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { PageHeader } from '../../app/shell/PageHeader';
 import { Button } from '../../design-system/components/Button';
@@ -47,6 +48,7 @@ export interface FormShellProps {
 export const ftTips = (t: (k: string) => string, page: string, n: number): string[] => Array.from({ length: n }, (_, i) => t(`ft.${page}.${i + 1}`));
 
 export function FormShell({ title, sub, parents, crumb, layoutKey = 'form', defaultLayout, steps, cur = 0, dirty, onLeave, footer, cardTitle, groups, tips, activity, readiness, aside, children }: FormShellProps) {
+  useReportDirty(dirty);
   const { t } = usePrefs(), explicit = !!steps, multi = !explicit && !!groups && groups.length >= 2, stepped = explicit || multi;
   const log = useLogOptional(), [tool, setTool] = useState<'tips' | 'act' | 'rd' | null>(null);
   const [layout, setLayout] = useFormLayout(layoutKey, defaultLayout ?? (explicit ? 'h' : 'v')), [ask, setAsk] = useState(false), [sec, setSec] = useState(0), [step, setStep] = useState(0);

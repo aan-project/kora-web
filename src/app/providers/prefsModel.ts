@@ -13,6 +13,8 @@ export type TableSize = 'sm' | 'md' | 'lg';
 /** The Row summary of the list tables (rule RSM-01): Off (default) or the side panel that holds the details and the actions of the row that was clicked. */
 export const ROW_SUMMARY = ['off', 'panel'] as const;
 export type RowSummaryPref = (typeof ROW_SUMMARY)[number];
+/** The pages a person keeps open as tabs at the top of the screen (rule PT-01): Off (default) or On. */
+export type PageTabsPref = 'off' | 'on';
 /** The items of the panel of the shell and where each one is (rule PP-01, DS 2.71): the sidebar (default) or the toolbar at the top of the page. */
 export const PANEL_ITEMS = ['search', 'lang', 'theme', 'notif', 'qa', 'profile'] as const;
 export type PanelItem = (typeof PANEL_ITEMS)[number];
@@ -43,9 +45,9 @@ export const resolveCards = (raw: unknown): CardVariants => {
 };
 
 /** User overrides as stored (`ovr` in the prototype). Every field is optional. */
-export interface PrefOverrides { mode?: Mode; fs?: FontSizePref; lang?: Lang; sidebar?: SidebarPref; table?: TableSize; rowSummary?: RowSummaryPref; items?: Partial<Record<PanelItem, PanelPos>>; cards?: Partial<CardVariants>; [legacy: string]: unknown }
+export interface PrefOverrides { mode?: Mode; fs?: FontSizePref; lang?: Lang; sidebar?: SidebarPref; table?: TableSize; rowSummary?: RowSummaryPref; pageTabs?: PageTabsPref; items?: Partial<Record<PanelItem, PanelPos>>; cards?: Partial<CardVariants>; [legacy: string]: unknown }
 /** Effective preferences (`prefs` in the prototype). `mode` is never 'system' here and `sidebar` is never 'auto'. */
-export interface Prefs { mode: 'light' | 'dark'; fs: FontSizePref; lang: Lang; sidebar: 'expanded' | 'collapsed'; table: TableSize; rowSummary: RowSummaryPref; items: PanelItems; cards: CardVariants }
+export interface Prefs { mode: 'light' | 'dark'; fs: FontSizePref; lang: Lang; sidebar: 'expanded' | 'collapsed'; table: TableSize; rowSummary: RowSummaryPref; pageTabs: PageTabsPref; items: PanelItems; cards: CardVariants }
 
 export const DEF = { mode: 'light', fs: 'regular', lang: 'en', sidebar: 'expanded', table: 'md' } as const;
 
@@ -66,6 +68,7 @@ export function effPrefs(brand: Brand, ovr: PrefOverrides): Prefs {
   p.items = Object.fromEntries(PANEL_ITEMS.map((k) => [k, it[k] === 'toolbar' ? 'toolbar' : 'sidebar']));
   p.cards = resolveCards(ovr.cards);
   p.rowSummary = ovr.rowSummary === 'panel' ? 'panel' : 'off';
+  p.pageTabs = ovr.pageTabs === 'on' ? 'on' : 'off';
   return p as unknown as Prefs;
 }
 

@@ -7,6 +7,7 @@ import { Alert } from '../../design-system/components/Alert';
 import { Breadcrumb } from '../../design-system/components/Breadcrumb';
 import { Button } from '../../design-system/components/Button';
 import { Icon } from '../../design-system/components/Icon';
+import { WorkspaceTabs } from '../../design-system/components/WorkspaceTabs';
 import { SidebarToggle } from '../../design-system/components/SidebarToggle';
 import { StatCards, KPI } from '../../design-system/components/Widgets';
 import { HighlightText } from '../../design-system/components/HighlightText';
@@ -203,6 +204,17 @@ const STEP_VARIANTS: { v: 'chevron' | 'segment' | 'numbered' | 'icon' | 'status'
   { v: 'status', en: 'Status', id: 'Status', steps: ['Personal info', 'Social accounts', 'Payment info', 'Payment info'] },
 ];
 
+/** The live example of the workspace tabs: its links do not leave the page. */
+function WsDemo() {
+  const { t, prefs } = usePrefs(), en = prefs.lang === 'en';
+  const first = [{ key: 'home', href: '#/design', label: en ? 'Home' : 'Beranda', icon: 'home', pinned: true }, { key: 'a', href: '#/design', label: en ? 'Customers' : 'Nasabah', icon: 'groups' }, { key: 'b', href: '#/design', label: en ? 'New signal rule' : 'Aturan sinyal baru', icon: 'rule', dirty: true }];
+  const [list, setList] = useState(first);
+  return <div onClickCapture={(e) => { if ((e.target as Element).closest('a')) e.preventDefault(); }}>
+    <WorkspaceTabs items={list} active="a" onClose={(k) => setList((l) => l.filter((x) => x.key !== k))} onCloseOthers={() => setList(first.slice(0, 2))} onCloseAll={() => setList(first)}
+      text={{ aria: t('pt.aria'), close: (n) => t('pt.close').replace('{n}', n), menu: t('pt.menu'), open: t('pt.open').replace('{n}', String(list.length)), closeThis: t('pt.closeThis'), closeOthers: t('pt.closeOthers'), closeAll: t('pt.closeAll'), unsaved: t('pt.unsaved') }} />
+  </div>;
+}
+
 export function NavSection() {
   const B = useB();
   const { t } = usePrefs();
@@ -282,6 +294,12 @@ export function NavSection() {
       <DsApi rows={[
         ['SideNav({groups, cur, label, ns, aria, cls})', 'groups: [{label, items}] · item: {k, icon, label, href, badge, act, kids}', 'label Main · ns app · aria page', B('Renders the sidebar. A group with an empty label has no caption (Home). Items with kids become a toggle (button, aria-expanded) with a chevron; kids are level 2, their kids level 3 (deepest). The parent of the current page opens by itself and shows brand text; the user can still close it. Icons only on level 1.', 'Merender sidebar. Grup dengan label kosong tanpa caption (Beranda). Item dengan kids menjadi toggle (button, aria-expanded) dengan chevron; kids adalah level 2, kids-nya level 3 (terdalam). Induk halaman aktif terbuka sendiri dan berteks brand; pengguna tetap bisa menutupnya. Ikon hanya di level 1.')],
         ['navGroups()', '—', '—', B('Builds the app groups from the role menu (ROLES[role].nav) and NAVGRP; consecutive items of the same group share one caption.', 'Membentuk grup aplikasi dari menu role (ROLES[role].nav) dan NAVGRP; item berurutan dalam grup yang sama berbagi satu caption.')],
+      ]} />
+      <DsDemo label={B('Pages kept open', 'Halaman yang tetap terbuka') + ' · WorkspaceTabs'}>
+        <div style={sty('flex:1 1 100%;min-width:0')}><WsDemo /></div>
+      </DsDemo>
+      <DsApi rows={[
+        ['WorkspaceTabs({items, active, text, onClose, onCloseOthers, onCloseAll})', 'items: {key, href, label, icon?, pinned?, dirty?}[]', '—', B('The bar of the pages a person keeps open, on the white surface under the toolbar (rule PT-02). Each tab is a link; Home is pinned; 8 pages at most; a dot marks input that is not saved and closing that page asks first (PT-03). On with My preferences, Page tabs (PT-01); not on a phone. Different from Tabs, which switches views of one object.', 'Bar halaman yang tetap dibuka, di permukaan putih di bawah toolbar (aturan PT-02). Tiap tab adalah tautan; Home tetap ada; paling banyak 8 halaman; titik menandai isian yang belum disimpan dan menutup halaman itu bertanya dulu (PT-03). Dinyalakan di Preferensi saya, Tab halaman (PT-01); tidak di ponsel. Berbeda dari Tabs, yang mengganti tampilan satu objek.')],
       ]} />
       <DsDemo label={B('Collapse button', 'Tombol ciut') + ' · SidebarToggle'}>
         <div className="dsedge"><SidebarToggle collapsed={coll} label={t('hdr.sidebar')} onToggle={() => setColl((v) => !v)} /><span className="mut">{coll ? B('Collapsed: icons only', 'Diciutkan: hanya ikon') : B('Expanded', 'Diperluas')}</span></div>

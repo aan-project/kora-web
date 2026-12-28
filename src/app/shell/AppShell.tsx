@@ -10,6 +10,9 @@ import { Topbar, useMediaQuery } from './Topbar';
 import { UserMenu } from './UserMenu';
 import { SidebarSearch } from './SidebarSearch';
 import { UtilMore } from './UtilMore';
+import { WorkspaceTabs } from '../../design-system/components/WorkspaceTabs';
+import { useWorkspaceTabs } from './useWorkspaceTabs';
+import { Dialog } from '../../design-system/components/Modal';
 import { midText } from '../../features/shared/midText';
 import type { PanelItem } from '../providers/prefsModel';
 import { Logo, LogoMark, useLogo } from '../../design-system/components/Logo';
@@ -181,6 +184,8 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const qaItem = sc ? <button type="button" role="menuitem" className="btn b-transparent i-neutral s-md" data-testid="qa-open-hd" aria-label={t('qa.btn') + (sc.active.size ? ' (' + sc.active.size + ')' : '')} onClick={sc.openPanel}><Icon name="bug_report" />{t('qa.btn')}{sc.active.size ? <Chip label={sc.active.size > 9 ? '9+' : String(sc.active.size)} selected hidden /> : null}</button> : null;
   const utilAll: [PanelItem, ReactNode][] = [['lang', langNode], ['theme', themeNode], ['notif', notifNode], ['qa', qaNode]];
   const sbUtil = utilAll.filter(([k, n]) => !inTb(k) && n), vis = sbUtil.slice(0, 3), more = sbUtil.slice(3);   // more than three items: the first three stay, the rest are in the more menu (rule PP-02)
+  const tabsOn = prefs.pageTabs === 'on' && !phone;   // PT-01, PT-02: not on a phone
+  const ws = useWorkspaceTabs(page, role, tabsOn);
   const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} page={page} noteam={noteam} onSwitched={() => setDrawer(null)} onProfile={() => setDrawer('profile')} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
     onLogout={() => { veil.run('veil.out', () => { log?.write({ cat: 'auth', a: 'logout' }); signOut(); }); }} />;
   return (
@@ -213,6 +218,8 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
             <span className="grow" />
             {inTb('lang') ? langNode : null}{inTb('theme') ? themeNode : null}{inTb('notif') ? notifNode : null}{inTb('qa') ? qaNode : null}{inTb('profile') ? userMenu('top') : null}
           </header>) : null}
+        {tabsOn ? <WorkspaceTabs {...ws.props} /> : null}
+        {ws.ask ? <Dialog kind="warning" title={t('mf.leave.t')} text={t('mf.leave.d')} ok={{ label: t('mf.leave.b'), onClick: ws.ask.ok }} cancel={{ label: t('mf.stay'), onClick: ws.ask.cancel }} onClose={ws.ask.cancel} /> : null}
         <main className="ct">
           {roleNote !== null && (
             <Alert intent="warning" text={fill(t('role.invalid'), { v: roleNote })} onClose={clearRoleNote} />

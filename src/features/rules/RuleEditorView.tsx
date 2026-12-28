@@ -1,5 +1,6 @@
 // The Signal-rule editor page (prototype srHead() in edit mode, srEditPage() with srBuilder / srGroupHtml / srLeafHtml / srValueCtl / srFieldPanel / srLogicSummary / srTools and the node menu srNodePop).
 // Presentational: the editor state (SrEditorState) and the commands come in as props (RuleEditorPage supplies them).
+import { useReportDirty } from '../../lib/pageDirty';
 import { DotText } from '../../design-system/components/DotText';
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useActionMenu } from '../../design-system/components/popoverHost';
@@ -232,6 +233,7 @@ export function RuleEditorView(p: RuleEditorProps) {
     const down = (e: globalThis.MouseEvent) => { const n = e.target as Element | null; if (n && !n.closest('.sbfp, .sbfb, .fpop-fix')) A.onFieldOpen(fpId); };
     document.addEventListener('mousedown', down, true); return () => document.removeEventListener('mousedown', down, true);
   }, [fpId, A]);
+  useReportDirty(srDirty(S as any), true);   // PT-03: the tab of the editor shows that the draft is not saved; the editor asks by itself before it is left
   const R = srForm(S), isNew = !ex, E = srErr(R, S.full, S.id, rules, fx, typeof A.rc === 'object' ? A.rc.cat : undefined), F = srFindings(R, S.id, undefined, { rules, d, fx, lang, cat: typeof A.rc === 'object' ? A.rc.cat : undefined }), sh = S.touched;
   const ek = (k: string): string => (sh && (E as any)[k] ? (E as any)[k] : ''), et = (k: string): string => (ek(k) ? fill(t(ek(k)), { n: ({ name: 80, why: 200, obj: 200, note: 500 } as Record<string, number>)[k] ?? '' }) : '');
   const w = ex ? srWork(ex) : null, wChanged = S.wOn && RX_F.some((k) => Number(S.wv[k]) !== (p.weights as any)[k]), dirty = srDirty(S as any);
