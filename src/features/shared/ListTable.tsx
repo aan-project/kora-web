@@ -38,7 +38,7 @@ export interface ListTableProps<R> {
 }
 
 const cc = <R,>(c: LtCol<R>): string => [c.num ? 'num' : '', c.cls ?? ''].filter(Boolean).join(' ');
-const sizeOf = (v: string) => (['sm', 'md', 'lg'].includes(v) ? v : 'md');
+export const sizeOf = (v: string) => (['sm', 'md', 'lg'].includes(v) ? v : 'md');
 
 export function ListTable<R>({ id, rows, rowKey, first, cols, action, filters = [], minW = 720, rpp: rpp0 = 5, tools: toolsProp, summary, layer = '' }: ListTableProps<R>) {
   const { t, prefs } = usePrefs(), ts = sizeOf(prefs.table), size = 'md';

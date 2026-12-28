@@ -16,6 +16,7 @@ import { moneyCompact } from '../products/format';
 import type { Product } from '../../domain/rx/catalog.ts';
 import { pName } from '../../domain/rx/catalog.ts';
 import { fill } from '../../i18n/fill.ts';
+import { sizeOf } from '../shared/ListTable';
 import { Fld } from '../shared/Fld';
 
 export interface RcActions {
@@ -90,12 +91,12 @@ export function RcSection({ rc, E, sh, R }: { rc: RcBlock | null | undefined; E:
         body={<>
           <p className="mut">{t('rc.d')}</p>{whole ? <span className="hlp">{whole}</span> : null}
           {items.length ? (
-            <div className="tw t-md"><table style={{ minWidth: 1040 }}>
-              <thead><tr><th>#</th><th>{t('rc.cls')}</th><th>{t('rc.prod')}</th><th>{t('rc.sum.ch')}</th><th>{t('rc.amt')}</th><th className="num">{t('rc.pct')}</th><th className="num">{t('rc.colFixed')}</th><th className="num">{t('rc.min')}</th><th className="num">{t('rc.max')}</th><th>{t('rc.tp')}</th><th><span className="sr-only">{t('tbl.action')}</span></th></tr></thead>
+            <div className={`tw t-${sizeOf(prefs.table)}`}><table className="dtbl nosel" style={{ minWidth: 1040 }}>
+              <thead><tr><th>#</th><th className="fl f2">{t('rc.cls')}</th><th>{t('rc.prod')}</th><th>{t('rc.sum.ch')}</th><th>{t('rc.amt')}</th><th className="num">{t('rc.pct')}</th><th className="num">{t('rc.colFixed')}</th><th className="num">{t('rc.min')}</th><th className="num">{t('rc.max')}</th><th>{t('rc.tp')}</th><th><span className="sr-only">{t('tbl.action')}</span></th></tr></thead>
               <tbody>{items.map((it, i) => (
                 <tr key={it.id + i} data-rc-item={i}>
                   <td>{i + 1}</td>
-                  <td>{clsName(it)}{errs(i) ? <span className="hlp"><br />{errs(i)}</span> : null}</td>
+                  <td className="fl f2">{clsName(it)}{errs(i) ? <span className="hlp"><br />{errs(i)}</span> : null}</td>
                   <td>{prodName(it)}</td>
                   <td>{it.ch.map((c, j) => (j + 1) + '. ' + t('ch.' + c)).join(' › ')}</td>
                   <td>{it.amt ? t('rc.basis.' + it.amt.basis) : t('rc.sum.none')}</td>
