@@ -172,3 +172,17 @@ for (const vp of VPS) for (const theme of THEMES) {
     expect(errors.get(page)).toEqual([]);
   });
 }
+
+for (const vp of VPS) for (const theme of THEMES) {
+  test(`[CD-34] adm ${vp.width} ${theme}: the text of the candidates card sits 16px under its header and its table has the box of the DS table`, async ({ context }) => {
+    const page = await newPage(context, 'adm', vp, theme);
+    await editor(page); await addBlock(page);
+    const m = await page.locator('#rcsec').evaluate((el) => {
+      const head = el.querySelector('.ch')!.getBoundingClientRect(), text = el.querySelector('.cb p')!.getBoundingClientRect(), tw = getComputedStyle(el.querySelector('.tw')!);
+      return { gap: Math.round(text.top - head.bottom), border: tw.borderTopWidth, radius: tw.borderTopLeftRadius, first: getComputedStyle(el.querySelector('tbody td.fl')!).position, cls: el.querySelector('table')!.className };
+    });
+    expect(m.gap).toBe(16); expect(m.border).toBe('1px'); expect(m.radius).toBe('8px');
+    expect(m.cls).toContain('dtbl'); if (vp.width > 390) expect(m.first).toBe('sticky');   // the asset class column is frozen (TB-01; released on a phone)
+    await noOverflow(page); expect(errors.get(page)).toEqual([]);
+  });
+}
