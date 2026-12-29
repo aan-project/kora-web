@@ -211,3 +211,6 @@ Pengalih peran demo dihapus (komponen `RoleSwitcher`, golden `role-switcher.json
 
 ## 2026-12-29 DS 2.216.0 (PP-10, PP-11)
 Drawer My preferences diubah atas keputusan owner; `75-pref-rows.css` ditambahkan dan hash css-source diperbarui; `effPrefs` menerima tema perangkat untuk pilihan Auto.
+
+## 2026-12-29 DS 2.217.0 (PU-01)
+`76-popup-gradient.css` ditambahkan dan hash css-source diperbarui; gradasi hanya `background-image`, warna latar tiap popup tetap.

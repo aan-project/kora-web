@@ -28,6 +28,9 @@ describe('recording of rules (RG)', () => {
     expect(existsSync('docs/design-system/skill-sync.md')).toBe(true);
     const s = readFileSync('docs/design-system/skill-sync.md', 'utf8'); for (const w of ['rules-coverage.mjs', 'triage', 'rules_conflicts.mjs', 'compare-ds.mjs', 'RG-02', 'RG-04']) expect(s, w).toContain(w);
   });
+  it('[MK-01] the working rules say: a change of look is shown as a JPG mockup first, built after the owner chose', () => {
+    expect(readFileSync('CLAUDE.md', 'utf8')).toContain('(rule MK-01)');
+  });
   it('[RG-04] a decision the agent made by itself waits in the Konflik section until the owner confirms it; a confirmed one is active and has a test', () => {
     const k = section('Konflik'); const pending = rows.filter((r) => r.status === 'perlu keputusan owner');
     for (const r of pending) expect(k, r.id).toContain(`| ${r.id} |`);
