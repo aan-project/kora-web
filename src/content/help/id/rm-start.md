@@ -5,22 +5,22 @@ roles: [rm]
 topic: start
 order: 10
 related: [rm-opportunities, help-glossary-kora]
-checked: 2.214.0
+checked: 2.215.0
 ---
 Kora menunjukkan nasabah mana yang perlu Anda hubungi dan apa yang ditawarkan. Mulailah dari **Home**: di sana tertera apa yang perlu Anda perhatikan hari ini.
 
 ## Menu Anda
-- **Opportunities**: nasabah yang dipilih sebuah signal rule untuk Anda, dengan rekomendasi tindakan.
-- **Customers**: nasabah Anda dan detailnya.
+- **Peluang**: nasabah yang dipilih sebuah aturan sinyal untuk Anda, dengan rekomendasi tindakan.
+- **Nasabah**: nasabah Anda dan detailnya.
 - **Tugas Saya**: panggilan dan pertemuan yang Anda rencanakan, dan tempat mencatat hasilnya.
-- **Signal rules**: aturan yang menemukan opportunity. Anda dapat mengusulkan aturan.
+- **Aturan sinyal**: aturan yang menemukan peluang. Anda dapat mengusulkan aturan.
 - **Products & rates**: produk yang dapat Anda tawarkan. Anda dapat membacanya; rate dan fee tidak dapat Anda ubah.
 - **Analytics** dan **Reports**: bagaimana pekerjaan Anda berjalan. AUM dan pendapatan Anda ada di tabel tim (pendapatan berupa perkiraan dari biaya produk, di samping angka bank dan persentase yang lewat Kora).
 
 ## Urutan yang biasa
-1. Ambil sebuah opportunity.
+1. Ambil sebuah peluang.
 2. Hubungi nasabah.
 3. Catat hasilnya di tugas.
 4. Bila nasabah setuju, Kora mengirim permintaan eksekusi.
 
-Mulailah dengan [Opportunities](help:rm-opportunities).
+Mulailah dengan [Peluang](help:rm-opportunities).

@@ -1,5 +1,5 @@
 // Signed-in shell (prototype shellView/SideNav/mobileNav/restrictedView/roleNoteView/tipCard). Since DS 1.58 there is no topbar: the sidebar footer holds quick access, language, theme
-// and the user menu (profile, preferences, activity history, demo role switcher, sign out); brand logos come from Branding (Logo components).
+// and the user menu (profile, preferences, activity history, sign out); brand logos come from Branding (Logo components).
 // Prototype demonstration only: NOT production access control.
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -96,7 +96,7 @@ function MobileNav({ role, cur, open, setOpen }: { role: RoleKey; cur: string; o
       {open && <div className="scrim mscrim" aria-hidden="true" onClick={() => setOpen(false)} />}
       <nav className="bn" aria-label={t('nav.mobile')}>
         {top.map(link)}
-        {/* always shown: on a phone the off-canvas sidebar is the only place for the footer (language, theme, user menu, role switcher, sign out), also for roles with 2 menu entries */}
+        {/* always shown: on a phone the off-canvas sidebar is the only place for the footer (language, theme, user menu, sign out), also for roles with 2 menu entries */}
         <button type="button" aria-expanded={open} className={more.some(([k]) => k === cur) ? 'on' : ''} onClick={() => setOpen(!open)}>
           <Icon name={open ? 'close' : 'menu'} /><span>{t('nav.more')}</span>
         </button>
@@ -186,7 +186,7 @@ export function AppShell({ page, children }: { page: PageInfo; children: ReactNo
   const sbUtil = utilAll.filter(([k, n]) => !inTb(k) && n), vis = sbUtil.slice(0, 3), more = sbUtil.slice(3);   // more than three items: the first three stay, the rest are in the more menu (rule PP-02)
   const tabsOn = prefs.pageTabs === 'on' && !phone;   // PT-01, PT-02: not on a phone
   const ws = useWorkspaceTabs(page, role, tabsOn);
-  const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} page={page} noteam={noteam} onSwitched={() => setDrawer(null)} onProfile={() => setDrawer('profile')} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
+  const userMenu = (v: 'side' | 'top') => <UserMenu variant={v} noteam={noteam} onProfile={() => setDrawer('profile')} onPrefs={() => setDrawer('prefs')} onMyLog={() => navigate('/mylog')}
     onLogout={() => { veil.run('veil.out', () => { log?.write({ cat: 'auth', a: 'logout' }); signOut(); }); }} />;
   return (
     <div className={`shell${coll ? ' coll' : ''}${still && coll ? ' nohov' : ''}${mnav ? ' mnav' : ''}`}>

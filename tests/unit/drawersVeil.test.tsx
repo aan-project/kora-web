@@ -62,13 +62,6 @@ describe('profile stats and preferences drawer', () => {
     expect(sessionStorage.getItem('kora.react.role')).toBeNull();
     expect(screen.getByTestId('login-title')).toBeTruthy();
   });
-  it('role change closes an open drawer', () => {
-    signIn('rm', 'Andi Wijaya'); render(<Shell at="/home" />);
-    fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('prefs-open'));   // an open drawer (preferences)
-    expect(screen.getByRole('dialog')).toBeTruthy();
-    fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('role-sup'));
-    expect(screen.queryByRole('dialog')).toBeNull();
-  });
 });
 
 function Probe({ log }: { log: string[] }) {

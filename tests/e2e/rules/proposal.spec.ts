@@ -64,11 +64,11 @@ test('[AR-05] adm 1440 light: the Administrator publishes a rule of their own fr
 });
 
 for (const [vp, theme] of [[D, 'light'], [M, 'dark']] as const) {
-  test(`[RL-01] ${vp.width} ${theme}: the Approver and Auditor are not roles: a stored role apr or aud is RM, the role switcher has three options`, async ({ context }) => {
+  test(`[RL-01] ${vp.width} ${theme}: the Approver and Auditor are not roles: a stored role apr or aud is RM, no role switcher offers them (SB-14)`, async ({ context }) => {
     for (const raw of ['"apr"', '"aud"']) {
       const page = await newPage(context, 'rm', vp, theme, raw); await page.goto('/#/home'); await expect(page.getByTestId('route')).toBeVisible({ timeout: 20000 });
       if (vp.width <= 640) await page.locator('nav.bn').getByRole('button', { name: 'More' }).click();
-      await page.getByTestId('user').click(); await expect(page.getByRole('menuitemradio')).toHaveCount(3); await expect(page.getByTestId('role-rm')).toHaveAttribute('aria-checked', 'true');
+      await page.getByTestId('user').click(); await expect(page.getByTestId('logout')).toBeVisible(); await expect(page.getByRole('menuitemradio')).toHaveCount(0);
       for (const k of ['apr', 'aud']) await expect(page.getByTestId('role-' + k)).toHaveCount(0);
       expect(JSON.parse((await page.evaluate(() => sessionStorage.getItem('kora.react.role')))!)).toBe('rm');   // an unknown stored role is read as RM and written back as rm
       await noOverflow(page); expect(errors.get(page)).toEqual([]);

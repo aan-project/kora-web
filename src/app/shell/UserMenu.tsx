@@ -1,5 +1,5 @@
 // The user button of the sidebar footer and the dropdown it opens (DS 1.58, docs/design-system/sidebar-mockup.html): header (opens the profile drawer) with the three role stats (same as the drawer), My preferences / Activity history,
-// the demo role switcher, Sign out. Replaces the topbar's user button and role switcher. Prototype demonstration only: the role switcher is NOT production access control.
+// Sign out. Replaces the topbar's user button. There is no role switcher: to work in another role the person signs out and in again (rule SB-14).
 import { Avatar } from '../../design-system/components/Avatar';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../../design-system/components/Icon';
@@ -11,27 +11,24 @@ import { roleHas } from '../../domain/roles/access';
 import { profileNav } from '../../domain/roles/nav';
 import { usePrefs } from '../providers/PrefsProvider';
 import { useSession } from '../providers/SessionProvider';
-import type { PageInfo } from '../routing/RouteGate';
 import { ProfStatsBlock } from '../../features/profile/ProfStatsView';
-import { RoleMenu, useRoleSwitch } from './RoleSwitcher';
 
 export interface UserMenuProps {
-  page: PageInfo; onSwitched: () => void; onProfile: () => void; onPrefs: () => void; onMyLog: () => void; onLogout: () => void; noteam?: boolean;
+  onProfile: () => void; onPrefs: () => void; onMyLog: () => void; onLogout: () => void; noteam?: boolean;
   /** `top`: the avatar of the topbar of a tablet or a phone (rule SB-33); the menu opens under it. Default: the button of the sidebar footer. */
   variant?: 'side' | 'top';
 }
 
-export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogout, noteam, variant = 'side' }: UserMenuProps) {
+export function UserMenu({ onProfile, onPrefs, onMyLog, onLogout, noteam, variant = 'side' }: UserMenuProps) {
   const { t, prefs } = usePrefs(), lang = prefs.lang;
   const { sess, role } = useSession();
   const [open, setOpen] = useState(false);
   const [left, setLeft] = useState(0);
   const btn = useRef<HTMLButtonElement>(null), pop = useRef<HTMLDivElement>(null);
-  const rs = useRoleSwitch({ page, onSwitched, setOpen });
   const top = variant === 'top', name = sess?.name ?? '';
   const viewer = useViewer();
   const certs = role === 'rm' ? certItems(viewer.name, lang).filter((c) => c.valid) : [];   // the active certifications of an RM (owner decision 2026-11-24); the other roles hold none
-  const close = () => { setOpen(false); rs.clearErr(); };
+  const close = () => setOpen(false);
   const toggle = () => {
     if (open) { close(); return; }
     const sb = btn.current?.closest('.sb') as HTMLElement | null;
@@ -49,7 +46,7 @@ export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogo
   const item = 'btn b-transparent i-neutral s-md';
   return (
     <div className="rel">
-      <button ref={btn} className={`user${top ? ' user-top' : ''}${open ? ' open' : ''}${rs.cfg ? ' warn' : ''}`} type="button" data-testid={top ? 'topbar-user' : 'user'} aria-haspopup="menu" aria-expanded={open} aria-label={t('hdr.user')} title={name} onClick={toggle}>
+      <button ref={btn} className={`user${top ? ' user-top' : ''}${open ? ' open' : ''}`} type="button" data-testid={top ? 'topbar-user' : 'user'} aria-haspopup="menu" aria-expanded={open} aria-label={t('hdr.user')} title={name} onClick={toggle}>
         <Avatar name={name} variant="picture" cls="av" />
         <span className="uname"><span className="fw6">{name}</span><span className="sub">{t('role.' + role + '.name')}</span></span>
         <Icon name="chevron_right" />
@@ -70,8 +67,6 @@ export function UserMenu({ page, onSwitched, onProfile, onPrefs, onMyLog, onLogo
             {profileNav(role).map(([k, icon, label, href]) => <a key={k} className={item} role="menuitem" href={href} data-testid={'user-' + k} onClick={close}><Icon name={icon} />{t(label)}</a>)}
             <hr />
             <button type="button" className={`${item} danger`} role="menuitem" data-testid="logout" onClick={act(onLogout)}><Icon name="logout" />{t('hdr.logout')}</button>
-            <hr />
-            <RoleMenu role={rs.role} cfg={rs.cfg} busy={rs.busy} errTo={rs.errTo} onPick={rs.pick} onRetry={rs.retry} />
           </div>
         </>
       )}

@@ -36,11 +36,12 @@ describe('shell and sidebar', () => {
   it('[SB-13] no divider between groups when expanded (12px gap); the divider shows when collapsed', () => {
     expect(css).toContain('.ng+.ng{margin-top:12px}'); expect(has('.coll .ng+.ng', 'border-top:1px solid var(--color-border-neutral-subtle)')).toBe(true);
   });
-  it('[SB-14] the demo role switcher is in the avatar menu (three roles; Marketing was removed on 2026-11-20) and nowhere else in the shell', () => {
+  it('[SB-14] there is no role switcher: the avatar menu ends with Sign out, and nowhere else in the shell can the role change (owner 2026-12-28)', () => {
     signIn('rm'); render(<Shell at="/home" />);
-    expect(document.querySelector('.ropt')).toBeNull(); fireEvent.click(screen.getByTestId('user'));
-    const m = screen.getByRole('menu', { name: 'User menu' }); expect(within(m).getAllByRole('menuitemradio')).toHaveLength(3); expect(document.querySelectorAll('.ropt').length).toBe(3);
-    expect(document.querySelectorAll('.upop .ropt').length).toBe(3);
+    fireEvent.click(screen.getByTestId('user'));
+    const m = screen.getByRole('menu', { name: 'User menu' }); expect(within(m).queryAllByRole('menuitemradio')).toHaveLength(0);
+    expect(document.querySelector('.ropt')).toBeNull(); expect(m.textContent).not.toMatch(/switch demo role/i);
+    expect(m.lastElementChild!.getAttribute('data-testid')).toBe('logout');
   });
   it('[SB-15] menu items are grouped under caption headings, Home stands alone; the groups per role', () => {
     const key = (r: string) => navGroups(r as never).map((g) => g.key);
@@ -63,12 +64,12 @@ describe('shell and sidebar', () => {
 
 describe('avatar menu', () => {
   const open = () => { signIn('rm'); render(<Shell at="/home" />); fireEvent.click(screen.getByTestId('user')); return screen.getByRole('menu', { name: 'User menu' }); };
-  it('[AV-01] [NV-13] order: header with the three stats, My profile (AV-06), My preferences, Activity history, divider, Help Center, divider, Sign out, divider, role switcher', () => {
+  it('[AV-01] [NV-13] order: header with the three stats, My profile (AV-06), My preferences, Activity history, divider, Help Center, divider, Sign out', () => {
     const m = open(); const kids = Array.from(m.children);
     expect(kids[0]!.classList.contains('uhb')).toBe(true);
     expect(kids.slice(1, 4).map((c) => c.getAttribute('data-testid'))).toEqual(['profile-open', 'prefs-open', 'mylog']);
-    expect(kids[4]!.tagName).toBe('HR'); expect(kids[5]!.getAttribute('data-testid')).toBe('user-help'); expect(kids[6]!.tagName).toBe('HR'); expect(kids[7]!.getAttribute('data-testid')).toBe('logout'); expect(kids[8]!.tagName).toBe('HR'); expect(kids[9]!.classList.contains('rh')).toBe(true);
-    expect(m.querySelectorAll('hr').length).toBe(3);
+    expect(kids[4]!.tagName).toBe('HR'); expect(kids[5]!.getAttribute('data-testid')).toBe('user-help'); expect(kids[6]!.tagName).toBe('HR'); expect(kids[7]!.getAttribute('data-testid')).toBe('logout'); expect(kids.length).toBe(8);
+    expect(m.querySelectorAll('hr').length).toBe(2);
   });
   it('[AV-02] the header (avatar, name, email, three stats) is a static block: no button, role, tabindex, chevron or handler, and no Profile entry exists', () => {
     const m = open(); const h = within(m).getByTestId('user-head');

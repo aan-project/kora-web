@@ -32,7 +32,6 @@ const signIn = (role: string, name = 'Andi Wijaya') => {
   sessionStorage.setItem('kora.react.sess', JSON.stringify({ name, role: 'x', email: 'andi.wijaya@kora-demo.id' }));
   sessionStorage.setItem('kora.react.role', JSON.stringify(role));
 };
-const labels = () => Array.from(document.querySelectorAll('aside.sb nav.nav a.nvi .lbl')).map((e) => e.textContent);
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 afterEach(() => cleanup());
 
@@ -62,27 +61,25 @@ describe('no topbar; the footer of the sidebar holds the global actions', () => 
 });
 
 describe('user menu', () => {
-  it('opens to the right of the sidebar and lists header with the 3 stats, My profile (AV-06), My preferences, Activity history, the 4 roles and Sign out', () => {
+  it('opens to the right of the sidebar and lists header with the 3 stats, My profile (AV-06), My preferences, Activity history and Sign out, with no role switcher (SB-14)', () => {
     signIn('rm'); render(<Shell at="/home" />);
     expect(screen.queryByRole('menu', { name: 'User menu' })).toBeNull();
     fireEvent.click(screen.getByTestId('user'));
     const m = screen.getByRole('menu', { name: 'User menu' });
     expect(m.className).toContain('upop'); expect(screen.getByTestId('user').getAttribute('aria-expanded')).toBe('true');
     expect(m.querySelector('.uh')!.textContent).toContain('Andi Wijaya'); expect(m.querySelector('.uh')!.textContent).toContain('andi.wijaya@kora-demo.id');
-    expect(m.querySelectorAll('hr').length).toBe(3);   // Activity history | Help Center | Sign out | role switcher (NV-13)
+    expect(m.querySelectorAll('hr').length).toBe(2);   // Activity history | Help Center | Sign out (NV-13)
     for (const id of ['profile-open', 'prefs-open', 'mylog', 'logout']) expect(within(m).getByTestId(id)).toBeTruthy();
     expect(within(m).queryByText(/^Profile$/)).toBeNull();   // the entry is called My profile (AV-06, owner 2026-11-26), and the header is not a button
     expect(Array.from(m.children).map((c) => c.className || c.tagName).slice(0, 8)).toEqual(['uhb', 'btn b-transparent i-neutral s-md', 'btn b-transparent i-neutral s-md', 'btn b-transparent i-neutral s-md', 'HR', 'btn b-transparent i-neutral s-md', 'HR', 'btn b-transparent i-neutral s-md danger']);   // NV-13: the divider, Help Center, the divider, Sign out come after the history   // header+stats, My preferences (directly, no divider), Activity history, divider, Sign out
     const head = within(m).getByTestId('user-head');
     expect(head.tagName).toBe('DIV'); expect(head.getAttribute('role')).toBeNull(); expect(head.getAttribute('tabindex')).toBeNull(); expect(head.querySelector('.uh .ic')).toBeNull(); expect(head.querySelectorAll('.pfst .pfs').length).toBe(3);
     expect(within(m).queryByTestId('user-profile')).toBeNull(); expect(within(m).queryByRole('button', { name: 'Profile' })).toBeNull(); expect(within(m).queryByRole('menuitem', { name: 'Profile' })).toBeNull();
-    const kids = Array.from(m.children); const iLog = kids.indexOf(within(m).getByTestId('logout')); expect(kids[iLog - 1].tagName).toBe('HR'); expect(kids[iLog + 1].tagName).toBe('HR'); expect(kids[iLog + 2].classList.contains('rh')).toBe(true);   // Sign out sits between two dividers, then the role switcher
+    const kids = Array.from(m.children); const iLog = kids.indexOf(within(m).getByTestId('logout')); expect(kids[iLog - 1].tagName).toBe('HR'); expect(iLog).toBe(kids.length - 1);   // Sign out is last, after a divider
     expect(m.querySelectorAll('.pfst .pfs').length).toBe(3);
     const text = (id: string) => within(m).getByTestId(id).textContent!.replace(/^[a-z_]+(?=[A-Z])/, ''); // the icon name comes first
     expect(text('prefs-open')).toBe('My preferences');
     expect(text('mylog')).toBe('Activity history'); expect(text('logout')).toBe('Sign out');
-    expect(ROLE_KEYS.every((k) => within(m).getByTestId('role-' + k))).toBe(true); expect(within(m).getAllByRole('menuitemradio')).toHaveLength(3);   // six until 2026-10-30 (RL-01), four until 2026-11-20 (Marketing removed)
-    expect(m.querySelector('.rh')!.textContent).toContain('Switch demo role');
     expect(within(m).getByTestId('logout').className).toContain('danger');
   });
   it('Escape and a click outside close it', () => {
@@ -124,14 +121,6 @@ describe('user menu', () => {
       const fromMenu = Array.from(screen.getByRole('menu', { name: 'User menu' }).querySelectorAll('.pfs')).map((e) => e.textContent);
       expect(fromMenu, role).toHaveLength(3); expect(fromMenu.every((x) => !!x && x.length > 1), role).toBe(true);
     }
-  });
-  it('choosing a role closes the menu and changes the navigation', () => {
-    signIn('rm'); render(<Shell at="/home" />);
-    expect(labels()).toContain('Opportunities');
-    fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('role-adm'));   // was the Approver (removed 2026-10-30, RL-01)
-    expect(screen.queryByRole('menu', { name: 'User menu' })).toBeNull();
-    expect(labels()).toContain('Home'); expect(labels()).not.toContain('Opportunities');
-    expect(screen.getByTestId('user').querySelector('.uname .sub')!.textContent).toBe('Admin');
   });
 });
 

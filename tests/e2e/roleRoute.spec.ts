@@ -60,8 +60,8 @@ for (const [user, name, role] of LG_ACCTS) {
     expect(JSON.parse(stored.sess!).name).toBe(name);
     expect(stored.proto).toEqual([]);
     await expect(page.getByTestId('user')).toContainText(name);              // the sidebar footer shows the signed-in user
-    await openUserMenu(page);                                                  // the role switcher is in the user menu
-    await expect(page.getByTestId('role-' + role)).toHaveAttribute('aria-checked', 'true');
+    await openUserMenu(page);
+    await expect(page.getByRole('menuitemradio')).toHaveCount(0);            // no role switcher (SB-14): the role is the one of the account
   });
 }
 

@@ -1,13 +1,13 @@
 ---
 id: rm-opportunities
-title: Opportunities: arti dan cara memilih
+title: Peluang: arti dan cara memilih
 roles: [rm]
 topic: flow
 order: 20
 related: [rm-take-action, help-glossary-kora]
-checked: 2.214.0
+checked: 2.215.0
 ---
-**Opportunity** adalah alasan untuk menghubungi nasabah, ditemukan oleh sebuah signal rule. Buka **Opportunities** untuk melihat milik Anda.
+**Peluang** adalah alasan untuk menghubungi nasabah, ditemukan oleh sebuah aturan sinyal. Buka **Peluang** untuk melihat milik Anda.
 
 ## Status
 | Status | Arti |
@@ -20,7 +20,7 @@ checked: 2.214.0
 | Expired | Waktunya habis. |
 
 ## Prioritas
-Setiap opportunity punya prioritas: High, Medium, atau Low. Kerjakan yang High lebih dulu.
+Setiap peluang punya prioritas: High, Medium, atau Low. Kerjakan yang High lebih dulu.
 
 ## Buka satu
-Detailnya menampilkan nasabah, alasan rule cocok, dan rekomendasi beserta skornya. Pilih satu rekomendasi, lalu pakai **Take Action** ([artikel berikutnya](help:rm-take-action)).
+Detailnya menampilkan nasabah, alasan aturan cocok, dan rekomendasi beserta skornya. Pilih satu rekomendasi, lalu pakai **Take Action** ([artikel berikutnya](help:rm-take-action)).
