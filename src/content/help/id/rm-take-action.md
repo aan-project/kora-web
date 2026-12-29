@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.215.1
+checked: 2.216.0
 ---
 **Take Action** mengubah sebuah peluang menjadi kontak yang terencana.
 

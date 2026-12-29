@@ -8,9 +8,10 @@ describe('effPrefs (prototype section 1)', () => {
     expect(effPrefs(BDEF, {})).toEqual({ mode: 'light', fs: 'regular', lang: 'en', sidebar: 'expanded', table: 'md', items: ALL_SIDEBAR, cards: CARD_DEFAULTS, rowSummary: 'off', pageTabs: 'off' });
     expect(effPrefs({ ...BDEF, defaultMode: 'dark', defaultLang: 'id' }, {})).toMatchObject({ mode: 'dark', lang: 'id' });
   });
-  it("user overrides win; 'system' becomes the brand default; sidebar 'auto' becomes 'expanded'", () => {
+  it("user overrides win; 'system' follows the device (PP-11); sidebar 'auto' becomes 'expanded'", () => {
     expect(effPrefs(BDEF, { mode: 'dark', lang: 'id', fs: 'large', table: 'lg', sidebar: 'collapsed' })).toEqual({ mode: 'dark', fs: 'large', lang: 'id', sidebar: 'collapsed', table: 'lg', items: ALL_SIDEBAR, cards: CARD_DEFAULTS, rowSummary: 'off', pageTabs: 'off' });   // 2.120: the looks of the number cards (PP-05)
-    expect(effPrefs({ ...BDEF, defaultMode: 'dark' }, { mode: 'system' }).mode).toBe('dark');
+    expect(effPrefs({ ...BDEF, defaultMode: 'dark' }, { mode: 'system' }).mode).toBe('light');   // PP-11: Auto follows the device, not the brand
+    expect(effPrefs(BDEF, { mode: 'system' }, true).mode).toBe('dark');
     expect(effPrefs(BDEF, { sidebar: 'auto' }).sidebar).toBe('expanded');
   });
 });

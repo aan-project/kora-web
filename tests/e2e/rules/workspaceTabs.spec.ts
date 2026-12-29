@@ -13,13 +13,13 @@ const go = async (page: Page, hash: string) => { await page.evaluate((h) => { lo
 const bar = (page: Page) => page.getByTestId('workspace-tabs');
 const links = (page: Page) => bar(page).locator('.wst-a .wst-t');
 
-test('[PT-01] My preferences has Page tabs as Off / On without a drop-down, Off by default', async ({ page }) => {
+test('[PT-01] My preferences has Page tabs as a switch, Off by default', async ({ page }) => {
   await open(page, false);
   await expect(bar(page)).toHaveCount(0);
   await page.getByTestId('user').click(); await page.getByRole('menuitem', { name: 'My preferences' }).click();
-  const g = page.locator('#pf-pt'); await expect(g).toHaveAttribute('role', 'radiogroup');
-  await expect(g.getByRole('radio', { name: 'Off' })).toBeChecked();
-  await g.getByRole('radio', { name: 'On' }).click();
+  const g = page.getByRole('switch', { name: 'Page tabs' });
+  await expect(g).not.toBeChecked();
+  await page.locator('label.swi[for=pf-pt]').click();
   await expect(bar(page)).toBeVisible();
 });
 

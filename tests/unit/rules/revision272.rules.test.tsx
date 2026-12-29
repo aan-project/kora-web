@@ -27,9 +27,9 @@ describe('DS 2.72', () => {
   it('[SQ-02] the results popover is large: 520px wide, titles and sentences in the body sizes', () => {
     const css = allCss(); expect(css).toMatch(/\.pop\.upop\.gs-p\{[^}]*width:520px/); expect(css).toMatch(/\.gs-i \.t\{font-size:var\(--fs-md\)\}/); expect(css).toMatch(/\.gs-i \.mut\{[^}]*font-size:var\(--fs-sm\)/);
   });
-  it('[PP-04] My Preferences: font size and table size are segmented choices (SegmentedControl), there is no sidebar setting and no language, and the panel items are a link to a second drawer', () => {
+  it('[PP-04] My Preferences: font size and table size are drop-downs, there is no sidebar setting, and the panel items are a row that opens a second drawer', () => {
     const s = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8');
-    expect(s).toContain('id="pf-fs"'); expect(s).toContain('id="pf-tbl"'); expect(s).not.toContain("t('prefs.sidebar')"); expect(s).not.toContain("t('prefs.lang')"); expect(s).toContain('data-testid="prefs-panel-open"'); expect(s).toContain('<PanelItemsDrawer');
+    expect(s).toContain("pick('pf-fs'"); expect(s).toContain("pick('pf-tbl'"); expect(s).not.toContain("t('prefs.sidebar')"); expect(s).toContain('testId="prefs-panel-open"');
     expect(s).not.toContain('function Seg<');
   });
   it('[SB-35] the sidebar example of the Design page matches the real sidebar: labels through midText, a count chip, a long label', () => {

@@ -50,8 +50,11 @@ describe('buttons', () => {
     const prefs = src('src/features/profile/ProfileDrawers.tsx'); expect(prefs).toMatch(/b-transparent i-neutral s-md" data-testid="prefs-reset"/); expect(prefs).toMatch(/b-fill i-brand s-md" data-testid="prefs-done"/);
   });
   it('[BT-02] the execution button says "Apply", never "Done" (preferences, table and field panels), in English and Indonesian', () => {
-    for (const k of ['prefs.done', 'tbl.done', 'ff.apply']) { expect(en[k], k).toBe('Apply'); expect(id[k], k).not.toBe('Done'); }
+    for (const k of ['tbl.done', 'ff.apply']) { expect(en[k], k).toBe('Apply'); expect(id[k], k).not.toBe('Done'); }
     expect(Object.entries(en).filter(([k, v]) => v === 'Done' && !k.startsWith('md.')).map(([k]) => k)).toEqual([]);
+  });
+  it('[BT-02] the button of My preferences says Save preferences, in English and Indonesian', () => {
+    expect(en['prefs.save']).toBe('Save preferences'); expect(id['prefs.save']).toBe('Simpan preferensi');
   });
   it('[BT-03] link buttons have no horizontal padding; menu items have a 12px gap', () => { expect(css).toMatch(/\.b-link[^{]*\{[^}]*padding:\s*0(?!\s*\d)/); });
   it('[BT-04] an icon-only button always has an aria-label (Button requires `aria` when there is no label)', () => {

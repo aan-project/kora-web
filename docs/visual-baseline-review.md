@@ -624,3 +624,6 @@ Direkam ulang (hanya yang gagal, 51 snapshot): menu pengguna (tanpa pengalih per
 
 ## 2026-12-29 (DS 2.215.1, FW-02)
 Direkam ulang (hanya yang gagal, 7 snapshot): design hero phone (nomor versi), design tooltip desktop gelap, editor lingkup aturan (4; teks "instance" dari 2.215.0 yang belum terekam di PR #29). Dibuka: design hero phone terang, design tooltip desktop gelap, editor lingkup aturan phone terang.
+
+## 2026-12-29 (DS 2.216.0, PP-10, PP-11)
+Direkam ulang: design nav (4; contoh baris pengaturan dan kartu tema), design hero phone (nomor versi), design principles phone (log aturan). Dibuka: design nav desktop terang.

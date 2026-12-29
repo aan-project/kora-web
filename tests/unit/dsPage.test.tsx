@@ -56,7 +56,8 @@ describe('design system page equals the prototype (golden)', () => {
           // DL-05 (owner 2026-12-18): DetailItem has the prop `hint`; its words in the API table are not in the prototype, so the canonical row is read back as it was.
           const noHint = (h: string) => (id === 'cards' ? h.replace('DetailItem({label, hint, children})', 'DetailItem({label, children})').replace(/(DetailItem\(\{label, children\}\)<\/code><\/td><td>)string · string · html/, '$1string · html').replace(/hint: (an info icon on the label|ikon info pada label)[^.]*\(DL-05\)\. /, '') : h);
           // PT-02 (owner 2026-12-28): the example of WorkspaceTabs and its API table are new in the section Navigation; they are not in the prototype.
-          const noWs = (h: string) => { if (id !== 'nav') return h; const d = document.createElement('div'); d.innerHTML = h; const demo = d.querySelector('[data-testid="workspace-tabs"]')!.closest('.dsx')!; demo.nextElementSibling!.remove(); demo.remove(); return d.innerHTML; };
+          const noWs = (h: string) => { if (id !== 'nav') return h; const d = document.createElement('div'); d.innerHTML = h; const demo = d.querySelector('[data-testid="workspace-tabs"]')!.closest('.dsx')!; demo.nextElementSibling!.remove(); demo.remove();
+            const pref = d.querySelector('#ds-theme')!.closest('.dsx')!; pref.nextElementSibling!.remove(); pref.remove(); return d.innerHTML; };   // PP-10 (owner 2026-12-29): the example of PrefRow and ThemeCards
           expect(noHint(canon(frame(noWs(mine))))).toBe(canon(frame(gold)));
         });
       }

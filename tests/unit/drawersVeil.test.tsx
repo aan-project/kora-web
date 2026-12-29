@@ -39,13 +39,13 @@ describe('profile stats and preferences drawer', () => {
     signIn('rm', 'Andi Wijaya'); render(<Shell at="/home" />);
     fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('prefs-open')); // from the user menu, so there is no Back button
     expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('My preferences')   // PP-08: the drawer is titled like the button that opens it;
-    const tbl = () => document.querySelector('#pf-tbl')!, big = () => [...tbl().querySelectorAll('button')].find((b) => b.textContent === 'Large')!;   // DS 2.72: the table size is a segmented choice (SegToggle)
-    fireEvent.click(big());
+    const tbl = () => document.querySelector('select#pf-tbl') as HTMLSelectElement;   // PP-04: the table size is a drop-down
+    fireEvent.change(tbl(), { target: { value: 'lg' } });
     expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toMatchObject({ table: 'lg' });
-    expect(big().getAttribute('aria-checked')).toBe('true'); expect(screen.queryByTestId('seg-id')).toBeNull();
+    expect(tbl().value).toBe('lg'); expect(screen.queryByTestId('seg-id')).toBeNull();
     fireEvent.click(screen.getByTestId('prefs-reset'));
     expect(JSON.parse(localStorage.getItem('kora.react.' + prefsKeyOf())!)).toEqual({});
-    expect([...tbl().querySelectorAll('button')].find((b) => b.textContent === 'Medium')!.getAttribute('aria-checked')).toBe('true');
+    expect(tbl().value).toBe('md');
     expect(screen.queryByTestId('dback')).toBeNull();
     expect(localStorage.getItem('kora.prefs')).toBeNull();
   });

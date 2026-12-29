@@ -2,12 +2,12 @@
 import { useState } from 'react';
 import { Alert } from '../../design-system/components/Alert';
 import { Drawer } from '../../design-system/components/Drawer';
-import { Icon } from '../../design-system/components/Icon';
-import { IconTile } from '../../design-system/components/Hints';
+import { PrefRow } from '../../design-system/components/PrefRow';
+import { ThemeCards } from '../../design-system/components/ThemeCards';
 import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { usePrefs } from '../../app/providers/PrefsProvider';
 import { CARD_SLOTS, CARD_VIEWS, PANEL_ITEMS, ROW_SUMMARY, looksOf, type PanelPos, type RowSummaryPref } from '../../app/providers/prefsModel';
-import { Select } from '../../design-system/components/Controls';
+import { Select, Switch } from '../../design-system/components/Controls';
 
 /** The second drawer of My Preferences: where each item of the panel sits, the sidebar or the toolbar (rule PP-01). Opened from a link of the Preferences drawer, with Back (DR-03). */
 export function PanelItemsDrawer({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
@@ -52,34 +52,31 @@ export function RowSummaryDrawer({ onBack, onClose }: { onBack: () => void; onCl
 }
 
 export function PrefsDrawer({ onClose }: { onClose: () => void }) {
-  const { t, prefs, setPref, resetPrefs } = usePrefs(), [panel, setPanel] = useState(false), [view, setView] = useState<'stat' | 'kpi' | null>(null), [rows, setRows] = useState(false);
+  const { t, prefs, modeChoice, setPref, resetPrefs } = usePrefs(), [panel, setPanel] = useState(false), [view, setView] = useState<'stat' | 'kpi' | null>(null), [rows, setRows] = useState(false);
   if (rows) return <RowSummaryDrawer onBack={() => setRows(false)} onClose={onClose} />;
   if (panel) return <PanelItemsDrawer onBack={() => setPanel(false)} onClose={onClose} />;
   if (view) return <CardViewDrawer view={view} onBack={() => setView(null)} onClose={onClose} />;
+  const pick = (id: string, k: string, val: string, opts: [string, string][], on: (v: string) => void) => <Select id={id} aria={t(k)} size="md" val={val} opts={opts} onChange={(v) => on(String(v))} />;
   return (
     <Drawer title={t('prefs.title')} size="sm" onClose={onClose}
       footer={<>
-        <button type="button" className="btn b-transparent i-neutral s-md" data-testid="prefs-reset" onClick={resetPrefs}>{t('prefs.reset2')}</button>
-        <button type="button" className="btn b-fill i-brand s-md" data-testid="prefs-done" onClick={onClose}>{t('prefs.done')}</button>
+        <button type="button" className="btn b-transparent i-neutral s-md" data-testid="prefs-reset" onClick={resetPrefs}>{t('prefs.reset')}</button>
+        <button type="button" className="btn b-fill i-brand s-md" data-testid="prefs-done" onClick={onClose}>{t('prefs.save')}</button>
       </>}>
       <Alert intent="info" text={t('prefs.noteG')} />
-      <SegmentedControl id="pf-fs" label={t('prefs.fs')} val={prefs.fs} onChange={(v) => setPref('fs', v as 'small' | 'regular' | 'large')} items={(['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)] as const)} full />
-      <SegmentedControl id="pf-tbl" label={t('prefs.table')} val={prefs.table} onChange={(v) => setPref('table', v as 'sm' | 'md' | 'lg')} items={(['sm', 'md', 'lg'] as const).map((v) => [v, t('size.' + v)] as const)} full />
-      <SegmentedControl id="pf-pt" label={t('prefs.pt.t')} hint={t('prefs.pt.h')} val={prefs.pageTabs} onChange={(v) => setPref('pageTabs', v as 'off' | 'on')} items={(['off', 'on'] as const).map((v) => [v, t('prefs.pt.v.' + v)] as const)} full />
-      {/* the links of the drawer (PP-01, PP-05) are a list of their own under the fields; the rows touch each other, no gap between them (owner revision 2026-11-17) */}
-      <div className="prefs-links">
-      <a className="li prefs-link" href="#" role="button" data-testid="prefs-rows-open" onClick={(e) => { e.preventDefault(); setRows(true); }}>
-        <IconTile icon="view_sidebar" /><div className="m"><span className="t">{t('prefs.rs.t')}</span><span className="mut">{t('prefs.rs.l')}</span></div><Icon name="chevron_right" />
-      </a>
-      <a className="li prefs-link" href="#" role="button" data-testid="prefs-panel-open" onClick={(e) => { e.preventDefault(); setPanel(true); }}>
-        <IconTile icon="dashboard_customize" /><div className="m"><span className="t">{t('prefs.panel')}</span><span className="mut">{t('prefs.panelL')}</span></div><Icon name="chevron_right" />
-      </a>
-      <a className="li prefs-link" href="#" role="button" data-testid="prefs-stat-open" onClick={(e) => { e.preventDefault(); setView('stat'); }}>
-        <IconTile icon="space_dashboard" /><div className="m"><span className="t">{t('prefs.sv.t')}</span><span className="mut">{t('prefs.sv.l')}</span></div><Icon name="chevron_right" />
-      </a>
-      <a className="li prefs-link" href="#" role="button" data-testid="prefs-kpi-open" onClick={(e) => { e.preventDefault(); setView('kpi'); }}>
-        <IconTile icon="bar_chart" /><div className="m"><span className="t">{t('prefs.kv.t')}</span><span className="mut">{t('prefs.kv.l')}</span></div><Icon name="chevron_right" />
-      </a>
+      <div className="prows">
+        <PrefRow title={t('prefs.lang')} desc={t('prefs.lang.d')}>{pick('pf-lang', 'prefs.lang', prefs.lang, [['en', 'English'], ['id', 'Indonesia']], (v) => setPref('lang', v as 'en' | 'id'))}</PrefRow>
+        <PrefRow title={t('prefs.ui')} desc={t('prefs.ui.d')} stack><ThemeCards id="pf-theme" aria={t('prefs.ui')} val={modeChoice} items={(['system', 'light', 'dark'] as const).map((v) => [v, t('prefs.' + (v === 'system' ? 'auto' : v))] as const)} onChange={(v) => setPref('mode', v)} /></PrefRow>
+        <PrefRow title={t('prefs.fs')} desc={t('prefs.fs.d')}>{pick('pf-fs', 'prefs.fs', prefs.fs, (['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)]), (v) => setPref('fs', v as 'small' | 'regular' | 'large'))}</PrefRow>
+        <PrefRow title={t('prefs.table')} desc={t('prefs.table.d')}>{pick('pf-tbl', 'prefs.table', prefs.table, (['sm', 'md', 'lg'] as const).map((v) => [v, t('prefs.tbl.' + v)]), (v) => setPref('table', v as 'sm' | 'md' | 'lg'))}</PrefRow>
+        <PrefRow icon="tab" title={t('prefs.pt.t')} hint={t('prefs.pt.h')}><Switch id="pf-pt" label={t('prefs.pt.t')} hideLabel checked={prefs.pageTabs === 'on'} onChange={(on) => setPref('pageTabs', on ? 'on' : 'off')} /></PrefRow>
+        {/* the rows that open another screen are a list of their own under the settings (PP-01, PP-05, PP-06) */}
+        <div className="prefs-links">
+          <PrefRow icon="view_sidebar" title={t('prefs.rs.t')} testId="prefs-rows-open" onOpen={() => setRows(true)} />
+          <PrefRow icon="dashboard_customize" title={t('prefs.panel')} testId="prefs-panel-open" onOpen={() => setPanel(true)} />
+          <PrefRow icon="space_dashboard" title={t('prefs.sv.t')} testId="prefs-stat-open" onOpen={() => setView('stat')} />
+          <PrefRow icon="bar_chart" title={t('prefs.kv.t')} testId="prefs-kpi-open" onOpen={() => setView('kpi')} />
+        </div>
       </div>
     </Drawer>
   );

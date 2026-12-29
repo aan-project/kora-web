@@ -8,6 +8,9 @@ import { Breadcrumb } from '../../design-system/components/Breadcrumb';
 import { Button } from '../../design-system/components/Button';
 import { Icon } from '../../design-system/components/Icon';
 import { WorkspaceTabs } from '../../design-system/components/WorkspaceTabs';
+import { PrefRow } from '../../design-system/components/PrefRow';
+import { ThemeCards, type ThemeChoice } from '../../design-system/components/ThemeCards';
+import { Select, Switch } from '../../design-system/components/Controls';
 import { SidebarToggle } from '../../design-system/components/SidebarToggle';
 import { StatCards, KPI } from '../../design-system/components/Widgets';
 import { HighlightText } from '../../design-system/components/HighlightText';
@@ -204,6 +207,17 @@ const STEP_VARIANTS: { v: 'chevron' | 'segment' | 'numbered' | 'icon' | 'status'
   { v: 'status', en: 'Status', id: 'Status', steps: ['Personal info', 'Social accounts', 'Payment info', 'Payment info'] },
 ];
 
+/** The live example of the setting rows and the theme cards: nothing is saved. */
+function PrefDemo() {
+  const { t } = usePrefs(), [theme, setTheme] = useState<ThemeChoice>('light'), [size, setSize] = useState('regular'), [on, setOn] = useState(false);
+  return <div className="prows" style={{ maxWidth: 360, width: '100%' }}>
+    <PrefRow title={t('prefs.ui')} desc={t('prefs.ui.d')} stack><ThemeCards id="ds-theme" aria={t('prefs.ui')} val={theme} items={(['system', 'light', 'dark'] as const).map((v) => [v, t('prefs.' + (v === 'system' ? 'auto' : v))] as const)} onChange={setTheme} /></PrefRow>
+    <PrefRow title={t('prefs.fs')} desc={t('prefs.fs.d')}><Select id="ds-pref-fs" aria={t('prefs.fs')} size="md" val={size} opts={(['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)] as [string, string])} onChange={(v) => setSize(String(v))} /></PrefRow>
+    <PrefRow icon="tab" title={t('prefs.pt.t')} hint={t('prefs.pt.h')}><Switch id="ds-pref-pt" label={t('prefs.pt.t')} hideLabel checked={on} onChange={setOn} /></PrefRow>
+    <PrefRow icon="dashboard_customize" title={t('prefs.panel')} onOpen={() => {}} />
+  </div>;
+}
+
 /** The live example of the workspace tabs: its links do not leave the page. */
 function WsDemo() {
   const { t, prefs } = usePrefs(), en = prefs.lang === 'en';
@@ -300,6 +314,11 @@ export function NavSection() {
       </DsDemo>
       <DsApi rows={[
         ['WorkspaceTabs({items, active, text, onClose, onCloseOthers, onCloseAll})', 'items: {key, href, label, icon?, pinned?, dirty?}[]', '—', B('The bar of the pages a person keeps open, on the white surface under the toolbar (rule PT-02). Each tab is a link; Home is pinned; 8 pages at most; a dot marks input that is not saved and closing that page asks first (PT-03). On with My preferences, Page tabs (PT-01); not on a phone. Different from Tabs, which switches views of one object.', 'Bar halaman yang tetap dibuka, di permukaan putih di bawah toolbar (aturan PT-02). Tiap tab adalah tautan; Home tetap ada; paling banyak 8 halaman; titik menandai isian yang belum disimpan dan menutup halaman itu bertanya dulu (PT-03). Dinyalakan di Preferensi saya, Tab halaman (PT-01); tidak di ponsel. Berbeda dari Tabs, yang mengganti tampilan satu objek.')],
+      ]} />
+      <DsDemo label={B('Setting rows and theme cards', 'Baris pengaturan dan kartu tema') + ' · PrefRow ThemeCards'}><PrefDemo /></DsDemo>
+      <DsApi rows={[
+        ['PrefRow({title, desc?, hint?, icon?, stack?, onOpen?, testId?, children})', 'children: the control · onOpen: the row opens another screen', '—', B('A setting of My preferences (rule PP-10): text at the left, the control at the right; with onOpen the row is a button that ends with a chevron; stack puts a wide control under the text.', 'Satu pengaturan di Preferensi saya (aturan PP-10): teks di kiri, kontrol di kanan; dengan onOpen barisnya tombol yang diakhiri panah; stack menaruh kontrol lebar di bawah teks.')],
+        ['ThemeCards({id, aria, val, items, onChange})', "val: 'system' | 'light' | 'dark'", '—', B('Interface theme as cards with a small picture (rule PP-11). Radios, so the arrow keys move between them.', 'Tema tampilan sebagai kartu bergambar kecil (aturan PP-11). Berupa radio, sehingga tombol panah berpindah antar pilihan.')],
       ]} />
       <DsDemo label={B('Collapse button', 'Tombol ciut') + ' · SidebarToggle'}>
         <div className="dsedge"><SidebarToggle collapsed={coll} label={t('hdr.sidebar')} onToggle={() => setColl((v) => !v)} /><span className="mut">{coll ? B('Collapsed: icons only', 'Diciutkan: hanya ikon') : B('Expanded', 'Diperluas')}</span></div>

@@ -10,6 +10,7 @@ import { applyBrandPatch, effPrefs, normalizeBrand, sanitizeOverrides, type Pref
 interface PrefsApi {
   prefs: Prefs;
   /** the sidebar choice as stored: 'auto' (collapse on detail pages and narrow windows; nothing stored), 'expanded' or 'collapsed' (rule SB-28) */ sidebarMode: 'auto' | 'expanded' | 'collapsed';
+  /** the theme as chosen: 'system' is Auto, which follows the device (PP-11) */ modeChoice: 'light' | 'dark' | 'system';
   brand: Brand;
   setPref: <K extends 'mode' | 'fs' | 'lang' | 'sidebar' | 'table' | 'items' | 'cards' | 'rowSummary' | 'pageTabs'>(key: K, value: NonNullable<PrefOverrides[K]>) => void;
   setBrand: (patch: Partial<Brand>) => { ok: boolean; error?: string };
@@ -30,6 +31,8 @@ export const prefsKeyOf = (): string | null => {
 };
 export const SESSION_EVENT = 'kora-session';
 
+const darkQuery = () => (typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null);
+
 export function PrefsProvider({ children }: { children: ReactNode }) {
   const [base, setBase] = useState<PrefOverrides>(() => sanitizeOverrides(readJSON<unknown>('prefs', {})));
   const [mine, setMine] = useState<PrefOverrides>(() => { const k = prefsKeyOf(); return k ? sanitizeOverrides(readJSON<unknown>(k, {})) : {}; });
@@ -39,7 +42,14 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     window.addEventListener(SESSION_EVENT, on); return () => window.removeEventListener(SESSION_EVENT, on);
   }, []);
   const [brand, setBrandState] = useState<Brand>(() => normalizeBrand(readJSON<unknown>('brand', {})));
-  const prefs = useMemo(() => effPrefs(brand, ovr), [brand, ovr]);
+  const [systemDark, setSystemDark] = useState(() => darkQuery()?.matches ?? false);
+  useEffect(() => {
+    const m = darkQuery(); if (!m) return undefined;
+    const f = () => setSystemDark(m.matches); f(); m.addEventListener?.('change', f);
+    return () => m.removeEventListener?.('change', f);
+  }, []);
+  const prefs = useMemo(() => effPrefs(brand, ovr, systemDark), [brand, ovr, systemDark]);
+  const modeChoice = ovr.mode === 'system' ? 'system' : prefs.mode;
   const sidebarMode = ovr.sidebar === 'expanded' || ovr.sidebar === 'collapsed' ? ovr.sidebar : 'auto';
 
   // Layout effect: the CSS variables must be written before any child effect reads them (ApexChart builds its colours from them).
@@ -60,7 +70,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
   const resetPrefs = useCallback(() => { const k = prefsKeyOf(); if (k) { writeJSON(k, {}); setMine({}); } else { writeJSON('prefs', {}); setBase({}); } }, []);
   const t = useCallback((key: string) => translate(prefs.lang, key), [prefs.lang]);
 
-  const api = useMemo<PrefsApi>(() => ({ prefs, sidebarMode, brand, setPref, setBrand, resetBrand, resetPrefs, t }), [prefs, sidebarMode, brand, setPref, setBrand, resetBrand, resetPrefs, t]);
+  const api = useMemo<PrefsApi>(() => ({ prefs, sidebarMode, modeChoice, brand, setPref, setBrand, resetBrand, resetPrefs, t }), [prefs, sidebarMode, modeChoice, brand, setPref, setBrand, resetBrand, resetPrefs, t]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }
 

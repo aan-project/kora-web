@@ -208,3 +208,6 @@ Pengalih peran demo dihapus (komponen `RoleSwitcher`, golden `role-switcher.json
 
 ## 2026-12-29 DS 2.215.1 (FW-02)
 `01-base.css` memberi `--fw-shift` nilai bawaan 0 lewat `:where(:root)`; hash css-source diperbarui; tampilan tidak berubah.
+
+## 2026-12-29 DS 2.216.0 (PP-10, PP-11)
+Drawer My preferences diubah atas keputusan owner; `75-pref-rows.css` ditambahkan dan hash css-source diperbarui; `effPrefs` menerima tema perangkat untuk pilihan Auto.

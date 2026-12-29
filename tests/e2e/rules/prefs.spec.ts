@@ -25,9 +25,9 @@ test('[TH-09] the user preferences (font size, language, table size, sidebar, th
 });
 test('[TH-10] the font size preference scales the type (small / regular / large) and the table size preference changes the font size of the table text (the row padding is 12px for every size, TB-18)', async ({ page }) => {
   await start(page, '#/customers'); await expect(page.locator('.tw tbody tr').first()).toBeVisible(); const rowH = async () => parseFloat(await page.locator('.tw tbody tr td').first().evaluate((e) => getComputedStyle(e).fontSize));
-  const sizes: number[] = []; for (const v of ['sm', 'md', 'lg']) { await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.locator('#pf-tbl').getByRole('radio', { name: { sm: 'Small', md: 'Medium', lg: 'Large' }[v]! }).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(250); sizes.push(await rowH()); }
+  const sizes: number[] = []; for (const v of ['sm', 'md', 'lg']) { await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.locator('#pf-tbl ~ select.sl-n').selectOption(v, { force: true }); await page.keyboard.press('Escape'); await page.waitForTimeout(250); sizes.push(await rowH()); }
   expect(sizes[0]!).toBeLessThanOrEqual(sizes[1]!); expect(sizes[1]!).toBeLessThan(sizes[2]!);
-  await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.locator('#pf-fs').getByRole('radio', { name: 'Small' }).click(); const small = await page.evaluate(() => getComputedStyle(document.body).fontSize); await page.locator('#pf-fs').getByRole('radio', { name: 'Large' }).click(); const large = await page.evaluate(() => getComputedStyle(document.body).fontSize);
+  await page.getByTestId('user').click(); await page.getByTestId('prefs-open').click(); await page.locator('#pf-fs ~ select.sl-n').selectOption('small', { force: true }); const small = await page.evaluate(() => getComputedStyle(document.body).fontSize); await page.locator('#pf-fs ~ select.sl-n').selectOption('large', { force: true }); const large = await page.evaluate(() => getComputedStyle(document.body).fontSize);
   expect(parseFloat(small)).toBeLessThan(parseFloat(large));
 });
 
