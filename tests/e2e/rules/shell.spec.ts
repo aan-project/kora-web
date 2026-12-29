@@ -85,12 +85,12 @@ test('[SB-23] the count on a menu item is a static Chip, 20px high (owner 2026-1
   await start(page, 'rm', '#/home'); const c = page.locator('.nav .chp-s.on').first(); await expect(c).toBeVisible(); expect(Math.round((await c.boundingBox())!.height)).toBe(20);   // the count of a menu item is a static Chip, 24px (SB-22, SB-23; owner 2026-10-26)
 });
 
-test('[AV-05] the avatar menu: stat cards use the card radius (8px), buttons are at least 36px high, the order is stats / preferences / history / sign out / role switcher', async ({ page }) => {
+test('[AV-05] the avatar menu: stat cards use the card radius (8px), buttons are at least 36px high, the order is stats / preferences / history / sign out', async ({ page }) => {
   await start(page, 'rm'); await page.getByTestId('user').click(); const m = page.locator('.upop'); await expect(m).toBeVisible();
   expect(await m.locator('.pfs').first().evaluate((e) => getComputedStyle(e).borderTopLeftRadius)).toBe('8px');
   for (const b of await m.locator(':scope > button.btn').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(36);
   const ids = await m.locator(':scope > *').evaluateAll((els) => els.map((e) => e.tagName === 'HR' ? 'hr' : e.classList.contains('uhb') ? 'head' : e.getAttribute('data-testid') ?? e.className));
-  expect(ids.slice(0, 9)).toEqual(['head', 'profile-open', 'prefs-open', 'mylog', 'hr', 'user-help', 'hr', 'logout', 'hr']);   // NV-13: Help (and Branding / Design System for the roles that have them) sit between dividers
+  expect(ids).toEqual(['head', 'profile-open', 'prefs-open', 'mylog', 'hr', 'user-help', 'hr', 'logout']);   // NV-13: Help (and Branding / Design System for the roles that have them) sit between dividers
   await expect(m.getByTestId('user-head').locator('button, a')).toHaveCount(0); await m.getByTestId('user-head').click(); await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 

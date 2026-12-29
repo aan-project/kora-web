@@ -10,11 +10,12 @@ export async function openUserMenu(page: Page) {
   if (!(await menu(page).count())) await page.getByTestId('user').click();
   await expect(menu(page)).toBeVisible();
 }
-/** Opens the role switcher (user menu) and picks a role. */
+/** Another role = another account (rule SB-14: there is no role switcher): sign out, then use the demo SSO list of the sign-in page. */
 export async function switchRole(page: Page, k: string) {
-  await openUserMenu(page);
-  await page.getByTestId('role-' + k).click();
-  await expect(menu(page)).toHaveCount(0);
+  await signOut(page);
+  await page.getByTestId('sso').click();
+  await page.getByTestId('sso-' + k).click();
+  await expect(page.getByTestId('user')).toBeVisible({ timeout: 15000 });
 }
 export async function signOut(page: Page) {
   await openUserMenu(page);

@@ -14,7 +14,6 @@ interface SessionApi {
   roleNote: string | null;
   signIn: (acct: Acct, roleName: string) => void;
   signOut: () => void;
-  setRole: (r: RoleKey) => void;
   clearRoleNote: () => void;
 }
 const Ctx = createContext<SessionApi | null>(null);
@@ -36,7 +35,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [role, setRoleState] = useState<RoleKey>(init.role);
   const [roleNote, setRoleNote] = useState<string | null>(init.note);
 
-  const setRole = useCallback((r: RoleKey) => { writeJSON('role', r, 'session'); setRoleState(r); }, []);
   const signIn = useCallback((acct: Acct, roleName: string) => {
     const s = makeSess(acct, roleName);
     writeJSON('role', acct.role, 'session'); setRoleState(acct.role); setRoleNote(null);
@@ -51,8 +49,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const clearRoleNote = useCallback(() => setRoleNote(null), []);
 
   const api = useMemo<SessionApi>(
-    () => ({ signedIn: sess !== null, sess, role, roleNote, signIn, signOut, setRole, clearRoleNote }),
-    [sess, role, roleNote, signIn, signOut, setRole, clearRoleNote],
+    () => ({ signedIn: sess !== null, sess, role, roleNote, signIn, signOut, clearRoleNote }),
+    [sess, role, roleNote, signIn, signOut, clearRoleNote],
   );
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }

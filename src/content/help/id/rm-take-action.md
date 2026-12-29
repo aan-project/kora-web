@@ -1,23 +1,23 @@
 ---
 id: rm-take-action
-title: Take Action: rencanakan kontaknya
+title: Ambil Tindakan: rencanakan kontaknya
 roles: [rm]
 topic: flow
 order: 30
 related: [rm-outcome]
-checked: 2.214.0
+checked: 2.215.0
 ---
-**Take Action** mengubah sebuah opportunity menjadi kontak yang terencana.
+**Take Action** mengubah sebuah peluang menjadi kontak yang terencana.
 
-Take Action adalah drawer dengan **tiga langkah**; langkahnya ada di kiri dan Anda dapat pindah ke langkah mana pun. **Lanjut** berpindah ke langkah berikutnya, **Kembali** mundur, dan **Confirm Action** ada di langkah terakhir. Langkah yang bermasalah menjadi merah.
+Take Action adalah panel samping dengan **tiga langkah**; langkahnya ada di kiri dan Anda dapat pindah ke langkah mana pun. **Lanjut** berpindah ke langkah berikutnya, **Kembali** mundur, dan **Confirm Action** ada di langkah terakhir. Langkah yang bermasalah menjadi merah.
 
-1. **Aksi**: periksa tindakan yang direkomendasikan, tulis apa yang akan Anda lakukan dan pilih **channel** (cara Anda menghubungi nasabah).
+1. **Tindakan**: periksa tindakan yang direkomendasikan, tulis apa yang akan Anda lakukan dan pilih **kanal** (cara Anda menghubungi nasabah).
 2. **Jadwal**: pilih **tanggal dan jam** (harus hari ini atau sesudahnya) dan **durasi** (30 menit untuk telepon, 60 untuk pertemuan; ubah bila perlu). Di bawah kolom itu Anda melihat hari Anda: tugas yang sudah ada dan, bila nasabah sudah punya jadwal, jadwal itu juga. Bila waktunya bertabrakan, peringatan menyebut apa yang bertabrakan dan menawarkan jam kosong berikutnya. Itu hanya peringatan: Anda tetap dapat menyimpan. Di sini Anda juga memilih **ditugaskan kepada** siapa.
-3. **Tinjau**: periksa aksi, channel, waktu, dan orangnya; pensil di samping sebuah baris membawa Anda kembali ke langkahnya. Tambahkan **catatan** bila perlu, lalu tekan **Confirm Action**.
+3. **Tinjau**: periksa tindakan, kanal, waktu, dan orangnya; pensil di samping sebuah baris membawa Anda kembali ke langkahnya. Tambahkan **catatan** bila perlu, lalu tekan **Confirm Action**.
 
-Kora membuat sebuah **tugas** dan opportunity menjadi **In Progress**. Tugasnya ada di **Tugas Saya**, pada kelompok **Perlu dikerjakan**. Satu opportunity hanya punya satu tugas terbuka: tekan Take Action lagi dan drawer-nya menjadi **Ubah langkah berikutnya**, terisi dari tugas itu; menyimpannya mengubah tugas tersebut, tidak ada yang baru dibuat.
+Kora membuat sebuah **tugas** dan peluang menjadi **In Progress**. Tugasnya ada di **Tugas Saya**, pada kelompok **Perlu dikerjakan**. Satu peluang hanya punya satu tugas terbuka: tekan Take Action lagi dan panel samping-nya menjadi **Ubah langkah berikutnya**, terisi dari tugas itu; menyimpannya mengubah tugas tersebut, tidak ada yang baru dibuat.
 
-Bila opportunity sudah punya permintaan eksekusi yang menunggu, Take Action ditutup sampai Anda mengirim ulang atau membatalkan permintaan itu. Lihat [Permintaan eksekusi](help:rm-execution).
+Bila peluang sudah punya permintaan eksekusi yang menunggu, Take Action ditutup sampai Anda mengirim ulang atau membatalkan permintaan itu. Lihat [Permintaan eksekusi](help:rm-execution).
 
 Bila nasabah sudah menanggapi Anda minimal tiga kali dalam 12 bulan terakhir, Kora menyarankan kanal dan jam yang paling berhasil, dengan satu baris keterangan. Itu hanya saran: ubah sesuka Anda. Riwayat yang sama ada di tab **Overview** nasabah, pada kartu **Riwayat respons**. Bila polanya tidak cocok untuk nasabah ini, pakai **Matikan untuk nasabah ini** pada kartu itu: Take Action berhenti menyarankan, dan **Nyalakan lagi** mengembalikannya.
 

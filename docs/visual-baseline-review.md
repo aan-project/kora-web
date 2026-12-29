@@ -618,3 +618,6 @@ Direkam ulang (hanya yang gagal): rule editor candidates empty/filled (jarak tek
 
 ## 2026-12-28 (DS 2.214.0, Page tabs)
 Direkam ulang (hanya yang gagal): design nav (desktop dan phone, terang dan gelap: contoh WorkspaceTabs baru), design hero phone (terang dan gelap: nomor versi). Dibuka: design nav desktop terang, design nav phone gelap, design hero phone terang.
+
+## 2026-12-28 (DS 2.215.0, SB-14, PW-01)
+Direkam ulang (hanya yang gagal, 51 snapshot): menu pengguna (tanpa pengalih peran), design nav dan tooltip, halaman Data & Integration, routing eksekusi, ambang performa, kartu entitas, editor lingkup aturan, sinyal eksternal (teks baru). Dibuka: avatar menu desktop terang, sumber sistem phone gelap, editor lingkup aturan desktop terang.

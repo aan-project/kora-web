@@ -5,11 +5,11 @@ roles: [rm, sup, adm]
 topic: trouble
 order: 30
 related: [help-glossary-kora]
-checked: 2.214.0
+checked: 2.215.0
 ---
 Ada yang salah, atau punya ide? Pakai [Laporkan masalah](#/help/report).
 
-1. Pilih jenisnya: error atau bug, data yang tampak salah, atau saran.
+1. Pilih jenisnya: kesalahan atau bug, data yang tampak salah, atau saran.
 2. Sebut layar yang sedang Anda buka, apa yang terjadi, dan apa yang Anda harapkan. Bila ada pesan di layar, ketik pesannya.
 3. Kirim. Anda mendapat **nomor laporan** (RPT-0001 dan seterusnya). Simpan.
 

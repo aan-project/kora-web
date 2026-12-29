@@ -202,3 +202,6 @@ Direkam ulang (hanya yang gagal): rule editor candidates empty/filled (jarak tek
 ## 2026-12-28 (DS 2.214.0, PT-01 sampai PT-03)
 Page tabs (komponen baru `WorkspaceTabs`, izin owner): Preferensi saya Off / On (bawaan Off), bar putih 48px di atas kolom utama, paling banyak 8 halaman, Home tetap, tidak di ponsel. Tab tidak menyimpan isian atau posisi halaman yang ditinggalkan; titik hanya pada tab halaman yang sedang terbuka. Saat tab aktif, panel sticky turun 48px. Golden: css-source diperbarui; section `nav` halaman Design dibandingkan tanpa contoh WorkspaceTabs (tidak ada di prototipe).
 - 2026-12-28 (2.214.0): 6 snapshot direkam ulang (design nav 4, design hero phone 2) karena contoh WorkspaceTabs dan nomor versi.
+
+## 2026-12-28 (DS 2.215.0, SB-14, PW-01)
+Pengalih peran demo dihapus (komponen `RoleSwitcher`, golden `role-switcher.json`, `setRole`, CSS `.ropt`). Teks UI dibuat lebih mudah dipahami; tes di luar `tests/unit/rules` membaca kata lama dari `tests/unit/setup/oracleWords.json` (golden prototipe), tes aturan membaca kata baru. Skenario demo `r-h-cfg` dan `r-h-switch` masih ada di daftar skenario tetapi tidak berpengaruh lagi (belum dihapus).
