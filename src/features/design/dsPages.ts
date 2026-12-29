@@ -60,7 +60,7 @@ const RAW: readonly DsPageDef[] = [
   P('accordion', 'comp', 'Accordion', 'Accordion', ['cards'], ['collapse card', 'card lipat', 'lipat', 'collapse', 'collapsible', 'expand'], 'containers'),
   P('drawer', 'comp', 'Drawer', 'Drawer', ['overlays'], ['panel samping', 'side panel', 'sheet'], 'containers'),
   P('modal', 'comp', 'Modal and dialog', 'Modal dan dialog', ['overlays'], ['dialog', 'konfirmasi', 'confirm', 'popup', 'modal'], 'containers'),
-  P('menu', 'comp', 'Menu and popover', 'Menu dan popover', ['overlays'], ['dropdown menu', 'aksi baris', 'row menu', 'popover', 'more'], 'containers'),
+  P('menu', 'comp', 'Menu and popover', 'Menu dan popover', ['overlays'], ['dropdown menu', 'aksi baris', 'row menu', 'popover', 'more', 'user menu', 'menu pengguna'], 'containers'),
 
   P('table', 'comp', 'Table', 'Tabel', ['tables', 'lists'], ['tabel', 'daftar', 'list', 'grid', 'listtable'], 'data'),
   P('list-rows', 'comp', 'List rows', 'Baris daftar', ['lists'], ['baris', 'row', 'item', 'daftar'], 'data'),

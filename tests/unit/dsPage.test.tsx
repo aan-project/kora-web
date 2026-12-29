@@ -58,7 +58,13 @@ describe('design system page equals the prototype (golden)', () => {
           // PT-02 (owner 2026-12-28): the example of WorkspaceTabs and its API table are new in the section Navigation; they are not in the prototype.
           const noWs = (h: string) => { if (id !== 'nav') return h; const d = document.createElement('div'); d.innerHTML = h; const demo = d.querySelector('[data-testid="workspace-tabs"]')!.closest('.dsx')!; demo.nextElementSibling!.remove(); demo.remove();
             const pref = d.querySelector('#ds-theme')!.closest('.dsx')!; pref.nextElementSibling!.remove(); pref.remove(); return d.innerHTML; };   // PP-10 (owner 2026-12-29): the example of PrefRow and ThemeCards
-          expect(noHint(canon(frame(noWs(mine))))).toBe(canon(frame(gold)));
+          // Owner request 2026-12-29: the examples of the list row with a plain icon (List rows) and of the user menu (overlays) are not in the prototype.
+          const noEx = (h: string) => { if (id !== 'lists' && id !== 'overlays') return h; const d = document.createElement('div'); d.innerHTML = h;
+            if (id === 'lists') d.innerHTML = d.innerHTML.replace(/, except a settings navigation row \(PP-10\)|, kecuali baris navigasi pengaturan \(PP-10\)/, '');
+            if (id === 'lists') Array.from(d.querySelectorAll('.dsx')).find((x) => /PP-10/.test(x.textContent ?? ''))!.remove();
+            else { const demo = Array.from(d.querySelectorAll('.dsx')).find((x) => /\.pop\.upop Button/.test(x.textContent ?? ''))!; demo.previousElementSibling!.remove(); demo.previousElementSibling!.remove(); demo.remove(); }
+            return d.innerHTML; };
+          expect(noHint(canon(frame(noWs(noEx(mine)))))).toBe(canon(frame(gold)));
         });
       }
     });

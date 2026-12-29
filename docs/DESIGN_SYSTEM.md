@@ -241,7 +241,7 @@ The Design page has one page per item at `#/design/<id>`; a component's examples
 | Card | Components / containers | `card` | kartu, section, wocard, disclaimers |
 | Drawer | Components / containers | `drawer` | panel samping, side panel, sheet |
 | Drawer summary | Components / containers | `drawer-summary` | summary, ringkasan, drawersummary, kartu atas, header drawer, record, rekaman |
-| Menu and popover | Components / containers | `menu` | dropdown menu, aksi baris, row menu, popover, more |
+| Menu and popover | Components / containers | `menu` | dropdown menu, aksi baris, row menu, popover, more, user menu, menu pengguna |
 | Modal and dialog | Components / containers | `modal` | dialog, konfirmasi, confirm, popup, modal |
 | Day timeline | Components / data | `day-timeline` | timeline, jadwal, schedule, kalender, calendar, hari, day, bentrok, conflict, waktu, jam |
 | Detail list | Components / data | `detail-list` | label value, pasangan, detailitem, detailrow, key value, list item, item daftar, grid, rows |
@@ -877,7 +877,7 @@ Global CSS lives in `src/design-system/styles/` and is loaded in this order:
 
 ## 6. Recent changes
 
-- **2.216.0** (2026-12-29) Keputusan owner 2026-12-29 (PP-10, PP-11 baru; PP-04, PT-01, BT-02 diubah; izin komponen baru `PrefRow` dan `ThemeCards`, PR-04): My preferences berbentuk baris pengaturan; bahasa dan tema (Auto, Light, Dark) ada di panel; ukuran font dan tabel berupa dropdown; Page tabs berupa sakelar; tombol Simpan preferensi. Baris yang membuka layar lain memakai baris daftar DS (`.li`) dan semua ikon baris berwarna sama (keputusan owner 2026-12-29). Row summary berupa sakelar seperti Page tabs, drawer keduanya dihapus (RSM-01).
+- **2.216.0** (2026-12-29) Keputusan owner 2026-12-29 (PP-10, PP-11 baru; PP-04, PT-01, BT-02 diubah; izin komponen baru `PrefRow` dan `ThemeCards`, PR-04): My preferences berbentuk baris pengaturan; bahasa dan tema (Auto, Light, Dark) ada di panel; ukuran font dan tabel berupa dropdown; Page tabs berupa sakelar; tombol Simpan preferensi. Baris yang membuka layar lain memakai baris daftar DS (`.li`) dan semua ikon baris berwarna sama (keputusan owner 2026-12-29). Row summary berupa sakelar seperti Page tabs, drawer keduanya dihapus (RSM-01). Halaman Design: contoh baris `.li` berikon polos (List rows) dan menu pengguna (Menu and popover). Ikon polos di baris navigasi pengaturan menjadi pengecualian catatan IconTile (PP-10, keputusan owner 2026-12-29).
 - **2.215.1** (2026-12-29) Keputusan owner 2026-12-29 (FW-02 diubah, tanpa komponen baru): `--fw-shift` punya nilai bawaan 0, tidak lagi tampak undefined di devtools; tampilan tidak berubah.
 - **2.215.0** (2026-12-28) Keputusan owner 2026-12-28 (SB-14, AV-01, AV-05 diubah; PW-01 baru; tanpa komponen baru): pengalih peran demo di menu pengguna dihapus, ganti peran harus keluar lalu masuk lagi; audit kata: teks Indonesia tidak lagi mencampur istilah Inggris (nasabah, peluang, aturan, sinyal, draf, tindakan, dan seterusnya), kalimat teknis ditulis ulang dalam bahasa sehari-hari (EN dan ID), artikel Help Center ID disesuaikan.
 - **2.214.0** (2026-12-28) Keputusan owner 2026-12-28 (PT-01 sampai PT-03 baru; izin komponen baru `WorkspaceTabs`, PR-04): Page tabs. Pilihan Off / On di Preferensi saya (bawaan Off); halaman yang dibuka tetap sebagai tab di bar putih di bawah panel atas, paling banyak 8, Home tetap; menu tab; titik dan konfirmasi untuk isian yang belum disimpan; tidak di ponsel.

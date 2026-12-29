@@ -630,3 +630,6 @@ Direkam ulang: design nav (4; contoh baris pengaturan dan kartu tema), design he
 
 ## 2026-12-29 (DS 2.216.0, PP-10)
 Direkam ulang: design nav (4; contoh PrefRow tanpa baris berpanah).
+
+## 2026-12-29 (DS 2.216.0)
+Direkam ulang: design lists (4) dan design overlays (4); contoh baris .li berikon polos dan menu pengguna.
