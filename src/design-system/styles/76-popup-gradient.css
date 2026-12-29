@@ -1,0 +1,2 @@
+/* PU-01 (owner 2026-12-29): a soft brand gradient at the top of every popup and of the quick view card. Only the image: each keeps its own surface colour. */
+.pop,.fpop,.slp,.tgs,.pcx{background-image:linear-gradient(180deg,var(--color-surface-brand-subtle-1) 0,transparent 72px)}
