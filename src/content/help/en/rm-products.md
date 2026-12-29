@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 60
 related: [rm-execution, help-glossary-invest]
-checked: 2.215.0
+checked: 2.215.1
 ---
 **Products & rates** lists the products from the bank systems, in eight categories: Mutual fund, Bonds, CASA, Time deposit, FX, Stocks, Bancassurance and Credit.
 
