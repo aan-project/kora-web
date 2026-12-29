@@ -60,9 +60,10 @@ export function sanitizeOverrides(raw: unknown): PrefOverrides {
 }
 
 /** Same merge order as the prototype: DEF < brand defaults < user overrides, then normalise 'system' and 'auto'. */
-export function effPrefs(brand: Brand, ovr: PrefOverrides): Prefs {
+export function effPrefs(brand: Brand, ovr: PrefOverrides, systemDark = false): Prefs {
   const p = Object.assign({}, DEF, { mode: brand.defaultMode, lang: brand.defaultLang }, ovr) as Record<string, unknown>;
-  if (p.mode === 'system') p.mode = brand.defaultMode;
+  if (ovr.mode === 'system') p.mode = systemDark ? 'dark' : 'light';   // Auto of My preferences follows the device (PP-11)
+  else if (p.mode === 'system') p.mode = brand.defaultMode;
   if (p.sidebar === 'auto') p.sidebar = 'expanded';
   const it = (ovr.items && typeof ovr.items === 'object' ? ovr.items : {}) as Partial<Record<PanelItem, PanelPos>>;
   p.items = Object.fromEntries(PANEL_ITEMS.map((k) => [k, it[k] === 'toolbar' ? 'toolbar' : 'sidebar']));

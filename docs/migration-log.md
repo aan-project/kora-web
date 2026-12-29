@@ -205,3 +205,9 @@ Page tabs (komponen baru `WorkspaceTabs`, izin owner): Preferensi saya Off / On 
 
 ## 2026-12-28 (DS 2.215.0, SB-14, PW-01)
 Pengalih peran demo dihapus (komponen `RoleSwitcher`, golden `role-switcher.json`, `setRole`, CSS `.ropt`). Teks UI dibuat lebih mudah dipahami; tes di luar `tests/unit/rules` membaca kata lama dari `tests/unit/setup/oracleWords.json` (golden prototipe), tes aturan membaca kata baru. Skenario demo `r-h-cfg` dan `r-h-switch` masih ada di daftar skenario tetapi tidak berpengaruh lagi (belum dihapus).
+
+## 2026-12-29 DS 2.215.1 (FW-02)
+`01-base.css` memberi `--fw-shift` nilai bawaan 0 lewat `:where(:root)`; hash css-source diperbarui; tampilan tidak berubah.
+
+## 2026-12-29 DS 2.216.0 (PP-10, PP-11)
+Drawer My preferences diubah atas keputusan owner; `75-pref-rows.css` ditambahkan dan hash css-source diperbarui; `effPrefs` menerima tema perangkat untuk pilihan Auto.

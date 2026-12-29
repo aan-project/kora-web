@@ -13,6 +13,9 @@ describe('DS 2.72', () => {
     const tsx = readdirSync('src/features', { recursive: true }).filter((f) => String(f).endsWith('.tsx')).map((f) => readFileSync('src/features/' + f, 'utf8')).join('\n');
     expect(tsx).not.toMatch(/fontWeight: \d{3}\b/);
   });
+  it('[FW-02] --fw-shift has a default of 0, so it is never undefined; the default has no specificity, so the weight of Branding always wins', () => {
+    expect(readFileSync(DIR + '01-base.css', 'utf8')).toMatch(/:where\(:root\)\{--fw-shift:0\}/);
+  });
   it('[PP-02] an item of the more menu is a row with its icon and its name, like the other actions of a menu', () => {
     const s = readFileSync('src/app/shell/AppShell.tsx', 'utf8');
     expect(s).toMatch(/const qaItem = sc \? <button type="button" role="menuitem"[^>]*data-testid="qa-open-hd"[\s\S]*<Icon name="bug_report" \/>\{t\('qa\.btn'\)\}/); expect(s).toContain("k === 'qa' ? qaItem : n");
@@ -24,9 +27,9 @@ describe('DS 2.72', () => {
   it('[SQ-02] the results popover is large: 520px wide, titles and sentences in the body sizes', () => {
     const css = allCss(); expect(css).toMatch(/\.pop\.upop\.gs-p\{[^}]*width:520px/); expect(css).toMatch(/\.gs-i \.t\{font-size:var\(--fs-md\)\}/); expect(css).toMatch(/\.gs-i \.mut\{[^}]*font-size:var\(--fs-sm\)/);
   });
-  it('[PP-04] My Preferences: font size and table size are segmented choices (SegmentedControl), there is no sidebar setting and no language, and the panel items are a link to a second drawer', () => {
+  it('[PP-04] My Preferences: font size and table size are drop-downs, there is no sidebar setting, and the panel items are a row that opens a second drawer', () => {
     const s = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8');
-    expect(s).toContain('id="pf-fs"'); expect(s).toContain('id="pf-tbl"'); expect(s).not.toContain("t('prefs.sidebar')"); expect(s).not.toContain("t('prefs.lang')"); expect(s).toContain('data-testid="prefs-panel-open"'); expect(s).toContain('<PanelItemsDrawer');
+    expect(s).toContain("pick('pf-fs'"); expect(s).toContain("pick('pf-tbl'"); expect(s).not.toContain("t('prefs.sidebar')"); expect(s).toContain('data-testid="prefs-panel-open"');
     expect(s).not.toContain('function Seg<');
   });
   it('[SB-35] the sidebar example of the Design page matches the real sidebar: labels through midText, a count chip, a long label', () => {

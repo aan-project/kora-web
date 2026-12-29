@@ -123,7 +123,7 @@ describe('navigation, layout tokens and preferences', () => {
   });
   it('[TH-06] the preferences drawer offers font size, the panel items and table size (no density; the language switch is in the sidebar since DS 2.71) and the table size reaches the tables', () => {
     signIn('rm'); render(<Shell at="/home" />); fireEvent.click(screen.getByTestId('user')); fireEvent.click(screen.getByTestId('prefs-open'));
-    const d = screen.getByRole('dialog'); expect(d.textContent).toMatch(/Font size|Ukuran font/); expect(d.querySelectorAll('#pf-fs [role="radio"]')).toHaveLength(3); expect(d.querySelectorAll('#pf-tbl [role="radio"]')).toHaveLength(3); expect(d.querySelector('[data-testid="prefs-panel-open"]')).toBeTruthy();   // DS 2.72: segmented choices and the link to the panel items expect(d.textContent).not.toMatch(/density/i);
+    const d = screen.getByRole('dialog'); expect(d.textContent).toMatch(/Font size|Ukuran font/); expect(d.querySelectorAll('select#pf-fs option')).toHaveLength(3); expect(d.querySelectorAll('select#pf-tbl option')).toHaveLength(3); expect(d.querySelector('[data-testid="prefs-panel-open"]')).toBeTruthy();   // PP-04: drop-downs and the row to the panel items expect(d.textContent).not.toMatch(/density/i);
   });
   it('[AX-01] keyboard focus is a 2px outline in the strong brand border colour and is never removed', () => {
     expect(css).toMatch(/:focus-visible\{outline:2px solid var\(--color-border-brand-strong\)/); expect(css).not.toMatch(/:focus-visible\{[^}]*outline:\s*(none|0)\b[^}]*\}(?![^{]*::after)/);

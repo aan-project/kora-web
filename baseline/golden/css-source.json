@@ -1,7 +1,7 @@
 {
  "note": "Stylesheet migrated verbatim from the prototype's main <style> block (the first prototype, sha256 9f7510b6...d4474). Concatenation of the files listed in styles/index.css, in order, must equal this hash.",
- "css_sha256": "2678388b344a39cdf99b3d529f4cdc0a6f127092bc84513ebadcd9389cdb83ce",
- "css_length_chars": 242352,
+ "css_sha256": "29a2e4029d436bed0b4e76860955e0835e1eb26c3483cd0d82b6a8fd88f88054",
+ "css_length_chars": 244658,
  "files": [
   "01-base.css",
   "02-button.css",
@@ -75,6 +75,7 @@
   "71-day-timeline.css",
   "72-week-timeline.css",
   "73-row-summary.css",
-  "74-workspace-tabs.css"
+  "74-workspace-tabs.css",
+  "75-pref-rows.css"
  ]
 }

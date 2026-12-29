@@ -621,3 +621,15 @@ Direkam ulang (hanya yang gagal): design nav (desktop dan phone, terang dan gela
 
 ## 2026-12-28 (DS 2.215.0, SB-14, PW-01)
 Direkam ulang (hanya yang gagal, 51 snapshot): menu pengguna (tanpa pengalih peran), design nav dan tooltip, halaman Data & Integration, routing eksekusi, ambang performa, kartu entitas, editor lingkup aturan, sinyal eksternal (teks baru). Dibuka: avatar menu desktop terang, sumber sistem phone gelap, editor lingkup aturan desktop terang.
+
+## 2026-12-29 (DS 2.215.1, FW-02)
+Direkam ulang (hanya yang gagal, 7 snapshot): design hero phone (nomor versi), design tooltip desktop gelap, editor lingkup aturan (4; teks "instance" dari 2.215.0 yang belum terekam di PR #29). Dibuka: design hero phone terang, design tooltip desktop gelap, editor lingkup aturan phone terang.
+
+## 2026-12-29 (DS 2.216.0, PP-10, PP-11)
+Direkam ulang: design nav (4; contoh baris pengaturan dan kartu tema), design hero phone (nomor versi), design principles phone (log aturan). Dibuka: design nav desktop terang.
+
+## 2026-12-29 (DS 2.216.0, PP-10)
+Direkam ulang: design nav (4; contoh PrefRow tanpa baris berpanah).
+
+## 2026-12-29 (DS 2.216.0)
+Direkam ulang: design lists (4) dan design overlays (4); contoh baris .li berikon polos dan menu pengguna.

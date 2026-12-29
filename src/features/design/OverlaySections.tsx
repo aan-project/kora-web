@@ -11,6 +11,7 @@ import { DialogCard } from '../../design-system/components/Modal';
 import { Icon } from '../../design-system/components/Icon';
 import { NotificationBell, NotificationItem, NotificationPanel, NotificationPopover, type NotificationRow } from '../../design-system/components/Notification';
 import { fill } from '../../i18n/fill';
+import { profileNav } from '../../domain/roles/nav';
 import { MD_INT, MD_KINDS } from '../../domain/nav';
 import { DsApi, DsDemo, DsH, DsSec, sty, useB, DsTo } from './ds';
 import { CustomerName } from '../shared/UserName';
@@ -102,6 +103,19 @@ export function OverlaysSection({ onDrawer, onToast, onModal }: OverlayDemoHandl
       <DsH>{B('Calm drawers', 'Drawer yang tenang')}</DsH>
       {P(B("A drawer should not stack alerts. Put the context in one muted line, group the cautions in a Worth knowing list (colour only on the icon) and write impact as a plain sentence with a small icon. Keep an Alert for one blocking message.", "Drawer tidak boleh menumpuk alert. Taruh konteks dalam satu baris redup, kelompokkan peringatan dalam daftar Perlu diketahui (warna hanya di ikon), dan tulis dampak sebagai kalimat polos dengan ikon kecil. Sisakan Alert untuk satu pesan yang memblokir."))}
       <DsTo p="menu" />
+      <DsH>{B('User menu', 'Menu pengguna')}</DsH>
+      {P(B('The menu under the account name in the sidebar: one Button (transparent, neutral, with its icon) per item, groups separated by a line, Sign out last in the danger colour. It opens in a popover (.pop.upop) with the account header on top.', 'Menu di bawah nama akun di sidebar: satu Button (transparent, neutral, dengan ikon) per item, kelompok dipisah garis, Keluar paling bawah dengan warna danger. Terbuka dalam popover (.pop.upop) dengan header akun di atasnya.'))}
+      <DsDemo label={B('User menu items (static)', 'Item menu pengguna (statis)') + ' · .pop.upop Button'}>
+        <div className="pop upop" style={{ position: 'static' }}>
+          <Button size="md" label={t('hdr.profile')} icon="badge" type="transparent" intent="neutral" />
+          <Button size="md" label={t('hdr.prefs')} icon="tune" type="transparent" intent="neutral" />
+          <Button size="md" label={t('nav.mylog')} icon="history" type="transparent" intent="neutral" />
+          <hr />
+          {profileNav('adm').map(([k, icon, label]) => <Button key={k} size="md" label={t(label)} icon={icon} type="transparent" intent="neutral" />)}
+          <hr />
+          <Button size="md" label={t('hdr.logout')} icon="logout" type="transparent" intent="neutral" cls="danger" />
+        </div>
+      </DsDemo>
       <DsH>{B('Role stats of the user menu', 'Stat peran di menu pengguna')}</DsH>
       {P(B('The header of the user menu shows the account name, email and three role-based stats (a customer owner sees customers, active opportunities and actions due; a Branch Manager sees team size, team opportunities and overdue actions; marketing and admin each have their own three). The larger profile drawer was removed in v1.83: nothing had opened it since v1.66.', 'Header menu pengguna menampilkan nama akun, email, dan tiga stat sesuai peran (pemilik customer melihat customer, peluang aktif, dan aksi jatuh tempo; Branch Manager melihat ukuran tim, peluang tim, dan aksi terlambat; marketing dan admin masing-masing punya tiga stat). Drawer profil yang lebih besar dihapus di v1.83: tidak ada yang membukanya sejak v1.66.'))}
       <DsApi rows={[

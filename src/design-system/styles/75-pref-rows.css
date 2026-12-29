@@ -1,0 +1,27 @@
+/* setting rows (PrefRow, PP-10) and the theme cards (ThemeCards, PP-11) */
+.prows{display:flex;flex-direction:column;border-top:1px solid var(--color-border-neutral-default)}
+.prow{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 0;border-bottom:1px solid var(--color-border-neutral-default)}
+.prow>.ic{color:var(--color-text-tertiary)}   /* the colour of the icons of the list rows (.li) under the settings */
+.prow-t{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.prow-n{display:flex;align-items:center;gap:4px;font-weight:calc(500 + var(--fw-shift,0))}
+.prow-c{flex:none;display:flex;justify-content:flex-end}
+.prow-c .selw{width:136px}
+.prow-c .selw .sel{width:100%}
+.prow-c .swi{gap:0}
+.prow-stack{flex-direction:column;align-items:stretch;gap:12px}
+.prow-stack .prow-c{display:block}
+.thc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.thc-i{display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.thc-pv{position:relative;display:flex;width:100%;height:72px;border-radius:8px;overflow:hidden;outline:1px solid var(--color-border-neutral-default);outline-offset:-1px}
+.thc-p{flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 12px}
+.thc-p i{height:4px;border-radius:4px}
+.thc-p i:first-child{width:64%}
+.thc-p.light{background:var(--color-surface-static-white)}
+.thc-p.light i{background:color-mix(in srgb,var(--color-foreground-brand-default) 24%,var(--color-surface-static-white))}
+.thc-p.dark{background:var(--color-background-neutral-page)}
+.thc-p.dark i{background:var(--color-border-neutral-strong)}
+.thc-i.on .thc-pv{outline:2px solid var(--color-border-brand-strong);outline-offset:-2px}
+.thc-i input:focus-visible+.thc-pv{box-shadow:0 0 0 2px var(--color-background-neutral-default),0 0 0 4px var(--color-border-brand-strong)}
+.thc-ck{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:999px;background:var(--color-surface-brand-default);color:var(--color-text-white)}
+.thc-ck .ic{font-size:12px}
+.thc-i.on .thc-n{color:var(--color-foreground-brand-strong);font-weight:calc(500 + var(--fw-shift,0))}

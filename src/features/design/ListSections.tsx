@@ -61,6 +61,9 @@ export function ListsSection() {
       <DsDemo label={B('Row with a trailing chevron (rules IC-01 and CD-15)', 'Baris dengan chevron di ujung (aturan IC-01 dan CD-15)') + ' · .li IconTile'}>
         <div className="card" style={sty('max-width:420px')}><div className="cb flush"><div className="li"><IconTile icon="group" /><div className="m"><span className="t"><CustomerName name="Budi Santoso" /></span><span className="mut">{B('Review idle funds', 'Tinjau dana menganggur')}</span></div><Icon name="chevron_right" /></div></div></div>
       </DsDemo>
+      <DsDemo label={B('Row that opens another screen, plain icon (rule PP-10)', 'Baris yang membuka layar lain, ikon polos (aturan PP-10)') + ' · .li Icon'}>
+        <div style={sty('flex:1 1 100%;max-width:420px')}>{([['dashboard_customize', 'prefs.panel'], ['space_dashboard', 'prefs.sv.t'], ['bar_chart', 'prefs.kv.t']] as const).map(([icon, k]) => <div className="li" key={k}><Icon name={icon} /><div className="m"><span className="t">{t(k)}</span></div><Icon name="chevron_right" /></div>)}</div>
+      </DsDemo>
       <DsDemo label={B('Logo of an issuer (rule PD-07)', 'Logo penerbit (aturan PD-07)') + ' · ProductLogo'}>
         <div className="rw" style={sty('gap:16px;align-items:center')}>{(['sm', 'md', 'lg'] as const).map((z) => <ProductLogo key={z} size={z} name="Manulife AM" src={issuerLogo('manulife-aset-manajemen-indonesia')} />)}<ProductLogo size="md" name="Unknown Issuer" /></div>
       </DsDemo>
