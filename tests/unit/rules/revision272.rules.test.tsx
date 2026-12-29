@@ -13,6 +13,9 @@ describe('DS 2.72', () => {
     const tsx = readdirSync('src/features', { recursive: true }).filter((f) => String(f).endsWith('.tsx')).map((f) => readFileSync('src/features/' + f, 'utf8')).join('\n');
     expect(tsx).not.toMatch(/fontWeight: \d{3}\b/);
   });
+  it('[FW-02] --fw-shift has a default of 0, so it is never undefined; the default has no specificity, so the weight of Branding always wins', () => {
+    expect(readFileSync(DIR + '01-base.css', 'utf8')).toMatch(/:where\(:root\)\{--fw-shift:0\}/);
+  });
   it('[PP-02] an item of the more menu is a row with its icon and its name, like the other actions of a menu', () => {
     const s = readFileSync('src/app/shell/AppShell.tsx', 'utf8');
     expect(s).toMatch(/const qaItem = sc \? <button type="button" role="menuitem"[^>]*data-testid="qa-open-hd"[\s\S]*<Icon name="bug_report" \/>\{t\('qa\.btn'\)\}/); expect(s).toContain("k === 'qa' ? qaItem : n");
