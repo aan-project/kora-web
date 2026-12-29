@@ -12,16 +12,14 @@ async function open(page: Page, vp = { width: 1440, height: 900 }, panel = false
 }
 const firstRows = (page: Page) => page.locator('#otbl tbody tr');
 
-test('[RSM-01] My preferences has the link Row summary: a drawer with one Select, Off by default', async ({ page }) => {
+test('[RSM-01] My preferences has Row summary as a switch, off by default', async ({ page }) => {
   await open(page);
   await expect(page.locator('#otbl thead th.fr')).toHaveCount(1);   // off: the column Action is there
   await page.getByTestId('user').click(); await page.getByRole('menuitem', { name: 'My preferences' }).click();
-  await page.getByTestId('prefs-rows-open').click();
-  const d = page.locator('aside.drawer'); await expect(d.getByRole('heading', { name: 'Row summary' })).toBeVisible();
-  await expect(d.locator('#pf-rs')).toBeVisible(); await expect(d.getByText('Off', { exact: true }).first()).toBeVisible();
-  await d.locator('#pf-rs').click(); await page.getByRole('option', { name: 'Side panel' }).click();
-  await expect(page.getByTestId('prefs-rows-done')).toHaveCount(0);   // no Apply button: the choice is kept at once
-  await page.getByTestId('dback').last().click(); await page.getByTestId('prefs-done').click();
+  const g = page.getByRole('switch', { name: 'Row summary' });
+  await expect(g).not.toBeChecked();
+  await page.locator('label.swi[for=pf-rs]').click();
+  await page.getByTestId('prefs-done').click();
   await expect(page.locator('#otbl thead th.fr')).toHaveCount(0);   // on: the column Action is gone
   expect(await page.evaluate(() => localStorage.getItem('kora.react.prefs.u.e2e_kora_demo_id'))).toContain('"rowSummary":"panel"');
 });
@@ -79,7 +77,7 @@ test('[RSM-05] the card of the Row summary fits the window: the name is the head
 test('[RSM-06] the sub-views of My preferences have no Apply button', async ({ page }) => {
   await open(page);
   await page.getByTestId('user').click(); await page.getByRole('menuitem', { name: 'My preferences' }).click();
-  for (const open of ['prefs-panel-open', 'prefs-stat-open', 'prefs-kpi-open', 'prefs-rows-open']) {
+  for (const open of ['prefs-panel-open', 'prefs-stat-open', 'prefs-kpi-open']) {
     await page.getByTestId(open).click();
     await expect(page.locator('aside.drawer.l2')).toBeVisible(); await expect(page.locator('aside.drawer.l2 .df')).toHaveCount(0);
     await page.getByTestId('dback').last().click(); await expect(page.locator('aside.drawer.l2')).toHaveCount(0);

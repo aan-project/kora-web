@@ -4,7 +4,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { effPrefs } from '../../../src/app/providers/prefsModel';
 import { BDEF } from '../../../src/design-system/tokens/palette';
 import { prefsKeyOf } from '../../../src/app/providers/PrefsProvider';
-import { Shell, setWidth, signIn } from './helpers';
+import { Shell, allCss, setWidth, signIn } from './helpers';
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear(); setWidth(1440); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); setWidth(1024); });
@@ -21,15 +21,22 @@ describe('My preferences layout', () => {
     fireEvent.change(sel('pf-lang'), { target: { value: 'id' } }); expect(stored()).toMatchObject({ lang: 'id' });
     expect(d.querySelector('.al.i-info')).toBeTruthy();
   });
-  it('[PP-10] a setting is a row (PrefRow): a title, the control at the right; a row that opens another screen ends with a chevron; the footer is Reset to default and Save preferences, no Cancel', () => {
+  it('[PP-10] a setting is a row (PrefRow): a title, the control at the right; a row that opens another screen is the list row of the design system (.li) with a chevron; all row icons have one colour; the footer is Reset to default and Save preferences, no Cancel', () => {
     const d = open();
-    for (const id of ['prefs-rows-open', 'prefs-panel-open', 'prefs-stat-open', 'prefs-kpi-open']) { const r = screen.getByTestId(id); expect(r.className).toContain('prow'); expect(r.textContent).toContain('chevron_right'); }
+    for (const id of ['prefs-panel-open', 'prefs-stat-open', 'prefs-kpi-open']) { const r = screen.getByTestId(id); expect(r.classList.contains('li'), id).toBe(true); expect(r.classList.contains('prow'), id).toBe(false); expect(r.textContent).toContain('chevron_right'); }
+    expect(allCss()).toContain('.prow>.ic{color:var(--color-text-tertiary)}');
     expect(screen.getByTestId('prefs-reset').textContent).toBe('Reset to default'); expect(screen.getByTestId('prefs-done').textContent).toBe('Save preferences');
     expect([...d.querySelectorAll('button')].some((b) => b.textContent === 'Cancel')).toBe(false);
   });
   it('[PT-01] Page tabs is a switch, off by default', () => {
     open(); const s = document.querySelector('input#pf-pt[role="switch"]') as HTMLInputElement;
     expect(s.checked).toBe(false); fireEvent.click(s); expect(stored()).toMatchObject({ pageTabs: 'on' });
+  });
+  it('[RSM-01] Row summary is a switch like Page tabs, off by default, with no second drawer', () => {
+    open(); expect(screen.queryByTestId('prefs-rows-open')).toBeNull();
+    const s = document.querySelector('input#pf-rs[role="switch"]') as HTMLInputElement;
+    expect(s.checked).toBe(false); fireEvent.click(s); expect(stored()).toMatchObject({ rowSummary: 'panel' });
+    fireEvent.click(s); expect(stored()).toMatchObject({ rowSummary: 'off' });
   });
   it('[PP-11] Interface theme is Auto, Light or Dark; Auto follows the device, also when it changes', () => {
     let dark = true; const on = new Set<() => void>();

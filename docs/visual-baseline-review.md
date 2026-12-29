@@ -627,3 +627,6 @@ Direkam ulang (hanya yang gagal, 7 snapshot): design hero phone (nomor versi), d
 
 ## 2026-12-29 (DS 2.216.0, PP-10, PP-11)
 Direkam ulang: design nav (4; contoh baris pengaturan dan kartu tema), design hero phone (nomor versi), design principles phone (log aturan). Dibuka: design nav desktop terang.
+
+## 2026-12-29 (DS 2.216.0, PP-10)
+Direkam ulang: design nav (4; contoh PrefRow tanpa baris berpanah).

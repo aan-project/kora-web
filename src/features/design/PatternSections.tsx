@@ -214,7 +214,6 @@ function PrefDemo() {
     <PrefRow title={t('prefs.ui')} desc={t('prefs.ui.d')} stack><ThemeCards id="ds-theme" aria={t('prefs.ui')} val={theme} items={(['system', 'light', 'dark'] as const).map((v) => [v, t('prefs.' + (v === 'system' ? 'auto' : v))] as const)} onChange={setTheme} /></PrefRow>
     <PrefRow title={t('prefs.fs')} desc={t('prefs.fs.d')}><Select id="ds-pref-fs" aria={t('prefs.fs')} size="md" val={size} opts={(['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)] as [string, string])} onChange={(v) => setSize(String(v))} /></PrefRow>
     <PrefRow icon="tab" title={t('prefs.pt.t')} hint={t('prefs.pt.h')}><Switch id="ds-pref-pt" label={t('prefs.pt.t')} hideLabel checked={on} onChange={setOn} /></PrefRow>
-    <PrefRow icon="dashboard_customize" title={t('prefs.panel')} onOpen={() => {}} />
   </div>;
 }
 
@@ -317,7 +316,7 @@ export function NavSection() {
       ]} />
       <DsDemo label={B('Setting rows and theme cards', 'Baris pengaturan dan kartu tema') + ' · PrefRow ThemeCards'}><PrefDemo /></DsDemo>
       <DsApi rows={[
-        ['PrefRow({title, desc?, hint?, icon?, stack?, onOpen?, testId?, children})', 'children: the control · onOpen: the row opens another screen', '—', B('A setting of My preferences (rule PP-10): text at the left, the control at the right; with onOpen the row is a button that ends with a chevron; stack puts a wide control under the text.', 'Satu pengaturan di Preferensi saya (aturan PP-10): teks di kiri, kontrol di kanan; dengan onOpen barisnya tombol yang diakhiri panah; stack menaruh kontrol lebar di bawah teks.')],
+        ['PrefRow({title, desc?, hint?, icon?, stack?, children})', 'children: the control', '—', B('A setting of My preferences (rule PP-10): text at the left, the control at the right; stack puts a wide control under the text. A row that opens another screen is the list row (.li).', 'Satu pengaturan di Preferensi saya (aturan PP-10): teks di kiri, kontrol di kanan; stack menaruh kontrol lebar di bawah teks. Baris yang membuka layar lain memakai baris daftar (.li).')],
         ['ThemeCards({id, aria, val, items, onChange})', "val: 'system' | 'light' | 'dark'", '—', B('Interface theme as cards with a small picture (rule PP-11). Radios, so the arrow keys move between them.', 'Tema tampilan sebagai kartu bergambar kecil (aturan PP-11). Berupa radio, sehingga tombol panah berpindah antar pilihan.')],
       ]} />
       <DsDemo label={B('Collapse button', 'Tombol ciut') + ' · SidebarToggle'}>

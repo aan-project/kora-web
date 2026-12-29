@@ -2,11 +2,12 @@
 import { useState } from 'react';
 import { Alert } from '../../design-system/components/Alert';
 import { Drawer } from '../../design-system/components/Drawer';
+import { Icon } from '../../design-system/components/Icon';
 import { PrefRow } from '../../design-system/components/PrefRow';
 import { ThemeCards } from '../../design-system/components/ThemeCards';
 import { SegmentedControl } from '../../design-system/components/SegmentedControl';
 import { usePrefs } from '../../app/providers/PrefsProvider';
-import { CARD_SLOTS, CARD_VIEWS, PANEL_ITEMS, ROW_SUMMARY, looksOf, type PanelPos, type RowSummaryPref } from '../../app/providers/prefsModel';
+import { CARD_SLOTS, CARD_VIEWS, PANEL_ITEMS, looksOf, type PanelPos } from '../../app/providers/prefsModel';
 import { Select, Switch } from '../../design-system/components/Controls';
 
 /** The second drawer of My Preferences: where each item of the panel sits, the sidebar or the toolbar (rule PP-01). Opened from a link of the Preferences drawer, with Back (DR-03). */
@@ -37,23 +38,8 @@ export function CardViewDrawer({ view, onBack, onClose }: { view: 'stat' | 'kpi'
   );
 }
 
-/** The fifth drawer of My preferences: Row summary (rule RSM-01): the side panel that holds the details and the actions of the row that was clicked, Off or Side panel. */
-export function RowSummaryDrawer({ onBack, onClose }: { onBack: () => void; onClose: () => void }) {
-  const { t, prefs, setPref } = usePrefs();
-  return (
-    <Drawer title={t('prefs.rs.t')} size="sm" id="pf-rows" layer="l2" back={t('hdr.back')} onBack={onBack} onClose={onClose}>
-      <p className="mut">{t('prefs.rs.h')}</p>
-      <div className="prefs-grp">
-        <Select id="pf-rs" label={t('prefs.rs.f')} hint={t('prefs.rs.fh')} size="md" val={prefs.rowSummary}
-          opts={ROW_SUMMARY.map((v) => [v, t('prefs.rs.v.' + v)] as [string, string])} onChange={(v) => setPref('rowSummary', String(v) as RowSummaryPref)} />
-      </div>
-    </Drawer>
-  );
-}
-
 export function PrefsDrawer({ onClose }: { onClose: () => void }) {
-  const { t, prefs, modeChoice, setPref, resetPrefs } = usePrefs(), [panel, setPanel] = useState(false), [view, setView] = useState<'stat' | 'kpi' | null>(null), [rows, setRows] = useState(false);
-  if (rows) return <RowSummaryDrawer onBack={() => setRows(false)} onClose={onClose} />;
+  const { t, prefs, modeChoice, setPref, resetPrefs } = usePrefs(), [panel, setPanel] = useState(false), [view, setView] = useState<'stat' | 'kpi' | null>(null);
   if (panel) return <PanelItemsDrawer onBack={() => setPanel(false)} onClose={onClose} />;
   if (view) return <CardViewDrawer view={view} onBack={() => setView(null)} onClose={onClose} />;
   const pick = (id: string, k: string, val: string, opts: [string, string][], on: (v: string) => void) => <Select id={id} aria={t(k)} size="md" val={val} opts={opts} onChange={(v) => on(String(v))} />;
@@ -70,12 +56,18 @@ export function PrefsDrawer({ onClose }: { onClose: () => void }) {
         <PrefRow title={t('prefs.fs')} desc={t('prefs.fs.d')}>{pick('pf-fs', 'prefs.fs', prefs.fs, (['small', 'regular', 'large'] as const).map((v) => [v, t('prefs.' + v)]), (v) => setPref('fs', v as 'small' | 'regular' | 'large'))}</PrefRow>
         <PrefRow title={t('prefs.table')} desc={t('prefs.table.d')}>{pick('pf-tbl', 'prefs.table', prefs.table, (['sm', 'md', 'lg'] as const).map((v) => [v, t('prefs.tbl.' + v)]), (v) => setPref('table', v as 'sm' | 'md' | 'lg'))}</PrefRow>
         <PrefRow icon="tab" title={t('prefs.pt.t')} hint={t('prefs.pt.h')}><Switch id="pf-pt" label={t('prefs.pt.t')} hideLabel checked={prefs.pageTabs === 'on'} onChange={(on) => setPref('pageTabs', on ? 'on' : 'off')} /></PrefRow>
+        <PrefRow icon="view_sidebar" title={t('prefs.rs.t')} hint={t('prefs.rs.h')}><Switch id="pf-rs" label={t('prefs.rs.t')} hideLabel checked={prefs.rowSummary === 'panel'} onChange={(on) => setPref('rowSummary', on ? 'panel' : 'off')} /></PrefRow>
         {/* the rows that open another screen are a list of their own under the settings (PP-01, PP-05, PP-06) */}
         <div className="prefs-links">
-          <PrefRow icon="view_sidebar" title={t('prefs.rs.t')} testId="prefs-rows-open" onOpen={() => setRows(true)} />
-          <PrefRow icon="dashboard_customize" title={t('prefs.panel')} testId="prefs-panel-open" onOpen={() => setPanel(true)} />
-          <PrefRow icon="space_dashboard" title={t('prefs.sv.t')} testId="prefs-stat-open" onOpen={() => setView('stat')} />
-          <PrefRow icon="bar_chart" title={t('prefs.kv.t')} testId="prefs-kpi-open" onOpen={() => setView('kpi')} />
+          <a className="li prefs-link" href="#" role="button" data-testid="prefs-panel-open" onClick={(e) => { e.preventDefault(); setPanel(true); }}>
+            <Icon name="dashboard_customize" /><div className="m"><span className="t">{t('prefs.panel')}</span></div><Icon name="chevron_right" />
+          </a>
+          <a className="li prefs-link" href="#" role="button" data-testid="prefs-stat-open" onClick={(e) => { e.preventDefault(); setView('stat'); }}>
+            <Icon name="space_dashboard" /><div className="m"><span className="t">{t('prefs.sv.t')}</span></div><Icon name="chevron_right" />
+          </a>
+          <a className="li prefs-link" href="#" role="button" data-testid="prefs-kpi-open" onClick={(e) => { e.preventDefault(); setView('kpi'); }}>
+            <Icon name="bar_chart" /><div className="m"><span className="t">{t('prefs.kv.t')}</span></div><Icon name="chevron_right" />
+          </a>
         </div>
       </div>
     </Drawer>

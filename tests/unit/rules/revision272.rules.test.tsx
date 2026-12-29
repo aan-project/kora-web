@@ -29,7 +29,7 @@ describe('DS 2.72', () => {
   });
   it('[PP-04] My Preferences: font size and table size are drop-downs, there is no sidebar setting, and the panel items are a row that opens a second drawer', () => {
     const s = readFileSync('src/features/profile/ProfileDrawers.tsx', 'utf8');
-    expect(s).toContain("pick('pf-fs'"); expect(s).toContain("pick('pf-tbl'"); expect(s).not.toContain("t('prefs.sidebar')"); expect(s).toContain('testId="prefs-panel-open"');
+    expect(s).toContain("pick('pf-fs'"); expect(s).toContain("pick('pf-tbl'"); expect(s).not.toContain("t('prefs.sidebar')"); expect(s).toContain('data-testid="prefs-panel-open"');
     expect(s).not.toContain('function Seg<');
   });
   it('[SB-35] the sidebar example of the Design page matches the real sidebar: labels through midText, a count chip, a long label', () => {
