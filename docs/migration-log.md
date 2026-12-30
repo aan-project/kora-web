@@ -214,3 +214,6 @@ Drawer My preferences diubah atas keputusan owner; `75-pref-rows.css` ditambahka
 
 ## 2026-12-29 DS 2.217.0 (PU-01)
 `76-popup-gradient.css` ditambahkan dan hash css-source diperbarui; gradasi hanya `background-image`, warna latar tiap popup tetap.
+
+## 2026-12-29 DS 2.218.0 (WG-17)
+`77-stat-tile.css` ditambahkan dan hash css-source diperbarui; `StatTile` dan look `tile` baru.

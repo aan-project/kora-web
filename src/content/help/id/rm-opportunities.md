@@ -5,7 +5,7 @@ roles: [rm]
 topic: flow
 order: 20
 related: [rm-take-action, help-glossary-kora]
-checked: 2.217.0
+checked: 2.218.0
 ---
 **Peluang** adalah alasan untuk menghubungi nasabah, ditemukan oleh sebuah aturan sinyal. Buka **Peluang** untuk melihat milik Anda.
 

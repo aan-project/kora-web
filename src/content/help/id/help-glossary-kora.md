@@ -5,7 +5,7 @@ roles: [rm, sup, mkt, adm]
 topic: glossary
 order: 20
 related: [help-glossary-invest]
-checked: 2.217.0
+checked: 2.218.0
 ---
 | Istilah | Arti |
 |---|---|

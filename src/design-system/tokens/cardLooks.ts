@@ -12,6 +12,7 @@ export const STAT_LOOKS: readonly CardLook[] = [
   { id: 'percent', en: 'Percent', idn: 'Persen', comp: 'StatRing' },
   { id: 'solid', en: 'Solid', idn: 'Solid', comp: 'StatSolid' },
   { id: 'soft', en: 'Soft', idn: 'Soft', comp: 'StatSoft' },
+  { id: 'tile', en: 'Tile', idn: 'Tile', comp: 'StatTile' },
 ];
 export const KPI_LOOKS: readonly CardLook[] = [
   { id: 'card', en: 'Card', idn: 'Kartu', comp: 'KPI' },

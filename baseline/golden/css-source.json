@@ -1,7 +1,7 @@
 {
  "note": "Stylesheet migrated verbatim from the prototype's main <style> block (the first prototype, sha256 9f7510b6...d4474). Concatenation of the files listed in styles/index.css, in order, must equal this hash.",
- "css_sha256": "a9c4f9527c3f433220f42e469ebdef3ccad15e3f683c1a0e39005e580fa297e9",
- "css_length_chars": 244940,
+ "css_sha256": "6eca9e256a962414b7b8a41568ea2f9db0953d72ff239e211412b303c812cd45",
+ "css_length_chars": 246341,
  "files": [
   "01-base.css",
   "02-button.css",
@@ -77,6 +77,7 @@
   "73-row-summary.css",
   "74-workspace-tabs.css",
   "75-pref-rows.css",
-  "76-popup-gradient.css"
+  "76-popup-gradient.css",
+  "77-stat-tile.css"
  ]
 }

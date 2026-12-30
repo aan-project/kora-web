@@ -12,8 +12,8 @@ import { BDEF } from '../../../src/design-system/tokens/palette';
 const withPrefs = (cards: object, el: JSX.Element) => { localStorage.setItem('kora.react.prefs', JSON.stringify({ cards })); const h = renderToStaticMarkup(<PrefsProvider>{el}</PrefsProvider>); localStorage.clear(); return h; };
 
 describe('Number card looks (2.120.0)', () => {
-  it('[WG-07] every number card of the Design System is a look: the stat card Ring, Icon, Percent, Solid and the KPI card Card, Compact, Trend; the place reads its look from the preferences and keeps the filter and the colours', () => {
-    expect(CARD_SLOTS.statList).toEqual(['ring', 'icon', 'percent', 'solid', 'soft']); expect(CARD_SLOTS.kpiPage).toEqual(['card', 'compact', 'trend']);
+  it('[WG-07] every number card of the Design System is a look: the stat card Ring, Icon, Percent, Solid, Soft, Tile and the KPI card Card, Compact, Trend; the place reads its look from the preferences and keeps the filter and the colours', () => {
+    expect(CARD_SLOTS.statList).toEqual(['ring', 'icon', 'percent', 'solid', 'soft', 'tile']); expect(CARD_SLOTS.kpiPage).toEqual(['card', 'compact', 'trend']);
     const it = [{ k: 'a', icon: 'bolt', intent: 'brand', n: 5, label: 'A', pct: 50 }, { k: 'b', icon: 'groups', intent: 'brand', n: 7, label: 'B', pct: 70 }];
     const ring = withPrefs({}, <StatCards items={it} />), icon = withPrefs({ statList: 'icon' }, <StatCards items={it} />), pct = withPrefs({ statList: 'percent' }, <StatCards items={it} />), solid = withPrefs({ statList: 'solid' }, <StatCards items={it} />);
     expect(ring).toContain('sring'); expect(icon).not.toContain('sring'); expect(icon).toContain('wg wg-row'); expect(pct).toContain('wg wg-row'); expect(pct).toContain('50%'); expect(solid).toContain('wg-solid');
