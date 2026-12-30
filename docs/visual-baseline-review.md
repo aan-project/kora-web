@@ -633,3 +633,6 @@ Direkam ulang: design nav (4; contoh PrefRow tanpa baris berpanah).
 
 ## 2026-12-29 (DS 2.216.0)
 Direkam ulang: design lists (4) dan design overlays (4); contoh baris .li berikon polos dan menu pengguna.
+
+## 2026-12-29 (DS 2.218.0, WG-17)
+Direkam ulang: design widgets (4) dan design principles ponsel (2); contoh StatTile dan baris aturan WG-17.

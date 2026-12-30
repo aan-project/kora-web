@@ -80,7 +80,7 @@ export function KPI({ animate = true, label, n, note, size = SZ, delta, good = 1
   );
 }
 
-export interface StatItem { k?: string; on?: boolean; intent: string; label: string; n: ReactNode; pct?: number; icon?: string }
+export interface StatItem { k?: string; on?: boolean; intent: string; label: string; n: ReactNode; pct?: number; icon?: string; /** the change and what it is compared with (the Tile look, WG-17) */ delta?: unknown; note?: string }
 /** The colours of the stat cards of one row (rule WG-06, owner 2026-11-17): no two cards of a row have the same colour. A card keeps the intent it was given when it is the only one with it;
  *  a card that repeats an intent takes the next colour of the palette that no card of the row uses. */
 const STAT_PALETTE = ['brand', 'info', 'success', 'warning', 'purple', 'cyan', 'danger', 'secondary', 'neutral'] as const;
@@ -103,6 +103,7 @@ export function StatCards({ animate = true, items, size = SZ, onStat, slot = 'st
         const click = b ? () => onStat?.(x.k!) : undefined;
         const on = !!x.on && !isAllStat(x.k);   // the Total card is never shown active (WG-13): with no filter nothing is active, and pressing it clears the filter
         if (v === 'icon') return <StatIcon key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} onClick={click} pressed={on} />;
+        if (v === 'tile') return <StatTile key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} delta={x.delta} note={x.note} onClick={click} pressed={on} />;
         if (v === 'soft') return <StatSoft key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} onClick={click} pressed={on} />;
         if (v === 'solid') return <StatSolid key={x.k ?? i} animate={animate} icon={x.icon ?? STAT_ICONS[intent] ?? 'analytics'} intent={intent} value={x.n} label={x.label} onClick={click} pressed={on} />;
         if (v === 'percent') return <StatRing key={x.k ?? i} animate={animate} pct={p} intent={intent} label={x.label} note={String(x.n)} onClick={click} pressed={on} />;
@@ -140,6 +141,13 @@ function WgRoot({ cls, intent, onClick, pressed, children }: { cls: string; inte
 }
 export function StatIcon({ animate = true, icon, intent = 'brand', value, label, delta, good = 1, onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; intent?: string; value: ReactNode; label: string; delta?: unknown; good?: number }) {
   return <WgRoot cls="wg wg-row" intent={intent} onClick={onClick} pressed={pressed}><IconTile icon={icon} intent={intent} /><div className="wg-c"><span className="wg-v"><Cnt v={value} animate={animate} /></span><span className="wg-t wg-t1" title={label}>{dots(label)}</span></div>{delta != null ? <D v={delta} good={good} /> : null}</WgRoot>;
+}
+/** The Tile look (WG-17): a solid icon tile, the title, the value under it and, when there is one, the change with what it is compared with. */
+export function StatTile({ animate = true, icon, intent = 'brand', value, label, delta, note, onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; icon: string; intent?: string; value: ReactNode; label: string; delta?: unknown; note?: string }) {
+  return (
+    <WgRoot cls={`wg wg-tile i-${intent}`} intent={intent} onClick={onClick} pressed={pressed}><IconTile icon={icon} intent={intent} />
+      <div className="wg-c"><span className="wg-t wg-t1" title={label}>{dots(label)}</span><span className="wg-v"><Cnt v={value} animate={animate} /></span>{delta != null ? <span className="wg-n"><Delta v={delta} />{note ? <span>{dots(note)}</span> : null}</span> : null}</div></WgRoot>
+  );
 }
 export function StatRing({ animate = true, pct, label, intent = 'brand', note, onClick, pressed }: { onClick?: () => void; pressed?: boolean; /** count the numbers up once when they appear (MO-02); false shows them at once */ animate?: boolean; pct: unknown; label: string; intent?: string; note?: string }) {
   return (

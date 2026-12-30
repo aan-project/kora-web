@@ -1,0 +1,13 @@
+/* WG-17 (owner 2026-12-29): the Tile look of the stat card. A solid icon tile (3.5:1 or more for the icon, IC-02) and a soft glow of the intent in the top right corner. */
+.wg.wg-tile{background-image:linear-gradient(225deg,color-mix(in srgb,var(--int-def) 16%,transparent),transparent 45%)}
+.wg-tile>.hp-ic{flex:none}
+.wg-tile .wg-n{flex-wrap:wrap;gap:4px}
+.wg-tile .wg-n .dlt{height:auto;padding:0;background:none;border-radius:0}   /* coloured text only, like the KPI card footer */
+.wg-tile .hp-ic.i-brand{background:var(--color-foreground-brand-strong);color:var(--color-surface-neutral-primary)}
+.wg-tile .hp-ic.i-info{background:var(--color-foreground-info-strong);color:var(--color-surface-neutral-primary)}
+.wg-tile .hp-ic.i-success{background:var(--color-foreground-success-strong);color:var(--color-surface-neutral-primary)}
+.wg-tile .hp-ic.i-danger{background:var(--color-foreground-danger-strong);color:var(--color-surface-neutral-primary)}
+.wg-tile .hp-ic.i-purple{background:var(--color-foreground-purple-strong);color:var(--color-surface-neutral-primary)}
+.wg-tile .hp-ic.i-cyan{background:var(--color-foreground-cyan-strong);color:var(--color-surface-neutral-primary)}
+.wg-tile .hp-ic.i-warning{background:var(--color-surface-warning-default);color:var(--color-text-black)}
+.wg-tile .hp-ic.i-neutral{background:var(--color-text-secondary);color:var(--color-surface-neutral-primary)}
